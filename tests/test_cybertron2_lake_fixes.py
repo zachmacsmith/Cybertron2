@@ -4,7 +4,6 @@ import copy
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import verbs as V, signs as SG
-from cybertron2.engine.features.life import life as LF
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -27,28 +26,6 @@ def house(w, hh):
     return next(b for b in w.homes(w.members(hh)[0]) if (w.s["buildings"][b].get("fittings") or {}).get("beds"))
 
 
-# ---------------------------------------------------------------------- 1. a death told to the household and the housemates
-def test_a_death_in_the_night_is_told_to_the_whole_household_and_who_slept_there():
-    w = world()
-    dead, others = "Ralf", [n for n in w.members("Marsh") if n != "Ralf"]
-    guest = "Baldwin"                                                           # a Ward who slept at Marsh House that night
-    where = {n: house(w, w.household_of(n)) for n in w.living()}
-    where[guest] = house(w, "Marsh")
-    told = LF.death_told(w, dead, where)
-    assert set(others) <= set(told["concerns"]) and guest in told["concerns"] and dead not in told["concerns"]
-    assert told["about"] == [f"building:{house(w, 'Marsh')}"]
-    w.s["people"][dead]["born"] = -400                                          # far into old age: dies tonight
-    BO.grew(w, w.place_of(("person", dead)), dead, "elder")
-    out = {"old_age": []}
-    LF._old_age(w, out, where)
-    assert dead in out["old_age"]
-    e = next(e for e in w.s["events"] if e["kind"] == "death" and e["target"] == dead)
-    assert set(others) <= set(e["concerns"]) and "family" in e["tags"]
-    from cybertron2.engine import perceive as PC
-    f = {"about": list(e["about"]) + [f"person:{dead}"], "actor": None}
-    assert all(PC.happened_to(w, n, f) for n in others)                       # in their own house: read in full
-
-
 # ---------------------------------------------------------------------- 2. travel to a place in the village; ways of one name
 def test_travel_to_a_parcel_here_says_it_is_here_and_how_to_work_there():
     w = world()
@@ -68,18 +45,6 @@ def test_ways_of_the_same_name_are_told_apart_by_where_they_lead():
     assert len(names) == len(set(names)), names
     assert any(nm.endswith("to the east") for nm in names)
     assert Here(w, "Ralf").road_to(next(nm for nm in names if nm.endswith("to the east"))) == ("w9", r0["days"], r0.get("track", False))
-
-
-# ---------------------------------------------------------------------- 3. herding one's own household's beasts
-def test_herding_unnamed_takes_ones_own_households_herd():
-    w = world()
-    assert {w.s["herds"][h]["parcel"] for h in ("ward_cattle", "marsh_cattle")} == {"Meresby_5"}
-    from cybertron2.engine.features.farming import api as FM
-    from cybertron2.engine.features.herding import husbandry as HU
-    hid = HU._herd_on(Here(w, "Ralf"), "Meresby_5", {})
-    assert hid == "marsh_cattle"
-    assert HU._herd_on(Here(w, "Baldwin"), "Meresby_5", {}) == "ward_cattle"
-    assert HU._herd_on(Here(w, "Ralf"), "Meresby_5", {"thing": "the Ward cows (H3)"}) == "ward_cattle"   # named: as named
 
 
 # ---------------------------------------------------------------------- 4. the cat comes to hand only when it does
@@ -140,7 +105,6 @@ def test_fish_go_on_the_hearth_rack_as_a_batch_and_dry_to_half():
 
 # ---------------------------------------------------------------------- the signs pass (17 Nov): 1, 2, 4 to 8, 10 to 13
 from cybertron2.engine import perceive as PC
-from cybertron2.engine.owners import body as BO
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import conditions as WCN
 
@@ -218,20 +182,6 @@ def test_game_grown_wary_is_read_by_a_hunter_on_that_ground():
     w.s["wild"]["wary_seen"] = {"Meresby_6": {"day": w.d, "kinds": ["roe deer"]}}
     f = [f for f in PC.facts(Here(w, "Ralf")) if "break and run long before you are near" in f["text"]]
     assert f and f[0].get("knows") == "hunt" and "the deer break and run" in f[0]["text"]
-
-
-def test_a_fight_on_the_road_leaves_a_trace_that_day_and_the_next():
-    from cybertron2.engine.features.roads import roads as RD
-    w = world()
-    rid = next(iter(w.s["roads"]))
-    RD._fight_trace(w, {"road": rid, "pos": 1}, "Ralf", "Baldwin")
-    tr = [x for x in w.s["traces"] if x["kind"] == "fight"]
-    assert tr and set(tr[0]["by"]) == {"Ralf", "Baldwin"}
-    from cybertron2.engine.features.roads import api as RDA                # the road's rows (roads' signs)
-    x = RDA.trace_context(w, tr[0])
-    got = [r["text"](x) for r in RDA.TRACE if r["when"](x)]
-    assert any("trampled and scuffed, dark spots of blood" in g for g in got)
-    assert any("two people fought here" in g for g in got)
 
 
 def test_a_party_on_the_last_stretch_in_is_seen_from_the_village():

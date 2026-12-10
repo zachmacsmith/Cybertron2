@@ -4,15 +4,9 @@ import copy
 
 import yaml
 
-from cybertron2.capacity import food as FD, graph as GRA, levels as LVL, model as MDL, sources as SO
-from cybertron2.engine.features.farming import projection as RO
+from cybertron2.capacity import food as FD, graph as GRA, model as MDL, sources as SO
 from cybertron2.engine import night as N
-from cybertron2.engine.features.farming import api as FM
-from cybertron2.engine.data import CROPS, ITEMS, PHYSICS, RESOURCES, TECHNIQUES
-from cybertron2.engine.here import Here, Mind
-from cybertron2.engine import day as DY
-from cybertron2.engine import verbs as V
-from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.data import CROPS, PHYSICS, RESOURCES, TECHNIQUES
 from cybertron2.engine.features.weather import api as EV
 
 WEN = yaml.safe_load(open("cybertron2/specs/wenbridge.yaml"))
@@ -80,23 +74,6 @@ def test_eating_raw_is_the_engines():
     for g in FD.EDIBLE:
         assert FD.base(g, False) == N.eaten_worth(g, False)
         assert FD.worth(g, "raw")[0] == N.eaten_worth(g, False)
-
-
-def test_a_sowing_gives_what_the_model_expects():
-    spec = load_spec("cybertron2/specs/valley_s5.yaml")
-    w = World(copy.deepcopy(spec))
-    w.s["today"] = DY.blank_today()
-    FM.field(w.s, "long_field")["crop"] = None
-    from cybertron2.engine.world import SEASONS
-    w.start = (SEASONS.index("spring"), -w.d)                                       # grain's sowing window
-    w.s["containers"][w.hands("Edric")]["goods"]["grain"] = float(PHYSICS["farming"]["plot_seed"])
-    V.do(Here(w, "Edric"), Mind(w, "Edric"), {"do": "work", "what": "sow", "at": "Long Field", "item": "grain"})
-    c = FM.field(w.s, "long_field")["crop"]
-    lv = LVL.LEVELS["standing"]
-    fert = FM.field(w.s, "long_field")["fertility"]
-    model = RO._sowing("grain", fert, lv, FM.ground_mult(w.p, w, "long_field"), None) / (1 - FM.fail_chance(PHYSICS["farming"], None, "grain"))
-    engine = c["base"] / c["area"]
-    assert model <= engine * 1.0001 and engine <= model * (1 + float(PHYSICS["master_yield"])) + 1e-6, (model, engine)
 
 
 # ---------------------------------------------------------------------------------------------------------- the model

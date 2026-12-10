@@ -5,7 +5,7 @@ import copy
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import agreements as AG, fuse as FUS, night as N, prompt as PR, settle as ST
+from cybertron2.engine import agreements as AG, fuse as FUS, night as N, settle as ST
 from cybertron2.engine.features.roads import roads as RD
 from cybertron2.engine import view as VI
 from cybertron2.engine import verbs as V
@@ -14,7 +14,6 @@ from cybertron2.engine.features.herding import state as HO
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import people as PE
-from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine.features.farming import api as FMA
 from cybertron2.engine import parcel_graph as PG
 
@@ -154,7 +153,6 @@ def test_a_farmer_working_a_far_field_passes_through_the_parcels_between_and_not
 
 
 def test_ties_between_shortest_ways_are_broken_by_a_keyed_draw():
-    from cybertron2.engine import layout as LY
     w = barleyfield()
     w.s["parcels"]["bf_green"]["adj"].append("east_field")                                # two ways of 2 steps to south_field? no:
     w.s["parcels"]["east_field"]["adj"].append("bf_green")                                # green-east-south is now the only shortest
@@ -240,32 +238,6 @@ def test_a_household_that_notices_its_open_gate_shuts_it():
     assert any("you shut the gate of West Field" in w.s["mind"][n]["today"]["notice"] for n in barrows)
 
 
-def test_a_wood_fence_unmended_loses_a_level_a_year_and_a_finished_fence_needs_its_materials():
-    from cybertron2.engine.features.herding import herds as HD
-    w = barleyfield()
-    w.s["containers"][w.hands("Bennet")]["goods"]["timber"] = 20.0
-    r = do(w, "Bennet", do="work", what="fence", at="West Field")
-    assert "worked on a fence round West Field" in r
-    need = PA.fence_need(w.s["parcels"]["west_field"], "wood")
-    used = 20.0 - w.goods(w.hands("Bennet"))["timber"]                              # in proportion to the work done (bare hands: half)
-    assert 0 < used <= need["inputs"]["timber"] / need["units"] + 1e-6
-    HD._fences(w, {"herds": []})
-    assert w.s["parcels"]["west_field"]["fence"]["units"] > 0
-    _fence(w, "west_field")
-    year = w.year_days()
-
-    def to_year_turn():
-        while int(w.calendar(w.d + 1)["year_day"]) % year != 0:
-            w.s["day"] += 1
-    to_year_turn()
-    HD._fences(w, {"herds": []})
-    assert w.s["parcels"]["west_field"]["fence"]["level"] == 2                      # no loss in its first year (D4-114)
-    w.s["day"] += 1
-    to_year_turn()
-    HD._fences(w, {"herds": []})
-    assert w.s["parcels"]["west_field"]["fence"]["level"] == 1                      # a year unmended (D4-114)
-
-
 def test_a_hungry_unherded_herd_crosses_several_parcels_and_tramples_a_field_while_a_fed_one_stays():
     from cybertron2.engine.features.herding import herds as HD
     w = barleyfield()
@@ -280,37 +252,6 @@ def test_a_hungry_unherded_herd_crosses_several_parcels_and_tramples_a_field_whi
     w2 = barleyfield()
     FMA.field(w2.s, "north_field")["crop"]["ripe_day"] = 60
     assert _escapes(w2, "cattle", 100, hungry=0) < 0.25                             # fed on good pasture: mostly stays (D2-123)
-
-
-def test_a_herd_on_a_road_drifts_loses_head_and_a_searcher_finds_it_far_more_often(monkeypatch):
-    from cybertron2.engine.features.herding import herds as HD
-    from cybertron2.engine.data import HERDS
-    w = world(roads=[["millbrook", "ashwood", 3, {"terrain": "woodland"}]])
-    rid = "road:millbrook-ashwood"
-    HD.onto_road(w, "cattle", rid, "millbrook", {"herds": []})
-    HO.along(w, rid, "cattle", 2)
-    monkeypatch.setitem(HERDS["road"], "gone", 0.0)
-    start = dict(w.s["herds"]["cattle"], cows=10, oxen=0, bulls=0, young=0)
-    lost, moved = {"winter": [], "else": []}, 0
-    for d in range(800):
-        w.s["herds"]["cattle"] = dict(start)
-        w.s["day"] = 10 + d
-        HD._on_road(w, "cattle", {"herds": []})
-        h = w.s["herds"]["cattle"]
-        lost["winter" if w.calendar()["season"] == "winter" else "else"].append(10 - FM_head(h))
-        moved += h.get("pos") != 2
-    mean = {k: sum(v) / len(v) for k, v in lost.items()}
-    assert 1.3 < mean["else"] < 1.7 and 2.6 < mean["winter"] < 3.4 and moved == 800   # 0.15 a head a day, 0.3 in winter (D2-124)
-    w.s["herds"]["cattle"] = dict(start)
-    depart(w, "Edric", "ashwood", searching="the Millbrook cattle")
-    depart(w, "Sibyl", "ashwood")
-    N.departures(w, w.s["today"])
-    assert HG.searching_for(w, "Edric", "cattle") and not HG.searching_for(w, "Sibyl", "cattle")
-    assert HG.herd_chance(w, "Edric", "cattle", 2) >= 3 * HG.herd_chance(w, "Sibyl", "cattle", 2)   # x5, capped at 1 (D2-125)
-
-
-def FM_head(h):
-    return HG.head(h)
 
 
 def test_a_found_herd_taken_along_arrives_with_the_party_and_is_held_by_the_taker(monkeypatch):
@@ -398,7 +339,6 @@ def test_a_hidden_way_is_worn_by_use_and_told():
 
 
 def test_an_arriving_traveller_gets_an_overview_in_its_turn():
-    from cybertron2.engine import prompt as PR
     w = world(roads=[["millbrook", "ashwood", 1, {"terrain": "plain"}]])
     depart(w, "Edric", "ashwood")
     N.departures(w, w.s["today"])
@@ -441,30 +381,6 @@ def test_a_beast_that_starves_leaves_a_carcass_fit_to_eat_for_a_day_then_gone_of
     assert TH.carcass_fresh(w, cs[0])
     N.night(w)
     assert cs[0]["goods"].get("meat", 0) == 0 and cs[0]["goods"].get("rotting meat", 0) > 0 and not TH.carcass_fresh(w, cs[0])
-
-
-def test_beasts_dying_on_the_road_leave_nothing_a_hidden_carcass_or_one_by_the_road():
-    from cybertron2.engine.features.herding import herds as HD
-    w = world(roads=[["millbrook", "ashwood", 2, {"terrain": "plain"}]])
-    rid = "road:millbrook-ashwood"
-    out = {"none": 0, "hidden": 0, "open": 0}
-    for k in range(600):
-        cid = HD._road_carcass(w, "cattle", "cows", rid, 1, w.rng("t-carcass", k))
-        if not cid:
-            out["none"] += 1
-        else:
-            out["hidden" if w.s["containers"][cid].get("hidden") else "open"] += 1
-    assert 0.25 < out["none"] / 600 < 0.35 and 0.25 < out["hidden"] / 600 < 0.35       # D4-52 (calibrate)
-    c = next(c for c in w.s["containers"].values() if c["kind"] == "carcass" and not c.get("hidden"))
-    h = next(c for c in w.s["containers"].values() if c["kind"] == "carcass" and c.get("hidden"))
-    from cybertron2.engine import things as TH
-    assert TH.own(w, h) < TH.own(w, c) * 0.3
-    assert c in RD_things(w, rid, 1)
-
-
-def RD_things(w, rid, pos):
-    from cybertron2.engine.features.roads import roads as RD
-    return list(RD.things_on(w, rid, pos).values())
 
 
 def test_a_trampled_field_shows_it_after_the_beasts_have_gone_home():

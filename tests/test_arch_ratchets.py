@@ -127,6 +127,8 @@ def count_engine_imports_tools() -> int:
     """Import statements anywhere in engine/ (inside functions too) naming one of the tools above it."""
     n = 0
     for p in sorted((PKG / "engine").rglob("*.py")):
+        if "tests" in p.relative_to(PKG).parts:                               # a feature's own tests may use the tools (DA-25 item 5a)
+            continue
         for s in ast.walk(ast.parse(p.read_text())):
             names = [s.module or ""] if isinstance(s, ast.ImportFrom) else [a.name for a in s.names] if isinstance(s, ast.Import) else []
             if isinstance(s, ast.ImportFrom) and s.module == "cybertron2":
