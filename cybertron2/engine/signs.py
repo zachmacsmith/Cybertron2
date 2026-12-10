@@ -473,7 +473,7 @@ PERSON = [
     dict(when=lambda x: x.travel_gear, sense="sight", p=0.25, tags=["travel"],
          text=lambda x: f"{x.who} has a {x.travel_gear} rolled on their back, as if for a journey"),
     # what the newer systems show on a person: a pregnancy, a baby carried, a beast led, a journey's end, old age, a cold hearth
-    dict(when=lambda x: x.a.get("with_child"), sense="sight", p=0.5, tags=["family"],
+    dict(when=lambda x: x.with_child, sense="sight", p=0.5, tags=["family"],
          text=lambda x: f"{x.who} moves slowly, heavy with child: her time is near"),
     dict(when=lambda x: x.babies, sense="sight", p=0.4, tags=["family"],
          text=lambda x: f"{x.who} carries a baby on her hip"),
@@ -554,6 +554,7 @@ def person_context(here, who):
                         weapon=bool(w.weapon(who)))
     p = w.s["people"][who]
     x.babies = bool(LF.infants_of(w, who)) and p.get("sex") == "f"
+    x.with_child = LF.showing(w, who)                                         # a pregnancy that shows (life's)
     x.led = next((n for _, n, _ in HG.leading(w, who)), None)              # the beasts one leads first (D2-136)
     x.arrived = p.get("arrived") == here.day
     x.weather = EV.weather_here(here)
