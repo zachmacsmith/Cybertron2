@@ -376,7 +376,7 @@ def probe_making(w) -> list:
                 w2.apply("create", nid, dst=hands, item=g, qty=float(n) * 2.0, why="probe")
             fits = (t.get("at") or {}).get("fittings") or []
             if fits:
-                home = next((b for b in w2.homes(who) if w2.s["buildings"][b]["node"] == nid), None)
+                home = next((b for b in w2.homes(who) if BL.node_of(w2, b) == nid), None)
                 if home is None:
                     continue
                 fs = dict(w2.s["buildings"][home].get("fittings") or {})
