@@ -9,7 +9,7 @@ updated: "2026-12-10"
 
 *queued · arch · touched 10 Dec (today)*
 
-> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]]: item 2 at 3 ([[QA-102 The two-way core files|QA-102]]); 3a-3d done ([[QA-104 The wide interfaces narrowed and the tools' projection entries|QA-104]]); item 4 done for farming and the woods, capacity outputs byte-identical ([[QA-104 The wide interfaces narrowed and the tools' projection entries|QA-104]]); item 5: 5c test, 5b repoints, 5a feature tests folders, 5d tests' underscore uses 0 for all but the wild, R5 26 names out ([[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]]); the wild's tests on a lane (claude/arch-wild-tests, its own worktree), merge when it reports; item 6 done (ceilings.toml per feature, [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]]); report 12:10, next by 16:10 UTC
+> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]] at 14:30 (report in end_of_day_9dec.md): items 2 (3 left, listed), 3, 5a, 5c, 5d, 6 done; item 1 at 92 reads ([[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]] (11)); 5b at 31 ([[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]] (10)); item 4 three features. Next: hygiene, then item 1's core reads if Zach decides where a building's place lives
 
 ## What it is
 Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).

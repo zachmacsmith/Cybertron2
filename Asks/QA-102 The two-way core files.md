@@ -29,7 +29,3 @@ default taken ([[DA-25 The second locality queue amends DA-24|DA-25]] item 2, 10
 
 ## Linked
 - parent: [[WA-21 The locality queue|The locality queue (WA-21)]]
-
-
-## Mentioned by
-- [[WA-21 The locality queue|The locality queue (WA-21)]]

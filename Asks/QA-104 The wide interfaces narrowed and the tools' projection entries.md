@@ -28,4 +28,4 @@ updated: "2026-12-10"
 
 
 ## Mentioned by
-- [[WA-21 The locality queue|The locality queue (WA-21)]]
+- [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|Tests behind the interfaces and each feature's ceilings in its folder (QA-105)]]
