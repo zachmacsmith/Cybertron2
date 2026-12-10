@@ -21,6 +21,8 @@ LAZY = {
     "features": "ecology", "kinds_off": "switches", "runs_off": "switches",
     # the wild's areas built from generated land, and the willow's table
     "build_areas": "areas:build", "WILLOW": "willow",
+    # its projection for the tools (DA-25 item 4): the first day a run of fish opens
+    "first_run": "projection",
     # the manifest's references (package.py), by the module that holds them
     # its acts, yields and work points
     "check": "acts", "den": "acts", "extra": "acts", "forage": "acts", "gap_here": "acts", "guard": "acts", "lead": "acts",
