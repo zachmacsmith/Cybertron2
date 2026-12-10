@@ -343,3 +343,29 @@ as features; they become small interfaces. Society, minds, the day and the body 
 - Imports inside functions 298 -> 285.
 - The largest cycle 47 -> 48: the weather's interface joins it through climate's import of world.merge.
 - The wild's import statements 106 -> 108: one statement split in two. The modules the wild imports fall 33 -> 32.
+- Hashes identical.
+
+**Stores: features/stores, one interface.**
+- `engine/stores.py` moved to `features/stores/stores.py` behind `api.py`; nothing stored, so no reads to count.
+- After: core 5, features 4, outside 0, names 22, past interface 1 (founders.py, frozen by OA-14, keeps a path to the module and
+  uses `_cap` twice; the interface names it `space_cap`; PRIVATE ceiling `cybertron2: {"stores": 2}`).
+- The largest cycle 48 -> 49.
+- Hashes identical.
+
+**Roads: features/roads (lane 5, merged 10 Dec).**
+
+| measure | before (engine/roads.py) | after (features/roads) |
+|---|---|---|
+| names used from outside | 15 | 18 (`folk`, `age_words`, `since` made public) |
+| past interface | 6 | 0 |
+| reads of road records outside the folder | 41 | 33 |
+| writes outside the folder | 4 | 0 |
+
+- Rules A, C (44 world files, 321 roads checked at seeding), E.1 and E.3 met.
+- E.4: marsh tracks read "sunk deep in the mud" (511519302 on the lane), touching only the folder.
+- E.2 not met: 33 reads remain (herding 10, layout 6, perceive 5, capacity 4, landgen 3, here 2, climate 2, environment 1); B
+  partial: night's ox-leading and departure steps, the day's waves loop and the prompt's road words stay outside (LA-22).
+- The lane's defaults are QA-96.
+- On the merge: the largest cycle 49 -> 52 (roads' api, signs and seed join it); imports inside functions 285 -> 276; the core's
+  package reads 42 -> 41; the weather's feature importers 10 -> 12 (roads' modules count as features now).
+- Hashes identical on each lane commit and on the merge.
