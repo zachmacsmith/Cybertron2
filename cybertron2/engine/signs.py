@@ -554,7 +554,7 @@ def person_context(here, who):
                         weapon=bool(w.weapon(who)))
     p = w.s["people"][who]
     x.babies = bool(LF.infants_of(w, who)) and p.get("sex") == "f"
-    x.with_child = LF.showing(w, who)                                         # a pregnancy that shows (life's)
+    x.with_child = LF.status(here, who)["with_child"]                         # a pregnancy that shows (life's status)
     x.led = next((n for _, n, _ in HG.leading(w, who)), None)              # the beasts one leads first (D2-136)
     x.arrived = p.get("arrived") == here.day
     x.weather = EV.weather_here(here)
