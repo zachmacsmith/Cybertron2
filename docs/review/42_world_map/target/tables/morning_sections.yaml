@@ -1,0 +1,58 @@
+table: morning_sections
+owner: prompt
+what: "A section, or a line within a section, of a message a person is sent: mostly the morning message's 'here, as you see it' and 'you', but every message kind is assembled the same way. Each row is given by the feature whose state it tells, with the query that makes its lines for a reader."
+row:
+  id:       {type: text, required: true}
+  by:       {type: "a feature", required: true}
+  message:  {type: "morning | talk | meeting | night call | evening | lighten | memory | road opening", required: true}
+  part:     {type: "a section heading, or the section a line goes under (now, yesterday, since last evening, this morning, here, you, offers, agreements, as last seen, notes)", required: true}
+  lines:    {type: "a query of the feature, taking the reader", required: true, what: "the lines as this reader knows or sees them; a feature tells its own state and reads the mind only if it is a mind feature"}
+  shows:    {type: "always | whole at the opening, then only what changed | at the opening only", required: true}
+  subject:  {type: "per parcel | per building | per herd | once", required: false, what: "for 'here' lines: one line per thing at the place, so the prompt can put several features' words about one parcel or building on one line"}
+  pass:     {type: bool, required: false, what: "a reading pass over the finished text instead of a section: memory's names beside tags"}
+  after:    {type: "list of ids", required: false}
+attached: []
+contributors: [memory, day, weather, land, structures, roads, farming, herding, claims, households, body, goods, gear, life, fire, processing, book, exchange, agreements, talk, reactions, senses, knowledge, prompt]
+replaces: ["view.py's sections written in one function", "prompt.py's place, beast, house, family, thing, kin and map lines", "the talk, meeting, night-call, lighten and memory prompts as functions", "tags.render"]
+order: "by `after`, derived and pinned; today's order of the morning is kept as the first declared order"
+rows:      # the morning message as it is today, part by part
+  memory_text:    {by: memory,     part: "(opening)", shows: at the opening only, note: "the memory, the kept lines (lore among them), the days of the stretch"}
+  now:            {by: day,        part: now, shows: always, note: "the date and season"}
+  weather_now:    {by: weather,    part: now, shows: always}
+  yesterday:      {by: memory,     part: yesterday, shows: always}
+  since_evening:  {by: memory,     part: since last evening, shows: always, note: "what senses delivered in the evening and the night"}
+  this_morning:   {by: memory,     part: this morning, shows: always, note: "what senses delivered at dawn"}
+  written:        {by: structures, part: here, shows: always, note: "lines written on buildings one has read"}
+  present:        {by: households, part: here, shows: always, note: "who is here, each as the reader knows them (kin words)"}
+  arrival:        {by: roads,      part: here, shows: always, note: "arrived this morning; on the way; what one sees first"}
+  ground:         {by: land,       part: here, subject: per parcel, shows: "whole at the opening, then only what changed", note: "the cover, the lie, what such ground allows"}
+  field:          {by: farming,    part: here, subject: per parcel, shows: "whole at the opening, then only what changed"}
+  holders:        {by: claims,     part: here, subject: per parcel, shows: "whole at the opening, then only what changed", note: "whose it is, as known"}
+  buildings:      {by: structures, part: here, subject: per building, shows: "whole at the opening, then only what changed", note: "what it is, how sound, its door; a fence or gate on a parcel's line"}
+  last_seen_here: {by: memory,     part: here, subject: per parcel, shows: "whole at the opening, then only what changed", note: "what one last saw of each part, dated; the land as remembered"}
+  ways:           {by: roads,      part: here, shows: "whole at the opening, then only what changed", note: "roads from here, days, landmarks known"}
+  lying_about:    {by: memory,     part: here, shows: "whole at the opening, then only what changed", note: "things one knows of here"}
+  body_state:     {by: body,       part: you, shows: always, note: "fed, hurt, tired; last night's meal as the body had it"}
+  carrying:       {by: goods,      part: you, shows: always, note: "what is in one's hands, with the load one can travel with"}
+  gear_state:     {by: gear,       part: you, shows: always}
+  age:            {by: life,       part: you, shows: always}
+  rested:         {by: memory,     part: you, shows: always, note: "units left yesterday, from the day's digest"}
+  family:         {by: households, part: you, shows: "whole at the opening, then only what changed", note: "children and who cares for them (life gives the ages)"}
+  beasts:         {by: herding,    part: you, shows: at the opening only}
+  store:          {by: goods,      part: you, subject: per building, shows: "whole at the opening, then only what changed", note: "what the house's store holds, in nights of food"}
+  hearth:         {by: fire,       part: you, subject: per building, shows: "whole at the opening, then only what changed", note: "the fire and the fuel in reach against what a night wants"}
+  lots:           {by: processing, part: you, subject: per building, shows: "whole at the opening, then only what changed"}
+  book_today:     {by: book,       part: you, shows: always, note: "what waits today by the book; what gave nothing yesterday; the rules at the opening"}
+  offers:         {by: exchange,   part: offers, shows: always}
+  agreements:     {by: agreements, part: agreements, shows: always}
+  elsewhere:      {by: memory,     part: as last seen, shows: at the opening only}
+  notes:          {by: memory,     part: notes, shows: always}
+  closing:        {by: prompt,     part: "(end)", shows: always}
+  names_pass:     {by: memory,     part: "(pass)", pass: true, shows: always, note: "the names this reader knows shown beside the tags"}
+other_messages:
+  talk:        {by: talk, note: "a round of talk before work; a round of a meeting"}
+  night_call:  {by: reactions, note: "what one is woken by, what one holds, who is with one, the choices from the kind's row"}
+  evening:     {by: talk, note: "the hearth: what was done, who is under the roof, the two evening lines (why; what you set stands)"}
+  lighten:     {by: roads, note: "too heavy to travel: what to leave"}
+  memory:      {by: memory, note: "the end-of-stretch request"}
+  road_opening: {by: roads}

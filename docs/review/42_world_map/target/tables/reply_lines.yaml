@@ -1,0 +1,27 @@
+table: reply_lines
+owner: prompt
+what: "One key of a reply: how it is told to the person, its JSON shape, and which feature reads it. The told format and the schema are both made from these rows, so they cannot differ. One format (R24)."
+row:
+  key:    {type: text, required: true, what: "the reply's key or keys"}
+  by:     {type: "a feature", required: true, what: "who reads the key; no line when it is not loaded"}
+  words:  {type: text, required: true}
+  shape:  {type: "a JSON shape", required: true}
+  when:   {type: "a parameter or a shown_to name", required: false}
+  phase:  {type: "morning | evening | night call | memory", required: true}
+attached: []
+contributors: [prompt, acts, book, body, talk, knowledge, exchange, senses, memory]
+replaces: ["core.py reply_text", "prompt.py SCHEMA and schema_for", "prompt.py REPLY_LINES (retired, R24)"]
+order: "as listed below; declared with `after`"
+rows:
+  why:       {by: prompt,    words: "what you mean to do, and why"}
+  actions:   {by: acts,      words: "the day's acts in order ... what goes past your units is not done; for: on whose behalf", note: "the argument names of an act come from acts' verb rows; the example is the reader's own first craft"}
+  fallback:  {by: book,      words: "acts for units your plan leaves, every day until you change it"}
+  overwork:  {by: body,      words: "units to push on past your day's", when: "the overwork parameter is above 0"}
+  tell_say:  {by: talk,      words: "tell: to one person here, only they hear it; say: aloud, a unit each"}
+  explain:   {by: knowledge, words: "what you know of a craft, to someone here"}
+  offers:    {by: exchange,  words: "to a person or anyone: give, get"}
+  attend:    {by: senses,    words: "what or whom you look at closely (free)"}
+  look_up:   {by: knowledge, words: "a craft's card as you know it"}
+  rules:     {by: book,      words: "standing rules to set, change or drop"}
+  notes:     {by: memory,    words: "note, pin, open, forget: your notes"}
+  memory:    {by: memory,    words: "memory, keep, drop: only when asked for"}

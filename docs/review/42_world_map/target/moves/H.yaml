@@ -1,0 +1,209 @@
+fields: {}
+day_keys:
+  worked:          {to: ["scratch:acts", "event:acted"], note: "acts' day scratch `sites`; everyone else learns where a person acted from the event `acted` (senses for who was where, land for the day's route), never from the scratch"}
+  skipped_morning: {to: "scratch:play", note: "who was not asked this morning is the asker's bookkeeping; play owns asking"}
+top_level:
+  acts:         {to: ["event:acted", record.acts_done], note: "the action record is not kept in the state: an act done is a typed event, in run.events for the day and in the journal for ever; agreements and the book tally what they need by listening"}
+  day:          {to: run.day, note: "moved only by kernel.advance_day"}
+  events:       {to: run.events, note: "typed, no text; emptied by kernel.advance_day"}
+  fuse_calls:   {to: "scratch:reactions", note: "one call a person a night is reactions' own count (R19); a count across nights, if still wanted, is reactions' state"}
+  left:         {to: "mark:goods_left", note: "goods put into another household's store are a one-day mark at the building, left by goods on `goods_moved`; senses shows it to the household next morning (P7)"}
+  life:         {to: retire, note: "R24: the top-level life log; births and deaths are events in the journal"}
+  log:          {to: [derived, record.nights], note: "each feature keeps last night in its own night scratch until the next nightfall; the run of nights is a view record assembles from the checkpoints"}
+  seq:          {to: run.next_id, note: "one counter, one writer (kernel.make and kernel.announce)"}
+  tag_seq:      {to: run.next_id, note: "tags come from the same service"}
+  today:        {to: kernel.reset_scratch, note: "no shared record: each key is its feature's scratch (P8); the kernel only makes them blank"}
+  world_schema: {to: run.schema, note: "generated from the type declarations"}
+verbs:
+  gather: {to: acts, note: "generic; done by a yield craft (tables/yield_crafts) through its yield kind"}
+  work:   {to: acts, note: "generic; as gather. Its faces write, erase and rest leave it: write and erase are structures' verbs"}
+  make:   {to: acts, note: "generic; done by a recipe (tables/recipes), run by the recipe's owner"}
+  set:    {to: acts, note: "generic; faces from structures (door), fishing (gap, gear in water), game (gear on land)"}
+  tend:   {to: acts, note: "generic; faces from fishing and game (set gear), fire (a smoke fire or hearth kept)"}
+  rest:   {to: acts, note: "a row with no face and no effect"}
+modules:
+  cybertron2/engine/__init__.py: [{to: kernel, part: "the package line", lines: 1}]
+  cybertron2/engine/__main__.py: [{to: play, part: "the program's entry", lines: 11}]
+  cybertron2/engine/acting.py:
+    - {to: acts, part: "reading a quantity and names; needing a craft; taking an act's inputs all or nothing; the note for what is short", lines: 70}
+    - {to: access, part: "whom an act is for and whose store it draws on and fills (party_of, source): the `means` question with `for`", lines: 25}
+    - {to: goods, part: "noting who drew what from which store", lines: 10}
+    - {to: structures, part: "units and the act of building work; being at work on a building; words for what a thing is built of", lines: 40}
+    - {to: body, part: "food said as meals", lines: 7}
+  cybertron2/engine/amounts.py: [{to: kernel, part: "how amounts, counts and lists are written", lines: 37}]
+  cybertron2/engine/api.py: [{to: play, part: "a person playing: pending requests, answering, status, the page and the terminal", lines: 188}]
+  cybertron2/engine/branch.py:
+    - {to: record, part: "rewind, fork, replicates, continue, lineage, cutting a journal", lines: 135}
+    - {to: play, part: "after a commit: the fork's change of cast (play.recast) and the script of operations due (play.run_script)", lines: 35}
+    - {to: kernel, part: "setting the salt", lines: 8}
+  cybertron2/engine/chronicle.py: [{to: record, part: "the chronicle page, read from the journal and not from line files", lines: 149}]
+  cybertron2/engine/clocks.py:
+    - {to: kernel, part: "the six clocks and the conversion of a rate; days in a year, days of a life, the capital factor as calendar settings", lines: 75}
+    - {to: acts, part: "the units and batch of a made piece from its hours, for the make verb's cost", lines: 40}
+    - {to: retire, part: "the central list of rates by path (each row type and parameter declares its clock)", lines: 32}
+  cybertron2/engine/data.py:
+    - {to: kernel, part: "merging and joining contributed rows in a declared order; the seasons; the capital clock's settings", lines: 70}
+    - {to: goods, part: "items, how long goods keep, what goes off, the decay classes folded into one keeping rule; store spaces and containers", lines: 215}
+    - {to: land, part: "covers, stock kinds and their renewal", lines: 50}
+    - {to: structures, part: "fittings, rooms, blueprints, monuments, finishes, a weir's and a mill's parts as buildables", lines: 150}
+    - {to: "table:yield_crafts", part: "the crafts whose row has a yield, each to its feature (land, woods, farming, herding, game, fishing, foraging, life)", lines: 120}
+    - {to: "table:recipes", part: "the crafts that turn goods into goods, each to its feature (processing, gear, goods)", lines: 110}
+    - {to: "table:act_options", part: "the rows that modify another act", lines: 20}
+    - {to: "table:buildables", part: "build crafts made from blueprints", lines: 10}
+    - {to: knowledge, part: "levels, the untaught try, skill by practice, what is known somewhere", lines: 25}
+    - {to: "table:params", part: "the PHYSICS block, each group to its feature (tables/params.yaml from_physics)", lines: 100}
+    - {to: roads, part: "the travel verb's arguments and the carry words", lines: 45}
+    - {to: acts, part: "the words for oneself and one's own house in a reply", lines: 10}
+    - {to: land, part: "the layout numbers for a place's parcels", lines: 10}
+    - {to: retire, part: "the pack plumbing and second joins of tables after the fact", lines: 24}
+  cybertron2/engine/day.py:
+    - {to: day, part: "the phases and running one", lines: 60}
+    - {to: play, part: "one model call with its journal record, parallel calls, the failure tally, the week's stop, the bot's plan", lines: 190}
+    - {to: play, part: "the asking in each phase and what a phase carries across a resume (the Day and Run records)", lines: 330}
+    - {to: talk, part: "speech, messages, explanations, mentions of places and crafts; the morning meeting and its waves", lines: 180}
+    - {to: acts, part: "the turn loop of the work phase: order, units, one act each, spare units to fillers", lines: 100}
+    - {to: reactions, part: "the night's calls and a road meeting's waves", lines: 40}
+    - {to: roads, part: "arrivals at dawn and nightfall, morning departures", lines: 45}
+    - {to: prompt, part: "assembling a person's night lines and the memory request's text from features' rows", lines: 30}
+    - {to: body, part: "the words of a person's night (slept, ate, the cold) as body's morning rows", lines: 40}
+    - {to: memory, part: "who writes memory and when", lines: 30}
+    - {to: record, part: "writing the day's line files", lines: 40}
+    - {to: senses, part: "the evening's and the night's noticing calls", lines: 20}
+    - {to: exchange, part: "offers made in talk and at a meeting", lines: 15}
+    - {to: life, part: "the scripted death, growing up", lines: 10}
+    - {to: retire, part: "the tuple of events with minutes, the list of carried names, the blank day record", lines: 59}
+  cybertron2/engine/errors.py: [{to: kernel, part: "the scope fault and the refusal", lines: 9}]
+  cybertron2/engine/features/__init__.py: [{to: kernel, part: "the package line", lines: 3}]
+  cybertron2/engine/journal.py: [{to: kernel, part: "the journal, checkpoints, differences; it freezes the registry's assembled tables and imports none by name", lines: 350}]
+  cybertron2/engine/modifiers.py: [{to: acts, part: "act options: which apply, resolving them on an act, their units and lines", lines: 85}, {to: knowledge, part: "practising an option", lines: 14}]
+  cybertron2/engine/night.py:
+    - {to: day, part: "the three night phases run at once for tests", lines: 20}
+    - {to: body, part: "the shelter state, the night's need, eating and its effect, the cold's fall, starvation's count, sleeping gear, the meal's words", lines: 300}
+    - {to: households, part: "the meal's allocation: order, shares when short, which stores, a child's carers", lines: 70}
+    - {to: access, part: "the default for where one sleeps and what one may eat from", lines: 40}
+    - {to: fire, part: "fires in buildings and in the open: fuel, warmth, the weather on an open fire, going out", lines: 90}
+    - {to: goods, part: "the one keeping rule over every holder; goods gone off as a mark", lines: 90}
+    - {to: life, part: "the night of remains; death by hunger", lines: 45}
+    - {to: land, part: "stocks come back", lines: 22}
+    - {to: roads, part: "departures at nightfall", lines: 30}
+    - {to: exchange, part: "offers lapse", lines: 12}
+    - {to: retire, part: "the night's context object, the tuple of parts, the one-line callers of other features' nights, the assembled record and the log", lines: 111}
+  cybertron2/engine/outcomes.py: [{to: kernel, part: "outcome distributions", lines: 119}]
+  cybertron2/engine/packages.py:
+    - {to: kernel, part: "the registry: reading features' declarations without importing them, the checks at load, the derived order", lines: 250}
+    - {to: retire, part: "the hook points (now events, listeners, forms and yield kinds), the keyed records, the fixed list of installed packages", lines: 99}
+  cybertron2/engine/packs.py: [{to: kernel, part: "which features a world loads (run.loaded)", lines: 20}, {to: retire, part: "pack marks on rows and the default-on list", lines: 37}]
+  cybertron2/engine/rows/__init__.py: [{to: kernel, part: "the package line", lines: 1}]
+  cybertron2/engine/run.py:
+    - {to: play, part: "start, resume, replay, the loop, stops, the settings line, the entry's arguments", lines: 330}
+    - {to: record, part: "the line files and state file, as exports", lines: 40}
+    - {to: world_build, part: "the start checks handed in (gate, capacity baseline)", lines: 30}
+    - {to: retire, part: "repairing a restored state for waters and gear", lines: 11}
+  cybertron2/engine/scheduler.py: [{to: retire, part: "the queue of timed events; the day is a derived list of steps", lines: 50}]
+  cybertron2/engine/schema.py: [{to: kernel, part: "version, fingerprint and the unknown-field check, over a shape generated from type declarations", lines: 40}, {to: retire, part: "the hand-kept lists of keys and fields", lines: 31}]
+  cybertron2/engine/shapes.py:
+    - {to: acts, part: "the shapes; reading a reply's act into a verb, a face or a craft; crafts by shape; an example; a reply's fields", lines: 330}
+    - {to: "table:verb_faces", part: "the face words under each shape, each to its feature", lines: 40}
+    - {to: structures, part: "words for a door's setting", lines: 12}
+    - {to: book, part: "rule words", lines: 14}
+    - {to: knowledge, part: "a lesson read from an act; the order of levels", lines: 30}
+    - {to: fishing, part: "gear named in a set act", lines: 10}
+    - {to: retire, part: "the old verb words still read, and the second way a reply could be written", lines: 85}
+  cybertron2/engine/state.py:
+    - {to: kernel, part: "the state, apply, the cause, events, draws, the calendar, where a thing is, who is at a place, saving", lines: 150}
+    - {to: claims, part: "the claim record's maker, claims on a thing, rights, who may grant, holders, the five rights", lines: 62}
+    - {to: households, part: "household of a person, living members, the head, the eldest, homes and dwellings", lines: 32}
+    - {to: goods, part: "goods of a holder, hands, what one can carry, weight in hand, the best tool, the weapon", lines: 38}
+    - {to: access, part: "the defaults of may and means: getting in at a door, the holders one may take from", lines: 22}
+    - {to: body, part: "the day's units and the multiplier hunger puts on a yield", lines: 22}
+    - {to: roads, part: "who is with someone on the road", lines: 8}
+    - {to: talk, part: "each person's message limit, as a kernel draw", lines: 6}
+  cybertron2/engine/variants.py: [{to: world_build, part: "a file cut to one place, by each section's declared rule", lines: 45}, {to: retire, part: "the bare-roads arm (R24)", lines: 23}]
+  cybertron2/engine/verbs.py:
+    - {to: acts, part: "dispatch, the craft worker (site, can it be done, the work record, closing the act), the recipe worker's frame, load checks", lines: 400}
+    - {to: "table:verbs", part: "the verb table and the interface of every verb, each row to its feature with its function", lines: 235}
+    - {to: goods, part: "move between hands and stores, take, where output goes, the full-store note, putting down and hiding at a spot", lines: 305}
+    - {to: processing, part: "loading a lot, salting, taking a lot down, finding the racks named", lines: 140}
+    - {to: fire, part: "keeping a smoke fire; a fire in the open", lines: 20}
+    - {to: life, part: "the dead: a grave over days, a cairn, burning a carcass; trying for a child; care", lines: 170}
+    - {to: households, part: "join, admit, leave, found, an heir or a head, the children's order, partner and part", lines: 95}
+    - {to: talk, part: "calling and coming to a meeting", lines: 25}
+    - {to: claims, part: "claim with disputes, host, grant, revoke; the words for using what others hold", lines: 100}
+    - {to: exchange, part: "give to a person or a household; accept and withdraw", lines: 85}
+    - {to: agreements, part: "release", lines: 5}
+    - {to: land, part: "clearing ground; the plain draws on a stock", lines: 85}
+    - {to: farming, part: "its yield kinds' adapter; whose strip; turning cleared ground into a field", lines: 60}
+    - {to: herding, part: "its yield kinds, drive, guarding a herd, a pack ox on a journey", lines: 25}
+    - {to: fishing, part: "set gear laid, lifted and checked; the gap", lines: 45}
+    - {to: game, part: "the hunt's chance; a watch over a place against beasts", lines: 40}
+    - {to: structures, part: "a door set, a fitting mended, fittings worn by work, build, write and erase", lines: 41}
+    - {to: gear, part: "mending gear, a line's or rod's wear", lines: 25}
+    - {to: roads, part: "travel: the way named, the load, morning or nightfall, choices for the road", lines: 60}
+    - {to: knowledge, part: "teach, learn, watch a person, a name given to a tag", lines: 45}
+    - {to: conflict, part: "attack and raid declared, guard, theft (which leaves take: conflict hears goods_moved and asks claims)", lines: 65}
+    - {to: body, part: "choosing where to sleep", lines: 16}
+    - {to: book, part: "rule", lines: 5}
+    - {to: retire, part: "the second cost pass and the aliases for retired words", lines: 161}
+  cybertron2/engine/views.py:
+    - {to: record, part: "views of the journal: steps, state, beliefs, context, requests, events, changes, calls", lines: 140}
+    - {to: retire, part: "the layout of places and one frame a day leave the engine for c2viz, which draws from record.state_at", lines: 91}
+  cybertron2/engine/work.py: [{to: acts, part: "the work record a yield kind is handed", lines: 57}]
+  cybertron2/engine/world.py:
+    - {to: world_build, part: "reading a world file with its base; the build; the derived seed order", lines: 90}
+    - {to: life, part: "death and birth as life's operations on the body alone; kin, starting knowledge and the mother's places are written by listeners in households, memory and knowledge", lines: 80}
+    - {to: households, part: "admit, leave, found, office; seeding households and heads", lines: 85}
+    - {to: claims, part: "claim, end a claim; seeded claims and a house claimed by its household", lines: 70}
+    - {to: exchange, part: "offer, close an offer", lines: 14}
+    - {to: agreements, part: "agree, a leg, close; seeded debts", lines: 22}
+    - {to: land, part: "a file's parcel made into a parcel and its stocks", lines: 50}
+    - {to: marks, part: "traces on a road become marks", lines: 8}
+    - {to: knowledge, part: "learn; seeding what each knows", lines: 18}
+    - {to: goods, part: "seeding things lying at a spot and stores", lines: 28}
+    - {to: structures, part: "raising a building; seeding buildings", lines: 14}
+    - {to: roads, part: "seeding roads", lines: 6}
+    - {to: herding, part: "seeding herds", lines: 6}
+    - {to: waters, part: "seeding water bodies", lines: 6}
+    - {to: farming, part: "seeding fields", lines: 12}
+    - {to: book, part: "seeding the book", lines: 6}
+    - {to: retire, part: "set, set_thing, set_wild; the hand-built table of primitives; renamed crafts; moving plots between holders (a strip is a parcel, R3); the header's layout of the state", lines: 124}
+  cybertron2/engine/yields.py: [{to: land, part: "the plain kinds' distributions: a share of a stock, a fixed amount, a thinning pool", lines: 28}, {to: game, part: "a hunt's chance", lines: 10}]
+tables:
+  "cybertron2/engine/acting.py:STRUCTURE_WORDS": {to: "row:built_of", note: "words a reply may use for what a building is built of; structures' column on its own rows"}
+  "cybertron2/engine/amounts.py:NUM":            {to: kernel, note: "number words, with the kernel's plain helpers"}
+  "cybertron2/engine/clocks.py:RATES":           {to: retire, note: "the clock is a column of the parameter or row that holds the rate (tables/params.yaml)"}
+  "cybertron2/engine/data.py:PHYSICS":           {to: ["param:body", "param:life", "param:fire", "param:structures", "param:goods", "param:land", "param:game", "param:conflict", "param:knowledge", "param:memory", "param:senses", "param:talk", "param:farming", "param:herding", "param:processing"], how: split, note: "each of the 40 groups to its feature: tables/params.yaml from_physics. labour splits three ways (body, knowledge, structures); wear, beds and smokehouse split; fuel is retired"}
+  "cybertron2/engine/data.py:SEASONS":           {to: run.calendar, note: "the calendar's four seasons, the kernel's"}
+  "cybertron2/engine/day.py:CARRY":              {to: retire, note: "what a phase carries is play's conversation record and features' scratch"}
+  "cybertron2/engine/day.py:DAY":                {to: "table:steps", note: "phases are day's; every other row is a feature's step (target/day.yaml)"}
+  "cybertron2/engine/day.py:LIGHTEN":            {to: "param:roads", note: "which acts are allowed when asked what to leave is roads' to say"}
+  "cybertron2/engine/journal.py:EVENT_COLS":     {to: kernel, note: "generated from tables/events' typed payloads"}
+  "cybertron2/engine/journal.py:TABLES":         {to: kernel, note: "the journal's own tables"}
+  "cybertron2/engine/night.py:CORE":             {to: "table:steps", note: "each part is a step of its feature in the night phase"}
+  "cybertron2/engine/night.py:HUNGER_WHY":       {to: body, note: "body's words for a short meal, on its morning rows"}
+  "cybertron2/engine/night.py:STAGE_ORDER":      {to: "row:life_stages", note: "the order of stages is the order of life's rows; households reads it for who is bedded first"}
+  "cybertron2/engine/packages.py:HOOKS":         {to: ["table:events", "table:listeners", "table:forms", "table:yield_kinds", "table:act_fillers"], how: split, note: "work.*: yield kinds' ready and yields; day.*: steps and fillers; signs.*: sign rows; building.*, goods.*, person.*, parcel.*: events with listeners; goods.wear, place.spate, place.rats: forms and facts"}
+  "cybertron2/engine/packages.py:INSTALLED":     {to: run.loaded, note: "a world file names its features; there is no fixed list"}
+  "cybertron2/engine/packages.py:REGISTRIES":    {to: kernel, note: "the registry's row types are the tables of this folder"}
+  "cybertron2/engine/schema.py:FIELDS":          {to: derived, note: "generated from type declarations"}
+  "cybertron2/engine/schema.py:FINGERPRINTS":    {to: run.schema, note: "one fingerprint, of the generated shape"}
+  "cybertron2/engine/schema.py:TODAY":           {to: derived, note: "features' declared scratch"}
+  "cybertron2/engine/schema.py:TOP":             {to: derived, note: "the types"}
+  "cybertron2/engine/shapes.py:BOOK_KINDS":      {to: "row:rule_kinds", note: "the book's words"}
+  "cybertron2/engine/shapes.py:CRAFT_KEYS":      {to: acts, note: "the reply reader's"}
+  "cybertron2/engine/shapes.py:DOOR_TO":         {to: structures, note: "words on structures' door face of `set`"}
+  "cybertron2/engine/shapes.py:KEEP":            {to: retire, note: "R20, R24: old verb words"}
+  "cybertron2/engine/shapes.py:LEVEL_ORDER":     {to: knowledge, note: "the order of levels"}
+  "cybertron2/engine/shapes.py:PEOPLE_KEYS":     {to: acts, note: "the reply reader's; in time the typed arguments say which keys name a person"}
+  "cybertron2/engine/shapes.py:SHAPES":          {to: "table:shapes", note: "names and lines only; the faces under each are derived from verb and face rows"}
+  "cybertron2/engine/state.py:ALL_RIGHTS":       {to: claims, note: "claims' vocabulary; the world speaks access' four uses"}
+  "cybertron2/engine/verbs.py:ALIASES":          {to: "table:verb_faces", note: "leave, put, drop, hide are words on goods' faces of `give`"}
+  "cybertron2/engine/verbs.py:CONTAINER_WORDS":  {to: processing, note: "words for one's own smoke fire and racks"}
+  "cybertron2/engine/verbs.py:CORE_YIELDS":      {to: "table:yield_kinds", note: "each kind registered by its feature"}
+  "cybertron2/engine/verbs.py:EVERYONE":         {to: "table:verbs", note: "the column `shown`"}
+  "cybertron2/engine/verbs.py:FM_KINDS":         {to: "table:yield_kinds", note: "farming registers its own; fence and gate go to structures (R4)"}
+  "cybertron2/engine/verbs.py:HANDLERS":         {to: "table:verbs", note: "the column `act`"}
+  "cybertron2/engine/verbs.py:RACK_WORDS":       {to: processing, note: "words for one's own drying rack"}
+  "cybertron2/engine/verbs.py:VERB":             {to: ["table:verbs", "table:verb_faces"], how: split, note: "each row to its feature"}
+  "cybertron2/engine/world.py:PRIMITIVES":       {to: "table:operations", note: "each registered by its feature, with a scope on every row"}
+  "cybertron2/engine/world.py:SEED_STEPS":       {to: "table:seed_steps", note: "each registered by its feature with `after`"}
+  "cybertron2/engine/yields.py:KINDS":           {to: "table:yield_kinds", note: "stock, fixed and pool are land's; chance is game's"}

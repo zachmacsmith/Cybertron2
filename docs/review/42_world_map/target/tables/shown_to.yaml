@@ -1,0 +1,22 @@
+table: shown_to
+owner: prompt
+what: "A named condition on a person that a verb's face cites to say who is shown it (grown; a head; one with set gear standing). Display only: whether an act may be done is its handler's. Each name is registered by the feature that can answer it."
+row:
+  name: {type: text, required: true}
+  by:   {type: "a feature", required: true}
+  test: {type: "a query of the feature, taking the person at their place", required: true}
+attached: []
+contributors: [life, households, roads, herding, game, fishing, prompt]
+replaces: ["shown_to (iface.py WHO)", "the registry slot `who`"]
+order: "none; every name a face cites must be registered, checked at load"
+rows:
+  grown:       {by: life, test: "an adult or an elder"}
+  "not youth": {by: life, test: "not a youth or a child"}
+  children:    {by: life, test: "has children living"}
+  head:        {by: households, test: "heads a household"}
+  household:   {by: households, test: "belongs to one"}
+  roads:       {by: roads, test: "a road leaves this place"}
+  herds:       {by: herding, test: "there are herds here"}
+  sets:        {by: game, test: "has snares standing; fishing registers the same name for traps and nets, and either answering yes shows the face"}
+  gap:         {by: fishing, test: "keeps a weir's gap"}
+  never:       {by: prompt, test: "nobody: a face kept out of the list"}

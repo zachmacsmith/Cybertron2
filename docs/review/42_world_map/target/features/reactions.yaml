@@ -1,0 +1,38 @@
+feature: reactions
+role: caller
+what: "something is happening tonight (or to a party on the road), and those who detect it in time may answer before it is over: the registry of kinds of such happening, who may detect each through the sight and sound webs, one call a person a night, how many acts the time allows, and handing each answer to the kind's owner. The fuse made general (R19)"
+size: {lines: 170, note: "fuse.py less the raid kind (about 135: the three registries, gather, plan, one call a night, record, answer), prompt.py's night-call message less the words of each choice (15), and the kinds' rows as data where they were code in three dictionaries (20)"}
+records: {}
+scratch_day: {}
+scratch_night:
+  happenings: {what: "tonight's happenings in the order of their start (ties by a keyed draw), each with its kind, spot, and who detected it (was the day record's fuse)"}
+  calls:      {what: "who is called tonight, with the happenings each detected, the lines of what they sensed, how many acts there is time for, and who is with them (was the top-level fuse_calls: a person is called at most once a night)"}
+operations:
+  plan:    {"on": place, changes: [reactions.scratch_night.happenings, reactions.scratch_night.calls], what: "ask each registered kind's source query for tonight's happenings; for each, ask its roles query who might detect it and as what, and roll each through senses' one rule with the role's plainness and sense from the kind's row; give each detector the likeliest line of the kind's sign bundle; one call a person, the acts the longest happening allows"}
+  answer:  {"on": person, changes: [reactions.scratch_night.calls], what: "do what a woken person chose, up to their acts: a choice of the kind goes to the operation its row names (the owner's); a verb the row also allows goes through acts as by day; anything else is refused with what can be done now"}
+  let_run: {"on": place, changes: [], what: "a happening nobody detected, or nobody answered, takes its course: nothing is done here; its owner's own night step settles it"}
+queries:
+  tonight:   {of: place, gives: "tonight's happenings and who was woken by each, for the day's log", askers: [play, record, prompt]}
+  call_for:  {of: person, gives: "the call put to one person: what they sensed, how many acts, the choices with each choice's words from its row, who is with them", askers: [prompt, play]}
+reads: [reactions.scratch_night.happenings, reactions.scratch_night.calls, senses.chance, senses.roll, webs.reaches, body.slept_at, body.at]
+requires:
+  - {of: row, need: "tables/reaction_kinds: each kind with its source query, roles, acts, choices, the verbs also allowed and its sign bundle", why: "the only way reactions learns of a feature (P2)"}
+  - {of: senses, need: "chance and roll: the one rule for a named sense, plainness and spot, at night", why: "detection is noticing; there is no second rule"}
+  - {of: acts, need: "do one act for a person outside the day's plan", why: "the verbs a kind also allows (take a weapon from the store)"}
+  - {of: play, need: "put the question to whoever answers for the person and bring back the reply", why: "play makes model calls"}
+  - {of: prompt, need: "the message of a night call", why: "prompt assembles"}
+announces: []
+reacts_to: []
+contributes:
+  verbs: []
+  faces: []
+  rows: {reaction_kinds: 0, morning_sections: 1, params: 2}
+  steps:
+    - {when: nightfall, name: plan, what: "gather, detect and call (conflict and play refer to it as reactions.night and reactions.plan: one step)", after: [day.nightfall, marks.fade]}
+    - {when: nightfall, name: answer, what: "the answers are done, in the order of the happenings", after: [play.ask_night]}
+  seed: []
+imports_no_feature: "reactions names the kernel, the floor's webs and the callers senses, acts, play and prompt. Conflict, roads, herding and fire are reached only through their rows in tables/reaction_kinds (a source query, a roles query, an operation per choice, a sign bundle). Today's imports that go: signs (the NIGHT rows are conflict's bundle), things (the rule is senses'), verbs, here, night.sleeping_places (body.slept_at), data.FUSE."
+gaps:
+  - "A house fire is a registered kind with no source: no fire breaks out in the night except a smoke room's, which burns without a call. A beast at the fold, a flood and a birth are not kinds."
+  - "Events inside one night have an order but no clock: a call allows a number of acts, not a time."
+open: []

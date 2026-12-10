@@ -1,0 +1,26 @@
+table: frame_lines
+owner: prompt
+what: "A line of 'How life goes', told to everyone in the system text: one plain statement of one feature's fact. Each belongs to the feature it describes; a world without the feature has no such line, and a world setting can switch a clause."
+row:
+  id:     {type: text, required: true}
+  by:     {type: "a feature", required: true, what: "whose fact it states; the line is present when that feature is loaded"}
+  words:  {type: text, required: true}
+  when:   {type: "a parameter of the feature", required: false, what: "a setting that adds or changes a clause (an evening hearth; children)"}
+  after:  {type: "list of ids", required: false}
+attached: []
+contributors: [day, body, fire, life, claims, households, knowledge, senses, memory, roads, acts]
+replaces: ["prompt_core (core.py CORE, EVENING_CLAUSE, CHILDREN_OFF, VIEW_CLAUSE and the hand-written variants)"]
+order: "each row says what it follows; the derived order is printed and pinned. No line may name a season, a food's worth or an example act (those are lore)"
+rows:      # the twelve lines of today's frame, each to its feature
+  the_day:    {by: day,        was: 1,  words: "Each day you plan in the morning and may talk with those here; then you work.", when: "talk's evening hearth adds: In the evening you are with those under your roof..."}
+  units:      {by: body,       was: 2,  words: "Work is counted in units of about two hours ... fewer in winter, for the young and the old, and when you are hungry, hurt or worn out."}
+  eating:     {by: body,       was: 3,  words: "Everyone eats each night ... go hungry, then starving, and may die."}
+  hearth:     {by: fire,       was: 4,  words: "A house needs a fire at its hearth each night to cook and keep warm, and far more fuel when it is cold."}
+  lives:      {by: life,       was: 5,  words: "People are born, grow up, pair, have children, grow old and die. A child must be fed and cared for...", when: "children off: People are born, grow up, grow old and die."}
+  claims:     {by: claims,     was: 6,  words: "Land, buildings, herds, stores and what someone made or set are held by claims that others know of..."}
+  household:  {by: households, was: 7,  words: "Your household shares its house and store. Its head keeps its standing rules...", note: "the clause on rules and fallback is the book's; one row with a clause the book's loading adds"}
+  knowing:    {by: knowledge,  was: 8,  words: "You know only what you have learnt, by watching, trying and being taught..."}
+  noticing:   {by: senses,     was: 9,  words: "Each morning you hear what concerned you and what stood out. Each day you look closely at one thing, free."}
+  remembering: {by: memory,    was: 10, words: "You remember in your own words: a memory you rewrite every few days, lines you keep for good, and notes... What you cannot see, you know as you last saw it."}
+  places:     {by: roads,      was: 11, words: "Places lie apart, and only what is carried goes between them."}
+  naming:     {by: acts,       was: 12, words: "An act names what it acts on. Unnamed, it touches only your own things; another's you must name."}

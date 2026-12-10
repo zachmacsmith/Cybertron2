@@ -1,0 +1,39 @@
+feature: prompt
+role: caller
+what: "what a person is told: it assembles each message (the system text, the morning, a round of talk, a night call, the evening, the memory request) from rows features registered, for one reader in their context, within a budget; it renders 'what you can do' from the verb and craft registries; and it fits a set of lines to a cap by a declared drop order. It states no fact of the world itself"
+size: {lines: 760, note: "iface.py's rendering of acts, crafts and ways (250); prompt.py's reply schema and the assembling of the talk, meeting, night-call, lighten and memory messages (150); view.py's morning assembly, the snapshot and the 'what changed' pass (120); founders.py's reader context, cap, protected set and drop order (185); core.py's system text order (55)"}
+records:
+  shown: {"on": person, fields: {
+    last: {level: bookkeeping, type: "{day, place, by section row: what was shown}", what: "what the last morning message showed this person, so the next shows only what changed. The prompt's bookkeeping, not something the person knows, so not a key of the mind (was mind.view and view_next)"}}}
+scratch_day: {}
+scratch_night: {}
+operations:
+  remember_shown: {"on": person, changes: [shown.last], what: "after a morning message is made, keep what each section showed"}
+queries:
+  system_text:  {of: person, gives: "the system text in its fixed order: who you are and how you live; your place; your people; how life goes (the frame lines); the rules grammar; what you can do; other places; the reply format", askers: [play, record]}
+  message:      {of: "a person and a message kind", gives: "one message: every registered section of that kind (tables/morning_sections) whose feature is loaded and whose condition holds, in the declared order; at the opening of a stretch each section whole, after that only what changed since shown.last; then the reading passes (names beside tags)", askers: [play, reactions, record]}
+  reply_shape:  {of: person, gives: "the reply's JSON shape and its told form, from tables/reply_lines and acts' verb rows, narrowed to what this person knows and is shown; one format (R24)", askers: [play, acts]}
+  can_do_lines: {of: person, gives: "the acts, crafts and ways a person is shown, each at the depth knowledge's card gives for their level, each face only if its shown_to conditions hold", askers: [play, record]}
+  fit:          {of: "a reader and a set of lines", gives: "the lines that fit a cap of lines and words: steps of the drop order taken whole, lowest rank first, stopping when the set fits; protected lines never dropped; what was dropped and whether it is still over", askers: [world_build, play, record]}
+  reader:       {of: person, gives: "the reader's context every row is filled in: the person, their place and home, their household as access and the scope show it, the calendar, what kind of message", askers: [world_build, play]}
+  check:        {of: run, gives: "at load: every row a message cites exists, every shown_to name is registered, every verb and craft row has what the renderer needs", askers: [world_build, tests]}
+reads: [shown.last, run.day, run.loaded, acts.verbs_here, acts.crafts_by_shape, acts.options_for, acts.cost, reactions.call_for, senses.attending]
+requires:
+  - {of: row, need: "tables/frame_lines, tables/morning_sections, tables/reply_lines, tables/shown_to: each row with the query of its feature that makes its words for a reader", why: "the only way prompt learns of a feature (P2)"}
+  - {of: acts, need: "the verb, face, craft and option rows with shape, word, arguments, what it does, what it needs, cost and who is shown it", why: "the interface is rendered from the registry alone"}
+  - {of: kernel, need: "the scope at the reader's place; words_for; rows; is_loaded", why: "the reader's context; a world without a feature has no line of it"}
+  - {of: world_build, need: "to call fit when it seeds a founder's lore, with each lore row's drop rank and whether it is protected", why: "R22: the cap and the drop order are the prompt's; the lore registry is knowledge's and the choice of who is given which line is world_build's"}
+announces: []
+reacts_to: []
+contributes:
+  verbs: []
+  faces: []
+  rows: {frame_lines: 0, morning_sections: 2, reply_lines: 2, shown_to: 1, params: 6}
+  own_rows: "the closing line ('Decide what to do. Reply with JSON only.'), the section headings, the `why` reply line, and the shown_to name `never`"
+  steps: []
+  seed: []
+lore: "Lore lines are not the prompt's (R22). A lore row belongs to the feature it is about, in knowledge's registry (tables/lore); world_build decides who is given which and asks prompt.fit to cap the set; knowledge and memory seed the kept lines; the person then meets them as memory's kept-lines section of the morning message at the opening of a stretch. The prompt never reads a lore row's words except to count them."
+imports_no_feature: "prompt names the kernel and the callers acts, senses, reactions. Every feature's words reach it as a row in one of its four tables, filled by that feature's own query. Today's imports that go: book, farming, building, processing, stores, herding, life, weather, gear, fuel, knowledge, perceive, night, agreements, lore, learning, livelihoods, and the eleven data tables founders.py reads to fill other features' lines."
+gaps:
+  - "A section cannot yet say 'changed' in its own terms: the 'what changed since your last morning' pass compares what each row showed. A feature that wants a finer rule (a store down by a third) would give its row a change test."
+open: []
