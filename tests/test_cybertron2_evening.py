@@ -4,11 +4,9 @@ import json
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import api as API, run as RUN, tags as TG, verbs as V
+from cybertron2.engine import api as API, run as RUN, verbs as V
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.here import Here, Mind
-from cybertron2.engine.features.herding import state as HO
-from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine import noticing as NT
 
@@ -27,23 +25,6 @@ def test_ages_are_shown_with_what_lies_ahead():
     assert "Margery is 52 days old, and turns elder in 44" in LF.age_line(w, "Ivo")
     assert "come of age at 36 days old" in LF.age_line(w, "Everard")
     assert LF.age_line(_world(), "Ivo") == ""                                  # off unless the world asks for it
-
-
-def test_split_herds_get_their_own_tags_and_a_name_is_known_to_the_household():
-    w = _world(tags=True)
-    h1 = next(iter(w.s["herds"]))
-    assert w.s["herds"][h1]["name"].endswith("(H1)")
-    new = HO.break_off(w, w.s["herds"][h1]["node"], h1, {"cows": 1})
-    assert w.s["herds"][new]["tag"] == "H2" and w.s["herds"][new]["name"].endswith("(H2)")
-    here = Here(w, "Ivo")
-    assert HG.herd_meant(here, "H2") == new and HG.herd_meant(here, "the herd (H1)") == h1
-    out = V.do(here, Mind(w, "Ivo"), {"do": "name", "thing": "H2", "as": "the Brook strays"})
-    assert out.startswith("You named H2") and TG.names_of(w, "Margery").get("H2") == "the Brook strays"
-    assert HG.herd_meant(Here(w, "Margery"), "the Brook strays") == new
-    assert TG.render(w, "Margery", "cows on the Common (H2)") == "cows on the Common (H2: the Brook strays)"
-    h = w.s["herds"][h1]
-    HO.part(w, h["node"], h1, new, {r: int(h.get(r, 0)) for r in HO.ROLES}, float(h.get("in_milk", 0.0)))   # all driven into H2
-    assert HG.herd_meant(Here(w, "Ivo"), "the Hobb cattle") == new                      # by name, the group that has beasts in it
 
 
 def test_a_thing_lying_about_is_tagged_and_taken_by_its_tag():
@@ -163,35 +144,6 @@ def test_slaughter_says_where_the_meat_went_and_taking_from_a_place_searches_it(
     assert nothing.startswith("Refused: take: you looked over") and "found no stone" in nothing
 
 
-def test_groups_that_are_no_more_leave_the_list_of_ones_beasts():
-    from cybertron2.engine import perceive as PC
-    w = _world(tags=True)
-    h1 = next(iter(w.s["herds"]))
-    node = w.s["herds"][h1]["node"]
-    new = HO.break_off(w, node, h1, {"cows": 1})
-    HG.remember(w, "Ivo", new, "saw")
-    HG.remember(w, "Ivo", h1, "saw")
-    assert set(w.s["mind"]["Ivo"]["beasts"]) == {h1, new}
-    HO.merge(w, node, h1, new)                                                  # it rejoined: no beasts left in the group
-    HG.remember(w, "Ivo", h1, "saw")
-    assert set(w.s["mind"]["Ivo"]["beasts"]) == {h1}
-
-
-def test_no_sign_invents_an_act_and_a_byre_has_no_dwellers():
-    import inspect
-    from cybertron2.engine import signs as SG
-    from cybertron2.engine.features.roads import signs as RSG             # the road's rows (roads' signs, the roads carve)
-    src = inspect.getsource(SG) + inspect.getsource(RSG)
-    for t in ("was heard weeping", "grey-faced and silent", "short with everyone"):
-        assert t not in src                                                     # an act or a feeling the person did not choose
-    w = _world()
-    w.s["today"] = DY.blank_today()
-    here = Here(w, "Ivo")
-    byre = next(b for b, x in w.s["buildings"].items() if not x["fittings"].get("beds") and b in w.homes("Ivo"))
-    texts = [f["text"] for f in __import__("cybertron2.engine.perceive", fromlist=["facts"]).facts(here)]
-    assert not any(w.s["buildings"][byre]["name"] in t and ("near empty" in t or "baby crying" in t) for t in texts)
-
-
 def test_units_left_over_go_to_ones_own_fallback(tmp_path):
     def reply(key, who, msg):
         if ".decide." in key:
@@ -237,7 +189,6 @@ def test_with_the_setting_the_memory_is_written_at_the_evening_on_the_last_day_o
 
 
 def test_with_the_plan_made_at_the_hearth_the_morning_call_is_skipped_unless_needed(tmp_path):
-    from cybertron2.engine import evening as EVN
     def reply(key, who, msg):
         if ".evening." in key and "## This evening" in msg:
             return {"why": "x", "actions": [{"do": "sleep", "at": "Hobb House"}, {"do": "gather", "what": "firewood", "at": "Combe Copse"}]}

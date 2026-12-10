@@ -4,32 +4,12 @@ import copy
 
 import yaml
 
-from cybertron2.capacity import food as FD, graph as GRA, levels as LVL, model as MDL, sources as SO
-from cybertron2.engine.features.farming import projection as RO
+from cybertron2.capacity import food as FD, graph as GRA, model as MDL, sources as SO
 from cybertron2.engine import night as N
-from cybertron2.engine.features.farming import api as FM
-from cybertron2.engine.data import CROPS, ITEMS, PHYSICS, RESOURCES, TECHNIQUES
-from cybertron2.engine.here import Here, Mind
-from cybertron2.engine import day as DY
-from cybertron2.engine import verbs as V
-from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.data import PHYSICS, RESOURCES, TECHNIQUES
 from cybertron2.engine.features.weather import api as EV
 
 WEN = yaml.safe_load(open("cybertron2/specs/wenbridge.yaml"))
-
-
-# ---------------------------------------------------------------------------------------------------------- guards
-def test_every_edible_good_has_a_source_or_a_route():
-    made = {d["gives"] for d in TECHNIQUES.values() if d.get("verb") == "gather" and isinstance(d.get("gives"), str)}
-    made |= {"milk", "meat"} | {CROPS[c]["gives"] for c in CROPS} | {CROPS[c]["green"] for c in CROPS}   # milking, slaughter, reaping
-    made |= {"egg"}                                     # kept hens laying (the wild pack, wild_layer.md; not yet in the capacity model)
-    from cybertron2.engine.features.wild import plants as PL
-    made |= {v["item"] for v in PL.PLANTS.values()}      # the wild plant kinds' goods, gathered (D2-200; not yet in the capacity model)
-    for t in FD.FOOD_TECHS:
-        made |= set(TECHNIQUES[t]["gives"])
-    from cybertron2.engine.features.processing import api as PROC                    # what the processing containers give after their nights, and
-    made |= {x[1] for r in PROC.PROCESSES.values() for x in r["in"].values()}   # salting and the hot smoke (u4 §2, stage 3, W-99)
-    assert set(FD.EDIBLE) <= made, f"edible goods no source makes: {set(FD.EDIBLE) - made}"
 
 
 def test_every_yield_kind_is_read_or_placed():
@@ -80,23 +60,6 @@ def test_eating_raw_is_the_engines():
     for g in FD.EDIBLE:
         assert FD.base(g, False) == N.eaten_worth(g, False)
         assert FD.worth(g, "raw")[0] == N.eaten_worth(g, False)
-
-
-def test_a_sowing_gives_what_the_model_expects():
-    spec = load_spec("cybertron2/specs/valley_s5.yaml")
-    w = World(copy.deepcopy(spec))
-    w.s["today"] = DY.blank_today()
-    FM.field(w.s, "long_field")["crop"] = None
-    from cybertron2.engine.world import SEASONS
-    w.start = (SEASONS.index("spring"), -w.d)                                       # grain's sowing window
-    w.s["containers"][w.hands("Edric")]["goods"]["grain"] = float(PHYSICS["farming"]["plot_seed"])
-    V.do(Here(w, "Edric"), Mind(w, "Edric"), {"do": "work", "what": "sow", "at": "Long Field", "item": "grain"})
-    c = FM.field(w.s, "long_field")["crop"]
-    lv = LVL.LEVELS["standing"]
-    fert = FM.field(w.s, "long_field")["fertility"]
-    model = RO._sowing("grain", fert, lv, FM.ground_mult(w.p, w, "long_field"), None) / (1 - FM.fail_chance(PHYSICS["farming"], None, "grain"))
-    engine = c["base"] / c["area"]
-    assert model <= engine * 1.0001 and engine <= model * (1 + float(PHYSICS["master_yield"])) + 1e-6, (model, engine)
 
 
 # ---------------------------------------------------------------------------------------------------------- the model

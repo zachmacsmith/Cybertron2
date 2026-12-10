@@ -559,11 +559,17 @@ def field_reads(feat) -> list:
 
 def private_uses(where="tests") -> dict:
     """Per feature, the uses of its underscore names from outside its folder (an import of one, or an attribute through an alias of
-    one of its modules), in `where` ("cybertron2", "tools" or "tests"): the conventions Python does not enforce, counted."""
+    one of its modules), in `where` ("cybertron2", "tools" or "tests"): the conventions Python does not enforce, counted. "tests" holds
+    tests/ and each feature's own tests (DA-25 item 5a), so a feature's test using another feature's underscore names counts there."""
     pre = "cybertron2.engine.features"
     out = collections.Counter()
-    for p in sorted((ROOT / where).rglob("*.py")):
+    files = sorted((ROOT / where).rglob("*.py"))
+    if where == "tests":
+        files += sorted((ROOT / "cybertron2/engine/features").glob("*/tests/*.py"))
+    for p in files:
         rel = str(p.relative_to(ROOT))
+        if where == "cybertron2" and "/tests/" in rel:
+            continue
         tree = ast.parse(p.read_text())
         alias = {}
         for n in ast.walk(tree):

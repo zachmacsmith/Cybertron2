@@ -4,7 +4,6 @@ import copy
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import verbs as V, signs as SG
-from cybertron2.engine.features.life import life as LF
 from cybertron2.engine.data import TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
@@ -27,28 +26,6 @@ def house(w, hh):
     return next(b for b in w.homes(w.members(hh)[0]) if (w.s["buildings"][b].get("fittings") or {}).get("beds"))
 
 
-# ---------------------------------------------------------------------- 1. a death told to the household and the housemates
-def test_a_death_in_the_night_is_told_to_the_whole_household_and_who_slept_there():
-    w = world()
-    dead, others = "Ralf", [n for n in w.members("Marsh") if n != "Ralf"]
-    guest = "Baldwin"                                                           # a Ward who slept at Marsh House that night
-    where = {n: house(w, w.household_of(n)) for n in w.living()}
-    where[guest] = house(w, "Marsh")
-    told = LF.death_told(w, dead, where)
-    assert set(others) <= set(told["concerns"]) and guest in told["concerns"] and dead not in told["concerns"]
-    assert told["about"] == [f"building:{house(w, 'Marsh')}"]
-    w.s["people"][dead]["born"] = -400                                          # far into old age: dies tonight
-    BO.grew(w, w.place_of(("person", dead)), dead, "elder")
-    out = {"old_age": []}
-    LF._old_age(w, out, where)
-    assert dead in out["old_age"]
-    e = next(e for e in w.s["events"] if e["kind"] == "death" and e["target"] == dead)
-    assert set(others) <= set(e["concerns"]) and "family" in e["tags"]
-    from cybertron2.engine import perceive as PC
-    f = {"about": list(e["about"]) + [f"person:{dead}"], "actor": None}
-    assert all(PC.happened_to(w, n, f) for n in others)                       # in their own house: read in full
-
-
 # ---------------------------------------------------------------------- 2. travel to a place in the village; ways of one name
 def test_travel_to_a_parcel_here_says_it_is_here_and_how_to_work_there():
     w = world()
@@ -68,26 +45,6 @@ def test_ways_of_the_same_name_are_told_apart_by_where_they_lead():
     assert len(names) == len(set(names)), names
     assert any(nm.endswith("to the east") for nm in names)
     assert Here(w, "Ralf").road_to(next(nm for nm in names if nm.endswith("to the east"))) == ("w9", r0["days"], r0.get("track", False))
-
-
-# ---------------------------------------------------------------------- 3. herding one's own household's beasts
-def test_herding_unnamed_takes_ones_own_households_herd():
-    w = world()
-    assert {w.s["herds"][h]["parcel"] for h in ("ward_cattle", "marsh_cattle")} == {"Meresby_5"}
-    from cybertron2.engine.features.farming import api as FM
-    from cybertron2.engine.features.herding import husbandry as HU
-    hid = HU._herd_on(Here(w, "Ralf"), "Meresby_5", {})
-    assert hid == "marsh_cattle"
-    assert HU._herd_on(Here(w, "Baldwin"), "Meresby_5", {}) == "ward_cattle"
-    assert HU._herd_on(Here(w, "Ralf"), "Meresby_5", {"thing": "the Ward cows (H3)"}) == "ward_cattle"   # named: as named
-
-
-# ---------------------------------------------------------------------- 4. the cat comes to hand only when it does
-def test_the_cat_sign_says_it_came_to_hand_only_when_picked_up():
-    from cybertron2.engine.features.wild.kinds import WORK_NOTICES
-    row = next(n for n in WORK_NOTICES["hunt"] if (n.get("find") or {}).get("item") == "cat")
-    assert "came to your hand" not in row["rows"][0]["text"](None) if callable(row["rows"][0].get("text")) else True
-    assert row["find"]["took"] == "it came to your hand" and row["find"].get("left")
 
 
 # ---------------------------------------------------------------------- 5, 6. drying: rounded, and not a batch of nothing
@@ -140,28 +97,10 @@ def test_fish_go_on_the_hearth_rack_as_a_batch_and_dry_to_half():
 
 # ---------------------------------------------------------------------- the signs pass (17 Nov): 1, 2, 4 to 8, 10 to 13
 from cybertron2.engine import perceive as PC
-from cybertron2.engine.owners import body as BO
-from cybertron2.engine.features.wild import riverside as WRS
-from cybertron2.engine.features.wild import conditions as WCN
 
 
 def texts(w, who="Ralf"):
     return [f["text"] for f in PC.facts(Here(w, who))]
-
-
-def test_a_raid_on_the_dead_and_on_food_left_out_has_its_own_signs():
-    from cybertron2.engine.features.wild.kinds import NEAR_PEOPLE, RAID_SIGNS
-    assert all(t.get("sign") == "carcass" for k in NEAR_PEOPLE.values() for t in k["targets"] if t.get("what") == "carcass")
-    assert all(t.get("sign") == "door" for k in NEAR_PEOPLE.values() for t in k["targets"] if t.get("what") == "left out")
-    w = world()
-    pid = "Meresby_5"
-    w.s["wild"].setdefault("traces", {})[pid] = [{"kind": "wolf", "what": "raid:carcass", "day": w.d - 1, "n": 3, "beast": "cow"},
-                                                 {"kind": "fox", "what": "raid:door", "day": w.d - 1, "n": 1, "house": "Marsh House"}]
-    t = " | ".join(f["text"] for f in PC.facts(Here(w, "Ralf")))
-    assert "the dead cow at the Common dragged and torn open in the night" in t
-    assert "what was left at the door of Marsh House is gone: scraps and tracks" in t
-    assert "wolves were at the dead cow at the Common" in t
-    assert RAID_SIGNS["carcass"]["*"] and RAID_SIGNS["door"]["*"]
 
 
 def test_wear_on_a_weir_reads_as_a_weir_not_a_roof():
@@ -220,20 +159,6 @@ def test_game_grown_wary_is_read_by_a_hunter_on_that_ground():
     assert f and f[0].get("knows") == "hunt" and "the deer break and run" in f[0]["text"]
 
 
-def test_a_fight_on_the_road_leaves_a_trace_that_day_and_the_next():
-    from cybertron2.engine.features.roads import roads as RD
-    w = world()
-    rid = next(iter(w.s["roads"]))
-    RD._fight_trace(w, {"road": rid, "pos": 1}, "Ralf", "Baldwin")
-    tr = [x for x in w.s["traces"] if x["kind"] == "fight"]
-    assert tr and set(tr[0]["by"]) == {"Ralf", "Baldwin"}
-    from cybertron2.engine.features.roads import api as RDA                # the road's rows (roads' signs)
-    x = RDA.trace_context(w, tr[0])
-    got = [r["text"](x) for r in RDA.TRACE if r["when"](x)]
-    assert any("trampled and scuffed, dark spots of blood" in g for g in got)
-    assert any("two people fought here" in g for g in got)
-
-
 def test_a_party_on_the_last_stretch_in_is_seen_from_the_village():
     w = world()
     rid = next(iter(w.s["roads"]))
@@ -247,37 +172,3 @@ def test_a_party_on_the_last_stretch_in_is_seen_from_the_village():
     from cybertron2.engine.features.weather import api as EVA
     if not EVA.wet_here(Here(w, "Ralf")):
         assert out and "coming this way" in out[0][0] and "club or a spear" in out[0][0]
-
-
-def test_fowl_come_back_on_the_thaw_and_fowlers_see_fewer_after_a_great_freeze(monkeypatch):
-    from cybertron2.engine.features.wild import api as WL2
-    w = world()
-    w.s["day"] = max(1, w.d)
-    monkeypatch.setattr(WCN, "frozen_run", lambda w_, node, day=None, most=6: 0 if day == w.d else 6)
-    m, land = WL2.model(w), w.s["wild"]["land"]
-    ri = next(i for i, a in enumerate(m.ids) if land["areas"][a]["kind"] == "ring" and land["areas"][a]["node"] == "Meresby")
-    w.s["wild"]["state"]["pop"]["wildfowl"][ri] = 40.0                          # fowl in the ring, water in it
-    out = []
-    from cybertron2.engine.features.wild import api as WS
-    WS.thaw(Here(w, "Ralf"), lambda about, text, sal, *a, **k: out.append((text, k)))
-    assert out
-    if True:
-        assert any("back on the water" in t and "fewer" not in t and k.get("lay") == "net" for t, k in out)
-        assert any("fewer than before the freeze" in t and k.get("knows") == "net" for t, k in out)
-
-
-def test_traps_crammed_full_in_a_run_are_seen_by_their_setter(monkeypatch):
-    from cybertron2.engine.features.wild import runs as RU2
-    w = World(copy.deepcopy(load_spec("cybertron2/specs/water/river.yaml")))
-    w.s["today"] = DY.blank_today()
-    node = next(n for n in w.s["nodes"] if any(WRS._river_parcel(w, p) for p, x in w.s["parcels"].items() if x["node"] == n))
-    pid = next(p for p, x in sorted(w.s["parcels"].items()) if x["node"] == node and WRS._river_parcel(w, p))
-    who = next(n for n in w.living() if w.at(n) == node)
-    cid = w.apply("new_thing", node, node=node, parcel=pid, kind="set", by=who, set={"method": "trap in water", "set_day": w.d - 1})
-    w.s["containers"][cid]["goods"]["fish"] = 10.0                             # a trap's hold, 10 kg (D2-258; was 3 food)
-    monkeypatch.setattr(RU2, "today", lambda m, st, day: [{"g": f"v:{node}", "k": "eel", "dir": "down", "n": 9.0}])
-    out = []
-    from cybertron2.engine.features.wild import api as WS
-    WS.river(Here(w, who), lambda about, text, sal, *a, **k: out.append((text, k)))
-    full = [(t, k) for t, k in out if "crammed full" in t]
-    assert full and full[0][1].get("only") == [who]

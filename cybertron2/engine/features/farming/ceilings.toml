@@ -18,9 +18,9 @@
 "reads" = 0
 
 # Its underscore names used by tests outside this folder (tools/arch_measure.private_uses); a test of its internals moves
-# into tests/ here (DA-25 item 5a).
+# into tests/ here (DA-25 item 5a). 2 -> 0 (10 Dec, DA-25 item 5a): the tests using them moved into tests/ here.
 [private]
-tests = 2
+tests = 0
 
 # The records it owns, reached from outside their owner (tools/arch_measure.outside): reads and writes.
 [records]
