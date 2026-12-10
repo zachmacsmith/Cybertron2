@@ -1,6 +1,5 @@
 """The land's base fertility (D4-112): every level the soil comes back toward is the table's times the parcel's base, so dung
 raises poor ground by a share of what it can be; a world without `land` is as before."""
-from cybertron2.engine.features.farming import projection as RO
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.data import PHYSICS
 
@@ -27,8 +26,8 @@ def test_rest_and_crops_come_back_toward_the_base():
 
 def test_the_parcels_base_and_the_capacity_model_scale_together():
     assert FM.base({}) == 1.0 and FM.base({"land": {"base_fertility": 0.4}}) == 0.4
-    a = RO.best_year((0, 24), 32, _level(), base=1.0)
-    b = RO.best_year((0, 24), 32, _level(), base=0.5)
+    a = FM.best_year((0, 24), 32, _level(), base=1.0)
+    b = FM.best_year((0, 24), 32, _level(), base=0.5)
     assert abs(b.fertility - 0.5 * a.fertility) < 1e-3                            # the soil rules are linear: the steady soil scales
 
 

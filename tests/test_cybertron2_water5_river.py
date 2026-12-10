@@ -403,7 +403,7 @@ def test_the_run_and_the_held_fish_are_seen_at_the_water(river, monkeypatch):
     who = adults(w, "Millham")[0]
     PE.placed(w.s, who, "Millham")
     here = Here(w, who)
-    from cybertron2.engine.features.wild import signs as WS
+    from cybertron2.engine.features.wild import api as WS
     WS.river(here, lambda *a, **k: lines.append((a, k)))
     assert lines
 

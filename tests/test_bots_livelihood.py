@@ -12,7 +12,8 @@ from cybertron2.engine import book as BK, night as N, run as RUN, verbs as V
 from cybertron2.engine.features.bots import api as BLV
 from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.features.processing import process as PRP, state as PST   # names the engine does not use (DA-25 R5): the modules
-from cybertron2.engine.features.wild import bot as WB, layer as WL
+from cybertron2.engine.features.wild import bot as WB
+from cybertron2.engine.features.wild import api as WL
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.features.wild import riverside as WRS
