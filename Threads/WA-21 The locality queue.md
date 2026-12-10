@@ -67,6 +67,7 @@ started
 - under it: [[QA-99 Gear's carve the defaults the lane took|Gear's carve: the defaults the lane took (QA-99)]] (open)
 - under it: [[QA-100 Processing's carve the defaults the lane took|Processing's carve: the defaults the lane took (QA-100)]] (open)
 - under it: [[QA-101 The place view's queries moved into each feature's place.py|The place view's queries moved into each feature's place.py (QA-101)]] (open)
+- under it: [[QA-102 The two-way core files|The two-way core files (QA-102)]] (open)
 - under it: [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]] (done)
 - under it: [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]] (done)
 - under it: [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]] (done)
@@ -102,6 +103,7 @@ started
 - [[QA-99 Gear's carve the defaults the lane took|Gear's carve: the defaults the lane took (QA-99)]]
 - [[QA-100 Processing's carve the defaults the lane took|Processing's carve: the defaults the lane took (QA-100)]]
 - [[QA-101 The place view's queries moved into each feature's place.py|The place view's queries moved into each feature's place.py (QA-101)]]
+- [[QA-102 The two-way core files|The two-way core files (QA-102)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]
 - [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]]
@@ -112,5 +114,4 @@ started
 - [[LA-10 Plots changing hands|Plots changing hands (LA-10)]]
 - [[LA-11 A building raised in play|A building raised in play (LA-11)]]
 - [[LA-12 The fence is one feature spread over three modules, and several…|The fence is one feature spread over three modules, and several… (LA-12)]]
-- [[LA-13 Events several core owners answer|Events several core owners answer (LA-13)]]
-- … and 9 more
+- … and 10 more

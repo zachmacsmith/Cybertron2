@@ -23,6 +23,7 @@ conversation (9 Dec: "One owner per record, with named operations. Writes from o
 
 ## Mentioned by
 - [[DA-24 The restructure's goal is locality|The restructure's goal is locality (DA-24)]]
+- [[QA-102 The two-way core files|The two-way core files (QA-102)]]
 - [[QR-6 Whether the overhaul builds record ownership|Whether the overhaul builds record ownership (QR-6)]]
 - [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
