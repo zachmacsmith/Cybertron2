@@ -203,13 +203,14 @@ def run(world_path, days=None, smokehouse=None, salter=None, glut=40.0, every=8,
                 made["gluts"] += 1
             name = BL.name_of(w, bid)
             acts = []
-            if PROC.lots(w.s["containers"], bid, done=True):                                   # a done lot taken down (u4: it stays on the racks)
+            sh = PROC.smoking(w, d, bid)
+            if sh["done"]:                                                                      # a done lot taken down (u4: it stays on the racks)
                 acts.append({"do": "move", "item": f"smoked {catch}", **{"from": name}})
-            if PROC.lots(w.s["containers"], bid, done=False):
+            if sh["smoking"]:
                 acts.append({"do": "work", "what": "tend the smoke"})
             elif w.goods(w.hands(who)).get(catch, 0.0) > 1e-6:
                 acts.append({"do": "make", "what": f"smoke {catch}"})
-            if PROC.fuel_have(w, bid) < 4 * max(PROC.fuel_tonight(w.s["containers"], bid), 1.0):
+            if sh["have"] < 4 * max(sh["tonight"], 1.0):
                 acts += [{"do": "gather", "what": "firewood"}, {"do": "gather", "what": "firewood"},
                          {"do": "move", "item": "firewood", "to": "store", "at": name}]
             plans[who] = acts + plans[who]
@@ -250,7 +251,7 @@ def run(world_path, days=None, smokehouse=None, salter=None, glut=40.0, every=8,
         for bid_, x in (rec.get("smokehouse") or {}).items():
             made["fire_out"] += 0 if x["lit"] else 1
         made["fires"] += len(rec.get("smokehouse_fires") or [])
-        made["smoked"] += PROC.done_on(w.s["containers"], "keeping smoke", d)
+        made["smoked"] += PROC.smoking(w, d)["smoked"]
         log.append({"day": d, **{k: round(v, 2) for k, v in burned.items()}})
     for actor, xs in pending.items():                                          # a make that failed: its goods spoilt
         for item, q in xs:
