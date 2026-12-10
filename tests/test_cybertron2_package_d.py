@@ -230,7 +230,7 @@ def test_a_child_does_the_heads_standing_order():
     head = w.head(w.household_of("Piers"))
     assert do(w, head, do="order", what="forage").startswith("Your household's children will")
     assert do(w, "Piers", do="order", what="forage").startswith("Refused") if "Piers" in w.agents_acting() else True
-    got = LF.children_work(w)
+    got = {n: V.do(Here(w, n), Mind(w, n), act) for n, act in LF.children_orders(w).items()}
     assert "Piers" in got and not got["Piers"].startswith("Refused: work") and not got["Piers"].startswith("Refused: gather: you")
 
 
