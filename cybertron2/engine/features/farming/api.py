@@ -14,14 +14,14 @@ from cybertron2.engine.features.farming.state import (  # noqa: F401  the interf
     PRIMITIVES, built_over, field, holdings, plots_of, record, records, trampled,
 )
 
-FARM = ("LAND", "act", "against", "base", "claim_plots", "field_from_clearing", "beasts_note", "crop_words", "fail_chance", "fallow_gain", "fertility", "field_fertility",
-        "frost_kills", "grazed_stubble", "ground_mult", "grow_days", "held_words", "main_crop", "manure_gain", "named",
+FARM = ("LAND", "act", "against", "claim_plots", "field_from_clearing", "beasts_note", "crop_words", "fail_chance", "fallow_gain", "fertility", "field_fertility",
+        "grazed_stubble", "grow_days", "held_words", "main_crop", "manure_gain", "named",
         "names_of", "night", "normalise_crop", "projected_ripe", "ready", "season_run", "seed_crops", "seed_record",
         "soil_step", "sowing_times", "soil_word", "standing", "started", "team_shortfall")
 """Farming's behaviour, in farm.py."""
 
 
-PROJECTION = ("best_year", "crop_work", "tool_mult", "ripening", "first_sowing")   # a field's year under a level, for the capacity model (projection.py, DA-25 item 4)
+PROJECTION = ("best_year", "crop_work", "tool_mult", "ripening", "first_sowing", "base", "ground_mult", "frost_kills")   # a field's year under a level, for the capacity model (projection.py, DA-25 item 4)
 SIGNS = ("sign_view", "crop_context", "field_signs")   # farming's signs (signs.py: the rows and the crop's context)
 
 

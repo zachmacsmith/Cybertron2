@@ -17,6 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from cybertron2.engine.features.farming import farm as FM
+from cybertron2.engine.features.farming.farm import base, frost_kills, ground_mult  # noqa: F401  asked by the capacity model alone
 from cybertron2.engine.data import CROPS, PHYSICS, TECHNIQUES
 from cybertron2.engine.features.weather import api as EV
 
