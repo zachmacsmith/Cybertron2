@@ -18,4 +18,5 @@ default taken (building's rule E.4, lane 4). With shelter in levels (the wild pa
 
 
 ## Mentioned by
+- [[QA-98 The six demonstration behaviour changes|The six demonstration behaviour changes (QA-98)]]
 - [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]]

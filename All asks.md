@@ -45,9 +45,12 @@
 - [[Q-103 The interface rebuild's defaults|The interface rebuild's defaults (Q-103)]] (open)
 - [[Q-102 The interface's size|The interface's size (Q-102)]] (open)
 - [[Q-101 The two priority threads' scope|The two priority threads' scope (Q-101)]] (open)
+- [[QA-101 The place view's queries moved into each feature's place.py|The place view's queries moved into each feature's place.py (QA-101)]] (open)
 - [[Q-100 Old water worlds|Old water worlds (Q-100)]] (open)
+- [[QA-100 Processing's carve the defaults the lane took|Processing's carve: the defaults the lane took (QA-100)]] (open)
 - [[Q-99 How much of the waters made general comes before live run 2|How much of the waters made general comes before live run 2 (Q-99)]] (open)
-- [[QA-97 The interfaces phase|The interfaces phase (QA-97)]] (open)
+- [[QA-99 Gear's carve the defaults the lane took|Gear's carve: the defaults the lane took (QA-99)]] (open)
+- [[QA-98 The six demonstration behaviour changes|The six demonstration behaviour changes (QA-98)]] (open)
 - [[QA-96 Roads' carve the defaults the lane took|Roads' carve: the defaults the lane took (QA-96)]] (open)
 - [[QA-95 A water body's fish grow at its parcels' rates weighted by their size|A water body's fish grow at its parcels' rates weighted by their size (QA-95)]] (open)
 - [[QA-94 Which engine modules are the remaining physical features, and their…|Which engine modules are the remaining physical features, and their… (QA-94)]] (open)
@@ -162,7 +165,7 @@
 - [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (146)
+## Closed (147)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
@@ -183,6 +186,7 @@
 - [[Q-104 Merging this thread's fixes to main|Merging this thread's fixes to main (Q-104)]]
 - [[Q-98 One clock for the water's food before anything is sized|One clock for the water's food before anything is sized (Q-98)]]
 - [[Q-97 Hollinford without leather|Hollinford without leather (Q-97)]]
+- [[QA-97 The interfaces phase|The interfaces phase (QA-97)]]
 - [[Q-96 Whether the drop step for a second living should cut its lines only…|Whether the drop step for a second living should cut its lines only… (Q-96)]]
 - [[Q-95 Whether a capable second-living trader gets the capable trader lines|Whether a capable second-living trader gets the capable trader lines (Q-95)]]
 - [[Q-94 Whether a head at the 20-line cap lets a base line go before the gate…|Whether a head at the 20-line cap lets a base line go before the gate… (Q-94)]]

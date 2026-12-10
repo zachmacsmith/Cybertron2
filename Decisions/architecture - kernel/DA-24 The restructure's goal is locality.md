@@ -22,6 +22,7 @@ conversation (9 Dec: "Redirect for the restructure. Work through this queue in o
 
 ## Mentioned by
 - [[DA-20 Every record has one owner with named operations that mean something…|Every record has one owner with named operations that mean something… (DA-20)]]
+- [[DA-25 The second locality queue amends DA-24|The second locality queue amends DA-24 (DA-25)]]
 - [[QA-75 Whether the hook points built today for life and farming|Whether the hook points built today for life and farming (QA-75)]]
 - [[QA-78 Where the generator's society builder and the land format live after…|Where the generator's society builder and the land format live after… (QA-78)]]
 - [[QA-79 Grazed stubble once a night per field, not once per herd|Grazed stubble once a night per field, not once per herd (QA-79)]]
@@ -30,6 +31,8 @@ conversation (9 Dec: "Redirect for the restructure. Work through this queue in o
 - [[QA-93 Tests that use a feature's underscore names|Tests that use a feature's underscore names (QA-93)]]
 - [[QA-94 Which engine modules are the remaining physical features, and their…|Which engine modules are the remaining physical features, and their… (QA-94)]]
 - [[QA-97 The interfaces phase|The interfaces phase (QA-97)]]
+- [[QA-99 Gear's carve the defaults the lane took|Gear's carve: the defaults the lane took (QA-99)]]
+- [[QA-100 Processing's carve the defaults the lane took|Processing's carve: the defaults the lane took (QA-100)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-21 The locality queue|The locality queue (WA-21)]]
 - [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]

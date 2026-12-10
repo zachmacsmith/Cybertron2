@@ -23,6 +23,9 @@ conversation (9 Dec: "PAUSED: Design work on goods with identity, society and wi
 
 ## Mentioned by
 - [[DA-24 The restructure's goal is locality|The restructure's goal is locality (DA-24)]]
+- [[DA-25 The second locality queue amends DA-24|The second locality queue amends DA-24 (DA-25)]]
+- [[QA-99 Gear's carve the defaults the lane took|Gear's carve: the defaults the lane took (QA-99)]]
 - [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
+- [[The kernel|The kernel]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
