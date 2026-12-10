@@ -9,7 +9,7 @@ updated: "2026-12-10"
 
 *queued · arch · touched 10 Dec (today)*
 
-> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]] at 15:00: item 1 building's outside reads 92 -> 83 (landgen economy, writer, capacity model ask by id; outputs identical); item 2 standing on a feature 9 -> 7 (Refused from errors.py; memory off perceive), the 7 left each through book, signs, things, night (where people sleep) or noticing (weather, gear); item 4 processing (smoking, for the fuel budget) and the wild (first_run, for the gates) have projection entries, 7 names left two interfaces, outputs byte-identical. Next: the 18:30 report; tool-only names left (building fitted_as, life elder_from, gear sound_held); hygiene
+> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]] at 16:00: item 1 reads 83 -> 80 (tier_words, level_word, stall_share take ids), names default [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]] (14); item 4 herding's projection (beasts) for the economy check and capacity levels, outputs identical; full suite 1044 passed on 47be1bdda. Next: the report section by 19:00; then CI on the last pushes
 
 ## What it is
 Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).

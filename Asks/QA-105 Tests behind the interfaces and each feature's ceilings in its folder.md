@@ -27,7 +27,12 @@ updated: "2026-12-10"
 7. of [[QA-104 The wide interfaces narrowed and the tools' projection entries|QA-104]] for building. Capacity outputs and the behaviour check identical. The wild's tests lane (claude/arch-wild-tests) merged: underscore uses from outside 0 for every feature; tests reaching a feature's modules 83 -> 31.
 13. 15:00 UTC: item 4 for processing and the wild: each has one projection entry (smoking, for the fuel budget; first_run, for the gates), and the seven names only those tools used left the interfaces. The tools still ask, as the engine asks them, building's id queries, life's ration_factor, lifespan and elder_from, the weather's cold, waters' lead and gear's sound_held, and the gates set a probe house's fittings with building's fitted_as: these are kept as shared questions, extending
 7. of [[QA-104 The wide interfaces narrowed and the tools' projection entries|QA-104]], not made projection entries. Alternative: a projection entry per tool question, which would duplicate the engine's own queries. 5b's seven reaches through the wild's river-world helpers stay: the helpers seed the wild's runs, so moving them to a shared file would hide the reach, not remove it.
+14. 16:00 UTC: building's names (item 1's second target, under 35) stay at 59. Of the 60 names code outside its folder reads, 44 have one caller module; 12 of those are verbs.py dispatching building's acts (build, build_cost, door, erase, write, write_units, full_note, mend_fitting, work_at, wore, worked, y_repair), and the rest are one question each (a fire's night, shelter, a room's cost, a mill's level). Cutting below 35 takes one of: building's acts wired to verbs through its package manifest, as the wild's are, which moves the names into strings the measure does not count and leaves the interface as wide (rejected: it games the measure); or one act entry taking the verb's name (R2's one question, one call, read the other way, and a new dispatch, R4). Default taken: no cut; the names are counted and held by the ceiling. Also today: tier_words, level_word and stall_share take ids (R1), and herding has a projection entry (beasts) for the economy check and the capacity levels, outputs byte-identical.
 
 
 ## Linked
 - parent: [[WA-21 The locality queue|The locality queue (WA-21)]]
+
+
+## Mentioned by
+- [[WA-21 The locality queue|The locality queue (WA-21)]]
