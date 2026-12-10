@@ -10,6 +10,8 @@ from cybertron2.engine import view as VI
 from cybertron2.engine.data import FITTINGS, ROOMS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
+from cybertron2.engine.features.building import buildings as _BUBUILDINGS   # its own module: not an interface name (DA-25 R5)
+from cybertron2.engine.features.building import state as _BUSTATE   # its own module: not an interface name (DA-25 R5)
 
 SPEC = "cybertron2/specs/combe.yaml"
 
@@ -69,7 +71,7 @@ def test_a_small_room_takes_four_beds_a_hearth_and_bins_and_refuses_a_hand_mill_
     assert finish(w, "Ivo", do="build", what="hearth", at="Cot")[-1].startswith("You put a hearth")
     assert finish(w, "Ivo", do="build", what="bins", at="Cot")[-1].startswith("You put bins")
     b = w.s["buildings"][bid]
-    assert BL.space_words(b, {}) == "6 spaces, 6 used: 4 beds, a hearth, bins; 0 free"
+    assert _BUBUILDINGS.space_words(b, {}) == "6 spaces, 6 used: 4 beds, a hearth, bins; 0 free"
     r = do(w, "Ivo", do="build", what="hand mill", at="Cot")
     assert r.startswith("Refused: build: Cot has no free floor for a hand mill"), r
     w.apply("set", "combe", ref=("building", bid), field="fittings", value={**b["fittings"], "beds": 3})   # a bed goes
@@ -145,7 +147,7 @@ def test_an_added_room_costs_a_quarter_less_and_a_second_storey_is_refused_unles
     r = finish(w2, "Ivo", do="build", what="small room", at="Tower", storey=2)
     assert r[-1].startswith("You finished a small room on storey 2 at Tower"), r[-1]
     b = w2.s["buildings"][sb]
-    assert BL.floor(b) == 12 and BL.footprint(b) == 6                        # an upper floor takes no ground
+    assert BL.floor(b) == 12 and _BUBUILDINGS.footprint(b) == 6                        # an upper floor takes no ground
     assert do(w2, "Ivo", do="build", what="small room", at="Tower", storey=2).startswith("Refused: build: storey 2")
     assert do(w2, "Margery", do="build", what="small room", at="the Green", structure="stone").startswith(
         "Refused: build: building in stone is stone walling")
@@ -225,7 +227,7 @@ def test_stalls_house_beasts_in_winter_and_they_are_not_driven_off_without_comin
     held = {bid: w.s["buildings"][bid]}
     share, at = BL.stall_share(h, held, 6)
     assert share == 1.0 and at == bid
-    assert BL.fitting_spaces(w.s["buildings"][bid]) == 12
+    assert _BUBUILDINGS.fitting_spaces(w.s["buildings"][bid]) == 12
 
 
 def test_beasts_housed_in_stalls_graze_nothing_where_they_stand():
@@ -283,9 +285,9 @@ def test_every_seeded_house_has_beds_for_its_household_and_floor_for_what_is_in_
             continue
         w = World(spec)
         for bid, b in w.s["buildings"].items():
-            assert BL.fits(b, w.goods(b["stock"])), (f, bid)
+            assert _BUBUILDINGS.fits(b, w.goods(b["stock"])), (f, bid)
         for pid, p in w.s["parcels"].items():
-            assert BL.ground_used(pid, p, w.s["buildings"]) <= BL.ground_total(p) or BL.ground_total(p) == 0, (f, pid)
+            assert _BUBUILDINGS.ground_used(pid, p, w.s["buildings"]) <= BL.ground_total(p) or BL.ground_total(p) == 0, (f, pid)
         today = DY.blank_today()
         N.sleeping_places(w, today)
         assert today["_floor"] == CROWDED.get(f, []), (f, today["_floor"])
@@ -426,22 +428,20 @@ def test_tiers_multiply_materials_and_work_and_a_rich_building_is_named_on_arriv
 
 
 def test_a_camp_keeps_little():
-    from cybertron2.engine.features.building import api as BL
     from cybertron2.engine.data import SPACE
     from cybertron2.engine.world import World, load_spec
     w = World(load_spec("cybertron2/specs/wild_bands.yaml"))
     b = w.s["buildings"]["band_camp"]
     cap = float(SPACE["camp_store"])
-    assert BL.fits(b, {"grain": cap}) and not BL.fits(b, {"grain": cap + 1})
-    assert abs(BL.room_for(b, {"grain": cap - 5}, "grain") - 5) < 1e-6
+    assert _BUBUILDINGS.fits(b, {"grain": cap}) and not _BUBUILDINGS.fits(b, {"grain": cap + 1})
+    assert abs(_BUBUILDINGS.room_for(b, {"grain": cap - 5}, "grain") - 5) < 1e-6
 
 
 def test_a_seeded_house_has_some_free_floor_by_default():
-    from cybertron2.engine.features.building import api as BL
     from cybertron2.engine.world import World, load_spec
     w = World(load_spec("cybertron2/specs/combe.yaml"))
     b = w.s["buildings"]["hobb_house"]
-    assert BL.free_floor(b, w.goods(b["stock"])) >= 3
+    assert _BUBUILDINGS.free_floor(b, w.goods(b["stock"])) >= 3
 
 
 def test_one_who_knows_nobody_gets_a_valid_schema_with_names_left_free():
@@ -466,7 +466,6 @@ def test_a_buildings_fields_are_declared_once_and_checked_at_load():
     """DA-24 rule C: a world file's building entry of the wrong type is refused, naming the building and the field; every seeded
     record has building's declared fields, of their types (a raised one is not checked)."""
     import pytest
-    from cybertron2.engine.features.building import api as BA
     spec = load_spec(SPEC)
     bid = next(iter(spec["buildings"]))
     bad = copy.deepcopy(spec)
@@ -474,8 +473,8 @@ def test_a_buildings_fields_are_declared_once_and_checked_at_load():
     with pytest.raises(ValueError, match=f"building '{bid}' in the world file: field 'condition' must be int"):
         World(bad)
     w = world()
-    BA.check(w.s)
+    _BUSTATE.check(w.s)
     b = w.s["buildings"][bid]
     w.s["buildings"]["x"] = {**b, "fire": 0}
     with pytest.raises(ValueError, match="building 'x': field 'fire'"):
-        BA.check(w.s)
+        _BUSTATE.check(w.s)

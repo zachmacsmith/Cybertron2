@@ -9,4 +9,4 @@ the parcels' owner.
 """
 from __future__ import annotations
 
-from cybertron2.engine.features.waters.bodies import FIELDS, SHARED, body, body_of, lead, link, seed, to_wild  # noqa: F401  the interface
+from cybertron2.engine.features.waters.bodies import body, body_of, lead, link, seed, to_wild  # noqa: F401  the interface

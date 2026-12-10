@@ -11,29 +11,29 @@ Two halves, so that reading a building costs no import of the engine:
 from __future__ import annotations
 
 from cybertron2.engine.features.building.state import (  # noqa: F401  the interface: a building's record
-    COND_OF_LEVEL, FIELDS, LEVELS, LEVEL_OF_COND, SPEC, at_level, boiled, broke, building, built, changed, check, check_spec,
-    described, door, exists, fell_in, finer, finished, fire_died, fire_tonight, fitted, fitted_as, fitting_work, fittings, given, ids,
+    COND_OF_LEVEL, LEVELS, LEVEL_OF_COND, at_level, broke, building, built, changed, check_spec,
+    described, door, exists, fell_in, finer, finished, fire_died, fire_tonight, fitted, fitted_as, fitting_work, fittings, ids,
     kept, level, levelled, line_faded, line_gone, line_written, lit, lost_condition, mending, monument, name_of, node_of, parcel_of,
     rebuilt_in, refloored, repaired, rooms_now, seeded, store_of, structure_of, unfinished, went_off, works,
 )
 from cybertron2.engine.features.building.fitting_wear import (  # noqa: F401  a fitting's wear (a leaf: it reads only the rows)
-    fittings_worked, is_worn, mend_fitting, wear_by_use, wear_factor, wear_on, wore, work_at, worked, worn_words,
+    mend_fitting, wore, work_at, worked,
 )
 
-BUILDINGS = ("bedless", "cap_text", "entered", "fits", "fitting_spaces", "floor", "footprint", "free_floor", "full_note", "full_words", "gaps", "ground_free",
-             "ground_total", "ground_used", "install", "level_word", "levels_on", "places", "read", "repair_need", "room", "burnt", "room_cost",
-             "room_for", "room_words", "rooms", "seed_rooms", "set_level", "sound", "space", "space_cap", "space_words", "spot_words", "stall_share",
+BUILDINGS = ("bedless", "cap_text", "entered", "floor", "full_note", "gaps", "ground_free",
+             "ground_total", "install", "level_word", "levels_on", "places", "read", "repair_need", "room", "burnt", "room_cost",
+             "room_words", "rooms", "seed_rooms", "set_level", "sound", "space", "space_cap", "spot_words", "stall_share",
              "storeys", "tier", "tier_cost", "tier_up", "upgrade_cost", "vaulted")   # buildings.py
 
 
 ACTS = ("build", "build_cost", "build_reads", "erase", "works_words", "write", "write_units", "y_repair")   # acts.py: the build,
 #                                                          write and erase verbs, their units, the repair yield, works in words
 
-SIGNS = ("BUILDING", "building_context", "building_signs", "raid_context")   # signs.py: what a building shows, its rows and context
+SIGNS = ("building_context", "building_signs", "raid_context")   # signs.py: what a building shows, its rows and context
 
 WORDS = ("building_line", "ground_words", "tier_words")   # words.py: a building and a parcel's ground in the prompt's words
 
-NIGHT = ("breaks", "camps_fall", "fires", "heat", "night", "shelter", "wear")   # night.py: a building's night (a camp falling in,
+NIGHT = ("fires", "heat", "night", "shelter", "wear")   # night.py: a building's night (a camp falling in,
 #                    breaks, wear in levels), its fires and their heat, a sleeper's shelter
 
 SEED = ("made", "seed")   # seed.py: a building made from its record (seeding, a raise), the world file's buildings

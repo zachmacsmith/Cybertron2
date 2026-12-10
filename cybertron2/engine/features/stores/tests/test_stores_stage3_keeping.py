@@ -6,7 +6,6 @@ from cybertron2.engine import day as DY
 from cybertron2.engine.features.stores import stores as SR   # monkeypatched below: the module itself
 from cybertron2.engine.data import ITEMS, PHYSICS
 from cybertron2.engine.world import World, load_spec
-from cybertron2.engine.features.wild import vermin as WVE
 
 
 VALLEY = load_spec("cybertron2/specs/valley_s5.yaml")
@@ -99,11 +98,9 @@ def test_salt_fish_keeps_at_its_base_in_a_tub_and_worse_out_of_brine():
     assert SR.factor("salt fish", "floor") == 1.5
 
 
-def test_vermin_take_by_where_the_grain_lies_and_a_cat_cuts_mice_more_than_rats():
+def test_vermin_take_by_where_the_grain_lies():
     assert SR.exposure("floor", "rats") / SR.exposure("chest", "rats") == pytest.approx(5.0)
-    class _W:
-        s = {"buildings": {"b": {"stock": "x", "fittings": {}}}, "containers": {"x": {"goods": {"cat": 1}}}, "wild": {}}
-    assert WVE._stops(_W, "b", "voles and mice") < WVE._stops(_W, "b", "rats")
+    # a cat cutting mice more than rats is the wild's vermin rule: engine/features/wild/tests/test_wild_stores_vermin.py (DA-25 item 5a)
 
 
 def test_a_village_of_chests_shows_less_exposed_store_than_one_of_floors():

@@ -17,7 +17,7 @@ from cybertron2.engine import iface as IF, knowledge as KN, perceive as PC, prom
 from cybertron2.engine.data import MODIFIERS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
-from cybertron2.engine.features.gear import api as GEA
+from cybertron2.engine.features.gear import api as GEA, place as GEP
 
 W0B = next(p for p in ("cybertron2/specs/mono/world0b_sonnet55.yaml", "tests/fixtures/world0b_sonnet55.yaml") if os.path.exists(p))
 EEL = "cybertron2/specs/nutrition/eelmouth.yaml"
@@ -272,7 +272,7 @@ def test_the_gear_line_reaches_the_beliefs_view_from_the_one_source():
     c = eel.s["containers"][eel.hands("Peter")]
     for _ in range(400):                                                       # wear pieces down to broken (wave_regressions probe)
         GE.wear(eel, c, "wicker trap", 1.0)
-        if "broken" in " ".join(GEA.gear_words(Here(eel, "Peter"))):
+        if "broken" in " ".join(GEP.gear_words(Here(eel, "Peter"))):
             break
     here, mind = Here(eel, "Peter"), Mind(eel, "Peter")
     line = GEA.gear_line(here)

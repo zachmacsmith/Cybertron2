@@ -8,6 +8,7 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import knowledge as KN, night as N, things as TH
 from cybertron2.engine.features.building import api as BL
+from cybertron2.engine.features.building import night as BN   # a building's wear: building's own module (DA-25 R5)
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import groups as WGR
 from cybertron2.engine.data import ITEMS, PHYSICS, TECHNIQUES
@@ -123,7 +124,7 @@ def test_a_wattle_house_wears_in_frost_and_a_gale_can_hole_it(generated, monkeyp
         _frost(monkeypatch, True)                                               # every night freezes (the weather's cold, held)
         for d in range(8):                                                     # a frosty season
             w.s["day"] = 100 * k + d
-            BL.wear(w, bid, w.s["buildings"][bid], w.p)
+            BN.wear(w, bid, w.s["buildings"][bid], w.p)
         worn += BL.level(w, bid) <= 4
     assert worn >= 10                                                          # a frosty season wears most wattle a level or so
     monkeypatch.undo()
@@ -135,7 +136,7 @@ def test_a_wattle_house_wears_in_frost_and_a_gale_can_hole_it(generated, monkeyp
             w = _built(generated)
             bid = _house(w)
             w.s["day"] = k
-            BL.wear(w, bid, w.s["buildings"][bid], w.p)
+            BN.wear(w, bid, w.s["buildings"][bid], w.p)
             holed += BL.level(w, bid) <= 2
     finally:
         EV.weather = orig
@@ -163,7 +164,7 @@ def test_a_camp_is_flattened_by_a_gale_about_half_the_time(generated):  # noqa: 
             w.s["buildings"][bid]["structure"] = "camp"
             w.s["buildings"][bid]["level"] = 5
             w.s["day"] = k
-            BL.wear(w, bid, w.s["buildings"][bid], w.p)
+            BN.wear(w, bid, w.s["buildings"][bid], w.p)
             down += BL.level(w, bid) == 0
     finally:
         EV.weather = orig

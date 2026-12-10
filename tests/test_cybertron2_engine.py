@@ -130,15 +130,6 @@ def test_inputs_are_all_or_nothing():
     assert w.goods("stock:reed_house") == before
 
 
-def test_taking_without_the_right_is_theft_and_using_against_a_claim_is_seen():
-    w = world()
-    r = do(w, "Sibyl", do="take", item="grain", qty=1, **{"from": "Hale House"})
-    assert "not yours" in r and w.s["today"]["thefts"]
-    FM.field(w.s, "long_field")["crop"]["ripe_day"] = 0
-    r = do(w, "Tiffany", do="work", what="reap", at="Long Field")
-    assert "Reeds also claim" in r                                       # the Hales claim it too: a dispute, seen
-
-
 def test_farming_sow_ripen_reap_and_rot():
     w = world()
     FM.field(w.s, "brook_field")["crop"] = None

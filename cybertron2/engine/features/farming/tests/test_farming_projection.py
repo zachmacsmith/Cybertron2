@@ -3,7 +3,7 @@
 import copy
 from cybertron2.capacity import levels as LVL
 from cybertron2.engine.features.farming import projection as RO
-from cybertron2.engine.features.farming import api as FM
+from cybertron2.engine.features.farming import api as FM, farm as FMF
 from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine import day as DY
@@ -23,6 +23,6 @@ def test_a_sowing_gives_what_the_model_expects():
     c = FM.field(w.s, "long_field")["crop"]
     lv = LVL.LEVELS["standing"]
     fert = FM.field(w.s, "long_field")["fertility"]
-    model = RO._sowing("grain", fert, lv, FM.ground_mult(w.p, w, "long_field"), None) / (1 - FM.fail_chance(PHYSICS["farming"], None, "grain"))
+    model = RO._sowing("grain", fert, lv, FM.ground_mult(w.p, w, "long_field"), None) / (1 - FMF.fail_chance(PHYSICS["farming"], None, "grain"))
     engine = c["base"] / c["area"]
     assert model <= engine * 1.0001 and engine <= model * (1 + float(PHYSICS["master_yield"])) + 1e-6, (model, engine)

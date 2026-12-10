@@ -6,6 +6,7 @@ from __future__ import annotations
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.data import MONUMENTS, TIERS
 from cybertron2.engine.features.building import api as BL
+from cybertron2.engine.features.building import buildings as BLD   # its own module: ground_used, space_words are not interface names (DA-25 R5)
 
 
 def ground_words(here, pid, p) -> str:
@@ -14,7 +15,7 @@ def ground_words(here, pid, p) -> str:
     total = BL.ground_total(p)
     if total > 0:
         n = sum(1 for b in here.buildings().values() if b["parcel"] == pid)
-        used = BL.ground_used(pid, p, here.buildings())
+        used = BLD.ground_used(pid, p, here.buildings())
         word = "built ground" if p["cover"] == "built" else p["cover"]
         room = f"room for {total - used} more spaces" if used < total else "no room left"
         return f"{word}; {n} building{'s' if n != 1 else ''}, {used} of {total} spaces used, {room}"
@@ -37,7 +38,7 @@ def building_line(here, bid, held) -> str:
         rooms = BL.room_words(b) if b["structure"] != "camp" else ""
         storeys = BL.storeys(b)
         head = (f"- {b['name']}: {b['structure']}" + (f", {tier}" if tier else "") + (f", {rooms}" if rooms else "")
-                + (f" in {storeys} storeys" if storeys > 1 else "") + f"; {BL.space_words(b, here.stock(bid))}")
+                + (f" in {storeys} storeys" if storeys > 1 else "") + f"; {BLD.space_words(b, here.stock(bid))}")
         wk = b.get("works")
         if wk:
             head += f"; {BL.works_words(wk)} under way"

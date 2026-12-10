@@ -33,7 +33,7 @@ def do(w, n, **a):
 def test_a_painted_line_on_wattle_fades_with_a_break_in_levels_as_without(monkeypatch):
     """building_lines.md: one painted line on a wattle building fades with each break; with shelter in levels a lost level is the
     break (DA-24 item 4, E.4: it faded only without levels)."""
-    from cybertron2.engine.features.building import api as BA, night as BN
+    from cybertron2.engine.features.building import night as BN
     w = world()
     bid = next(b for b, x in w.s["buildings"].items() if x["name"] == "Hobb House")
     w.s["buildings"][bid]["structure"] = "wattle"
@@ -41,7 +41,7 @@ def test_a_painted_line_on_wattle_fades_with_a_break_in_levels_as_without(monkey
     w.s["buildings"][bid]["level"] = 5
     monkeypatch.setattr(BN, "wear", lambda w_, b_, x_, p_: b_ == bid)          # tonight's weather takes a level from it alone
     rec = {"breaks": []}
-    BA.breaks(w, rec, True)
+    BN.breaks(w, rec, True)
     b = w.s["buildings"][bid]
     assert rec["breaks"] == [bid] and not [ln for ln in b["lines"] if ln.get("how") == "paint"]
     assert "have faded away with the damp" in b["changes"][-1]["text"]

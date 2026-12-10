@@ -17,7 +17,7 @@ def _give(w, who, item, n):
 # ---------------------------------------------------------------------- the flax strip (u3 §1.3; B35)
 def test_a_small_sowing_of_flax_is_a_strip_beside_the_main_crop():
     from cybertron2.engine.features.farming import strips as STR
-    from cybertron2.engine.features.farming import api as FM
+    from cybertron2.engine.features.farming import api as FM, state as FMS
     w = World(load_spec("cybertron2/specs/valley_s5.yaml"))
     w.s["today"] = DY.blank_today()
     pid, par = next((p, x) for p, x in sorted(w.s["parcels"].items()) if x["cover"] == "field" and FM.standing(w, p))
@@ -30,7 +30,7 @@ def test_a_small_sowing_of_flax_is_a_strip_beside_the_main_crop():
     before = copy.deepcopy(rec["crop"])
     r = V.do(Here(w, who), Mind(w, who), {"do": "work", "what": "sow", "item": "flax seed", "qty": 0.3, "at": par["name"]})
     assert "in a strip of" in r and "of a plot" in r, r
-    rec = FM.record(FM.field(w, pid), h)
+    rec = FMS.record(FM.field(w, pid), h)
     assert rec["crop"]["kind"] == before["kind"] and rec["crop"]["seed"] == before["seed"]   # the main crop stands
     (s,) = STR.strips(FM.field(w, pid), h)
     assert s["crop"] == "flax" and s["area"] == pytest.approx(0.3 / 11, abs=1e-4)
