@@ -558,6 +558,30 @@ def vaulted(w, bid) -> dict:
     return out
 
 
+# A building's own gaps (brief 2 §4): by its structure, and a damaged building's one size larger; the sizes from the smallest.
+GAPS = {"structure": {"wattle": "small", "timber": "small", "stone": "tiny", "camp": "large"}, "damaged": 1}
+GAP_SIZES = ("tiny", "small", "medium", "large")
+
+
+def gaps(x, bid) -> str:
+    """The largest gap in a building's walls (brief 2 §4): its structure's (wattle and timber small, stone tiny), in levels (brief 4
+    §3) as built through worn, a size larger gappy (never past small), large holed, "open" failing (anything gets in); without levels
+    a damaged building's a size larger."""
+    b = BD._rec(x, bid)
+    bg = GAPS["structure"].get(b.get("structure"), "small")
+    if b.get("level") is not None:
+        lv = int(b["level"])
+        if lv <= 1:
+            return "open"
+        if lv == 2:
+            bg = "large"
+        elif lv == 3:
+            bg = GAP_SIZES[min(GAP_SIZES.index("small"), GAP_SIZES.index(bg) + 1)]
+    elif int(b.get("condition", 2)) < 2:
+        bg = GAP_SIZES[min(len(GAP_SIZES) - 1, GAP_SIZES.index(bg) + int(GAPS["damaged"]))]
+    return bg
+
+
 def stall_share(h, held, head) -> tuple:
     """Beasts housed in winter (D2-45; 02zh §4): the share of a herd its holders' stalls on its parcel take, and the building."""
     best, n = None, 0

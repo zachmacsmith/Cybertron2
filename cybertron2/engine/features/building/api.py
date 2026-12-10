@@ -20,7 +20,7 @@ from cybertron2.engine.features.building.fitting_wear import (  # noqa: F401  a 
     fittings_worked, is_worn, mend_fitting, wear_by_use, wear_factor, wear_on, wore, work_at, worked, worn_words,
 )
 
-BUILDINGS = ("cap_text", "entered", "fits", "fitting_spaces", "floor", "footprint", "free_floor", "full_note", "full_words", "ground_free",
+BUILDINGS = ("cap_text", "entered", "fits", "fitting_spaces", "floor", "footprint", "free_floor", "full_note", "full_words", "gaps", "ground_free",
              "ground_total", "ground_used", "install", "level_word", "levels_on", "places", "read", "repair_need", "room", "burnt", "room_cost",
              "room_for", "room_words", "rooms", "seed_rooms", "set_level", "sound", "space", "space_cap", "space_words", "spot_words", "stall_share",
              "storeys", "tier", "tier_cost", "tier_up", "upgrade_cost", "vaulted")   # buildings.py
