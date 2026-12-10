@@ -35,6 +35,7 @@ FIRE = tuple(f for f, d in FITTINGS.items() if d.get("fire"))
 from cybertron2.engine.world import show_fine
 from cybertron2.engine.world import and_list
 from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine.features.roads import api as RD
 
 GOING_OFF = ("fish", "dried fish", "salt fish")   # store goods whose going off is smelt the morning after (signs pass, 17 Nov)
 GOING_OFF_LEAST = 0.2                                # at least this much lost in the night to be smelt (calibrate)
@@ -413,7 +414,7 @@ def departures(w, today) -> list:
         a = s["people"][name]
         if a["alive"] and a["at"] is not None:
             here = a["at"]
-            road = next(r for r, x in s["roads"].items() if {x["a"], x["b"]} == {here, to})
+            road = RD.between(s, here, to)
             homes = w.homes(name)
             h = next((b for b in homes if s["buildings"][b]["node"] == here), None)
             if h:                                                            # the house as last seen (D4-35: not watched from afar)
@@ -425,7 +426,6 @@ def departures(w, today) -> list:
             LY.wear_way(w, road, here)                                       # a hidden end worn by use (D2-92)
             PE.chose(w, road, name, dict((today.get("travel_choices") or {}).get(name) or {}))
             if ox:                                                           # one ox goes with the party, carrying (D2-136)
-                from cybertron2.engine import roads as RD
                 HG.lead_ox(w, name, ox, road, RD.position(w, a["transit"]))
             for baby in LF.infants_of(w, name, here):                        # her infants go with her (D2-141)
                 w.apply("depart", here, person=baby, road=road, to=to)

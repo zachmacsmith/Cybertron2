@@ -28,7 +28,7 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "offers": 5,
     "parcels": 1,
     "people": 12,
-    "roads": 4,
+    "roads": 0,
     "unknown": 5,
     "waters": 0,
     "wild": 1,
@@ -51,9 +51,9 @@ READS = {  # per record kind: places that reach it from outside its owner
     "offers": 9,
     "parcels": 367,
     "people": 218,
-    "roads": 49,
+    "roads": 33,
     "unknown": 0,
-    "waters": 8,
+    "waters": 0,
     "wild": 8,
 }
 # farming's record of each parcel off the parcel (9 Dec, DA-24 item 3, landing B): a new kind, s["farming"], owned by
@@ -222,6 +222,10 @@ READS = {  # per record kind: places that reach it from outside its owner
 # through building's interface and reading it).
 # building's prompt words into building (9 Dec, DA-24 item 4): the largest cycle 46 -> 47 (building/words.py, loaded on first use
 # through building's interface and reading it); imports inside functions 307 -> 308 (that first use).
+# roads merged onto the physical features (10 Dec, lane 5): the largest cycle 49 -> 52 (roads' api, signs and seed, each counted as on
+# its lane, 48 -> 51); imports inside functions 285 -> 276 and the core's package reads 42 -> 41, both sides' falls together; the
+# weather's core importers 9 -> 8 and feature importers 10 -> 12 (roads.py and roads/signs.py, feature modules now); waters reads
+# 8 -> 0 (the waters carve's slack: its reads moved into its folder).
 # stores into engine/features/stores (10 Dec, QA-94): the largest cycle 48 -> 49 (stores' interface joins it: stores reads building
 # and the weather, and the night, the book and the prompt read stores); building's and the weather's core importers fall by one and
 # their feature importers rise by one (stores, which imports both, is a feature module now).
@@ -233,8 +237,14 @@ READS = {  # per record kind: places that reach it from outside its owner
 # building merged onto farming (9 Dec, DA-24 item 4 onto item 3): the largest cycle 42 -> 48, building's six modules (api, acts,
 # signs, seed, night, words) in the cycle the core already formed, each counted as on its lane (41 -> 47); imports inside
 # functions 306 -> 298, the wild 107 -> 106 and 34 -> 33 and parcels reads 369 -> 367, both lanes' falls together.
-OTHER = {"largest import cycle": 49, "imports inside functions": 285, "wild imports out of its folder": 108, "modules wild imports": 32, "wild slot kinds": 19,
-         "core reads of the packages": 42,
+# roads' interface (9 Dec, the roads carve): the largest cycle 48 -> 49 (roads/api.py, one more module in the cycle roads.py and the
+# core already formed); imports inside functions 298 -> 294 (every inner roads import hoisted, the interface being a leaf).
+# roads' signs into roads (9 Dec, the roads carve): the largest cycle 49 -> 50 (roads/signs.py, moved from signs.py, loaded on first
+# use through roads' interface and reading it, as herding's, farming's and building's signs are).
+# roads' seed step into roads (9 Dec, the roads carve): the largest cycle 50 -> 51 (roads/seed.py, moved from world.py, loaded on first
+# use through roads' interface and reading it).
+OTHER = {"largest import cycle": 52, "imports inside functions": 276, "wild imports out of its folder": 108, "modules wild imports": 32, "wild slot kinds": 19,
+         "core reads of the packages": 41,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
 
@@ -242,15 +252,16 @@ OTHER = {"largest import cycle": 49, "imports inside functions": 285, "wild impo
 # and modules outside the engine importing it; the names they use; the outside modules importing any module of it but its public
 # interface (every importer, until it has one); reads of its records from outside the folder. Each only falls.
 FEATURES = {
-    "herding": {"core": 10, "features": 4, "outside": 0, "names": 37, "past interface": 0, "reads": 16},
+    "herding": {"core": 9, "features": 6, "outside": 0, "names": 37, "past interface": 0, "reads": 16},   # core 10 -> 9, features 4 -> 5: roads.py, which leads oxen on the road, moved into features/roads (its own folder); features 5 -> 6: roads/signs.py asks herding whether a party leads a pack ox
     "farming": {"core": 13, "features": 8, "outside": 7, "names": 41, "past interface": 0, "reads": 0},   # herding's husbandry and signs (item 2); names 45 -> 46: the seed step out of world (seed_soil, seed_field for normalise_crop), seed_soil goes with the state move
     "building": {"core": 11, "features": 4, "outside": 3, "names": 52, "past interface": 0, "reads": 281},   # names 46 -> 52: a fitting's wear moved in (QA-94), verbs asks six of its names through the interface where it imported engine/wear.py
     "waters": {"core": 2, "features": 3, "outside": 1, "names": 6, "past interface": 0, "reads": 0},   # water bodies carved (QA-94): before, engine/waters.py, 9 importers, 5 names, 8 reads of s["waters"] outside it
-    "weather": {"core": 9, "features": 10, "outside": 0, "names": 18, "past interface": 0, "reads": 0},   # climate and environment into features/weather (QA-94): before, 19 importing modules, 18 names, no interface; farming core 14 -> 13, features 7 -> 8 (environment, which asks farming whether a crop stands high, is a feature module now)
+    "weather": {"core": 8, "features": 12, "outside": 0, "names": 18, "past interface": 0, "reads": 0},   # climate and environment into features/weather (QA-94): before, 19 importing modules, 18 names, no interface; farming core 14 -> 13, features 7 -> 8 (environment, which asks farming whether a crop stands high, is a feature module now)
     "stores": {"core": 5, "features": 4, "outside": 0, "names": 22, "past interface": 1, "reads": 0},   # stores into features/stores (QA-94): before, engine/stores.py, 9 importers, 22 names (one underscore: _cap, now space_cap); past interface 1 is founders.py (frozen, OA-14: an import path only)
     "wild": {"core": 1, "features": 0, "outside": 3, "names": 21, "past interface": 0, "reads": 0},
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 0, "reads": 0},   # its interface (api.py), 9 Dec
     "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 0, "reads": 0},   # its interface (api.py)
+    "roads": {"core": 4, "features": 2, "outside": 0, "names": 18, "past interface": 0, "reads": 33},   # its interface (api.py), the roads carve: past it 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38); named queries (between, days_of, end_of, is_road) for day, night and world (names 14 -> 18, reads 38 -> 33)
 }
 
 
@@ -286,7 +297,7 @@ def test_the_structure_measures_only_fall():
 # A feature's underscore names used from outside its folder (9 Dec, DA-24 section 3): none from the engine or the tools; the tests'
 # uses are counted per feature and may only fall (QA-93: they move to the public path or into the feature's own tests).
 PRIVATE = {"cybertron2": {"stores": 2},   # founders.py's stores._cap, twice: founders is frozen (OA-14); stores' interface names it space_cap
-            "tools": {}, "tests": {"wild": 88, "weather": 11, "herding": 9, "life": 8, "farming": 1}}
+           "tools": {}, "tests": {"wild": 88, "weather": 11, "herding": 9, "life": 8, "farming": 1, "roads": 3}}
 
 
 def test_private_uses_only_fall():

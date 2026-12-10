@@ -10,6 +10,7 @@ from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.features.weather import api as EV
+from cybertron2.engine.features.roads import api as RD
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 
@@ -287,10 +288,10 @@ def test_tracks_are_plain_in_snow_and_a_hunter_counts_them():
     w.cold_days = {0, 1, 2}
     w.s["day"] = 2
     tr = {"road": next(iter(w.s["roads"])), "pos": 1, "day": 1, "kind": "tracks", "n": 3, "toward": "Ashwood", "by": []}
-    x = SG.trace_context(w, tr)
-    texts = {r.get("knows"): r["text"](x) for _, r in SG.true_rows(SG.TRACE, x)}
+    x = RD.trace_context(w, tr)
+    texts = {r.get("knows"): r["text"](x) for _, r in SG.true_rows(RD.TRACE, x)}
     assert "plain in the snow" in texts[None] and "three people" in texts["hunt"]
-    assert "three" not in " ".join(SG.roll(SG.TRACE, x, w.rng("t"), know=set()))
+    assert "three" not in " ".join(SG.roll(RD.TRACE, x, w.rng("t"), know=set()))
 
 
 def test_a_grave_is_dug_by_several_and_over_days_and_a_thaw_makes_the_rest_easier():

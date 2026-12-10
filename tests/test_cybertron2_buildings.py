@@ -3,7 +3,8 @@ import copy
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import night as N, perceive as PC, prompt as PR, roads as RD, verbs as V
+from cybertron2.engine import night as N, perceive as PC, prompt as PR, verbs as V
+from cybertron2.engine.features.roads import api as RD
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine import view as VI
 from cybertron2.engine.data import BLUEPRINTS, FITTINGS, ROOMS, TECHNIQUES

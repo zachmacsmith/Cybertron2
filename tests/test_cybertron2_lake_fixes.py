@@ -112,7 +112,7 @@ def test_a_drying_batch_of_almost_nothing_is_refused_and_a_part_batch_is_rounded
 def test_the_killing_frost_sign_does_not_say_the_water_froze():
     texts = [row["text"](None) for row in SG.WEATHER if "killing frost" in str(row.get("text", lambda x: "")(None))] \
         if hasattr(SG, "WEATHER") else []
-    src = open("cybertron2/engine/signs.py").read()
+    src = open("cybertron2/engine/signs.py").read() + open("cybertron2/engine/features/roads/signs.py").read()
     assert "frozen through" not in src
     assert all("frozen" not in t for t in texts)
 
@@ -221,14 +221,15 @@ def test_game_grown_wary_is_read_by_a_hunter_on_that_ground():
 
 
 def test_a_fight_on_the_road_leaves_a_trace_that_day_and_the_next():
-    from cybertron2.engine import roads as RD, signs as SG2
+    from cybertron2.engine.features.roads import roads as RD
     w = world()
     rid = next(iter(w.s["roads"]))
     RD._fight_trace(w, {"road": rid, "pos": 1}, "Ralf", "Baldwin")
     tr = [x for x in w.s["traces"] if x["kind"] == "fight"]
     assert tr and set(tr[0]["by"]) == {"Ralf", "Baldwin"}
-    x = SG2.trace_context(w, tr[0])
-    got = [r["text"](x) for r in SG2.TRACE if r["when"](x)]
+    from cybertron2.engine.features.roads import api as RDA                # the road's rows (roads' signs)
+    x = RDA.trace_context(w, tr[0])
+    got = [r["text"](x) for r in RDA.TRACE if r["when"](x)]
     assert any("trampled and scuffed, dark spots of blood" in g for g in got)
     assert any("two people fought here" in g for g in got)
 
@@ -240,9 +241,9 @@ def test_a_party_on_the_last_stretch_in_is_seen_from_the_village():
     other = r["b"] if r["a"] == "Meresby" else r["a"]
     w.s["people"]["Baldwin"]["transit"] = {"road": rid, "to": "Meresby", "left": w.d, "arrive": w.d}
     w.s["containers"][w.hands("Baldwin")]["goods"]["crude weapon"] = 1.0
-    from cybertron2.engine import signs as SG2
+    from cybertron2.engine.features.roads import api as RDA                # a party on the last stretch in (roads' signs)
     out = []
-    SG2._road_coming(Here(w, "Ralf"), lambda about, text, sal, *a, **k: out.append((text, k)))
+    RDA.road_coming(Here(w, "Ralf"), lambda about, text, sal, *a, **k: out.append((text, k)))
     if not Here(w, "Ralf").wet():
         assert out and "coming this way" in out[0][0] and "club or a spear" in out[0][0]
 

@@ -41,6 +41,7 @@ OWNERS = {
     "waters": ("engine/features/waters/bodies.py",),             # a water body's record and its shared stocks (D2-229)
     "wild": ("engine/features/wild/",),
     "mind": ("engine/minds.py",),
+    "roads": ("engine/features/roads/",),                     # a road's record (s["roads"]): roads' folder (the roads carve)
 }
 
 # Fields of a record that are another owner's, by (kind, field), written by the generic setters (set, set_thing, gear_night) only
@@ -465,8 +466,8 @@ def slot_kinds(module="cybertron2.engine.features.wild.package") -> int:
 # ---------------------------------------------------------------------------------------------------------------------- features
 # The locality queue (DA-24): a feature carved whole has one public interface module; code outside its folder imports only that,
 # and reads none of its records. Counted per feature from the syntax tree.
-FEATURE_RECORDS = {"herding": ("herds",), "farming": ("farming",), "building": ("buildings",), "wild": (), "woods": (), "life": (), "waters": ("waters",), "weather": (), "stores": ()}
-FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api", "woods": "api", "life": "api", "building": "api", "waters": "api", "weather": "api", "stores": "api"}           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
+FEATURE_RECORDS = {"herding": ("herds",), "farming": ("farming",), "building": ("buildings",), "wild": (), "woods": (), "life": (), "waters": ("waters",), "weather": (), "stores": (), "roads": ("roads",)}
+FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api", "woods": "api", "life": "api", "building": "api", "waters": "api", "weather": "api", "stores": "api", "roads": "api"}           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
 
 
 def feature_use(feat) -> dict:

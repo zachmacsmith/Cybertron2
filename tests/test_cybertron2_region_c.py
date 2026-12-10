@@ -6,7 +6,7 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import roads as RD
+from cybertron2.engine.features.roads import api as RD
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec

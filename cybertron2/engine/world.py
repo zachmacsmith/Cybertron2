@@ -56,6 +56,7 @@ from cybertron2.engine import packs as PK
 from cybertron2.engine.features.waters import api as WA
 from cybertron2.engine.schema import WORLD_SCHEMA
 from cybertron2.engine.features.life import api as LF
+from cybertron2.engine.features.roads import api as RD
 
 STAGES = {0: "fed", -1: "hungry", -2: "starving"}
 CONDITION = {2: "sound", 1: "damaged", 0: "ruined"}
@@ -295,7 +296,7 @@ class World:
 
     def event(self, place, kind, text, actor=None, target=None, about=(), salience=0.3, tags=(), sense="sight", concerns=(), **extra):
         """Something that happened, at a place (D4-35): a node or a road. Perception reads it there."""
-        if place is None or (place not in self.s["nodes"] and place not in self.s["roads"]):
+        if place is None or (place not in self.s["nodes"] and not RD.is_road(self.s, place)):
             raise PlaceError(f"event {kind!r} without a place")
         self.s["seq"] += 1
         e = {"id": f"E{self.s['seq']}", "day": self.d, "place": place, "kind": kind, "actor": actor, "target": target,
@@ -657,7 +658,6 @@ def p_office(w, inst, field, value, by=None):
 
 
 def _stretch_of(w, a):
-    from cybertron2.engine import roads as RD
     return RD.position(w, a["transit"]) if a.get("transit") else None
 
 
@@ -819,17 +819,8 @@ def seed_places(w, spec) -> None:
 
 
 def seed_roads(w, spec) -> None:
-    """Roads between places, their stretches and ends."""
-    s = w.s
-    for i, e in enumerate(spec.get("roads") or spec.get("edges") or []):
-        a, b, k = e[0], e[1], int(e[2]) if len(e) > 2 else 1
-        extra = next((x for x in e[3:] if isinstance(x, dict)), {})
-        from cybertron2.engine import roads as RD
-        s["roads"][f"road:{a}-{b}"] = {"a": a, "b": b, "days": k, "track": "track" in e[3:],     # a track lets carts pass
-                                       "way": extra.get("way", "an unexplored way"),             # seen from the known end (D4-47)
-                                       **RD.build(extra, k)}                                    # terrain, stretches (D2-104)
-        from cybertron2.engine import layout as LY
-        s["roads"][f"road:{a}-{b}"]["ends"] = LY.build_ends(w, extra, a, b)                   # a side and parcels (D2-90)
+    """Roads between places, their stretches and ends (roads' seed step)."""
+    RD.seed(w, spec)
 
 
 def seed_buildings(w, spec) -> None:
@@ -916,7 +907,7 @@ def seed_things(w, spec) -> None:
     s = w.s
     for t in spec.get("things") or []:                                     # things lying at a spot from the start (D2-85)
         if t.get("road"):                                                  # on a stretch of road (world/roads.md)
-            rid = next(r for r, x in s["roads"].items() if {x["a"], x["b"]} == set(t["road"]))
+            rid = RD.between(s, *t["road"])
             cid = GO.p_new_thing(w, rid, None, t.get("kind", "pile"), by=t.get("by"), hidden=t.get("hidden"),
                               stretch=int(t.get("stretch", 1)))
         else:

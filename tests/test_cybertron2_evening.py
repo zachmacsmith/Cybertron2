@@ -179,7 +179,8 @@ def test_groups_that_are_no_more_leave_the_list_of_ones_beasts():
 def test_no_sign_invents_an_act_and_a_byre_has_no_dwellers():
     import inspect
     from cybertron2.engine import signs as SG
-    src = inspect.getsource(SG)
+    from cybertron2.engine.features.roads import signs as RSG             # the road's rows (roads' signs, the roads carve)
+    src = inspect.getsource(SG) + inspect.getsource(RSG)
     for t in ("was heard weeping", "grey-faced and silent", "short with everyone"):
         assert t not in src                                                     # an act or a feeling the person did not choose
     w = _world()
