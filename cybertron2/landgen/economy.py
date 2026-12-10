@@ -34,6 +34,7 @@ import contextlib
 import sys
 
 from cybertron2.capacity import keeps as CAP
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.data import ITEMS, TECHNIQUES
 from cybertron2.capacity import cal as CAL
@@ -63,9 +64,14 @@ def _world(spec: dict):
         return World(copy.deepcopy(spec))
 
 
+def _at(w, nid, fitting=None) -> list:
+    """The buildings at a node, by id (none for no node), with a fitting if one is named."""
+    return BL.ids(w, node=nid, fitting=fitting) if nid is not None else []
+
+
 def _home_node(w, n):
     h = w.homes(n)
-    return w.s["buildings"][h[0]]["node"] if h else w.s["people"][n].get("at")
+    return BL.node_of(w, h[0]) if h else w.s["people"][n].get("at")
 
 
 def _eaters(w, folk) -> float:
@@ -80,9 +86,9 @@ def _herd_node(w, h):
 def _container_node(w, c):
     if c.get("kind") == "hands":
         return (w.s["people"].get(c.get("of")) or {}).get("at")
-    for b in w.s["buildings"].values():
-        if c is w.s["containers"].get(b.get("stock")):
-            return b["node"]
+    for bid in BL.ids(w):
+        if c is w.s["containers"].get(BL.store_of(w, bid)):
+            return BL.node_of(w, bid)
     return (w.s["parcels"].get(c.get("parcel")) or {}).get("node") or c.get("node")
 
 
@@ -117,7 +123,7 @@ def run_balance(w, days: int, nid=None, folk=None) -> dict:
     have_food = _stock(w, "food", nid) + crops * grain + wild + milk + woods * CAP.WILD * days / year \
         + fields * (CAP.PLOT["grain"] - CAP.PLOT["seed"]) * grain * max(0, days - year) / year
     hearths = max(1, -(-len(folk) // int(CAP.PEOPLE_A_HEARTH)))                # households keep a fire each; about 4.5 to a hearth
-    homes = {h for n in folk for h in w.homes(n) if (w.s["buildings"][h].get("fittings") or {}).get("hearth")}
+    homes = {h for n in folk for h in w.homes(n) if BL.fitted(w, h, "hearth")}
     hearths = max(hearths if not homes else 0, len(homes))
     cold = sum(CAL.cold_share(w, d, None if nid is None else {nid}) for d in range(w.d, w.d + days))
     hp = w.p["heat"]
@@ -177,8 +183,8 @@ def check(spec: dict) -> dict:
     def node_heat(nid):
         pars = [p for p in w.s["parcels"].values() if p["node"] == nid]
         store = sum(float(q) * float((ITEMS.get(i) or {}).get("heat", 0.0) or 0.0)
-                    for b in w.s["buildings"].values() if b["node"] == nid
-                    for i, q in ((w.s["containers"].get(b.get("stock")) or {}).get("goods") or {}).items())
+                    for bid in _at(w, nid)
+                    for i, q in ((w.s["containers"].get(BL.store_of(w, bid)) or {}).get("goods") or {}).items())
         flow = sum(CAP.wood_flow(p) for p in pars) * CAP.FIREWOOD_HEAT * days / year
         stand = sum(float((p["res"].get("dead") or {}).get("S", 0)) * float(ITEMS["firewood"]["heat"])
                     + float((p["res"].get("young") or {}).get("S", 0)) * float(ITEMS["firewood"]["heat"])
@@ -202,7 +208,7 @@ def check(spec: dict) -> dict:
         deficit = max(0.0, len(folk) - caps[nid]["food_people"])
         need, have = run_balance(w, days, nid, folk)["food"]
         in_run = max(0.0, need - have) / max(days, 1)
-        hearths = len({h for n in folk for h in w.homes(n) if (w.s["buildings"][h].get("fittings") or {}).get("hearth")}) \
+        hearths = len({h for n in folk for h in w.homes(n) if BL.fitted(w, h, "hearth")}) \
             or -(-len(folk) // int(CAP.PEOPLE_A_HEARTH))
         fuel_short = max(0.0, hearths * night(nid) * days - node_heat(nid)) / max(days, 1)       # heat a day to bring in
         if deficit < 0.5 and fuel_short <= 0:
@@ -239,9 +245,9 @@ def check(spec: dict) -> dict:
         if inst.get("kind") != "household" or not inst["members"]:
             continue
         meals = 0.0
-        for bid, b in w.s["buildings"].items():
-            if b.get("household") == iid or iid in [c["claimant"] for c in w.claims_on(("building", bid))]:
-                st = w.s["containers"].get(b.get("stock")) or {}
+        for bid in BL.ids(w):
+            if BL.kept(w, bid, "household") == iid or iid in [c["claimant"] for c in w.claims_on(("building", bid))]:
+                st = w.s["containers"].get(BL.store_of(w, bid)) or {}
                 for item, q in (st.get("goods") or {}).items():
                     meals += float(q) * float((ITEMS.get(item) or {}).get("food", 0.0) or 0.0)
         per = meals / len(inst["members"])
@@ -256,14 +262,12 @@ def check(spec: dict) -> dict:
     lows = {}
     for nid in w.s["nodes"]:
         woods = sum(p["size"] for p in w.s["parcels"].values() if p["node"] == nid and p["cover"] in ("forest", "scrub"))
-        for bid, b in w.s["buildings"].items():
-            if b["node"] != nid or not (b.get("fittings") or {}).get("hearth"):
-                continue
-            st = w.s["containers"].get(b.get("stock")) or {}
+        for bid in _at(w, nid, "hearth"):
+            st = w.s["containers"].get(BL.store_of(w, bid)) or {}
             heat_in = sum(float(q) * float((ITEMS.get(i) or {}).get("heat", 0.0) or 0.0) for i, q in (st.get("goods") or {}).items())
             nights = heat_in / float(w.p["heat"]["normal"])
             if nights < T["fuel_nights"] and woods == 0:
-                lows[b["name"]] = round(nights, 1)
+                lows[BL.name_of(w, bid)] = round(nights, 1)
     out["fuel"] = {"level": "warn", "ok": not lows, "detail": lows or "every hearth has wood in store or woods at hand"}
     # growth: children on and a long run; births projected for couples trying about half the nights (D2-162: a birth about every
     # 12 days then, at the default lifespan; scaled), against the land (c2_combe: three births, and the land ran out)

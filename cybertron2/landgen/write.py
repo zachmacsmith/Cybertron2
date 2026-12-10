@@ -22,6 +22,7 @@ import yaml
 from cybertron2.landgen import field as F, keyed, macro as MAC, names as NM, physical as P, roads as RDS, settle as LST, vocab as VOC
 from cybertron2.capacity import keeps as CAP
 from cybertron2.peoplegen import generate as GEN
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.world import World
 from cybertron2.engine.world import load_spec
 from cybertron2.engine.world import merge
@@ -573,7 +574,7 @@ def _capacity_as_generated(world: dict, settings: dict, settlements: list) -> di
     w = World({**settings, **copy.deepcopy(world), "days": int(settings.get("days", 24))})
     out = {}
     for s in settlements:
-        people = sum(1 for n in w.s["people"] if w.homes(n) and w.s["buildings"][w.homes(n)[0]]["node"] == s.key)
+        people = sum(1 for n in w.s["people"] if w.homes(n) and BL.node_of(w, w.homes(n)[0]) == s.key)
         cap = CAP.node(w, s.key)
         out[s.name] = {"people": people, "share": round(people / max(1e-9, min(cap["food_people"], cap["heat_people"])), 2),
                        "target": round(max(s.targets.values()), 2)}

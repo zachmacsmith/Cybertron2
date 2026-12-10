@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.features.farming import api as FM
+from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.data import CROPS, PHYSICS
 from cybertron2.capacity import food as FD, levels as LVL, sources as SO
 from cybertron2.capacity import cal as CAL
@@ -429,7 +430,7 @@ def homes_by_node(w) -> dict:
     out = {nid: [] for nid in w.s["nodes"]}
     for n in w.living():
         h = w.homes(n)
-        nid = w.s["buildings"][h[0]]["node"] if h else w.s["people"][n].get("at")
+        nid = BL.node_of(w, h[0]) if h else w.s["people"][n].get("at")
         if nid in out:
             out[nid].append(n)
     return out

@@ -19,14 +19,17 @@
 # store_of, fitted, built, exists, ids) in layout, perceive, signs, prompt, workable, world, night, herding's husbandry, fuel_budget
 # and landgen's gates, where they read the record; no name added. reads 103 -> 92, features 15 -> 19 (10 Dec, DA-25 item 1): life's
 # births and illness (where a mother sleeps: its place, fire and structure), the bots' day (its house by id: store, fittings, name)
-# and herding's signs and road ask building by id, which adds four feature modules importing its interface.
+# and herding's signs and road ask building by id, which adds four feature modules importing its interface. reads 92 -> 83,
+# outside 3 -> 6 (10 Dec, DA-25 item 1): landgen's economy check and writer and capacity's model ask building by id (ids, node_of,
+# store_of, fitted, kept, name_of) where they read the record, which adds three modules outside the engine importing its
+# interface; their outputs are unchanged.
 [reached]
 "core" = 12
 "features" = 19
-"outside" = 3
+"outside" = 6
 "names" = 59
 "past interface" = 0
-"reads" = 92
+"reads" = 83
 
 # Its underscore names used by tests outside this folder (tools/arch_measure.private_uses); a test of its internals moves
 # into tests/ here (DA-25 item 5a).
@@ -37,5 +40,5 @@ tests = 0
 # 319 -> 216 -> 196 -> 189 -> 188 (10 Dec, DA-25 item 1): building answers by id (ids, name_of, store_of, fitted, kept, level,
 # space, room) where book, verbs, processing, stores, the wild and knowledge read the record
 [records]
-"reads buildings" = 131   # 142 -> 131 with [reached] reads; 188 -> 142 (10 Dec, DA-25 item 1): with [reached] reads
+"reads buildings" = 122   # 131 -> 122 and 142 -> 131 with [reached] reads; 188 -> 142 (10 Dec, DA-25 item 1): with [reached] reads
 "writes buildings" = 3
