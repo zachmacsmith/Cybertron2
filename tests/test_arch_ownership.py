@@ -226,6 +226,8 @@ READS = {  # per record kind: places that reach it from outside its owner
 # its lane, 48 -> 51); imports inside functions 285 -> 276 and the core's package reads 42 -> 41, both sides' falls together; the
 # weather's core importers 9 -> 8 and feature importers 10 -> 12 (roads.py and roads/signs.py, feature modules now); waters reads
 # 8 -> 0 (the waters carve's slack: its reads moved into its folder).
+# processing's record and its lots in a leaf (state.py, rule C), its behaviour loaded on first use (10 Dec, QA-94): imports inside
+# functions 276 -> 265 (process.py's imports of the data, the fuel and its own reads hoisted; one in the interface's __getattr__).
 # processing containers into engine/features/processing (10 Dec, QA-94): the largest cycle 52 -> 53 (processing's interface joins it:
 # it imports process.py, which reads the night, verbs and knowledge, and the night, verbs, knowledge and the book read it); core reads
 # of the packages 41 -> 40 (process.py's place.spate hook is a feature module's now); building's, the weather's and stores' core
@@ -247,7 +249,7 @@ READS = {  # per record kind: places that reach it from outside its owner
 # use through roads' interface and reading it, as herding's, farming's and building's signs are).
 # roads' seed step into roads (9 Dec, the roads carve): the largest cycle 50 -> 51 (roads/seed.py, moved from world.py, loaded on first
 # use through roads' interface and reading it).
-OTHER = {"largest import cycle": 53, "imports inside functions": 276, "wild imports out of its folder": 108, "modules wild imports": 32, "wild slot kinds": 19,
+OTHER = {"largest import cycle": 53, "imports inside functions": 265, "wild imports out of its folder": 108, "modules wild imports": 32, "wild slot kinds": 19,
          "core reads of the packages": 40,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 

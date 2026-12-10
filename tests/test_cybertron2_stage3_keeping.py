@@ -256,6 +256,24 @@ def test_flax_rets_in_water_a_night_and_on_the_grass_three():
     assert c["lot"]["done"] == 0 and abs(c["goods"]["retted flax"] - 40.0) < 1e-6 or c["lot"]["out"] == 0
 
 
+
+def test_the_lots_the_acts_make_carry_exactly_their_declared_fields():
+    """Rule C (DA-24): a lot hung on the racks and one laid to ret are checked as they are made, and hold the fields processing
+    declares (LOT; `ground` for retting), nothing else."""
+    w = fish_world()
+    hand(w, RP["me"], fish=30)
+    do(w, RP["me"], do="make", what="smoke fish")
+    (_, c), = lots(w, "smokehouse").items()
+    assert set(c["lot"]) == set(PROC.LOT)
+    w = world(RIVER, calendar=AUTUMN)
+    hand(w, RP["me"], flax=50)
+    water = next(p for p, x in sorted(w.s["parcels"].items()) if x["node"] == RP["node"] and x["cover"] == "water")
+    do(w, RP["me"], do="make", what="ret flax", at=w.s["parcels"][water]["name"])
+    c = next(iter(PROC.lots(w.s["containers"], pid=water).values()))
+    assert set(c["lot"]) == set(PROC.LOT) | {"ground"}
+    for cid, c in PROC.lots(w.s["containers"]).items():
+        PROC.check(cid, c["lot"])
+
 # ---------------------------------------------------------------------------------------------------------------------- u5
 def house(spec_world, fittings=None, goods=None):
     b = {"structure": "wattle", "fittings": fittings or {}, "rooms": [{"kind": "small room", "floor": 6, "storey": 1},
