@@ -3,6 +3,7 @@ record checked (rule C)."""
 from __future__ import annotations
 
 from cybertron2.engine.features.roads import api as RD
+from cybertron2.engine.features.roads import state as RST   # a road record checked by its own module (check is not an interface name, DA-25 R5)
 
 
 def seed(w, spec) -> None:
@@ -17,4 +18,4 @@ def seed(w, spec) -> None:
         from cybertron2.engine import parcel_graph as PG
         s["roads"][f"road:{a}-{b}"]["ends"] = PG.build_ends(w, extra, a, b)                   # a side and parcels (D2-90)
     for rid, r in s["roads"].items():
-        RD.check(rid, r)
+        RST.check(rid, r)
