@@ -308,7 +308,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # the day, the evening and the prompt read there, so memory no longer imports perceive.
 # imports inside functions 246 -> 247 (10 Dec, DA-25 item 4): processing's projection (a day of smoking, for the fuel budget) is
 # one more lazy branch of its interface, loaded on first use like its behaviour.
-OTHER = {"core modules standing on a feature": 7, "two-way core modules": 3, "imports inside functions": 247,
+# imports inside functions 247 -> 246 (10 Dec, DA-25 item 4): the gates import the wild's interface once, for its projection,
+# where they imported it twice to rebuild the first run day.
+OTHER = {"core modules standing on a feature": 7, "two-way core modules": 3, "imports inside functions": 246,
          "core reads of the packages": 41}
 
 
