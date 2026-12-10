@@ -21,7 +21,7 @@ from cybertron2.engine import learning as LR
 from cybertron2.engine import lore as LO
 from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.features.building import api as BL
-from cybertron2.engine.features.stores import stores as SR
+from cybertron2.engine.features.stores import api as SR
 from cybertron2.engine.data import CROPS
 from cybertron2.engine.data import CROP_OF
 from cybertron2.engine.data import FITTINGS
