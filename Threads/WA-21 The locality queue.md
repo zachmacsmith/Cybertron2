@@ -9,7 +9,7 @@ updated: "2026-12-10"
 
 *queued · arch · touched 10 Dec (today)*
 
-> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]]: items 1, 2, 4, 5b at their stop rules ([[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]]). Imports inside functions 246 -> 148, CI green on all three batches ([[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]] (15)). Next: the next report section by 23:40; hygiene --record before the session ends.
+> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]]: items 1, 2, 4, 5b at their stop rules ([[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]]). Imports pass done (246 -> 148, CI green); leftovers 31 to 33 logged (the journal's sign tables by namespace, data's and renewal's load-time loads). Next: the next report section by 23:40; hygiene --record before the session ends.
 
 ## What it is
 Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).
