@@ -16,7 +16,7 @@ from cybertron2.engine.data import SEASONS
 from cybertron2.engine.world import and_list
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.farming import api as FM
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import learning as LR
 from cybertron2.engine import lore as LO
 from cybertron2.engine import process as PROC

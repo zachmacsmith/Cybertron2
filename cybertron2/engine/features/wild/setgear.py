@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from cybertron2.engine.owners import sets as SE
 from cybertron2.engine.features.wild import switches as SW
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine.features.wild import methods as MT
 from cybertron2.engine.features.wild import water as WT
 from cybertron2.engine.features.wild.kinds import HUNT
@@ -89,7 +89,7 @@ def _set_night(w, m, st) -> dict:
         if c.get("kind") != "set" or not sp or sp.get("sprung") is not None or sp.get("weir"):   # a weir's traps: its own rule
             continue
         node = c["node"]
-        placed = "gear" in sp
+        placed = GE.placed(c)
         tech = sp["method"]
         if not placed:
             if w.d - int(sp["set_day"]) >= int(sp.get("life", 8)):

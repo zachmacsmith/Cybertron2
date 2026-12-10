@@ -9,7 +9,7 @@ import math
 from cybertron2.engine.bots_livelihood import _gather_wood, _store_moves, _wood_units, policy
 from cybertron2.engine.data import EDIBLE, ITEMS, RESOURCES, TECHNIQUES, WATER_WORKS
 from cybertron2.engine import clocks as CK
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import process as PROC
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.features.wild import plants as PL
@@ -169,7 +169,7 @@ def traps(day, who=None, live=False) -> list:
         if c.get("kind") != "set" or c.get("by") != who or c.get("node") != day.node or sp.get("method") != "trap in water" or sp.get("weir"):
             continue
         if live and (sp.get("sprung") is not None or sp.get("state") in ("up", "spent") or GE.fishing(c) <= 0
-                     or ("gear" not in sp and day.w.d - int(sp["set_day"]) >= int(sp.get("life", 8)))):
+                     or (not GE.placed(c) and day.w.d - int(sp["set_day"]) >= int(sp.get("life", 8)))):
             continue
         out.append((cid, c))
     return out
@@ -206,12 +206,12 @@ def _lifts(day, who) -> list:
         if TH.is_weir(c) and any(c.get("by") != m and cid in TH.known_here(day.w, m, day.node) for m in before):
             continue
         sp = c.get("set") or {}
-        if "gear" in sp and not TH.is_weir(c):                                  # placed gear: tended, one act for all it holds, the
+        if GE.placed(c) and not TH.is_weir(c):                                  # placed gear: tended, one act for all it holds, the
             if sp.get("state") == "up":                                         # broken brought home, the rest set again (u2 §3)
                 continue
             q = sum(float(x) for i, x in c["goods"].items() if i in EDIBLE)
             fresh = sp.get("state") == "spent" and int(sp.get("tended", -1)) < int(sp.get("sprung", -1) or -1)
-            if q > 1e-6 or fresh or any(not GE.sound(x) for x in GE.laid_pieces(c, "wicker trap")):
+            if q > 1e-6 or fresh or GE.broken_laid(c, "wicker trap"):
                 act = {"do": "tend", "thing": c["tag"]} if c.get("tag") else \
                     {"do": "tend", "what": "wicker traps", "at": day.pname(c["parcel"])}
                 out.append((act, "fish", q))
@@ -506,8 +506,7 @@ def _trap_gear(day, p, want, ahead=True) -> None:
     """A fisher's traps kept in repair (u3 §3.4) and made (u3 §2.2): the broken in hand mended when withies are to hand; more traps
     made, up to the batch a unit, while those standing and in hand fall short of `want` and the run is near; withies cut on the
     willow when short (engine/features/wild/willow.py), else from young growth."""
-    hands = day.w.s["containers"][day.here.hands]
-    broken = sum(1 for x in GE.pieces(hands, "wicker trap", day.w) if not GE.sound(x))
+    broken = GE.broken(day.w, day.here.hands, "wicker trap")
     withies = day.reach("withies")
     if broken and withies >= 0.05 * broken and day.knows("wicker trap"):
         p.add("b", {"do": "make", "what": "mend", "item": "wicker trap"}, 1)

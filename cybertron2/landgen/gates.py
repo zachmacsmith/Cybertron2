@@ -26,7 +26,7 @@ from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine import clocks as CK
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import livelihoods as LV
 from cybertron2.engine import packs as PK
@@ -297,7 +297,7 @@ def making_gates(w, spec=None) -> list:
             if not on("M3") or not setters or first is None:
                 continue
             item = GEAR_OF[tech]
-            held = sum(GE.sound_count(w.s["containers"][w.hands(m)], item, w) for m in ms)
+            held = sum(GE.sound_held(w, w.hands(m), item) for m in ms)
             short = max(0, want * len(setters) - held)
             if short <= 0:
                 continue

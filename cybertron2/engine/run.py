@@ -22,6 +22,7 @@ from cybertron2.engine import bots_livelihood as BLV
 from cybertron2.engine import exchange as EX
 from cybertron2.engine import views as VW
 from cybertron2.engine.features.waters import api as WA
+from cybertron2.engine.features.gear import api as GE
 
 
 def _runner(J, cost, conv, d) -> dict:
@@ -177,6 +178,7 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
     if mode in ("continue", "resume_last"):                                 # the world as it was at the end of that day
         w.s = restored["world"]
         WA.link(w)                                                          # a body's stock one record again (D2-229)
+        GE.check(w.s)                                                       # its pieces and laid gear as declared (DA-24 rule C)
         start_day = int(at.split(".")[0][1:]) + 1
     backend = backend or os.environ.get("LLM_BACKEND") or "claude_code"
     out.mkdir(parents=True, exist_ok=True)

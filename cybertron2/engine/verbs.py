@@ -17,7 +17,7 @@ import math
 from cybertron2.engine import renewal as RN, yields as YD
 from cybertron2.engine import knowledge as KN, modifiers as MOD, perceive as PC, things as TH
 from cybertron2.engine.features.farming import api as FM
-from cybertron2.engine.data import FITTINGS, ITEMS, TECHNIQUES, THINGS, TRY
+from cybertron2.engine.data import FITTINGS, ITEMS, TECHNIQUES, THINGS
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine import clocks as CK
 from cybertron2.engine import process as PROC
@@ -27,7 +27,7 @@ from cybertron2.engine.data import LIFE as _LIFE
 from cybertron2.engine.data import SELF_NAMES
 from cybertron2.engine import book as BK
 from cybertron2.engine import fuel as FL
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import learning as LR
 from cybertron2.engine import packs as PK
 from cybertron2.engine import shapes as SH
@@ -911,57 +911,6 @@ def _technique(here, mind, a, party, verb):
 BATCH_LEAST = 0.1        # the least of a batch's inputs worth hanging (38.75: "0.0286 drying meat" held a rack 3 nights; calibrate)
 
 
-def _mend_gear(here, mind, a):
-    """Mending (u3 §3.4): the thing named (an item, or a set of one's own by its tag), else every piece of one's own gear in hand that
-    wants it, one kind an act: half its full uses back, never above full, never any rot; a tenth of its materials a piece; the making's
-    craft is the mending's (known and capable mend at no risk; rough at the class's odds, a failure spoiling only the materials)."""
-    item = item_of(a.get("item"), here.packs) if a.get("item") else None
-    cid = None
-    ref = a.get("thing") or ""
-    if ref and TG.tag_in(str(ref)):
-        cid = here.find_thing(ref)
-        c = here.thing(cid) if cid else None
-        if not c or c.get("kind") != "set" or not here.owns_set(c):
-            raise Refused(f"you know of no gear of yours called {ref} here")
-        raise Refused("set gear is mended in hand: tend it (up) to bring it home first")
-    hands = here.hands
-    worn = {}
-    for it in sorted(here.carried()):
-        if not GE.pieced(it) or not (GE.LIVES.get(it) or {}).get("mends") or (item and it != item):
-            continue
-        full = GE.full_uses(it, here) or 0.0
-        k = sum(1 for p in here.pieces(hands, it) if p.get("life") is not None and float(p["life"]) < full - 1e-9)
-        if k:
-            worn[it] = k
-    if item and item not in worn:
-        if not GE.pieced(item) or not (GE.LIVES.get(item) or {}).get("mends"):
-            raise Refused(f"{item} is not mended: it is made again")
-        raise Refused(f"you hold no {GE.plural(item)} that want mending")
-    if not worn:
-        raise Refused("you hold no gear that wants mending (traps, nets, lines and the like, in your hands)")
-    it = sorted(worn, key=lambda x: (-worn[x], x))[0]
-    n = worn[it]
-    craft = GE.craft_of(it)
-    lvl = AC.need_craft(mind, craft) if craft and not KN.basic(craft, mind.packs) else "known"
-    need = GE.mend_cost(it)
-    extra = AC.source(here, None, here.hands)
-    AC.consume(here, need, float(n), extra)                                     # all or nothing, refused naming what is short
-    ok = lvl in ("known", "capable") or here.rng("mend", here.day, here.name, it).random() < TRY[lvl]["chance"]
-    rose = KN.tried(here, mind, craft, ok, units=1) if craft else ""
-    mats = ", ".join(f"{round(float(q) * n, 3):g} {i}" if not isinstance(q, dict) else
-                     " or ".join(f"{round(float(v) * n, 3):g} {k}" for k, v in q.items()) for i, q in need.items())
-    if not ok:
-        return (f"Your mending of the {GE.plural(it)} went wrong and the {mats} are spoilt; they are as they were."
-                + (f" (You are now {rose} at it.)" if rose else ""))
-    lives = here.apply("mend", container=hands, item=it, n=n)
-    unit = "nights set" if (GE.LIVES[it].get("count") == "nights") else "days' use"
-    here.event("make", f"{here.name} was mending {GE.plural(it)}", actor=here.name, salience=0.15, tags=["craft"], tech=craft or "mend gear")
-    here.record("make", "mend gear", None)
-    mine = it if n == 1 else f"{n} {GE.plural(it)}"                            # "your hand line", never "your a hand line" (W-104)
-    return (f"You mended your {mine} with {mats} (1 unit): {'it is' if n == 1 else 'each is'} good for about {int(min(lives))} more {unit}."
-            + (f" (You are now {rose} at it.)" if rose else ""))
-
-
 def _load_lot(here, mind, a, party, tech, lvl):
     """Loading a processing container (u4 §6; process.py): `qty` units of the row's load rate (hanging 30 kg a unit, a salted lot 60,
     a hearth's rack 8, retting 50), as much as one has and the container has room for, as one lot; a part batch still costs its
@@ -1036,8 +985,8 @@ def _make(here, mind, a, party):
     if tech is None or TECHNIQUES[tech]["verb"] != "make":
         names = PK.techniques(here.packs, verb="make")
         raise Refused(f"{a.get('what')!r} is not something you make (recipes: {', '.join(names)})")
-    if TECHNIQUES[tech].get("mend_gear"):
-        return _mend_gear(here, mind, a)
+    if TECHNIQUES[tech].get("mend_gear"):                                     # mending gear (u3 §3.4): gear's act
+        return GE.mend_gear(here, mind, a, item_of(a.get("item"), here.packs) if a.get("item") else None)
     lvl = AC.need_craft(mind, tech)
     t = TECHNIQUES[tech]
     if t.get("process") and PROC.PROCESSES[t["process"]].get("lot"):          # a loading of a processing container (u4 §6)

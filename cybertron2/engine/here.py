@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cybertron2.engine import minds as MD
 from cybertron2.engine.world import CONDITION, STAGES, Refused, show  # noqa: F401  (re-exported for the agent-facing modules)
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import labour as LA
 from cybertron2.engine import packs as PK
 from cybertron2.engine import tags as TG
@@ -477,10 +477,10 @@ class Here:
 
     def sound_held(self, item) -> int:
         """Whole pieces of a good in one's hands fit to use (gear worn past use is not; u3 §3.2)."""
-        return GE.sound_count(self._w.s["containers"][self.hands], item, self._w)
+        return GE.sound_held(self._w, self.hands, item)
 
     def pieces(self, cid, item) -> list:
-        return GE.pieces(self._w.s["containers"][cid], item, self._w)
+        return GE.held_pieces(self._w, cid, item)
 
     def day_words(self, day) -> str:
         c = self._w.calendar(day)

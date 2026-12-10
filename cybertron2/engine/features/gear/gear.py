@@ -3,7 +3,7 @@ D2-310, D2-312, D2-329): the feature unit of made gear (D2-244), its data, its a
 
 - **data:** `ITEMS` (the wave's made things and materials in real kilograms, basis §2), `RECIPES` (each piece's inputs in the handling
   units, its real hours and clock, its class; u3 §2.2), `LIVES` (each thing's count of use, its real uses, its rot wet and dry in
-  world years; u3 §3.3). `register` writes them into the engine's ITEMS and TECHNIQUES at load, as engine/features/wild/methods.py does.
+  world years; u3 §3.3). Their rows (rows/layers/gear.py) are joined into the engine's ITEMS and TECHNIQUES by data.py.
 - **the record:** a container keeps `pieces` = {item: [piece]} for every pieced item it holds, one piece a whole unit of the good;
   a piece is {"life": uses left, "rot": share of its rot life used, "of": what it was made of, "barked": None, "torn": False}
   (one record for made gear (u3) and placed gear (u2): basis §6). The primitives that move goods move pieces with them
@@ -26,7 +26,6 @@ from __future__ import annotations
 from cybertron2.engine import clocks as CK
 from cybertron2.engine.errors import Refused
 from cybertron2.engine.rows.layers.gear import LIVES, MEND, PIECED, TOOL_LIVES, plural
-from cybertron2.engine.rows.layers.gear import ITEMS, RECIPES, SET_GEAR, SET_MOST  # noqa: F401  (gear's rows, read through this module)
 from cybertron2.engine.owners import sets as SE
 
 
@@ -225,6 +224,38 @@ def laid(c) -> dict:
 
 def laid_pieces(c, item) -> list:
     return list((((c.get("set") or {}).get("pieces")) or {}).get(item) or [])
+
+
+# Named queries (DA-24 rule E.2): what code outside gear asks of a set thing's laid gear and of pieces, answered with counts.
+def placed(c) -> bool:
+    """Whether a set thing is placed gear (u2 §3): its `set` holds a laid-gear record, even an empty one. An older world's set, and
+    a weir's traps, hold none: they stand as they were set."""
+    return "gear" in (c.get("set") or {})
+
+
+def nothing_laid() -> dict:
+    """A new set thing's laid-gear record before its gear is laid into it (the `lay` primitive fills it)."""
+    return {"gear": {}, "pieces": {}}
+
+
+def broken(w, cid, item) -> int:
+    """The broken pieces of a pieced good a container holds (wanting mending)."""
+    return sum(1 for p in pieces(w.s["containers"][cid], item, w) if not sound(p))
+
+
+def sound_held(w, cid, item) -> int:
+    """Whole pieces of a good a container holds fit to use (DA-25 R1: by the container's id)."""
+    return sound_count(w.s["containers"][cid], item, w)
+
+
+def held_pieces(w, cid, item) -> list:
+    """The pieces of a pieced good a container holds, the most worn first (a read, by the container's id)."""
+    return pieces(w.s["containers"][cid], item, w)
+
+
+def broken_laid(c, item) -> int:
+    """The broken pieces of a good laid in a set thing."""
+    return sum(1 for p in laid_pieces(c, item) if not sound(p))
 
 
 def fishing(c) -> int:

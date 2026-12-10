@@ -15,7 +15,7 @@ from cybertron2.engine import minds as MD
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.data import COVERS, ITEMS, NOTICING, TECHNIQUES, THINGS
 from cybertron2.engine.world import num_word
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import layout as LY
 from cybertron2.engine import tags as TG
 from cybertron2.engine.data import RESOURCES
@@ -418,7 +418,7 @@ def set_line(w, name, c, r, daystr) -> str:
     tag = c.get("tag")
     where = f"{where} ({tag})" if tag else where              # one's own sets with their tags (u2 §6 fault 8)
     sp = c.get("set") or {}
-    if sp.get("gear") is not None and not is_weir(c):                         # placed gear: its count and whose (u2 §3)
+    if GE.placed(c) and not is_weir(c):                                       # placed gear: its count and whose (u2 §3)
         n = GE.fishing(c)
         noun = SET_NOUN.get(sp.get("method"), "snares")
         hh = c.get("household")

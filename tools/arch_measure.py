@@ -466,8 +466,12 @@ def slot_kinds(module="cybertron2.engine.features.wild.package") -> int:
 # ---------------------------------------------------------------------------------------------------------------------- features
 # The locality queue (DA-24): a feature carved whole has one public interface module; code outside its folder imports only that,
 # and reads none of its records. Counted per feature from the syntax tree.
-FEATURE_RECORDS = {"herding": ("herds",), "farming": ("farming",), "building": ("buildings",), "wild": (), "woods": (), "life": (), "waters": ("waters",), "weather": (), "stores": (), "roads": ("roads",)}
-FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api", "woods": "api", "life": "api", "building": "api", "waters": "api", "weather": "api", "stores": "api", "roads": "api"}           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
+FEATURE_RECORDS = {"herding": ("herds",), "farming": ("farming",), "building": ("buildings",), "wild": (), "woods": (), "life": (), "waters": ("waters",), "weather": (), "stores": (), "roads": ("roads",), "gear": ()}
+FEATURE_INTERFACE = {"herding": "api", "farming": "api", "wild": "api", "woods": "api", "life": "api", "building": "api", "waters": "api", "weather": "api", "stores": "api", "roads": "api", "gear": "api"}
+# A feature whose records are fields of another kind's record: {field: the record it is read on}, None for any, "set" for a set
+# thing's `set` (a name bound from a `set` access, or the access itself). Reads of them outside the folder and outside the field's
+# FACETS owner are counted with the feature's reads.
+FEATURE_FIELDS = {"gear": {"pieces": None, "gear": "set"}}     # a container's pieces; a set thing's laid gear and its pieces           # feature -> its interface module's name in its folder (e.g. "herding": "api"), once it has one
 
 
 def feature_use(feat) -> dict:
@@ -506,11 +510,49 @@ def feature_use(feat) -> dict:
             past.add(mod)
     kinds = FEATURE_RECORDS.get(feat, ())
     reads = sum(1 for k, rel, _, how in access_sites() if k in kinds and how == "read" and not rel.startswith(folder))
+    reads += len(field_reads(feat))
     eng = "cybertron2.engine."
     return {"core": sum(1 for m in importers if m.startswith(eng) and not m.startswith(eng + "features.")),
             "features": sum(1 for m in importers if m.startswith(eng + "features.")),
             "outside": sum(1 for m in importers if not m.startswith(eng)),
             "names": len(names), "past interface": len(past) if iface else len(importers), "reads": reads}
+
+def _set_access(n) -> bool:
+    """An expression that reaches a set thing's `set` (c["set"], c.get("set"), (c.get("set") or {}))."""
+    return any((isinstance(x, ast.Subscript) and _const(x.slice) == "set") or
+               (isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute) and x.func.attr == "get" and x.args and _const(x.args[0]) == "set")
+               for x in ast.walk(n))
+
+
+def field_reads(feat) -> list:
+    """(rel path, line, field) of each read of a feature's fields (FEATURE_FIELDS) outside its folder and the field's FACETS owner:
+    x[f], x.get(f), f in x and f not in x, where x is the record the field is read on."""
+    fields = FEATURE_FIELDS.get(feat) or {}
+    if not fields:
+        return []
+    folder = f"engine/features/{feat}/"
+    owners = {o for (_, f), o in FACETS.items() if f in fields}
+    out = []
+    for p, rel in _files():
+        if rel.startswith(folder) or rel in owners:
+            continue
+        tree = ast.parse(p.read_text())
+        for fn, nodes in _scopes(tree):
+            sets = {t for n in nodes if isinstance(n, ast.Assign) and _set_access(n.value) for tt in n.targets for t in _targets(tt)}
+            on_set = lambda x: _set_access(x) or (isinstance(x, ast.Name) and x.id in sets)
+            for n in nodes:
+                hits = []
+                if isinstance(n, ast.Subscript) and isinstance(n.ctx, ast.Load):
+                    hits = [(_const(n.slice), n.value)]
+                elif isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "get" and n.args:
+                    hits = [(_const(n.args[0]), n.func.value)]
+                elif isinstance(n, ast.Compare) and len(n.ops) == 1 and isinstance(n.ops[0], (ast.In, ast.NotIn)):
+                    hits = [(_const(n.left), n.comparators[0])]
+                for f, on in hits:
+                    if f in fields and (fields[f] is None or on_set(on)):
+                        out.append((rel, n.lineno, f))
+    return sorted(set(out))
+
 
 def private_uses(where="tests") -> dict:
     """Per feature, the uses of its underscore names from outside its folder (an import of one, or an attribute through an alias of

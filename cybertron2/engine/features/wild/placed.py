@@ -1,5 +1,5 @@
 """Placed gear: set from the hands and tended (u2_taking.md §2, §3, §4.1, §5; D2-294, D2-304, D2-305; fault 12): the acts of the
-placed-gear unit (D2-244). Its data are the set methods' rows (engine/features/wild/methods.py `SETS`) and the gear's (engine/gear.py); its night is
+placed-gear unit (D2-244). Its data are the set methods' rows (engine/features/wild/methods.py `SETS`) and the gear's (engine/features/gear); its night is
 engine/features/wild/layer.py's `_set_night` and the river's wreck; its words are here. It reads the world only through `Here` (D4-35).
 
 - **set** lays gear one holds (wicker traps, snares, a gill net, a set line) at a place: up to six traps or 25 snares an act (D2-264),
@@ -13,7 +13,8 @@ engine/features/wild/layer.py's `_set_night` and the river's wreck; its words ar
 """
 from __future__ import annotations
 
-from cybertron2.engine import acting as AC, gear as GE, knowledge as KN
+from cybertron2.engine import acting as AC, knowledge as KN
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine.here import Refused, show
 from cybertron2.engine.features.wild.rows import NOUN
 from cybertron2.engine import tags as TG
@@ -125,7 +126,7 @@ def lay(here, mind, tech, key, place_name, qty=None) -> str:
     sp = TECHNIQUES[tech]["set"]
     cid = here.apply("new_thing", node=here.node, parcel=key, kind="set", by=here.name, household=here.household(),
                      set={"method": tech, "base": float(sp["base"]), "set_day": here.day, "tended": here.day, "line": n,
-                          "holds": int(sp.get("holds", 1)) * n, "gear": {}, "pieces": {}, "state": "fishing"})
+                          "holds": int(sp.get("holds", 1)) * n, **GE.nothing_laid(), "state": "fishing"})
     here.apply("lay", src=here.hands, dst=cid, item=item, qty=n)
     here.remember_thing(cid, "put")
     tag = _tag(here, here.thing(cid))
@@ -209,7 +210,7 @@ def tend_one(here, mind, cid, up=False, to=None, theft=False) -> str:
         here.remember_thing(cid, "took")
         return (f"You emptied {owner}'s {noun(tech)} in {name}" + (f" ({tag})" if tag else "") + ", which are not yours to take from: "
                 + (got or "nothing was in them") + ". Whether anyone saw, you will learn.")
-    if "gear" not in sp:                                                       # an older world's set: its catch, and it stands as it was
+    if not GE.placed(c):                                                       # an older world's set: its catch, and it stands as it was
         here.do(SE.tended, cid, here.day)
         here.remember_thing(cid, "put")
         return (f"You tended your {noun(tech)} in {name}" + (f" ({tag})" if tag else "") + ": " + (got or "nothing in them")
@@ -244,7 +245,7 @@ def tend_one(here, mind, cid, up=False, to=None, theft=False) -> str:
     if not gear:
         here.do(SE.spent, cid, here.day, lost={}, tended=here.day)
         return out + f" Nothing of {tag or 'them'} is left standing."
-    broken = sum(1 for p in GE.laid_pieces(c, item) if not GE.sound(p)) if GE.pieced(item) else 0
+    broken = GE.broken_laid(c, item) if GE.pieced(item) else 0
     if up:
         k = here.apply("unlay", src=cid, dst=here.hands, item=item, qty=gear.get(item, 0))
         here.do(SE.taken_up, cid, here.day)

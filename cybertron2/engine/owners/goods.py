@@ -8,7 +8,7 @@ own fields through their own operations; this owner makes the container and hold
 """
 from __future__ import annotations
 
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import tags as TG
 from cybertron2.engine.amounts import show
 from cybertron2.engine.data import ITEMS
