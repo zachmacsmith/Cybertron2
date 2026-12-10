@@ -21,7 +21,7 @@ from cybertron2.engine.features.building.fitting_wear import (  # noqa: F401  a 
 )
 
 BUILDINGS = ("bedless", "cap_text", "entered", "floor", "full_note", "gaps", "ground_free",
-             "ground_total", "install", "level_word", "levels_on", "places", "read", "repair_need", "room", "burnt", "room_cost",
+             "ground_total", "install", "level_word", "levels_on", "places", "read", "room", "burnt", "room_cost",
              "room_words", "rooms", "seed_rooms", "set_level", "sound", "space", "space_cap", "spot_words", "stall_share",
              "storeys", "tier", "tier_cost", "tier_up", "upgrade_cost", "vaulted")   # buildings.py
 
@@ -35,6 +35,8 @@ WORDS = ("building_line", "ground_words", "tier_words")   # words.py: a building
 
 NIGHT = ("fires", "heat", "night", "shelter", "wear")   # night.py: a building's night (a camp falling in,
 #                    breaks, wear in levels), its fires and their heat, a sleeper's shelter
+
+PROJECTION = ("year_upkeep",)   # projection.py: a building's breaks over a run of nights and its repair, for the tools (DA-25 item 4)
 
 SEED = ("made", "seed")   # seed.py: a building made from its record (seeding, a raise), the world file's buildings
 
@@ -56,6 +58,9 @@ def __getattr__(name):
     if name in NIGHT:
         from cybertron2.engine.features.building import night
         return getattr(night, name)
+    if name in PROJECTION:
+        from cybertron2.engine.features.building import projection
+        return getattr(projection, name)
     if name in SEED:
         from cybertron2.engine.features.building import seed
         return getattr(seed, name)

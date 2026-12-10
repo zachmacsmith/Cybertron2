@@ -79,7 +79,7 @@ def _repair(here, bid, m) -> str:
             AC.consume(here, need["materials"], extra=b["stock"] if here.may_take(b["stock"]) else None)
         md = {"units_left": float(need["units"]), "day": here.day}
     if not md:
-        need = BL.repair_need(b)
+        need = BLD.repair_need(b)
         AC.consume(here, need["materials"], extra=b["stock"] if here.may_take(b["stock"]) else None)
         md = {"units_left": float(need["units"]), "day": here.day}
     md["units_left"] = round(max(0.0, float(md["units_left"]) - 2 * m), 2)

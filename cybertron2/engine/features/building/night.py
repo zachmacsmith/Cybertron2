@@ -110,6 +110,13 @@ def camps_fall(w, levelled) -> None:
             w.event(b["node"], "build", f"{b['name']} has fallen in", about=[f"building:{bid}"], salience=0.3, tags=["shelter"])
 
 
+def break_chance(p, structure, cold) -> float:
+    """A building's chance to break on a night (H-5, D2-168), from physics `p`: by the night's cold (1 a cold night, 0 not; the
+    projection passes the share of the people whose night is cold) and by its structure."""
+    br = p["breaks"]
+    return (float(br["cold"]) * cold + float(br["p"]) * (1 - cold)) * float(br["structure"].get(structure, 1.0))
+
+
 def breaks(w, rec, levelled) -> None:
     """Breaks (H-5) by structure (D2-168); in levels, wear and damage by the weather (brief 4 §3); with each break of a wattle
     building, one painted line on it fades (building_lines.md), in levels as without."""
@@ -120,7 +127,7 @@ def breaks(w, rec, levelled) -> None:
                 rec["breaks"].append(bid)
                 _paint_fades(w, bid, b)
             continue
-        q = float(p["breaks"]["cold" if EV.cold(w, b["node"]) else "p"]) * float(p["breaks"]["structure"].get(b["structure"], 1.0))
+        q = break_chance(p, b["structure"], 1.0 if EV.cold(w, b["node"]) else 0.0)
         if not b.get("unfinished") and b["condition"] > 0 and w.rng("break", w.d, bid).random() < q:
             BL.lost_condition(w, b["node"], bid)
             BL.broke(w, b["node"], bid, to=b["condition"])

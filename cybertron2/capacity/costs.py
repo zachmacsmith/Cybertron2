@@ -138,14 +138,12 @@ def capital(ctx, ls, scale, P, sim) -> dict:
 
 
 def upkeep_a_building(w, b, emb) -> float:
-    """Work a year to keep a building sound: its expected breaks a year (night.py: PHYSICS breaks by night, cold nights by world.cold,
-    by structure) x its repair (buildings.repair_need), with its materials' embodied work. Fittings themselves do not wear in the
-    engine; the buildings that hold them do (counted for houses only, for now)."""
-    p = PHYSICS["breaks"]
-    k = float(p["structure"].get(b.get("structure"), 1.0))
-    breaks = sum((float(p["cold"]) * c + float(p["p"]) * (1 - c)) * k for c in _cold(w, b))      # where it stands (D4-111)
-    need = BL.repair_need(b)
-    return breaks * (float(need["units"]) + sum(float(q) * emb.get(m_, (0.0, ""))[0] for m_, q in need["materials"].items()))
+    """Work a year to keep a building sound: its expected breaks a year (by night, cold nights where it stands, by structure) x its
+    repair, both from building's projection (year_upkeep, DA-25 item 4), with its materials' embodied work. Fittings themselves do not
+    wear in the engine; the buildings that hold them do (counted for houses only, for now)."""
+    up = BL.year_upkeep(PHYSICS, b, _cold(w, b))                                   # where it stands (D4-111)
+    need = up["need"]
+    return up["breaks"] * (float(need["units"]) + sum(float(q) * emb.get(m_, (0.0, ""))[0] for m_, q in need["materials"].items()))
 
 
 def recurring(ctx, ls, scale, P, m) -> dict:
