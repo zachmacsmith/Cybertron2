@@ -140,7 +140,8 @@ def test_a_household_chore_that_gives_nothing_is_told_to_its_doer_and_the_head(m
 
 # ---------------------------------------------------------------------------------------------------------------------- W-104 item 7
 def test_mending_one_piece_says_your_hand_line_not_your_a_hand_line():
-    from cybertron2.engine import gear as GE, verbs as V
+    from cybertron2.engine import verbs as V
+    from cybertron2.engine.features.gear import api as GE
     w = eel()
     h = w.s["containers"][w.hands("Peter")]
     p = GE.pieces(h, "hand line", w)

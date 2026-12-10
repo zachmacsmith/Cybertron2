@@ -10,7 +10,8 @@ import pytest
 
 from cybertron2.engine import day as DY
 
-from cybertron2.engine import clocks as CK, gear as GE, knowledge as KN, night as N, verbs as V
+from cybertron2.engine import clocks as CK, knowledge as KN, night as N, verbs as V
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine.data import ITEMS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.herding import api as HO

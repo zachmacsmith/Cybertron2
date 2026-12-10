@@ -32,7 +32,9 @@ CEILING = {
     "world imports": 45,
     "here imports": 56,
     "data layers": 15,
-    "data feature imports": 1,
+    "data feature imports": 2,   # 1 -> 2 (10 Dec, gear into engine/features/gear, QA-94): gear's rows moved into its folder (rows.py)
+    #                              and data.py joins them through gear's interface, where it imported rows/layers/gear.py (not counted);
+    #                              the joined ITEMS, TECHNIQUES and FITTINGS are identical, in the same order
     "core names wild": 16,
     "engine imports tools": 0,
 }

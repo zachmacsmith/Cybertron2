@@ -264,7 +264,8 @@ def test_the_build_shapes_upgrade_face_is_read_from_the_registry(w0b):
 
 # ---------------------------------------------------------------------- the wave's regressions (wave_regressions.md 2, 3, 10, 11)
 def test_the_gear_line_reaches_the_beliefs_view_from_the_one_source():
-    from cybertron2.engine import gear as GE, view as VI
+    from cybertron2.engine import view as VI
+    from cybertron2.engine.features.gear import api as GE
     eel = build(EEL)
     c = eel.s["containers"][eel.hands("Peter")]
     for _ in range(400):                                                       # wear pieces down to broken (wave_regressions probe)

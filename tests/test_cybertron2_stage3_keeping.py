@@ -350,7 +350,7 @@ def test_the_store_line_and_the_nights_loss_read_the_portions():
 
 
 def test_a_sack_rots_over_its_life():
-    from cybertron2.engine import gear as GE
+    from cybertron2.engine.features.gear import api as GE
     w = world(VALLEY)
     store(w, "reed_house")["sack"] = 1.0
     w.s["containers"][w.s["buildings"]["reed_house"]["stock"]].setdefault("pieces", {})

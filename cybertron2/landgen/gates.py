@@ -26,7 +26,7 @@ from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine import clocks as CK
-from cybertron2.engine import gear as GE
+from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import livelihoods as LV
 from cybertron2.engine import packs as PK

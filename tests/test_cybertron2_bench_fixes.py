@@ -255,7 +255,7 @@ def test_the_carry_limits_and_what_a_pack_does_are_shown(eel):
 
 def test_the_smoke_act_says_it_lights_the_fire_and_mending_names_what_is_made_again():
     """W-111 (bench's Fallowmere runs: 71 refusals of 'already tended' after hanging fish; rods taken for lines and mended)."""
-    from cybertron2.engine import gear as GE
+    from cybertron2.engine.features.gear import api as GE
     from cybertron2.engine.data import TECHNIQUES
     assert "lights and tends tonight's fire" in TECHNIQUES["smoke fish"]["does"]
     hint = TECHNIQUES["mend gear"]["hint"]

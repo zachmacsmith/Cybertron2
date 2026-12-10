@@ -243,7 +243,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # use through roads' interface and reading it, as herding's, farming's and building's signs are).
 # roads' seed step into roads (9 Dec, the roads carve): the largest cycle 50 -> 51 (roads/seed.py, moved from world.py, loaded on first
 # use through roads' interface and reading it).
-OTHER = {"largest import cycle": 52, "imports inside functions": 276, "wild imports out of its folder": 108, "modules wild imports": 32, "wild slot kinds": 19,
+# gear into engine/features/gear (10 Dec, QA-94): the wild's imports out of its folder 108 -> 109, placed.py's one statement that
+# imported acting, gear and knowledge from the engine now two (gear's interface is its own module path); no new module named.
+OTHER = {"largest import cycle": 52, "imports inside functions": 276, "wild imports out of its folder": 109, "modules wild imports": 32, "wild slot kinds": 19,
          "core reads of the packages": 41,
          "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
 
@@ -262,6 +264,7 @@ FEATURES = {
     "woods": {"core": 0, "features": 0, "outside": 2, "names": 4, "past interface": 0, "reads": 0},   # its interface (api.py), 9 Dec
     "life": {"core": 10, "features": 1, "outside": 3, "names": 23, "past interface": 0, "reads": 0},   # its interface (api.py)
     "roads": {"core": 4, "features": 2, "outside": 0, "names": 18, "past interface": 0, "reads": 33},   # its interface (api.py), the roads carve: past it 6 -> 0; its seed step in (names 15 -> 14, reads 41 -> 38); named queries (between, days_of, end_of, is_road) for day, night and world (names 14 -> 18, reads 38 -> 33)
+    "gear": {"core": 10, "features": 4, "outside": 1, "names": 34, "past interface": 0, "reads": 8},   # gear into features/gear (QA-94): before, engine/gear.py and rows/layers/gear.py, 15 importers (past interface 15), 34 names; reads: a set thing's laid gear (`"gear" in sp`) read outside it, 8 (arch_measure.field_reads)
 }
 
 
