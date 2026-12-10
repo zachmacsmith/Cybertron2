@@ -2,14 +2,14 @@
 id: WA-21
 kind: thread
 state: queued
-updated: "2026-12-09"
+updated: "2026-12-10"
 ---
 
 # The locality queue (WA-21)
 
-*queued · arch · touched 9 Dec (today)*
+*queued · arch · touched 10 Dec (today)*
 
-> **Next:** Physical features ([[QA-94 Which engine modules are the remaining physical features, and their…|QA-94]]): wear into building, keeping removed, waters carved (rule E; [[QA-95 A water body's fish grow at its parcels' rates weighted by their size|QA-95]]), weather behind one interface; roads in lane 5 (claude/arch-roads-lane). Next: stores, gear, process, things; fuel with the fire. Then interfaces on society, minds, the day and the body.
+> **Next:** Roads merged (cb3ad3efd; hashes equal, 1018 passed). Lanes carving gear (claude/arch-gear-lane) and processing containers (claude/arch-process-lane) from 055443a7d: merge each as it reports, re-measuring the ceilings after each. Then things, then fuel with fire; then the interfaces phase in [[QA-97 The interfaces phase|QA-97]]'s order (the body first).
 
 ## What it is
 Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).
@@ -37,6 +37,7 @@ started
 - under it: [[LA-19 Herding's last outside reads|Herding's last outside reads (LA-19)]] (open)
 - under it: [[LA-20 Building's last outside reads|Building's last outside reads (LA-20)]] (open)
 - under it: [[LA-21 The largest import cycle grew 38 - 48|The largest import cycle grew 38 -> 48 (LA-21)]] (open)
+- under it: [[LA-22 Roads' carve left|Roads' carve left (LA-22)]] (open)
 - under it: [[QA-70 Where the dead's owner goes|Where the dead's owner goes (QA-70)]] (open)
 - under it: [[QA-75 Whether the hook points built today for life and farming|Whether the hook points built today for life and farming (QA-75)]] (closed)
 - under it: [[QA-76 How a feature answers the rest of the engine|How a feature answers the rest of the engine (QA-76)]] (open)
@@ -59,6 +60,8 @@ started
 - under it: [[QA-93 Tests that use a feature's underscore names|Tests that use a feature's underscore names (QA-93)]] (open)
 - under it: [[QA-94 Which engine modules are the remaining physical features, and their…|Which engine modules are the remaining physical features, and their… (QA-94)]] (open)
 - under it: [[QA-95 A water body's fish grow at its parcels' rates weighted by their size|A water body's fish grow at its parcels' rates weighted by their size (QA-95)]] (open)
+- under it: [[QA-96 Roads' carve the defaults the lane took|Roads' carve: the defaults the lane took (QA-96)]] (open)
+- under it: [[QA-97 The interfaces phase|The interfaces phase (QA-97)]] (open)
 - under it: [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]] (done)
 - under it: [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]] (done)
 - under it: [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]] (done)
@@ -87,6 +90,8 @@ started
 - [[QA-93 Tests that use a feature's underscore names|Tests that use a feature's underscore names (QA-93)]]
 - [[QA-94 Which engine modules are the remaining physical features, and their…|Which engine modules are the remaining physical features, and their… (QA-94)]]
 - [[QA-95 A water body's fish grow at its parcels' rates weighted by their size|A water body's fish grow at its parcels' rates weighted by their size (QA-95)]]
+- [[QA-96 Roads' carve the defaults the lane took|Roads' carve: the defaults the lane took (QA-96)]]
+- [[QA-97 The interfaces phase|The interfaces phase (QA-97)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]
 - [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]]
@@ -103,6 +108,4 @@ started
 - [[LA-17 The set things' owner into the wild, with the laid gear and the take…|The set things' owner into the wild, with the laid gear and the take… (LA-17)]]
 - [[LA-18 Farming is marked required in its manifest only because the core…|Farming is marked required in its manifest only because the core… (LA-18)]]
 - [[LA-19 Herding's last outside reads|Herding's last outside reads (LA-19)]]
-- [[LA-20 Building's last outside reads|Building's last outside reads (LA-20)]]
-- [[LA-21 The largest import cycle grew 38 - 48|The largest import cycle grew 38 -> 48 (LA-21)]]
-- … and 1 more
+- … and 4 more

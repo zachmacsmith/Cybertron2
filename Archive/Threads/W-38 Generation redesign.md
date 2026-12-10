@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Generation redesign (W-38)
 
-*ready for a decision · c2viz session · touched 8 Dec (1 day ago)*
+*ready for a decision · c2viz session · touched 8 Dec (2 days ago)*
 
 > **Next:** [[Q-45 The generation redesign|Q-45]]'s four decisions; the people stage is built and merged, opt-in ([[WV-2 The backward family-tree build bridged into world generation as an…|WV-2]])
 

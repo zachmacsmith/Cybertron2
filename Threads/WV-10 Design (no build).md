@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Design (no build) (WV-10)
 
-*queued · c2viz · touched 8 Dec (1 day ago)*
+*queued · c2viz · touched 8 Dec (2 days ago)*
 
 > **Next:** Design written (proposals/sites_and_pins.md, sites_and_pins/code_map.md); waits on Zach: [[QV-20 The design for sites as data, land shaped by pinned places and one…|QV-20]] and [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|QV-7]]. Nothing built.
 

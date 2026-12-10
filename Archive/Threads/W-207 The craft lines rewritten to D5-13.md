@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # The craft lines rewritten to D5-13 (W-207)
 
-*done, by agent (provisional) · bench · touched 28 Nov (11 days ago)*
+*done, by agent (provisional) · bench · touched 28 Nov (12 days ago)*
 
 ## What it is
 Zach, 28 Nov ([[D5-13 A craft's description says what the act is for|D5-13]]). Third pass over the 138 shown crafts, from the triage ([[W-206 The craft lines triaged to soft limits by level, shorter for the 87…|W-206]]).

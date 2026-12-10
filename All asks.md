@@ -47,6 +47,8 @@
 - [[Q-101 The two priority threads' scope|The two priority threads' scope (Q-101)]] (open)
 - [[Q-100 Old water worlds|Old water worlds (Q-100)]] (open)
 - [[Q-99 How much of the waters made general comes before live run 2|How much of the waters made general comes before live run 2 (Q-99)]] (open)
+- [[QA-97 The interfaces phase|The interfaces phase (QA-97)]] (open)
+- [[QA-96 Roads' carve the defaults the lane took|Roads' carve: the defaults the lane took (QA-96)]] (open)
 - [[QA-95 A water body's fish grow at its parcels' rates weighted by their size|A water body's fish grow at its parcels' rates weighted by their size (QA-95)]] (open)
 - [[QA-94 Which engine modules are the remaining physical features, and their…|Which engine modules are the remaining physical features, and their… (QA-94)]] (open)
 - [[QA-93 Tests that use a feature's underscore names|Tests that use a feature's underscore names (QA-93)]] (open)

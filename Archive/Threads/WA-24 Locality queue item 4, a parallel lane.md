@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Locality queue item 4, a parallel lane (WA-24)
 
-*done · arch · touched 9 Dec (today)*
+*done · arch · touched 9 Dec (1 day ago)*
 
 > **Next:** Merged onto claude/arch-overhaul (934f54a1d): building's names 68 -> 46, past interface 0, reads 283 (E.2 not met, [[LA-20 Building's last outside reads|LA-20]]); defaults [[QA-90 A painted line on wattle fades when the building loses a level|QA-90]], [[QA-91 Building's carve|QA-91]].
 

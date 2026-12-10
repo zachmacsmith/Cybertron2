@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Monocultural benchmark worlds (W-201)
 
-*active · bench · touched 23 Nov (16 days ago)*
+*active · bench · touched 23 Nov (17 days ago)*
 
 > **Next:** Zach's go to build World 0 (monoculture_five_worlds.md §1a): the maker, gate and settle checks, farming acts on the rebuilt engine with bots, a 200-day bot arm; asks [[Q-205 Whether people born in a monoculture run are given the graded goal…|Q-205]], [[Q-206 A kin rule no partnering or trying for children between parent and…|Q-206]]
 

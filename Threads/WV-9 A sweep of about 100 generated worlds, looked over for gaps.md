@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # A sweep of about 100 generated worlds, looked over for gaps (WV-9)
 
-*queued · c2viz · touched 8 Dec (1 day ago)*
+*queued · c2viz · touched 8 Dec (2 days ago)*
 
 > **Next:** Done 8 Dec: sweep_gaps.md written; [[QV-19 Which of the generator's structural limits found by the two 100-world…|QV-19]] (which structural limit to rebuild first) and [[OV-22 Refuse by name the two place pins the generator accepts and never…|OV-22]] (the two unread place pins) open
 

@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # The backward family-tree build bridged into world generation as an… (WV-2)
 
-*done, by agent (provisional) · c2viz · touched 8 Dec (1 day ago)*
+*done, by agent (provisional) · c2viz · touched 8 Dec (2 days ago)*
 
 > **Next:** merge to main (Zach 8 Dec: 'You can merge'), naming 37.4 and 37.2; then close
 

@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # A review of the engine's overhaul against its design and build plan (WR-2)
 
-*done, by agent (provisional) · critic · touched 9 Dec (today)*
+*done, by agent (provisional) · critic · touched 9 Dec (1 day ago)*
 
 > **Next:** Written: docs/review/41_architecture/review_9dec_encapsulation.md. Waiting on Zach's answers to the four asks under this thread, and on arch reading the note (board, 9 Dec)
 

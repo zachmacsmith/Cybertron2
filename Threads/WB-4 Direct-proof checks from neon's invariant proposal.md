@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Direct-proof checks from neon's invariant proposal (WB-4)
 
-*queued · builder · touched 9 Dec (today)*
+*queued · builder · touched 9 Dec (1 day ago)*
 
 > **Next:** pull request 138 waits for CI and Zach's merge; then watch the first nightly with determinism and selfcheck
 

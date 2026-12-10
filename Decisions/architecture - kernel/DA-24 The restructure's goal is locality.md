@@ -29,6 +29,7 @@ conversation (9 Dec: "Redirect for the restructure. Work through this queue in o
 - [[QA-92 The hourly scheduled task still wakes this session with the old WA-11…|The hourly scheduled task still wakes this session with the old WA-11… (QA-92)]]
 - [[QA-93 Tests that use a feature's underscore names|Tests that use a feature's underscore names (QA-93)]]
 - [[QA-94 Which engine modules are the remaining physical features, and their…|Which engine modules are the remaining physical features, and their… (QA-94)]]
+- [[QA-97 The interfaces phase|The interfaces phase (QA-97)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-21 The locality queue|The locality queue (WA-21)]]
 - [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]

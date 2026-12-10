@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Building wave 1 of the overhaul's build plan (WA-11)
 
-*active · arch · touched 9 Dec (today)*
+*active · arch · touched 9 Dec (1 day ago)*
 
 > **Next:** Zach's overnight order (9 Dec; [[DA-19 On the overhaul branch, a commit that only moves code leaves the…|DA-19]], [[DA-20 Every record has one owner with named operations that mean something…|DA-20]], [[DA-21 While the overhaul works on encapsulation, design work on goods with…|DA-21]]; docs/review/41_architecture/overnight_9dec.md): 1) ratchets on the AST (writes and reads from outside each record's owner, largest import cycle, imports inside functions, each package's imports into the engine, slot kinds per package); 2) cheap cleanups (hoist imports that move without a cycle, fix clashing aliases: PK is packs and packages); 3) the herds owner, then the report; 4) the body and goods owners, unifying their duplicated jobs; 5) people, buildings, parcels; 6) merge wild's slots into a few general hooks checked against declared signatures; 7) the second package
 

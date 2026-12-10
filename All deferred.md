@@ -138,6 +138,7 @@
 - [[L-24 Fences on the borders between parcels|Fences on the borders between parcels (L-24)]] (open)
 - [[L-23 Water as a need, and the land's hidden state|Water as a need, and the land's hidden state (L-23)]] (open)
 - [[L-22 Raiders and other outside agents arriving with goals|Raiders and other outside agents arriving with goals (L-22)]] (open)
+- [[LA-22 Roads' carve left|Roads' carve left (LA-22)]] (open)
 - [[L-21 Fire house fire and wildfire in the scheduler, spreading along the…|Fire: house fire and wildfire in the scheduler, spreading along the… (L-21)]] (open)
 - [[LA-21 The largest import cycle grew 38 - 48|The largest import cycle grew 38 -> 48 (LA-21)]] (open)
 - [[L-20 The catalogue's later kinds|The catalogue's later kinds (L-20)]] (open)

@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # records land (WB-3)
 
-*done, by agent (provisional) · builder · touched 8 Dec (1 day ago)*
+*done, by agent (provisional) · builder · touched 8 Dec (2 days ago)*
 
 > **Next:** Zach merges pull request 13 (green; the auto-merge left it for review, as it should); then [[WB-3 records land|WB-3]] is done
 

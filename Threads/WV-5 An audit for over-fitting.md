@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # An audit for over-fitting (WV-5)
 
-*paused · c2viz · touched 8 Dec (1 day ago)*
+*paused · c2viz · touched 8 Dec (2 days ago)*
 
 > **Next:** Zach to read the audit and answer [[QV-11 After the over-fitting audit|QV-11]] (two rules, and which faults first)
 

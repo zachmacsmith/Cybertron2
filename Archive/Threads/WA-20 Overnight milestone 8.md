@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Overnight milestone 8 (WA-20)
 
-*done, by agent (provisional) · arch · touched 9 Dec (today)*
+*done, by agent (provisional) · arch · touched 9 Dec (1 day ago)*
 
 > **Next:** [[LA-14 The woods cannot be uninstalled yet|LA-14]] resumed ([[QA-69 Whether to carry on making the woods removable|QA-69]]): the woods' rows joined at their old places (a place anchor on the rows slot), the tables proved identical, then the refusal by name and the woods-off probe
 

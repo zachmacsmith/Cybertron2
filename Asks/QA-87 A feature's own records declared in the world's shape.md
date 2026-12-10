@@ -18,4 +18,5 @@ updated: "2026-12-09"
 
 
 ## Mentioned by
+- [[QA-97 The interfaces phase|The interfaces phase (QA-97)]]
 - [[The world record's shape and its version|The world record's shape and its version]]

@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Build Fallowmere (W-203)
 
-*active · bench · touched 26 Nov (13 days ago)*
+*active · bench · touched 26 Nov (14 days ago)*
 
 > **Next:** Fallowmere rebuilt 27 Nov with [[D5-8 The monoculture worlds give an autumn fish run to every stretch of…|D5-8]] to [[D5-10 Fallowmere's builders and woodsmen|D5-10]] (runs on every river stretch, eight people's seeded crafts, salt at Greenhythe, copper at Stonebarrow, Colle at The Ford): passed the design check (Fallowmere 9 people, 37.8 at good work; The Ford 3 people, 21.4); arms ready (mono_m1_*), to run as m1b_* so the day-10 runs stay; run on Zach's word
 

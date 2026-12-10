@@ -7,7 +7,7 @@ updated: "2026-11-24"
 
 # The engine's design patterns surveyed against the whole engine and… (W-110)
 
-*active · 37.2 · touched 24 Nov (15 days ago)*
+*active · 37.2 · touched 24 Nov (16 days ago)*
 
 > **Next:** arch: surveys A and B checked complete against the brief; synthesised into target.md ([[W-112 Priority thread b|W-112]]); close once Zach has read the target
 
