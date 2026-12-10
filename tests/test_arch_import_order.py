@@ -25,7 +25,7 @@ def _modules():
     eng = ROOT / "cybertron2" / "engine"
     for p in sorted(eng.rglob("*.py")):
         rel = p.relative_to(ROOT).with_suffix("")
-        if p.name == "__main__.py" or "__pycache__" in rel.parts:
+        if p.name == "__main__.py" or "__pycache__" in rel.parts or "tests" in rel.parts:
             continue
         parts = rel.parts[:-1] if p.name == "__init__.py" else rel.parts
         yield ".".join(parts)

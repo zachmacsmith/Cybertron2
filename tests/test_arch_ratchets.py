@@ -44,7 +44,7 @@ CEILING = {
 
 def _py(skip=()):
     for p in sorted(PKG.rglob("*.py")):
-        if not any(part in skip for part in p.parts):
+        if not any(part in skip for part in p.parts) and "tests" not in p.relative_to(PKG).parts:
             yield p
 
 

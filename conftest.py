@@ -1,4 +1,4 @@
-"""Shared test settings.
+"""Shared test settings, for tests/ and each feature's own tests (engine/features/<name>/tests/, DA-25 item 5a).
 
 The gate at a run's start (run.start_gate, W-111 §4) is tested in test_cybertron2_start_gate.py. Elsewhere, runs started in tests
 use small or old test worlds that the gate check would refuse, and test other things (the journal, branches, replay), so the gate
@@ -12,7 +12,7 @@ def pytest_configure(config):
 
 def _slow_listed() -> set:
     from pathlib import Path
-    f = Path(__file__).with_name("slow_tests.txt")
+    f = Path(__file__).parent / "tests" / "slow_tests.txt"
     return {ln.split("#", 1)[0].strip() for ln in f.read_text().splitlines()} - {""} if f.exists() else set()
 
 

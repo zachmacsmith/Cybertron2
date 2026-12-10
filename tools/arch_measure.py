@@ -94,7 +94,8 @@ MUTATORS = {"pop", "update", "setdefault", "append", "extend", "insert", "remove
 
 def _files():
     for p in sorted(PKG.rglob("*.py")):
-        yield p, p.relative_to(PKG).as_posix()
+        if "tests" not in p.relative_to(PKG).parts:                          # a feature's own tests are not engine code (DA-25 item 5a)
+            yield p, p.relative_to(PKG).as_posix()
 
 
 def _owner(kind, rel) -> bool:
@@ -635,6 +636,8 @@ def core_use() -> dict:
     feats, mods, names = collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(set)
     for p in sorted((ROOT / "cybertron2/engine/features").rglob("*.py")):
         rel = str(p.relative_to(ROOT))
+        if "/tests/" in rel:
+            continue
         feat = rel.split("/")[3]
         tree = ast.parse(p.read_text())
         alias = {}

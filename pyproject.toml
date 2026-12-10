@@ -24,7 +24,7 @@ include = ["cybertron2*", "c2viz*"]
 cybertron2 = ["specs/**/*", "engine/*.html"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "cybertron2/engine/features"]
 markers = [
     "slow: takes more than ~10 s; deselect with -m \"not slow\" for the quick loop",
 ]

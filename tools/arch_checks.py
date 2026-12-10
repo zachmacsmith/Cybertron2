@@ -531,9 +531,15 @@ def behaviour(args) -> int:
 
 # ---- shard ---------------------------------------------------------------------------------------------------------------
 
+def test_files() -> list:
+    """Every test file the suite holds: tests/, and each feature's own tests (engine/features/<name>/tests/, DA-25 item 5a)."""
+    found = list((ROOT / "tests").glob("test_*.py")) + list((ROOT / "cybertron2/engine/features").glob("*/tests/test_*.py"))
+    return sorted(str(p.relative_to(ROOT)) for p in found)
+
+
 def shard(args) -> int:
     known = json.loads((ROOT / "tests/durations.json").read_text())["files"]
-    files = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "tests").glob("test_*.py"))
+    files = test_files()
     weight = {f: max(known.get(f, 10.0), 2.0) for f in files}             # a file not measured yet counts as 10 s; none below 2
     loads, out = [0.0] * args.of, [[] for _ in range(args.of)]
     for f in sorted(files, key=lambda f: (-weight[f], f)):                 # longest first, each to the lightest shard
