@@ -170,8 +170,8 @@ def test_moles_cost_hay_grass_and_leatherjackets_are_fewer_near_a_rookery(genera
 
 
 def test_a_marker_tells_its_sowing_saying_from_the_lore():
-    from cybertron2.engine import lore as LO
-    best, good = LO.sowing_times(8)["grain"]
+    from cybertron2.engine.features.farming import api as FM
+    best, good = FM.sowing_times(8)["grain"]
     assert ("early", "spring") in best + good and WK.MARKERS["blackthorn"]["times"] == "grain"
     assert "{crop}" in WK.MARKERS["blackthorn"]["say"]
 
