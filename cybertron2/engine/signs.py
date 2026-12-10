@@ -880,9 +880,9 @@ NIGHT = [
          text=lambda x: f"a crash at the door of {x.house}, where you sleep; someone is breaking in"),
     dict(when=lambda x: x.role == "inside" and x.camp, sense="sound", p=1.0, tags=["danger"],
          text=lambda x: f"someone moving about {x.house} in the dark, going through the packs"),
-    dict(when=lambda x: x.role == "inside" and x.structure == "wattle", sense="sound", p=0.5, tags=["danger"],
+    dict(when=lambda x: x.role == "inside" and x.walls == "wattle", sense="sound", p=0.5, tags=["danger"],
          text=lambda x: "the wattle by the door creaks and gives under someone's weight"),
-    dict(when=lambda x: x.role == "inside" and x.structure in ("timber", "stone"), sense="sound", p=0.5, tags=["danger"],
+    dict(when=lambda x: x.role == "inside" and x.walls == "barred", sense="sound", p=0.5, tags=["danger"],
          text=lambda x: "the bar of the door jumps in its brackets at each blow"),
     dict(when=lambda x: x.role == "inside" and x.weather == "gale", sense="sound", p=0.5, tags=["danger"],
          text=lambda x: "over the noise of the wind, a blow at the door that is not the wind"),
@@ -1106,11 +1106,9 @@ def _aftermath(here, add) -> None:
 
 
 def night_context(w, e, role):
-    b = w.s["buildings"][e["building"]]
+    """A night break-in's sign context: the house's own (building's raid_context), with the raid's riders and arms."""
     by = e.get("by")
-    return SimpleNamespace(role=role, house=b["name"], structure=b["structure"], camp=b["structure"] == "camp",
-                           dog=bool(b["fittings"].get("dog")), riders=bool(e.get("riders")), weather=EV.weather(w, b["node"]), cold=EV.cold(w, b["node"]),
-                           season=w.calendar()["season"], snow=EV.snow_lying(w, b["node"]),
+    return SimpleNamespace(role=role, **BL.raid_context(w, e["building"]), riders=bool(e.get("riders")),
                            armed=bool(by in w.s["people"] and w.weapon(by)))
 
 

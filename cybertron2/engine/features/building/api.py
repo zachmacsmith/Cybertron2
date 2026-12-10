@@ -29,7 +29,7 @@ BUILDINGS = ("bedless", "cap_text", "entered", "fits", "fitting_spaces", "floor"
 ACTS = ("build", "build_cost", "build_reads", "erase", "works_words", "write", "write_units", "y_repair")   # acts.py: the build,
 #                                                          write and erase verbs, their units, the repair yield, works in words
 
-SIGNS = ("BUILDING", "building_context", "building_signs")   # signs.py: what a building shows, its rows and context
+SIGNS = ("BUILDING", "building_context", "building_signs", "raid_context")   # signs.py: what a building shows, its rows and context
 
 WORDS = ("building_line", "ground_words")   # words.py: a building and a parcel's ground in the prompt's words
 

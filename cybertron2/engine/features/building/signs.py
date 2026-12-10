@@ -171,6 +171,20 @@ TIER_LOOK = {
 }
 
 
+# A house's walls as one breaking in at night meets them (the raid's signs): wattle that gives, or timber and stone with a barred door.
+WALLS = {"wattle": "wattle", "timber": "barred", "stone": "barred"}
+
+
+def raid_context(w, bid) -> dict:
+    """A house as one inside or nearby meets a break-in at night (signs' NIGHT rows): its name, whether a camp, its walls (WALLS),
+    its dog, and the night's weather, cold, season and snow where it stands."""
+    b = w.s["buildings"][bid]
+    node = b["node"]
+    return {"house": b["name"], "camp": b["structure"] == "camp", "walls": WALLS.get(b["structure"]),
+            "dog": bool(b["fittings"].get("dog")), "weather": EV.weather(w, node), "cold": EV.cold(w, node),
+            "season": w.calendar()["season"], "snow": EV.snow_lying(w, node)}
+
+
 def building_context(here, bid):
     from cybertron2.engine.data import FITTINGS, TECHNIQUES
     b = here.buildings()[bid]
