@@ -1,0 +1,70 @@
+feature: foraging
+role: feature
+realm: world
+what: "wild food plants as stocks on parcels, each in its season and swinging between heavy and light years, and gathering them"
+size: {lines: 450, note: "rough, from moves/C.yaml: placing the kinds 150, their year 50, gathering 120, rows and sign rows 130"}
+
+records:
+  plant_stand:
+    on: stock
+    when: "the stock's kind is a row of tables/wild_plants"
+    fields:
+      peak:      {level: state, type: number, what: "the stand's capacity at the peak of its season, from the parcel's cover, ecosystem, wetness, fertility and the coast"}
+      year:      {level: state, type: number, unit: "1 is an ordinary year", what: "how heavy this year's crop of it is at this place"}
+
+operations:
+  seed_plants: {on: parcel, changes: [plant_stand.peak, plant_stand.year], what: "at world build each parcel gets the plant kinds that suit it: its plant food split by layer (canopy, shrub, ground) and among the kinds by suitability"}
+  plant_year:  {on: place, changes: [plant_stand.year], what: "each kind's year at each place: a keyed draw, or the trees' mast, the fungus level, or the spring's warmth, as its row says"}
+  gather:      {on: parcel, changes: [], what: "wild food in season gathered into the hands: by how much stands, how easy each kind is and what one looks for; a poisonous find may sicken or kill one who does not know it (whether they know it is handed in)"}
+  leach:       {on: parcel, changes: [], what: "acorns leached into meal (a recipe; no rule of its own)"}
+
+queries:
+  in_season:   {of: parcel, gives: "whether a parcel has any wild plant worth gathering now, and which", askers: [acts, senses, prompt, play]}
+  niche:       {of: parcel, gives: "the plant kinds that suit a parcel and their peak capacities", askers: [world_build]}
+  season_share: {of: stock, gives: "the share of a stand's peak that the season allows today (the land's regrowth rule asks through the stock kind's registered rate)", askers: [world_build, prompt]}
+
+reads:
+  - stock.amount
+  - stock.kind
+  - parcel.cover
+  - parcel.ecosystem
+  - parcel.fertility
+  - parcel.wet
+  - parcel.position
+  - parcel.size
+  - place.degree_days
+  - woods.mast_year
+  - pests.level
+
+requires:
+  - {of: land, need: "the one regrowth rule takes a stock kind's registered rate: a season's share of a peak, a rot, and a yearly factor", why: "wild plants grow by the land's rule (R2); foraging supplies only the numbers"}
+  - {of: woods, need: "acorns and beech mast as woods' stocks, with rows in tables/wild_plants that woods contributes; the year's mast", why: "tree-borne food is the trees' (R2, R14); gathering it is the same act"}
+  - {of: weather, need: "degree days since the year's turn as a fact of the place", why: "a spring kind's year (R6)"}
+  - {of: pests, need: "the fungus level at a place", why: "mushrooms' year follows it"}
+  - {of: goods, need: "make goods in hands", why: "what is gathered"}
+  - {of: body, need: "form sicken and form kill on a person's body", why: "poison"}
+
+announces:
+  - {event: gathered, on: parcel, carries: "who, which kinds, how much; knowledge raises practice from it, memory keeps a line about the land"}
+reacts_to: []
+
+uses_forms:
+  - {form: sicken, on: body, why: "a poisonous find eaten unknowing"}
+  - {form: kill, on: body, why: "the same, when it kills"}
+  - {form: reduce, on: stock, why: "gathering acorns and beech mast, which are woods' stocks"}
+answers_forms:
+  - {form: reduce, on: stock, how: "for a stand of a wild plant: the amount comes off, never below the refuge that is always left (the food web, a band and a gatherer all reach it this way)"}
+
+contributes:
+  verbs: []
+  faces:
+    - {verb: gather, on: "a parcel with a wild plant in season", what: "gather wild food; looking for a kind, a good, or a word (nuts, berries, mushrooms)"}
+  rows: {wild_plants: 8, yield_crafts: 1, recipes: 1, items: 11, stock_kinds: 8, signs: 20, lore: 8, params: 12, goods_kinds: 2}
+  steps:
+    - {when: night, name: plant_year, what: "the plants' year, on the year's turning days", after: [woods.night, pests.pest_levels]}
+  seed:
+    - {name: plants, what: "the plant kinds placed", after: [land.parcels, woods.seed]}
+
+gaps:
+  - "wild food gathered at a stop on the road draws no stock (roads'); with stretches as places with a cover (R8) it would be this same gather"
+open: []

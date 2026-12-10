@@ -1,0 +1,17 @@
+table: life_stages
+owner: life
+what: "The stages of a life in order, each a share of the world's lifespan, with what each stage means to the features that care."
+row:
+  stage:  {type: "infant | child | youth | adult | elder", required: true}
+  share:  {type: number, unit: "share of the lifespan", required: true, what: "the elder stage takes what is left"}
+  minded: {type: bool, required: true, what: "a stage the grown must care for and that life's care risks apply to"}
+  fertile: {type: bool, required: true, what: "may try for a child"}
+  risk:   {type: "{base, by care, by hunger, by cold, by shelter, doubling}", required: true, what: "life's nightly risk of dying at this stage"}
+attached:
+  - {record: stage_needs, by: body, what: "share of the ration, the cap on work units, the bed taken"}
+  - {record: "played", by: play, what: "whether a person of this stage is played by a model (a child is not)"}
+  - {record: "standing", by: households, what: "whether one of this stage may head a household, be set to the standing order, inherit"}
+  - {record: "learning pace", by: knowledge, what: "how fast a youth learns the hunt"}
+contributors: [life]
+replaces: ["rows/life.py LIFE.shares and the per-stage blocks", "PHYSICS youth_units, elder_units, beds by stage"]
+order: "by age; the shares must sum to less than one, checked at load"

@@ -1,0 +1,26 @@
+type: holder
+realm: world
+families: [holder]
+what: "Anything that holds goods and nothing else: a person's hands, a building's store, a heap in the open, a cache, a vessel (a rack's loading, a set's catch). Was the container; the dead, set gear and lots are no longer told apart by its optional fields (R10)."
+links:
+  - {name: held_by, to: body, what: "hands only: whose hands"}
+  - {name: in, to: building, what: "a store: the building it is the store of; a vessel hung indoors: the building it hangs in"}
+  - {name: at, to: parcel, what: "a heap, cache or vessel at a spot: the parcel it lies on"}
+  - {name: "on", to: stretch, what: "a heap or cache on the road: the stretch it lies at (R8)"}
+  - {name: at_door, to: building, what: "a heap at a building's door: its woodpile, or what would not fit inside"}
+  - {name: of, to: fixture, what: "a vessel that belongs to a fixture: the catch of set gear, a weir's traps"}
+  - {name: overflows_to, to: holder, what: "a store only: the store that takes what does not fit here (R13). Set by society through structures.set_overflow; unset, the rest goes to a heap at the door"}
+fields:
+  kind:     {level: structure, type: "hands | store | heap | cache | vessel", what: "fixed when it is made; a heap that is hidden is ended and a cache made (the kernel's change of kind)"}
+  tag:      {level: structure, type: "T1, T2, ...", what: "the short handle people name a thing at a spot by; given by the kernel's tag service when it is made"}
+  made_day: {level: structure, type: int, unit: "day (negative if seeded with an age)", what: "the day it was laid down; the kernel's record of when a thing was made"}
+  goods:    {level: fact, type: "{item: amount}", unit: "the item's own unit (kg for most)", writers: [goods.make, goods.move, goods.use_up, goods.keep_night, "form:reduce", world_build], default: {}, what: "amounts, not things; every feature changes it, only through goods' operations and the form reduce"}
+  hidden:   {level: fact, type: "{how: under brush | buried | off the road, well: bool} or none", writers: [goods.hide], default: null, what: "a cache only: how it is hidden, and whether by one who was shown how. The noticing rule and the keeping rule (buried) read it"}
+kinds:
+  hands:  {what: "what one body carries; made with the body, ended with it (what it held passes to the remains)", registered_by: goods}
+  store:  {what: "a building's store; where its goods lie inside (which space, which sack) is worked out by structures, not stored", registered_by: structures}
+  heap:   {what: "goods left in the open at a spot, at a door or on the road. A small one reads as a pack: that is a word for its size, not a kind", registered_by: goods}
+  cache:  {what: "goods hidden under brush, buried or off the road", registered_by: goods}
+  vessel: {what: "goods held in or on a made thing, or laid out to change: a loading on racks, by a hearth, in a tub, flax laid to ret, the catch of set gear", registered_by: processing, adds: "processing's lot record when it was loaded to become something; fishing's and game's catch record when it is a set's"}
+gaps:
+  - "Goods are amounts in a holder; only gear has pieces with a life of their own (goods with identity is paused, DA-21)."

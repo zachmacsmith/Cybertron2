@@ -1,0 +1,27 @@
+table: mind_keys
+owner: memory
+what: "The registry of every key of a mind: its shape, what fills it (an event, or signs of a kind), how it is shown, and whether a newborn is given its mother's. A key not here cannot be written; checked at load."
+row:
+  key:       {type: "a field of one of memory's records on mind", required: true}
+  shape:     {type: "a typed shape", required: true}
+  filled_by: {type: "list of event names and sign bundles, each with the feature that announces it", required: true, what: "checked at load; a source whose feature is not loaded is inert, so a world without roads has no landmarks key in use"}
+  subject:   {type: "what the entry is keyed by: a thing, a person, a place, a parcel", required: true}
+  shown:     {type: "the prompt section that shows it, or none", required: false}
+  at_birth:  {type: "none | mother's | written from the tree", required: false}
+attached: []
+contributors: [memory]
+replaces: ["minds.py KEYS (eight keys)", "the unregistered keys of perceive.py's blank store (days, memory, kept, beliefs, kin, places, land, today, log)", "the eight mind fields of the people record"]
+order: "none"
+rows:
+  beliefs:    "filled by any sign with a subject (senses hands it over through memory.receive)"
+  kin:        "written from the family tree at seeding and on born; alive and seen from signs of the person or of their death"
+  places:     "arriving somewhere (roads: arrived); a hidden way found (land: way_found); at birth the mother's"
+  land:       "signs carrying a land reading; acts' event worked (found bare, thin or good by working it)"
+  things:     "goods_moved (put, took); a thing looked at closely (acts: looked); found on the road (roads: found); a herd seen or missed (herding's signs)"
+  landmarks:  "roads: crossed"
+  names:      "kernel: named"
+  home_seen:  "roads: set_off"
+  on_the_way: "roads' signs and events while on a stretch, in order: what happened first, then what was seen"
+  childhood:  "the night's events at a child's place"
+  today:      "every sign received"
+  days:       "the day's digest at its close"

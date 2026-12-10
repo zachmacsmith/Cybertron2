@@ -1,0 +1,20 @@
+type: claim
+realm: society
+families: [record]
+what: "One party's standing over one thing: who, over what, on what grounds, with which rights, until when. Every way of owning in the engine is one of these (R12)."
+links:
+  - {name: "on", to: any, what: "the thing claimed: a parcel (a strip of a field is its own parcel, R3), building, fixture, herd, holder (a heap, a lot's holder, set gear's catch), remains, or a standing crop's parcel; read backwards it is the claims on a thing, which is the index every rights question uses"}
+  - {name: held_by, to: person, what: "the claimant: a person or an institution; several persons when heirs hold a last strip together; none for an open grant. Read backwards it is what a party holds"}
+  - {name: from, to: person, what: "the person the claim came from, when it came from one: who granted it, who sold it, the dead it was inherited from"}
+fields:
+  grounds: {level: structure, type: "row of tables/claim_grounds", what: "why the claim stands; set when it is made and never changed; decides which rights it starts with, whether it counts as holding (a home, the right to sell), and what ends it"}
+kinds:
+  holding:  {what: "a claim that makes the thing the party's own: all five rights; counts for homes, for selling and for inheritance", registered_by: claims}
+  leave:    {what: "leave given by a holder to a person or a household: access, or access and withdrawal, for tonight, some days, or until revoked", registered_by: claims}
+  open_grant: {what: "leave given to anyone: a claim with no claimant, read as every person's (R12)", registered_by: claims}
+  disputed: {what: "a claim made over a building or herd another holds; carries no rights while the holder's claim stands", registered_by: claims}
+  working:  {what: "a claim that follows from an act on a thing and ends with the thing or the work: the heap one left, the gear one set, the beast one killed, the lot one hung, the crop one sowed, the weir one works", registered_by: claims}
+gaps:
+  - "A dispute is recorded and never settled: nothing decides between two claims on one thing except the holder dying or leaving."
+  - "A claim with a last day lapses; nothing else (disuse, abandonment) ends a holding."
+open: []

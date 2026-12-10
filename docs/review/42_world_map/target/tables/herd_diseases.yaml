@@ -1,0 +1,22 @@
+table: herd_diseases
+owner: herding
+what: "A sickness of kept beasts: which kinds take it, how it passes between herds and in from wild hosts, how long it runs, how many it kills, what it costs in milk."
+rows_now: 2       # murrain (cattle); swine fever (pigs: no such kind exists yet, so the row is idle)
+row:
+  name:      {type: text, required: true, what: "the disease; the same name as game's row for it where wild animals carry it"}
+  kinds:     {type: "list of rows of tables/kept_beasts", required: true, what: "the kept kinds that take it"}
+  same:      {type: number, required: true, what: "infection a night from the sick share of herds on the same parcel"}
+  near:      {type: number, required: true, what: "from herds on a parcel next to it"}
+  place:     {type: number, required: true, what: "from herds elsewhere at the same place"}
+  from_wild: {type: number, required: true, what: "from the fact place.wild_sickness for this disease (written by game; 0 where no game is loaded)"}
+  arrives:   {type: "chance a place a year", required: true, what: "from beyond the world: a beast bought, a drove passing"}
+  course:    {type: "nights", required: true, what: "how long a beast is sick before it dies or recovers immune"}
+  mortality: {type: share, required: true}
+  milk:      {type: factor, required: false, what: "what the sick share costs in milk"}
+attached:
+  - {by: game, what: "the wild half of the same disease: hosts, rise, recovery, waning, extra deaths, mixing between places, seeding season. Game's diseases with no kept kind (mange, hare sickness) are rows of game's own table only."}
+contributors: [herding]
+replaces: ["the kept columns of wild/kinds.py DISEASES (map: tables/wild_diseases)", "the herd and carcass entries of wild/kinds.py DISEASE_SIGNS (these become herding's rows of the signs table)"]
+order: "by name"
+open:
+  - "One row type 'diseases' owned by neither, with a record attached by herding (in herds) and one by game (in the wild), would hold each disease once. Written here as herding's table because the two halves share only the name; the lead may prefer the single table."

@@ -1,0 +1,16 @@
+type: stock
+realm: world
+families: [stock]
+what: "One amount of one kind of thing the land bears (trees, grass, fish, clay, a kind of game), at a parcel, a place, a stretch or a water body. Made and owned by the feature that registered its kind (R2)."
+links:
+  - {name: at, to: parcel, what: "where it is. The kernel's one 'where a thing is': a parcel (grass, trees, clay), a place (a tract's game), a stretch (what grows by the road) or a water body (its fish, held once)"}
+fields:
+  kind:     {level: structure, type: kind, what: "a row of the stock kinds table; says its unit, who grows it and how the take answers its thinning"}
+  amount:   {level: fact, type: number, unit: "the kind's unit", writers: [world_build, land.make_stock, land.regrow, land.take, land.cut_back, land.set_capacity, land.divide, woods.grow, woods.windthrow, woods.leave_brash, woods.set_mast, waters.seed, roads.use_good_place, herding.dung, "form:reduce", "form:set_back"], default: 0,
+             what: "how much is there now. Drawn down only through the form reduce (which land answers, or the kind's owner if it says so) and set_back; raised by whoever grows the kind"}
+  capacity: {level: fact, type: number, unit: "the kind's unit", writers: [world_build, land.make_stock, land.set_capacity, land.divide, woods.leave_brash, woods.windthrow], default: 0,
+             what: "the most this ground bears of it. A fact, not the owner's state, because the floor reads fullness (amount over capacity): the sight web for a felled wood, the take's answer to a thinned stock, land's regrowth of kinds it grows for others"}
+kinds: {}      # the kinds are rows of tables/stock_kinds, each registered by its owner
+gaps:
+  - "A stock moving by itself from one parcel to the next (game is the only one that moves, and it is on places): no web carries a stock along next_to."
+open: []

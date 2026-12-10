@@ -1,0 +1,22 @@
+type: remains
+realm: world
+families: [body, holder]
+what: "The dead: what a person's body, or a beast's, becomes when it dies. It lies where the death was, holds what the dead carried (and a beast's meat, offal and hide), and is buried, burnt, eaten or left."
+links:
+  - {name: at, to: place, what: "where it lies: a parcel or a stretch of road (R8)"}
+  - {name: in, to: fixture, what: "the grave it is buried in, or the cairn raised over it; none while it lies open. Graves and cairns are fixtures, built, worn and broken by structures (R4)"}
+  - {name: within, to: building, what: "the building it died in, while it still lies there"}
+fields:
+  of:       {level: structure, type: "body id, or a beast's kind", what: "whose remains: a person's body keeps its id when the kernel changes its kind from body to remains (R10); a beast's remains name its kind and size"}
+  goods:    {level: structure, type: "the holder's goods", what: "what the dead carried; for a beast its meat, offal and hide. Goods are the floor's; taking from the dead is an ordinary taking"}
+  died:     {level: fact, type: int, unit: day, writers: [life.die, life.leave_carcass], default: null, what: "the day of death; how fresh the remains are is derived from it"}
+  cause:    {level: fact, type: "a cause of death (a registered word) and, for a kill, what killed", writers: [life.die, life.leave_carcass], default: null, what: "why it died; signs on the remains read it. For a beast this is also what killed it (R10)"}
+  eaten:    {level: fact, type: number, unit: "share of the body, 0 to 1", writers: [life.eat_flesh, "form:reduce"], default: 0, what: "how much has been eaten by what came to it"}
+  burnt:    {level: fact, type: int, unit: day, writers: [life.burn], default: null, what: "burnt where it lay; nothing comes to it after"}
+  laid:     {level: fact, type: "open | shallow | deep | under a cairn | by the road", writers: [life.bury, life.uncover], default: open, what: "how it lies: read by game (what comes to the open dead), by smell and by signs. The grave's own depth and the work in it are the fixture's"}
+kinds:
+  person: {what: "a dead person; a share of it may be eaten by beasts; burying it is work", registered_by: life}
+  beast:  {what: "a carcass: meat by how it died, offal, hide; taken by people and by scavengers", registered_by: life}
+gaps:
+  - "Decay as a process: remains go from fresh to some days dead to bones by the days since death only; nothing removes old remains from the world."
+open: []

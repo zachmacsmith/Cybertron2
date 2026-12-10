@@ -1,0 +1,27 @@
+type: building
+realm: world
+families: [made_thing, place]
+what: "A built thing people go into: a house or a camp, with rooms and fittings. Its store is a holder in it and its fires are fires in it; what happened to it are marks at it."
+links:
+  - {name: at, to: place, what: "the place it stands at"}
+  - {name: "on", to: parcel, what: "the lot it stands on; its ground is taken from that parcel's built ground"}
+fields:
+  kind:       {level: structure, type: "house | camp", what: "set when it is raised; a smokehouse, a mill or a forge is a house named for a fitting in it (a query, not a kind)"}
+  name:       {level: structure, type: text, what: "given at the build or by the world file; nothing renames it"}
+  built_of:   {level: fact, type: "a row of tables/built_of (wattle, timber, stone, camp)", writers: [structures.finish_works, world_build], default: wattle, what: "what it is built of; changes only when it is rebuilt stronger. Fire, conflict and processing read it"}
+  finish:     {level: fact, type: "a row of tables/finishes (plain, fine, rich, grand)", writers: [structures.finish_works, world_build], default: plain, what: "how finely it is finished"}
+  rooms:      {level: fact, type: "list of {kind, floor, storey}", unit: "spaces of floor", writers: [structures.finish_works, world_build], default: [], what: "its rooms; floor and footprint are worked out from them (no stored size)"}
+  fittings:   {level: fact, type: "{fitting: count}", writers: [structures.put_in, structures.build_on, world_build], default: {}, what: "what is fitted in it (beds, hearth, racks, stalls, bins), by row of tables/fittings; read very widely"}
+  finished:   {level: fact, type: bool, writers: [structures.build_on, world_build], default: true, what: "false while the first build's work is left; an unfinished building shelters nothing and stores nothing"}
+  built_day:  {level: fact, type: int, unit: day, writers: [structures.build_on, world_build], default: null, what: "the day its build was finished"}
+  level:      {level: fact, type: "0 to 5", unit: "ruined to sound", writers: [structures.wear_night, structures.mend, structures.build_on, "form:damage", world_build], default: 5, what: "the one scale of how sound a made thing is (R4, R24); body, game, conflict and the senses read it"}
+  door:       {level: fact, type: "open | shut | barred", writers: [structures.set_door, world_build], default: open, what: "its door; conflict reads it for a break-in"}
+  warmth:     {level: fact, type: "0 to 1", unit: "share of its floor kept warm tonight", writers: [fire.burn], default: 0, what: "how warm its fire kept it last night (R5); body reads it for the cold, never the fire's record"}
+kinds:
+  house: {what: "rooms in wattle, timber or stone, with a store; where people sleep if it has beds", registered_by: structures, adds: "structures' works record; a store (a holder in it)"}
+  camp:  {what: "a shelter put up in a day, built of camp stuff: one small room, a small store, a fire ring", registered_by: structures, adds: "the same; its row in tables/buildables gives its floor and what it comes fitted with"}
+gaps:
+  - "A building is never pulled down or cleared away: a ruin keeps its ground for ever. Ending one would be structures' operation."
+  - "A fire in a building spreads only to buildings on the same parcel; beyond that is the spread web (R5)."
+open:
+  - "A fitting is made, wears and is mended, so by P6 it could be a thing in the building. It is kept as a count with structures' wear record beside it, because giving fittings identity is the paused design on goods with identity (DA-21)."

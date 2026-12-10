@@ -1,0 +1,10 @@
+table: given_names
+owner: life
+what: "Names a newborn may be given, by sex."
+row:
+  name: {type: text, required: true}
+  sex:  {type: "m | f", required: true}
+attached: []
+contributors: [life]
+replaces: ["names.py MALE and FEMALE"]
+order: "none; the draw is keyed by the day and the mother"

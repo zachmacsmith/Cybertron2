@@ -1,0 +1,144 @@
+feature: farming
+role: feature
+realm: world
+what: "Crops: opening ground for seed, sowing, weeding, reaping and pulling, a crop's nights (coming up, growing, blight, frost, ripening, rotting), and what cropping, rest and dung spread by hand do to the soil."
+size: {lines: 1300, note: "from about 2,090 today: the per-holder copies and their syncing (about 290 lines) go with R3; fences, gates and field works (about 170) go to structures; choosing whose ground a work falls on and the holders' words (about 300) go to acts and claims"}
+
+# A standing crop is a thing (P6): a stock of kind crop at a parcel, registered and grown by farming (R2). Its amount is what
+# it would give if reaped now. So herds, game and pests take from a crop exactly as they take from grass, by the form reduce,
+# and never learn that farming owns it. A small sowing beside the main crop (a strip of flax) is a second stock of kind crop
+# on the same parcel, not a list inside the first. A field held in parts is several parcels (R3), so there is one main crop a
+# parcel and no per-holder copy of anything.
+records:
+  crop:
+    on: stock
+    when: "the stock's kind is crop (one for a parcel's main crop; one more for each strip crop beside it)"
+    fields:
+      # state: what anyone standing there can see, and what herding, game, pests, senses and knowledge may read
+      kind:        {level: state, type: "a name from the family's names (barley, rye, beans, flax)", what: "what it is called"}
+      family:      {level: state, type: "a row of tables/crops", what: "its crop family"}
+      strip:       {level: state, type: bool, what: "true for a small sowing beside the main crop"}
+      stage:       {level: state, type: "lying | growing | ripe | rotting | dead", what: "seed not yet up; up and growing; ripe; past its window and rotting; killed by frost and standing dead until the ground is worked or beasts tread it down. Replaces the flags lying, killed, rotting and the separate dead-crop value"}
+      progress:    {level: state, type: number, unit: "share grown, 1 is ripe", what: "how far it has grown"}
+      sown_day:    {level: state, type: day, what: "the day it was sown"}
+      ripe_day:    {level: state, type: day, what: "while growing, farming's own projection of the day it will be ripe; once ripe, the day it ripened. Herding and game read it (a ripe crop draws beasts)"}
+      area:        {level: state, type: number, unit: plots, what: "ground sown"}
+      standing:    {level: state, type: number, unit: plots, what: "ground still standing (not yet reaped, eaten, frosted off or turned under)"}
+      stand:       {level: state, type: number, unit: "share, 1 is full", what: "how thick it stands after seed lost lying in cold ground and frost; a thin crop shows"}
+      blighted:    {level: state, type: bool, what: "blight is showing: it will bear nothing"}
+      weedy:       {level: state, type: bool, what: "weeding would still gain something (derived from the weeding counter, kept so that others need not read it)"}
+      part_cut:    {level: state, type: bool, what: "some of it has been reaped"}
+      seed_marked: {level: state, type: bool, what: "its best ears are marked to keep for seed. Who marked them is not kept: see the event seed_marked"}
+      # bookkeeping: what the amount is worked out from, and how the nights add up
+      seed:        {level: bookkeeping, type: number, unit: "plot-equivalents of seed", what: "seed in the ground (dibbled seed counts for more)"}
+      on_broken:   {level: bookkeeping, type: number, unit: plots, what: "how much of it was sown on broken ground"}
+      weeded:      {level: bookkeeping, type: number, unit: "units of work", what: "weeding done"}
+      base:        {level: bookkeeping, type: number, unit: "food units", what: "what the sowing will give before weeding, standing share and rot"}
+      rot:         {level: bookkeeping, type: number, unit: factor, what: "what rotting past its window has left"}
+      quality:     {level: bookkeeping, type: number, unit: factor, what: "the mean rate it grew at, set when it ripens"}
+      will_blight: {level: bookkeeping, type: bool, what: "the draw made at sowing (likelier after the same family); shows at half grown"}
+      grow_nights: {level: bookkeeping, type: int, unit: nights, what: "nights it needs at the full rate (fewer for selected seed)"}
+      rate_sum:    {level: bookkeeping, type: number, what: "sum of its nightly growth rates, for the quality"}
+      rate_nights: {level: bookkeeping, type: int, what: "nights counted in that sum"}
+      winter_nights: {level: bookkeeping, type: int, what: "winter nights met; a winter crop needs enough of them"}
+      stalled:     {level: bookkeeping, type: int, unit: nights, what: "nights a winter crop has waited at nine tenths for a winter it has not met"}
+      no_winter:   {level: bookkeeping, type: bool, what: "it headed without its winter and gives poorly"}
+      window:      {level: bookkeeping, type: int, unit: nights, what: "how long it stands ripe before it starts to rot"}
+      will_not_ripen: {level: bookkeeping, type: bool, what: "by the projection, the cold takes it first; farming's own sign reads it"}
+  field:
+    on: parcel
+    when: "the parcel's cover is field"
+    fields:
+      last_family: {level: state, type: "a row of tables/crops, or fallow", what: "what the ground last bore. Seen as stubble, and the rule's memory: the same family sown again is likelier to blight"}
+      last_kind:   {level: bookkeeping, type: text, what: "the name the last crop went by, so the next sowing of the same family is called the same"}
+  mends_ground:
+    on: row
+    of: "tables/buildables (structures'), the rows for ditches and banks and for terraces"
+    fields:
+      ground: {level: state, type: "wet | hill", what: "the kind of poor ground these field works put right. All farming says of field works: the share of a parcel's poor ground that sound works cover yields in full; the rest yields less by farming's parameter for that ground"}
+scratch_day:
+  turned:    {what: "parcels where a standing crop was hoed or ploughed under today, with its kind; for farming's sign of the day"}
+  green_cut: {what: "parcels where a crop was cut green today, with its kind; for farming's sign of the day"}
+scratch_night: {}
+operations:
+  seed:        {on: parcel, changes: [crop.kind, crop.family, crop.stage, crop.progress, crop.area, crop.standing, crop.base, field.last_family, field.last_kind], what: "The world file's standing crops made as stocks of kind crop on their parcels, and what each field last bore. (Soil facts are seeded by world_build onto the parcel.)"}
+  till:        {on: parcel, changes: [parcel.broken, parcel.fertility, parcel.crop_high, crop.area, crop.standing, crop.seed, crop.base, crop.on_broken], what: "Ground hoed or ploughed. Bare ground becomes broken and ready for seed (fieldstone may come up). Over a standing crop with no unbroken ground beside it, the crop is turned under: gone from that ground, the soil gains a little by how far it had grown, the ground is broken. A dead crop standing there is ended. The plough's team and gear are the craft row's needs, checked by acts."}
+  dig_strip:   {on: parcel, changes: [parcel.broken], what: "Turf of a meadow or pasture broken for a small sowing, up to the largest strip a crop allows; the parcel stays what it is."}
+  sow:         {on: parcel, changes: [parcel.broken, crop.kind, crop.family, crop.strip, crop.stage, crop.progress, crop.sown_day, crop.ripe_day, crop.area, crop.standing, crop.stand, crop.seed, crop.on_broken, crop.base, crop.will_blight, crop.grow_nights, crop.window, crop.will_not_ripen], what: "Seed put in the ground of one parcel: a new crop, or more of the same family on ground not yet sown. Uses up broken ground. A strip's worth or less of a strip crop becomes a second crop beside the main one. On turf it takes poorly. Asks the kernel to make the stock. Announces sown."}
+  weed:        {on: stock, changes: [crop.weeded, crop.weedy], what: "A growing crop weeded so that it bears more, up to as clean as weeding makes it."}
+  mark_seed:   {on: stock, changes: [crop.seed_marked], what: "The best ears of a ripe crop marked to keep for seed. Announces seed_marked."}
+  manure:      {on: parcel, changes: [parcel.fertility], what: "Dung spread by hand: the soil comes toward the dung level times the parcel's base fertility."}
+  reap:        {on: stock, changes: [crop.standing, crop.part_cut, parcel.crop_high], what: "A crop reaped, ripe or green: its amount and standing ground go down together; grain (or the green good) and straw are made in the holder acts names. Announces reaped."}
+  pull:        {on: stock, changes: [crop.standing, crop.part_cut], what: "A ripe crop that is pulled by the root (flax): its straw, and seed rippled from it."}
+  grow:        {on: stock, changes: [crop.stage, crop.progress, crop.ripe_day, crop.standing, crop.stand, crop.base, crop.blighted, crop.rot, crop.quality, crop.rate_sum, crop.rate_nights, crop.winter_nights, crop.stalled, crop.no_winter, crop.will_not_ripen, parcel.crop_high], what: "A crop's night, from the place's facts for cold and the calendar's season: seed comes up or lies and is lost a little; it grows by the season; blight shows at half grown; frost thins a tender crop or kills it; it ripens; past its window it rots. Leaves the marks came_up, frost and blight; announces crop_failed and crop_killed."}
+  crop_draws:  {on: parcel, changes: [parcel.fertility, field.last_family, field.last_kind, parcel.crop_high], what: "A crop's slot ends (reaped out, rotted or eaten to nothing, pulled, killed): the soil gives up what the family takes and comes back toward its level; the field remembers what it bore. A strip draws by its share of the parcel. Asks the kernel to end the stock, unless it was killed and stands dead."}
+  rest:        {on: parcel, changes: [parcel.fertility], what: "A bare field's night: it comes back toward the parcel's base fertility. Skipped where tonight's grazed mark lies (herding's dung has done the night's work there)."}
+  new_field:   {on: parcel, changes: [field.last_family, parcel.broken], what: "Ground that has just become a field starts fallow and unbroken; ground that stops being a field (built over) loses its crops. Run on land's cover-changed event."}
+  carry_over:  {on: parcel, changes: [crop.area, crop.standing, crop.seed, crop.base, crop.on_broken, crop.weeded, field.last_family, field.last_kind], what: "When the kernel splits or joins field parcels: a crop's quantities go with its ground by area, and two parts of one family join into one crop. Run on the kernel's split and join events. (The soil facts are carried by the kernel itself.)"}
+queries:
+  crops_at:     {of: parcel, gives: "the crops standing on a parcel (main and strips), each with its kind, stage, standing ground and amount", askers: [herding, game, pests, senses, prompt, knowledge, exchange, acts, day]}
+  yield_now:    {of: stock, gives: "what a crop would give if reaped now, ripe or green, and whether what it gives is thin", askers: [acts, prompt, knowledge]}
+  can_do:       {of: parcel, gives: "why a field craft cannot be done on this parcel now (no crop, not ripe, sown as thick as it takes, broken already, not the ground for it), or nothing. One answer per craft row of farming's; acts assembles the rest (R20)", askers: [acts]}
+  soil_word:    {of: parcel, gives: "the word for a parcel's fertility (worn out, tired, good, rich)", askers: [senses, prompt, exchange]}
+  ground_yield: {of: parcel, gives: "the factor poor ground (wet, hill) puts on a sowing, from the share sound field works cover", askers: [knowledge, world_build]}
+  crop_words:   {of: parcel, gives: "what stands on a parcel in words ('barley on 4, 1 fallow; a strip of flax')", askers: [prompt, acts, senses]}
+  season_run:   {of: run, gives: "what a sowing of a family on a given day would give, by farming's own nights (the pure night rule run forward)", askers: [world_build, knowledge]}
+  sowing_times: {of: run, gives: "each family's best and good halves of the seasons to sow, from season_run; the text of the sowing lore row", askers: [knowledge, world_build]}
+reads:
+  - parcel.cover
+  - parcel.size
+  - parcel.ground
+  - parcel.base_fertility
+  - parcel.fertility
+  - parcel.broken
+  - place.cold
+  - place.frozen
+  - stock.amount
+  - stock.kind
+  - fixture.extent
+  - fixture.level
+  - marks.at
+  - knowledge.skill
+requires:
+  - {of: kernel, need: "make and end a stock; split and join parcels with their soil facts carried by area, announcing each; the calendar (season, year length); keyed draws", why: "a crop is made at sowing and ended when its slot ends; a field held in parts is several parcels (R3)"}
+  - {of: stock, need: "amount as a fact that farming's sow, weed, reap, pull, grow and carry_over may write for stocks of kind crop, beside the forms reduce and set_back; a stock kind registered as grown by its owner, so land's regrowth skips it", why: "R2; what a crop would give now is recomputed by farming whenever its counters change"}
+  - {of: land, need: "the parcel's soil facts (fertility, base fertility, broken ground, whether a crop stands high) with farming's operations as writers; a cover-changed event; which covers have turf (a column of the covers rows)", why: "R3; seed thrown on turf takes poorly; a new field starts fallow"}
+  - {of: marks, need: "leaving a mark of a kind farming registers, and reading whether tonight's grazed mark lies on a parcel", why: "a frost, a blight and a crop come up are happenings for signs; a grazed field does not also rest"}
+  - {of: goods, need: "making and using up goods in a holder named by the caller (seed, grain, straw, flax, green crops, dung, fieldstone), and wearing a tool", why: "sowing uses seed; reaping gives grain; the plough wears"}
+  - {of: structures, need: "for a parcel, the field works on it: their kind's row (with farming's mends_ground record), how much ground they cover and their soundness. Structures builds, wears and mends them, including the rule that a day's work holds only if one who knows how led it", why: "R4: poor ground yields in full only where sound works cover it"}
+  - {of: weather, need: "nothing asked: farming reads the place's facts for cold and frozen ground that weather writes (R6). For the projection of a ripe day it needs the same facts as the season's expected values for a future day", why: "frost, seed lying in cold ground, the projected ripe day; the projection is the one place a rule looks ahead"}
+  - {of: knowledge, need: "a person's skill and level in a craft, handed in by acts as arguments of sow and mark_seed", why: "a master's sowing gives more; one who knows seed selection sows a faster crop"}
+announces:
+  - {event: sown, on: parcel, carries: "who, which crop, how much ground"}
+  - {event: reaped, on: parcel, carries: "who, which crop, how much, into which holder"}
+  - {event: seed_marked, on: stock, carries: "who"}
+  - {event: turned_under, on: parcel, carries: "who, which crop, how much ground"}
+  - {event: crop_failed, on: parcel, carries: "which crop (blight showing)"}
+  - {event: crop_killed, on: parcel, carries: "which crop (frost)"}
+reacts_to:
+  - {event: cover_changed, of: land, does: "new_field: a new field starts fallow and unbroken; ground built over loses its crops"}
+  - {event: split, of: kernel, does: "carry_over: a crop's quantities follow its ground by area"}
+  - {event: joined, of: kernel, does: "carry_over: two parts of one family become one crop"}
+uses_forms: []
+answers_forms:
+  - {form: reduce, on: "stock of kind crop", how: "the amount taken goes with its share of the standing ground (what herds eat and tread, what deer, boar, flocks and vermin take). A crop standing dead is trodden down and ended. Farming keeps no record of who or what took it: the taker leaves its own mark."}
+  - {form: set_back, on: "stock of kind crop", how: "a share of the standing ground is lost and the stand thinned, as frost does (the answer a fire or a blight arriving from outside would get; neither exists yet)"}
+contributes:
+  verbs: []
+  faces:
+    - {verb: work, on: "parcel of cover field, or with turf", what: "the field crafts below, as yield craft rows"}
+  rows: {yield_crafts: 9, recipes: 0, items: 10, buildables: 0, signs: 52, lore: 1, frame_lines: 1, morning: 1, marks: 3, stock_kinds: 1, params: 28}
+  rows_note: "yield crafts: sow (with the method dibble as an act option), hoe, plough, weed, manure, select seed, reap, pull flax, dig a strip. Items: grain, rye, beans, flax, flax seed, straw, green grain, green rye, green beans, wooden plough. Marks: came_up, frost, blight. Stock kind: crop (grown by farming). Signs: the 57 of today less the rows about field works (structures') and the words that name a holder (claims attaches those)."
+  steps:
+    - {when: night, name: grow, what: "every crop's night", after: [weather.night]}
+    - {when: night, name: crop_draws, what: "crops whose slot ended draw on the soil and are ended", after: [farming.grow, herding.trample, game.raids, pests.night]}
+    - {when: night, name: rest, what: "bare fields come back", after: [herding.dung, farming.crop_draws]}
+  seed:
+    - {name: crops, what: "standing crops and what each field last bore, from the world file", after: [land.parcels]}
+gaps:
+  - "Fire does not burn a standing crop and blight does not pass from field to field; both would arrive as the form set_back on the crop stock, by a spread web (R17)."
+  - "Rain, drought and wet ground do nothing to a crop; only cold does. They would be read from the place's facts in grow."
+  - "A crop standing dead is never cleared by time, only by work or beasts."
+open:
+  - "The away-going crop: today a household that loses its plots keeps its standing crop until it is reaped, because the crop is stored under the holder. With the crop a thing on the parcel, that custom is a claim on the crop (grounds: sown) that claims may make when it hears the event sown; the world needs nothing. Whether society wants that claim is society's design (paused)."
+  - "rest and herding's dung now use one test (tonight's grazed mark) where today rest asks 'are beasts standing here now' and the stubble gain asks 'did beasts graze here tonight'. They differ only on a night a herd moves or is stalled."

@@ -1,0 +1,16 @@
+table: sightings
+owner: book
+what: "The things a household may have noticed that a rule's condition can name (the run, frost, the river rising, rats), with what a person may call each. Which signs count as each is said on the sign's own row, by id; no words are searched."
+row:
+  sighting: {type: text, required: true, what: "its name: run | frost | river rising | rats"}
+  called:   {type: "list of phrases", required: true, what: "what a person may write for it in a rule ('the eel run', 'spate')"}
+attached:
+  - {by: "the feature that owns a sign", "on": "its own sign row (senses' table of signs)", column: sighting, what: "names a row here: 'noticing this sign is a sighting of the run'. Declared by fishing (the run), weather (frost), waters (the river rising) and pests (rats) on their own rows; the registry checks the name at load. The feature does not learn who reads it."}
+contributors: [book]
+replaces: [sightings]
+order: "none"
+rows:
+  run:            {called: ["the run", "run", "the eel run", "the eels"]}
+  frost:          {called: ["frost", "the frost"]}
+  "river rising": {called: ["the river rising", "river rising", "spate"]}
+  rats:           {called: ["rats", "the rats"]}

@@ -1,0 +1,54 @@
+type: parcel
+realm: world
+families: [place]
+what: "A piece of ground inside a place, of one cover and a size, with soil. The unit where work is done and where things stand, lie and grow. A field held in parts is several parcels (R3)."
+links:
+  - {name: part_of, to: place, what: "its place; fixed when the world is made, kept through a split or a join"}
+  - {name: next_to, to: parcel, what: "two-way: its neighbours. Distance inside a place is steps along these; the senses and wandering beasts go along them"}
+  - {name: leads_to, to: parcel, what: "one-way: the parcel its water runs down to, where a watercourse crosses it"}
+  - {name: on_water, to: water_body, what: "the water body a water parcel is part of; its fish are the body's, read up through this link (R9). Every water parcel has one"}
+fields:
+  name:      {level: structure, type: text, what: "what people and acts call it"}
+  cover:     {level: structure, type: kind, what: "its kind: one row of the covers table. Changed only by the kernel's change of kind, asked for by land (clearing) or woods (a forest thinning to scrub and back)"}
+  size:      {level: structure, type: number, unit: plots, what: "how big it is. Conserved when the kernel splits or joins parcels"}
+  side:      {level: structure, type: "one of centre, north, east, south, west", what: "where in its place it lies; the only position it has"}
+  height:    {level: structure, type: "rank 0 to 3", what: "0 by the water, 1 the valley floor, 2 the slope, 3 the hilltop"}
+  # the fixed ground: every parcel has these, with defaults, so a hand-written world is not a special case
+  elevation:      {level: fact, type: number, unit: m, writers: [world_build], default: 90, what: "its own height above the sea; defaults from its height rank"}
+  exposure:       {level: fact, type: number, unit: "0 sheltered to 1 open", writers: [world_build], default: 0.5, what: "how open it lies to wind"}
+  soil_texture:   {level: fact, type: "one of sand, loam, clay, chalk, peat", writers: [world_build], default: loam, what: "what the soil is made of"}
+  soil_depth:     {level: fact, type: number, unit: m, writers: [world_build], default: 0.5, what: "how deep the soil is"}
+  water_holding:  {level: fact, type: number, unit: mm, writers: [world_build], default: 100, what: "how much water the soil can hold"}
+  drainage:       {level: fact, type: number, unit: "share a day", writers: [world_build], default: 0.3, what: "how fast held water drains away"}
+  ground:         {level: fact, type: "one of plain, wet, hill", writers: [world_build], default: plain, what: "whether it wants drains or terraces before it farms well"}
+  watercourse:    {level: fact, type: "one of none, brook, river", writers: [world_build], default: none, what: "running water crossing it (not a water parcel itself)"}
+  base_fertility: {level: fact, type: number, unit: "0 to 2", writers: [world_build], default: 1, what: "what its soil is worth untouched; fertility starts from it and drifts back toward it"}
+  # the soil as it is now (R3): one value a parcel, each with named writers
+  fertility: {level: fact, type: number, unit: "0 to 2", writers: [world_build, land.finish_clearing, farming.crop_draws, farming.rest, farming.spread_dung, "form:set_back"], default: 1, what: "how much the soil will bear now. Cropping draws it down, rest and dung bring it back; new-cleared ground starts by what it was cleared from"}
+  broken:    {level: fact, type: number, unit: plots, writers: [farming.till, farming.rest], default: 0, what: "how much of it is broken ground, open to sow; anyone can see it"}
+  wetness:   {level: fact, type: number, unit: "0 dry to 1 sodden", writers: [weather.night], default: 0.3, what: "how wet the soil is tonight, from the place's rain and this parcel's own water_holding and drainage"}
+  # what stands or hangs on it that the senses' webs read (R17): facts, so the floor never reads a feature's state
+  crop_height: {level: fact, type: number, unit: m, writers: [farming.grow, farming.reap], default: 0, what: "how tall the crop stands; a high crop hides what is in the field"}
+  smoke:       {level: fact, type: number, unit: "0 none to 1 thick", writers: [fire.burn], default: 0, what: "smoke hanging on it today (R5)"}
+kinds:
+  field:     {what: "ground that is sown", registered_by: farming, adds: "farming's crop record"}
+  pasture:   {what: "grass for grazing", registered_by: land}
+  meadow:    {what: "grass cut for hay or grazed", registered_by: land}
+  forest:    {what: "trees, young growth and dead wood; hides what is in it", registered_by: woods, adds: "woods' record of which kind of forest"}
+  scrub:     {what: "young growth and dead wood: a thinned forest or rough ground", registered_by: woods, adds: "woods' record"}
+  water:     {what: "open water; always on a water body", registered_by: waters}
+  built:     {what: "ground buildings stand on", registered_by: structures}
+  rock:      {what: "bare rock, with stone or ore to win", registered_by: land}
+  heath:     {what: "rough open ground", registered_by: land}
+  moor:      {what: "high rough ground", registered_by: land}
+  fen:       {what: "wet ground with reeds", registered_by: land}
+  saltmarsh: {what: "tidal ground with salt", registered_by: land}
+  plain:     {what: "coarse open country, as a tract or a road's stretch has it", registered_by: land}
+  hills:     {what: "coarse broken country", registered_by: land}
+  mountain:  {what: "coarse high country", registered_by: land}
+  river valley: {what: "coarse low country along a river", registered_by: land}
+gaps:
+  - "Erosion, flooding of low ground and silt: nothing changes soil_depth, water_holding or drainage after the world is made."
+  - "A cover changing by itself (pasture left ungrazed going to scrub, scrub to forest where there never was one) is not a mechanic; only a thinned forest comes back."
+open:
+  - "R3 (a strip is a parcel) is assumed throughout this file: one fertility, one broken, one crop record a parcel. Needs Zach's decision."

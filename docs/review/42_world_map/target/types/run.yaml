@@ -1,0 +1,22 @@
+type: run
+realm: run
+families: []
+what: "the engine's own record of one run, inside the world's state: the clock, the one id counter, the seed and a branch's salt, which features are loaded, today's announced events, and the cast of who answers for whom"
+links: []
+fields:
+  day:        {level: structure, type: int, unit: "days from the run's start (0 is the first)", what: "the day counter; moved only by kernel.advance_day, asked for by the day's dawn step"}
+  phase:      {level: structure, type: "a phase name", what: "which phase of the day the run is in (tables/steps.yaml: dawn, decide, talk, work, evening, close, settle, nightfall, night, night_end, memory); replaces the minute, which was only an ordering key"}
+  next_id:    {level: structure, type: int, what: "the one counter every id and short tag comes from; moved only by kernel.make and kernel.announce. Replaces seq and tag_seq"}
+  seed:       {level: structure, type: int, what: "the world's seed, the first word of every draw"}
+  salt:       {level: structure, type: "text or none", what: "a replicate's extra word on every draw after its fork point; set only by kernel.set_salt, asked for by record.fork. Declared, where today it is an undeclared key"}
+  calendar:   {level: structure, type: "{season_days, start_season, start_day, life_days, capital_factor}", what: "the world's clock settings, read from the world file at the build: the kernel converts every rate on a named clock with these and asks no feature"}
+  loaded:     {level: structure, type: "list of feature", what: "the features loaded for this world, fixed at the build; one idea in place of packs and packages"}
+  schema:     {level: structure, type: "{version, fingerprint}", what: "the version and fingerprint of the state's shape, generated from the type declarations of the loaded features"}
+  params:     {level: structure, type: "map feature.parameter -> value", what: "the world file's overrides of features' declared parameters, checked at load (an unknown one fails) and frozen for the run"}
+  events:     {level: state, author: kernel, type: "list of event (tables/events.yaml)", what: "the events announced today, each typed and at a place; written only by kernel.announce, made empty by the dawn reset; senses reads them, sign rows give them words"}
+  cast:       {level: state, author: play, type: "map person or institution -> answerer (a model id, a bot script, a recorded answer, a human)", what: "who answers for whom; replaces the model field on person and on institution; changed only by play.recast"}
+kinds:
+  event: {what: "one announced happening: id, day, place, its registered name, the thing it is on, and the typed payload its row declares; no text", registered_by: kernel}
+gaps: []
+open:
+  - "The action record is no longer a list kept in the state for the whole run: an act done is the event `acted` (tables/events.yaml), kept for the day like any event and for ever in the journal; a feature that needs a tally across days (agreements' duties, the book's chores) keeps its own by listening. DESIGN.md's type summary still lists 'the action record' under run."

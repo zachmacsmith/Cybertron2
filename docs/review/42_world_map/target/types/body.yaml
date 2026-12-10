@@ -1,0 +1,31 @@
+type: body
+realm: world
+families: [body]
+what: "A living person as a physical thing: where it is, what it carries, how old it is, and what state it is in (fed, cold, sick, wounded)."
+links:
+  - {name: at, to: place, what: "the place it is at; on a journey this is the stretch of road (R8), so a body is never nowhere. Moved by the kernel when roads asks"}
+  - {name: hands, to: holder, what: "the holder that is its hands; what it carries is goods in that holder"}
+  - {name: slept_at, to: building, what: "where it lay last night, or none if it slept out. Set by body.bed_down from the access answer (R15); read by life (a birth's shelter and help, who lay together), by senses and by society"}
+  - {name: born_of, to: body, what: "the body that bore it; set once by life.bear. The physical fact only: the family tree (parents, line) is society's and is written by households on the event born"}
+  - {name: carried_by, to: body, what: "an infant in arms: the body carrying it, so that it moves when its carrier moves and adds to the carrier's load. Set by life.carry"}
+fields:
+  at:         {level: structure, type: "place id", what: "the link at, named as a field so others can refer to it"}
+  hands:      {level: structure, type: "holder id", what: "the link hands"}
+  # what the body is: fixed at making
+  sex:        {level: fact, type: "m | f | empty", writers: [life.make], default: "", what: "fixed at making or birth"}
+  born:       {level: fact, type: int, unit: "day (negative before the run; none in a world not dated in days)", writers: [life.make], default: null, what: "the day of birth; age is the calendar's day less this"}
+  attack:     {level: fact, type: number, unit: strength, writers: [life.make], default: 1, what: "strength in striking, drawn once at making. A fact because the fight rule (conflict) reads what life wrote"}
+  defence:    {level: fact, type: number, unit: strength, writers: [life.make], default: 1, what: "strength in withstanding, as attack"}
+  # where it is in its life: written by life, read by nearly everything
+  stage:      {level: fact, type: "a row of table life_stages (infant | child | youth | adult | elder)", writers: [life.make, life.grow], default: adult, what: "the stage of life, following days since birth each dawn. A fact, so that body's own rules (the ration, the day's units) and every other feature read it without requiring life"}
+  with_child: {level: fact, type: "{since, due} or none", unit: day, writers: [life.make, life.conceive, life.lose_child, life.bear], default: null, what: "a pregnancy: the day conceived and the day due. Body reads it for the added food and the unit lost near term; life alone sets and clears it"}
+  # the state the body is in: written by body's own operations, which other features reach only through forms (P12)
+  hunger:     {level: fact, type: "0 | -1 | -2", unit: "fed, hungry, starving", writers: [body.settle_night, body.hurt, body.sicken, "form:hurt", "form:sicken"], default: 0, what: "how fed the body is"}
+  wounded:    {level: fact, type: bool, writers: [body.hurt, "form:hurt"], default: false, what: "carrying a wound; costs two work units. Nothing clears it (gap: healing)"}
+  cold:       {level: fact, type: "none | cold | chilled", writers: [body.settle_night], default: none, what: "how last night's cold reached this body: none (warm enough), cold (a cold night met with too little shelter or fire, paid for in food), chilled (it fell to starving from exposure). Replaces the cold fall that had no field"}
+  sick:       {level: fact, type: number, unit: "0 to 1", writers: [body.sicken, body.settle_night, "form:sicken"], default: 0, what: "the illness pressing on this body tonight. Written through the form sicken (today only by pests, from vermin in the house slept in); cleared at the start of each night's settling. Life's nightly risk for an adult reads it. Catching, lasting and recovering are a gap"}
+kinds: {}
+gaps:
+  - "Healing: a wound never mends. It would be an operation of body (heal) run from its night step, with rest, food and shelter as inputs."
+  - "Sickness of people as a course (caught, carried, passed on, recovered from): body.sick is only tonight's pressure. A course would be body's state, and passing it on a spread web (R17)."
+open: []

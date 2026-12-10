@@ -1,0 +1,17 @@
+type: offer
+realm: society
+families: [record]
+what: "A proposed exchange made face to face: what the offerer gives and wants, to one person or to anyone there, in lots. It exists only while it is open."
+links:
+  - {name: by, to: person, what: "the person offering"}
+  - {name: to, to: person, what: "the one person it is made to; none when it is to anyone there"}
+  - {name: on_behalf_of, to: institution, what: "the household (or other person) it is made for, whose store gives and receives; none when it is for oneself"}
+  - {name: at, to: place, what: "where it was made: a place, or the stretch of road where two parties met (R8)"}
+fields:
+  made: {level: structure, type: day, unit: day, what: "the day it was made; set by the kernel when the offer is made (today it is not recorded, and the evening's second round never lists an offer because of that)"}
+kinds:
+  to_one:    {what: "to a named person; open for the day", registered_by: exchange}
+  to_anyone: {what: "to anyone at the place; open while the offerer stays, or until its day", registered_by: exchange}
+  on_road:   {what: "made where two parties met on the road; open while they are together", registered_by: exchange}
+gaps: []
+open: []

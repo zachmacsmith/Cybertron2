@@ -1,0 +1,49 @@
+feature: acts
+role: caller
+what: "doing what a person chose: reading a reply's acts into registered verbs, giving each person their turn within the day's units, finding the verb row or the face for the target, and running it; and the generic verbs themselves (gather, work, make, set, tend, take, give, guard, name), which do nothing but resolve a craft or a face that a feature registered"
+size: {lines: 900, note: "reading a reply into verbs 250 (from shapes.py, less old words and the second format); the turn loop and fillers 120 (from day.py's work step); dispatch 80; the craft worker (site, can it be done, the work record, closing the act) 230; the recipe worker's frame 120; act options 70; load checks 30. About 430 of verbs.py's lines and none of its handlers"}
+records: {}
+scratch_day:
+  sites:    {what: "the sites (parcels, buildings, things) each person acted at today, in order, tried or done; an act's draw is keyed by its place in this list. Others learn of it from the event `acted`, never from here"}
+  refused:  {what: "acts each person was refused today, so a filler does not try the same act twice"}
+  turn:     {what: "the shuffled order drawn for today and whose turn is next, so a resumed work phase goes on where it stopped"}
+operations:
+  read_reply:   {"on": run, changes: [], what: "a reply's acts read into verb rows with typed arguments: a craft name, a shape word or a face word becomes its verb; a reply field written among the acts is moved back. One reply format and one set of words (R20, R24)"}
+  run_plans:    {"on": run, changes: [acts.scratch_day.turn], what: "the work phase's step: draw the day's order, ask body.units for each person's units, then one act each in turn until plans and units are spent; when a person's own plan is done and units are left, ask the registered fillers in order (tables/act_fillers.yaml) for more"}
+  run_evening:  {"on": run, changes: [], what: "the evening's acts and answers (accepting, giving, releasing), which cost nothing, done in the evening phase"}
+  do:           {"on": run, changes: [acts.scratch_day.sites, acts.scratch_day.refused], what: "one act: find its verb row, or for a generic verb the face registered for the target's type and kind; resolve it once into a ready act (its cost in units and what it will do) or a refusal; if the units are there, do it, tell body what it cost (body.exert), and announce `acted` with the typed outcome. A refusal costs nothing and says why"}
+  work_craft:   {"on": run, changes: [], what: "gather and work: find the yield craft and its act options, find a site at the person's place that its row allows, ask whether it can be done there now, hand a work record to the craft's registered yield kind, then close the act: goods made through goods, tool wear through gear, the outcome on `acted`"}
+  make_recipe:  {"on": run, changes: [], what: "make: find the recipe, take its inputs all or nothing from access.means(person, materials), ask the recipe's owner to run it (a try that may fail, pieces and batches, a lot laid), put what it gives where access.means(person, putting) says"}
+  use_inputs:   {"on": run, changes: [], what: "take an act's inputs all or nothing from the holders access.means names, in order, through goods.move; who drew what from where is goods' to note"}
+queries:
+  cost:           {of: person, gives: "the units an act would take, from the same resolution the act itself uses (there is no second pass)", askers: [prompt, play]}
+  can_do:         {of: person, gives: "whether a craft can be done here now and, if not, what is short: assembled from the craft's row (site, inputs by access.means, tools, season) and the answer of its yield kind's or recipe's owner (picked bare, no standing timber, not ripe, the rack is full)", askers: [prompt, senses, play]}
+  verbs_here:     {of: person, gives: "the verbs and faces this person can be shown in this world: rows whose feature is loaded and whose owner says the condition holds (there are roads, herds, children)", askers: [prompt, senses, play]}
+  crafts_by_shape: {of: person, gives: "a person's crafts listed under the shape each is done by, with an example act", askers: [prompt]}
+  options_for:    {of: person, gives: "the act options a person knows or could try for a verb or craft, for its line", askers: [prompt]}
+  order_today:    {of: run, gives: "today's drawn order of actors", askers: [play, record]}
+reads: [access.may, access.means, run.day]
+requires:
+  - {of: kernel, need: "the scope at a person's place, a thing by tag, the registry's rows and the row a word names, draws, announce", why: "a handler gets the scope and asks features' queries; the 150 pass-through methods of the place view go (R18)"}
+  - {of: access, need: "means(person, materials) and means(person, putting); may(person, site, use)", why: "a craft's materials and where its yield goes are allocations (R15)"}
+  - {of: body, need: "units (a person's units for the day), yield_factor, and exert (take the units an act spent)", why: "the turn loop spends within them; body owns tiredness and the food work costs"}
+  - {of: goods, need: "make, move and end goods; the best tool held for a job", why: "every act's goods pass through goods"}
+  - {of: gear, need: "wear on the tool an act used", why: "closing a craft's act"}
+  - {of: knowledge, need: "a person's level in a craft or an act option; whether an untaught try is allowed", why: "read when resolving; knowledge practises by listening to `acted`, acts does not call it"}
+  - {of: row, need: "verb rows, faces, yield crafts, recipes, act options, taking methods and yield kinds from every feature that has them, each with its one function that resolves to a cost and a doing", why: "dispatch is the registry; acts names no feature"}
+announces:
+  - {event: acted, on: person, carries: "verb, face or craft, options, site, for whom, units spent, what it gave and took (items and amounts), whether it succeeded, what the site showed (thin, good, bare)"}
+  - {event: act_refused, on: person, carries: "verb, craft, site if one was reached, the registered reason"}
+contributes:
+  verbs: [gather, work, make, set, tend, take, give, guard, name, rest]
+  faces: []
+  rows: {verbs: 10, shapes: 11, act_fillers: 0, params: 2}
+  steps:
+    - {when: decide, name: read_replies, what: "the morning's replies read into acts", after: [play.ask_morning]}
+    - {when: work, name: work, what: "the day's acts, one each in turn (the operation run_plans); the step other features place themselves before or after", after: []}
+    - {when: evening, name: evening_acts, what: "the evening's free acts (the operation run_evening)", after: [play.ask_evening]}
+  seed: []
+gaps:
+  - "A person's position inside a place is still only the list of sites they acted at. If people come to stand somewhere, it is a kernel move of the person to the site, and `sites` goes."
+open:
+  - "`rest` is kept as a verb row with no face and no effect, so that a reply can say it; it could as well be the reader's word for an empty plan."

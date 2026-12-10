@@ -1,0 +1,14 @@
+type: region
+realm: world
+families: [grouping]
+what: "A stretch of country under one sky: it groups places, and holds what the weather keeps for all of them at once (the run of days it is in, the year's lean toward warm or wet). One region today."
+links: []                       # a place is part_of its region (declared on place)
+fields:
+  name:         {level: structure, type: text, what: "what the region is called"}
+  spell:        {level: fact, type: "one of normal, wet, dry, cold snap, storm", writers: [weather.day], default: normal, what: "the name of the run of days the region is in, read off the day's weather type; for words and for signs only, no rule draws from it"}
+  year_warmth:  {level: fact, type: number, unit: "degrees C above or below the usual year", writers: [weather.day], default: 0, what: "how warm or cold this year runs (the era's lean, the year's own draw and any shock, summed); read by features whose year depends on it (a wild plant's crop, a beast's winter)"}
+  year_wetness: {level: fact, type: number, unit: "change in a day's chance of rain", writers: [weather.day], default: 0, what: "how wet or dry this year runs, summed as year_warmth is"}
+kinds: {}
+gaps:
+  - "Several regions: the day's weather type, the eras and the storms are drawn for the one region. A second region would need a rule for how neighbouring skies go together; not designed."
+open: []

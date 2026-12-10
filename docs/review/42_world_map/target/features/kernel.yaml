@@ -1,0 +1,59 @@
+feature: kernel
+role: kernel
+what: "the state and the one way to change it; one id and tag service; the life of a thing (make, end, move, change kind, split, join) and its links; the scope check; keyed draws; the calendar and clocks; typed events and forms; the journal; the registry of what features declare, and the checks at load. It names no feature"
+size: {lines: 1900, note: "state and apply 250; ids, tags, thing life and links 200; scope 100; draws and outcome distributions 150; calendar and clocks 140; events and listeners 120; forms 80; scratch 60; journal and checkpoints 380; registry, load checks and the generated schema 380; number words and the two faults 50"}
+records: {}
+operations:
+  apply:        {"on": run, changes: [], what: "the one way to change the state: look the named operation up in the registry (tables/operations.yaml), check every thing its row names in `scope` is at the place given, run it under the current cause, then run the listeners of whatever it announced, and write the call with its cause to the journal. An operation run inside another is journalled as inside it. Seeding, scratch and counters go through it like everything else"}
+  make:         {"on": run, changes: [run.next_id], what: "bring a thing into being: type, kind, where it is, its starting facts; gives it an id and, where its type asks for one, a short tag, both from the one counter; announces `made`. Asked for by the feature that owns the kind"}
+  end:          {"on": run, changes: [], what: "end a thing: it leaves the state, its links are dropped, what was in it or at it is handed to the place it was at; announces `ended`"}
+  move:         {"on": run, changes: [], what: "change where a thing is (its at or in link); announces `moved` with from and to"}
+  change_kind:  {"on": run, changes: [], what: "a thing becomes another kind, or another type of the same family set, keeping its id (a body becomes remains, scrub becomes a field, a camp becomes a ruin); the records its old kind's features attached are dropped or handed over as their owners declared; announces `changed_kind`"}
+  split:        {"on": run, changes: [run.next_id], what: "one thing becomes several of the same type; each field of the type says how it divides (a size is shared out, a fact is carried by share, a link is copied); announces `made` for the new ones with what they came from"}
+  join:         {"on": run, changes: [], what: "several things of one type and place become one; each field says how it joins (sizes add, facts are averaged by size); announces `ended` for those absorbed"}
+  link:         {"on": run, changes: [], what: "set or clear a declared link from one thing to another (next_to, in, fed_from, housed_at); refused if the type does not declare the link. A feature's own operation asks for it; society sets a standing arrangement this way (R13)"}
+  announce:     {"on": run, changes: [run.events, run.next_id], what: "record a typed event (a row of tables/events.yaml) at a place, check its payload against the row, keep it for the day, write it to the journal, and run its listeners in their declared order"}
+  form:         {"on": run, changes: [], what: "carry an effect to a thing the caller does not own: find the answerer registered for this form and the target's type and kind, run it as that owner's operation, and hand back what was actually done (how much was taken, whether it broke). The caller passes the target, the amount, a registered cause and, if there is one, who did it; it never learns who the owner is"}
+  reset_scratch: {"on": run, changes: [], what: "make every loaded feature's day scratch blank (at dawn) or night scratch blank (at nightfall), from the features' own declarations; the only writer of a blank"}
+  advance_day:  {"on": run, changes: [run.day, run.phase, run.events], what: "move the day counter on, set the phase, and empty today's events; asked for by day's dawn step and by nothing else"}
+  set_phase:    {"on": run, changes: [run.phase], what: "the day's order has reached a new phase"}
+  set_salt:     {"on": run, changes: [run.salt], what: "a replicate's salt, set at its fork point"}
+  load:         {"on": run, changes: [run.loaded, run.schema, run.params, run.calendar, run.seed], what: "before any world is built: read the declarations of the features a world file names, assemble every registered table in its declared order, run the load checks, generate the schema, merge the world's parameter overrides, and freeze all of it for the journal"}
+  checkpoint:   {"on": run, changes: [], what: "at a phase's commit, store the whole state (plain data, nothing shared between two records) in the journal; on a replay, compare instead"}
+  restore:      {"on": run, changes: [], what: "put a checkpoint back as the state; nothing has to be repaired afterwards, because the state holds no shared reference and no derived copy"}
+queries:
+  draw:        {of: run, gives: "a random stream keyed by the seed, the salt and the words given (what, which day, who), so a draw never depends on the order of calls; the only source of chance (no feature builds its own)", askers: [every feature]}
+  outcome:     {of: run, gives: "an act's result as a distribution that is sampled with a draw or averaged for analysis, so the model of an act cannot drift from the act", askers: [every feature with chance, capacity tools]}
+  calendar:    {of: run, gives: "the season, the day in it, days left in it and the day of the year, for today or any day; days in a year", askers: [every feature]}
+  rate:        {of: run, gives: "a parameter or row value on its declared clock (day, year, life, use, event, capital) as a rate a night, or as work units for a made piece, by the world's clock settings", askers: [every feature]}
+  thing:       {of: any, gives: "a thing by its id or by its short tag: type, kind, facts, links", askers: [every feature]}
+  where:       {of: any, gives: "the place a thing is at, by following the `at` or `in` its type declares up to a place or a stretch", askers: [every feature]}
+  at:          {of: place, gives: "the scope: every thing at a place, by type and kind; who is there; who is with someone on a stretch", askers: [every feature]}
+  linked:      {of: any, gives: "what a thing's named link points at, and what points at it by a named link", askers: [every feature]}
+  today:       {of: place, gives: "today's events at a place, by name", askers: [senses, reactions, prompt, every feature]}
+  param:       {of: run, gives: "a feature's parameter for this world: the declared default or the world file's override", askers: [every feature]}
+  rows:        {of: run, gives: "an assembled table in its declared order; one row by name; the row a word names by the aliases its rows declare", askers: [every feature]}
+  is_loaded:   {of: run, gives: "whether a feature is loaded in this world", askers: [every feature]}
+  order_of:    {of: run, gives: "any registered list with `after` and `before` (steps, seed steps, listeners, answerers) as its derived order, or the cycle that makes it impossible", askers: [day, world_build, access, tests]}
+  schema:      {of: run, gives: "the generated shape of the state: every type, field, record and scratch key with its level, type, unit and author; the fields a state holds that the shape does not declare", askers: [tests, record]}
+  journal:     {of: run, gives: "the run's record: inputs, requests and answers by key, events, changes with causes, checkpoints", askers: [play, record]}
+  words_for:   {of: run, gives: "an amount, a count in words, a list as the engine writes them", askers: [every feature that writes a line]}
+reads: [run.day, run.phase, run.seed, run.salt, run.calendar, run.loaded, run.params, run.events, run.next_id, run.schema]
+requires:
+  - {of: row, need: "every feature's declarations as data: its types and kinds, records, scratch, operations with their scope, events, listeners, form answerers, parameters with unit and clock, rows for each table, steps and seed steps", why: "the kernel reads declarations by row type and never a feature by name"}
+  - {of: "world file", need: "the list of features to load, the seed, the calendar's settings, and overrides by parameter name", why: "a world chooses its features and its numbers; everything else is seeded by features' own steps"}
+announces:
+  - {event: made, on: any, carries: "type, kind, where, what it came from (a split, a birth), the cause"}
+  - {event: ended, on: any, carries: "type, kind, where it was, what it went into (a join), the cause"}
+  - {event: moved, on: any, carries: "from, to, the cause"}
+  - {event: changed_kind, on: any, carries: "the old and new kind and type, the cause"}
+contributes:
+  verbs: []
+  faces: []
+  rows: {operations: 8, events: 4, forms: 0, params: 0}
+  steps: []
+  seed: []
+gaps:
+  - "A one-off happening set for a later day (a thing due in three days) has no kernel service: features keep a due day in their own state and look at it in their night step, as now."
+open:
+  - "Number words and the two faults (a scope fault, which is the engine's; a refusal, which is the actor's) are kept here as plain helpers though R23's list does not name them: every feature that writes a line or refuses an act needs them and none may import a caller."

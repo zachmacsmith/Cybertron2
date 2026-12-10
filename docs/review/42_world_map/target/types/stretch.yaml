@@ -1,0 +1,30 @@
+type: stretch
+realm: world
+families: [place]
+what: "A day's travel of a road, as a place: travellers, their beasts, things lying, landmarks and marks are at it. It has a cover as a parcel has, and the day's weather as a place has (R8)."
+links:
+  - {name: part_of, to: road, what: "its road, with its number counted from the road's first end"}
+  - {name: next_to, to: stretch, what: "two-way: the stretch before and after it on its road; the senses' webs step along these as they do between parcels"}
+  - {name: opens_on, to: parcel, what: "for a first or last stretch: the parcels of the place where the road comes in. Carries one flag, hidden: the way in is not plain to see (D2-90). A road of one stretch opens on both its places"}
+fields:
+  cover: {level: structure, type: kind, what: "a row of the covers table (road terrains fold into it): what the country is like along it"}
+  number: {level: structure, type: int, what: "its place in the road's order, from the first end"}
+  # the same day's conditions and ground a place has (R6), written by the same two operations from the weather of the road's two ends
+  temperature: {level: fact, type: number, unit: "degrees C", writers: [weather.day], default: 10, what: "as place.temperature"}
+  night_low:   {level: fact, type: number, unit: "degrees C", writers: [weather.day], default: 5, what: "as place.night_low"}
+  rain:        {level: fact, type: number, unit: mm, writers: [weather.day], default: 0, what: "as place.rain"}
+  snowfall:    {level: fact, type: bool, writers: [weather.day], default: false, what: "as place.snow_lyingfall"}
+  wind:        {level: fact, type: number, unit: "m/s", writers: [weather.day], default: 3, what: "as place.wind"}
+  storm:       {level: fact, type: number, unit: "m/s added", writers: [weather.day], default: 0, what: "as place.storm"}
+  fog:         {level: fact, type: bool, writers: [weather.day], default: false, what: "as place.fog"}
+  daylight:    {level: fact, type: number, unit: hours, writers: [weather.day], default: 12, what: "as place.daylight"}
+  wet:         {level: fact, type: bool, writers: [weather.day], default: false, what: "as place.wet"}
+  frozen:      {level: fact, type: bool, writers: [weather.day], default: false, what: "as place.frozen"}
+  snow_lying:  {level: fact, type: bool, writers: [weather.night], default: false, what: "as place.snow_lying_lying"}
+  days_since_heavy_rain: {level: fact, type: "int or none", unit: days, writers: [weather.night], default: null, what: "as place.days_since_heavy_rain"}
+  smoke:       {level: fact, type: number, unit: "0 to 1", writers: [fire.burn], default: 0, what: "smoke from a fire on it, as parcel.smoke"}
+kinds: {}       # a stretch's kind is its cover, as a parcel's is
+gaps:
+  - "What grows by the road: a stretch can hold stocks (a meadow's grass, fruit trees' fruit) but none is seeded, so a good place feeds a traveller from nothing."
+open:
+  - "The spine makes the stretch a type of its own. It then repeats thirteen of the place's facts and its cover repeats the parcel's. The alternative is a place of kind stretch with one coarse parcel, exactly as R7 makes a tract a place with coarse parcels: weather, stocks, marks, fixtures and the senses would then need no second case. Recommended; see the area's report."

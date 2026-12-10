@@ -1,0 +1,34 @@
+table: claim_grounds
+owner: claims
+what: "The grounds a claim can rest on, and for each: the rights it starts with, what it may be a claim on, the event or act that makes it, whether it counts as holding, and what ends it. Every way of owning in the engine is a row here (R12)."
+row:
+  grounds:   {type: text, required: true, what: "the row's name"}
+  rights:    {type: "subset of the floor's five rights (access, withdrawal, management, exclusion, alienation), or all", required: true, what: "the rights a claim on these grounds starts with"}
+  "on":      {type: "list of types and kinds", required: true, what: "what such a claim may be on"}
+  made_by:   {type: "an act of claims, or an event (R16)", required: true, what: "what makes it: a verb of claims', or an event announced by a world feature that claims reacts to"}
+  for:       {type: "actor | the party acted for | the heirs | the buyer | the one named", required: true, what: "who the claimant is when it is made by an event: the one who caused it, or the party they acted for"}
+  holding:   {type: bool, required: true, what: "whether it makes the thing the party's own: counts for homes, for the right to sell and for inheritance"}
+  ends:      {type: text, required: true, what: "what ends it besides revoke, sale and death: its last day; the thing ending; the work ending"}
+attached: {}
+contributors: [claims]
+replaces: []
+order: "none; rows are looked up by name"
+rows:
+  seeded:    {rights: all, "on": [parcel, building, herd, fixture], made_by: "world_build's seed step claims.seed", for: "the one named", holding: true, ends: "never of itself"}
+  claimed:   {rights: all, "on": [parcel, building, herd], made_by: "verb claim, on a thing nobody holds (or a strip of a field split off for it)", for: "the party acted for", holding: true, ends: "never of itself"}
+  disputed:  {rights: [], "on": [building, herd, parcel], made_by: "verb claim, on a thing another holds", for: "the party acted for", holding: false, ends: "never of itself; gains nothing while the holder stands"}
+  built:     {rights: all, "on": [building, fixture], made_by: "event built (structures)", for: "the party acted for", holding: true, ends: "the thing ending"}
+  cleared:   {rights: all, "on": [parcel], made_by: "event cleared (land, woods)", for: "the party acted for", holding: true, ends: "never of itself"}
+  found:     {rights: [access, withdrawal], "on": [herd], made_by: "event found (herding: a stray herd taken up on the road)", for: "the finder's household, else the finder", holding: false, ends: "never of itself; the first holders' claims stand beside it"}
+  granted:   {rights: "access, or access and withdrawal", "on": [building], made_by: "verbs host and grant", for: "the one named, a household, or anyone (an open grant)", holding: false, ends: "its last day (tonight for host; n days; none until revoked)"}
+  inherited: {rights: "as the dead's claim", "on": [parcel, building, herd, fixture], made_by: "event died (life)", for: "the heirs, by the household's custom", holding: true, ends: "never of itself"}
+  bought:    {rights: "as the seller's claim", "on": [parcel], made_by: "exchange taking up an offer with a land leg", for: "the buyer", holding: true, ends: "never of itself"}
+  left:      {rights: [access, withdrawal], "on": ["holder of kind heap"], made_by: "event left (goods: goods put down at a spot)", for: "actor", holding: false, ends: "the heap ending; a heap left at a door is the house's (the house's holders are given the claim)"}
+  set:       {rights: [access, withdrawal, management], "on": ["fixture of kind set gear"], made_by: "event set (gear, fishing, game)", for: "the setter's household, else the setter", holding: false, ends: "the gear taken up or spent"}
+  crew:      {rights: [access, withdrawal, management], "on": ["fixture of kind weir"], made_by: "event built (structures), for each who worked on it; and fishing's joining a crew", for: "actor", holding: false, ends: "the weir ending"}
+  killed:    {rights: [access, withdrawal], "on": [remains], made_by: "event killed (game: a beast brought down and lying up)", for: "actor", holding: false, ends: "the remains ending"}
+  hung:      {rights: [access, withdrawal], "on": ["holder carrying processing's lot"], made_by: "event hung (processing: a lot loaded)", for: "the party acted for", holding: false, ends: "the lot taken down"}
+  sown:      {rights: [withdrawal], "on": ["parcel of kind field, over its standing crop only"], made_by: "event sown (farming)", for: "the party acted for", holding: false, ends: "event reaped, or the crop ending"}
+  follows:   {rights: "as the claims on the thing it came from", "on": [herd, remains, parcel], made_by: "kernel events split and changed kind: a herd split off, a beast become remains, a parcel split", for: "the claimants of the thing it came from", holding: "as the claim it copies", ends: "as the claim it copies"}
+gaps:
+  - "left, set, killed, hung, sown and crew are today's ownership marks (a heap's by, set gear's household and crew, a carcass's holders, a lot's by and household, a crop's holder, a weir's crew) restated as grounds; no rule is added, but two are sharpened and want Zach's eye: a heap left in the open gives its leaver a claim (today it is 'nobody's' for taking, yet 'one's own' for the heaps list), and a crop sown on another's strip stays the sower's until reaped."

@@ -1,0 +1,65 @@
+feature: gear
+role: feature
+realm: world
+what: "Made pieces with a life of their own: one wear model for every tool and piece of gear (uses, rot, breaking, mending), and gear laid in a set."
+size: {lines: 760, note: "the gear feature (760 with its rows) plus the older tools' wear folded in from the goods owner (15), less the set words that go to fishing"}
+records:
+  pieces:
+    "on": holder
+    when: "it holds a whole unit of a good that has a life; a unit with no piece yet is at full life"
+    fields:
+      held: {level: state, type: "{item: [{life, rot, of, torn}]}", unit: "uses left; share of rot life used", what: "the pieces of each good held: life 0 is broken and kept for mending; rot 1 is gone"}
+  laid:
+    "on": fixture
+    when: "kind is set gear"
+    fields:
+      gear:   {level: state, type: "{item: count}", what: "what is laid in the set"}
+      pieces: {level: state, type: "{item: [piece]}", what: "the laid pieces, each with its life and rot"}
+  life:
+    "on": row
+    of: "tables/items"
+    fields:
+      row: {level: state, type: "a row of tables/gear_lives", what: "what a use is counted in, uses in a life, rot wet and dry, whether and with what it is mended, the chance a night it is torn"}
+  tool:
+    "on": row
+    of: "tables/items"
+    fields:
+      class: {level: state, type: "crude | copper | none", what: "what tool it serves as, for a craft's tools column"}
+operations:
+  follow:    {"on": holder, changes: [pieces.held], what: "pieces come to be, go and move with the amounts they are (hearing goods made, moved, used up): new at full life, the most worn first out"}
+  wear:      {"on": holder, changes: [pieces.held], what: "a use's wear on the piece in use; at 0 it is broken and kept. Every tool wears this way (R24)"}
+  mend:      {"on": holder, changes: [pieces.held], what: "worn or broken pieces in hand mended: half their uses back, no rot back, for a tenth of the making's materials or the row's own"}
+  rot_night: {"on": holder, changes: [pieces.held, laid.pieces, laid.gear], what: "a night's rot on every piece: dry in hand, in a store or a heap, wet when laid in water; rotted through, it is gone"}
+  lay:       {"on": fixture, changes: [pieces.held, laid.gear, laid.pieces], what: "sound pieces leave one's hands and are laid in a set"}
+  take_up:   {"on": fixture, changes: [pieces.held, laid.gear, laid.pieces], what: "laid gear taken up into one's hands, the broken with it"}
+  wear_laid: {"on": fixture, changes: [laid.pieces, laid.gear], what: "a night set: each laid piece takes a use; snares are torn at their rate. Called by the feature whose set it is"}
+  tear:      {"on": fixture, changes: [laid.pieces, laid.gear], what: "the form damage answered for set gear: pieces torn away by a spate, a flood or the ice, each at the chance given"}
+queries:
+  has_life:  {of: "an item", gives: "whether it is pieced, and the recipe that makes and mends it", askers: [acts, fishing, game, prompt]}
+  sound:     {of: holder, gives: "how many whole pieces of a good it holds fit to use, and how many broken", askers: [acts, fishing, game, farming, processing, prompt]}
+  pieces_of: {of: holder, gives: "the pieces of a good it holds, most worn first", askers: [senses, prompt]}
+  laid_in:   {of: fixture, gives: "what gear is laid in a set, how many pieces still fish, how many are broken", askers: [fishing, game, senses, prompt]}
+  new_life:  {of: "an item", gives: "a new piece's uses in this world, and what that is good for in words", askers: [prompt, acts]}
+  mend_cost: {of: "an item", gives: "the materials mending a piece takes", askers: [acts, prompt]}
+  words:     {of: holder, gives: "one's gear in hand and its state in words", askers: [prompt, senses]}
+reads: [holder.goods, holder.kind, holder.held_by, fixture.kind, fixture.across, place.wet]
+requires:
+  - {of: goods, need: "the events goods_made, goods_moved and goods_used_up, delivered within the same change", why: "pieces must follow the amounts they belong to; goods names no feature"}
+  - {of: fixture, need: "a fixture of kind set gear to hold what is laid", why: "R10: gear's record sits beside the setter's, not inside it"}
+  - {of: kernel, need: "the calendar's nights in a year", why: "lives are converted from real uses"}
+reacts_to:
+  - {event: goods_made, of: goods, does: "follow: new pieces at full life"}
+  - {event: goods_moved, of: goods, does: "follow: pieces move with the amount"}
+  - {event: goods_used_up, of: goods, does: "follow: the most worn pieces go"}
+answers_forms: [{form: damage, "on": fixture, how: "for set gear only: tear"}]
+contributes:
+  verbs: []
+  faces:
+    - {verb: make, "on": "holder of kind hands with worn or broken pieces", what: "mend gear"}
+    - {verb: take, "on": "fixture of kind set gear", what: "the gear half of lifting a set: take_up. The catch half is fishing's or game's face"}
+  rows: {items: 22, recipes: 17, gear_lives: 22, keeping_conditions: 0, signs: 0, morning: 1, params: 8}
+  steps:
+    - {when: night, name: rot, what: "rot on all pieces, once", after: [fishing.night, game.night]}
+gaps:
+  - "A broken piece is kept for ever until mended or rotted; nothing is made of worn-out gear."
+open: []

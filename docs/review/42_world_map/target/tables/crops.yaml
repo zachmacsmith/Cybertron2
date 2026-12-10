@@ -1,0 +1,27 @@
+table: crops
+owner: farming
+what: "A crop family that can be sown: its seed and what it gives, how it grows by season, what it takes from and gives back to the soil."
+rows_now: 4       # grain, winter grain, legumes, flax
+row:
+  name:         {type: text, required: true, what: "the family (grain, winter grain, legumes, flax)"}
+  seed:         {type: "an items row", required: true, what: "the good it is sown from. The sowing craft takes its list of seeds from this column; the 'crop by its seed' lookup is derived by the registry"}
+  gives:        {type: "an items row", required: true, what: "the good reaped when ripe"}
+  green:        {type: "an items row", required: true, what: "the good reaped before it is ripe"}
+  names:        {type: "list of words", required: true, what: "what people call it; the first is the default. The 'crop by any of its names' lookup is derived by the registry"}
+  share:        {type: "share of a year", required: true, what: "how long it needs at full growth"}
+  growth:       {type: "rate by season", required: true}
+  yield:        {type: factor, required: true}
+  hardy:        {type: bool, required: true, what: "whether it lives through frost. Read from here by every rule; a standing crop keeps no copy"}
+  needs_winter: {type: factor, required: false, what: "what a winter crop gives if it met no winter"}
+  takes:        {type: share, required: true, what: "what a crop takes from the soil when its slot ends"}
+  restores:     {type: "[rate, level]", required: true, what: "how the soil comes back after it and toward what level (times the parcel's base fertility)"}
+  straw:        {type: bool, required: true}
+  strip:        {type: "plots", required: false, what: "the most ground a small sowing of it may take beside the main crop"}
+  seed_kg:      {type: kg, required: false, what: "seed a plot, for a crop sown by weight"}
+  taken_by:     {type: "reap | pull", required: true, what: "how it is harvested (flax is pulled by the root and gives seed back)"}
+attached:
+  - {by: pests, what: "which pests and flocks take it, if they differ by crop"}
+  - {by: knowledge, what: "nothing: the sowing lore is one lore row contributed by farming, its text made from farming's query sowing_times"}
+contributors: [farming]
+replaces: ["tables/crops (rows/farming.py CROPS)", "rows/farming.py CROP_OF and SEED_CROP (derived lookups)", "the pack column (a feature is loaded or not, R23)", "strips.py PULL and SEED_BACK (the flax row's harvest numbers, as parameters of the pull craft)"]
+order: "none; keyed by name. Load check: seed, gives and green are items rows; no two families share a seed or a name"

@@ -1,0 +1,17 @@
+table: processes
+owner: processing
+what: "One way goods wait and become other goods over nights: how many nights, what must hold each night, the fuel a fire must have, what a failed night costs. Recipes that wait name one."
+row:
+  label:    {type: text, required: true}
+  nights:   {type: "int, or by ground", required: true}
+  holds_if: {type: "its fire burned | the hearth was lit | a dry night | none", required: true, what: "what must hold for a night to count"}
+  fuel:     {type: number, required: false, unit: "heat per kg over the whole cure", what: "what it asks of its fire"}
+  fittings: {type: "list of fittings", required: false}
+  built_of: {type: "list", required: false, what: "a hard cure wants timber or stone"}
+  covers:   {type: "list of covers", required: false, what: "retting: the ground"}
+  wash:     {type: number, required: false, what: "retting: the share a spate takes"}
+  word:     {type: text, required: false}
+attached: {}
+contributors: [processing]
+replaces: [processes]
+order: none

@@ -1,0 +1,15 @@
+table: gear_lives
+owner: gear
+what: "How a made piece wears out: what a use is counted in, how many it has, how fast it rots wet and dry, whether and with what it is mended. It is gear's record on an item's row (tables/items, gear.life), kept as its own table because every row is gear's. One model for every tool (R24): the older tools' lives are rows here like any other."
+row:
+  item:  {type: item, required: true}
+  count: {type: "nights set | acts | none", required: true, what: "what a use is; none for things that only rot (a sack, a barrel)"}
+  uses:  {type: number, required: false, what: "real uses in its life, converted by the calendar"}
+  rot:   {type: "[years wet, years dry]", required: false}
+  mends: {type: bool, required: false}
+  mend:  {type: "{materials}", required: false, what: "its own mending cost; else a tenth of its making"}
+  torn:  {type: number, required: false, what: "snares: the chance one is torn a night set"}
+attached: {}
+contributors: [gear]
+replaces: [gear_lives]
+order: none

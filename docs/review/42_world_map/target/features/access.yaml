@@ -1,0 +1,38 @@
+feature: access
+role: floor
+what: "the one way the world learns an allocation: three questions (may, means, shelter), each answered by a default when no society is loaded and by registered answerers when one is"
+size: {lines: 220, note: "the three questions and the fold over answerers 80; the three defaults 110 (from state.py's takeable, can_enter and night.py's sleeping places, less everything that reads a claim or a household); the bed tally 30"}
+records: {}
+scratch_night:
+  allotted: {what: "who has been given which bed or floor tonight, so that a later answer to shelter sees the room that is left"}
+operations:
+  allot:   {"on": building, changes: [access.scratch_night.allotted], what: "note that tonight's answer gave this person this bed or this floor; run inside the shelter question, whoever answered it"}
+queries:
+  may:
+    of: person
+    gives: "yes or no: may(person, thing, use). `use` is one of four registered words: enter (go into a building), take (take goods out of a holder), use (work at or with a thing: a field, a fitting, a herd, set gear), manage (change how a thing is set: a door, a gap, where a herd is driven). Default with no answerer: yes, for every thing and use. An answerer may only turn a yes into a no"
+    askers: [structures, goods, processing, fishing, game, herding, farming, fire, roads, acts, senses, prompt]
+  means:
+    of: person
+    gives: "an ordered list of holders, each with an optional cap: means(person, purpose, for?). `purpose` is a registered word: eating, materials (a craft's inputs and tools), fuel, putting (where what an act yields goes). `for` is the name the actor gave ('for my household'), which only an answerer understands. Default with no answerer: the person's hands, then every holder at the person's place that is not hidden and not in a building they may not enter, nearest first by id; no caps; `for` is ignored and putting is the hands. Answerers refine the list in their declared order (drop, reorder, cap, add)"
+    askers: [acts, body, fire, processing, herding, prompt]
+  shelter:
+    of: person
+    gives: "where the person sleeps tonight: shelter(person, wish?, takes) gives a building and bed or floor, or none (out). `wish` is where they said they would sleep; `takes` is how much of a bed this sleeper takes, which the asker (body) knows and passes, so the floor reads no stage. Default with no answerer: the wished building if it is at their place, finished, not ruined and has that much bed free, else any such building at their place, else one of them on the floor, else none"
+    askers: [body, prompt]
+  answerers: {of: run, gives: "who answers each question in this world, in order, for a test or a reader", askers: [tests, record]}
+reads: [building.fittings, building.level, building.finished, building.door, holder.kind, holder.hidden, holder.in, holder.held_by]
+requires:
+  - {of: kernel, need: "the scope (what is at a person's place), the registry and its derived order", why: "the defaults are 'whatever is at hand at this place' and nothing more (P4)"}
+  - {of: building, need: "its beds among its fittings, whether it is finished and how sound it is, as facts", why: "the default answer to shelter; the floor may not read structures' state"}
+  - {of: holder, need: "its kind, what it is in or at, and whether it is hidden", why: "the default answer to means"}
+contributes:
+  verbs: []
+  faces: []
+  rows: {answerers: 3, access_words: 8, params: 0}
+  steps: []
+  seed: []
+gaps: []
+open:
+  - "The four uses of `may` are the world's words, not the five rights of a claim. claims maps them (enter and use to access, take to withdrawal, manage to management); exclusion and alienation are never asked by the world. If Zach would sooner the world spoke the five rights, the vocabulary changes and nothing else."
+  - "Taking is not gated by `may` in the world: goods.move moves the goods and announces it; whether it was theft is conflict asking claims (R12). `may ... take` is asked only where the world refuses outright today (drawing on a store for an act's materials or a fire's fuel, which goes through `means` in any case)."

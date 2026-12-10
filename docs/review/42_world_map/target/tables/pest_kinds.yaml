@@ -1,0 +1,18 @@
+table: pest_kinds
+owner: pests
+what: "one row per pest or other fast kind kept as a level (slugs, aphids, ladybirds, moles, leatherjackets, fungi): its ground, its seasons and weather, what it harms or feeds, what keeps it down, the guard against it, and the words for it"
+row:
+  name:     {type: text, required: true}
+  ground:   {type: "weights by soil texture and by cover", required: true}
+  seasons:  {type: "list of seasons", required: true}
+  rate:     {type: number, required: true, what: "how fast the level moves to its target; with its rest, base, most and start"}
+  drivers:  {type: "weight by weather fact (wet soil, warmth over the mean, frost, flush, flood, cold stall)", required: false}
+  harms:    {type: record, required: false, what: "crop families (a column of farming's crop rows) at what age, the share lost per unit of level; or a stock kind it cuts or feeds"}
+  kept_down_by: {type: "a pest or a wild kind", required: false, what: "with what it follows"}
+  guard:    {type: record, required: false, what: "the guard that cuts its harm, for how long, what it uses"}
+  read_by:  {type: "a craft", required: false, what: "whose practice reads its signs"}
+  names:    {type: "list of words", required: false}
+attached: {}
+contributors: [pests]
+replaces: [wild_loads]
+order: "by name; crop families named must exist in farming's crop rows, checked at load"

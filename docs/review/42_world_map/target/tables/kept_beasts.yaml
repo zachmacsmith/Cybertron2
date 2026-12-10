@@ -1,0 +1,30 @@
+table: kept_beasts
+owner: herding
+what: "A kind of beast people keep: its classes, what it eats, how it breeds, what it yields alive and dead, how it behaves unwatched and on the road. Everything about cattle that is today spread over herding's code, one parameter block, the slaughter craft row and the world's parameters."
+rows_now: 2       # cattle; hens
+row:
+  name:       {type: text, required: true, what: "the kind (cattle, hens)"}
+  held_as:    {type: "herd | goods", required: true, what: "herd: a herd thing at a parcel (cattle). goods: counted as a good in a holder (hens, as the good 'hen' in a house's store); such a kind uses only the yield, seeding and slaughter columns"}
+  classes:    {type: "list of {name, word, plural, other words, role}", required: true, what: "the classes a herd is counted in and what people call each (cow, cows; steer and heifer read as young). role says what the rules use it for: breeding female, breeding male, draught, young"}
+  order_lost: {type: "list of classes", required: true, what: "which class goes first when a beast starves, breaks away or is taken unnamed (cattle: young, cows, oxen, bulls)"}
+  feed:       {type: "{need a head a night, grazes: stock kinds, floor left: share of the grass it cannot bite, fodder: yes or no}", required: true, what: "what a head eats; fodder goods are named by herding's record on the items rows"}
+  breeding:   {type: "{births a female a year, survive, needs male, needs fed}", required: false, what: "calving; none for a kind that does not breed in the engine (hens)"}
+  milk:       {type: "{share of the year in milk after a birth, kg a head a milking, head a unit of work, hungry factor, sick factor by disease}", required: false, what: "the live yield taken by an act"}
+  lays:       {type: "{good, amount a head a night by season}", required: false, what: "the live yield that simply appears where the beasts are kept (eggs)"}
+  dung:       {type: "amount a head a year", required: false}
+  slaughter:  {type: "by class: goods given; carcass size", required: true, what: "what one beast gives killed by a person, and what its remains hold when it dies otherwise (life's remains read this row)"}
+  starve:     {type: "{nights hungry before one dies}", required: true}
+  wandering:  {type: "{steps fed, steps drawn, good grass share, pull of a ripe crop, pull of water when hungry, home at dusk: in milk, dry, less when feeding well; trample: share of a crop a head a day; chance to take a road; gadding: temperature, wind, rain, fence odds}", required: false, what: "how an unwatched herd moves by day and at dusk"}
+  held_by_people: {type: "{head a herder, head a drover, head unherded}", required: false, what: "how many head the people with it hold together before a group is likely to break off"}
+  splitting:  {type: "{chance under, chance over, most; share: centre, spread, most; call: share, head}", required: false, what: "a group breaking off, and how large a break calls a drover's attention"}
+  road:       {type: "{death a night, death a night in winter, gone for good a night, searching factor}", required: false, what: "a loose herd on the road"}
+  pack:       {type: "{class, carries, hay a night, grazes on: stretch covers}", required: false, what: "a beast of this kind led as a pack beast"}
+  plain:      {type: number, required: true, what: "how plain a herd of it is to the eye (the noticing rule's own conspicuousness)"}
+  seeded:     {type: "{a household: n}", required: false, what: "how many a household starts with where the world file does not say (hens: 6 a house)"}
+attached:
+  - {by: knowledge, what: "familiarity with the kind, if any (R14 gives familiarity with animals to knowledge)"}
+contributors: [herding]
+replaces: ["herding/state.py ROLES and ROLE_WORD", "rows/animals.py HERDS (as the cattle row's wandering, splitting, road and pack columns)", "the world's parameters under 'cattle' (breeding, milk, dung, starving)", "the slaughter craft row's goods by class", "wild/vermin.py HENS_A_HOUSE and the laying rate"]
+order: "none; rows are keyed by name and checked at load (every class named in a column is one of the row's classes; every good is an items row)"
+gaps:
+  - "A second herd kind (sheep, pigs) has a place to be declared but no rule has been tried against one; the pig rows of the disease table have no kind to act on."

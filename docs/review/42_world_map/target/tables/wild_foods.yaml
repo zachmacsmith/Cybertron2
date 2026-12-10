@@ -1,0 +1,16 @@
+table: wild_foods
+owner: game
+what: "one row per food of the food web: its quality, its fine and coarse parts, and where the food web finds it: a stock kind (the land's grass, the woods' mast and young growth, foraging's plants, waters' fish), one of game's own stocks, or a food source a feature registers (the standing crop, the exposed stores)"
+row:
+  name:     {type: text, required: true}
+  quality:  {type: number, required: true}
+  split:    {type: "three numbers", required: false, what: "a bulk forage's fine share and the quality of each part"}
+  found_as: {type: "one of stock kinds, own stock, source", required: true}
+  stock_kinds: {type: "list of stock kinds", required: false, what: "the stocks that are this food, whoever owns them; eaten through form reduce"}
+  own:      {type: record, required: false, what: "for a food only the food web keeps (heather, seeds, small creatures, water plants, nominal livestock, carrion): capacity by cover, growth by season or yearly production, rot"}
+  source:   {type: "two queries of the contributing feature", required: false, what: "how much is there at a place tonight; the contributor applies what was eaten itself, through forms"}
+  calibration: {type: number, required: false}
+attached: {}
+contributors: [game, pests]
+replaces: [wild_foods]
+order: "by name; a row's stock kinds must be registered, checked at load"

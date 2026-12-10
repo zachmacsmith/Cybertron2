@@ -1,0 +1,19 @@
+table: rule_conditions
+owner: book
+what: "The kinds of condition a rule's when and unless may be: each an object with stated fields, read only from what the household could know."
+row:
+  kind:   {type: text, required: true, what: "the row's name"}
+  fields: {type: "list of field names", required: true, what: "the object's fields"}
+  reads:  {type: "a query, a fact or an event", required: true, what: "what decides it; always something the household holds or its members could see"}
+attached: {}
+contributors: [book]
+replaces: []
+order: "the order the forms are listed to the person"
+rows:
+  amount:   {fields: [goods, in, "under | over | full | room"], reads: "goods in the household's holders at the place; a store's room for a good (goods' query)"}
+  process:  {fields: [in, state], reads: "processing's query of a building's lots: done, in process, fire out"}
+  arrives:  {fields: [arrives], reads: "goods of that kind now in the household's stores at the place"}
+  season:   {fields: [season], reads: "the kernel's calendar"}
+  seen:     {fields: [seen], reads: "book's scratch of sightings: the sign ids members noticed today or last night (event noticed; tables/sightings)"}
+  starving: {fields: [starving], reads: "the body's hunger fact of the members named"}
+  home:     {fields: [home], reads: "where the members named are (the kernel's scope)"}

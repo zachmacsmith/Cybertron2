@@ -1,0 +1,26 @@
+table: recipes
+owner: processing
+what: "Goods into goods: what goes in, what comes out, where it is done and with what. Done at once at a fitting or in hand, or by loading a lot that waits by a row of tables/processes. One of the four row types the crafts table becomes (R20)."
+row:
+  label:    {type: text, required: true}
+  inputs:   {type: "{item: amount}", required: true, what: "goods used up, from the holders acts hands in (access.means)"}
+  gives:    {type: "{item: amount}", required: true}
+  units:    {type: number, required: true, what: "units of work an act"}
+  batch:    {type: number, required: false, what: "how much one act makes or loads"}
+  at:       {type: "list of fittings, or none", required: false, what: "the fitting it is done at; the fitting wears by it"}
+  process:  {type: "a row of tables/processes", required: false, what: "it loads a lot that waits; absent, it is done at once"}
+  into_vessel: {type: "list of items", required: false, what: "salting: the tub or barrel the output goes into if the store has one"}
+  tools:    {type: "{tool class: factor}", required: false}
+  wear:     {type: number, required: false, what: "uses of wear on the tool an act"}
+  mends:    {type: item, required: false, what: "gear's mending rows: the piece it mends"}
+  trade:    {type: "a trade", required: false}
+  hours:    {type: number, required: false}
+  basic:    {type: bool, required: false}
+  aliases:  {type: "list of words", required: false}
+  hint:     {type: text, required: false}
+attached:
+  knowledge.learning: {required: false, what: "learning class, whether it may be tried untaught (area E)"}
+contributors: [processing, gear, structures, herding, life]
+contributors_note: "Processing: grind, mill, water mill, bread, oven bread, cheese, smelt, coin, boil salt, tallow lights, twist cord, dress and spin, the smokes, cures, dryings, salting and retting. Gear: the making of each piece (tools, traps, nets, lines, hooks, pack, cart, sack, tub, barrel) and their mending. Structures: the chest. The row type and the make face are processing's; a contributor only gives rows."
+replaces: [crafts]
+order: "none: keyed by label and alias"

@@ -1,0 +1,93 @@
+feature: body
+role: feature
+realm: world
+what: "The state a living body is in and what it needs: hunger, cold, sickness, wounds, tiredness, the day's work units, the night's need for food and shelter, and the effect on it of eating, of a night and of harm."
+size: {lines: 520, note: "owners/body.py's body writes (40), needs.py (49), labour.py less fading (70), the meal's effect, shelter state and cold fall from night.py (170), sleeping gear from night.py (40), base_units and yield_mult from state.py (30), the person signs that read the body (80), parameters (40)"}
+records:
+  condition:
+    "on": body
+    what: "the body's own running state, beside the facts on the type"
+    fields:
+      missed:     {level: state, type: int, unit: "nights in a row short of food", what: "read by life, whose nightly risk of death by hunger starts at three"}
+      last_night: {level: state, type: "{day, shelter: housed | floor | camp | out, gear, raw_food}", what: "how the body passed last night and whether it ate food raw that wanted a fire; the signs on a person next day read it. Replaces slept_out and ate_raw"}
+      tired:      {level: state, type: "{day, units}", unit: "work units off on that day", what: "tiredness owed tomorrow: from work pushed past the day's units, a night awake, and walking"}
+      walked:     {level: bookkeeping, type: number, unit: "share of a unit", what: "legs walked past the free ones, carried until they make a whole unit of tiredness"}
+  stage_needs:
+    "on": row
+    of: "tables/life_stages"
+    what: "body's columns on each stage of life (the row type is life's)"
+    fields:
+      eats:      {level: state, type: number, unit: "share of the ration", what: "an infant half, a child by the world's dial, a youth about four fifths, others one"}
+      units_cap: {level: state, type: int, unit: "work units a day", what: "the most a youth or an elder works; none for an adult"}
+      bed_share: {level: state, type: number, unit: beds, what: "the bed a body of this stage takes (an infant shares its carrier's, two children share one); read by whoever allots beds"}
+  night_gear:
+    "on": row
+    of: "tables/items"
+    what: "body's columns on an item that is slept in or under (tent, bedroll)"
+    fields:
+      shelter:  {level: state, type: "{mild, cold, fall}", unit: "share of the ration on a mild and on a cold night; the chance of a cold fall", what: "what sleeping out with this costs"}
+      sleeps:   {level: state, type: int, what: "how many it covers (a tent sleeps two)"}
+  food_worth:
+    "on": row
+    of: "tables/items"
+    what: "body's columns on an item that can be eaten"
+    fields:
+      meals:    {level: state, type: number, unit: "meals a unit", what: "the food a unit of it is to a body"}
+      wants_fire: {level: state, type: bool, what: "worth less, and marked on the body, when eaten raw"}
+scratch_day:
+  units:      {what: "units each body worked today and how many were past the day's, for tonight's need and tomorrow's tiredness; written by exert"}
+  awake:      {what: "who is to sit up tonight (a guard, a watch), told to body by the feature that sets it"}
+  late_start: {what: "who began today with half the day's units (came in from the road at midday), told by roads"}
+  sleep_wish: {what: "where each body means to lie tonight, from the sleep verb; handed to the access question shelter as its argument"}
+scratch_night:
+  bedded:  {what: "for each body tonight: the shelter state taken from where it lay (the building's soundness and warmth, bed or floor, a camp, sleeping gear, a fire in the open)"}
+  need:    {what: "for each body tonight: the food it needs and the chance of a cold fall"}
+  eaten:   {what: "for each body tonight: what it ate, from where, cooked or raw, as body.eat was told"}
+operations:
+  exert:        {"on": body, changes: [], what: "a body did work: units, units past the day's, legs walked, a night to be spent awake. Called by acts as each act is costed, by roads for a day's walk, by whoever sets a guard. Fills scratch_day"}
+  start_late:   {"on": body, changes: [], what: "this body begins today with half its units (roads calls it on a midday arrival)"}
+  close_day:    {"on": body, changes: [condition.tired, condition.walked], what: "after the day's acts: tiredness for tomorrow from pushing on, from a night to be spent awake and from whole units of walking"}
+  wish_to_sleep: {"on": body, changes: [], what: "the sleep verb's handler: record where one means to lie tonight"}
+  bed_down:     {"on": body, changes: [], what: "the night's first body step: for each body ask access.shelter(person, wish) and take the answer (a building and whether a bed or the floor, or none); ask the kernel to set slept_at; work out the shelter state from the building's soundness and warmth, the place's cold, a camp, the sleeping gear in hand and a fire in the open; work out the night's need (the query night_need). An infant in arms lies where its carrier lies"}
+  eat:          {"on": body, changes: [], what: "the effect of eating this much of this item, cooked or raw, on this body tonight (R15): adds its worth in meals to what the body has eaten and notes raw food. Called once per item by whoever allots the meal (households with the book's order and shares); with no allocator loaded, settle_night feeds each body from access.means(person, eating) in the order of worth"}
+  settle_night: {"on": body, changes: [body.hunger, body.cold, body.sick, condition.missed, condition.last_night], what: "after the meal: eaten against need moves hunger a step up or down and counts or clears missed nights; a ration eaten but the work's share not is felt; the cold reaches an unsheltered body (the fact cold, and by a draw the fall to starving); tonight's sickness is cleared for the next night's writers. Death is not decided here: life's night reads these"}
+  hurt:         {"on": body, changes: [body.wounded, body.hunger], what: "body's answer to the form hurt: a wound; a beating leaves the body starving as well. The caller says how hard, never touches the fields"}
+  sicken:       {"on": body, changes: [body.sick, body.hunger], what: "body's answer to the form sicken: illness pressing on the body tonight (from vermin where it sleeps), or a poisoning, which today costs a step of hunger"}
+queries:
+  units:        {of: body, gives: "the work units this body has today: the season's, capped for a youth or elder, fewer when hungry, starving, wounded, tired from yesterday, near its term with child, or started late; at least one", askers: [acts, day, prompt, households, play]}
+  night_need:   {of: body, gives: "the food this body needs tonight and the chance of a cold fall, from its shelter state, the cold, its stage, a pregnancy and the day's work; one pure function, the same for the night and for any analysis", askers: [households, book, prompt, record, play]}
+  work_need:    {of: body, gives: "the food today's work and a night awake add to tonight's need", askers: [households, prompt, record]}
+  yield_factor: {of: body, gives: "the multiplier hunger puts on what a body's work gives", askers: [acts]}
+  eaten_tonight: {of: body, gives: "what this body has eaten tonight and what it still needs", askers: [households, book, life, senses, record]}
+  shelter_state: {of: body, gives: "tonight's shelter state for a body and its words (housed, on the floor, in a camp, out with a bedroll, by a fire)", askers: [households, life, senses, prompt]}
+  condition_words: {of: body, gives: "the state of a body in words for a sign or the prompt: hungry, starving, wounded, tired, slept out, ate raw", askers: [senses, prompt]}
+reads: [body.stage, body.with_child, body.sex, place.temperature, place.wet, building.level, building.warmth, parcel.warmth, holder.goods, access.shelter, access.means, goods.amount_of]
+requires:
+  - {of: access, need: "shelter(person, wish): the building and bed or floor a body lies in tonight; means(person, eating): the holders it may eat from", why: "R1, R15: beds and the meal are allocations; body only applies the effect"}
+  - {of: land, need: "the place's night facts as weather wrote them: temperature (is the night cold), wet", why: "the cold a body meets; R6: body never asks weather"}
+  - {of: structures, need: "a building's soundness level as a fact; that a camp is a kind of building", why: "a worn or gappy house shelters less"}
+  - {of: fire, need: "warmth as a fact on the building slept in and on the spot slept at in the open; whether an open fire went out in the night", why: "a lit hearth or ring fire lowers the night's need"}
+  - {of: goods, need: "what is in a body's hands; the items table to attach food worth and night gear to", why: "sleeping gear, and the worth of what is eaten"}
+  - {of: row, need: "life's table life_stages, to attach each stage's share of the ration, unit cap and bed share", why: "body reads stage as a fact and its own columns on the row, so it does not require life"}
+announces:
+  - {event: went_short, "on": body, carries: "who, how much short, nights missed", why: "signs, memory's childhood lines, life's risks"}
+  - {event: chilled, "on": body, carries: "who, where", why: "signs"}
+reacts_to: []
+uses_forms: []
+answers_forms:
+  - {form: hurt, "on": body, how: "body.hurt: sets wounded, and starving for a beating"}
+  - {form: sicken, "on": body, how: "body.sicken: tonight's sickness, or a step of hunger for a poisoning"}
+contributes:
+  verbs: [sleep]
+  faces: []
+  rows: {signs: 10, frame_lines: 1, morning: 2, params: 14, marks: 0}
+  steps:
+    - {when: day_close, name: close_day, what: "units worked and tiredness for tomorrow", after: [acts.done]}
+    - {when: night, name: bed_down, what: "where each lay, the shelter state, the night's need", after: [fire.night, structures.night]}
+    - {when: night, name: settle_night, what: "hunger, missed nights, the cold; feeds from what is at hand anyone no allocator fed", after: [body.bed_down, "slot:meal (a point between these two steps that a society feature's meal step fills; see open)"]}
+  seed: []
+gaps:
+  - "heal: a wound mending (see types/body.yaml)"
+  - "a course of sickness (see types/body.yaml)"
+open:
+  - "P10 lets a step name only what it follows. The meal (households, society) must run between body.bed_down and body.settle_night, and body may not name it. The target needs either a named slot a lower layer declares and a higher one fills, or `before`. Written here as a slot."

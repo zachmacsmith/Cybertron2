@@ -1,0 +1,15 @@
+type: institution
+realm: society
+families: [party, grouping]
+what: "A standing group of people with a head; today only the household. With a person it is one of the two sorts of party that can hold a claim, make an offer or be owed a debt."
+links:
+  - {name: head, to: person, what: "the one office that exists; set by the kernel only when households asks (found, admit, leave, succeed); always a living member or none"}
+fields:
+  kind: {level: structure, type: kind, what: "household; the only kind written"}
+  name: {level: structure, type: text, what: "'the Smiths'; given at founding or seeding and never changed"}
+kinds:
+  household: {what: "people who share stores, homes and a head; the unit through which members reach what the household holds", registered_by: households}
+gaps:
+  - "A household's three customs (who admits, whether any member may let others in, how the dead's claims pass) are set when the world is made or the household founded and no act changes them."
+  - "No institution other than the household (a village, a crew, a guild) exists; a weir's crew is a set of claims, not an institution."
+open: []

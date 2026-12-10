@@ -1,0 +1,18 @@
+type: mark
+realm: world
+families: [mark]
+what: "Something that happened at a spot and can still be noticed there: tracks, blood on trampled ground, a door forced, ashes, a line cut over a door. One type for every dated happening a later comer may read; it fades by its kind's rule and then ends (R11, P7)."
+links:
+  - {name: at, to: parcel, what: "where it is, by the kernel's one 'where a thing is': a parcel, a stretch, a place (a tract, or a happening that belongs to no one parcel), a building or a fixture (a line on a wall, a break in a weir). A mark on a building or fixture ends when its bearer ends; a mark on a parcel follows the ground through a split or a join"}
+fields:
+  kind:    {level: structure, type: kind, what: "a row of tables/mark_kinds: says where such a mark may be, how long it lasts, how it fades and what its payload holds"}
+  day:     {level: fact, type: int, unit: day, writers: [marks.add], default: null, what: "the day it was left, or last added to (a second party over the same tracks the same day adds to the one mark; a later day makes a new one)"}
+  plain:   {level: fact, type: number, unit: "0 gone to 1 plain, above 1 for what shows from far", writers: [marks.add, marks.fade], default: 1, what: "how plain it is now. Given by whoever leaves it (six people's tracks are plainer than one's), lowered each night by the kind's fading rule. A sign row that reads the mark takes this as its own plainness"}
+  lasts:   {level: fact, type: "int or none", unit: days, writers: [marks.add], default: null, what: "how many days it can be read; none for a kind that does not fade (a written line). Taken from the kind's row unless the adder gives one"}
+  payload: {level: fact, type: "the typed record its kind declares", writers: [marks.add], default: {}, what: "the few values its kind's signs need and nothing else: how many passed and which way; which kind of beast and how many; what was taken; the words of a line. Where it names who did it, it names bodies, and only so that the doer is not shown their own mark as news; a sign may say who did it only on the day, to one who could have seen the act"}
+kinds: {}      # the kinds are rows of tables/mark_kinds, each registered by the feature whose happening it records
+gaps:
+  - "Weather does not wear a mark: rain does not wash out tracks or blood, snow does not cover them (lying snow only makes tracks plainer, in the sign's own condition). It would be a column of the kind's row read by marks.fade from the place's facts."
+  - "A mark is read only where it lies. A mark seen from the next parcel (smoke-blackened walls across the green) goes through the sight web like any sign; nothing is read from the next place."
+open:
+  - "A body's own day stamps (slept out, ate raw, sat up on guard, arrived today) are happenings to a person, not at a spot. They are left as the owning feature's state on the body (body's last_night, roads' arrival) and not made marks; the alternative is a mark allowed to be at a body. The guard is the one of these that is at a spot and is a mark (kind watch_kept, at the building)."

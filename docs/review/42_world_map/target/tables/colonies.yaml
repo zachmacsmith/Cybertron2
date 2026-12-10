@@ -1,0 +1,18 @@
+table: colonies
+owner: game
+what: "one row per kind of colony people can work (heronry, rookery, beaver lodge): where it settles, its size and growth, its season, what troubles it, what it eats or harms beside it, what can be taken from it, and a lodge's dam"
+row:
+  name:     {type: text, required: true}
+  where:    {type: record, required: true, what: "covers, what it must be beside, a river"}
+  size:     {type: "pair of numbers", required: true, what: "with cap, growth, odds at world build"}
+  season:   {type: "season window", required: true}
+  troubled_by: {type: "list of crafts", required: false, what: "with the odds it leaves for good"}
+  hard_winter: {type: record, required: false}
+  eats:     {type: record, required: false, what: "a stock kind beside it, per head"}
+  harms:    {type: record, required: false, what: "crop families at an age, a share per head; a watch stops it"}
+  take:     {type: record, required: false, what: "season, item, per head, most, words"}
+  dam:      {type: record, required: false, what: "what it floods, what it does to the water's fish, the dead wood it leaves"}
+attached: {}
+contributors: [game]
+replaces: ["kinds.SITES (not in the map's inventory)"]
+order: "by name"

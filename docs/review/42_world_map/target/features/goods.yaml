@@ -1,0 +1,67 @@
+feature: goods
+role: floor
+what: "Holders and the amounts of goods in them: the items there are, making, moving and using up goods, weight, and the one keeping rule (how fast a good goes, by what it is and where it lies). Requires no feature."
+size: {lines: 950, note: "the goods owner (180), the move verb and goods' faces of take with putting down and hiding (330), the keeping rule and the night's one pass (190), words for goods and heaps (120), registries for items, keeping conditions and placers (130)"}
+records:
+  keeping:
+    "on": row
+    of: "tables/items"
+    fields:
+      keep_days: {level: state, type: number, unit: "real days it keeps, well stored", what: "the one base; the night's share is worked out from it (R24: spoil and the decay classes go)"}
+      meets:     {level: state, type: "list of risks", what: "the risks this good meets: damp, warm, frost, flies, rain, in hand. A keeping condition removes, eases or adds a risk; this replaces the lists of cured, fly-blown, warm-spoiled goods and nuts"}
+      becomes:   {level: state, type: "item or none", what: "what the lost share turns into (meat into rotting meat)"}
+      goes_off:  {level: state, type: bool, what: "fresh food that goes off and smells, for the gone-off mark"}
+      classes:   {level: state, type: "list of words", what: "the kinds of goods it belongs to (grain, cured, roots, fuel): one vocabulary, read by the book's rules too"}
+  carrying:
+    "on": row
+    of: "tables/items"
+    fields:
+      weight: {level: state, type: number, unit: "kg a unit", what: "one weight; the older handling weights and stacking go (R24)"}
+      carry:  {level: state, type: number, unit: kg, what: "a pack or a handcart: how much more one carries with it"}
+scratch_night:
+  went_off: {what: "what was lost tonight, by holder and good: for the gone-off mark and the night's line"}
+operations:
+  seed:       {"on": holder, changes: [], what: "hands, stores and things lying from the start, with what the world file gives them"}
+  make:       {"on": holder, changes: [holder.goods], what: "an amount of a good comes to be in a holder (gathered, made, born of a recipe)"}
+  move:       {"on": holder, changes: [holder.goods], what: "an amount from one holder to another, refused if it is not there; carries a cause (given, left, taken, taken down, spilled) for those who listen"}
+  use_up:     {"on": holder, changes: [holder.goods], what: "an amount is gone (eaten, burnt, built in, worn out)"}
+  lay_down:   {"on": holder, changes: [], what: "a new empty heap, cache or vessel at a spot, at a door, on a stretch or on a fixture (the kernel makes it), to be filled by a move"}
+  hide:       {"on": holder, changes: [holder.hidden], what: "a cache made of what one puts down: under brush, buried or off the road, well or badly by whether one was shown how (the caller says which)"}
+  meet_need:  {"on": holder, changes: [], what: "a need met from holders in the order given, each good at the worth given, until enough is used up. The order is the caller's: it comes from access.means, never from goods"}
+  fetch:      {"on": holder, changes: [], what: "a good drawn from holders in the order given into one holder"}
+  keep_night: {"on": holder, changes: [holder.goods, goods.scratch_night.went_off], what: "the one spoiling pass: every holder's goods lose tonight's share by item and by the conditions each portion lies under; the lost share becomes what the item says; a gone-off mark where fresh food went"}
+  reduce:     {"on": holder, changes: [], what: "the form others call to destroy goods they do not own (fire, vermin, a flood): takes a holder, what and how much, and a cause; applied as use_up"}
+queries:
+  amount:     {of: holder, gives: "how much of a good it holds", askers: [acts, structures, processing, fire, gear, herding, farming, body, exchange, book, prompt]}
+  weight:     {of: holder, gives: "the kg it holds, and what one more unit of a good weighs", askers: [acts, roads, structures]}
+  keep_rate:  {of: "a good in a holder", gives: "the share lost a night: its base times every condition its portion lies under", askers: [prompt, book, world_build]}
+  lying_at:   {of: "a parcel, stretch or place", gives: "the heaps, caches and vessels there", askers: [senses, acts, structures, processing, game, pests]}
+  words:      {of: holder, gives: "its goods as one judges them: the three largest, each with a band or a count", askers: [senses, prompt]}
+  is_item:    {of: "a world file's goods", gives: "whether each is a registered item", askers: [world_build]}
+reads: [holder.goods, holder.kind, holder.hidden, holder.at, holder.in, place.wet, place.frozen]
+requires:
+  - {of: kernel, need: "making and ending holders, tags, links, the journal's apply", why: "P11"}
+  - {of: marks, need: "leave a mark of kind gone_off at a holder's place", why: "R11: the going-off stamp on a building goes"}
+  - {of: place, need: "tonight's wet, cold and season as facts", why: "R6: the default conditions (open dry, open wet, frost, the warm season) read facts, not weather"}
+announces:
+  - {event: goods_made, "on": holder, carries: "item, amount, why"}
+  - {event: goods_moved, "on": holder, carries: "from, to, item, amount, who, cause"}
+  - {event: goods_used_up, "on": holder, carries: "item, amount, why"}
+  - {event: left, "on": holder, carries: "who put a heap or cache down, where (R16: claims makes the claim; goods keeps no `by`)"}
+answers_forms: [{form: reduce, "on": holder, how: "use_up with the caller's cause; announces goods_used_up"}]
+contributes:
+  verbs: [move]
+  faces:
+    - {verb: take, "on": "holder of kind store, heap or cache", what: "goods into one's hands. Finding a thing one does not know of is the senses' search; whether it was theft is conflict's, hearing goods_moved"}
+    - {verb: give, "on": "holder of kind hands or store", what: "the moving half only; the giving is exchange's"}
+  rows: {items: 2, keeping_conditions: 9, act_options: 2, signs: 10, marks: 1, params: 25, frame_lines: 1}
+  steps:
+    - {when: night, name: keep, what: "goods spoil where they lie: one pass over every holder", after: [weather.night, fire.burn, processing.lots_night, structures.wear_night]}
+  seed: [{name: holders, what: "hands for every body, a store for every building, things lying from the start", after: [structures.seed, body.seed]}]
+registries:
+  items: "tables/items: a row is contributed by the feature that produces the good; other features attach their records"
+  keeping_conditions: "tables/keeping_conditions: rows by any feature"
+  placers: "a feature may register, for a kind of holder, the rule that says which portions its goods lie in and which conditions each is under (structures for a store, processing for a lot's vessel, fishing for a trap in water). Unregistered: one portion, under the conditions the place's facts give"
+gaps:
+  - "Goods are amounts in a holder; only gear has pieces with a life of their own (paused, DA-21)."
+open: []

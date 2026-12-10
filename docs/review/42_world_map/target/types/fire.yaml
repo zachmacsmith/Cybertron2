@@ -1,0 +1,18 @@
+type: fire
+realm: world
+families: []
+what: "A place where something burns, lit or not: the fire of a building's hearths, the fire of a smoke room, a fire in the open for a night, or a fire loose in a building (R5). Whether it burns, its fuel and its heat are fire's record on it."
+links:
+  - {name: in, to: building, what: "the building it burns in (hearth, smoke room, loose)"}
+  - {name: at, to: parcel, what: "an open fire: the parcel it is lit on"}
+  - {name: "on", to: stretch, what: "an open fire of a party on the road"}
+fields:
+  kind: {level: structure, type: "hearth | smoke | open | loose", what: "a building has at most one hearth fire (all its hearths and fire rings together) and one smoke fire; an open fire and a loose fire last a night"}
+kinds:
+  hearth: {what: "the fire of a building's hearths and fire rings: warms it, cooks, dries a rack beside it", registered_by: fire, adds: "fire's burning record; made when the first hearth or fire ring is put in"}
+  smoke:  {what: "the fire of a room with smoke racks: fed and banked by hand each day", registered_by: fire, adds: "fire's burning record; made when smoke racks are put in"}
+  open:   {what: "a fire under no roof for those sleeping out; made at night, ended in the morning", registered_by: fire, adds: "fire's burning record"}
+  loose:  {what: "a fire that has caught in a building; made when it catches, ended when it has burned", registered_by: fire, adds: "nothing"}
+gaps:
+  - "A fire does not spread beyond the parcel it is on (the spread web, R5)."
+  - "An open fire never gets loose; a hearth fire never does either (only a smoke fire and an incident handed in by the harness)."

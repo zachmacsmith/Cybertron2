@@ -1,0 +1,126 @@
+feature: pests
+role: feature
+realm: world
+what: "what the wild takes from people's food and what people do about it: pest levels harming fields, the wild kinds' grazing of standing crops, rats and mice in stores and at doors, the cat and the owl that stop them"
+size: {lines: 800, note: "rough, from moves/C.yaml: pest levels 150, harm and field work 150, stores and doors 250, store beasts 50, rows and sign rows 200"}
+
+records:
+  pest_level:
+    on: place
+    when: "always, where the feature is loaded"
+    fields:
+      level: {level: state, type: "number by pest", unit: "1 is an ordinary year", what: "how thick each pest (slugs, aphids, ladybirds, moles, leatherjackets, fungi) is about this place: a level, never a count"}
+  field_guard:
+    on: parcel
+    when: "someone guarded this field against a pest, for some days"
+    fields:
+      against: {level: state, type: "a pest", what: "which pest"}
+      cut:     {level: state, type: number, unit: share, what: "the share of its harm kept off"}
+      until:   {level: state, type: day, what: "the last day the guard holds"}
+  store_beasts:
+    on: building
+    when: "an owl nests at its owl hole, or food lay at its door"
+    fields:
+      owl:      {level: state, type: bool, what: "a barn owl has taken to the owl hole"}
+      food_out: {level: bookkeeping, type: day, what: "the last night food lay at the door; a cat comes to it"}
+  harvest_seen:
+    on: place
+    when: "always"
+    fields:
+      mean_stores: {level: bookkeeping, type: number, what: "the running mean of exposed food in the place's stores, against which a harvest coming in is seen"}
+  in_stores:
+    on: row
+    of: "tables/wild_kinds (game's)"
+    fields:
+      reads_as:   {level: state, type: "one of rats, mice", what: "which column of a store's exposure this kind takes by"}
+      stopped_by: {level: state, type: "share kept off by a dog, a cat, an owl", what: "what each store beast leaves of its take"}
+      follows_harvest: {level: state, type: number, what: "how strongly it moves from the hedges to the barns when the harvest comes in"}
+
+scratch_night:
+  lost: {what: "the share of each place's standing crop and exposed stores eaten tonight, by kind, before it is written as marks"}
+
+operations:
+  seed_levels:      {on: place, changes: [pest_level.level], what: "at world build each place's levels at their start"}
+  pest_levels:      {on: place, changes: [pest_level.level], what: "each level moves toward its target for the night: its ground (soils, covers) times its weather (wet soil, warmth over the season's mean, frost, flood), in its seasons; one follows or is eaten by another"}
+  harm_fields:      {on: parcel, changes: [field_guard.until], what: "each pest over its mark harms the crops it suits at the age it suits, a share for each unit of level, less where the field is guarded; some feed or cut a parcel stock (moles, fungi)"}
+  pest_work:        {on: parcel, changes: [pest_level.level], what: "work against the pest named, or the worst on this field: trapping moles, picking slugs; the place's level falls by the field's part of its fields"}
+  guard_field:      {on: parcel, changes: [field_guard.against, field_guard.cut, field_guard.until, pest_level.level], what: "a guard on one field against one pest for some days (picking by lantern, topping the beans, burning the stubble); a light is used up"}
+  follow_harvest:   {on: place, changes: [harvest_seen.mean_stores], what: "within days of the harvest coming in, rats and mice turn from the hedges to the barns: the stores' weight as a food source rises against its running mean"}
+  graze_crops:      {on: place, changes: [pests.scratch_night.lost], what: "the share of the crop the food web's kinds ate tonight (asked of game), less the flocks' part, is drawn from every standing crop of the place"}
+  flocks_graze_rest: {on: place, changes: [pests.scratch_night.lost], what: "after the bands' night: the flocks' part that no raid took is grazed as the rest was"}
+  raid_stores:      {on: building, changes: [pests.scratch_night.lost], what: "what rats and mice ate tonight (asked of game) is taken from each store by where the food lies (floor, sack, chest, hung) and how exposed, less what a dog, a cat or an owl stops, and from food at the door"}
+  food_at_doors:    {on: building, changes: [store_beasts.food_out], what: "note which houses had food lying at the door tonight"}
+  store_beasts_turn: {on: building, changes: [store_beasts.owl], what: "at a season's turn a cat settles at a store with dry food and prey about, or strays; an owl takes to an owl hole or leaves"}
+
+queries:
+  level:         {of: place, gives: "a pest's level at a place, and whether it is over its mark", askers: [foraging, senses, prompt, acts]}
+  worst_here:    {of: parcel, gives: "the pest doing most harm on this field, for one who names none", askers: [acts, play]}
+  rats_about:    {of: place, gives: "rats per km2 about a place (from game's stocks)", askers: [body, life, structures, senses]}
+  crops_food:    {of: place, gives: "the food-web food source `crops`: what stands on the place's fields tonight", askers: [game]}
+  stores_food:   {of: place, gives: "the food-web food source `stores`: the exposed food in the place's stores and at its doors tonight, weighted by the harvest", askers: [game]}
+
+reads:
+  - stock.amount
+  - place.temperature
+  - place.night_low
+  - place.soil_wet
+  - place.frozen
+  - place.degree_days
+  - place.season_mean_temperature
+  - parcel.cover
+  - parcel.soil_texture
+  - building.fittings
+  - game.about
+  - game.eaten_tonight
+  - game.flock_left
+  - game.gets_in
+  - farming.standing
+  - farming.crop_age
+  - goods.exposure
+  - herding.dog_at
+
+requires:
+  - {of: game, need: "the wild kinds' table (pests adds rats, and voles and mice, with the in_stores record); head about a place; what each kind ate of crops and stores tonight; whether a kind gets into a building", why: "the animals are one food web, game's; pests applies what they took of people's food"}
+  - {of: game, need: "the food web takes registered food sources: pests registers `crops` and `stores` as rows of tables/wild_foods with the two queries above", why: "the food web reads the real crop and store, and never names farming's or goods' state"}
+  - {of: farming, need: "what stands on a field, its crop's family and age; a standing crop answers form reduce by a share; a crop's row carries its family", why: "harm and grazing; the pairing of pest and crop is the pest's row naming crop families"}
+  - {of: goods, need: "where each good lies in a store and how exposed it is to rats and to mice (exposure); goods in a holder answer form reduce", why: "vermin take by exposure; today the wild reads the store's layout itself"}
+  - {of: weather, need: "soil wetness, degree days and the season's mean temperature as facts of the place", why: "the pests' drivers (R6)"}
+  - {of: herding, need: "whether a dog is kept at a building", why: "what stops vermin"}
+  - {of: structures, need: "the owl hole as a fitting", why: "the owl"}
+  - {of: marks, need: "leave a mark of a registered kind at a parcel or a building", why: "a field hit, a crop grazed, a store raided"}
+
+announces:
+  - {event: pest_worked, on: parcel, carries: "who, which pest; knowledge raises practice from it"}
+reacts_to: []
+
+uses_forms:
+  - {form: reduce, on: "standing crop (farming's)", why: "pest harm, grazing, the flocks' rest"}
+  - {form: reduce, on: "goods in a holder", why: "vermin in a store, food at a door; a light burned on guard"}
+  - {form: reduce, on: stock, why: "moles and fungi on a parcel's grass or dead wood"}
+  - {form: set_back, on: stock, why: "a pest that feeds a stock (fungi on dead wood) adds to it"}
+answers_forms: []
+
+contributes:
+  verbs: []
+  faces:
+    - {verb: work, on: "a parcel of kind field", what: "pest work: the pest named, else the worst"}
+    - {verb: guard, on: "a parcel of kind field, against a pest", what: "a guard on the field for some days; burn the stubble is one"}
+  rows: {pest_kinds: 6, wild_kinds: 2, wild_foods: 2, yield_crafts: 3, items: 2, signs: 70, marks: 3, lore: 10, params: 30}
+  mark_kinds: ["a field hit by a pest (payload: pest, harm)", "a crop grazed (payload: share)", "a store raided by vermin (payload: share, kinds)"]
+  steps:
+    - {when: night, name: follow_harvest, what: "the vermin turn to full stores", after: [farming.night]}
+    - {when: night, name: pest_levels, what: "the levels move", after: [weather.night]}
+    - {when: night, name: graze_crops, what: "crops grazed", after: [game.food_web]}
+    - {when: night, name: raid_stores, what: "stores raided", after: [game.food_web]}
+    - {when: night, name: harm_fields, what: "pests harm fields", after: [pests.pest_levels, pests.graze_crops]}
+    - {when: night, name: flocks_graze_rest, what: "the flocks' rest", after: [game.bands_night]}
+    - {when: night, name: food_at_doors, what: "food at the doors noted", after: [game.bands_night]}
+    - {when: night, name: store_beasts_turn, what: "cat and owl", after: [pests.raid_stores, pests.food_at_doors]}
+  seed:
+    - {name: levels, what: "the pests' starting levels", after: [land.parcels]}
+
+gaps:
+  - "blight and pests do not spread from field to field: a level is one number for the place (the spread web)"
+  - "rats and people's illness: body's illness rule reads rats_about and the vermin mark; the sickness of people itself is not designed"
+open:
+  - "R14 gives pests 'flocks on crops'. A flock's raid is run by the one band rule (gather, approach, scare, raid), which is game's; pests has the grazing every night and the flocks' part no raid took."

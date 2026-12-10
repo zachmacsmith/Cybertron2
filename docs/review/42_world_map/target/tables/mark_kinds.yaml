@@ -1,0 +1,38 @@
+table: mark_kinds
+owner: marks
+what: "A kind of mark: what happened, where such a mark may lie, how long it can be read, how it fades, what same-day marks do when they meet, and the small typed payload its signs read."
+row:
+  kind:        {type: text, required: true, what: "its name"}
+  registered_by: {type: "a feature", required: true, what: "the feature whose happening leaves it; the only caller of marks.add for this kind, and the owner of the sign rows that read it"}
+  where:       {type: "list of: parcel, stretch, place, building, fixture", required: true, what: "the types of spot it may be at; checked by marks.add"}
+  lasts:       {type: "days, or none", required: true, what: "how many days it can be read; none: it does not fade (a written line)"}
+  fading:      {type: "one of: steady, plain until gone, none", required: true, what: "how plainness falls with age: evenly to nothing over its days; unchanged until its last day; never"}
+  joins:       {type: "one of: add, list, replace, keep apart", required: true, what: "what a second mark of this kind at the same spot on the same day does"}
+  payload:     {type: "named, typed fields", required: false, what: "what a mark of this kind carries. A field that names who did it is of type body"}
+attached: []
+contributors: [roads, game, pests, conflict, structures, fire, goods, herding, processing, life]
+replaces: ["the trace type's kinds (tracks, ruts, ashes, fight)", "parcels.hunted", "parcels.slaughter", "parcels.fight", "parcels.grazed", "buildings.broke", "buildings.fire_hit", "buildings.raided", "buildings.theft", "buildings.vermin", "buildings.spoilt", "buildings.boiled", "people.guarded", "herds.driven", "containers.dug", "the wild's traces by parcel", "buildings' written lines"]
+order: "none: a kind is looked up by name. Two features registering one name is a load error."
+rows:      # every trace store and stamp field of the map, each with its kind and its owner; days are today's
+  tracks:        {registered_by: roads,      where: [stretch, parcel],   lasts: 3,    fading: steady, joins: add, payload: {people: int, beasts: int, toward: "a place, as a heading", by: "list of body"}, was: "traces of kind tracks. Three times plainer in lying snow: that stays the sign row's condition"}
+  ruts:          {registered_by: roads,      where: [stretch],           lasts: 60,   fading: steady, joins: add, payload: {carts: int, toward: "a place"}, was: "traces of kind ruts"}
+  ashes:         {registered_by: roads,      where: [stretch, parcel],   lasts: 10,   fading: steady, joins: replace, payload: {by: "list of body"}, was: "traces of kind ashes. R11 gives it to roads; see open"}
+  fight:         {registered_by: conflict,   where: [parcel, stretch],   lasts: 2,    fading: plain until gone, joins: list, payload: {fights: "list of {by: body, target: body, outcome}"}, was: "parcels.fight and traces of kind fight: one kind wherever it happened"}
+  break_in:      {registered_by: conflict,   where: [building],          lasts: 2,    fading: plain until gone, joins: replace, payload: {outcome: "driven off | got in | handed over"}, was: "buildings.raided"}
+  theft:         {registered_by: conflict,   where: [building],          lasts: 2,    fading: plain until gone, joins: list, payload: {item: "a good"}, was: "buildings.theft"}
+  watch_kept:    {registered_by: conflict,   where: [building],          lasts: 1,    fading: plain until gone, joins: list, payload: {by: body, armed: bool}, was: "people.guarded: someone sat up on guard over this building"}
+  kill:          {registered_by: game,       where: [parcel, place],     lasts: 2,    fading: plain until gone, joins: list, payload: {kills: "list of {beast kind, by: body, method}"}, was: "parcels.hunted"}
+  animal_traces: {registered_by: game,       where: [parcel],            lasts: 4,    fading: plain until gone, joins: list, payload: {beast: "a wild kind", did: "edge | tried | turned | raided | watched", head: int, scare: "what turned them, or none"}, was: "the wild's traces by parcel"}
+  vermin:        {registered_by: pests,      where: [building],          lasts: 1,    fading: plain until gone, joins: replace, payload: {where: "store | rack | bin", lost: "amounts by good"}, was: "buildings.vermin"}
+  slaughter:     {registered_by: herding,    where: [parcel],            lasts: 3,    fading: plain until gone, joins: list, payload: {kills: "list of {beast kind, herd, by: body}"}, was: "parcels.slaughter"}
+  grazed:        {registered_by: herding,    where: [parcel],            lasts: 1,    fading: plain until gone, joins: add, payload: {head: number}, was: "parcels.grazed; farming's stubble rule asks marks.last"}
+  driven:        {registered_by: herding,    where: [parcel],            lasts: 3,    fading: plain until gone, joins: replace, payload: {herd: herd, from: parcel, by: body}, was: "herds.driven, left at the parcel the beasts were driven to"}
+  break:         {registered_by: structures, where: [building, fixture], lasts: 3,    fading: plain until gone, joins: replace, payload: {to: "the level it fell to (the lowest: it came down)", cause: "wear | storm | flood | ice | fire | beasts | people", sections: int}, was: "buildings.broke; a weir's break is the same kind on a fixture. R11 names a collapse beside a break: here it is the payload's `to`"}
+  written_line:  {registered_by: structures, where: [building, fixture], lasts: none, fading: none,   joins: keep apart, payload: {words: text, how: "painted | carved | cut in stone", spot: "over the door | on the doorpost | ...", by: body}, was: "the lines written on a building or monument"}
+  burn:          {registered_by: fire,       where: [building, parcel],  lasts: 4,    fading: plain until gone, joins: replace, payload: {what: "what burned"}, was: "buildings.fire_hit"}
+  gone_off:      {registered_by: goods,      where: [building, parcel],  lasts: 1,    fading: plain until gone, joins: add, payload: {lost: "amounts by good"}, was: "buildings.spoilt"}
+  boiled:        {registered_by: processing, where: [building],          lasts: 30,   fading: steady, joins: replace, payload: {}, was: "buildings.boiled: salt on the pan's rim, kept for one sign"}
+  dug_up:        {registered_by: life,       where: [fixture, parcel],   lasts: 5,    fading: plain until gone, joins: replace, payload: {by_kind: "a wild kind"}, was: "containers.dug: a shallow grave dug open by beasts; life leaves it when it answers the form"}
+open:
+  - "Ashes: R11 registers them with roads, but after R5 and R8 a camp's fire on a stretch is an open fire like any other, and it is the fire going out that leaves ashes. The row would then be fire's, left wherever an open fire burned. Kept with roads as ruled."
+  - "The days are today's read windows (a fight: that day and the next, written here as 2). Whether each is right is calibration, not organisation."

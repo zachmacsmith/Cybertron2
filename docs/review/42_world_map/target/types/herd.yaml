@@ -1,0 +1,37 @@
+type: herd
+realm: world
+families: [grouping, body]
+what: "A group of kept beasts of one kind that stand and move together, at a parcel or at a stretch of road, counted by the classes its kind declares."
+owner: herding
+links:
+  - {name: at, to: "parcel or stretch", what: "where it stands. Changed only by the kernel's move, asked for by herding (wandering, a drive, the road, following its leader). Replaces the three fields place, parcel and position on the road."}
+  - {name: home, to: parcel, what: "the pasture it goes back to at dusk and off a road. Set by herding's drive and at seeding."}
+  - {name: led_by, to: body, what: "the body of the person leading it (a party's found herd, a pack ox). Set by herding's lead and let_go. It points at the body, never at the person: a world rule only needs to know which body it follows."}
+  - {name: split_from, to: herd, what: "the herd a group broke off, so that it may rejoin it. Set when the kernel splits a herd for herding."}
+  - {name: fed_from, to: holder, what: "the stores it is foddered from when grass runs short; several allowed. Set by society through herding.set_keeping (R13). Herding follows it and never asks who holds the herd or the store."}
+  - {name: housed_at, to: building, what: "the buildings whose stalls take it in winter; several allowed. Set by society through herding.set_keeping (R13)."}
+fields:
+  kind: {level: structure, type: "a row of tables/kept_beasts", what: "which kind of beast (cattle today). Fixed for the herd's life; a group split off has its parent's kind."}
+  name: {level: structure, type: text, what: "the name it was given when made, without its tag. What a herd is called at any moment (with its tag, '3 strays of', 'an ox of') is the query herding.words, not a stored field."}
+  tag:  {level: structure, type: "a tag (H1, H2, ...)", what: "given by the kernel's tag service when the herd is made or split off."}
+  head:
+    level: fact
+    type: "head by class, the classes being those of its kind's row (cattle: cows, oxen, bulls, young)"
+    unit: head
+    writers: [world_build, herding.seed, herding.slaughter, herding.drive, herding.split, herding.join, herding.lead, herding.feed, herding.road_night, herding.sickness_night, "form:kill"]
+    default: 0
+    what: "how many beasts of each class. A fact because many read it (game, woods, land's grazing, senses, roads); every change is herding's own operation or herding's answer to the form kill. There is no stored total: 'how many head' is the query herding.head."
+  sick:
+    level: fact
+    type: "by disease: head sick now, head that have had it and are immune"
+    unit: head
+    writers: [herding.sickness_night, herding.join, "form:sicken"]
+    default: "none sick, none immune"
+    what: "what sickness is in the herd. Goes with the herd wherever it is driven. The day each group of beasts fell ill is herding's bookkeeping (husbandry.sick_since)."
+kinds:
+  cattle: {what: "four classes; milk, calves, dung, draught, meat, hide and tallow", registered_by: herding, adds: "the cattle row of tables/kept_beasts"}
+gaps:
+  - "Beasts cannot be wounded: the form hurt on a herd has no answer short of kill. If wanted it would be a count of hurt head in herding's record."
+  - "A herd on the road meets no weather, water or predator beyond its flat nightly chance of death; each would arrive as a form (kill, sicken) once roads are places (R8)."
+open:
+  - "Hens are today a good kept in a house's store, not a herd. They are placed here as a row of tables/kept_beasts held as goods; whether a flock should instead be a herd thing housed at a building is for Zach (see features/herding.yaml, open)."

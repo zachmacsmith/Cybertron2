@@ -1,0 +1,29 @@
+feature: world_build
+role: harness
+what: "making a world from a world file: reading and checking the file against what the loaded features declare, expanding each person's livelihood into the parts features contributed, and running the registered seed steps in their derived order, each through the kernel's apply"
+size: {lines: 420, note: "reading a world file with its base 60; checking it against the declared sections and parameters 70; the build and the derived seed order 70; livelihood rows and their expansion 180 (from livelihoods.py's pin and fill, less the lines and holdings that go to their features); cutting a spec to some places 40. world.py's 639 lines keep about 90 here"}
+records: {}
+operations:
+  read_file:    {"on": run, changes: [], what: "read a world file; a file with a base is the base with its own keys merged over it. Crafts are read under their current names only (DR-1)"}
+  check_file:   {"on": run, changes: [], what: "check the file against the loaded features: every section is one a feature declared (tables/spec_sections.yaml), every parameter override names a declared parameter, every name in a section resolves; fail before any state is made"}
+  expand_livelihoods: {"on": run, changes: [], what: "for each person or household a file gives a livelihood, turn the row into the parts the seed steps read: crafts by band, the holdings a feature's query proposes, founders' lines by id; what a file pins is kept and the rest is filled by keyed draws"}
+  build:        {"on": run, changes: [], what: "ask the kernel to load the features and make the empty state from their type declarations, then run every seed step in the derived order through kernel.apply under the cause `seed`, so a world's making is in the journal like any other change"}
+  cut_to_places: {"on": run, changes: [], what: "a world file cut down to some of its places (a one-village arm): each section is cut by the rule its feature declared, so world_build knows no section by name"}
+queries:
+  seed_order:  {of: run, gives: "the seed steps in their derived order with the feature that registered each and what it follows; the printed form a test pins", askers: [tests, tools, record]}
+  livelihood:  {of: run, gives: "a livelihood row with the parts each feature contributed, and what in it is not loaded in this world", askers: [prompt, play, tools]}
+reads: [run.loaded, run.params]
+requires:
+  - {of: kernel, need: "load, make, apply, the derived order, draws", why: "seeding goes through apply (R23); the order is derived (P10)"}
+  - {of: row, need: "every feature's seed steps with what they follow and the section of a world file each reads; its part of each livelihood (crafts with a band, a query for holdings, line ids)", why: "a world is its file made state, one named step a feature; a livelihood is content (R22)"}
+  - {of: knowledge, need: "a seed step that takes the founders' lore lines by id and each person's crafts by band", why: "founders' lore is seeded knowledge; world_build hands over ids, knowledge owns the registry (R22)"}
+contributes:
+  verbs: []
+  faces: []
+  rows: {livelihoods: 15, seed_steps: 1, spec_sections: 3, params: 0}
+  steps: []
+  seed:
+    - {name: livelihoods, what: "livelihood rows expanded into the file's own sections before any feature seeds from them", after: []}
+gaps: []
+open:
+  - "Whether a livelihood's fill (which household gets which specialism) is world_build's keyed draw or a generator's outside the engine (landgen) is not settled here; the row type and the check are the same either way."

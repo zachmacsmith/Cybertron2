@@ -1,0 +1,13 @@
+type: book
+realm: society
+families: [record]
+what: "A household's or a person's standing rules for the routine: where goods are kept, what is eaten first, how the meal is shared, what is done with spare time."
+links:
+  - {name: of, to: institution, what: "whose book it is: a household, or a person (one's own book, whose rules come before the household's); today the link is hidden in the key's prefix"}
+fields: {}
+kinds:
+  household: {what: "the household's book; only its head writes, members propose", registered_by: book}
+  own:       {what: "one's own book; its rules come before the household's", registered_by: book}
+gaps:
+  - "A member's proposed rule waits for the head, and the head has no act to take it up or turn it down; proposals only pile up."
+open: []

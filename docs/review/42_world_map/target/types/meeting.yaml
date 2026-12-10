@@ -1,0 +1,16 @@
+type: meeting
+realm: society
+families: [record]
+what: "People called together at a place for a morning: who called it, where, for which day, about what, and who came. Today it is an unlisted field on the parcel or building where it is held (P6)."
+links:
+  - {name: at, to: place, what: "where it is held: a building or a parcel of the place"}
+  - {name: called_by, to: person, what: "who called it"}
+fields:
+  day:   {level: structure, type: day, unit: day, what: "the morning it is for; the meeting ends that day whether or not anyone came"}
+  about: {level: structure, type: text, what: "what it is about, in the caller's words; shown, never read by a rule"}
+kinds:
+  morning: {what: "called the day before, held before the day's work by those who give a unit to come", registered_by: talk}
+gaps:
+  - "A meeting decides nothing: there is no vote, no motion and no record of what was agreed beyond what each person remembers."
+  - "Two parties meeting on the road are not a meeting of this type: that is roads' kind of night happening (R19); talk only contributes the round of speech to it."
+open: []

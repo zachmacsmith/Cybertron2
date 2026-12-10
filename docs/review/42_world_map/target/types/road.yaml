@@ -1,0 +1,15 @@
+type: road
+realm: world
+families: [grouping]
+what: "A way between two places: it groups its stretches, in order. Not a place itself (people are at a stretch) and not a made thing (nothing builds or wears one)."
+links:
+  - {name: joins, to: place, what: "its two ends, in order: the first is the end its stretches are counted from"}
+fields:
+  name:  {level: structure, type: text, what: "how it is named in words before the far end is known ('the way north over the hill')"}
+  cart_track: {level: fact, type: bool, writers: [world_build], default: false, what: "a cart can pass along it"}
+kinds:
+  track: {what: "a cart can pass", registered_by: roads}
+  path:  {what: "on foot and with beasts only", registered_by: roads}
+gaps:
+  - "A road is not made, worn or mended. If it were, it would be a fixture laid along its stretches, structures' to wear and roads' to use."
+open: []

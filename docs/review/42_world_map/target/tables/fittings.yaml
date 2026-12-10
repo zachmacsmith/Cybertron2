@@ -1,0 +1,48 @@
+table: fittings
+owner: structures
+what: "One kind of fitting put into a building. The row holds only what putting it in, the floor it takes and its wear need; what happens at it is a record attached by the feature whose rule that is. A row is contributed by the feature that uses the fitting."
+row:
+  label:     {type: text, required: true}
+  does:      {type: text, required: true, what: "what the builder is told it is for"}
+  materials: {type: "{item: amount}", required: true}
+  units:     {type: number, required: true, what: "units of work to put in"}
+  hours:     {type: number, required: false, what: "real hours, for calibration"}
+  spaces:    {type: number, required: true, what: "spaces of floor one takes"}
+  per:       {type: text, required: false, what: "what one count of it is (a bed, a set of racks)"}
+  heavy:     {type: bool, required: false, what: "only on a ground floor"}
+  needs:     {type: "a fitting", required: false, what: "another fitting it must have, and wears with (a smoke loft a hearth, millstones a wheel)"}
+  built_of:  {type: "list of rows of tables/built_of", required: false, what: "the building it must be in"}
+  site:      {type: text, required: false, what: "the ground it needs (a river, a brine spring)"}
+  keeps_free: {type: "{room kind: spaces}", required: false, what: "working floor it keeps clear beside it (smoke racks)"}
+  wear:      {type: "{life, count, years}", required: false, what: "how it wears by use or by years and so wants mending"}
+  mend:      {type: "{label, materials, units}", required: false, what: "the work that sets it right (dress the stones, reline the oven)"}
+  trade:     {type: "a trade", required: false}
+  basic:     {type: bool, required: true}
+  aliases:   {type: "list of words", required: false}
+attached:
+  fire.hearth:          {required: false, what: "it holds a fire: what it burns and the floor it warms"}
+  processing.worked_at: {required: false, what: "the processes its racks run and the kg they hold; recipes name the fitting they are done at"}
+  herding.stalls:       {required: false, what: "head housed, fodder and dung numbers (area B)"}
+  body.beds:            {required: false, what: "how many sleep in one (area E)"}
+  pests.roost:          {required: false, what: "the owl hole (area C)"}
+  spaces:               {required: false, what: "a storing fitting also has a row in tables/spaces (structures' own)"}
+contributors: [structures, fire, processing, herding, body, pests]
+contributors_note: "Structures: bins, granary, cellar, woodshed, vault, smoke loft (storing is structures'). Fire: hearth, fire ring. Processing: smoke racks, oven, anvil, hand mill, millstones, water wheel, brine pan. Herding: stalls. Body: beds. Pests: owl hole."
+worked_examples:
+  stalls:
+    contributed_by: herding
+    row: {label: stalls, does: "house beasts through the winter", materials: {timber: 2}, units: 4, spaces: 2, per: "a stall for 2 head", heavy: true, basic: true}
+    attached: {herding.stalls: {head: 2, fodder_saved: 0.2, dung_kept: 1.0}}
+    who_reads_what: "structures reads only the row (put_in, floor, wear). herding reads building.fittings for the count and its own record for the numbers; which herd is housed there is the link herd.housed_at (R13), so nothing asks who holds the building"
+  smoke_racks:
+    contributed_by: processing
+    row: {label: "smoke racks", does: "hang fish and meat in the smoke", materials: {timber: 3, withies: 4}, units: 6, spaces: 2, per: "a set", keeps_free: {"small room": 1, other: 2}, basic: false}
+    attached: {processing.worked_at: {runs: ["keeping smoke", "hard cure"], holds_kg: 120}, fire.hearth: {holds_fire: true, heat: {per_kg: "from the process row"}}}
+    who_reads_what: "structures: the row. fire: its record, to make the building's smoke fire when the racks are put in. processing: its record for room; it reads whether the fire burned, and tells it what tonight wants"
+  millstones:
+    contributed_by: processing
+    row: {label: millstones, does: "grind grain to flour by water", materials: {stone: 6, timber: 4}, units: 12, spaces: 3, heavy: true, needs: "water wheel", site: river, wear: {life: 4000, count: "kg worked"}, mend: {label: "dress millstones", materials: {}, units: 2}, trade: miller, basic: false}
+    attached: {}
+    who_reads_what: "structures: all of it (put_in, wear_fitting, mend_fitting, fitting_worn). processing's recipe row 'mill' names `at: millstones`; make_now calls structures.wear_fitting with the kg worked and applies fitting_worn's factor. Fishing may attach its mill-gap record to the water wheel's row"
+replaces: [fittings]
+order: "none: keyed by label; `needs` must name a row"

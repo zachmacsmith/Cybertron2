@@ -1,0 +1,40 @@
+type: place
+realm: world
+families: [place, grouping]
+what: "A named piece of the world one can be at: a village, a camp, or a tract of wild country. It groups parcels, has a position and a height, and carries the day's weather and the state of the ground as facts."
+links:
+  - {name: part_of, to: region, what: "the region whose sky it is under; fixed when the world is made"}
+  - {name: next_to, to: place, what: "two-way: country that borders it, with a weight (how freely animals pass). Replaces the wild's own graph of areas (R7). A village's land is next_to the tract around it"}
+  - {name: leads_to, to: place, what: "one-way: the place downhill of it, where its water goes (R7); the move web for water runs along it"}
+fields:
+  name:      {level: structure, type: text, what: "what people call it"}
+  kind:      {level: structure, type: kind, what: "settlement, camp or tract; see kinds"}
+  position:  {level: fact, type: "[x, y]", unit: "km, y north", writers: [world_build], default: null, what: "where it lies; near places share weather and a road's heading is read from it. A hand-written world without positions gets them from its roads at the world's making"}
+  elevation: {level: fact, type: number, unit: m, writers: [world_build], default: 50, what: "its height above the sea: colder and wetter higher up. Given by the world file or worked out once from its parcels' height ranks"}
+  area:      {level: fact, type: number, unit: km2, writers: [world_build], default: 1, what: "how much country it covers; a tract's populations are counted by it"}
+  # the day's conditions (R6): declared here with mild defaults, written by weather once a day; a world with no weather feature has mild days
+  temperature: {level: fact, type: number, unit: "degrees C, the day's mean", writers: [weather.day], default: 10, what: "how warm the day is here"}
+  night_low:   {level: fact, type: number, unit: "degrees C", writers: [weather.day], default: 5, what: "how cold the coming night falls"}
+  rain:        {level: fact, type: number, unit: "mm in the day", writers: [weather.day], default: 0, what: "what falls today, as rain or as snow"}
+  snowfall:    {level: fact, type: bool, writers: [weather.day], default: false, what: "what falls today falls as snow"}
+  wind:        {level: fact, type: number, unit: "m/s", writers: [weather.day], default: 3, what: "the day's wind, a strength only (direction is a gap)"}
+  storm:       {level: fact, type: number, unit: "m/s added", writers: [weather.day], default: 0, what: "what a passing storm adds here today; 0 when none reaches it"}
+  fog:         {level: fact, type: bool, writers: [weather.day], default: false, what: "fog lies here today"}
+  daylight:    {level: fact, type: number, unit: hours, writers: [weather.day], default: 12, what: "the length of the day's light; a constant by season today"}
+  wet:         {level: fact, type: bool, writers: [weather.day], default: false, what: "the day wets what lies out in the open"}
+  frozen:      {level: fact, type: bool, writers: [weather.day], default: false, what: "the coming night freezes here"}
+  # the ground's state: written by weather once a night, stored, never worked out again by walking back over past days
+  snow_lying:  {level: fact, type: bool, writers: [weather.night], default: false, what: "snow lies on the ground (from a day of snow until enough nights without frost)"}
+  frost_nights: {level: fact, type: int, unit: nights, writers: [weather.night], default: 0, what: "how many nights running it has frozen hard; still water freezes and thaws by it"}
+  days_since_heavy_rain: {level: fact, type: "int or none", unit: days, writers: [weather.night], default: null, what: "days since rain fell heavily here, none beyond ten"}
+  warmth_sum:  {level: fact, type: number, unit: "degree days since the year turned", writers: [weather.night], default: 0, what: "the warmth the year has gathered so far; what grows or breeds by warmth reads it"}
+kinds:
+  settlement: {what: "a village or hamlet: fine parcels, buildings, people living there", registered_by: land}
+  camp:       {what: "a place people stop at without settling", registered_by: land}
+  tract:      {what: "wild country: a few coarse parcels, populations of game as stocks on the place itself; what was an area of the wild's own map (R7)", registered_by: land, adds: "game's, foraging's and fishing's records and stocks"}
+gaps:
+  - "Wind has no direction, so nothing is carried by it."
+  - "Nothing is sensed from one place to the next (a fire on the next hill); the links are there for it."
+  - "Founding a place (a camp that becomes a settlement) is not a mechanic: places are made only when the world is."
+open:
+  - "R7 makes every wild area a place. A generated world has some hundreds of areas; each would carry these sixteen facts. That is the honest cost of one land, to weigh when R7 is decided."

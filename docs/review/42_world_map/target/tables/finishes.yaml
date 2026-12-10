@@ -1,0 +1,13 @@
+table: finishes
+owner: structures
+what: "How finely a building is finished (plain, fine, rich, grand): the factor on materials and work, and its words."
+row:
+  finish:    {type: text, required: true}
+  materials: {type: number, required: true}
+  work:      {type: number, required: true}
+  words:     {type: text, required: true}
+  finer:     {type: "a row, or none", required: false, what: "the next finish up; gives the order"}
+attached: {}
+contributors: [structures]
+replaces: [tiers]
+order: "by `finer`"

@@ -1,0 +1,75 @@
+feature: processing
+role: feature
+realm: world
+what: "Goods made into other goods by a recipe: at once at a fitting (grinding, milling, baking, cheese, smelting, coin, boiling salt, cord, salting), or over nights in a vessel or on a rack (smoking, hard curing, drying, retting)."
+size: {lines: 900, note: "the processing feature less its fire and house fire (640), the make verb's recipe path and the fitting crafts from the verbs file (about 200), the take-down face (60)"}
+records:
+  lot:
+    "on": holder
+    when: "kind is vessel and it was loaded by a recipe that waits"
+    fields:
+      recipe: {level: state, type: "a row of tables/recipes", what: "what loaded it; gives the process"}
+      item:   {level: state, type: item, what: "the good that went in"}
+      wait:   {level: state, type: item, what: "the good while it waits (smoking fish)"}
+      into:   {level: state, type: item, what: "the good it becomes"}
+      ratio:  {level: state, type: number, unit: "kg out per kg waiting"}
+      kg:     {level: state, type: number, unit: "kg loaded: the room it takes"}
+      nights: {level: state, type: int, unit: "nights it needs"}
+      had:    {level: state, type: int, unit: "nights counted"}
+      failed: {level: state, type: "day or none", what: "the last night its condition did not hold"}
+      done:   {level: state, type: "day or none", what: "the night it was done"}
+      got:    {level: state, type: "number or none", unit: "kg of output when done"}
+      ground: {level: state, type: "water | dew | none", what: "retting only"}
+  worked_at:
+    "on": row
+    of: "tables/fittings"
+    fields:
+      runs:     {level: state, type: "list of processes", what: "the processes its racks run (smoke racks; a hearth's and a fire ring's rack)"}
+      holds_kg: {level: state, type: number, unit: kg, what: "what one of it holds waiting"}
+  stage:
+    "on": row
+    of: "tables/items"
+    fields:
+      of: {level: state, type: item, what: "a waiting good's source (smoking fish is fish)"}
+scratch_night:
+  counted: {what: "which lots had their night and which failed, and why: for the night's line"}
+operations:
+  make_now:   {"on": holder, changes: [], what: "a recipe done at once: inputs used up from the holders handed in, outputs made into the store or one's hands, the fitting worn (structures.wear_fitting) and its worn factor applied; salting goes into a tub or barrel if the store has one"}
+  load:       {"on": holder, changes: [lot.recipe, lot.item, lot.wait, lot.into, lot.ratio, lot.kg, lot.nights, lot.had], what: "goods hung as one lot in a new vessel on a building's racks or by its hearth; announces hung"}
+  lay_out:    {"on": holder, changes: [lot.recipe, lot.item, lot.wait, lot.into, lot.ratio, lot.kg, lot.nights, lot.had, lot.ground], what: "flax laid to ret in a vessel on a parcel, in its water or on its grass"}
+  demands:    {"on": building, changes: [], what: "before the fires burn: tells each smoke fire the heat tonight wants (kg waiting times the process's fuel over its nights), through fire.set_demand"}
+  lots_night: {"on": holder, changes: [lot.had, lot.failed, processing.scratch_night.counted], what: "each lot's night: counted if its condition held (its fire burned, the hearth was lit, the night was dry), failed if not; retting flax in water washed away in a spate"}
+  finish:     {"on": holder, changes: [lot.done, lot.got], what: "a lot that has had its nights becomes its output, in place"}
+  take_down:  {"on": holder, changes: [], what: "a done lot's output moved to the store or hands named (goods.move, cause taken down) and the empty vessel ended. Whether one may is asked by the act (access.may), not here"}
+queries:
+  lots:       {of: "a building or parcel", gives: "the lots there, waiting or done, the kg each holds, nights left, the last failed night", askers: [senses, prompt, book, pests, acts]}
+  rack_room:  {of: building, gives: "kg more its racks take for a process, and why a loading is refused (stuff, room)", askers: [acts, prompt, book]}
+  recipe_of:  {of: "a recipe", gives: "whether it is done at once, loads a lot, hangs in a building, salts", askers: [acts, prompt]}
+  can_make:   {of: "a recipe, here", gives: "the fitting it wants and whether one is here and sound; acts joins this with knowledge and means", askers: [acts]}
+  lot_words:  {of: holder, gives: "a lot as one sees it", askers: [senses, prompt]}
+  smoked:     {of: building, gives: "what hung in the smoke last night and whether the fire burned", askers: [senses]}
+reads: [burning.lit, fire.burning, fire.fuel_reach, building.fittings, building.built_of, building.finished, holder.goods, holder.kind, holder.in, holder.at, holder.at_door, place.wet, water_body.spate, structures.fitting_worn, structures.floor, structures.room_for, structures.store_of, goods.amount, gear.sound]
+requires:
+  - {of: goods, need: "goods.make, goods.move, goods.use_up, goods.lay_down; registering the placer for a lot's vessel and its keeping conditions", why: "a lot is a vessel filled by a move; how it keeps while it waits is goods' rule with processing's rows"}
+  - {of: structures, need: "wear_fitting, fitting_worn, free floor, room in the store", why: "recipes are done at fittings; racks take floor"}
+  - {of: fire, need: "fire.set_demand; whether a fire burned", why: "R5: the smoke fire is a fire; processing only says what it wants and reads whether it burned"}
+  - {of: place, need: "whether the night was wet", why: "a rack outside"}
+  - {of: water_body, need: "a spate at the water a parcel is on", why: "retting in water"}
+announces:
+  - {event: hung, "on": holder, carries: "who loaded it, where (R12: claims makes the claim; the lot keeps no `by` or household)"}
+  - {event: lot_done, "on": holder, carries: "what it became, how much"}
+  - {event: made, "on": holder, carries: "who, which recipe, what"}
+contributes:
+  verbs: []
+  faces:
+    - {verb: make, "on": "a row of tables/recipes", what: "do it at once, or load a lot"}
+    - {verb: take, "on": "holder of kind vessel with a done lot", what: "take it down"}
+  rows: {recipes: 24, processes: 6, items: 25, fittings: 7, keeping_conditions: 5, signs: 10, marks: 1, lore: 8, morning: 1, params: 15}
+  steps:
+    - {when: night, name: demands, what: "what each smoke fire wants tonight", after: [weather.night]}
+    - {when: night, name: lots_night, what: "each lot's condition tonight", after: [fire.burn, fire.loose]}
+    - {when: night, name: finish, what: "done lots become their output", after: [goods.keep]}
+gaps:
+  - "Each stage of a cure is its own item; with goods as amounts this is the only way to say half done (paused, DA-21)."
+  - "A recipe done at once takes no time beyond the act: bread does not bake overnight."
+open: []

@@ -1,0 +1,58 @@
+feature: play
+role: harness
+what: "running a world: the run loop over the day's phases with a checkpoint at each; the cast (which model, bot, record or human answers for whom); model calls and conversations; bots; the stops (a pause, a wait for a person, a day abandoned, the week's use); the script of a run; a person playing through a page or a terminal"
+size: {lines: 1500, note: "the run loop, start, resume and replay 330 (run.py); one model call, parallel calls, the failure tally and the usage stop 190 (day.py); the asking steps (morning, woken, evening, lighten, the night's calls for reactions, memory) with what a phase carries 330 (day.py's step functions, less everything a feature's step now does); conversations 200 (converse.py, another area's module); bots and livelihood scripts 300; the script of a run 40; the page and terminal 190 (api.py, __main__.py)"}
+records:
+  conversation: {"on": run, fields: {
+    turns:   {level: state, type: "map person -> the conversation so far and its stretch", what: "what each answerer has been sent and has said in this stretch; kept in the checkpoint as the runner's own"},
+    spend:   {level: bookkeeping, type: "tokens and cost so far, failed calls today", what: "the usage tally the stops read"}}}
+scratch_day:
+  skipped_morning: {what: "the morning message of someone who planned at the hearth last night and was not asked at dawn; shown with the evening's ask"}
+  asked:           {what: "who was asked in which phase today and with which request key, so a resumed phase reuses the answers"}
+scratch_night:
+  woken: {what: "who was put a night question (by reactions) and what they answered, for the morning's line"}
+operations:
+  start:      {"on": run, changes: [], what: "a new run from a world file: the start checks passed in, the cast set from the file, the journal started with the file, the seed and the frozen tables"}
+  resume:     {"on": run, changes: [], what: "go on from the journal: answered requests reused, the first uncommitted phase run live; or from the last finished day"}
+  replay:     {"on": run, changes: [], what: "play a run again from its record alone, checking each committed phase's state against its checkpoint"}
+  run_loop:   {"on": run, changes: [], what: "for each day, day.run_phase for each phase in order, a checkpoint after each phase that has one; the week's usage stop before dawn, the day's line and 'no one is left alive' after the last"}
+  recast:     {"on": run, changes: [run.cast], what: "change who answers for a person or an institution (a model, a bot script, a human); the only writer of the cast. Asked for at the start, by a fork's settings, and by a listener when a person is born or dies"}
+  ask:        {"on": run, changes: [conversation.turns, conversation.spend, play.scratch_day.asked], what: "put one request to whoever the cast names: the system text and message prompt assembled, the reply checked against the reply's shape, both written to the journal by key; many at once; announces `replied`"}
+  answer:     {"on": run, changes: [conversation.turns], what: "a human's reply stored as the answer to a waiting request, after the same check"}
+  run_script: {"on": run, changes: [], what: "apply what the world file or a fork scripts for this day and phase: named operations through kernel.apply (a herd strays, someone dies, a fire catches), an event announced, an act put first in someone's plan. One mechanism for a file's incidents and a fork's interventions"}
+  stop:       {"on": run, changes: [], what: "a pause after a named phase, a day abandoned on too many failed calls, a wait for a person's turn, a stop for the week's use"}
+  serve:      {"on": run, changes: [], what: "the run served over HTTP for a person to play, or played in a terminal"}
+queries:
+  pending:     {of: run, gives: "the requests waiting for a person", askers: [front ends]}
+  status:      {of: run, gives: "where a run stands: last phase, ended or not", askers: [front ends, tools]}
+  who_answers: {of: person, gives: "the answerer the cast names for a person or institution", askers: [prompt, record, senses]}
+  verbs_form:  {of: run, gives: "the verbs' typed arguments from the verb table, for a front end's form", askers: [front ends]}
+reads: [run.cast, run.day, run.phase, acts.verbs_here, day.order, day.phases]
+requires:
+  - {of: day, need: "the phases, which end in a checkpoint, and run_phase; a stop raised by a step handed up unchanged", why: "the loop knows nothing of what a day is"}
+  - {of: kernel, need: "the journal (start, open a phase, commit, resume, pause), checkpoint and restore", why: "play is the journal's writer; a restored state needs no repair, so play names no feature"}
+  - {of: prompt, need: "the system text and the message for a person in a phase, and the reply's shape", why: "every ask is assembled by prompt"}
+  - {of: reactions, need: "the night's questions and whom each is put to", why: "play makes the calls; reactions owns what is asked (R19)"}
+  - {of: row, need: "bot scripts registered by features and by livelihood (the river household's script among them)", why: "a bot is a harness script that returns acts for a person; it reads the world through the same queries the prompt does"}
+announces:
+  - {event: replied, on: person, carries: "the phase, and the reply's typed fields: acts, speech, notes, pins and forgets, rules, memory"}
+reacts_to:
+  - {event: made, of: kernel, does: "a person born is given an answerer by the cast's rule (the mother's, or the file's default)"}
+  - {event: changed_kind, of: kernel, does: "a person who died is taken out of the cast"}
+contributes:
+  verbs: []
+  faces: []
+  rows: {bot_scripts: 2, params: 3, events: 1}
+  steps:
+    - {when: dawn, name: script_incidents, what: "the script's operations for this dawn", after: [day.dawn]}
+    - {when: dawn, name: script_signs, what: "the script's announced events for this day", after: [roads.arrive_dawn]}
+    - {when: decide, name: ask_morning, what: "everyone who acts is asked at once; those who planned at the hearth are not, unless something new has come", after: [senses.dawn]}
+    - {when: talk, name: ask_woken, what: "one wave of answers from those a message woke", after: [talk.deliver]}
+    - {when: work, name: ask_lighten, what: "those too heavy to set off are asked what to leave", after: [acts.work]}
+    - {when: evening, name: ask_evening, what: "those called to a hearth are asked once, then once more if asked something", after: [senses.evening, roads.arrive_evening]}
+    - {when: nightfall, name: ask_night, what: "the night's questions put to those reactions names, one call a person", after: [reactions.plan]}
+    - {when: memory, name: ask_memory, what: "those whose stretch ends are asked to write their memory", after: [memory.ask_rewrite]}
+  seed:
+    - {name: cast, what: "the cast from the world file: an answerer for each person and institution", after: [households.seed]}
+gaps: []
+open: []

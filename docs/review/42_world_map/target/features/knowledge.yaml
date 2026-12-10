@@ -1,0 +1,99 @@
+feature: knowledge
+role: feature
+realm: mind
+what: "What each person can do: the crafts they know and how well, the one rule by which practice, watching, being told and being taught raise them and neglect fades them, familiarity with kinds of animal, and lore (lines of handed-down knowledge that features contribute and a world seeds). It does not decide whether a craft can be done here now: that is acts'."
+size: {lines: 700, note: "learning.py (200), the knowing half of knowledge.py: levels, skill, seed, seed where a craft must be known, tried, saw, practised, names and cards by level, mentions (about 300), fading from labour.py (25), lessons from settle.py (70), lore.py's mechanism (40), craft_lines.py (36), familiarity from the wild's methods.py (40)"}
+records:
+  craft_known:
+    "on": knowledge
+    what: "one record for each craft a person knows anything of; a basic craft has none until first practised"
+    fields:
+      level:          {level: state, type: "aware | rough | capable | known", what: "never falls"}
+      skill:          {level: state, type: number, unit: "multiplier on what the craft gives", what: "read through the query skill, which acts hands to the craft's yield rule"}
+      source:         {level: state, type: text, what: "how one came by it: taught by someone, from practice, grew up watching"}
+      since:          {level: state, type: int, unit: day}
+      listed:         {level: state, type: int, what: "the place of this craft in the order one's crafts are shown, set at seeding from one's livelihood"}
+      seen:           {level: bookkeeping, type: int, unit: sightings, what: "three sightings give a rough idea; watching counts double"}
+      practice:       {level: bookkeeping, type: number, unit: "units of practice", what: "where one is on the skill curve"}
+      score:          {level: bookkeeping, type: number, what: "toward the next level, by the class's mark"}
+      tries:          {level: bookkeeping, type: "{ok, failed}", unit: count}
+      taught:         {level: bookkeeping, type: int, unit: lessons}
+      last_practised: {level: bookkeeping, type: int, unit: day, what: "for fading"}
+      peak:           {level: bookkeeping, type: number, unit: multiplier, what: "the best skill held: fading never goes below most of it, and a lesson moves the learner toward the teacher's"}
+  familiarity:
+    "on": knowledge
+    what: "how used a person is to each kind of animal"
+    fields:
+      with:  {level: state, type: "{animal kind: 0 to 1}", what: "rises when one hunts, traps or watches a kind; carries at half to kinds of the same sort. Read through the query familiar, which acts hands to game's hunt rule"}
+      day:   {level: bookkeeping, type: int, unit: day, what: "when it last rose"}
+  craft_learning:
+    "on": row
+    of: "tables/yield_crafts, tables/recipes, tables/act_options, tables/taking_methods"
+    what: "knowledge's columns on every craft's row (the row types are acts')"
+    fields:
+      class:           {level: state, type: "a row of table learning_classes", what: "replaces the separate list of 31 crafts and its default"}
+      basic:           {level: state, type: bool, what: "known to everyone without a record"}
+      trade:           {level: state, type: text, what: "the trade word a founder may be seeded by"}
+      known_somewhere: {level: state, type: bool, what: "at seeding, if nobody knows it, one fitting adult is given it"}
+      tags:            {level: state, type: "list of tags", what: "what knowing the craft makes one interested in"}
+      reads_as:        {level: state, type: "a craft", what: "whose signs one reads by knowing this one (one who stalks deer reads a hunter's signs)"}
+      names:           {level: state, type: "{aware, rough, capable, known: text}", what: "the craft's written line at each level of knowing, given by the craft's own feature; an empty one falls back to the next level up. Replaces the central file of craft lines"}
+      aliases:         {level: state, type: "list of words", what: "words by which speech names the craft, for hearing of it"}
+scratch_day:
+  teach: {what: "who set time aside to teach whom which craft today, from the teach verb"}
+  learn: {what: "who set time aside to learn which craft from whom today, from the learn verb"}
+scratch_night: {}
+operations:
+  begin:         {"on": knowledge, changes: [craft_known.level, craft_known.skill, craft_known.source, craft_known.since, craft_known.listed, craft_known.practice, craft_known.peak, familiarity.with], what: "a person's knowledge at the start: from the world file and their livelihood's bands (world_build calls it with level and skill per craft), or empty for a newborn"}
+  seed_somewhere: {"on": knowledge, changes: [craft_known.level, craft_known.source], what: "each craft marked known_somewhere that nobody knows is given to one fitting adult by a keyed draw"}
+  set_level:     {"on": knowledge, changes: [craft_known.level, craft_known.source, craft_known.since], what: "the one write of a level, with how one came by it; never downward"}
+  practise:      {"on": knowledge, changes: [craft_known.practice, craft_known.skill, craft_known.score, craft_known.tries, craft_known.last_practised, craft_known.peak, craft_known.level], what: "the one learning rule (R24), run when acts announces a craft done or tried: score by the outcome, practice by the units, a level at the class's mark; below one's best, practice counts several times over. Hunting crafts use it too, with their own class"}
+  see_done:      {"on": knowledge, changes: [craft_known.seen, craft_known.level], what: "seeing a craft done, from the sign of someone at work that reached this person; watching counts double; three give a rough idea"}
+  hear_of:       {"on": knowledge, changes: [craft_known.level, craft_known.source], what: "a craft named in speech one heard makes one aware of it; a craft explained makes a rough idea"}
+  lesson:        {"on": knowledge, changes: [craft_known.taught, craft_known.level, craft_known.score, craft_known.skill, craft_known.practice], what: "the day's close: where teacher and learner each set time aside for the other, a level at once (a skilled craft at the second lesson) and skill a share of the way to the teacher's best"}
+  fade:          {"on": knowledge, changes: [craft_known.skill, craft_known.peak], what: "each night a craft long unpractised loses some skill, never below most of one's best"}
+  grow_familiar: {"on": knowledge, changes: [familiarity.with, familiarity.day], what: "familiarity with a kind of animal rises when acts announces a hunt, a trapping or a watch of it"}
+  on_born:       {"on": knowledge, changes: [craft_known.level, craft_known.skill], what: "answer to life's born: begin the child's knowledge, with the crafts a household may set children to, at a child's skill"}
+  on_came_of_age: {"on": knowledge, changes: [craft_known.level, craft_known.source], what: "answer to life's came_of_age: every craft a member of one's household knows well becomes one the youth is aware of ('you grew up watching')"}
+  give_lore:     {"on": knowledge, changes: [], what: "at seeding, each lore row is given to those it is for, as a line kept for good through memory.seed_line; who it is for is decided by world_build from livelihoods"}
+queries:
+  level:      {of: knowledge, gives: "one's level in a craft (a basic craft is known)", askers: [acts, prompt, senses, play, record, world_build]}
+  skill:      {of: knowledge, gives: "the multiplier one's practice gives in a craft, and its word. Acts asks it and hands the number to the craft's yield rule: no world feature asks knowledge", askers: [acts, prompt, play, record]}
+  familiar:   {of: knowledge, gives: "familiarity with a kind of animal; acts hands it to the hunt", askers: [acts, prompt]}
+  practised:  {of: knowledge, gives: "the crafts one reads signs by: trades known, basic work long practised, and what each reads as", askers: [senses]}
+  try_row:    {of: knowledge, gives: "the odds and extra materials of a try at one's level, by the craft's class", askers: [acts, prompt]}
+  card:       {of: knowledge, gives: "what one is told about a craft at one's level: its name or written line, and which of its inputs, yield, units, place, season and odds one's level shows. The facts come from the craft's row; whether it can be done now is acts'", askers: [prompt, acts]}
+  mentioned:  {of: run, gives: "the crafts a text names", askers: [acts, prompt]}
+  lore:       {of: run, gives: "the lore rows of this world with their words made", askers: [world_build, prompt]}
+  teachers:   {of: knowledge, gives: "who here could teach one a craft, and what a lesson would give", askers: [prompt, play]}
+reads: [body.stage, life.days_old, run.lifespan, households.members, households.children_crafts, memory.key]
+requires:
+  - {of: row, need: "acts' four craft row types, to attach the learning columns to", why: "a craft's class, names by level and tags are columns of its row, given by the craft's own feature"}
+  - {of: life, need: "the events born and came_of_age; days_old; the lifespan", why: "a child's first crafts; learning and fading scale with the lifespan"}
+  - {of: households, need: "members(household); the crafts children may be set to", why: "what a youth grew up watching; a newborn's first crafts"}
+  - {of: memory, need: "seed_line", why: "lore is given as a line kept for good"}
+  - {of: talk, need: "the events said (a text a person heard) and explained", why: "hearing of a craft"}
+announces:
+  - {event: learned, "on": knowledge, carries: "who, the craft, the new level, how"}
+reacts_to:
+  - {event: craft_done, of: acts, does: "practise, for the one who did it; see_done for each person the sign of the work reached (from senses)"}
+  - {event: hunted, of: acts, does: "grow_familiar with the kind"}
+  - {event: said, of: talk, does: "hear_of each craft the text names"}
+  - {event: born, of: life, does: "on_born"}
+  - {event: came_of_age, of: life, does: "on_came_of_age"}
+uses_forms: []
+answers_forms: []
+contributes:
+  verbs: [teach, learn]
+  faces: []
+  rows: {learning_classes: 4, lore: 0, signs: 2, frame_lines: 1, morning: 2, params: 18}
+  steps:
+    - {when: day_close, name: lessons, what: "lessons where both set time aside", after: [acts.done]}
+    - {when: night, name: fade, what: "skills fade", after: []}
+  seed:
+    - {name: knowledge, what: "each founder's crafts and familiarity", after: [life.bodies]}
+    - {name: somewhere, what: "crafts that must be known somewhere", after: [knowledge.knowledge]}
+    - {name: lore, what: "lore given to those it is for", after: [memory.minds]}
+gaps:
+  - "The hunt's own curve (a multiplier from 1 to 8) has to be re-expressed as a learning class before the older counters can go (R24): the class's numbers are not set."
+open: []

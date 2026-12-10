@@ -1,0 +1,14 @@
+type: mind
+realm: mind
+families: [store]
+what: "Everything one person remembers, has noted, believes, knows of the world and intends: one store per person, every part a key in memory's registry (table mind_keys), every write made by memory."
+links:
+  - {name: of, to: person, what: "whose mind this is"}
+fields:
+  of:   {level: structure, type: "person id", what: "the link of; a mind is made when memory hears born (or at seeding) and ended with its person"}
+kinds:
+  rewriting: {what: "one memory rewritten at the end of each stretch within a budget that grows with age", registered_by: memory}
+  appending: {what: "a short new memory each stretch, the last few shown, plus the engine's own list of marked events", registered_by: memory}
+gaps:
+  - "Interests are set at seeding from the crafts known then and never follow what is learnt later; following them would be memory reacting to knowledge's event learned."
+open: []

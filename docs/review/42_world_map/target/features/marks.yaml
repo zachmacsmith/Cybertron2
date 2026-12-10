@@ -1,0 +1,34 @@
+feature: marks
+role: floor
+what: "the one home for what happened at a spot and can still be read there: leaving a mark of a registered kind, fading every mark once a night, removing one, and the question 'what marks are here'"
+size: {lines: 130, note: "new as one thing. Replaces world.py's traces primitive and its pruning (25), the wild's own trace store and its three-day pruning in groups.py (30), and the stamp fields with their age tests in signs.py's aftermath (40); the registry of kinds and the fade step are about 60 more"}
+records: {}
+scratch_day: {}
+scratch_night: {}
+operations:
+  add:   {on: mark, changes: [mark.day, mark.plain, mark.lasts, mark.payload], what: "leave a mark of a registered kind at a spot, with how plain it is and its payload. Asks the kernel to make the thing; checks the kind may be at that type of spot and the payload against the kind's row. Where the kind's row says same-day marks join (tracks over tracks, a second kill on one parcel), adds to the day's mark there in the way the row gives (counts add, lists grow, the plainer wins)"}
+  fade:  {on: mark, changes: [mark.plain], what: "the nightly step, for every mark: lower its plainness by its kind's rule and its age, and ask the kernel to end those past their days. Fading no longer waits for the next mark to be added"}
+  wipe:  {on: mark, changes: [], what: "remove a mark before its time: a line scratched out or painted over (structures asks), a mark whose bearer ended; asks the kernel to end it"}
+queries:
+  here:  {of: "a parcel, stretch, place, building or fixture", gives: "the marks at it, by kind, each with its age in days, how plain it is now and its payload; asked for a place, those on all its parcels, buildings and fixtures", askers: [senses, reactions, prompt, record, roads, game, pests, conflict, structures, fire, goods, herding, farming, life, fishing]}
+  last:  {of: "a spot and a kind", gives: "the latest mark of a kind there within so many days, or none: the question every 'last time this happened' stamp was kept for", askers: [farming, herding, structures, senses, record]}
+  kinds: {of: run, gives: "the registered kinds with their rows", askers: [record, tests]}
+reads: [mark.kind, mark.day, mark.plain, mark.lasts, mark.payload, run.day]
+requires:
+  - {of: kernel, need: "make and end a thing of type mark at a spot; the scope query for what is at a spot; announce; the rows of tables/mark_kinds", why: "a mark is a thing; the kernel owns its life (P11)"}
+announces: []
+reacts_to:
+  - {event: ended, of: kernel, does: "wipe: the marks on a building or fixture that has ended go with it"}
+  - {event: "split, joined", of: kernel, does: "the marks on a parcel that is split stay with the part the kernel says holds their spot; on a join they are kept"}
+uses_forms: []
+answers_forms: []
+contributes:
+  verbs: []
+  faces: []
+  rows: {mark_kinds: 0, params: 0}
+  steps:
+    - {when: nightfall, name: fade, what: "every mark fades by its kind's rule; those past their days end. First in the night, so a mark with a life of n days is readable for exactly n days whatever feature's night step left it", after: [day.nightfall]}
+  seed: []
+gaps:
+  - "weather wearing marks (see types/mark.yaml)"
+open: []

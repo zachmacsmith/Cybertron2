@@ -1,0 +1,17 @@
+type: person
+realm: society
+families: [party]
+what: "Who someone is among others: their name, their kin, the household they belong to. Their body, where they are and what they carry are the body's; what they know is the mind's; which model plays them is the run's cast."
+links:
+  - {name: body, to: body, what: "the body this person lives in; one each, made together at seeding or birth, ended together at death (the person record stays, for kin and inheritance)"}
+  - {name: parents, to: person, what: "mother first, then father; set once at making or birth by the kernel; the family tree is these links and nothing else"}
+  - {name: partner, to: person, what: "the one partner, kept both ways by the kernel; made and ended only when households asks (pair, part, and at a death)"}
+  - {name: member_of, to: institution, what: "the one household a person belongs to, or none; changed only when households asks (found, admit, leave) and ended at death; read backwards it is a household's members, so no list is kept and nobody is searched for"}
+  - {name: born_into, to: institution, what: "the household one was born or seeded into; never changes; names a newborn's line and says which customs one was raised in"}
+fields:
+  name: {level: structure, type: text, what: "the name others know them by; also the id people write in acts"}
+kinds: {}
+gaps:
+  - "A person belongs to one household and no other standing group; institutions other than the household do not exist, so there is nothing else to be a member of."
+open:
+  - "Kin words ('your mother', 'your uncle') are kept as words by households (the record person_ties) because some are seeded and cannot be derived from parents and partner alone. If Zach wants the tree to be the only source, the seeded words become extra kin links and the record goes."

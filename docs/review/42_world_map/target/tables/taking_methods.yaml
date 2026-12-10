@@ -1,0 +1,19 @@
+table: taking_methods
+owner: game
+what: "one row per general way of taking wild animals (hunt, stalk, drive, net, snare, den work, gather young; trap in water, gill net, set line): what a target must be like, what raises the take, the gear that helps, and for a method that is set and left, its gear's numbers and words"
+row:
+  name:      {type: text, required: true}
+  face:      {type: "a verb of acts'", required: true, what: "gather for a hunt; set and tend for gear laid and left"}
+  where:     {type: "list of covers, or water types", required: true}
+  units:     {type: int, required: true, what: "with whether it is crew work and whether it can be tried untaught"}
+  needs:     {type: "traits a target must have", required: false, what: "matched against tables/wild_kinds traits; the take table is generated, never written per kind"}
+  favours:   {type: "trait: factor", required: false}
+  base:      {type: number, required: false, what: "with the ground a unit of work sweeps and a bare-handed novice's chance"}
+  gear:      {type: "item: factor", required: false, what: "what held in hand multiplies the take"}
+  set:       {type: record, required: false, what: "for gear laid and left: the fixture kind it makes, pieces an act, what a piece holds, its chance of meeting, its life"}
+  words:     {type: record, required: false, what: "label, aliases, hint, what it needs in words; for a set method its singular, plural and loose nouns and every phrase a person may use"}
+  basic:     {type: bool, required: false, what: "known to everyone"}
+attached: {}
+contributors: [game, fishing]
+replaces: [wild_methods, "wild_gear_words (the set methods' nouns and phrases)", "the taking-method part of the shared crafts table (R20)"]
+order: "by name; a set row's fixture kind must be a row of structures' buildables or gear's set kinds, checked at load"

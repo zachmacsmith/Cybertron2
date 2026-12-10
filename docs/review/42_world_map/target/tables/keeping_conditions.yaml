@@ -1,0 +1,17 @@
+table: keeping_conditions
+owner: goods
+what: "One condition a portion of goods can lie under, and what it does to keeping: the risks it removes, eases or adds, or a factor or fixed share of its own. The one keeping rule (R24) is: a good's base rate from its keep_days, raised by every risk it meets that its conditions leave, times the conditions' own factors."
+row:
+  condition: {type: text, required: true, what: "in hand; in the open dry; in the open wet; buried; the warm season; frost; in a cellar; in a granary; in bins; in a smoke loft; on the damp floor; on an upper floor; in a sack; in a basket; in a chest; in brine in a tub; in a barrel; hung on a rack waiting; a failed night on the rack; hung done; alive in a trap in water"}
+  holds_when: {type: text, required: true, what: "how it is known to hold: a fact of the place (wet, frozen, the season), a fact of the holder (kind, hidden), or the answer of the placer registered for that kind of holder"}
+  removes:   {type: "list of risks", required: false, what: "risks it takes away (damp, warm, frost, flies, rain, in hand)"}
+  eases:     {type: "list of risks", required: false, what: "risks it halves"}
+  adds:      {type: "list of risks", required: false}
+  factor:    {type: "number, or by class of goods", required: false, what: "a factor on the hazard for goods of a class (buried grain, frozen meat)"}
+  fixed:     {type: number, required: false, unit: "share a night", what: "a rate in place of the item's own (a lot waiting in the smoke: 0.03; alive in the water: 0)"}
+  risk_factors: {type: "{risk: factor}", required: false, what: "goods' own rows only: what each risk multiplies the hazard by"}
+attached: {}
+contributors: [goods, structures, processing, fishing]
+contributors_note: "Goods: in hand, open dry, open wet, buried, warm season, frost, and the vessels' rows (sack, basket, chest, tub, barrel: what they hold is goods' keeping condition, though gear makes them). Structures: one row for each space (tables/spaces). Processing: waiting on a rack, a failed night, hung done, salted in brine. Fishing: alive in a trap in water."
+replaces: [decay, keeping_classes, store_spaces, store_containers]
+order: "none: conditions multiply; a condition named by a placer that no row declares fails at load"

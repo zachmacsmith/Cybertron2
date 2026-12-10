@@ -1,0 +1,109 @@
+feature: households
+role: feature
+realm: society
+what: "Households: who belongs and who heads, partners, the head's standing order for the children, and the household's side of every allocation the world needs: who eats what from where, who sleeps where, which store feeds and houses a herd, where goods that do not fit go."
+size: {lines: 640, note: "membership and headship from state.py and world.py (115), the verbs join, admit, leave, found, partner, part, order and the heir and head halves of name (130), joins and partners matched (40), succession from life.py (35), children's work (25), the meal's allocation from night.py (even shares, the order of stores, carers' hands: 110), beds from night.py (60), standing links (40, new code replacing three scans), partner writes from owners/people.py (25), sign and prompt rows (60)"}
+records:
+  household_office:
+    on: institution
+    when: "kind is household"
+    fields:
+      admit_by:       {level: state, type: "head | members", what: "who may take someone in; set at seeding or founding"}
+      heir:           {level: state, type: "a member, or none", what: "named by the head to head the household after them"}
+      naming:         {level: state, type: "{until: day, named: {member: choice}} or none", unit: day, what: "open after a head dies with no heir: grown members name their choice until its day"}
+      children_order: {level: state, type: "{craft, at, place} or none", what: "the head's standing work for the household's children"}
+  person_ties:
+    on: person
+    when: "always"
+    fields:
+      widowed_of: {level: state, type: "a person, or none", what: "the late partner, kept until one partners again"}
+      relations:  {level: state, type: "{person: words}", what: "kin and other ties as words ('your mother'); seeded, added to at a birth"}
+scratch_day:
+  joins:   {what: "today's requests to be taken into a household"}
+  admits:  {what: "today's agreements to take someone in"}
+  partner: {what: "today's choices of a partner"}
+scratch_night:
+  beds:   {what: "tonight's allotment: who sleeps in which building, in a bed or on the floor, and who is out"}
+  shares: {what: "tonight's share of a full meal for each household whose food will not reach"}
+  meals:  {what: "what each was served from where and which rule shaped it, for the morning's meal line"}
+operations:
+  found:          {on: institution, changes: [household_office.admit_by], what: "a person sets up a household of their own and heads it, leaving their old one (whose headship passes to its eldest adult)"}
+  ask_to_join:    {on: institution, changes: [households.scratch_day.joins], what: "a person asks to be taken in; held for the day"}
+  agree_to_admit: {on: institution, changes: [households.scratch_day.admits], what: "one who may admit agrees for the day"}
+  settle_joins:   {on: institution, changes: [], what: "evening: an ask and an agreement at one place the same day make the person a member (the kernel moves the link member_of); each is told"}
+  leave:          {on: institution, changes: [], what: "a member leaves; a head who leaves is replaced by the eldest adult"}
+  name_heir:      {on: institution, changes: [household_office.heir], what: "the head names who heads the household after them (a face of the verb name)"}
+  name_head:      {on: institution, changes: [household_office.naming], what: "during a naming a grown member names their choice (a face of the verb name)"}
+  succeed:        {on: institution, changes: [household_office.heir, household_office.naming], what: "on a head's death the heir takes over, else the eldest adult for now and a naming opens; a dead heir is cleared; the dead's membership ends"}
+  close_naming:   {on: institution, changes: [household_office.naming], what: "dawn: a naming past its day ends and the most named heads the household"}
+  order_children: {on: institution, changes: [household_office.children_order], what: "the head sets or ends the children's daily work"}
+  choose_partner: {on: person, changes: [households.scratch_day.partner], what: "a grown person chooses another here; held for the day"}
+  settle_partners: {on: person, changes: [person_ties.widowed_of], what: "evening: two who chose each other at one place become partners (the kernel sets the link partner)"}
+  part:           {on: person, changes: [], what: "one ends a partnership"}
+  widow:          {on: person, changes: [person_ties.widowed_of], what: "on a death the partner is free and keeps the late partner's name"}
+  add_kin:        {on: person, changes: [person_ties.relations], what: "on a birth the child and its kin gain their words for each other"}
+  allot_beds:     {on: person, changes: [households.scratch_night.beds], what: "night: who sleeps where. Members in their household's dwelling at the place while beds last, then guests and those who chose a place among buildings they may enter, then the floor at home, a baby with its mother; hands each result to body.bed_down"}
+  serve_meal:     {on: person, changes: [households.scratch_night.shares, households.scratch_night.meals], what: "night: who eats what from where. For each person the holders in order (hands, the store of the house slept in, other stores they may draw on, for a minor its carers' hands), what goes first and what is skipped and each one's share (the book's plan), less what the book keeps back, an even share when a household's food will not reach, the order people are fed in; hands each plan to body.eat"}
+  arrange:        {on: institution, changes: [], what: "sets the standing links the world follows (R13), whenever a claim on a herd or building or a membership changes: a herd's housed_at (stalls in buildings its holders hold) and fed_from (their stores at the place), a store's overflows_to (the household's next store at the place)"}
+  seed:           {on: institution, changes: [household_office.admit_by, household_office.children_order, person_ties.relations, person_ties.widowed_of], what: "the households a world names, their members, heads (the eldest adult by default), partners and kin words"}
+queries:
+  household_of:   {of: person, gives: "the household a person belongs to, or none (the link member_of)", askers: [exchange, agreements, conflict, book, talk, memory, knowledge, acts, senses, prompt, reactions, play, world_build]}
+  members:        {of: institution, gives: "its living members (the link read backwards)", askers: [exchange, agreements, conflict, book, talk, memory, knowledge, senses, prompt, play, world_build]}
+  head:           {of: institution, gives: "its head, or none", askers: [exchange, agreements, book, talk, memory, acts, prompt, play]}
+  standing:       {of: institution, gives: "a naming under way, the heir, the children's order, who may admit", askers: [acts, prompt, play]}
+  acting_for:     {of: person, gives: "whom an act is done for: oneself, a person here, or a household by name; and whether one may act for it (a member, or one who owes it work)", askers: [acts, exchange, book]}
+  waiting:        {of: person, gives: "what waits on one's answer tonight: a partner asked, a join asked", askers: [prompt, talk]}
+  partner_of:     {of: person, gives: "one's partner, and one's late partner", askers: [acts, prompt, memory, knowledge]}
+  carers:         {of: person, gives: "who may feed a minor from their own hands: its parents and its household's grown members, where it is", askers: [prompt, memory]}
+  children_acts:  {of: institution, gives: "the acts a household's children do today by the head's order, each an ordinary act for the household", askers: [acts]}
+  eats_from:      {of: person, gives: "the holders a person draws on for a purpose at a place, in order (the answer registered for access.means)", askers: [book, agreements, exchange, acts, prompt, knowledge]}
+  sleeps_at:      {of: person, gives: "where a person would sleep tonight (the answer registered for access.shelter); after allot_beds, where they do", askers: [talk, conflict, reactions, prompt, senses]}
+  meal_told:      {of: person, gives: "last night's meal in words: what was eaten from where, which rule gave a share or kept goods back", askers: [prompt]}
+reads: [person.member_of, person.parents, person.partner, institution.head, claims.rights, claims.homes, claims.claims_on, claims.store_of, claims.holdings, book.meal_plan, book.meal_order, book.kept_back,
+        body.alive, body.stage, body.born, body.sex, body.hunger, building.beds, building.finished, building.door, herd.housed_at, herd.fed_from, holder.overflows_to, life.ration_factor]
+requires:
+  - {of: claims, need: "rights, homes, holdings, the store of a party at a place", why: "every allocation is read off what the household holds"}
+  - {of: book, need: "the meal's plan for a person (first, share, skip), the order of feeding, what is kept back", why: "R15: households decides the meal with the book's order and shares"}
+  - {of: access, need: "to register the answerers for means(person, purpose) and shelter(person)", why: "R1"}
+  - {of: body, need: "an operation eat(person, plan) that takes the holders in order, what goes first, what to skip and how much is wanted, and applies eating; an operation bed_down(person, where) from which the night's exposure follows", why: "R15: the allocation is society's, the effect is the body's"}
+  - {of: life, need: "the events born, died, came of age; the factor a person's stage and pregnancy put on a ration", why: "succession, widowhood, kin words; the size of a meal"}
+  - {of: herding, need: "operations that set a herd's housed_at and fed_from links", why: "R13"}
+  - {of: goods, need: "an operation that sets a holder's overflows_to link", why: "R13"}
+  - {of: kernel, need: "to set and end the links member_of, head, partner when asked", why: "P11: links are structure"}
+announces:
+  - {event: joined, on: institution, carries: "who, which household, the household left, who agreed"}
+  - {event: left_household, on: institution, carries: "who, which household"}
+  - {event: founded, on: institution, carries: "who, the household left"}
+  - {event: head_changed, on: institution, carries: "the new head, why (death, named, left, founded)"}
+  - {event: partnered, on: person, carries: "the two"}
+  - {event: parted, on: person, carries: "the two, who ended it"}
+reacts_to:
+  - {event: died, of: life, does: "succeed and widow; after claims.inherit, then the dead's membership ends"}
+  - {event: born, of: life, does: "add_kin; the child joins its mother's household (member_of, born_into)"}
+  - {event: claim_made, of: claims, does: "arrange, when the claim is on a herd or a building"}
+  - {event: claim_ended, of: claims, does: "arrange"}
+uses_forms: []
+answers_forms: []
+contributes:
+  verbs: [join, admit, leave_household, found, partner, part, order]
+  faces:
+    - {verb: name, on: "institution of kind household", what: "the head names the heir; a grown member names the next head during a naming"}
+  answerers:
+    - {question: "access.means(person, purpose)", how: "eating: hands, then the stores at the place one may draw on, the house slept in first, then what lies at their doors or hangs inside, a minor's carers' hands last. Materials and tools: hands, the party's store when acting for a party, then the same stores. Fodder and fuel: the same stores. The book narrows each by what it keeps back"}
+    - {question: "access.shelter(person)", how: "one's household's dwelling at the place, else the building one chose or was hosted in, else any building there one may enter with room"}
+  act_sources:
+    - {name: children, what: "after the plans, acts asks children_acts and runs each as an ordinary act for the household (R15)"}
+  rows: {signs: 8, frame_lines: 1, morning: 3, params: 2}
+  steps:
+    - {when: dawn, name: close_naming, what: "namings past their day end", after: [life.dawn]}
+    - {when: evening, name: settle, what: "joins and partners are matched", after: [talk.evening]}
+    - {when: night, name: beds, what: "who sleeps where; handed to the body", after: [roads.departures, conflict.fights]}
+    - {when: night, name: meal, what: "who eats what from where; handed to the body", after: [households.beds, fire.night, life.care]}
+  seed:
+    - {name: seed, what: "households, members, heads, partners, kin words", after: [body.seed]}
+    - {name: arrange, what: "the standing links of herds and stores", after: [claims.seed]}
+gaps:
+  - "The customs of a household (who admits) cannot be changed by any act."
+  - "A partnership has no effect on membership: partners may sit in two households."
+open:
+  - "R15 gives the overflow link to book. Here it is households' (operation arrange), because where goods that do not fit go is read off what the household holds and no rule of the book is involved; the book only moves goods on arrival by a keep rule. Said in the report."

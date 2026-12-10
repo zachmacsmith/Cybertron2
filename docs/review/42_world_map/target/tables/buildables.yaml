@@ -1,0 +1,29 @@
+table: buildables
+owner: structures
+what: "Anything one can build: a building of a kind of room in a stuff, a camp, a room added, a monument, a fence or wall, a weir part, field works, a bridge, a grave. One row type; each becomes a way of using the build verb at load."
+row:
+  label:     {type: text, required: true}
+  makes:     {type: "building | room | fixture", required: true, what: "a new building, a room on one, or a fixture of the row's kind"}
+  kind:      {type: text, required: true, what: "the building or fixture kind it makes, or the room kind"}
+  about:     {type: text, required: true}
+  cost:      {type: "{built_of: {materials, units}} or {materials, units}", required: true, what: "materials and units of work, by stuff where it can be built in several"}
+  floor:     {type: int, required: false, unit: spaces, what: "a room's floor; a camp's"}
+  ground:    {type: int, required: false, unit: "spaces of built ground", what: "what it takes of its parcel"}
+  site:      {type: text, required: false, what: "the cover, water or thing it must stand on or by"}
+  trade:     {type: "a trade", required: false}
+  basic:     {type: bool, required: true, what: "known to everyone from the start"}
+  hours:     {type: number, required: false, what: "real hours, for calibration"}
+  comes_with: {type: "{fitting: count}", required: false, what: "a camp's fire ring"}
+  places:    {type: int, required: false, what: "places for written lines"}
+  wears:     {type: "{chance, by}", required: false, what: "how it wears a night; absent for most fixtures today (a gap)"}
+  aliases:   {type: "list of words", required: false}
+attached:
+  land.barrier:        {required: false, what: "a fence, wall or gate: what it stops (area A)"}
+  fishing.weir_part:   {required: false, what: "a weir section or gap: what it does to the catch (area C)"}
+  farming.mends_ground: {required: false, what: "a ditch, drain or terrace: what it does to the soil (area B)"}
+  roads.crossing:      {required: false, what: "a bridge or ford (area A)"}
+  life.burial:         {required: false, what: "a grave or cairn: shallow or deep, what reaches the dead (area E)"}
+contributors: [structures, land, fishing, farming, roads, life]
+contributors_note: "Structures: small room, medium room, hall, camp, carved post, standing stone, cairn, and the chest is an item not a buildable. The others contribute the rows whose use is theirs, filling structures' columns and attaching their own record."
+replaces: [blueprints, fences, wild_weir_parts, landmarks]
+order: "none: keyed by label and alias; a clash fails at load"

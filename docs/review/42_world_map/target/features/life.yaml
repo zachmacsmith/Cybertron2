@@ -1,0 +1,92 @@
+feature: life
+role: feature
+realm: world
+what: "Coming into the world and leaving it: making a body, growing through the stages of life, conception, pregnancy and birth, the care of the young, who dies each night and of what, and the dead (remains: buried, burnt, eaten). Birth and death touch only the body (R16); everything else that follows them is another feature reacting to the events born and died."
+size: {lines: 620, note: "life.py less succession, inheritance, model seats, partnerships, children's work and the mind writes (about 330 stay), the body half of world.py's birth and death primitives (60), starvation's death from night.py (20), owners/dead.py (67), the dead's parts of things.py and the carcass night of night.py (about 90), names.py (14), life's signs (40)"}
+records:
+  vital:
+    "on": body
+    what: "life's own numbers on a living body"
+    fields:
+      frailty:   {level: bookkeeping, type: number, unit: "chance of dying a night once three nights short of food", what: "drawn once at making; only life's nightly risk reads it"}
+      sire:      {level: bookkeeping, type: "body id", what: "the father of the child carried, kept until the birth so that the event born can carry it"}
+      gap_until: {level: bookkeeping, type: int, unit: day, what: "cannot conceive before this day"}
+      care:      {level: state, type: "{day, units, by}", what: "last night's record of the care an infant or child had and from whom; the prompt and signs read it"}
+  cover:
+    "on": remains
+    what: "life's working record on remains"
+    fields:
+      grave_work: {level: state, type: "{done, by, since}", unit: "work units", what: "burying begun and not finished: the work keeps between days"}
+scratch_day:
+  tries:  {what: "who spent units trying for a child with whom today, from the try verb (the other is the verb's argument)"}
+  care:   {what: "units of care each child was given today and by which bodies, from the care act"}
+scratch_night:
+  born:   {what: "births tonight, so that a newborn meets only the birth's own risk"}
+  dead:   {what: "deaths tonight and their causes, for the night's summary"}
+operations:
+  make:          {"on": body, changes: [body.sex, body.born, body.stage, body.attack, body.defence, body.with_child, vital.frailty, vital.gap_until], what: "ask the kernel for a new body with its hands and give it what it is: sex, day of birth, the stage that follows, strength and frailty by keyed draws. Used by world_build for founders and by bear for a newborn"}
+  name:          {"on": body, changes: [], what: "ask the kernel to give a body its name: by default a given name of its sex not in use here (table given_names). A society feature may call it again on born to name by its own custom"}
+  grow:          {"on": body, changes: [body.stage], what: "each dawn a body's stage follows its days since birth; announces grew, and came_of_age when a child turns youth"}
+  try_for_child: {"on": body, changes: [], what: "the try verb's handler: units spent trying with a named other body at the same place"}
+  conceive:      {"on": body, changes: [body.with_child, vital.sire], what: "at night: a man and a woman who each tried with the other today, lay in the same place (slept_at) and both ate enough: a chance by the fewer units spent"}
+  lose_child:    {"on": body, changes: [body.with_child, vital.sire], what: "a pregnancy near its term lost on the road, by a draw"}
+  bear:          {"on": body, changes: [body.with_child, vital.gap_until, vital.sire], what: "a birth where the mother lies: make the infant at her place with born_of set, carried by her; risk to both by her shelter state, whether she ate and whether another grown body lay under the same roof. Announces born"}
+  carry:         {"on": body, changes: [], what: "ask the kernel to set or clear carried_by on an infant; by default its mother carries it. Roads moves a carried infant with its carrier"}
+  care:          {"on": body, changes: [vital.care], what: "the care act's handler and the night's record: units of care given a child by a body; announces cared (with the carer's gift and words, which are households' and memory's to use)"}
+  risk_night:    {"on": body, changes: [], what: "the one place a body's nightly risk of dying is decided: three nights short of food and on (by frailty, rising each night); an infant's by care, hunger, shelter and cold; a child's by minding; an adult's small risk raised by body.sick; an elder's rising with age. Calls die with the cause"}
+  die:           {"on": body, changes: [remains.died, remains.cause], what: "death: ask the kernel to change the body's kind to remains where it is (at, and within the building it lay in); its hands' goods become the remains' goods. Announces died. Also the answer to the form kill"}
+  leave_carcass: {"on": remains, changes: [remains.died, remains.cause], what: "a beast that died leaves remains of kind beast where it fell: meat by how it died, offal and hide made through goods. Called by game and herding"}
+  eat_flesh:     {"on": remains, changes: [remains.eaten], what: "the answer to the form reduce on remains: what came to the dead ate some (a beast's meat and offal through goods, a person's share)"}
+  bury:          {"on": remains, changes: [remains.laid, cover.grave_work], what: "work at burying: in a grave dug shallow or deep, under a cairn just raised, or by the road; the grave and cairn are fixtures asked of structures, and the remains are put in them"}
+  uncover:       {"on": remains, changes: [remains.laid], what: "a shallow grave broken open: what is left lies open again (life hears structures' event broken on a grave)"}
+  burn:          {"on": remains, changes: [remains.burnt], what: "burnt where it lay, on a fire of fuel enough"}
+queries:
+  stage_of:     {of: run, gives: "the stage for a number of days since birth at this world's lifespan, and the span of each stage in days", askers: [world_build, record, prompt, memory, knowledge]}
+  days_old:     {of: body, gives: "days since birth, or none in a world not dated in days", askers: [memory, knowledge, prompt, households, senses]}
+  status:       {of: body, gives: "whether children come in this world and the cost dial; whether this body gave birth lately and cannot conceive yet; whether a pregnancy shows; days until a child is grown; its age and the ages ahead in words", askers: [acts, prompt, senses]}
+  may_conceive: {of: body, gives: "whether this woman could conceive now, else why not", askers: [acts, prompt]}
+  infants_with: {of: body, gives: "the living infants this body carries, and their weight", askers: [roads, acts, households, prompt]}
+  care_needed:  {of: body, gives: "the care an infant or child needs tonight by the dial, and what it has had", askers: [households, prompt, play]}
+  flesh:        {of: remains, gives: "whether remains are fresh, some days dead or bones; what is left on them to eat; whether they smell", askers: [game, pests, acts, senses, webs]}
+  open_dead:    {of: place, gives: "remains lying open or in a shallow grave at a place, for what comes to them", askers: [game, senses]}
+  burial_work:  {of: remains, gives: "the work burying these remains still wants, and how", askers: [acts, prompt]}
+reads: [body.stage, body.born, body.sex, body.hunger, body.cold, body.sick, body.with_child, condition.missed, body.slept_at, body.born_of, body.carried_by, body.shelter_state, body.eaten_tonight, holder.goods, run.lifespan]
+requires:
+  - {of: kernel, need: "make a body with its hands; change a body's kind to remains; set the links born_of and carried_by; name a thing", why: "birth and death are changes of things (R10, R23)"}
+  - {of: body, need: "hunger, cold, sick, missed nights, shelter state and what was eaten tonight", why: "the nightly risks read the state body settled; life never recomputes the cold or the meal"}
+  - {of: goods, need: "make the goods of a carcass; a body's hands", why: "the dead hold what they carried"}
+  - {of: structures, need: "the buildables grave and cairn as fixtures; the event broken on a grave", why: "burial is building a small thing and putting remains in it (R4)"}
+  - {of: fire, need: "a fire of fuel enough at the spot", why: "burning the dead"}
+announces:
+  - {event: born, "on": body, carries: "the child, the mother, the sire, the place, the building lain in, whether helped"}
+  - {event: died, "on": remains, carries: "who, the cause, the killer if any, the place, the building lain in, the stage it had"}
+  - {event: grew, "on": body, carries: "who, the old stage, the new"}
+  - {event: came_of_age, "on": body, carries: "who"}
+  - {event: conceived, "on": body, carries: "the mother, the sire"}
+  - {event: cared, "on": body, carries: "the child, the carer, units, the food and the words the carer offered"}
+  - {event: buried, "on": remains, carries: "whose, by whom, how"}
+reacts_to:
+  - {event: broken, of: structures, does: "a grave broken open: uncover the remains in it"}
+uses_forms: []
+answers_forms:
+  - {form: kill, "on": body, how: "life.die with the caller's cause: a fight, a drowning at a ford, a beast. The caller never writes the body"}
+  - {form: reduce, "on": remains, how: "life.eat_flesh"}
+contributes:
+  verbs: [try]
+  faces:
+    - {verb: work, "on": "body of stage infant or child", what: "care: mind and feed a child"}
+    - {verb: work, "on": "remains", what: "bury, raise a cairn over, burn"}
+    - {verb: take, "on": "remains", what: "take what the dead carried; butcher a carcass (the taking methods are game's and herding's)"}
+  rows: {life_stages: 5, given_names: 90, signs: 14, frame_lines: 1, morning: 2, marks: 0, params: 22, buildables: 2}
+  steps:
+    - {when: dawn, name: grow, what: "stages follow age; coming of age", after: []}
+    - {when: night, name: conceive, what: "conceptions", after: [body.settle_night]}
+    - {when: night, name: births, what: "pregnancies lost and births", after: [life.conceive]}
+    - {when: night, name: risk_night, what: "who dies tonight, and of what", after: [life.births, pests.night]}
+  seed:
+    - {name: bodies, what: "the founders' bodies from the world file", after: [land.places]}
+gaps:
+  - "Remains never end: there is no rule that removes bones."
+  - "Carers are not a physical fact: an infant's carrier defaults to its mother, and who else may carry it is not modelled."
+open:
+  - "A newborn's name by its line's custom (a forebear's name first) needs the family line, which is society's. Written here as: life gives a plain given name; households renames on born. If the first name should already be the line's, the name has to be an argument of a society step, and birth is then not wholly life's."

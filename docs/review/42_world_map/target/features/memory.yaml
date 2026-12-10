@@ -1,0 +1,132 @@
+feature: memory
+role: feature
+realm: mind
+what: "The one author of every mind (P5): what a person remembers, has noted, believes, knows of the world and intends. It writes a mind from what reached the person (signs), from what happened to them (events) and from their own reply; no world or society feature writes a mind."
+size: {lines: 900, note: "memory.py (259), minds.py (56), from perceive.py the store, its seeding, the day's digest, append-mode memories, beliefs, places, kin and notes (about 330), the mind half of world.py's birth (30), roads' landmark, found and on-the-way writes (60), things' known-things writes (50), herding's beasts known (25), layout's ways (20), the land remembered from verbs and the wild (30), life's childhood lines (25), the house as last seen from night.py (25)"}
+records:
+  recall:
+    "on": mind
+    what: "what the person remembers of their days"
+    fields:
+      memory:    {level: state, type: "{text, span, day, budget, written}", what: "the one rewritten memory"}
+      days:      {level: state, type: "list of {day, did, said, heard, saw, glimpse}", what: "the digest of each day of the current stretch, put before the person when the memory is rewritten"}
+      own:       {level: state, type: "list of {span, day, text}", what: "memories in appending mode"}
+      lasting:   {level: state, type: "list of text", what: "the engine's own list of marked events, appending mode; childhood lines join it at coming of age"}
+      seeded:    {level: state, type: "list of text", what: "memories given by the world file"}
+      childhood: {level: state, type: "list of text, last 12", what: "what a child was present for: who looked after it, going hungry, a death, a birth, a raid or a fire where it was"}
+      mode:      {level: state, type: "rewriting | appending", what: "how this mind remembers; set by set_mode when the cast seats a player, since a weak model appends. Memory never asks who plays whom"}
+  kept:
+    "on": mind
+    what: "lines kept for good"
+    fields:
+      lines:   {level: state, type: "list of {text, source, day, fixed, tag}", what: "goal lines (tag goal), customs, lore, a founder's lines, a carer's words"}
+      places:  {level: state, type: "{start, from}", what: "how many places for kept lines one has, counted from coming of age"}
+      asked:   {level: bookkeeping, type: "{shown, refused}", what: "what the last question showed and how many lines found no place"}
+  notebook:
+    "on": mind
+    what: "the person's own notes and intent"
+    fields:
+      notes:     {level: state, type: "{title: text}", what: "written, changed and dropped from the reply"}
+      pinned:    {level: state, type: "note title", what: "the note kept in view"}
+      plan_next: {level: state, type: "{day, actions, fallback}", what: "tomorrow's acts as planned at the hearth; the day reads it through the query plan"}
+      self_line: {level: state, type: text, what: "the sentence a founder is given about how they live ('You live by ...'); seeded, never rewritten by the engine"}
+  attention:
+    "on": mind
+    what: "what makes a sign matter to this person"
+    fields:
+      concerns:  {level: state, type: "list of tags", what: "seeded; tags that make an event matter"}
+      interests: {level: state, type: "list of tags", what: "seeded from the world file and from the tags of the crafts known then (gap: not updated by learning)"}
+  world_known:
+    "on": mind
+    what: "what this mind knows of the world: one key per kind of thing known, each registered in table mind_keys with its shape and what fills it"
+    fields:
+      beliefs:    {level: state, type: "{subject: {day, lines, ids}}", what: "what one last saw of a thing, a person or a place"}
+      kin:        {level: state, type: "{person: {rel, lives, household, alive, seen}}", what: "kin and other ties as this mind knows them, with the words for each"}
+      places:     {level: state, type: "{place: {name, days, ways, text, seen}}", what: "places known, how far, and the hidden ways out one has learnt"}
+      land:       {level: state, type: "{parcel and what: {day, state, how}}", what: "how bare or rich a piece of land was, as seen or found by working it"}
+      things:     {level: state, type: "{thing: {where, day, how}}", what: "things one knows of and where they lie: put there, seen, looked at closely, found on the road; one's household's beasts and where last seen"}
+      landmarks:  {level: state, type: "{landmark: {crossed, words}}", what: "landmarks crossed on the roads, and their words by how often"}
+      names:      {level: state, type: "{tag: name}", what: "names one has given to things"}
+      home_seen:  {level: state, type: "{day, building, stock, condition, door}", what: "one's house as one last saw it on leaving"}
+      on_the_way: {level: state, type: "{day, lines}", what: "what one noticed on the road, first what happened, then what was seen; shown as 'On the way'"}
+  reached:
+    "on": mind
+    what: "what has reached the person today"
+    fields:
+      today: {level: state, type: "{dawn, notice, attended, concerned, glimpse, felt, learned, heard}", what: "the signs senses delivered so far today; the prompt shows them"}
+      log:   {level: bookkeeping, type: "list of {day, ids}", what: "which events were shown on which day, so none is told twice"}
+scratch_day:
+  memory_done: {what: "who already rewrote their memory at the evening, so the night does not ask again"}
+scratch_night: {}
+operations:
+  begin:        {"on": mind, changes: [recall.seeded, recall.mode, kept.lines, attention.concerns, attention.interests, notebook.notes, notebook.pinned, notebook.self_line, world_known.kin, world_known.places], what: "make a mind: blank, or as the world file gives it (seeded memories, notes, concerns, kin, places known, the livelihood sentence). Called by world_build at seeding and by memory's own answer to born"}
+  set_mode:     {"on": mind, changes: [recall.mode], what: "the cast tells memory whether this mind's player rewrites or appends"}
+  receive:      {"on": mind, changes: [reached.today, reached.log], what: "senses hands over each sign that reached the person; memory records it for today"}
+  know_of:      {"on": mind, changes: [world_known.beliefs, world_known.kin, world_known.places, world_known.land, world_known.things, world_known.landmarks, world_known.names, world_known.on_the_way, world_known.home_seen], what: "the one rule by which a mind comes to know something of the world: a sign received, or an event the person took part in, is filed under the key its row in mind_keys names (see the table for each source)"}
+  close_day:    {"on": mind, changes: [recall.days, reached.today, world_known.on_the_way], what: "the day's digest: what one did, said, heard and saw becomes a day of the stretch; today is emptied"}
+  rewrite:      {"on": mind, changes: [recall.memory, recall.days], what: "at the end of a stretch the one memory is replaced by what the person wrote, cut back only when well over the budget; the stretch's days are cleared"}
+  append:       {"on": mind, changes: [recall.own, recall.lasting], what: "appending mode: a short new memory, and marked events onto the lasting list"}
+  keep_lines:   {"on": mind, changes: [kept.lines, kept.asked], what: "the reply's lines to forget (never fixed ones) and to keep, into empty places; what found no place is counted"}
+  seed_line:    {"on": mind, changes: [kept.lines], what: "a line kept for good given from outside: a goal, a custom, lore, a founder's line. Called by world_build, by knowledge for lore, and by memory's own reactions (a carer's words, a mother's goal)"}
+  note:         {"on": mind, changes: [notebook.notes, notebook.pinned], what: "write, change, drop or pin a note from the reply"}
+  plan_ahead:   {"on": mind, changes: [notebook.plan_next], what: "tomorrow's acts as planned at the hearth, from the reply"}
+  on_born:      {"on": mind, changes: [world_known.kin, world_known.places, kept.lines], what: "answer to life's born: begin the child's mind; give it its mother's known places and her goal lines (fixed); write kin both ways, the child's and each relative's, with the words households gives for each tie"}
+  on_came_of_age: {"on": mind, changes: [kept.places, recall.lasting], what: "answer to life's came_of_age: places are counted from the lines held plus one; the last childhood lines become lasting memories"}
+  childhood_night: {"on": mind, changes: [recall.childhood], what: "each night, for a child: lines from the events at its place today (cared, went_short, died, born, a raid, a fire, a fight, an alarm)"}
+queries:
+  budget:     {of: mind, gives: "the length a memory may be, in tokens and words, rising with age toward a ceiling", askers: [prompt, day]}
+  mode:       {of: mind, gives: "rewriting or appending", askers: [day, prompt, senses]}
+  request:    {of: mind, gives: "the end-of-stretch message: what happened, the memory as it stands, the instruction, the kept lines and their places", askers: [day, prompt]}
+  current:    {of: mind, gives: "the memory text and the stretch's days as they stand", askers: [prompt, record]}
+  kept_lines: {of: mind, gives: "the lines kept for good, which are goals, and how many places there are today", askers: [prompt, play, record]}
+  notes:      {of: mind, gives: "the notes, the pinned note, and the sentence about how one lives", askers: [prompt]}
+  plan:       {of: mind, gives: "the acts planned for today at last night's hearth, and the fallback", askers: [day, acts, prompt]}
+  key:        {of: mind, gives: "one registered key of a mind (beliefs, kin, places, land, things, landmarks, names, home_seen, on_the_way), or one entry of it", askers: [prompt, senses, acts, play, knowledge]}
+  known_thing: {of: mind, gives: "the things one knows of at a place, and finding one by name, tag or place", askers: [acts, prompt]}
+  attends:    {of: mind, gives: "the concerns and interests that make a sign matter to this person", askers: [senses]}
+  reached_today: {of: mind, gives: "what has reached the person today and what was already shown", askers: [prompt, senses]}
+reads: [body.stage, body.born, life.days_old, life.stage_of, run.lifespan, body.at, body.slept_at, households.kin_word, households.home_of, structures.as_seen, goods.contents_seen]
+requires:
+  - {of: life, need: "the events born, came_of_age, died, cared; days_old and the stage spans", why: "a newborn's mind, coming of age, the budget by age"}
+  - {of: body, need: "the event went_short", why: "a child's line 'you went hungry to bed'"}
+  - {of: roads, need: "the events crossed (a landmark), found (a thing on the road), set_off and arrived; the signs noticed on the way with an order (happened before seen)", why: "landmarks, things found, 'On the way', the house as last seen on leaving"}
+  - {of: households, need: "kin_word(person, other): the words for a tie from the family tree; home_of(person); the event partnered", why: "kin as a mind knows them is written from the tree, which is society's"}
+  - {of: goods, need: "the event goods_moved with who put what where; the look of a store as seen", why: "things known of and where they lie"}
+  - {of: structures, need: "a building as seen from outside (soundness, door)", why: "the house as last seen"}
+  - {of: herding, need: "signs of a herd seen or worked with, and of a pasture found empty", why: "one's household's beasts and where last seen"}
+  - {of: land, need: "the event way_found; signs that carry a land reading (how bare a parcel is)", why: "hidden ways; the land remembered"}
+  - {of: talk, need: "the events said, told and witnessed (who was at a meeting when something was agreed)", why: "what one heard; witnessing is a mind's knowledge, not a field of the agreement"}
+announces: []
+reacts_to:
+  - {event: born, of: life, does: "on_born: the child's mind, its mother's places and goal, kin both ways"}
+  - {event: came_of_age, of: life, does: "on_came_of_age"}
+  - {event: died, of: life, does: "nothing at once: a mind learns of a death from the sign, then know_of marks the kin entry as dead. The dead person's mind is ended with the person"}
+  - {event: cared, of: life, does: "the child's kept line from each carer's words, while it has room, the carer who gave most food first (the order asked of households); the childhood line 'X looked after you'"}
+  - {event: went_short, of: body, does: "a child's childhood line"}
+  - {event: crossed, of: roads, does: "know_of: world_known.landmarks, count and words"}
+  - {event: found, of: roads, does: "know_of: world_known.things"}
+  - {event: set_off, of: roads, does: "know_of: world_known.home_seen, from structures' and goods' view of one's house as it then is"}
+  - {event: goods_moved, of: goods, does: "know_of: world_known.things for the one who put or took"}
+  - {event: named, of: kernel, does: "know_of: world_known.names for the one who gave the name"}
+  - {event: way_found, of: land, does: "know_of: world_known.places (ways)"}
+  - {event: worked, of: acts, does: "know_of: world_known.land for the one who worked the parcel, from what the act gave"}
+  - {event: witnessed, of: talk, does: "know_of: world_known.beliefs about the agreement or meeting for each one present"}
+  - {event: seated, of: play, does: "set_mode"}
+uses_forms: []
+answers_forms: []
+contributes:
+  verbs: []
+  faces: []
+  rows: {mind_keys: 12, frame_lines: 2, morning: 6, reply_format: 4, params: 14, signs: 0}
+  steps:
+    - {when: evening, name: close_day, what: "the day's digest", after: [senses.evening]}
+    - {when: evening_or_night, name: ask_rewrite, what: "the memory request at the end of a stretch (the model call is the caller's)", after: [memory.close_day]}
+    - {when: night, name: childhood_night, what: "children's lines", after: [life.risk_night]}
+  seed:
+    - {name: minds, what: "each founder's mind from the world file", after: [life.bodies, households.seed]}
+callers_note: "Memory requires no caller (P2). senses calls memory.receive with each sign that reached a person; acts announces worked (who, what craft, where, what it gave) and looked; day and prompt ask memory's queries and make the model calls. Memory reacts to events, it does not call them."
+gaps:
+  - "Interests do not follow what is learnt after seeding (see types/mind.yaml)."
+  - "A mind does not forget what it knows of the world: beliefs, things and land carry a day but nothing fades them."
+open:
+  - "The prompt's snapshot of what the morning message last showed (view, view_next) sits in the mind today. It is the prompt's bookkeeping, not something the person knows, so it is not a key of the mind here: it would be the prompt's own record on the person's seat in the cast. That is area H's to place."

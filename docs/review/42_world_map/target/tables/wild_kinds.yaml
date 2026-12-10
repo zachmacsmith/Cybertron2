@@ -1,0 +1,31 @@
+table: wild_kinds
+owner: game
+what: "one row per kind of wild animal: its biology for the food web, its traits, what it is like to hunt and what it gives, the body it gets through gaps with, how it behaves near people, and its leader and legend if it has them"
+row:
+  name:      {type: text, required: true}
+  class:     {type: "one of game, fowl, fish, predators, vermin, scavengers", required: true, what: "the group a world may leave out by name"}
+  numbers:   {type: "one of food web, shoals", required: true, what: "who grows its stock: game's food web, or an owner that moves its own (fishing's running fish); the food web can still eat it through form reduce"}
+  mass:      {type: number, unit: kg, required: true}
+  diet_class: {type: "one of grazer, seed eater, omnivore, meat eater", required: true, what: "sets how much it must eat for its weight"}
+  births:    {type: number, unit: "young a head a year", required: true, what: "with deaths a year, breeding seasons, litters"}
+  habitat:   {type: "weight by land feature", required: true, what: "wood, scrub, open, grass, heath, wet, water, rock, old wood, farmland"}
+  diet:      {type: "weight by food or by kind", required: true, what: "rows of tables/wild_foods and other rows of this table"}
+  movement:  {type: record, required: false, what: "share that moves a season, home range, territory ceiling, migrant seasons and arrival, hibernation, group range in km2"}
+  shuns_people: {type: number, required: false, what: "how far it keeps from people, how shy, how easily taken"}
+  traits:    {type: record, required: false, what: "size, runs, social, home, water, mover, swims, flies; taking methods match on these and never name a kind"}
+  taken:     {type: record, required: false, what: "family words (deer, small game), how hard to detect, how it flees, its danger, the goods a head gives, its litter, one calibration by method at most"}
+  body:      {type: record, required: false, what: "the smallest gap it gets through and whether it climbs"}
+  near_people: {type: record, required: false, what: "whole-counted kinds only: the targets it comes for and when (crops, herds, stores, hens, the dead, food at a door), its drive, how a scare answers it, how fences and watching act on it, flock or not"}
+  when:      {type: "list of layers", required: false, what: "changes to its drive, boldness, danger, flight and targets while a named condition holds (a frost run, the rut, hunger, a wounded beast, heavy mast); each condition is a registered predicate, not code here"}
+  cycle:     {type: record, required: false, what: "a cycling kind's phases and what each does to breeding and death"}
+  leader:    {type: record, required: false, what: "a named leader a band may have and what it changes"}
+  legend:    {type: record, required: false, what: "a named great beast: its odds at world build and its multipliers"}
+  words:     {type: record, required: false, what: "plural, the words for its condition (fat, fair, lean, starving), wariness and hunger"}
+attached:
+  run:        {by: fishing, what: "a running kind's direction, windows, weather cue, nightly and yearly share, spawning water and return"}
+  in_stores:  {by: pests, what: "which store exposure it takes by, what a dog, a cat and an owl stop, how it follows the harvest"}
+contributors: [game, fishing, pests]
+replaces: [wild_kinds, wild_near_people, "wild_gear_words (the words for a beast's condition)", "the 18 animal rows of the shared resources table"]
+order: "by name; a row's diet may name only rows and foods that are loaded, checked at load; a world leaves kinds out by name or class through the registry, not by a switch read inside the rules"
+open:
+  - "Kept beasts are herding's rows (R13) and wild kinds are here; nothing joins a wild boar to a pig. One table of animal kinds with a `kept` column was considered and rejected for this round: the two share almost no columns."

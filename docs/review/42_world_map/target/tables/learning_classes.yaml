@@ -1,0 +1,15 @@
+table: learning_classes
+owner: knowledge
+what: "The classes of craft by how they are learnt: the odds of an untaught try at each level, the extra materials it wastes, the score each level takes, and the range of skill."
+row:
+  class:   {type: "simple | practised | skilled | hunt", required: true}
+  chance:  {type: "{aware, rough, capable, known}", required: true, unit: "chance a try succeeds"}
+  inputs:  {type: "{aware, rough, capable, known}", required: true, unit: "multiplier on materials"}
+  mark:    {type: "{rough, capable}", required: true, unit: "score to the next level"}
+  range:   {type: "{low, high}", required: true, unit: "skill multiplier"}
+  curve:   {type: "{share, fast, slow}", required: true, what: "the two-part rise of skill with practice"}
+  alone:   {type: "{to known, beyond half}", required: false, what: "how far practice goes without a teacher"}
+attached: []
+contributors: [knowledge]
+replaces: ["learning.py CLASSES", "data.py SKILL (basic, trade and hard curves)", "learning.py CLASS_OF becomes the column craft_learning.class on each craft's row"]
+order: "none"

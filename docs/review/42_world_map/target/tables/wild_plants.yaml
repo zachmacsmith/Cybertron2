@@ -1,0 +1,19 @@
+table: wild_plants
+owner: foraging
+what: "one row per wild food plant: its layer, the good it gives, its seasons, how it comes back and rots, where it grows, what swings its year, how easy it is to gather, whether it poisons, and the words for it"
+row:
+  name:    {type: text, required: true}
+  grown_by: {type: "one of land's regrowth, woods", required: true, what: "acorns and beech mast are woods' stocks: woods contributes their rows and grows them"}
+  layer:   {type: "one of ground, shrub, canopy", required: true}
+  item:    {type: "an item", required: true}
+  seasons: {type: "share by season", required: true}
+  regrowth: {type: number, required: true, what: "with rot"}
+  grows_on: {type: "weight by cover and by ecosystem", required: true, what: "with what it needs (wet ground, the coast) and how fertility helps"}
+  swing:   {type: record, required: false, what: "a keyed draw, the mast, the fungus level, or the spring's warmth"}
+  ease:    {type: number, required: true}
+  poison:  {type: record, required: false}
+  words:   {type: "list of words", required: false, what: "with an expert's line for a heavy and a light year"}
+attached: {}
+contributors: [foraging, woods]
+replaces: [wild_plants, "the 10 plant rows of the shared resources table"]
+order: "by name; item must be a row of the items table, checked at load"

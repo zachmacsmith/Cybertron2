@@ -1,0 +1,25 @@
+type: water_body
+realm: world
+families: [grouping]
+what: "A lake, or one reach of a river or brook: the water parcels on it are one water. It holds the water's own state (level, flow, ice) and, once, the fish in it (R9)."
+links:
+  - {name: flows_to, to: water_body, what: "one-way: the reach or lake downstream. The move web for water, silt and fouling would run along it (a gap)"}
+  - {name: lies_in, to: place, what: "the places it lies in, each with a share of it; a tract's fish-eaters find its fish through this"}
+  - {name: fed_by, to: place, what: "its catchment: the places whose rain and thaw reach it"}
+fields:
+  name:   {level: structure, type: text, what: "what it is called"}
+  kind:   {level: structure, type: kind, what: "lake, river or brook"}
+  water_type: {level: fact, type: "a name (chalk stream, fen mere, upland beck and the like)", writers: [world_build], default: plain, what: "what sort of water it is; says how its fish and plants do"}
+  extent: {level: fact, type: number, unit: "km2 for a lake, km for a reach", writers: [world_build], default: 1, what: "how much water there is"}
+  level:  {level: fact, type: number, unit: "0 dry, 1 its usual level, 2 over its banks", writers: [waters.night], default: 1, what: "how high the water stands, from the rain and thaw over its catchment and what comes from upstream"}
+  flow:   {level: fact, type: number, unit: "0 still, 1 its usual flow", writers: [waters.night], default: 1, what: "how hard it runs; a lake's is 0"}
+  spate:  {level: fact, type: bool, writers: [waters.night], default: false, what: "the river is in spate: too high and fast to ford or to work gear in"}
+  ice:    {level: fact, type: bool, writers: [waters.night], default: false, what: "it is frozen over (still water after a run of hard frosts)"}
+kinds:
+  lake:  {what: "still water; one stock of fish for the whole lake", registered_by: waters}
+  river: {what: "one reach of a river; one stock of resident fish a reach", registered_by: waters}
+  brook: {what: "a small stream", registered_by: waters}
+gaps:
+  - "Water carrying anything downstream (silt, fouling, a flood wave from one reach to the next day by day): the move web along flows_to. Level today would be worked out reach by reach from its own catchment only."
+  - "A lake's level changing the ground around it (flooding a meadow)."
+open: []

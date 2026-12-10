@@ -1,0 +1,18 @@
+type: agreement
+realm: society
+families: [record]
+what: "What two parties agreed when an offer was taken: its legs, paid at once or left owing and settled day by day."
+links:
+  - {name: parties, to: person, what: "the two parties, each a person or an institution"}
+  - {name: struck_by, to: person, what: "the two persons who struck it; differs from the parties when one acted for a household"}
+  - {name: at, to: place, what: "where it was struck: a place or a stretch; none for a debt the world began with"}
+fields:
+  made: {level: structure, type: day, unit: day, what: "the day it was struck (before the first day for a debt the world began with); orders the crediting of gifts, oldest first"}
+kinds:
+  done_at_once: {what: "every leg paid when struck; kept as a record", registered_by: agreements}
+  standing:     {what: "has a promise, instalments or work still owing", registered_by: agreements}
+  seeded_debt:  {what: "a debt in arrears the world begins with; its day is before the first day", registered_by: agreements}
+gaps:
+  - "An agreement cannot fail: a leg never paid stays in arrears and the agreement stays open for ever. A breach, and what follows it, would be agreements' (a nightly step over legs past their day)."
+  - "A work leg's last day and what the work is for are terms that are shown and never enforced."
+open: []

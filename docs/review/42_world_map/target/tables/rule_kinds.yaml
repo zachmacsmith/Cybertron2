@@ -1,0 +1,23 @@
+table: rule_kinds
+owner: book
+what: "The kinds of standing rule a book may hold, and for each: the fields it must and may carry, the moment of the day it is read at, and the handler that applies it."
+row:
+  kind:    {type: text, required: true, what: "set | keep | first | share | do"}
+  needs:   {type: "list of field names of the record rule", required: true, what: "fields a rule of this kind must give"}
+  may:     {type: "list of field names", required: true, what: "fields it may give; any other field is refused, naming the field and its form"}
+  moment:  {type: "list of: reading | arrival | drawing | meal | spare time", required: true, what: "when the rule is read: when another rule names its set; when goods come into a store; when goods are drawn; at the meal; after the plans"}
+  handler: {type: "an operation or query of book", required: true, what: "the code that applies it at that moment; a new kind is a row and its handler, registered together (P9)"}
+  reading: {type: text, required: true, what: "the engine's reading of such a rule in words, shown beside the person's own sentence"}
+attached: {}
+contributors: [book]
+replaces: [rule_kinds]
+order: "the order kinds are listed to the person"
+rows:
+  set:   {needs: [name], may: [people, goods, places], moment: [reading], handler: "book.sets_of"}
+  keep:  {needs: [goods], may: [in, at_least, when, unless], moment: [arrival, drawing, meal], handler: "book.sort_arrival, book.kept_back"}
+  first: {needs: [goods], may: [when, unless], moment: [drawing, meal], handler: "book.meal_plan"}
+  share: {needs: [], may: [order, who, qty, goods, when, unless], moment: [meal], handler: "book.meal_plan, book.meal_order"}
+  do:    {needs: [act], may: [who, when, unless], moment: [spare time], handler: "book.next_spare_act"}
+notes:
+  - "drop is not a kind of rule: it is the operation book.drop_rule, written by a person as {rule: drop, n}."
+  - "Which acts a do rule may name is a column of the verb row (acts' table of verbs: 'costs units, so a rule may do it'), not a list kept here."

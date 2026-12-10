@@ -1,0 +1,35 @@
+feature: record
+role: harness
+what: "what people look at of a run, built from the journal and never authoritative: views of state, beliefs and calls; the nights and days of a run as rows; branching a run (rewind, fork, replicates, continue); the chronicle page; the files exported for publishing and for drawing"
+size: {lines: 560, note: "views of the journal 130 (views.py less layout and frames); branching 170 (branch.py less the write to a person); the chronicle 150, reading the journal; exports of turns, days, perception and memory as files 80 (from run.py and day.py's file writing); the order of phase keys 30"}
+records: {}
+operations:
+  rewind:        {"on": run, changes: [], what: "a new run whose journal holds the parent's record up to a phase; the parent is never changed"}
+  fork:          {"on": run, changes: [], what: "a rewind with settings for after the fork point: a script of operations (handed to play.run_script), a change of cast (handed to play.recast), a salt (handed to kernel.set_salt). record writes none of them itself"}
+  replicates:    {"on": run, changes: [], what: "several forks that differ only by their salt"}
+  continue_run:  {"on": run, changes: [], what: "a new run that plays on from a day's last checkpoint under the current code"}
+  build_chronicle: {"on": run, changes: [], what: "one self-contained page of a run from its journal: the cast, each day's talk, acts, night and memories"}
+  export:        {"on": run, changes: [], what: "write the run's turns, days, perception and memory as line files and the last state as one file, from the journal, for publishing and for tools outside the engine; the run itself writes only the journal"}
+queries:
+  state_at:      {of: run, gives: "the world at a committed phase, from its checkpoint", askers: [play, tools, c2viz]}
+  beliefs_at:    {of: person, gives: "what a person knew and believed at a phase", askers: [tools]}
+  context_of:    {of: run, gives: "exactly what the answerer of a request was given", askers: [play, tools]}
+  journal_rows:  {of: run, gives: "the journal's phases, events, changes, requests and calls as rows, with filters", askers: [tools, play]}
+  nights:        {of: run, gives: "each night of a run as one row assembled from the features' night scratch at that night's checkpoint (who ate, slept where, deaths, weather, fights); what the state's log of nights used to hold", askers: [tools, c2viz, play]}
+  acts_done:     {of: run, gives: "every `acted` event of a run as rows; what the state's action record used to hold", askers: [tools, c2viz]}
+  branches:      {of: run, gives: "a run's lineage and the runs branched from it", askers: [tools]}
+  phase_order:   {of: run, gives: "a phase key's place in the run (day, then the phase's place in day.phases)", askers: [play]}
+reads: [run.day, run.cast, day.phases, day.order, kernel.journal, kernel.schema]
+requires:
+  - {of: kernel, need: "the journal's tables, checkpoints and frozen tables; the generated schema", why: "every view is rebuilt from the record"}
+  - {of: day, need: "the phases in order", why: "ordering phase keys when cutting a record"}
+  - {of: play, need: "recast and run_script", why: "a fork's settings are play's and the kernel's to apply; record never writes the state"}
+contributes:
+  verbs: []
+  faces: []
+  rows: {params: 0}
+  steps: []
+  seed: []
+gaps: []
+open:
+  - "The layout of places (a seeded spring model) and one frame a day leave the engine for c2viz: a position the state does not hold is a presentation choice (the visuals rule). record keeps state_at, which is all a drawing needs."

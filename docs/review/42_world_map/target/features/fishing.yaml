@@ -1,0 +1,155 @@
+feature: fishing
+role: feature
+realm: world
+what: "the runs of fish along the rivers, the shallows at the water's edge, and people taking fish: by hand and with fishing crafts, with gear set in water, and with a weir's or a mill's gap"
+size: {lines: 1800, note: "rough, from moves/C.yaml: the runs 600, the night at the gear 450, taking by hand and the shallows 200, the gap and a weir's use 200, rows and sign rows 350"}
+
+records:
+  shoal:
+    on: stock
+    when: "the stock is fish of a running kind (eel, salmon, lamprey) on its way, at a water body"
+    fields:
+      bound_for: {level: state, type: "a water body, or the sea", what: "where this shoal is going: its spawning water upstream, or out"}
+      direction: {level: state, type: "one of up, down", what: "which way it runs"}
+      held:      {level: state, type: bool, what: "held below a shut weir or dam tonight, crowding the gap"}
+  run_year:
+    on: water_body
+    when: "the water body is a reach of a river that some kind runs"
+    fields:
+      spawned:  {level: state, type: "head by kind", unit: head, what: "spawners that reached this water, which make the return run"}
+      to_come:  {level: bookkeeping, type: "head by kind", what: "this year's run still to leave or arrive, and the night it is due"}
+      tally:    {level: bookkeeping, type: "head by kind", what: "what has passed here this year and passed last year, against which a night's run is called thin, fair, heavy or a glut"}
+  weir_use:
+    on: fixture
+    when: "the fixture is a fish weir"
+    fields:
+      gap: {level: state, type: "one of open, shut", what: "the weir's gap: shut it fishes and holds the run below; open it lets most by"}
+  mill_gap:
+    on: building
+    when: "the building has a water wheel on a river a run passes"
+    fields:
+      gap: {level: state, type: "one of open, shut", what: "the hatches: shut for a full head of water, open to let the fish by at half the grinding"}
+  water_gear:
+    on: fixture
+    when: "the fixture is gear set in water (wicker traps, a gill net, a set line)"
+    fields:
+      set_with: {level: state, type: record, what: "the setter's skill and familiarity at the moment of setting, as the set event carried them"}
+      iced:     {level: state, type: bool, what: "frozen in: it does not fish, and may be crushed at the thaw"}
+  shallows:
+    on: stock
+    when: "the stock is the shallows of a water or fen parcel (small fish, crayfish and eels at the edge)"
+    fields:
+      capacity: {level: state, type: number, what: "by the water's type and the parcel's size"}
+  weir_part:
+    on: row
+    of: "tables/buildables (structures')"
+    fields:
+      share: {level: state, type: number, what: "what a section takes of a run passing, by whether it is the first or an added one and by its material"}
+      holds: {level: state, type: number, unit: kg, what: "what a section's traps hold a night"}
+  run:
+    on: row
+    of: "tables/wild_kinds (game's)"
+    fields:
+      direction: {level: state, type: "one of up, down", what: "with its seasons' windows, its weather cue (rain after dry, a spate), the share that goes a night and a year, where it spawns and how the return grows"}
+
+scratch_day:
+  at_the_water: {what: "who fished, tended gear or emptied a weir at which water parcel today, for the catch carried home"}
+scratch_night:
+  taken_by: {what: "what each weir, each piece of gear and the race took of tonight's run, and what a weir had no room for"}
+
+operations:
+  seed_runs:       {on: water_body, changes: [run_year.spawned, run_year.to_come], what: "at world build each spawning water's first spawners; the history's runs still in flight are landed where they were bound"}
+  runs_cue:        {on: water_body, changes: [run_year.to_come, shoal.bound_for, shoal.direction], what: "in a kind's window, on its weather cue read from the water's flow and the catchment's rain, a share of the year's run sets off as a shoal (a silver-eel run is split from the resident eels)"}
+  runs_night:      {on: water_body, changes: [shoal.held, run_year.spawned, run_year.tally, fishing.scratch_night.taken_by],
+                    what: "at each reach tonight's shoals pass the gear standing there in order along the water: each weir takes its share by its sections and its gap, each trap and net its own, the mill race a little; the catch goes into each one's holder; the rest move on along flows_to (the kernel moves them, conserved), are held below a shut gap, spawn, or reach the sea"}
+  set_gear_night:  {on: fixture, changes: [water_gear.iced], what: "each piece of gear in water draws once a night against the resident fish and the shallows; ice stops it; a spate, a flood or the thaw may wreck it"}
+  weir_strain:     {on: fixture, changes: [], what: "a weir holding water back wears faster: high water, a shut gap and ice going out each add damage beyond structures' own wear"}
+  take_at_a_run:   {on: parcel, changes: [fishing.scratch_day.at_the_water], what: "fish taken by hand or with any water craft where a run passes or is held: the edge's share (the pinch) by the water's type"}
+  fish:            {on: parcel, changes: [fishing.scratch_day.at_the_water], what: "a fishing craft's work on the resident fish and the shallows of a water or fen parcel; not through ice"}
+  set_gap:         {on: fixture, changes: [weir_use.gap], what: "a weir's gap opened or shut: the work of putting the traps in or out"}
+  set_mill_gap:    {on: building, changes: [mill_gap.gap], what: "a water mill's hatches opened or shut"}
+  empty_weir:      {on: fixture, changes: [fishing.scratch_day.at_the_water], what: "a weir's catch taken out of its holder, one unit for all its traps (a face of tend)"}
+  note_set:        {on: fixture, changes: [water_gear.set_with], what: "when gear is set in water, keep the setter's skill and familiarity that the set event carries"}
+  shallows_night:  {on: stock, changes: [shallows.capacity], grows: "stock.amount of the shallows (owner's growth, R2)", what: "the shallows grow back toward their capacity by the season, not under ice, and a stripped margin refills from the body's fish"}
+  seed_shallows:   {on: parcel, changes: [shallows.capacity], what: "at world build every water and fen parcel gets its shallows, full"}
+
+queries:
+  run_here:      {of: parcel, gives: "whether a run passes or is held at this water today, which kinds and how many", askers: [acts, senses, play, game]}
+  run_band:      {of: water_body, gives: "tonight's run against this water's year: thin, fair, heavy, a glut", askers: [senses]}
+  run_windows:   {of: water_body, gives: "the kinds that run here and when in the year", askers: [prompt, world_build, play, knowledge]}
+  pinch:         {of: parcel, gives: "the share of a passing run the edge gives up here: full below a shut gap or at a ford", askers: [acts]}
+  can_fish:      {of: parcel, gives: "whether a fishing craft or a set method can be used at this water now (ice at the edges, a run passing), and why not", askers: [acts]}
+  gap_open:      {of: fixture, gives: "whether a weir's or a mill's gap is open, or that it has none", askers: [acts, senses, prompt, processing, structures, play]}
+  weir_share:    {of: fixture, gives: "what a weir takes of a run and what its traps hold, from its built sections, its level and its gap", askers: [senses, prompt]}
+  catch_carried: {of: body, gives: "that one worked at the water today and carries fresh fish home, for the household that sees it", askers: [senses]}
+  fishes:        {of: body, gives: "the readings fishing gives one, given the crafts known as handed in", askers: [senses]}
+
+reads:
+  - stock.amount
+  - stock.kind
+  - water_body.flows_to
+  - water_body.flow
+  - water_body.ice
+  - water_body.water_type
+  - water_body.length_km
+  - parcel.on_water
+  - parcel.downstream
+  - parcel.cover
+  - place.rain
+  - place.frozen
+  - fixture.level
+  - fixture.at
+  - structures.sections
+  - waters.catchment_rain
+  - waters.thawing
+  - waters.fish
+  - game.about
+
+requires:
+  - {of: water_body, need: "reaches of a river as water bodies linked by flows_to, each with its length, water type, flow, ice and catchment (requests/C.yaml)", why: "the runs travel the water; today the wild builds this graph itself from the land summary (R7, R9)"}
+  - {of: waters, need: "flow, spate, ice, thaw and the catchment's rain as stored facts and queries; the resident fish as one stock on the water body that answers form reduce", why: "cues, wrecks, taking; R9"}
+  - {of: kernel, need: "move a stock from one water body to the next; split and join stocks of one kind", why: "a shoal moving on (the one move web)"}
+  - {of: structures, need: "a weir is a fixture with built sections (material, footing), one level, and a holder for its catch; a mill is a building with a water wheel; building, wearing and mending are structures'", why: "R4"}
+  - {of: gear, need: "laying and tending set gear as fixtures with holders; announcing `set`; pieces that wear and can be torn (form damage)", why: "fishing only says what gear in water catches and when the water wrecks it"}
+  - {of: game, need: "the wild kinds' table (fishing adds its three rows and the run record), the taking methods' table and its take rule; head of eels about", why: "one take rule for land and water"}
+  - {of: goods, need: "make goods in a holder or in hands", why: "the catch"}
+  - {of: access, need: "may(body, fixture, 'work') before a gap is set or a weir emptied", why: "today the rule reads the weir's crew and the management right (R1, R12)"}
+  - {of: marks, need: "leave a mark of a registered kind at a parcel or water body", why: "what ran past in the night, a gap set, a catch taken"}
+
+announces:
+  - {event: caught, on: fixture, carries: "the kinds and head that went into a weir's or a set thing's holder tonight"}
+  - {event: fished, on: parcel, carries: "who, the craft, what was taken; knowledge raises practice from it"}
+  - {event: gap_set, on: fixture, carries: "who, open or shut"}
+reacts_to:
+  - {event: set, of: gear, does: "for gear set in water, note_set keeps the skill and familiarity the event carries"}
+  - {event: built, of: structures, does: "a new weir's gap starts shut, a new water wheel's hatches shut"}
+
+uses_forms:
+  - {form: reduce, on: stock, why: "resident fish (waters') taken by crafts and set gear"}
+  - {form: damage, on: fixture, why: "a weir strained by high water with its gap shut; set gear wrecked by spate, flood, fen water or the thaw"}
+answers_forms:
+  - {form: reduce, on: stock, how: "for a shoal or the shallows: heads come off (the food web's otters and herons, and game's hunters with a net, reach them this way)"}
+
+contributes:
+  verbs: []
+  faces:
+    - {verb: gather, on: "a water or fen parcel, with a fishing craft", what: "fishing by hand, line, net and spear; a run passing adds its fish to the same work"}
+    - {verb: set, on: "a fixture of kind weir, or a building with a mill gap", what: "open or shut the gap"}
+    - {verb: tend, on: "a fixture of kind weir", what: "empty the weir's traps"}
+  rows: {wild_kinds: 3, taking_methods: 3, yield_crafts: 6, stock_kinds: 4, signs: 90, marks: 3, lore: 15, params: 40, morning: 1}
+  mark_kinds: ["a run passed (payload: kind, band)", "a catch taken (payload: by which gear, kinds)", "a gap set (payload: open or shut)"]
+  steps:
+    - {when: night, name: shallows, what: "the shallows grow back", after: [waters.night]}
+    - {when: night, name: runs_cue, what: "runs set off", after: [waters.night, game.food_web]}
+    - {when: night, name: set_gear_night, what: "gear in water draws", after: [game.snares]}
+    - {when: night, name: runs_night, what: "the runs at the gear, then on", after: [fishing.runs_cue, fishing.set_gear_night]}
+    - {when: night, name: weir_strain, what: "the water's strain on weirs", after: [fishing.runs_night, structures.wear]}
+  seed:
+    - {name: shallows, what: "the shallows", after: [waters.bodies]}
+    - {name: runs, what: "the first spawners", after: [game.populations]}
+
+gaps:
+  - "what a weir or a shut gap holds back is fish only: water, silt and fouling are not carried downstream (waters' move web)"
+open:
+  - "The shallows are fish in water and refill from the water body's fish: they could as well be waters' stock. Kept here because R14 names them."
+  - "R4 gives a weir one level. Today each section wears and is mended separately and a section's share depends on its own level. Here the weir's share is its sections' shares times the one level."

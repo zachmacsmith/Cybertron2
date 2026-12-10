@@ -1,0 +1,15 @@
+table: spaces
+owner: structures
+what: "A place goods lie inside a building: a fitting that stores (granary, cellar, bins, smoke loft, woodshed, vault) or a floor. Says how much it holds and what it takes; the sort fills spaces and vessels in the declared order. How goods keep there is the matching row of tables/keeping_conditions."
+row:
+  space:   {type: text, required: true}
+  fitting: {type: "a row of tables/fittings, or none for a floor", required: false}
+  holds:   {type: number, required: true, unit: kg}
+  per:     {type: "one of it | footprint | floor", required: true, what: "what its holding scales with"}
+  suits:   {type: "list of items or classes of goods, or any", required: true}
+  words:   {type: text, required: true}
+attached:
+  pests.exposure: {required: false, what: "how open goods there are to rats and mice (area C); also attached to a vessel's item row"}
+contributors: [structures]
+replaces: [store_spaces]
+order: "each row says which it is filled `after`; vessels in a store (items with structures.stows) are filled before loose space, in their own declared order"

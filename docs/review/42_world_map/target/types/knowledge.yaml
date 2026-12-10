@@ -1,0 +1,11 @@
+type: knowledge
+realm: mind
+families: [store]
+what: "What one person can do and is used to: a record for each craft they know anything of (level, skill, the counts that move them), and how familiar they are with each kind of animal."
+links:
+  - {name: of, to: person, what: "whose knowledge this is"}
+fields:
+  of:   {level: structure, type: "person id", what: "the link of; made when knowledge hears born (or at seeding), ended with its person"}
+kinds: {}
+gaps: []
+open: []

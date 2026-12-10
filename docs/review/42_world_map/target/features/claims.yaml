@@ -1,0 +1,93 @@
+feature: claims
+role: feature
+realm: society
+what: "Every claim over a thing, the rights it carries, and the one answer to 'may this person do that with this thing'. All ownership in the engine is a claim made here (R12)."
+size: {lines: 520, note: "state.py's claims and rights (90), world.py's claim primitives and seeding (70), verbs.py's claim, plots, host, grant, revoke (130), life.py's inheritance (60), here.py's wrappers (40), things.py owns_set and the owner tests in herding, building, fishing (50), its sign and prompt rows (80)"}
+records:
+  claim_terms:
+    on: claim
+    when: "always"
+    fields:
+      rights: {level: state, type: "subset of the floor's five rights", what: "what the claim allows; starts from its grounds' row; a member reads only access and withdrawal of a household's claim, its head all of them (a rule of the query rights, not stored)"}
+      until:  {level: state, type: day, unit: day, what: "last day it stands, or none; a claim past its day is ended by the nightly step lapse"}
+  holding_custom:
+    on: institution
+    when: "kind is household"
+    fields:
+      grant_by:    {level: state, type: "members | head", what: "whether any member may let others into what the household holds, or only one with the right to exclude; set at seeding or founding"}
+      inheritance: {level: state, type: "eldest | partible | household", what: "how a dead member's own claims pass; set at seeding or founding"}
+  reach:
+    on: person
+    when: "always"
+    fields:
+      homes: {level: bookkeeping, type: "list of buildings", what: "the finished buildings one holds or one's household holds (not by leave), dwellings first; rebuilt when a claim on a building, a membership or a headship changes, never by scanning on ask"}
+scratch_day: {}
+scratch_night: {}
+operations:
+  claim:       {on: claim, changes: [claim_terms.rights], what: "a person claims a parcel, building or herd for themselves or a party they act for: a holding if nobody holds it, else a dispute with no rights"}
+  claim_part:  {on: claim, changes: [claim_terms.rights], what: "a claim of n plots of a field, pasture or meadow: land splits the unclaimed part off as its own parcel and the claim is on that; plots beyond the free ones are split off the largest holder's parcel and claimed as a dispute"}
+  host:        {on: claim, changes: [claim_terms.rights, claim_terms.until], what: "one who may let others in gives a person leave to sleep in a house tonight, with or without its food"}
+  grant:       {on: claim, changes: [claim_terms.rights, claim_terms.until], what: "leave to a person, a household or anyone to use a building, or it and its store, for some days or until revoked"}
+  revoke:      {on: claim, changes: [claim_terms.until], what: "the giver ends a leave; the claim is ended"}
+  end:         {on: claim, changes: [claim_terms.until], what: "a claim stops standing; the kernel ends the thing and the event claim_ended goes out"}
+  lapse:       {on: claim, changes: [claim_terms.until], what: "nightly: claims past their last day are ended"}
+  pass_part:   {on: claim, changes: [claim_terms.rights], what: "n plots of a party's field pass to another (a sale's land leg): land splits them off the giver's parcel, the giver's claim on the new parcel ends and the getter gains one on grounds bought"}
+  from_event:  {on: claim, changes: [claim_terms.rights], what: "a claim made because something happened (built, cleared, found, left, set, killed, hung, sown): the grounds' row says for whom and with which rights"}
+  follow:      {on: claim, changes: [claim_terms.rights], what: "when a claimed thing splits or changes kind (a herd split off, a beast become remains, a parcel split), the new thing gets the same claims"}
+  release_with: {on: claim, changes: [claim_terms.until], what: "when a claimed thing ends, or the work a working claim rests on ends (reaped, taken down, taken up), the claim ends"}
+  inherit:     {on: claim, changes: [claim_terms.rights, claim_terms.until], what: "on a death the dead's own claims pass by their household's custom (eldest, partible, or to the household), land in whole parcels with a last one held jointly; a household's claims end with its last member"}
+  seed:        {on: claim, changes: [claim_terms.rights, claim_terms.until, holding_custom.grant_by, holding_custom.inheritance], what: "the claims a world begins with: listed ones, a parcel's or herd's holder, each house to its household; and each household's customs"}
+  reindex:     {on: person, changes: [reach.homes], what: "after any claim on a building is made or ended, or a membership or headship changes, the homes of those touched are rebuilt"}
+queries:
+  rights:      {of: person, gives: "what a person may do with a thing: by their own claims, their household's (a member: access and withdrawal; the head: all), claims they hold jointly, and open grants; found by following the thing's claims, not by scanning", askers: [households, exchange, agreements, conflict, book, talk, memory, knowledge, acts, senses, prompt, reactions]}
+  claims_on:   {of: claim, gives: "the claims standing on a thing today, with party, grounds and rights", askers: [households, exchange, agreements, conflict, book, memory, knowledge, senses, prompt, world_build]}
+  holders:     {of: claim, gives: "the parties who hold a thing as their own (a holding claim with the right to exclude or to sell)", askers: [households, exchange, conflict, acts, senses, prompt, memory]}
+  holdings:    {of: person, gives: "what a party holds: its parcels (so its strips of each field), buildings, herds", askers: [households, exchange, agreements, book, prompt, world_build, play]}
+  may_let_in:  {of: person, gives: "whether a person may give leave into a building: the right to exclude, or a household whose custom lets any member", askers: [acts, talk, prompt]}
+  homes:       {of: person, gives: "the finished buildings that are one's own or one's household's, dwellings first (never by leave)", askers: [households, conflict, book, talk, exchange, memory, knowledge, senses, prompt, reactions, world_build, play]}
+  is_own:      {of: person, gives: "whether a thing (a heap, set gear, a lot, remains, a weir) is one's own or one's household's: any claim with withdrawal held by the person or their household", askers: [conflict, memory, knowledge, acts, senses, prompt]}
+  store_of:    {of: person, gives: "the holder at a place that acting for a party draws on or fills: a person's hands, or the store of a building there the party holds with withdrawal", askers: [households, exchange, agreements, book, acts]}
+  may_sell:    {of: person, gives: "whether a party holds n plots of a field and the person may part with them (alienation)", askers: [exchange, acts]}
+  heirs:       {of: person, gives: "who would take a person's claims by their household's custom, and how n plots divide among them", askers: [prompt]}
+reads: [person.member_of, institution.head, person.parents, institution.kind, claim.grounds, parcel.cover, parcel.size, building.finished, building.beds, body.alive, body.stage, body.born]
+requires:
+  - {of: access, need: "to register the answerer for may(person, thing, right), and the list of the five rights", why: "R1: every world rule that needs a permission asks the floor, and claims answers from query rights"}
+  - {of: land, need: "an operation that splits a parcel of field, pasture or meadow in two by plots (and joins two again), soil carried by area", why: "R3: a part of a field claimed, sold or inherited is its own parcel"}
+  - {of: kernel, need: "links read both ways (a thing's claims, a party's claims); the events made, split, changed kind and ended for any thing", why: "the index of rights is the kernel's links; claims follow and end with their things"}
+announces:
+  - {event: claim_made, on: claim, carries: "the party, the thing, the grounds, the rights, who gave it if anyone, and whether another party also claims the thing"}
+  - {event: claim_ended, on: claim, carries: "the party, the thing, why (revoked, lapsed, sold, inherited, the thing ended)"}
+reacts_to:
+  - {event: built, of: structures, does: "from_event: grounds built for the party acted for; for a weir, grounds crew for each who worked on it"}
+  - {event: cleared, of: land, does: "from_event: grounds cleared"}
+  - {event: found, of: herding, does: "from_event: grounds found for the finder's household, unless it already has a claim"}
+  - {event: left, of: goods, does: "from_event: grounds left for the one who put the goods down; a heap left at a door goes to the house's holders"}
+  - {event: set, of: gear, does: "from_event: grounds set for the setter's household, else the setter"}
+  - {event: killed, of: game, does: "from_event: grounds killed for the hunter, on the remains lying up"}
+  - {event: hung, of: processing, does: "from_event: grounds hung for the party acted for"}
+  - {event: sown, of: farming, does: "from_event: grounds sown, withdrawal over the standing crop"}
+  - {event: reaped, of: farming, does: "release_with: the sown claim ends"}
+  - {event: split, of: kernel, does: "follow"}
+  - {event: changed_kind, of: kernel, does: "follow (a beast of a claimed herd become remains keeps the herd's claimants)"}
+  - {event: ended, of: kernel, does: "release_with"}
+  - {event: died, of: life, does: "inherit; runs before households ends the dead's membership"}
+  - {event: joined, of: households, does: "reindex"}
+  - {event: head_changed, of: households, does: "reindex"}
+uses_forms: []
+answers_forms: []
+contributes:
+  verbs: [claim, host, grant, revoke]
+  faces: []
+  answerers:
+    - {question: "access.may(person, thing, right)", how: "query rights; a thing with no claim on it at all is anyone's (the floor's default), except a building, where a barred door needs the right of access"}
+  rows: {claim_grounds: 16, signs: 6, frame_lines: 1, morning: 2, params: 0}
+  steps:
+    - {when: night, name: lapse, what: "claims past their last day end", after: [households.beds]}
+  seed:
+    - {name: seed, what: "seeded claims, holders named on parcels and herds, each house to its household, each household's customs", after: [households.seed, structures.seed, herding.seed, land.parcels]}
+gaps:
+  - "Nothing settles a dispute."
+  - "Nothing joins two neighbouring strips again when one party comes to hold both; the operation is land's, the occasion would be claims'."
+  - "A household's two holding customs cannot be changed after seeding or founding."
+open:
+  - "Grounds left: today a heap in the open is 'nobody's' when taken from, though its leaver sees it listed as theirs. As a claim, taking from another's heap would become a theft that conflict records. The target keeps today's rule by giving the grounds left no right to exclude and having conflict ignore it; Zach may want it otherwise."

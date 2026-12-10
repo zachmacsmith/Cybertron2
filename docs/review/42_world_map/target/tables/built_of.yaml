@@ -1,0 +1,17 @@
+table: built_of
+owner: structures
+what: "What a building can be built of (wattle, timber, stone, camp stuff): how it wears and breaks, what it can carry (storeys, room kinds), what mends it."
+row:
+  stuff:   {type: text, required: true}
+  wear:    {type: "{minor, serious}", required: true, unit: "chance a night", what: "structures' night"}
+  storeys: {type: int, required: true}
+  rooms:   {type: "list of room kinds", required: true}
+  mend:    {type: "{item, per_spaces}", required: true}
+  stronger: {type: "a row, or none", required: false, what: "what it can be rebuilt in"}
+  words:   {type: "{level: text}", required: true, what: "the six words of soundness for it"}
+attached:
+  fire.burns:        {required: true, what: "how readily it catches, spreads and what a fire costs it"}
+  conflict.break_in: {required: false, what: "how hard it is to break into (area F)"}
+contributors: [structures]
+replaces: []
+order: "weakest to strongest, by `stronger`"

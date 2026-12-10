@@ -1,0 +1,42 @@
+feature: waters
+role: feature
+realm: world
+what: "Water itself: each lake and reach of river as one water, its level, flow, spate and ice written each night from the weather over its catchment, and the resident fish in it held once (R9)."
+size: {lines: 330, note: "making bodies and their links (70), the night's level, flow and spate (110, from the wild's river code), ice (40, from the wild's frozen water), resident fish as one stock (40), queries and signs (70)"}
+records:
+  reach: {on: water_body, fields: {
+            store: {level: bookkeeping, type: number, unit: mm, what: "water held in the catchment's ground, which the level follows; the running sum the night keeps"}}}
+scratch_day: {}
+scratch_night: {}
+operations:
+  seed:  {on: water_body, changes: [stock.amount, reach.store], what: "at the world's making: each body is made with its links (downstream, the places it lies in, its catchment), every water parcel is put on a body (a lone water parcel gets a body of its own), and each body gets one stock of resident fish sized by its extent"}
+  night: {on: water_body, changes: [water_body.level, water_body.flow, water_body.spate, water_body.ice, reach.store], what: "each night, after the weather's: level and flow from the rain and thaw over the catchment (and the wetness of its ground), spate when the level passes its mark, ice on still water after a run of hard frosts and off again in a thaw"}
+queries:
+  body_of:  {of: parcel, gives: "the water body a parcel is on, or the nearest one its watercourse belongs to", askers: [fishing, game, structures, roads, senses, record]}
+  crossable: {of: water_body, gives: "whether a ford on it can be crossed today (not in spate, level under its mark), and whether its ice bears", askers: [roads, herding, game]}
+  workable: {of: water_body, gives: "whether gear can be set and worked in it today (not in spate, not iced)", askers: [fishing, acts]}
+  upstream_order: {of: water_body, gives: "the order of parcels and of reaches going downstream, so what meets a run first is known", askers: [fishing]}
+reads: [water_body.kind, water_body.extent, water_body.water_type, water_body.fed_by, water_body.flows_to, water_body.lies_in, parcel.on_water, parcel.leads_to, parcel.watercourse, parcel.wetness,
+        place.rain, place.snowfall, place.snow_lying, place.temperature, place.frost_nights, place.frozen, stock.amount, stock.capacity]
+requires:
+  - {of: land, need: "making a stock at a water body, the regrowth rule for resident fish, and stocks_at answering a water parcel with its body's stock", why: "the fish is one stock held once; land grows it as it grows grass"}
+  - {of: kernel, need: "links from a water parcel to its body and from a body downstream", why: "today the body is found by scanning lists"}
+announces:
+  - {event: spate, on: water_body, carries: "the body, rising or falling"}
+  - {event: froze, on: water_body, carries: "the body, frozen or thawed"}
+reacts_to: []
+uses_forms: []
+answers_forms: []
+contributes:
+  verbs: []
+  faces: []
+  rows: {stock_kinds: 1, signs: 12, lore: 4, params: 10}
+  steps:
+    - {when: night, name: night, what: "level, flow, spate and ice", after: [weather.night]}
+  seed:
+    - {name: bodies, what: "water bodies, their links and their fish", after: [land.parcels]}
+gaps:
+  - "Water carried downstream day by day, with silt and fouling (the move web along flows_to)."
+  - "Flood: water over its banks changing the ground beside it or harming what stands there."
+  - "Fish moving between reaches by themselves; runs are fishing's and move on its own rule."
+open: []

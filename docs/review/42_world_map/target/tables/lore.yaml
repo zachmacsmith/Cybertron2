@@ -1,0 +1,12 @@
+table: lore
+owner: knowledge
+what: "Handed-down knowledge as rows: a line a founder may be given at world build and keeps for good. Each row is contributed by the feature it is about; a world without the feature has no such line."
+row:
+  id:       {type: text, required: true, what: "what livelihoods and worlds name it by (sowing; a founder's line such as FI12)"}
+  words:    {type: "text, or the name of a query of the contributing feature that makes the words", required: true, what: "the sowing line is made by farming's query of the best sowing times, not written"}
+  for:      {type: "a part a livelihood names (a band, a specialism, a holding's keeper, a neighbour), or a query of the contributing feature (holds a field)", required: true, what: "who is given it is decided at seeding by world_build"}
+  fixed:    {type: bool, required: false, what: "whether the person may ever forget it"}
+attached: []
+contributors: [farming, herding, fishing, game, foraging, processing, gear, structures, woods, fire, exchange, households, life]
+replaces: ["data.py LORE (one row)", "founders.py: the founders' lines by id, each moved to the feature it describes"]
+order: "by id within a livelihood's list; ids are unique, checked at load, and every id a livelihood names must exist"

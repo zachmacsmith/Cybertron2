@@ -1,0 +1,13 @@
+table: scares
+owner: game
+what: "what a watcher scares a band with (fire, clappers, a horn; and the dog, herders, a bare watch): what it needs held, what it burns, and the words for it"
+row:
+  scare:  {type: text, required: true}
+  uses:   {type: "items held", required: false}
+  burns:  {type: "items used up", required: false}
+  names:  {type: "list of words", required: false, what: "what a person may call it"}
+  word:   {type: text, required: true, what: "how a sign names it"}
+attached: {}
+contributors: [game, herding]
+replaces: [wild_scares]
+order: "by name"

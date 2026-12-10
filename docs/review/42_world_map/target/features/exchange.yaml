@@ -1,0 +1,58 @@
+feature: exchange
+role: feature
+realm: society
+what: "Giving goods to a person or a household, and offers: making one, taking one up, withdrawing it, its lapse. It ends where an offer is taken: what is then owed is agreements'."
+size: {lines: 400, note: "the offers half of agreements.py (make_offer, offer_text, accept, withdraw, paying now, land checks: 215), verbs.py's give to a person or household and into a store (75), world.py's offer primitives (15), night.py's lapse (10), here.py's offers (10), the offers made in a meeting on the road (25), sign and prompt rows (50)"}
+records:
+  offer_terms:
+    on: offer
+    when: "always"
+    fields:
+      give:  {level: state, type: "list of leg terms (rows of tables/leg_kinds)", what: "what the offerer gives, for one lot"}
+      get:   {level: state, type: "list of leg terms", what: "what the offerer wants, for one lot"}
+      lots:  {level: state, type: "whole number", unit: lots, what: "how many times it may be taken"}
+      taken: {level: state, type: "whole number", unit: lots, what: "lots taken so far; shown as lots left"}
+      until: {level: state, type: day, unit: day, what: "last day it stands, or none while the offerer stays"}
+scratch_day: {}
+scratch_night: {}
+operations:
+  give:      {on: person, changes: [], what: "the face of the verb give towards a person or a household: decides the source (one's hands, topped up from stores one may draw on; or the store of the party acted for) and the destination (the person's hands; the household's store here if one can enter it, else its door), then asks goods.move with the cause (who, for whom, to whom)"}
+  offer:     {on: offer, changes: [offer_terms.give, offer_terms.get, offer_terms.lots, offer_terms.taken, offer_terms.until], what: "an offer is made face to face, if the goods due now are to hand and any land offered is the party's to sell; the same offer made twice is one offer"}
+  take_up:   {on: offer, changes: [offer_terms.taken], what: "an offer is accepted for some lots: goods due now change hands both ways or not at all (goods.move), land passes (claims.pass_part), agreements strikes the agreement; when all lots are taken the offer ends"}
+  withdraw:  {on: offer, changes: [], what: "the offerer ends their own offer"}
+  lapse:     {on: offer, changes: [], what: "nightly: an offer ends if the offerer has gone or died, or its day has come"}
+  offer_on_road: {on: offer, changes: [offer_terms.give, offer_terms.get, offer_terms.lots, offer_terms.taken, offer_terms.until], what: "an offer made where two parties met on the road, the stretch as the place; open while they are together; taking it is the choice accept that exchange registers on roads' kind of night happening"}
+queries:
+  offers_here: {of: offer, gives: "the open offers at a place that a person may see, each in words", askers: [prompt, talk, acts, reactions, play]}
+  waiting:     {of: person, gives: "the offers made to one person that wait on their answer, by the day they were made", askers: [prompt, talk]}
+  can_cover:   {of: offer, gives: "whether a party has the goods due now to hand and may part with the land, and if not, why", askers: [acts, prompt]}
+reads: [offer.made, offer.by, offer.to, offer.on_behalf_of, offer.at, claims.rights, claims.store_of, claims.may_sell, claims.homes, households.acting_for, households.household_of, households.eats_from,
+        agreements.read_legs, agreements.leg_words, book.kept_back, holder.goods, building.door, body.alive, parcel.cover, parcel.size]
+requires:
+  - {of: goods, need: "an operation move(from holder, to holder, item, amount) that carries its cause (who, by which act, for whom, to whom) and announces goods moved; what a set of holders has of an item", why: "every give and every leg paid now is a move; agreements and conflict read the cause"}
+  - {of: agreements, need: "to strike an agreement from the legs of a taken offer; to read legs from words and say them", why: "taking up an offer"}
+  - {of: claims, need: "pass_part and may_sell; the store of a party at a place; whether one may enter a building", why: "land legs; giving into a household's store"}
+  - {of: households, need: "whom an act is for, and the holders a person may draw on", why: "giving and offering for one's household"}
+  - {of: kernel, need: "making an offer stamps its day; ending it keeps it in the journal", why: "an offer is a thing only while open"}
+announces:
+  - {event: offered, on: offer, carries: "by whom, for whom, to whom or to anyone, the legs"}
+  - {event: offer_closed, on: offer, carries: "why: taken, withdrawn, lapsed"}
+  - {event: gave, on: person, carries: "who gave what to whom, into whose store or at whose door"}
+reacts_to:
+  - {event: died, of: life, does: "the dead's open offers end at nightfall (lapse)"}
+uses_forms: []
+answers_forms: []
+contributes:
+  verbs: [accept, withdraw]
+  faces:
+    - {verb: give, on: "person; institution of kind household; building one may put goods into", what: "goods into a person's hands or a household's store; putting goods down at a spot or hiding them is goods' face of the same verb"}
+  reply_fields:
+    - {field: offers, what: "offers made in a reply (by day, at the hearth, in a meeting); each is the operation offer"}
+  reaction_choices:
+    - {kind: "roads' meeting on the road", choice: accept, what: "take_up, with the stretch as the place"}
+  rows: {signs: 5, morning: 1, frame_lines: 1, manual: 3, params: 0}
+  steps:
+    - {when: night, name: lapse, what: "offers lapse", after: [roads.departures]}
+gaps:
+  - "An offer cannot be answered with a counter-offer; one makes a new offer."
+open: []

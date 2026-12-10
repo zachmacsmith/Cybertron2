@@ -1,0 +1,27 @@
+table: items
+owner: goods
+what: "One kind of good. The row itself says only what it is, its unit and its words; everything a good can do or suffer is a typed record attached by the feature whose rule reads it (P9). A row is contributed by the feature that produces the good."
+row:
+  item:    {type: text, required: true, what: "its name"}
+  unit:    {type: text, required: true, what: "what an amount of it is counted in (kg for most; a piece for gear)"}
+  seen:    {type: text, required: false, what: "how it looks carried or lying"}
+  plural:  {type: text, required: false}
+  aliases: {type: "list of words", required: false}
+attached:
+  goods.keeping:    {required: true, what: "keep_days, the risks it meets, what the lost share becomes, goes_off, its classes of goods (one vocabulary, used by the book's rules too)"}
+  goods.carrying:   {required: true, what: "weight; for a pack or handcart, what more one carries with it"}
+  body.food:        {required: false, what: "how much a unit feeds, cooked and raw, and the risk raw (area E)"}
+  fire.fuel:        {required: false, what: "heat a unit, and its place in the fuel order"}
+  herding.fodder:   {required: false, what: "how much a unit feeds a beast (area B)"}
+  pests.vermin:     {required: false, what: "rats and mice take it (area C)"}
+  gear.life:        {required: false, what: "it is a piece with a life: its row of tables/gear_lives"}
+  gear.tool:        {required: false, what: "the tool class it serves as"}
+  conflict.weapon:  {required: false, what: "strength added in a fight (area F)"}
+  body.shelter:     {required: false, what: "a bedroll or tent: what it does for one sleeping out (area E)"}
+  roads.haul:       {required: false, what: "it needs a track to travel (a handcart) (area A)"}
+  structures.stows: {required: false, what: "it is a vessel kept in a store (sack, basket, chest, tub, barrel): kg held, how many to a space, what suits it"}
+  processing.stage: {required: false, what: "it is a waiting stage of another good"}
+contributors: [goods, processing, gear, structures, farming, herding, woods, land, waters, fishing, foraging, game, life]
+contributors_note: "By who produces it. Processing: flour, meal, bread, cheese, salt, tallow light, copper, coin, cord, the 14 stages of cured fish and meat, retting and retted flax. Gear: every tool, weapon, trap, net, line, pack, cart, bedroll, tent, and the sack, basket, tub and barrel (made and worn as gear). Structures: the chest. Life: meat, offal, hide, bone, tallow, rotting meat (they come off remains, whichever feature the beast was). Farming: grain, rye, beans, green forms, straw, hay, flax, seed. Herding: milk, dung. Woods: timber, firewood, charcoal, withies. Land: stone, ore, clay. Fishing: fish. Foraging: wild food. Goods itself contributes none but a placeholder for world-file goods of no feature."
+replaces: [items, wild_items, keeping_classes, store_containers, gear_lives]
+order: "none needed: rows are keyed by name; a name contributed twice fails at load. An attached record names its item; a record for an item no loaded feature contributes fails at load"

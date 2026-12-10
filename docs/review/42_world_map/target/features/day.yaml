@@ -1,0 +1,28 @@
+feature: day
+role: caller
+what: "the clock and the order: the phases of a day, the derived order of every feature's registered steps inside them, and the two resets of scratch (the day's at dawn, the night's at nightfall). It holds no rule of the world"
+size: {lines: 230, note: "the phase list and the two frame steps 60; deriving, printing and checking the order 90; running a phase's steps under a cause 50; the whole day or night at once for tests and tools 30. From day.py's 1,189 and night.py's 830 lines; the rest leaves (moves/H.yaml)"}
+records: {}
+operations:
+  dawn:       {"on": run, changes: [], what: "the first step of the day: ask the kernel to move the day on (which empties today's events) and to make every feature's day scratch blank"}
+  nightfall:  {"on": run, changes: [], what: "the first step of the night: ask the kernel to make every feature's night scratch blank; last night's stays readable until here, so the morning can speak of the night"}
+  run_phase:  {"on": run, changes: [], what: "run one phase: its registered steps in the derived order, each through kernel.apply under the step's name as cause; hand a stop raised by a step (a wait for a person, a day abandoned) up to play unchanged"}
+queries:
+  order:        {of: run, gives: "the derived order for this world: every phase with its steps, each with the feature that registered it and what it follows; the printed form a test pins", askers: [play, record, tests, tools]}
+  phases:       {of: run, gives: "the phases in order and which of them end in a checkpoint", askers: [play, record]}
+  whole_night:  {of: run, gives: "the three night phases run at once, for tests and tools", askers: [tests, capacity tools]}
+reads: [run.day, run.phase]
+requires:
+  - {of: kernel, need: "advance_day, reset_scratch, set_phase, apply, and the derived order of a registered list", why: "day asks; the kernel writes"}
+  - {of: row, need: "every loaded feature's steps (tables/steps.yaml): a name, a phase, what it follows, and for a later layer what it comes before", why: "the order is derived from these and from nothing written in day"}
+contributes:
+  verbs: []
+  faces: []
+  rows: {steps: 2, params: 0}
+  steps:
+    - {when: dawn, name: dawn, what: "the day moves on; today's events and every day scratch are made blank", after: []}
+    - {when: nightfall, name: nightfall, what: "every night scratch is made blank", after: []}
+  seed: []
+gaps:
+  - "A time of day that rules read (an hour of light, how long a walk leaves for work) does not exist: phases are an order, not a clock. If wanted it is this feature's, as a length each phase declares."
+open: []
