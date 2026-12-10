@@ -37,7 +37,7 @@ CEILING = {
                          # 5 -> 8 (DA-25 2a): gear's place module answers one's gear in hand
     "generic set": 28,
     "mind writers": 2,
-    "world imports": 36,
+    "world imports": 33,   # 36 -> 33 (10 Dec): fallen with DA-25 items 1 and 2 (world.py asks building by id, its seeding moved)
     "here imports": 43,
     "data layers": 15,
     "data feature imports": 1,
