@@ -908,7 +908,7 @@ def thing_context(w, c):
     door = c.get("door")
     where = TH.parcel_name(w, c)
     on_road = c.get("node") not in w.s["nodes"]
-    indoors = c.get("in") in w.s["buildings"]
+    indoors = BL.exists(w, c.get("in"))
     laid = int(c.get("died", c.get("day", w.d)))
     items = {i for i, q in c["goods"].items() if q > 1e-9}
     seed = [i for i in SEED_GOODS if i in items]
@@ -928,7 +928,7 @@ def thing_context(w, c):
                         rot_qty=sum(q for i, q in c["goods"].items() if ITEMS.get(i, {}).get("rot")),
                         pack=0 < qty < float(THINGS["heap_min"]), rot=TH.rotting(w, c),
                         rotting_food=any(ITEMS.get(i, {}).get("rot") and q > 0.2 for i, q in c["goods"].items()),
-                        at_door=bool(door) and qty > 0, door_name=w.s["buildings"][door]["name"] if door in w.s["buildings"] else "",
+                        at_door=bool(door) and qty > 0, door_name=BL.name_of(w, door) if BL.exists(w, door) else "",
                         age=w.d - laid, on_road=on_road, indoors=indoors, outside=not indoors,
                         cause=str(person.get("cause") or "") if c.get("body") else "",
                         food=any(ITEMS.get(i, {}).get("food", 0) > 0 for i in items), meat="meat" in items,
@@ -937,7 +937,7 @@ def thing_context(w, c):
                         rained=not indoors and since(w, laid, lambda d: EV.wet(w, at, d) and EV.weather(w, at, d) != "snow"),
                         snowed_over=not indoors and since(w, laid + 1, lambda d: EV.weather(w, at, d) == "snow") and EV.snow_lying(w, at),
                         snow_laid=EV.snow_lying(w, at, laid),
-                        dogs=not on_road and any(b["node"] == c.get("node") and b["fittings"].get("dog") for b in w.s["buildings"].values()))
+                        dogs=not on_road and _dogs_at(w, c.get("node")))
     x.warm = not x.cold
     g = c.get("grave") or {}                                                   # a grave begun (D4-99)
     x.grave_done = TH.grave_done(c) if c.get("body") and c.get("buried") is None else 0.0
@@ -978,8 +978,7 @@ def carcass_context(w, c):
                            sick=c.get("cause") == "sick", kill_reading=_kill_reading(c.get("by"))[0],
                            expert_reading=_kill_reading(c.get("by"))[1], hide=c["goods"].get("hide", 0) > 0,
                            meat=c["goods"].get("meat", 0) > 0, cold=EV.cold(w, TH.where(w, c)), warm=not EV.cold(w, TH.where(w, c)), weather=EV.weather(w, TH.where(w, c)),
-                           snow=EV.snow_lying(w, TH.where(w, c)), dogs=not on_road and any(b["node"] == c.get("node") and b["fittings"].get("dog")
-                                                                            for b in w.s["buildings"].values()))
+                           snow=EV.snow_lying(w, TH.where(w, c)), dogs=not on_road and _dogs_at(w, c.get("node")))
 
 
 def _kill_reading(kind):
@@ -987,9 +986,13 @@ def _kill_reading(kind):
     return next((r for f in PKG.hook("signs.kill_reading") if (r := f(kind))), (None, None)) if kind else (None, None)
 
 
+def _dogs_at(w, node) -> bool:
+    """Whether a house with a dog stands at a node."""
+    return node is not None and bool(BL.ids(w, node=node, fitting="dog"))
+
+
 def _dwellers(here, bid) -> list:
-    b = here.buildings()[bid]
-    return [m for m in here.people() if bid in here.homes_here(m)] if b["fittings"].get("beds") else []
+    return [m for m in here.people() if bid in here.homes_here(m)] if BL.fitted(here, bid, "beds") else []
 
 
 def _aftermath(here, add) -> None:
@@ -997,7 +1000,7 @@ def _aftermath(here, add) -> None:
     burials on parcels; fires, raids, thefts, breaks, births and guards at houses; beasts driven; the wild layer's signs (engine/features/wild/signs.py)."""
     w = here._w
     people = here.people()
-    dog_houses = sorted(bid for bid, b in here.buildings().items() if b["fittings"].get("dog"))
+    dog_houses = sorted(BL.ids(here, fitting="dog"))
 
     def rec_age(rec, most):
         return rec and rec.get("day") is not None and 0 <= here.day - int(rec["day"]) <= most
@@ -1012,8 +1015,8 @@ def _aftermath(here, add) -> None:
             spot_rows(here, FIGHT, x, sub, here.node, pid, add, name="fight",
                       who={"others": [m for m in people if m not in doers and m not in {f_["target"] for f_ in fs}], "doer": doers})
             for bid in dog_houses:
-                y = EV.event_context(here, p["name"], rec["day"], house=here.buildings()[bid]["name"])
-                spot_rows(here, DOGS, y, sub + [f"building:{bid}"], here.node, here.buildings()[bid]["parcel"], add, name="dogs",
+                y = EV.event_context(here, p["name"], rec["day"], house=BL.name_of(here, bid))
+                spot_rows(here, DOGS, y, sub + [f"building:{bid}"], here.node, BL.parcel_of(here, bid), add, name="dogs",
                           inside=_dwellers(here, bid))
         rec = p.get("hunted") or {}
         if rec_age(rec, 1) and rec.get("kills"):
@@ -1040,28 +1043,27 @@ def _aftermath(here, add) -> None:
     for f in PKG.hook("signs.place"):                                        # the packages' signs at a place (the wild layer's)
         f(here, add)
     RD.road_coming(here, add)                                                  # a party on the last stretch in (signs pass)
-    for bid, b in here.buildings().items():
-        sub, live = [f"building:{bid}"], _dwellers(here, bid)
-        fn = PKG.keyed("monuments", b.get("monument")).get("broke_signs")   # a monument's own signs of a break: a weir's
+    for bid in BL.ids(here):
+        sub, live, name, parcel = [f"building:{bid}"], _dwellers(here, bid), BL.name_of(here, bid), BL.parcel_of(here, bid)
+        fn = PKG.keyed("monuments", BL.kept(here, bid, "monument")).get("broke_signs")   # a monument's own signs of a break: a weir's
         broke = fn(here, bid) if fn else (BROKE, {})
         for field, rows, most, extra in (("fire_hit", FIRE, 3, {}), ("raided", RAID, 1, {}), ("theft", THEFT, 1, {}),
                                          ("broke", broke[0], 2, broke[1])):
-            rec = b.get(field) or {}
+            rec = BL.kept(here, bid, field) or {}
             if rec_age(rec, most):
-                x = EV.event_context(here, b["name"], rec["day"], outcome=rec.get("outcome"), item=rec.get("item", "food"),
+                x = EV.event_context(here, name, rec["day"], outcome=rec.get("outcome"), item=rec.get("item", "food"),
                                   to=int(rec.get("to", 0) or 0), **extra)
-                spot_rows(here, rows, x, sub, here.node, b["parcel"], add, name=field, inside=live, who={"inside": live})
+                spot_rows(here, rows, x, sub, here.node, parcel, add, name=field, inside=live, who={"inside": live})
         for e in here.events():
             if e.get("kind") == "birth" and f"building:{bid}" in (e.get("about") or []):
-                x = EV.event_context(here, b["name"], here.day)
-                spot_rows(here, BIRTH, x, sub, here.node, b["parcel"], add, name="birth", inside=live,
+                x = EV.event_context(here, name, here.day)
+                spot_rows(here, BIRTH, x, sub, here.node, parcel, add, name="birth", inside=live,
                           who={"others": [m for m in people if m != e.get("actor")]})
     for g in people:
         rec = w.s["people"][g].get("guarded") or {}
-        if rec_age(rec, 0) and rec.get("at") in here.buildings():
-            b = here.buildings()[rec["at"]]
-            x = EV.event_context(here, b["name"], rec["day"], by=g, armed=bool(w.weapon(g)))
-            spot_rows(here, GUARD, x, [f"building:{rec['at']}", f"person:{g}"], here.node, b["parcel"], add, name="guard",
+        if rec_age(rec, 0) and BL.exists(here, rec.get("at")):
+            x = EV.event_context(here, BL.name_of(here, rec["at"]), rec["day"], by=g, armed=bool(w.weapon(g)))
+            spot_rows(here, GUARD, x, [f"building:{rec['at']}", f"person:{g}"], here.node, BL.parcel_of(here, rec["at"]), add, name="guard",
                       inside=_dwellers(here, rec["at"]), who={"others": [m for m in people if m != g], "doer": [g]})
     HG.driven_signs(here, add, people, rec_age)                                 # beasts driven (herding/signs.py)
 

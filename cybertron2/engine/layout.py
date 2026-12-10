@@ -25,9 +25,9 @@ def slept_at(w, name):
     node = w.at(name)
     if node is None:
         return None
-    homes = [b for b in w.homes(name) if w.s["buildings"][b]["node"] == node]
+    homes = [b for b in w.homes(name) if BL.node_of(w, b) == node]
     if homes:
-        return w.s["buildings"][homes[0]]["parcel"]
+        return BL.parcel_of(w, homes[0])
     built = [pid for pid in PG.parcels_of(w, node) if w.s["parcels"][pid]["cover"] == "built"]
     return built[0] if built else None
 
@@ -36,7 +36,7 @@ def worked_parcels(w, name, ordered=False) -> list:
     """The parcels one worked today (a building counts as its parcel): each once, or `ordered` every act in turn."""
     out = []
     for key in (w.s.get("today") or {}).get("worked", {}).get(name, []):
-        pid = key if key in w.s["parcels"] else (w.s["buildings"][key]["parcel"] if key in w.s["buildings"] else None)
+        pid = key if key in w.s["parcels"] else (BL.parcel_of(w, key) if BL.exists(w, key) else None)
         if pid and (ordered or pid not in out):
             out.append(pid)
     return out
@@ -52,8 +52,8 @@ def night_at(w, name, start):
         if end and end.get("parcels"):
             return end["parcels"][0]
     bid = (t.get("sleep") or {}).get(name)
-    if bid in w.s["buildings"] and w.s["buildings"][bid]["node"] == node:
-        return w.s["buildings"][bid]["parcel"]
+    if BL.exists(w, bid) and BL.node_of(w, bid) == node:
+        return BL.parcel_of(w, bid)
     return start
 
 
@@ -220,7 +220,7 @@ def overview(w, node, viewer=None) -> list:
             cands.append((1.5, f"smoke from {b['name']}"))
     for pid in PG.parcels_of(w, node):
         p = w.s["parcels"][pid]
-        houses = [b for b in w.s["buildings"].values() if b["parcel"] == pid and not b.get("unfinished")]
+        houses = [b for b in BL.ids(w, built=True) if BL.parcel_of(w, b) == pid]
         if p["cover"] == "built" and houses:
             cands.append((2.5 + 0.1 * len(houses), f"{p['name']}, with {counted(len(houses), 'house')}"))
         c = FM.main_crop(w, pid)                                               # the field's largest standing crop (D2-172)

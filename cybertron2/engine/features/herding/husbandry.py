@@ -135,7 +135,7 @@ def drive(here, a, party) -> str:
         held = {bid: b for bid, b in here.buildings().items() if mine & {c["claimant"] for c in here.claims(("building", bid))}}
         share, bid = BL.stall_share(h, held, head(h))
         if share > 0 and not here.can_enter(bid):
-            raise Refused(f"{h['name']} are in the stalls of {here.buildings()[bid]['name']}, behind its barred door")
+            raise Refused(f"{h['name']} are in the stalls of {BL.name_of(here, bid)}, behind its barred door")
     word = str(a.get("item") or "").lower().strip()
     roles = list(ROLES) if word in ("", "all", "the herd", "herd", "them") else [ROLE_OF.get(word)]
     if roles == [None]:
@@ -176,12 +176,10 @@ def _fodder_stores(w, hid) -> list:
     h = w.s["herds"][hid]
     holders = {c["claimant"] for c in w.s["claims"].values() if tuple(c["thing"]) == ("herd", hid) and not c.get("ended")}
     out = []
-    for bid, b in w.s["buildings"].items():
-        if b["node"] != h["node"]:
-            continue
+    for bid in (BL.ids(w, node=h["node"]) if h["node"] is not None else []):
         bh = {c["claimant"] for c in w.s["claims"].values() if tuple(c["thing"]) == ("building", bid) and not c.get("ended")}
         if bh & holders:
-            out.append(b["stock"])
+            out.append(BL.store_of(w, bid))
     return out
 
 

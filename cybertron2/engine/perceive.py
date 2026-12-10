@@ -72,9 +72,9 @@ def seed_knowledge(w) -> None:
                 continue
             hh = w.household_of(x)
             homes = w.homes(x)
-            lives = f"{w.s['buildings'][homes[0]]['name']}, {w.s['nodes'][w.s['buildings'][homes[0]]['node']]['name']}" if homes else "no house"
+            lives = f"{BL.name_of(w, homes[0])}, {w.s['nodes'][BL.node_of(w, homes[0])]['name']}" if homes else "no house"
             m["kin"][x] = {"rel": rel, "lives": lives, "household": hh, "alive": True, "seen": None}
-        home = next((w.s["buildings"][b]["node"] for b in w.homes(name)), a["at"])
+        home = next((BL.node_of(w, b) for b in w.homes(name)), a["at"])
         mine = {name, w.household_of(name)}                                     # one's household's beasts, as one knows them at the
         HG.remember_at_start(w, name, mine)                                     # start (livestock.md "What agents see")
         from cybertron2.engine import memory as MEM
@@ -124,7 +124,7 @@ def place_record(w, view, nid, days, text, seen, hidden=()) -> dict:
                     else w.s["nodes"][r["b"] if r["a"] == nid else r["a"]]["name"]), r["days"], r.get("track", False))
                   for r in w.s["roads"].values() if nid in (r["a"], r["b"]))
     return {"name": w.s["nodes"][nid]["name"], "days": days, "ways": ways, "text": text, "seen": seen,
-            "buildings": sorted(b["name"] for b in view.buildings().values()),
+            "buildings": sorted(BL.name_of(view, b) for b in BL.ids(view)),
             "parcels": sorted(p["name"] for p in view.parcels().values()),
             "herds": sorted(HG.herd_names(view).values())}
 
@@ -215,8 +215,8 @@ def _event_at(here, e, about) -> dict:
         if kind == "parcel" and key in w.s["parcels"]:
             parcel = key
             break
-        if kind == "building" and key in w.s["buildings"]:
-            parcel = w.s["buildings"][key]["parcel"]
+        if kind == "building" and BL.exists(w, key):
+            parcel = BL.parcel_of(w, key)
             inside = [x for x in here.people() if key in here.homes_here(x)] if ext == "building" else []
             break
     if parcel is None and e.get("actor") in w.s["people"] and w.at(e["actor"]) == here.node:
@@ -486,8 +486,9 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
         for x in (seen_people if skip is None else [])[:int(here.p["glimpse"])]:   # glimpses and feeling watched: the day's
             pl = today["worked"].get(x)
             if pl:
-                spot = here.parcels().get(pl[-1]) or here.buildings().get(pl[-1])
-                t["glimpse"].append(f"{x} spent the day at {spot['name']}" if spot else f"{x} was about the place")
+                pcl = here.parcels().get(pl[-1])
+                spot = pcl["name"] if pcl else (BL.name_of(here, pl[-1]) if BL.exists(here, pl[-1]) else None)
+                t["glimpse"].append(f"{x} spent the day at {spot}" if spot is not None else f"{x} was about the place")
             elif today["watch"].get(x):
                 t["glimpse"].append(f"{x} spent the day at {today['watch'][x]}'s side")
             else:
@@ -557,11 +558,11 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
                         b["ids"].append(f["id"])
                         b["lines"].append(f["text"])
         _update_known(here, mind, F)
-        went = BL.entered(w, name) | {k for k in today["worked"].get(name, []) if k in w.s["buildings"]}
-        if subject and str(subject).startswith("building:") and subject[9:] in w.s["buildings"]:
+        went = BL.entered(w, name) | {k for k in today["worked"].get(name, []) if BL.exists(w, k)}
+        if subject and str(subject).startswith("building:") and BL.exists(w, subject[9:]):
             went.add(subject[9:])
         for bid in sorted(went):
-            if w.s["buildings"][bid]["node"] == here.node:
+            if BL.node_of(w, bid) == here.node:
                 BL.read(w, name, bid, "day")
         logs[name] = {"notice": [f["id"] for f in notice], "attended": [f["id"] for f in att], "concerned": [f["id"] for f in con],
                       "target": label}
@@ -577,7 +578,7 @@ def _update_known(here, mind, F) -> None:
                                                 "buildings": [], "parcels": [], "herds": [], "found": here.day}
     if pl is not None:
         pl["ways"] = sorted((n, d, t) for _, n, d, t in here.roads())
-        pl.update(text=describe(here), seen=here.day, buildings=sorted(b["name"] for b in here.buildings().values()),
+        pl.update(text=describe(here), seen=here.day, buildings=sorted(BL.name_of(here, b) for b in BL.ids(here)),
                   parcels=sorted(p["name"] for p in here.parcels().values()), herds=sorted(HG.herd_names(here).values()))
     for x in here.people(me=False):
         k = mind.store["kin"].get(x)
@@ -672,7 +673,7 @@ def named_in(here, low):
     """The first thing named inside an attend's sentence (signs design §0.1, D2-346): a person here, a building, a parcel, a herd, in
     that order; within a kind the earliest in the sentence, the longest name at a tie. None if the sentence names none."""
     kinds = [("person", {n: n for n in here.people(me=False)}),
-             ("building", {bid: b["name"] for bid, b in here.buildings().items()}),
+             ("building", {bid: BL.name_of(here, bid) for bid in BL.ids(here)}),
              ("parcel", {pid: p["name"] for pid, p in here.parcels().items()}),
              ("herd", HG.herd_names(here))]
     for kind, names in kinds:

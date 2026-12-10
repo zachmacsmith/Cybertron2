@@ -371,7 +371,7 @@ def departures(w, today) -> list:
             homes = w.homes(name)
             h = next((b for b in homes if BL.node_of(w, b) == here), None)
             if h:                                                            # the house as last seen (D4-35: not watched from afar)
-                PE.saw_home(w, here, name, {"day": w.d, "building": h, "stock": dict(w.goods(s["buildings"][h]["stock"])),
+                PE.saw_home(w, here, name, {"day": w.d, "building": h, "stock": dict(w.goods(BL.store_of(w, h))),
                                             "condition": s["buildings"][h]["condition"], "door": s["buildings"][h]["door"]})
             lead = ((today.get("travel_choices") or {}).get(name) or {}).get("lead")
             ox = HG.pack_ox_for(w, name, lead) if lead else None               # the pack ox chosen at departure (D2-136)

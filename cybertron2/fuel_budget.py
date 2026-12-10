@@ -54,11 +54,10 @@ def _fw(item, q) -> float:
 
 def _households_at(w, node) -> list:
     out = []
-    for bid, b in sorted(w.s["buildings"].items()):
-        if b["node"] == node and b["fittings"].get("beds"):
-            for c in w.claims_on(("building", bid)):
-                if c["claimant"] in w.s["institutions"] and c["claimant"] not in out and c["grounds"] != "granted":
-                    out.append(c["claimant"])
+    for bid in sorted(BL.ids(w, node=node, fitting="beds")):
+        for c in w.claims_on(("building", bid)):
+            if c["claimant"] in w.s["institutions"] and c["claimant"] not in out and c["grounds"] != "granted":
+                out.append(c["claimant"])
     return out
 
 
@@ -73,7 +72,7 @@ def place_smokehouse(spec, w, node, avoid=None):
     ground and no houses, else beside them."""
     hs = _households_at(w, node)
     hh = next((h for h in hs if h != avoid and _adult(w, h, node)), hs[0])
-    homes = {b["parcel"] for b in w.s["buildings"].values() if b["node"] == node and b["fittings"].get("beds")}
+    homes = {BL.parcel_of(w, b) for b in BL.ids(w, node=node, fitting="beds")}
     lots = [p for p, x in sorted(w.s["parcels"].items()) if x["node"] == node and BL.ground_total(x) > 0]
     pid = next((p for p in lots if p not in homes), None) or next(iter(sorted(homes)))
     spec["buildings"]["fb_smokehouse"] = {"parcel": pid, "household": hh, "structure": "wattle", "name": f"the {hh} Smokehouse",
@@ -188,21 +187,21 @@ def run(world_path, days=None, smokehouse=None, salter=None, glut=40.0, every=8,
         names = w.agents_acting()
         plans = {n: [x for x in (DY.bot_plan(w, n).get("actions") or []) if str(x.get("do")) != "travel"
                      and (fell or str(x.get("what")) not in ("fell", "cut", "charcoal"))] for n in names}
-        for bid, b in sorted(w.s["buildings"].items()):                       # each household keeps its hearth in firewood
-            if not (b["fittings"].get("hearth") and b["fittings"].get("beds")) or b.get("unfinished"):
+        for bid in sorted(BL.ids(w, built=True, fitting="beds")):                # each household keeps its hearth in firewood
+            if not BL.fitted(w, bid, "hearth"):
                 continue
             hh = next((c["claimant"] for c in w.claims_on(("building", bid)) if c["claimant"] in w.s["institutions"]), None)
-            keeper = _adult(w, hh, b["node"]) if hh else None
+            keeper = _adult(w, hh, BL.node_of(w, bid)) if hh else None
             if keeper in plans and keeper not in [r["who"] for r in roles.values()] and _house_fuel(w, bid) < 5 * 8:
                 plans[keeper] = [{"do": "gather", "what": "firewood"}, {"do": "gather", "what": "firewood"},
-                                 {"do": "move", "item": "firewood", "to": "store", "at": b["name"]}] + plans[keeper]
+                                 {"do": "move", "item": "firewood", "to": "store", "at": BL.name_of(w, bid)}] + plans[keeper]
         sm = roles.get("smoker")
         if sm and sm["who"] in names:
             who, bid = sm["who"], sm["bid"]
             if (d - d0) % int(every) == 0:
                 w.apply("create", w.place_of(("person", who)), dst=w.hands(who), item=catch, qty=float(glut), why="a glut")
                 made["gluts"] += 1
-            name = w.s["buildings"][bid]["name"]
+            name = BL.name_of(w, bid)
             acts = []
             if PROC.lots(w.s["containers"], bid, done=True):                                   # a done lot taken down (u4: it stays on the racks)
                 acts.append({"do": "move", "item": f"smoked {catch}", **{"from": name}})
@@ -221,7 +220,7 @@ def run(world_path, days=None, smokehouse=None, salter=None, glut=40.0, every=8,
             acts = [{"do": "make", "what": "boil salt"} for _ in range(int(boils))]
             if KN.available(here, "firewood") < 4 * int(boils) * 2:
                 acts += [{"do": "gather", "what": "firewood"}] * 3 + [{"do": "move", "item": "firewood", "to": "store",
-                                                                        "at": w.s["buildings"][st["bid"]]["name"]}]
+                                                                        "at": BL.name_of(w, st["bid"])}]
             plans[who] = acts + plans[who]
         used = {n: 0 for n in names}
         budget = {n: LF.units(w, n) for n in names}

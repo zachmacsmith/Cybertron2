@@ -531,7 +531,7 @@ def seed_fields(w, spec) -> None:
 def seed_houses(w, spec) -> None:
     """A house claimed by its household unless given."""
     s = w.s
-    for bid in s["buildings"]:                                  # a house claimed by its household unless given
+    for bid in BL.ids(w):                                       # a house claimed by its household unless given
         hh = (spec["buildings"][bid] or {}).get("household")
         if hh and not w.claims_on(("building", bid)):
             w._claim(("building", bid), hh, "all", "seeded", since=-1)
@@ -542,7 +542,7 @@ def seed_starting_places(w, spec) -> None:
     s = w.s
     for name, a in spec["agents"].items():                                 # everyone starts at its house's node
         home = w.homes(name)
-        PE.placed(s, name, a.get("at") or (s["buildings"][home[0]]["node"] if home else next(iter(s["nodes"]))))
+        PE.placed(s, name, a.get("at") or (BL.node_of(s, home[0]) if home else next(iter(s["nodes"]))))
 
 
 def seed_heads(w, spec) -> None:

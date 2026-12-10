@@ -205,7 +205,7 @@ def _place_lines(here, mind=None) -> list:
         held = "" if any(x.startswith("held: ") for x in shares) else _holders(here, ("parcel", pid))
         bits = [BL.ground_words(here, pid, p)] + shares + ([f"held by {held}"] if held else []) \
             + ([_fence_words(p["fence"])] if p.get("fence") else []) + (["here one can " + ", ".join(what)] if what else [])
-        bs = [b["name"] + (" (half built)" if b.get("unfinished") else "") for b in here.buildings().values() if b["parcel"] == pid]
+        bs = [BL.name_of(here, b) + ("" if BL.built(here, b) else " (half built)") for b in BL.ids(here) if BL.parcel_of(here, b) == pid]
         if bs:
             bits.append("buildings: " + ", ".join(bs))
         if mind is not None:                                                   # how bare it is, as far as one has seen or found (D4-50)
@@ -214,9 +214,7 @@ def _place_lines(here, mind=None) -> list:
                 if q == pid:
                     bits.append(_land_words(what, v) + f" ({_daystr(mind, v['day'])})")
         out.append(f"- {p['name']} ({'; '.join(bits)}): {p['text']}" + (f". Next to {adj}." if adj else "."))
-    for bid, b in here.buildings().items():
-        if b.get("unfinished"):
-            continue
+    for bid in BL.ids(here, built=True):
         out.append(BL.building_line(here, bid, _holders(here, ("building", bid))))
     return out
 
@@ -367,12 +365,12 @@ def _house_lines(here, mind) -> list:
                        f"door {seen['door']}, its store: {stock}.")
         else:
             out.append("Your household has no house here.")
-        hosts = [b for b, x in here.buildings().items() if "access" in here.rights(("building", b))]
+        hosts = [b for b in BL.ids(here) if "access" in here.rights(("building", b))]
         feed = [b for b in hosts if "withdrawal" in here.rights(("building", b))]
         out.append("Tonight: " + (f"you may sleep at {', '.join(BL.name_of(here, b) for b in hosts)}" if hosts else "nobody has let you in here yet")
                    + (f", and eat from {', '.join(BL.name_of(here, b) for b in feed)}'s store" if feed else
                       "; away from a store you may take from, you eat only what you carry") + ".")
-    others = [b for b in homes if not here.buildings()[b]["fittings"].get("beds")]
+    others = [b for b in homes if not BL.fitted(here, b, "beds")]
     if others:
         out.append("Also yours here: " + "; ".join(f"{BL.name_of(here, b)} (store: " + (", ".join(f"{show(q)} {i}" for i, q in
                    sorted(here.stock(b).items()) if q > 0.05) or "empty") + ")" for b in others) + ".")
@@ -608,7 +606,7 @@ def lighten_prompt(here, mind, a: dict, did: list) -> str:
          f"You meant to set off for {a.get('to')} tonight, but you carry {math.ceil(LF.load_here(here) * 10 - 1e-9) / 10:g} weight and you can carry "
          f"{HG.capacity_here(here):g}: set down at least {math.ceil((LF.load_here(here) - HG.capacity_here(here)) * 10 - 1e-9) / 10:g}. You carry: {goods}.",
          f"Before you go you may give things to someone here ({', '.join(here.people(me=False)) or 'nobody is here'}), to a household or "
-         f"a building here ({', '.join(b['name'] for b in here.buildings().values()) or 'none'}), or put them down at a place here: "
+         f"a building here ({', '.join(BL.name_of(here, b) for b in BL.ids(here)) or 'none'}), or put them down at a place here: "
          "{\"do\": \"give\", \"item\", \"qty\", \"to\": a person, household, building or place}. What is put into a house's store is "
          "found by its household in the morning; a house you cannot get into, or someone not here, gets it left at the door, in the "
          "open; a place keeps it in the open, where anyone may take it. Then travel again. Or stay here tonight: leave out the travel.",

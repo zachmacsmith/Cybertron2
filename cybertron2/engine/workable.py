@@ -95,9 +95,9 @@ def shortfall(here, mind, tech, mult=1.0, at=None, extra=None, a=None) -> str:
             from cybertron2.engine.data import TOOLS
             near = next((cid for cid in here.takeable() if cid != here.hands and any(here.contents(cid).get(x, 0) >= 1 for x in TOOLS)), None)
             return f"you need a tool in your hands for {label(tech)}" + (
-                f"; there is one in {here.buildings()[near[len('stock:'):]]['name']}'s store: take it into your hands (move)" if near else "; you have none")
+                f"; there is one in {BL.name_of(here, near[len('stock:'):])}'s store: take it into your hands (move)" if near else "; you have none")
     for f_ in t.get("home_fittings") or []:                                   # kept at one's home (a dog for a watch)
-        if not any((here.buildings()[b].get("fittings") or {}).get(f_) for b in here.homes_here() if b in here.buildings()):
+        if not any(BL.fitted(here, b, f_) for b in here.homes_here() if BL.exists(here, b)):
             return f"you keep no {f_} at your home here"
     if t.get("gear_x") and not any(GE.sound_here(here, g) > 0 for g in t["gear_x"]):   # a line to fish with (u2 §4.5)
         return "you have no line to fish with (a hand line, or a rod and line)"
