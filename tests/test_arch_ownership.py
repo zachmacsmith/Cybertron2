@@ -310,9 +310,12 @@ READS = {  # per record kind: places that reach it from outside its owner
 # reads the lifespan from rows/life.py, where it is defined, not through life's interface. The largest cycle 57 -> 54.
 # imports inside functions 254 -> 253 (10 Dec, DA-25 item 4): farming's interface loads its behaviour, signs and projection with one
 # import on first use, where it had one per module.
-OTHER = {"core modules standing on a feature": 9, "two-way core modules": 3, "imports inside functions": 253, "wild imports out of its folder": 126, "modules wild imports": 32, "wild slot kinds": 19,
+# imports inside functions 253 -> 254, woods imports out of its folder 7 -> 8 (10 Dec, DA-25 item 4): the woods' projection
+# (year_take, in forests.py) asks renewal whether a season is slow, as the woods' night does, inside the function (renewal loads
+# the packages, which load the woods); the capacity model's fuel no longer imports renewal or the woods' three night formulas.
+OTHER = {"core modules standing on a feature": 9, "two-way core modules": 3, "imports inside functions": 254, "wild imports out of its folder": 126, "modules wild imports": 32, "wild slot kinds": 19,
          "core reads of the packages": 41,
-         "woods imports out of its folder": 7, "modules woods imports": 7, "woods slot kinds": 5}
+         "woods imports out of its folder": 8, "modules woods imports": 7, "woods slot kinds": 5}
 
 
 # Each feature as code outside its folder reaches it (DA-24; tools/arch_measure.feature_use): the core's modules, other features'
