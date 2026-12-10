@@ -4,6 +4,55 @@ Zach's goal (DA-24): "An agent changing one feature should need to read that fea
 nothing else." Detail, commit by commit: `locality_queue.md` in this folder. Measures: `tools/arch_measure.feature_use`; the
 ceilings: `tests/test_arch_ownership.py`. Branch: claude/arch-overhaul.
 
+## Update, 10 Dec, 05:15 UTC: DA-25's queue (the fable review's redirect)
+
+**Per item, done or not, and the evidence:**
+- **Finish gear and processing, and merge them: done.** Gear merged at cd4dd30cc (its lane's suite 1020 passed); processing at
+  1bd569ac9 (its lane's suite 1022 passed). E.4 was not tried on either, by DA-25. Behaviour check identical on the four worlds at
+  every build commit and after each merge. Their defaults are recorded: gear's (QA-99), processing's (QA-100).
+- **Item 1, building's record private: not started.** Its lane starts now that the merged base is pushed.
+- **Item 2, the two-way core files: 16 -> 15.**
+  - 2a, `here.py`: done in substance. Herds, a person's life, the weather and shelter in levels moved out of the view, each into
+    its feature's `place.py` (herding, life, weather; QA-101 is how they reach the world). `here.py` now names one feature,
+    gear's interface, for the gear line. It is still two-way, because features import it.
+  - 2b, `world.py`: `merge` moved down to `data.py` (74de9e899). The rest is not started.
+  - 2c: `process` left the list when processing became a feature. The others are not started.
+  - 2d: gear became a required package (87b2003b5). The goods' owner moves, makes, destroys and wears pieces through a new
+    `goods` hook point, so it names no feature. Without that, the gear merge had made the goods' owner two-way (16 -> 17).
+    This trades rule D (no new slot for a feature every world has) and R4 for R3; the alternative is in QA-99.
+  - The test that every engine module imports first (`tests/test_arch_import_order.py`) is in, and passes.
+- **Items 3 to 6: not started.**
+
+**The numbers now** (at 1bd569ac9, from `tools/arch_measure.py`; the earlier figure in brackets):
+
+| measure | now |
+|---|---|
+| outside reads per record | parcels 367, buildings 319, people 218, containers 191 (192), nodes 78, herds 64, institutions 44 |
+| names per feature | building 52, farming 41, herding 41, processing 32, gear 29 (34), weather 23 (18), stores 22, wild 21, life 18 (23), roads 18, waters 6, woods 4 |
+| two-way core files | 15 (16): agreements, book, bots_livelihood, here, knowledge, layout, lore, memory, night, perceive, renewal, signs, things, verbs, world |
+| imports inside functions | 263 (276) |
+| largest import cycle | 57 modules (52); reported only, no longer a ceiling by DA-25 |
+
+**Defaults taken:** QA-99 (gear's lane, and gear as a package), QA-100 (processing's lane), QA-101 (each feature's `place.py`
+counted as the view in the "reaching through the view" ratchet). Earlier today: QA-96 (roads), QA-98 (the six demonstration
+changes stay in until you rule).
+
+**Harder than expected:**
+- **A behaviour change got past the behaviour check.** The life move (874c4fb9e) took `with_child` out of the view's `body()`.
+  It missed one sign row that read it through the body, so "heavy with child" stopped firing. The four hash worlds hold no showing
+  pregnancy, so the hashes stayed equal. The full suite caught it (the every-sign-row test), but CI runs only a subset, and I had
+  pushed without the full suite. Fixed in d069985cb and 764799869. A test that still called the view's `wet()` was fixed in
+  b3c70b780. Since then, every merge runs the full suite before it is pushed.
+- **Moving gear out of the core made the goods' owner two-way.** The owner calls gear's piece hooks inside its own primitives.
+  Undoing it needed a hook point.
+- **The two lanes measured the same thing two ways.** Each wrote its own `field_reads`. On merge I kept gear's form, with
+  processing's fields in it; it gives processing's 3 reads as the lane counted them.
+
+**Suite:** at the processing merge (1bd569ac9), 1023 passed, 16 skipped, 2 failed. The two failures were the records views, out of
+step with record items I wrote during the run; they pass after a render (6 of 6). The tripwire on the four worlds is equal to the
+reference. The gear merge (cd4dd30cc) was pushed before a full suite ran on the merged tree, against DA-25's rule. Its lane had run
+one, and this later run covers it.
+
 ## Per feature, before and after
 
 "Names" is how many distinct names code outside the folder uses from it. "Past interface" is how many outside modules import any
