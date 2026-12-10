@@ -67,7 +67,7 @@ modules:
     - {to: book, part: "the grammar, reading and saying rules, conditions, the store moments, the meal's plan and order, spare time (as a source of acts), the lines shown", lines: 1370}
     - {to: "table:items", part: "the kinds of goods and loose words for goods, as columns of items", lines: 25}
     - {to: "table:sightings", part: "the names of sightings; the trigger words go (sign rows carry the sighting)", lines: 8}
-    - {to: acts, part: "whether an act 'gave anything' (the watch over primitives) and the list of acts a rule may do", lines: 15}
+    - {to: acts, part: "whether an act 'gave anything' (the watch over primitives) and the list of acts a rule may do (a column of the verb row)", lines: 15}
   cybertron2/engine/converse.py:
     - {to: play, part: "each agent's conversation with its model: sessions, stretches of days", lines: 77}
   cybertron2/engine/evening.py:

@@ -19,7 +19,7 @@ issues:
   "feature:book#1": {status: resolved, by: R15, how: "households.serve_meal decides who eats what from where, asking book.meal_plan, book.meal_order and book.kept_back, then calls body.eat; the body never asks the book"}
   "feature:book#2": {status: resolved, by: R1, how: "book registers an answerer that narrows access.means: a holder's cap for an item is what a keep rule leaves free; goods and acts ask the floor only"}
   "feature:book#3": {status: resolved, by: R16, how: "book.sort_arrival reacts to goods_moved into a store a household holds and calls goods.move; nothing runs inside goods' own step"}
-  "feature:book#4": {status: resolved, by: R18, how: "a sign row names its sighting (attached column, tables/sightings.yaml); senses announces noticed with the sign's id; book.note_sighting keeps the day's sightings per household in its scratch. No text is searched and the book reads no mind"}
+  "feature:book#4": {status: resolved, by: R18, how: "a sign row names its sighting (attached column, tables/sightings.yaml); senses hands each delivered line of such a sign to book.note_sighting (a row of tables/sense_receivers), which keeps the day's sightings per household in its scratch. No text is searched and the book reads no mind"}
   "feature:book#5": {status: resolved, by: R20, how: "whether a rule may do a verb is a column of the verb's own row; FREE_OR_TRAVEL is derived"}
   "feature:book#6": {status: resolved, by: "features/book.yaml", how: "the carry is book's bookkeeping in its own record spare_time on the person, not a field of the people record"}
   "feature:book#7": {status: resolved, by: P13, how: "one way in: the reply's field rules, registered by book; the verb rule is retired"}
@@ -27,8 +27,8 @@ issues:
   "feature:claims#2": {status: resolved, by: R1, how: "households.allot_beds decides, and answers access.shelter when body.bed_down asks"}
   "feature:claims#3": {status: resolved, by: R1, how: "acts asks access.means(person, materials, for); households answers with the stores one may draw on and the party's store, book narrows it"}
   "feature:claims#4": {status: resolved, by: R3, how: "a part of a field is its own parcel with its own soil and crop; claims are on parcels (claims.claim_part, pass_part, inherit split through land); whose crop is reaped is the grounds sown; farming keeps no copy and is told nothing"}
-  "feature:claims#5": {status: resolved, by: R13, how: "households.arrange sets herd.housed_at and herd.fed_from; which beasts one works first is access.may; a beast become remains keeps the herd's claimants by claims.follow on the kernel's changed_kind"}
-  "feature:claims#6": {status: resolved, by: R13, how: "households.arrange sets holder.overflows_to to the household's next store at the place; goods follows the link"}
+  "feature:claims#5": {status: resolved, by: R13, how: "households.arrange sets herd.housed_at and herd.fed_from through herding.set_keeping; which beasts one works first is access.may; a beast become remains keeps the herd's claimants by claims.follow on the kernel's changed_kind; a herd split off, on the kernel's made"}
+  "feature:claims#6": {status: resolved, by: R13, how: "households.arrange sets holder.overflows_to to the household's next store at the place; structures spills along the link (set through structures.set_overflow)"}
   "feature:claims#7": {status: resolved, by: R1, how: "fishing asks access.may(person, weir, manage); claims answers from the builder's claim and the crew's claims (grounds crew)"}
   "feature:claims#8": {status: resolved, by: "features/talk.yaml", how: "speech is talk's, a society feature, which asks claims directly; no world rule is involved"}
   "feature:claims#9": {status: resolved, by: R12, how: "set gear's household and setter become a claim on grounds set, made on the event set; theft from it is conflict asking claims like any other taking"}
@@ -42,7 +42,7 @@ issues:
   "feature:conflict#4": {status: resolved, by: R20, how: "guard is a generic verb of acts with faces: a building against people (conflict), a field, place or herd against beasts (game, pests, herding). Of the three day keys, guards is conflict's scratch, the night's lost sleep is the body's, and day_watch is retired"}
   "feature:conflict#5": {status: resolved, by: "features/conflict.yaml", how: "conflict is society and asks claims.homes and households.sleeps_at itself; no world rule asks"}
   "feature:conflict#6": {status: resolved, by: R12, how: "take moves goods and decides nothing; conflict.note_taking reacts to goods_moved and asks claims whether the taker had the right to withdraw, for stores and set gear alike"}
-  "feature:conflict#7": {status: resolved, by: P12, how: "attack and defence stay facts of the body written at making; conflict decides a fight's outcome and asks the form hurt; the wound is the body's alone. No feature is needed between them"}
+  "feature:conflict#7": {status: resolved, by: P12, how: "attack and defence stay facts of the body written at making; conflict decides a fight's outcome and asks the forms hurt and kill; the wound is the body's alone. No feature is needed between them"}
   "feature:conflict#8": {status: resolved, by: R19, how: "conflict registers the choice 'set on' on roads' meeting kind and runs its one operation fight on the stretch; roads no longer calls a society rule"}
   "feature:exchange#1": {status: resolved, by: "moves/F.yaml", how: "exchange.py goes whole to the harness feature record; the feature exchange gets its real code from agreements.py and verbs.py"}
   "feature:exchange#2": {status: resolved, by: "features/exchange.yaml", how: "the line stays at the moment an offer is taken: exchange owns the offer and paying now, agreements owns the leg's shape (tables/leg_kinds), strike and all that is owed after"}
@@ -50,7 +50,7 @@ issues:
   "feature:exchange#4": {status: resolved, by: P4, how: "exchange (a society step) picks the destination holder from claims.store_of and whether the giver may enter, then calls goods.move or goods.lay_down at the door; the put-down rule asks nothing"}
   "feature:households#1": {status: resolved, by: R15, how: "the even share is part of households.serve_meal"}
   "feature:households#2": {status: resolved, by: R1, how: "the illness rule asks access.means(person, eating) for the holders a person eats from and reads pests' level in those; households answers; the body asks for no household"}
-  "feature:households#3": {status: resolved, by: R15, how: "households.children_acts turns the head's order into acts, registered as a source of acts with the caller"}
+  "feature:households#3": {status: resolved, by: R15, how: "households.children_acts turns the head's order into acts, a row of acts' tables/act_fillers"}
   "feature:households#4": {status: resolved, by: "types/person.yaml", how: "partner is a kin link changed only by households; households.widow reacts to died; life reads no partner (the default 'with' of try is acts asking households.partner_of)"}
   "feature:households#5": {status: resolved, by: P5, how: "defenders are conflict's own question to claims; a spate announces its event with the building, and whom it concerns is decided by memory asking claims and households"}
   "feature:households#6": {status: resolved, by: R15, how: "a minor's carers' hands are among the holders households.serve_meal hands to body.eat (and in its answer to access.means)"}

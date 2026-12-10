@@ -13,9 +13,9 @@ records:
       year:      {level: state, type: number, unit: "1 is an ordinary year", what: "how heavy this year's crop of it is at this place"}
 
 operations:
-  seed_plants: {on: parcel, changes: [plant_stand.peak, plant_stand.year], what: "at world build each parcel gets the plant kinds that suit it: its plant food split by layer (canopy, shrub, ground) and among the kinds by suitability"}
+  seed_plants: {on: parcel, changes: [stock.amount, plant_stand.peak, plant_stand.year], what: "at world build each parcel gets the plant kinds that suit it: its plant food split by layer (canopy, shrub, ground) and among the kinds by suitability"}
   grow:        {on: stock, changes: [], grows: "stock.amount of every wild plant stand", what: "each stand moves toward its season's share of its peak times the year's factor, and rots out of season: foraging's own growth step, since land grows only by the logistic rule (section 7, R2)"}
-  plant_year:  {on: place, changes: [plant_stand.year], what: "each kind's year at each place: a keyed draw, or the trees' mast, the fungus level, or the spring's warmth, as its row says"}
+  plant_year:  {on: place, changes: [stock.amount, plant_stand.year], what: "each kind's year at each place: a keyed draw, or the trees' mast, the fungus level, or the spring's warmth, as its row says"}
   gather:      {on: parcel, changes: [], what: "wild food in season gathered into the hands: by how much stands, how easy each kind is and what one looks for; a poisonous find may sicken or kill one who does not know it (whether they know it is handed in)"}
   leach:       {on: parcel, changes: [], what: "acorns leached into meal (a recipe; no rule of its own)"}
 
@@ -63,7 +63,7 @@ contributes:
     - {verb: gather, on: "a parcel with a wild plant in season", what: "gather wild food; looking for a kind, a good, or a word (nuts, berries, mushrooms)"}
   rows: {wild_plants: 8, yield_crafts: 1, recipes: 1, items: 11, stock_kinds: 8, signs: 20, lore: 8, params: 12, goods_kinds: 2}
   steps:
-    - {when: night, name: plant_year, what: "the plants' year, on the year's turning days", after: [woods.night, woods.mast, pests.pest_levels]}
+    - {when: night, name: plant_year, what: "the plants' year, on the year's turning days", after: [woods.grow, woods.mast, pests.pest_levels]}
     - {when: night, name: grow, what: "the stands grow and rot", after: [foraging.plant_year, game.food_web]}
   seed:
     - {name: plants, what: "the plant kinds placed", after: [land.parcels, woods.seed]}

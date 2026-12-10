@@ -16,7 +16,7 @@ rows:
   goods_now:   {terms: [item, qty], written: "2 bread", due: "when the offer is taken", paid_by: "exchange moving the goods both ways or not at all", unpaid: "the offer is not taken"}
   promise:     {terms: [item, qty, by_day, prepaid, arrears], written: "1 copper tool by day 10 (or: by autumn day 3)", due: "on its day", paid_by: "the day's settling where payer and payee are at one place; or goods given or left to the payee before the day (credited)", unpaid: "the whole goes into arrears"}
   instalments: {terms: [item, qty, every, times, next_day, paid, arrears], written: "2 grain every 3 days for 4 times", due: "on each of its days", paid_by: "as a promise, one payment at a time", unpaid: "that payment goes into arrears and the next day moves on"}
-  work:        {terms: [days, done, by_day, purpose], written: "work 2 days (on the water wheel) (by day 9)", due: "never; the last day is shown only", paid_by: "days on which the worker did an act for the payee, counted from the run's action record", unpaid: "nothing"}
+  work:        {terms: [days, done, by_day, purpose], written: "work 2 days (on the water wheel) (by day 9)", due: "never; the last day is shown only", paid_by: "days on which the worker did an act for the payee, tallied by agreements from the event acted", unpaid: "nothing"}
   land:        {terms: [parcel, plots], written: "2 plots of Long Field", due: "when the offer is taken", paid_by: "claims passing that part of the field to the getter (the part becomes its own parcel, R3)", unpaid: "the offer is not taken"}
 gaps:
   - "No kind has a breach: a promise or an instalment unpaid only grows arrears, and a work leg past its last day does nothing."

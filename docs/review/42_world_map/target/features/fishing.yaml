@@ -58,9 +58,9 @@ scratch_night:
   taken_by: {what: "what each weir, each piece of gear and the race took of tonight's run, and what a weir had no room for"}
 
 operations:
-  seed_runs:       {on: water_body, changes: [run_year.spawned, run_year.to_come], what: "at world build each spawning water's first spawners; the history's runs still in flight are landed where they were bound"}
-  runs_cue:        {on: water_body, changes: [run_year.to_come, shoal.bound_for, shoal.direction], what: "in a kind's window, on its weather cue read from the water's flow and the catchment's rain, a share of the year's run sets off as a shoal (a silver-eel run is split from the resident eels)"}
-  runs_night:      {on: water_body, changes: [shoal.held, run_year.spawned, run_year.tally, fishing.scratch_night.taken_by],
+  seed_runs:       {on: water_body, changes: [stock.amount, run_year.spawned, run_year.to_come], what: "at world build each spawning water's first spawners; the history's runs still in flight are landed where they were bound"}
+  runs_cue:        {on: water_body, changes: [stock.amount, run_year.to_come, shoal.bound_for, shoal.direction], what: "in a kind's window, on its weather cue read from the water's flow and the catchment's rain, a share of the year's run sets off as a shoal (a silver-eel run is split from the resident eels)"}
+  runs_night:      {on: water_body, changes: [stock.amount, shoal.held, run_year.spawned, run_year.tally, fishing.scratch_night.taken_by],
                     what: "at each reach tonight's shoals pass the gear standing there in order along the water: each weir takes its share by its sections and its gap, each trap and net its own, the mill race a little; the catch goes into each one's holder; the rest move on along flows_to (the kernel moves them, conserved), are held below a shut gap, spawn, or reach the sea"}
   set_gear_night:  {on: fixture, changes: [water_gear.iced], what: "each piece of gear in water draws once a night against the resident fish and the shallows; ice stops it; a spate, a flood or the thaw may wreck it"}
   weir_strain:     {on: fixture, changes: [], what: "a weir holding water back wears faster: high water, a shut gap and ice going out each add damage beyond structures' own wear"}
@@ -71,8 +71,8 @@ operations:
   empty_weir:      {on: fixture, changes: [fishing.scratch_day.at_the_water], what: "a weir's catch taken out of its holder, one unit for all its traps (a face of tend)"}
   set_gear:        {on: fixture, changes: [water_gear.set_with, water_gear.iced], what: "a set method in water named: traps, a net or a line one holds are laid (gear.lay makes the fixture and moves the pieces) and the setter's skill and familiarity, handed in by acts, are kept on it; or one's own standing there is tended"}
   simple_run_night: {on: stock, changes: [], grows: "stock.amount of a simple run stock", what: "a world's simple seasonal run of fish (the periodic rule): the stock is there in its seasons and gone outside them; fishing's own growth step, since land grows only by the logistic rule"}
-  shallows_night:  {on: stock, changes: [shallows.capacity], grows: "stock.amount of the shallows (owner's growth, R2)", what: "the shallows grow back toward their capacity by the season, not under ice, and a stripped margin refills from the body's fish"}
-  seed_shallows:   {on: parcel, changes: [shallows.capacity], what: "at world build every water and fen parcel gets its shallows, full"}
+  shallows_night:  {on: stock, changes: [stock.amount, shallows.capacity], grows: "stock.amount of the shallows (owner's growth, R2)", what: "the shallows grow back toward their capacity by the season, not under ice, and a stripped margin refills from the body's fish"}
+  seed_shallows:   {on: parcel, changes: [stock.amount, shallows.capacity], what: "at world build every water and fen parcel gets its shallows, full"}
 
 queries:
   run_here:      {of: parcel, gives: "whether a run passes or is held at this water today, which kinds and how many", askers: [acts, senses, play, game, hunting]}

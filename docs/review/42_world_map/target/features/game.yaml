@@ -77,13 +77,13 @@ scratch_night:
   died:         {what: "head dead tonight by kind and place"}
 
 operations:
-  seed_populations: {on: stock, changes: [wild_population.condition, wild_population.yearlings, wild_population.last_year, wild_food.capacity],
+  seed_populations: {on: stock, changes: [stock.amount, wild_population.condition, wild_population.yearlings, wild_population.last_year, wild_food.capacity],
                      what: "at world build: make each kind's stock at each place where its habitat is, then run the food web for ten years with no people, on the climate's days far ahead of the run"}
-  food_web_night:   {on: place, changes: [wild_population.condition, wild_population.wariness, wild_population.cycle_phase, wild_population.yearlings, wild_population.last_year,
+  food_web_night:   {on: place, changes: [stock.amount, wild_population.condition, wild_population.wariness, wild_population.cycle_phase, wild_population.yearlings, wild_population.last_year,
                                           wild_population.migrants_came, wild_food.produced, game.scratch_night.eaten, game.scratch_night.flock_budget, game.scratch_night.died],
                      grows: "stock.amount of every stock it owns (as the owner's growth, R2)",
                      what: "one night at every place: its own foods grow; every kind eats what its body needs from the foods standing there, from prey and from the registered food sources; condition follows; hunger, crowding and age kill; births in season; migrants come and go (what people took today came off already, through the form)"}
-  disperse:         {on: place, changes: [wild_population.to_disperse, wild_population.remembered_density, wild_population.hunting_pressure],
+  disperse:         {on: place, changes: [stock.amount, wild_population.to_disperse, wild_population.remembered_density, wild_population.hunting_pressure],
                      what: "a share of each kind moves along next_to toward better land; the season's young leave for emptier land; the shy leave a hunted place; a thin immigration keeps nothing empty for ever (the kernel moves the head between stocks, conserved)"}
   disease:          {on: stock, changes: [wild_sickness.sick, wild_sickness.immune, place.wild_sickness], what: "each disease among its wild hosts: rises with crowding, wanes, kills, spreads along next_to, is seeded in its season; the sick share about each place is written as the fact herding reads"}
   rare_regime:      {on: place, changes: [colony.last_year], what: "a great freeze (or the like) kills a share of some kinds and crashes a colony where it holds"}
@@ -96,7 +96,7 @@ operations:
   watch_field:      {on: parcel, changes: [game.scratch_day.watches], what: "a body sits up over a field tonight with a scare (a fire, clappers, a horn, or only itself); the scare's fuel is used up"}
   note_hunt:        {on: stock, changes: [wild_population.wariness, wild_population.wounded, wild_population.hunting_pressure], what: "hunting tells game a hunt went over this ground: pressure and wariness rise by the hunters out and the share taken; a beast wounded and lost is kept"}
   otters_rob:       {on: fixture, changes: [], what: "an otter about the place takes from the catch of gear standing in the water at night"}
-  colonies_night:   {on: stock, changes: [colony.gone, colony.dam, colony.last_year], what: "a colony comes back in its season grown or crashed, leaves for good if troubled, eats from the fish or the crop beside it, and beavers rebuild a broken dam"}
+  colonies_night:   {on: stock, changes: [stock.amount, colony.gone, colony.dam, colony.last_year], what: "a colony comes back in its season grown or crashed, leaves for good if troubled, eats from the fish or the crop beside it, and beavers rebuild a broken dam"}
   break_dam:        {on: stock, changes: [colony.dam], what: "a beaver's dam broken by people's work"}
   dam_changes:      {on: parcel, changes: [parcel.flooded], what: "a dam standing floods the low ground beside it; broken, the ground drains"}
   seed_colonies:    {on: parcel, changes: [colony.dam, colony.last_year], what: "at world build each settled place's colonies where its land suits them, by a keyed draw"}
@@ -200,7 +200,7 @@ contributes:
   rows: {wild_kinds: 13, wild_foods: 16, scares: 6, colonies: 3, items: 2, recipes: 2, signs: 200, marks: 3, stock_kinds: 22, lore: 20, params: 40, conditions: 6}
   mark_kinds: ["animal traces (at the edge, tried, raided, turned; payload: kind, head, the scare)", "game grown shy", "ravens over the dead"]
   steps:
-    - {when: night, name: food_web, what: "the food web's night", after: [weather.night, waters.night, woods.night, woods.mast, farming.rest, pests.follow_harvest]}
+    - {when: night, name: food_web, what: "the food web's night", after: [weather.night, waters.night, woods.grow, woods.mast, farming.rest, pests.follow_harvest]}
     - {when: night, name: disperse, what: "movement between places", after: [game.food_web]}
     - {when: night, name: disease, what: "disease among wild hosts", after: [game.food_web]}
     - {when: night, name: rare_regime, what: "a rare regime's kill", after: [game.food_web]}

@@ -1,7 +1,6 @@
 # Area C (game, fishing, foraging, pests): what these four need on types that are other areas'.
 fields: []      # parcel.flooded and water_body.length were taken into area A's type files in round two
-links:
-  - {type: stock, name: bound_for, to: water_body, why: "a shoal's spawning water (fishing's state would otherwise hold a thing's id as a plain value)"}
+links: []     # stock.bound_for was taken into types/stock.yaml in round two
 notes:
   - "stock.amount: the food web is 'the owner's growth' of every wild kind's stock and of game's own food stocks; fishing grows the shallows and moves shoals. types/stock.yaml lists writers by name, so it should add game.seed_populations, game.food_web_night, game.disperse, game.colonies_night, fishing.seed_runs, fishing.runs_cue, fishing.runs_night, fishing.shallows_night, fishing.seed_shallows, foraging.seed_plants. Until it does, these operations do not list stock.amount under `changes` (they say `grows:` instead)."
   - "stock.at must reach a place and a water body as well as a parcel (the type's prose says so; the link says parcel only)."
