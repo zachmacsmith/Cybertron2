@@ -12,6 +12,7 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import clocks as CK, knowledge as KN, night as N, verbs as V
 from cybertron2.engine.features.gear import api as GE
+from cybertron2.engine.features.gear import gear as GEM   # gear's own module: names its interface does not give (DA-25 R5)
 from cybertron2.engine.data import ITEMS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.features.herding import api as HO
@@ -60,7 +61,7 @@ def test_set_needs_gear_in_hand_and_lays_up_to_six_for_one_unit(river):
     r = do(w, who, {"do": "set", "what": "wicker traps", "at": pn})
     assert r.startswith("You set 6 wicker traps") and "You hold 2 more" in r, r
     (cid, c), = _sets(w, who)
-    assert GE.laid(c) == {"wicker trap": 6} and len(GE.laid_pieces(c, "wicker trap")) == 6
+    assert GE.laid(c) == {"wicker trap": 6} and len(GEM.laid_pieces(c, "wicker trap")) == 6
     assert c["household"] == w.household_of(who) and c["set"]["state"] == "fishing"
     assert _hands(w, who)["goods"]["wicker trap"] == pytest.approx(2.0)        # gear moved from the hands into the thing
     do(w, who, {"do": "set", "what": "wicker traps", "at": pn})
@@ -155,8 +156,8 @@ def test_a_kill_on_several_of_ones_own_needs_its_target():
 
 # ---------------------------------------------------------------------- two lives and mending (u3 §3; D2-310, D2-329)
 def test_lives_in_nights_at_the_calendar_and_in_acts_at_the_factor():
-    assert GE.full_uses("wicker trap") == 20 and GE.full_uses("gill net") == 25 and GE.full_uses("set line") == 6
-    assert GE.full_uses("fishing rod") == 14                                       # 210 real acts at 1/15
+    assert GEM.full_uses("wicker trap") == 20 and GEM.full_uses("gill net") == 25 and GEM.full_uses("set line") == 6
+    assert GEM.full_uses("fishing rod") == 14                                       # 210 real acts at 1/15
     assert GE.life_of("crude tool") == 19 and GE.life_of("copper tool") == 65 and GE.life_of("bedroll") == 30
     assert GE.LIVES["gill net"]["rot"][0] == 0.5                                   # about 16 nights in the water (D2-329)
 
@@ -168,8 +169,8 @@ def test_a_piece_wears_by_nights_set_breaks_and_is_brought_home_to_mend(river, m
     (cid, c), = _sets(w, who)
     for _ in range(3):
         GE.worn_night(w, cid)
-    assert all(p["life"] == 17.0 for p in GE.laid_pieces(w.s["containers"][cid], "wicker trap"))
-    ps = [dict(p, life=0.0) if i < 2 else p for i, p in enumerate(GE.laid_pieces(w.s["containers"][cid], "wicker trap"))]
+    assert all(p["life"] == 17.0 for p in GEM.laid_pieces(w.s["containers"][cid], "wicker trap"))
+    ps = [dict(p, life=0.0) if i < 2 else p for i, p in enumerate(GEM.laid_pieces(w.s["containers"][cid], "wicker trap"))]
     w.apply("gear_night", node, cid=cid, field="pieces", value={"wicker trap": ps})
     assert GE.fishing(w.s["containers"][cid]) == 4                                 # a broken piece fishes no more
     r = do(w, who, {"do": "tend", "what": "traps", "at": pn})
@@ -179,7 +180,7 @@ def test_a_piece_wears_by_nights_set_breaks_and_is_brought_home_to_mend(river, m
     _give(w, who, "withies", 1)
     r = do(w, who, {"do": "make", "what": "mend"})
     assert r.startswith("You mended your 2 wicker traps") and "10 more nights set" in r, r
-    ps = GE.pieces(_hands(w, who), "wicker trap", w)
+    ps = GEM.pieces(_hands(w, who), "wicker trap", w)
     assert [p["life"] for p in ps] == [10.0, 10.0]                                 # half the full uses back
     assert _hands(w, who)["goods"]["withies"] == pytest.approx(1 - 2 * 0.045)       # a tenth of the materials a piece
 
@@ -194,11 +195,11 @@ def test_gears_named_queries_answer_for_a_set_things_laid_gear_and_broken_pieces
     assert GE.placed(c) and GE.broken_laid(c, "wicker trap") == 0
     assert not GE.placed({"set": {"method": "trap in water"}}) and not GE.placed({})        # an older world's set; no set at all
     assert GE.nothing_laid() == {"gear": {}, "pieces": {}}
-    ps = [dict(p, life=0.0) if i < 2 else p for i, p in enumerate(GE.laid_pieces(c, "wicker trap"))]
+    ps = [dict(p, life=0.0) if i < 2 else p for i, p in enumerate(GEM.laid_pieces(c, "wicker trap"))]
     w.apply("gear_night", node, cid=cid, field="pieces", value={"wicker trap": ps})
     assert GE.broken_laid(w.s["containers"][cid], "wicker trap") == 2
     do(w, who, {"do": "tend", "what": "traps", "at": pn})
-    assert GE.broken(_hands(w, who), "wicker trap", w) == 2
+    assert GE.broken(w, w.s["people"][who]["hands"], "wicker trap") == 2
 
 
 def test_gears_records_are_checked_against_their_declared_fields(river, monkeypatch):
@@ -255,9 +256,9 @@ def test_gear_rots_wet_in_the_water_and_a_rotten_piece_is_gone(river):
     (cid, c), = _sets(w, who)
     for _ in range(3):
         GE.rot_night(w)
-    rot = GE.laid_pieces(w.s["containers"][cid], "wicker trap")[0]["rot"]
+    rot = GEM.laid_pieces(w.s["containers"][cid], "wicker trap")[0]["rot"]
     assert rot == pytest.approx(3 / (2.0 * w.year_days()), rel=1e-3)               # the wet rate: 2 world years
-    ps = [dict(p, rot=0.999) for p in GE.laid_pieces(w.s["containers"][cid], "wicker trap")]
+    ps = [dict(p, rot=0.999) for p in GEM.laid_pieces(w.s["containers"][cid], "wicker trap")]
     w.apply("gear_night", node, cid=cid, field="pieces", value={"wicker trap": ps})
     GE.rot_night(w)
     assert GE.laid(w.s["containers"][cid]) == {} and w.s["containers"][cid]["set"]["lost"]["rotted"] == 6
@@ -269,8 +270,8 @@ def test_pieces_move_with_the_goods_most_worn_first(river):
     GE.wear(w, h, "wicker trap", 5)
     other = adults(w, node)[1]
     w.apply("transfer", node, src=h and w.s["people"][who]["hands"], dst=w.s["people"][other]["hands"], item="wicker trap", qty=1)
-    assert GE.pieces(_hands(w, other), "wicker trap", w)[0]["life"] == 15.0         # the most worn left first
-    assert [p["life"] for p in GE.pieces(h, "wicker trap", w)] == [20.0, 20.0]
+    assert GEM.pieces(_hands(w, other), "wicker trap", w)[0]["life"] == 15.0         # the most worn left first
+    assert [p["life"] for p in GEM.pieces(h, "wicker trap", w)] == [20.0, 20.0]
 
 
 # ---------------------------------------------------------------------- the recipes in kg, by their batch (u3 §2)
@@ -390,7 +391,7 @@ def test_set_gear_is_idle_under_ice_and_setting_is_refused(river, monkeypatch):
     N.night(w)
     c = w.s["containers"][cid]
     assert c["set"]["state"] == "idle" and not any(q > 0 for q in c["goods"].values())
-    assert all(p["life"] == 19.0 for p in GE.laid_pieces(c, "wicker trap"))       # its nights still run
+    assert all(p["life"] == 19.0 for p in GEM.laid_pieces(c, "wicker trap"))       # its nights still run
 
 
 def test_eels_are_held_at_an_iced_stretch_and_salmon_pass_under_edge_ice(river):
