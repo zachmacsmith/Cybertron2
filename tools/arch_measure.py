@@ -544,6 +544,49 @@ def private_uses(where="tests") -> dict:
     return dict(out)
 
 
+def core_use() -> dict:
+    """How the features reach the core (DA-24's interfaces phase): for each core module (cybertron2.engine.<m>, outside
+    engine/features), the feature folders importing it, the feature modules importing it and the distinct names they use (a name
+    imported from it, or an attribute through an alias of it). The modules most leaned on are where small interfaces pay first."""
+    eng, pre = "cybertron2.engine", "cybertron2.engine.features"
+    feats, mods, names = collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(set)
+    for p in sorted((ROOT / "cybertron2/engine/features").rglob("*.py")):
+        rel = str(p.relative_to(ROOT))
+        feat = rel.split("/")[3]
+        tree = ast.parse(p.read_text())
+        alias = {}
+        def core(m):
+            return m.startswith(eng + ".") and not m.startswith(pre)
+        for n in ast.walk(tree):
+            if isinstance(n, ast.ImportFrom) and n.module and (n.module == eng or core(n.module)):
+                for a in n.names:
+                    full = n.module + "." + a.name
+                    if _is_module(full):                                 # from engine import data as DT
+                        m = full[len(eng) + 1:]
+                        feats[m].add(feat); mods[m].add(rel); alias[a.asname or a.name] = m
+                    elif n.module != eng:                                # from engine.data import ITEMS
+                        m = n.module[len(eng) + 1:]
+                        feats[m].add(feat); mods[m].add(rel); names[m].add(a.name)
+            elif isinstance(n, ast.Import):
+                for a in n.names:
+                    if core(a.name):
+                        m = a.name[len(eng) + 1:]
+                        feats[m].add(feat); mods[m].add(rel)
+                        if a.asname:
+                            alias[a.asname] = m
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in alias:
+                names[alias[n.value.id]].add(n.attr)
+    return {m: {"features": len(feats[m]), "modules": len(mods[m]), "names": len(names[m])}
+            for m in sorted(feats, key=lambda m: (-len(mods[m]), -len(names[m]), m))}
+
+
+def _is_module(dotted) -> bool:
+    """Whether a dotted cybertron2 name is a module or package (a file or a folder), not a name inside one."""
+    rel = ROOT / dotted.replace(".", "/")
+    return rel.with_suffix(".py").exists() or (rel / "__init__.py").exists()
+
+
 def main():
     o = outside()
     print("| record | writes outside its owner | reads outside its owner | owner |")
