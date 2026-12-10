@@ -3,12 +3,16 @@ realm: world
 families: [stock]
 what: "One amount of one kind of thing the land bears (trees, grass, fish, clay, a kind of game), at a parcel, a place, a stretch or a water body. Made and owned by the feature that registered its kind (R2)."
 links:
+  - {name: at, to: place, what: "a tract's game and other stocks counted over a whole place"}
+  - {name: at, to: water_body, what: "a body's fish, held once"}
+  - {name: at, to: stretch, what: "what grows by a road"}
+  - {name: bound_for, to: water_body, what: "for a shoal on a run: its spawning water (fishing sets it)"}
   - {name: at, to: parcel, what: "where it is. The kernel's one 'where a thing is': a parcel (grass, trees, clay), a place (a tract's game), a stretch (what grows by the road) or a water body (its fish, held once)"}
 fields:
   kind:     {level: structure, type: kind, what: "a row of the stock kinds table; says its unit, who grows it and how the take answers its thinning"}
-  amount:   {level: fact, type: number, unit: "the kind's unit", writers: [world_build, land.make_stock, land.regrow, land.take, land.cut_back, land.set_capacity, land.divide, woods.grow, woods.windthrow, woods.leave_brash, woods.set_mast, waters.seed, roads.use_good_place, herding.dung, "form:reduce", "form:set_back"], default: 0,
+  amount:   {level: fact, type: number, unit: "the kind's unit", writers: [world_build, land.make_stock, land.regrow, land.take, land.cut_back, land.set_capacity, land.divide, woods.grow, woods.windthrow, woods.leave_brash, woods.set_mast, waters.seed, roads.use_good_place, herding.dung, farming.sow, farming.grow, farming.reap, game.seed_populations, game.food_web_night, game.disperse, game.colonies_night, fishing.seed_runs, fishing.runs_cue, fishing.runs_night, fishing.shallows_night, fishing.seed_shallows, foraging.seed_plants, foraging.plant_year, "form:reduce", "form:set_back"], default: 0,
              what: "how much is there now. Drawn down only through the form reduce (which land answers, or the kind's owner if it says so) and set_back; raised by whoever grows the kind"}
-  capacity: {level: fact, type: number, unit: "the kind's unit", writers: [world_build, land.make_stock, land.set_capacity, land.divide, woods.leave_brash, woods.windthrow], default: 0,
+  capacity: {level: fact, type: number, unit: "the kind's unit", writers: [world_build, land.make_stock, land.set_capacity, land.divide, woods.leave_brash, woods.windthrow, game.seed_populations, game.food_web_night, fishing.seed_runs, fishing.seed_shallows, foraging.seed_plants, farming.sow], default: 0,
              what: "the most this ground bears of it. A fact, not the owner's state, because the floor reads fullness (amount over capacity): the sight web for a felled wood, the take's answer to a thinned stock, land's regrowth of kinds it grows for others"}
 kinds: {}      # the kinds are rows of tables/stock_kinds, each registered by its owner
 gaps:

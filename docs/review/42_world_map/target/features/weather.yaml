@@ -29,6 +29,7 @@ queries:
   kind_of:      {of: place, gives: "the day at a place or stretch as one of the six weather kinds (clear, rain, heavy rain, fog, snow, gale), cut from the facts; for words only", askers: [prompt, senses, record]}
   words:        {of: place, gives: "the day's weather in words, with snow lying", askers: [prompt, senses]}
   coming:       {of: place, gives: "tomorrow's kind at a place, and whether a storm will reach it, for signs of the sky", askers: [senses]}
+  climate_for:  {of: place, gives: "the weather of a day not lived in the run (a day far ahead stands for a past year), drawn from the same seed without touching state; for histories made before the run", askers: [world_build, record]}
   season_normal: {of: place, gives: "the usual temperature and rain for the season at a place's elevation, from the climate's numbers", askers: [record, world_build]}
   summary:      {of: region, gives: "a run's weather by place and day, for analysis", askers: [record]}
 reads: [place.position, place.elevation, place.part_of, stretch.part_of, road.joins, parcel.water_holding, parcel.drainage, parcel.part_of]
@@ -46,10 +47,11 @@ contributes:
   rows: {weather_kinds: 6, weather_day_types: 6, weather_eras: 6, signs: 30, morning: 1, lore: 6, params: 28}
   steps:
     - {when: dawn, name: day, what: "the day's conditions written", after: []}
-    - {when: night, name: night, what: "the ground's state brought forward", after: []}
+    - {when: night, name: night, what: "the ground's state brought forward", after: [], before: [land.regrow, goods.keep]}
   seed:
     - {name: climate, what: "the region's first era, year and day; the world file's fixed days", after: [land.places]}
 gaps:
+  - "A registry of named conditions over the facts (a frost run of n nights, rain after dry) that several features could share; today each reader writes its own test on the facts."
   - "Wind direction; a storm's path as something others can follow."
   - "Weather harming things directly. It harms nothing: each feature reads the facts in its own step (woods a gale, structures frost and wind, goods the wet)."
 open:

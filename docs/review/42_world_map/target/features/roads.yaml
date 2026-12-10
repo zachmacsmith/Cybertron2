@@ -87,7 +87,7 @@ contributes:
   rows: {landmarks: 8, mark_kinds: 4, reaction_kinds: 3, act_options: 6, signs: 88, lore: 6, morning: 1, frame_lines: 1, params: 14}
   steps:
     - {when: dawn, name: arrive_dawn, what: "travellers move a stretch on; those due come in", after: [weather.day]}
-    - {when: work, name: morning, what: "those who set off in the morning leave before the day's other acts; a road of one stretch brings them in by nightfall", after: []}
+    - {when: work, name: walk_morning, what: "those who set off in the morning leave before the day's other acts; a road of one stretch brings them in by nightfall", after: []}
     - {when: evening, name: arrive_evening, what: "those walking by day who are due come in", after: []}
     - {when: nightfall, name: departures, what: "those leaving tonight move to their first stretch", after: []}
     - {when: nightfall, name: night, what: "landmarks and trouble, good places, meetings, finds, then marks left", after: [roads.departures]}

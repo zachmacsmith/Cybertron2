@@ -95,7 +95,6 @@ reads:
   - crop.stage
   - crop.ripe_day
   - land.fence_stops
-  - fixture.encloses
   - fixture.level
   - way_through.open
   - building.level
@@ -119,7 +118,7 @@ requires:
   - {of: access, need: "may(person, building, enter) for the housed herd behind a barred door", why: "the one place a herding act needs a permission"}
   - {of: structures, need: "for a building, its soundness and how many sets of stalls it has. Structures builds, wears, mends, finishes and decays fences, and owns opening and shutting a gate", why: "R4: stalls house a herd; what a fence stops is land.fence_stops; herding's signs of a gap or an open gate round an empty home pasture read the fixture's facts"}
   - {of: farming, need: "nothing called. Where farming is loaded herding reads a crop stock's stage and ripe day; without it a herd simply meets no crop", why: "a ripe crop pulls a herd far; the words of herding's signs of beasts in a crop"}
-  - {of: life, need: "leave the remains of a beast of a kind and class at a parcel or a stretch (seen, hidden, or none), with what killed it", why: "starved, dead on the road, dead of sickness, killed by a predator (R10: remains are life's)"}
+  - {of: life, need: "life.leave_carcass: leave the remains of a beast of a kind and class at a parcel or a stretch (seen, hidden, or none), with what killed it", why: "starved, dead on the road, dead of sickness, killed by a predator (R10: remains are life's)"}
   - {of: roads, need: "a road's stretches as places with covers; where a travelling body is; delaying a party and turning it back; a party's note", why: "herds drift, are found, driven and led along stretches (R8)"}
   - {of: game, need: "the fact place.wild_sickness written by game where it is loaded", why: "R14: game contributes the wild hosts; herding never calls game"}
 announces:
@@ -135,6 +134,7 @@ announces:
   - {event: used, "on": herd, carries: "who worked or led its beasts (announced through acts; society tells the holders)"}
 reacts_to:
   - {event: died, of: life, does: "let_go for any herd the dead body was leading"}
+  - {event: set_off, of: roads, does: "a pack beast chosen to be led goes with its leader onto the first stretch (lead)"}
   - {event: arrived, of: roads, does: "a led herd comes onto the place with its leader; a pack beast stays led"}
 uses_forms:
   - {form: reduce, "on": "stock of kind grass", why: "grazing"}
@@ -154,20 +154,14 @@ contributes:
   rows_note: "yield crafts: herd, milk, slaughter, gather dung. Items: milk, meat, hide, tallow, dung, hen, egg. Act options of travel: lead (a pack beast), searching (for a herd). Reaction kinds (R19): a herd found loose by the road (drive on, drive back, take along, leave) and a group breaking off a driven herd (go after, let go). Signs: the herd, beasts astray, an empty home pasture, a trampled crop, a slaughter, a drive, sickness in a herd and in a beast's remains; less the fence and gate rows (structures') and 'whose beasts these are' (claims')."
   steps:
     - {when: dawn, name: break_in, what: "a world file's incident", after: []}
-    - {when: morning, name: follow, what: "led herds go where their leaders are; pack beasts fed", after: [roads.morning]}
-    - {when: night, name: split, what: "groups break off", after: [structures.night]}
-    - {when: night, name: wander, what: "unwatched herds wander and may take the road", after: [herding.split, farming.grow]}
-    - {when: night, name: trample, what: "herds standing in crops eat and tread", after: [herding.wander]}
-    - {when: night, name: road_night, what: "loose herds on the road", after: [herding.wander]}
-    - {when: night, name: rejoin, what: "split groups back with their herds", after: [herding.wander, herding.road_night]}
-    - {when: night, name: feed, what: "herds eat, hunger, starve, calve", after: [herding.trample, herding.rejoin, land.regrow]}
-    - {when: night, name: dung, what: "dung, the grazed mark, grazed stubble", after: [herding.feed]}
-    - {when: night, name: sickness_night, what: "sickness in herds", after: [herding.feed, game.disease]}
-    - {when: night, name: lay, what: "hens lay", after: []}
+    - {when: morning, name: follow, what: "led herds go where their leaders are; pack beasts fed", after: [roads.arrive_dawn]}
+    - {when: night, name: wander, what: "one step, in this order: groups break off (split); unwatched herds wander and may take the road (wander); herds standing in crops eat and tread (trample); loose herds on the road (road_night); split groups back with their herds (join)", after: [farming.grow, structures.wear, roads.night]}
+    - {when: night, name: graze, what: "herds feed (operation feed): grass, fodder, hunger, starving, calving; then dung, the grazed mark and grazed stubble (operation dung); hens lay (operation lay)", after: [land.regrow, woods.grow, herding.wander]}
+    - {when: night, name: sickness_night, what: "sickness in herds", after: [herding.graze, game.disease]}
   seed:
-    - {name: herds, what: "the world file's herds, their homes and tags", after: [land.parcels, roads.stretches]}
+    - {name: seed, what: "the world file's herds, their homes and tags", after: [land.parcels, roads.stretches]}
     - {name: hens, what: "each household's hens where the world file gives none", after: [structures.buildings]}
-    - {name: keeping_default, what: "with no society loaded, each herd's fed_from and housed_at are set to the stores and stalled buildings at hand on its home parcel's place (P4's default); a society's own seed step replaces them", after: [herding.herds, structures.buildings]}
+    - {name: keeping_default, what: "with no society loaded, each herd's fed_from and housed_at are set to the stores and stalled buildings at hand on its home parcel's place (P4's default); a society's own seed step replaces them", after: [herding.seed, structures.buildings]}
 gaps:
   - "Hens are not fed, do not die of age, hunger or sickness and are not housed; only a predator takes them (through goods' form on the store)."
   - "A herd on the road has no grass, water or weather of its own beyond the pack beast's rule."

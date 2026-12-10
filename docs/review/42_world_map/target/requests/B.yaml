@@ -1,6 +1,5 @@
 # Area B (farming, herding): facts and links wanted on other areas' types.
-fields:
-  - {type: place, field: wild_sickness, level: fact, unit: "by disease: share of wild hosts sick", writers: [game.disease], default: "none", why: "R14: game contributes the wild hosts of a herd disease. Herding reads this fact and never calls game; with no game loaded it is empty."}
+fields: []    # place.wild_sickness is now declared in types/place.yaml
 links: []     # fixture.encloses is already land's and structures'; the soil facts fertility, broken and crop_high are declared in types/parcel.yaml with farming's and herding's operations as writers
 wanted:      # not fields or links, said here so that the owners see them
   - {of: parcel, from: land, need: "base_fertility as a fact of the parcel (today inside the parcel's land value); ground (wet, hill) as a fact"}

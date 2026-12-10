@@ -16,6 +16,7 @@ row:
 attached:
   - {record: "knowledge's remembered", what: "whether one who draws it remembers the place, and under what name"}
 contributors: [land, woods, waters, herding, farming, foraging, game, fishing]
+# hunting registers none: game is the one author of every wild animal stock (R14 as revised)
 replaces: [resources, "the renewal rules' registry (fast, threshold, finite, endless, accrues as columns here; slow, young, dead, periodic, seasonal, shallows, willow, population as their owners' own steps)", wild_plants as stocks, wild_kinds as stocks]
 order: "none: looked up by name. Two features registering one name is a load error."
 notes:

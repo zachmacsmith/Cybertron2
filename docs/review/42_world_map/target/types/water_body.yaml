@@ -10,7 +10,8 @@ fields:
   name:   {level: structure, type: text, what: "what it is called"}
   kind:   {level: structure, type: kind, what: "lake, river or brook"}
   water_type: {level: fact, type: "a name (chalk stream, fen mere, upland beck and the like)", writers: [world_build], default: plain, what: "what sort of water it is; says how its fish and plants do"}
-  extent: {level: fact, type: number, unit: "km2 for a lake, km for a reach", writers: [world_build], default: 1, what: "how much water there is"}
+  length: {level: fact, type: number, unit: km, writers: [world_build], default: 0, what: "a reach's length; 0 for a lake. A run travels by it"}
+  area:   {level: fact, type: number, unit: km2, writers: [world_build], default: 0, what: "a lake's open water; 0 for a reach"}
   level:  {level: fact, type: number, unit: "0 dry, 1 its usual level, 2 over its banks", writers: [waters.night], default: 1, what: "how high the water stands, from the rain and thaw over its catchment and what comes from upstream"}
   flow:   {level: fact, type: number, unit: "0 still, 1 its usual flow", writers: [waters.night], default: 1, what: "how hard it runs; a lake's is 0"}
   spate:  {level: fact, type: bool, writers: [waters.night], default: false, what: "the river is in spate: too high and fast to ford or to work gear in"}

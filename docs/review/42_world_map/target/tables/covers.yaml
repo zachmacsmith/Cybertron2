@@ -11,10 +11,11 @@ row:
   clear_to_field:  {type: number, unit: "work units a unit of size", required: false, what: "the work to make it a field; absent: it cannot be cleared as it stands (a forest must first be felled to scrub)"}
   field_fertility: {type: number, required: false, what: "what a field cleared from it starts at, as a multiplier on the parcel's base fertility"}
   clear_to_built:  {type: number, unit: "work units a unit of size", required: false, what: "the work to make it built ground"}
+  grass:       {type: number, unit: "a plot at full growth", required: false, what: "how much grass it bears; sizes the grass stock land makes on it"}
+  turf:        {type: bool, required: false, what: "it is under turf: seed thrown on it unbroken takes poorly"}
   coarse:      {type: bool, required: false, what: "a cover of tracts and stretches only; no settlement parcel is made with it"}
 attached:
   - {record: roads.meeting_chance, what: "how likely two parties crossing on a stretch of this cover meet"}
-  - {record: "herding's grass columns", what: "grass a plot, and whether seed thrown on its turf takes (asked for by area B)"}
   - {record: "structures' ground", what: "if structures prefers to hold building_ground itself"}
 contributors: [land, woods, farming, waters, structures]
 replaces: [covers, clearing, terrains]

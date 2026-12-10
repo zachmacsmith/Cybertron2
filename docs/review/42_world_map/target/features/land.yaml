@@ -21,7 +21,7 @@ operations:
   take:            {"on": stock, changes: [stock.amount], what: "the answer to the form reduce for every kind whose row names no other answerer: at most what is there is taken, and what was got is told back. Announces stock_taken so the owner can follow (woods leaves brash)"}
   cut_back:        {"on": stock, changes: [stock.amount], what: "the answer to the form set_back: a share of the stock is lost (a flood, a blight, a hard winter)"}
   set_capacity:    {"on": stock, changes: [stock.capacity, stock.amount], what: "the most the ground bears of it is changed, and what stands is cut down to it (ground flooded by a dam, stools cut and come again in spring). Called by the feature that causes it"}
-  regrow:          {"on": stock, changes: [stock.amount], what: "the one regrowth rule, once a night for every stock land grows: toward capacity at its rate, slower in winter, with the kind's own floor (a threshold under which nothing comes back) or trickle (a little always comes). A kind grown by its owner is skipped (R2)"}
+  regrow:          {"on": stock, changes: [stock.amount], what: "the one regrowth rule, once a night for every stock land grows: toward capacity at its rate, slower in winter, with the kind's own floor (a threshold under which nothing comes back) or trickle (a little always comes). Grass comes back only on the share of a parcel not flooded. A kind grown by its owner is skipped (R2). Weather's night says it comes before this step"}
   divide:          {"on": stock, changes: [stock.amount, stock.capacity], what: "when the kernel splits or joins parcels, the stocks on them are shared out or summed by area, and clearing work goes with the ground"}
   set_gate:        {"on": fixture, changes: [way_through.open], what: "a gate opened or shut by hand"}
   clear:           {"on": parcel, changes: [clearing.toward_field, clearing.toward_built], what: "a unit of work is added toward a field or toward built ground, at the cost its cover's row gives. Refused where the cover's row gives none (a wood must first be felled to scrub)"}
@@ -30,15 +30,15 @@ queries:
   parcels_of:     {of: place, gives: "the parcels of a place, in a fixed order", askers: [roads, weather, senses, prompt, world_build, herding, game]}
   steps_between:  {of: parcel, gives: "steps along next_to between two parcels, or none", askers: [webs, herding, game, body, senses]}
   path:             {of: parcel, gives: "a shortest chain of parcels between two, ties broken by a keyed draw", askers: [body, herding]}
-  stocks_at:      {of: parcel, gives: "the stocks at a parcel, place, stretch or water body, by kind; a water parcel is answered with its body's", askers: [acts, senses, prompt, record, woods, waters, foraging, game, fishing, herding, webs]}
+  stocks_at:      {of: parcel, gives: "the stocks at a parcel, place, stretch or water body, by kind; a water parcel is answered with its body's", askers: [acts, senses, prompt, record, woods, waters, foraging, game, hunting, fishing, herding, farming, pests, webs]}
   fullness:       {of: stock, gives: "amount over capacity, 0 to 1", askers: [webs, acts, senses, woods, record]}
   take_share:     {of: stock, gives: "how much a unit of work takes as the stock thins: fullness raised to the kind's response (1 proportional, under 1 holds up until nearly gone, over 1 the easy ones go first)", askers: [acts, record]}
   growth_step:    {of: stock, gives: "tomorrow's amount under the regrowth rule, as a pure rule of amount, capacity, rate and season", askers: [record, world_build]}
   clearing_need:  {of: parcel, gives: "the work still to do to clear it to a field or to built ground, or why it cannot be", askers: [acts, prompt]}
-  fence_stops:     {of: parcel, gives: "the chance a herd or wild group gets from this parcel to a neighbour today: 1 where nothing encloses it, else by the enclosing fixture's kind, soundness and open gate. Asked the same way by kept and wild beasts", askers: [herding, game, pests]}
-  cover_shares:   {of: place, gives: "how much of a place is under each cover, by size; read at once, so cleared ground stops counting as wood the day it is cleared", askers: [game, foraging, pests, record]}
+  fence_stops:     {of: parcel, gives: "the chance a herd or wild group gets from this parcel to a neighbour today: 1 where nothing encloses it, else by the enclosing fixture's kind, soundness and open gate. Asked the same way by kept and wild beasts", askers: [herding, game, hunting, pests]}
+  cover_shares:   {of: place, gives: "how much of a place is under each cover, and under each ecosystem, by size, with its old wood, wet ground, rock, river length and lake; read at once, so cleared ground stops counting as wood the day it is cleared", askers: [game, hunting, foraging, pests, record]}
   lie_of:         {of: parcel, gives: "its side, height and neighbours as data for a line of words", askers: [prompt, senses, roads]}
-reads: [parcel.cover, parcel.size, parcel.side, parcel.height, parcel.next_to, parcel.part_of, parcel.on_water, parcel.base_fertility, stock.kind, stock.amount, stock.capacity, stock.at, fixture.level, fixture.kind, fixture.encloses]
+reads: [parcel.flooded, parcel.ecosystem, parcel.watercourse, parcel.ground,  parcel.size, parcel.side, parcel.height, parcel.next_to, parcel.part_of, parcel.on_water, parcel.base_fertility, stock.kind, stock.amount, stock.capacity, stock.at, fixture.level, fixture.kind, fixture.encloses]
 requires:
   - {of: kernel, need: "making and ending a stock, changing a parcel's kind, splitting and joining parcels with size conserved and each soil fact carried by area, the calendar's season, keyed draws", why: "land asks for every one of these and does none itself (P11)"}
   - {of: fixture, need: "for a fixture that encloses a parcel: its kind, its soundness level as a fact, and the link encloses; the gate's open or shut is land's own record on it", why: "what a barrier stops is land's rule, but the fence is structures' thing (R4)"}
@@ -48,9 +48,11 @@ announces:
   - {event: stock_taken, on: stock, carries: "who, how much, by what work"}
   - {event: stock_gone, on: stock, carries: "the kind; told once when a stock that does not come back is worked out"}
 reacts_to:
-  - {event: "split, joined", of: kernel, does: "divide: shares out or sums the stocks and the clearing work on the parcels concerned"}
+  - {event: made, of: kernel, does: "divide: when the made thing is a parcel split from another, its share of the stocks and of the clearing work comes with it, by area"}
+  - {event: ended, of: kernel, does: "divide: when a parcel ends by being joined into another, its stocks and clearing work are summed into that one"}
 uses_forms: []
 answers_forms:
+  - {form: reduce, on: "a stock kind over a whole place", how: "take, spread over the place's parcels by the amount each holds"}
   - {form: reduce, on: stock, how: "take: at most what is there; for every kind unless its row names its owner as the answerer"}
   - {form: set_back, on: stock, how: "cut_back: a share lost"}
 contributes:
@@ -61,7 +63,7 @@ contributes:
     - {verb: set, on: "fixture of kind gate", what: "open or shut it"}
   rows: {covers: 16, stock_kinds: 9, mark_kinds: 1, signs: 20, morning: 1, frame_lines: 1, params: 6, yield_crafts: 5}
   steps:
-    - {when: night, name: regrow, what: "stocks land grows come back", after: [weather.night]}
+    - {when: night, name: regrow, what: "stocks land grows come back", after: []}
   seed:
     - {name: places, what: "regions, places and the links between them", after: []}
     - {name: parcels, what: "each place's parcels, their neighbours and their ground", after: [land.places]}

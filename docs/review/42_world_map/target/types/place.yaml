@@ -28,6 +28,7 @@ fields:
   frost_nights: {level: fact, type: int, unit: nights, writers: [weather.night], default: 0, what: "how many nights running it has frozen hard; still water freezes and thaws by it"}
   days_since_heavy_rain: {level: fact, type: "int or none", unit: days, writers: [weather.night], default: null, what: "days since rain fell heavily here, none beyond ten"}
   warmth_sum:  {level: fact, type: number, unit: "degree days since the year turned", writers: [weather.night], default: 0, what: "the warmth the year has gathered so far; what grows or breeds by warmth reads it"}
+  wild_sickness: {level: fact, type: "{disease: share of wild hosts sick}", writers: [game.disease], default: null, what: "how far each herd disease runs among the wild beasts here; herding reads it and never asks game"}
 kinds:
   settlement: {what: "a village or hamlet: fine parcels, buildings, people living there", registered_by: land}
   camp:       {what: "a place people stop at without settling", registered_by: land}

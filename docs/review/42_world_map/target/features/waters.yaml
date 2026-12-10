@@ -9,7 +9,7 @@ records:
 scratch_day: {}
 scratch_night: {}
 operations:
-  seed:  {"on": water_body, changes: [stock.amount, reach.store], what: "at the world's making: each body is made with its links (downstream, the places it lies in, its catchment), every water parcel is put on a body (a lone water parcel gets a body of its own), and each body gets one stock of resident fish sized by its extent"}
+  seed:  {"on": water_body, changes: [stock.amount, reach.store], what: "at the world's making: each body is made with its links (downstream, the places it lies in, its catchment), every water parcel is put on a body (a lone water parcel gets a body of its own), and each body gets one stock of resident fish sized by its length or area; where a parcel beside it is flooded the fish have that much more water"}
   night: {"on": water_body, changes: [water_body.level, water_body.flow, water_body.spate, water_body.ice, reach.store], what: "each night, after the weather's: level and flow from the rain and thaw over the catchment (and the wetness of its ground), spate when the level passes its mark, ice on still water after a run of hard frosts and off again in a thaw"}
 queries:
   body_of:  {of: parcel, gives: "the water body a parcel is on, or the nearest one its watercourse belongs to", askers: [fishing, game, structures, roads, senses, record]}
@@ -20,7 +20,7 @@ queries:
   thawing:     {of: water_body, gives: "whether the ice is going or the snow of its catchment melting", askers: [fishing, game]}
   fish:        {of: water_body, gives: "the body's stock of resident fish; asked for a parcel, its body's", askers: [fishing, game, acts, senses, record]}
   upstream_order: {of: water_body, gives: "the order of parcels and of reaches going downstream, so what meets a run first is known", askers: [fishing]}
-reads: [water_body.kind, water_body.extent, water_body.water_type, water_body.fed_by, water_body.flows_to, water_body.lies_in, parcel.on_water, parcel.leads_to, parcel.watercourse, parcel.wetness,
+reads: [water_body.kind, water_body.length, water_body.area, parcel.flooded, water_body.water_type, water_body.fed_by, water_body.flows_to, water_body.lies_in, parcel.on_water, parcel.leads_to, parcel.watercourse, parcel.wetness,
         place.rain, place.snowfall, place.snow_lying, place.temperature, place.frost_nights, place.frozen, stock.amount, stock.capacity]
 requires:
   - {of: land, need: "making a stock at a water body, the regrowth rule for resident fish, and stocks_at answering a water parcel with its body's stock", why: "the fish is one stock held once; land grows it as it grows grass"}
