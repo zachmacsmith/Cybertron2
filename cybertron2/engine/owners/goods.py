@@ -1,14 +1,15 @@
 """The goods' owner (DA-20): the containers (a person's hands, a building's stock, a thing at a spot) and the goods, wear and
 pieces they hold. A change to `s["containers"]` goes through here: the primitives that make, use up, move and wear goods, applied
 through the journal (`w.apply("create", ...)`: each a named operation of this owner), and the load. A leaf beside the data: it knows
-the store, the tags and gear's pieces (gear.py), nothing of the features that use goods.
+the store and the tags, nothing of the features that use goods: a feature's own record of a good (gear's pieces) follows
+through the `goods` hooks (engine/packages.py), called inside these primitives.
 
 Thing kinds that are records of a feature (a set's gear and catch: the wild; a lot: process; a carcass's burial: things) keep their
 own fields through their own operations; this owner makes the container and holds its goods.
 """
 from __future__ import annotations
 
-from cybertron2.engine.features.gear import api as GE
+from cybertron2.engine import packages as PK
 from cybertron2.engine import tags as TG
 from cybertron2.engine.amounts import show
 from cybertron2.engine.data import ITEMS
@@ -75,6 +76,25 @@ def add(goods, item, q):
     goods[item] = round(goods.get(item, 0.0) + q, 6)
 
 
+_HOOKS: dict = {}
+
+
+def _hooks(point) -> list:
+    """The installed features' answers at a goods hook point, resolved once."""
+    if point not in _HOOKS:
+        _HOOKS[point] = PK.hook("goods." + point)
+    return _HOOKS[point]
+
+
+def _life(item, w) -> float:
+    """A tool's life in standard uses: a feature's answer, else the item's own."""
+    for f in _hooks("life"):
+        n = f(item, w)
+        if n is not None:
+            return n
+    return float(ITEMS[item]["life"])
+
+
 def p_transfer(w, src, dst, item, qty):
     g = w.goods(src)
     if g.get(item, 0.0) + 1e-9 < qty:
@@ -82,8 +102,8 @@ def p_transfer(w, src, dst, item, qty):
     b_src, b_dst = g[item], w.goods(dst).get(item, 0.0)
     g[item] = round(g[item] - qty, 6)
     add(w.goods(dst), item, qty)
-    if GE.pieced(item):
-        GE.on_transfer(w, w.s["containers"][src], w.s["containers"][dst], item, b_src, b_dst, qty)
+    for f in _hooks("moved"):
+        f(w, w.s["containers"][src], w.s["containers"][dst], item, b_src, b_dst, qty)
     wear = w.s["containers"][src]["wear"]
     if item in wear and g[item] < 1 - 1e-9:                                # the worn tool goes with the last of them
         w.s["containers"][dst]["wear"][item] = wear.pop(item)
@@ -93,8 +113,8 @@ def p_transfer(w, src, dst, item, qty):
 def p_create(w, dst, item, qty, why=""):
     before = w.goods(dst).get(item, 0.0)
     add(w.goods(dst), item, qty)
-    if GE.pieced(item):
-        GE.on_create(w, w.s["containers"][dst], item, before, w.goods(dst)[item])
+    for f in _hooks("created"):
+        f(w, w.s["containers"][dst], item, before, w.goods(dst)[item])
     return qty
 
 
@@ -103,8 +123,8 @@ def p_destroy(w, src, item, qty, why=""):
     q = min(qty, g.get(item, 0.0))
     before = g.get(item, 0.0)
     g[item] = round(g.get(item, 0.0) - q, 6)
-    if GE.pieced(item):
-        GE.on_destroy(w, w.s["containers"][src], item, before, g[item])
+    for f in _hooks("destroyed"):
+        f(w, w.s["containers"][src], item, before, g[item])
     return q
 
 
@@ -112,10 +132,12 @@ def p_wear(w, container, item, uses):
     """Wear on a tool or weapon (D2-46): a use's wear in standard uses; at its life the tool breaks and one is gone. Pieced gear wears
     its piece in use, which at 0 uses is broken and kept, wanting mending (u3 §3.2); the older tools' lives are converted (D2-310)."""
     c = w.s["containers"][container]
-    if GE.pieced(item):
-        return GE.wear(w, c, item, uses)
+    for f in _hooks("wear"):
+        broke = f(w, c, item, uses)
+        if broke is not None:
+            return broke
     c["wear"][item] = round(c["wear"].get(item, 0.0) + uses, 4)
-    if c["wear"][item] >= GE.life_of(item, w) - 1e-9:
+    if c["wear"][item] >= _life(item, w) - 1e-9:
         c["wear"][item] = 0.0
         p_destroy(w, container, item, 1, "worn out")
         return True

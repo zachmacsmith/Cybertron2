@@ -3,10 +3,10 @@ imports any other module of it.
 
 - **rows** (rows/layers/gear.py, data only): `ITEMS`, `RECIPES`, `LIVES`, `SET_GEAR` (a set method's gear), `SET_MOST` (one setting lays at
   most), `plural` (data.py joins the rows into the engine's ITEMS and TECHNIQUES from the rows registry itself);
-- **a piece and its lives** (gear.py): whether a good is pieced, an older tool's wear-map life, the pieces a container holds and how
+- **a piece and its lives** (gear.py): whether a good is pieced, the pieces a container holds and how
   many are sound (`held_pieces`, `sound_held`, by the container's id), the making craft of a good;
-- **the primitives** (world.py's PRIMITIVES): `p_lay`, `p_unlay`, `p_rot`, `p_mend`; and the goods' owner's hooks that move pieces
-  with goods (`on_create`, `on_transfer`, `on_destroy`) and wear one (`wear`);
+- **the primitives** (world.py's PRIMITIVES): `p_lay`, `p_unlay`, `p_rot`, `p_mend`; the goods' owner's hooks that move pieces with
+  goods and wear one are gear's package's (package.py, the `goods` hooks), not names of this interface;
 - **set gear**: whether a set thing is placed gear (`placed`) and its record before laying (`nothing_laid`), what it has laid and
   its pieces, how many still fish, how many are broken (`broken_laid`; in hand, `broken`), a night's wear, pieces torn away;
 - **the night**: `rot_night`, once a night after the wild (night.py);
@@ -25,8 +25,8 @@ from cybertron2.engine.rows.layers.gear import (  # noqa: F401  gear's rows (the
     ITEMS, LIVES, RECIPES, SET_GEAR, SET_MOST, plural,
 )
 from cybertron2.engine.features.gear.gear import (  # noqa: F401  pieces, their lives, the primitives, set gear, the night, words
-    broken, broken_laid, count, craft_of, fishing, held_pieces, held_words, laid, life_of, life_words, named, nothing_laid, on_create,
-    on_destroy, on_transfer, p_lay, p_mend, p_rot, p_unlay, pieced, placed, rot_night, sound_held, tear, wear, worn_night,
+    broken, broken_laid, count, craft_of, fishing, held_pieces, held_words, laid, life_words, named, nothing_laid, p_lay, p_mend, p_rot,
+    p_unlay, pieced, placed, rot_night, sound_held, tear, worn_night,
 )
 from cybertron2.engine.features.gear.state import check  # noqa: F401  its records' fields checked (rule C)
 

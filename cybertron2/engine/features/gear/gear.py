@@ -158,6 +158,13 @@ def wear(w, c, item, uses) -> bool:
     return use["life"] <= 1e-9
 
 
+# the goods' owner's hook for wear (package.py); its others are on_create, on_destroy and on_transfer, each given the owner's
+# own container records inside its primitives
+def goods_wear(w, c, item, uses):
+    """A use's wear on a pieced good; None for a good with no pieces (the goods' owner wears it by its life)."""
+    return wear(w, c, item, uses) if pieced(item) else None
+
+
 def p_lay(w, src, dst, item, qty):
     """Gear laid from hands into a set thing (u2 §3, fault 12): `qty` sound pieces of `item` (snares a count) leave `src`'s goods for
     the set's `gear` and `pieces`. Returns the number laid."""
