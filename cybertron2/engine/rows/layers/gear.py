@@ -145,6 +145,4 @@ def technique_rows() -> dict:
 
 
 def plural(item) -> str:
-    return {"gill net": "gill nets", "dip net": "dip nets", "set line": "set lines", "hand line": "hand lines", "keep box": "keep boxes",
-            "salting tub": "salting tubs", "fishing rod": "fishing rods", "bone hook": "bone hooks", "copper hook": "copper hooks",
-            "wicker trap": "wicker traps", "snare": "snares"}.get(item, item + "s")
+    return {"keep box": "keep boxes"}.get(item, item + "s")

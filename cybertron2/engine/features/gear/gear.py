@@ -512,4 +512,4 @@ def held_words(w, cid) -> list:
 
 
 def named(item, n) -> str:
-    return f"{'a' if n == 1 else n} {item if n == 1 else plural(item)}" if n == 1 else f"{n} {plural(item)}"
+    return f"a {item}" if n == 1 else f"{n} {plural(item)}"
