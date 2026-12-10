@@ -6,7 +6,6 @@
   "tests/test_cybertron2_act_fixes.py": 0.0,
   "tests/test_cybertron2_attend_found.py": 5.2,
   "tests/test_cybertron2_branch.py": 21.0,
-  "tests/test_cybertron2_buildings.py": 7.3,
   "tests/test_cybertron2_capacity.py": 0.0,
   "tests/test_cybertron2_catch_luck.py": 0.0,
   "tests/test_cybertron2_clocks.py": 0.0,
@@ -78,6 +77,7 @@
   "cybertron2/engine/features/farming/tests/test_cybertron2_farm.py": 0.0,
   "cybertron2/engine/features/farming/tests/test_cybertron2_crop_growth.py": 0.0,
   "cybertron2/engine/features/farming/tests/test_cybertron2_base_fertility.py": 0.0,
-  "cybertron2/engine/features/waters/tests/test_cybertron2_water_bodies.py": 28.5
+  "cybertron2/engine/features/waters/tests/test_cybertron2_water_bodies.py": 28.5,
+  "cybertron2/engine/features/building/tests/test_cybertron2_buildings.py": 7.3
  }
 }

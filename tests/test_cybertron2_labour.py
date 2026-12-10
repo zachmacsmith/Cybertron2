@@ -6,10 +6,9 @@ from cybertron2.engine import day as DY
 
 from cybertron2.engine import knowledge as KN, labour as LA, needs as NE, night as N, verbs as V
 from cybertron2.engine import view as VI
-from cybertron2.engine.data import FITTINGS, PHYSICS
-from cybertron2.engine.features.building import api as BL
+from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.here import Here, Mind
-from cybertron2.engine.world import SEASONS, World, load_spec
+from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.owners import body as BO
 from cybertron2.engine.features.life import api as LF
 
@@ -109,31 +108,6 @@ def test_an_unpractised_craft_fades_partly_and_comes_back_quickly():
     KN.tried(Here(w2, n), Mind(w2, n), tech, True, units=5)
     assert back > (r2["skill"] - faded) * 1.5                                     # relearning is quicker than learning (x3 practice
     # below one's best, on record learning's saturating curve: about 1.9 times the gain here)
-
-
-def test_a_worn_mill_grinds_half_until_dressed():
-    w = world()
-    bid = "reed_house"
-    b = w.s["buildings"][bid]
-    b["fittings"]["millstones"] = 1
-    life = FITTINGS["millstones"]["wear"]["life"]
-    assert BL.fittings_worked(["water wheel"]) == ["water wheel", "millstones"]            # the river turns the same stones
-    b["worn"] = {"millstones": {"used": life, "since": 0}}
-    assert BL.is_worn(w.p, b, "millstones", w.d, w.year_days())
-    assert BL.wear_factor(w.p, b, ["millstones"], w.d, w.year_days()) == 0.5
-    assert not BL.is_worn(world(ZERO).p, b, "millstones", w.d, w.year_days())   # off: no wear
-    here = Here(w, "Edric")
-    BL.mend_fitting(here, bid, "millstones")
-    assert not BL.is_worn(w.p, w.s["buildings"][bid], "millstones", w.d, w.year_days())
-
-
-def test_a_leat_silts_with_time():
-    w = world()
-    b = {"built_day": 0}
-    year = w.year_days()
-    days = FITTINGS["water wheel"]["wear"]["years"] * year
-    assert not BL.is_worn(w.p, b, "water wheel", int(days) - 1, year)
-    assert BL.is_worn(w.p, b, "water wheel", int(days) + 1, year)
 
 
 def test_farming_families_start_with_the_sowing_lore_and_others_do_not():

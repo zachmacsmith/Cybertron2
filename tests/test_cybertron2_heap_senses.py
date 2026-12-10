@@ -76,12 +76,6 @@ def test_a_large_wet_store_left_out_smells_then_draws_rats():
     assert not any("rats" in row["text"](x) for _, row in BN.true_rows(rows, x))
 
 
-def test_a_fitting_begun_shows_on_its_building():
-    w = _w()
-    b = w.s["buildings"]["mill_house"]
-    assert "a water wheel and leat begun, its materials in (about 150 units of work left)" in BL.space_words(b, w.goods(b["stock"]))
-
-
 def test_goods_left_at_a_door_stay_the_houses_to_use_sell_and_lose_by_theft():
     from cybertron2.engine import knowledge as KN, verbs as V
     from cybertron2.engine.here import Mind
@@ -110,7 +104,6 @@ def test_a_camps_fire_burns_its_woodpile_at_the_door_when_its_store_has_none():
 
 def test_a_hearth_and_a_ring_in_one_room_are_one_fire_and_the_prompt_says_what_it_burns():
     from cybertron2.engine import prompt as PR
-    from cybertron2.engine.features.building import api as BL
     w = _w()
     b = w.s["buildings"]["mason_cottage"]
     b["fittings"] = {**b["fittings"], "hearth": 1, "fire ring": 1}

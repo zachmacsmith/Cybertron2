@@ -255,24 +255,6 @@ def test_the_bulk_processes_take_up_to_their_batch():
     assert TECHNIQUES["salt fish"]["inputs"] == {"fish": 40, "salt": 10}            # D2-283: 40 kg a unit
 
 
-# ---------------------------------------------------------------------- a build act costs what is left; practice for every act
-def test_a_build_act_costs_what_is_left_and_every_act_practises():
-    """D2-324 (u7 §5.4): a build act on a work with little left costs 1 unit, not a flat 2; u7 §5.2: each act practises."""
-    from tests.test_cybertron2_buildings import do as bdo, world as bworld
-    w = bworld()
-    r = bdo(w, "Ivo", do="build", what="small room", at="Combe Moor", name="Test Hut")
-    assert r.startswith("You began Test Hut"), r
-    bid = next(b for b, x in w.s["buildings"].items() if x["name"] == "Test Hut")
-    sk0 = float((w.s["know"]["Ivo"].get("small room") or {}).get("skill", 1.0))
-    assert V.cost(Here(w, "Ivo"), {"do": "build", "what": "small room", "at": "Test Hut"}) == 2
-    w.s["buildings"][bid]["unfinished"]["units_left"] = 0.6
-    assert V.cost(Here(w, "Ivo"), {"do": "build", "what": "small room", "at": "Test Hut"}) == 1
-    w.s["buildings"][bid]["unfinished"]["units_left"] = 4.0
-    bdo(w, "Ivo", do="build", what="small room", at="Test Hut")
-    sk1 = float(w.s["know"]["Ivo"]["small room"]["skill"])
-    assert sk1 > sk0                                                                 # practised on an act that did not finish it
-
-
 # ---------------------------------------------------------------------- the keeping curve (D2-289, D2-295; basis §3)
 def test_spoil_rates_match_the_keeping_curve_and_the_cured_depths_are_goods():
     from cybertron2.engine.data import ITEMS

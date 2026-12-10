@@ -3,7 +3,6 @@ takes once the engine is imported."""
 import pytest
 
 from cybertron2.engine import packages as PKG
-from cybertron2.engine.features.wild import api as WMI
 
 
 def test_the_installed_packages_parts_take_the_arguments_the_core_passes():
@@ -62,16 +61,6 @@ def test_a_hook_point_that_does_not_take_its_declared_arguments_or_is_not_a_func
     with pytest.raises(TypeError, match="not a function"):
         PKG._check((PKG.Package(name="fake", work={"meet": "fake_package_code:later"}),))
     PKG._check((PKG.Package(name="fake", work={"meet": ("fake_package_code:any_",)}),))
-
-
-def test_a_package_gives_its_own_fields_to_a_building_made_and_never_the_cores():
-    from cybertron2.engine.features.building import api as BD
-    assert WMI.made({"crew": ["Ada", "Bo"], "gap": "shut", "name": "x"}) == {"crew": ["Ada", "Bo"], "gap": "shut"}
-    s = {"buildings": {"b1": {"name": "a weir"}}}
-    BD.given(s, "b1", {"gap": "open"})
-    assert s["buildings"]["b1"] == {"name": "a weir", "gap": "open"}
-    with pytest.raises(ValueError, match="core's fields"):
-        BD.given(s, "b1", {"name": "taken"})
 
 
 def test_a_registry_entry_is_checked_at_load_for_its_key_and_what_it_names(tmp_path, monkeypatch):
