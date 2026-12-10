@@ -46,6 +46,7 @@ queries:
   rack_room:  {of: building, gives: "kg more its racks take for a process, and why a loading is refused (stuff, room)", askers: [acts, prompt, book]}
   recipe_of:  {of: "a recipe", gives: "whether it is done at once, loads a lot, hangs in a building, salts", askers: [acts, prompt]}
   can_make:   {of: "a recipe, here", gives: "the fitting it wants and whether one is here and sound; acts joins this with knowledge and means", askers: [acts]}
+  lots_state: {of: building, gives: "the lasting state of its lots for a rule's condition: kg done, kg in process, the fire out last night, room left. All lots there: whose they are is the asker's to filter by claims", askers: [book, prompt]}
   lot_words:  {of: holder, gives: "a lot as one sees it", askers: [senses, prompt]}
   smoked:     {of: building, gives: "what hung in the smoke last night and whether the fire burned", askers: [senses]}
 reads: [burning.lit, fire.burning, fire.fuel_reach, building.fittings, building.built_of, building.finished, holder.goods, holder.kind, holder.in, holder.at, holder.at_door, place.wet, water_body.spate, structures.fitting_worn, structures.floor, structures.room_for, structures.store_of, goods.amount, gear.sound]
@@ -57,6 +58,7 @@ requires:
   - {of: water_body, need: "a spate at the water a parcel is on", why: "retting in water"}
 announces:
   - {event: hung, "on": holder, carries: "who loaded it, where (R12: claims makes the claim; the lot keeps no `by` or household)"}
+  - {event: taken_down, "on": holder, carries: "who took which done lot down, into which holder"}
   - {event: lot_done, "on": holder, carries: "what it became, how much"}
   - {event: made, "on": holder, carries: "who, which recipe, what"}
 contributes:
@@ -67,7 +69,7 @@ contributes:
   rows: {recipes: 24, processes: 6, items: 25, fittings: 7, keeping_conditions: 5, signs: 10, marks: 1, lore: 8, morning: 1, params: 15}
   steps:
     - {when: night, name: demands, what: "what each smoke fire wants tonight", after: [weather.night]}
-    - {when: night, name: lots_night, what: "each lot's condition tonight", after: [fire.burn, fire.loose]}
+    - {when: night, name: lots_night, what: "each lot's condition tonight", after: [fire.loose], before: [goods.keep]}
     - {when: night, name: finish, what: "done lots become their output", after: [goods.keep]}
 gaps:
   - "Each stage of a cure is its own item; with goods as amounts this is the only way to say half done (paused, DA-21)."

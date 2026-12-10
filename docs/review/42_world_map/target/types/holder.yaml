@@ -9,7 +9,7 @@ links:
   - {name: "on", to: stretch, what: "a heap or cache on the road: the stretch it lies at (R8)"}
   - {name: at_door, to: building, what: "a heap at a building's door: its woodpile, or what would not fit inside"}
   - {name: of, to: fixture, what: "a vessel that belongs to a fixture: the catch of set gear, a weir's traps"}
-  - {name: overflows_to, to: holder, what: "a store only: the store that takes what does not fit here (R13). Set by society through structures.set_overflow; unset, the rest goes to a heap at the door"}
+  - {name: overflows_to, to: holder, what: "a store only: the store that takes what does not fit here (R13). Set by society (households) through goods.set_overflow; unset, the rest goes to a heap at the door"}
 fields:
   kind:     {level: structure, type: "hands | store | heap | cache | vessel", what: "fixed when it is made; a heap that is hidden is ended and a cache made (the kernel's change of kind)"}
   tag:      {level: structure, type: "T1, T2, ...", what: "the short handle people name a thing at a spot by; given by the kernel's tag service when it is made"}
@@ -21,6 +21,6 @@ kinds:
   store:  {what: "a building's store; where its goods lie inside (which space, which sack) is worked out by structures, not stored", registered_by: structures}
   heap:   {what: "goods left in the open at a spot, at a door or on the road. A small one reads as a pack: that is a word for its size, not a kind", registered_by: goods}
   cache:  {what: "goods hidden under brush, buried or off the road", registered_by: goods}
-  vessel: {what: "goods held in or on a made thing, or laid out to change: a loading on racks, by a hearth, in a tub, flax laid to ret, the catch of set gear", registered_by: processing, adds: "processing's lot record when it was loaded to become something; fishing's and game's catch record when it is a set's"}
+  vessel: {what: "goods held in or on a made thing, or laid out to change: a loading on racks, by a hearth, in a tub, flax laid to ret, the catch of set gear", registered_by: processing, adds: "processing's lot record when it was loaded to become something; fishing's and hunting's catch record when it is a set's"}
 gaps:
   - "Goods are amounts in a holder; only gear has pieces with a life of their own (goods with identity is paused, DA-21)."

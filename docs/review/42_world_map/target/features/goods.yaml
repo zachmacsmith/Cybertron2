@@ -30,13 +30,15 @@ operations:
   meet_need:  {"on": holder, changes: [], what: "a need met from holders in the order given, each good at the worth given, until enough is used up. The order is the caller's: it comes from access.means, never from goods"}
   fetch:      {"on": holder, changes: [], what: "a good drawn from holders in the order given into one holder"}
   keep_night: {"on": holder, changes: [holder.goods, goods.scratch_night.went_off], what: "the one spoiling pass: every holder's goods lose tonight's share by item and by the conditions each portion lies under; the lost share becomes what the item says; a gone-off mark where fresh food went"}
+  set_overflow: {"on": holder, changes: [], what: "society (households) says which store takes what does not fit in this one: asks the kernel to set holder.overflows_to (R13). Goods only keeps the link; structures spills along it"}
   reduce:     {"on": holder, changes: [], what: "the form others call to destroy goods they do not own (fire, vermin, a flood): takes a holder, what and how much, and a cause; applied as use_up"}
 queries:
   amount:     {of: holder, gives: "how much of a good it holds", askers: [acts, structures, processing, fire, gear, herding, farming, body, exchange, book, prompt]}
   weight:     {of: holder, gives: "the kg it holds, and what one more unit of a good weighs", askers: [acts, roads, structures]}
   keep_rate:  {of: "a good in a holder", gives: "the share lost a night: its base times every condition its portion lies under", askers: [prompt, book, world_build]}
   lying_at:   {of: "a parcel, stretch or place", gives: "the heaps, caches and vessels there", askers: [senses, acts, structures, processing, game, pests]}
-  words:      {of: holder, gives: "its goods as one judges them: the three largest, each with a band or a count", askers: [senses, prompt]}
+  contents_seen: {of: holder, gives: "its goods as one judges them by eye: the three largest, each with a band or a count", askers: [senses, prompt, memory]}
+  kinds_of:   {of: "an item", gives: "the classes of goods it belongs to (fish, fuel, keeping food): the one vocabulary the book's rules name", askers: [book, prompt]}
   is_item:    {of: "a world file's goods", gives: "whether each is a registered item", askers: [world_build]}
 reads: [holder.goods, holder.kind, holder.hidden, holder.at, holder.in, place.wet, place.frozen]
 requires:
@@ -45,9 +47,9 @@ requires:
   - {of: place, need: "tonight's wet, cold and season as facts", why: "R6: the default conditions (open dry, open wet, frost, the warm season) read facts, not weather"}
 announces:
   - {event: goods_made, "on": holder, carries: "item, amount, why"}
-  - {event: goods_moved, "on": holder, carries: "from, to, item, amount, who, cause"}
+  - {event: goods_moved, "on": holder, carries: "from and into which holder, item, amount, who caused it, by which act (give, leave, take, lift, take down, spill, settle, a rule), for whom"}
   - {event: goods_used_up, "on": holder, carries: "item, amount, why"}
-  - {event: left, "on": holder, carries: "who put a heap or cache down, where (R16: claims makes the claim; goods keeps no `by`)"}
+  - {event: left, "on": holder, carries: "who put a heap or cache down, where, and at whose door if at one (R16: claims makes the claim; goods keeps no `by`)"}
 answers_forms: [{form: reduce, "on": holder, how: "use_up with the caller's cause; announces goods_used_up"}]
 contributes:
   verbs: [move]
@@ -56,8 +58,8 @@ contributes:
     - {verb: give, "on": "holder of kind hands or store", what: "the moving half only; the giving is exchange's"}
   rows: {items: 2, keeping_conditions: 9, act_options: 2, signs: 10, marks: 1, params: 25, frame_lines: 1}
   steps:
-    - {when: night, name: keep, what: "goods spoil where they lie: one pass over every holder", after: [weather.night, fire.burn, processing.lots_night, structures.wear_night]}
-  seed: [{name: holders, what: "hands for every body, a store for every building, things lying from the start", after: [structures.seed, body.seed]}]
+    - {when: night, name: keep, what: "goods spoil where they lie: one pass over every holder", after: []}   # a floor step names no later layer: processing.lots_night, structures.wear and fire.loose say `before: [goods.keep]` (P10)
+  seed: [{name: holders, what: "heaps and caches lying from the start. Hands and stores are made by body's and structures' seed steps through goods.seed, so this step names no later layer", after: []}]
 registries:
   items: "tables/items: a row is contributed by the feature that produces the good; other features attach their records"
   keeping_conditions: "tables/keeping_conditions: rows by any feature"

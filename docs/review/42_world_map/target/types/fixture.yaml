@@ -1,12 +1,13 @@
 type: fixture
 realm: world
 families: [made_thing]
-what: "A built thing that is not entered: a fence or wall, a gate, a weir, field works, a bridge or ford, a standing stone, carved post or cairn, a grave, gear set at a spot. Structures makes and ends every one; the feature that uses it attaches its own record (R4)."
+what: "A fixed thing at a spot that is not entered, made or not (a landmark nobody built is one with no cost and no wear): a fence or wall, a gate, a weir, field works, a bridge or ford, a standing stone, carved post or cairn, a grave, gear set at a spot. Structures makes and ends every one; the feature that uses it attaches its own record (R4)."
 links:
   - {name: at, to: parcel, what: "the parcel it stands on or bounds"}
   - {name: "on", to: stretch, what: "a bridge, a ford or a roadside cairn: the stretch it is at (R8)"}
   - {name: across, to: water_body, what: "a weir, or gear set in water: the water it stands in"}
-  - {name: over, to: remains, what: "a grave or a cairn raised over the dead; absent for a cairn raised as a monument"}
+  - {name: encloses, to: parcel, what: "a fence, hedge, wall or gate: the parcel it encloses. Land and herding read it to say what a barrier stops"}
+  - {name: over, to: remains, what: "a grave or a cairn raised over the dead; absent for a cairn raised as a monument. The one link between the dead and their grave: read backwards it is what area E called remains.in"}
 fields:
   kind:      {level: structure, type: "a row of tables/buildables, or a kind of set gear", what: "what it is; fixes which features attach a record and whether it wears as a structure or as gear"}
   name:      {level: structure, type: "text or none", what: "a monument's or a bridge's name, if it has one"}
@@ -23,7 +24,7 @@ kinds:
   carved_post:    {what: "a monument with places for written lines", registered_by: structures, adds: "nothing; lines on it are marks"}
   cairn:          {what: "a heap of stones raised as a monument, or over the dead (link over)", registered_by: structures, adds: "nothing"}
   grave:          {what: "a grave dug beside the dead and filled over them; its digging is ordinary unfinished work", registered_by: life, adds: "life's record: shallow or deep (area E)"}
-  set_gear:       {what: "snares, traps, a net or a line set at a spot; its catch lies in a holder of kind vessel linked to it", registered_by: fishing, adds: "fishing's or game's record of what the set is doing; gear's record of the pieces laid in it"}
+  set_gear:       {what: "snares, traps, a net or a line set at a spot; its catch lies in a holder of kind vessel linked to it", registered_by: gear, adds: "gear's record of the pieces laid in it (its wear); fishing's record of what a set in water is doing, hunting's for one on land. Made and ended by gear.lay and gear.take_up, not by the build verb"}
 gaps:
   - "Only buildings and weirs wear today. A wall, a bridge, a cairn or a ditch never wears or breaks; the rate would be a column of its row in tables/buildables and structures' night would apply it."
   - "A fixture is never taken apart for its materials."

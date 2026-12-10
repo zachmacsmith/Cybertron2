@@ -51,8 +51,7 @@ operations:
   write_line:   {"on": building, changes: [], what: "a line painted or carved in one of the places of a building or monument, or its builders' description: a mark of kind written_line made, the one it covers removed"}
   erase_line:   {"on": building, changes: [], what: "a line scratched out, or faded with a break: its mark removed"}
   set_stowing:  {"on": holder, changes: [stowing.orders], what: "society (the book) says what is kept where in a store"}
-  set_overflow: {"on": holder, changes: [], what: "society says which store takes what does not fit in this one: asks the kernel to set holder.overflows_to (R13)"}
-  spill:        {"on": holder, changes: [], what: "after goods come into a store that no longer fits them: the rest is moved (goods.move, cause spilled) to the store its link names, else to today's heap at the door"}
+  spill:        {"on": holder, changes: [], what: "after goods come into a store that no longer fits them: the rest is moved (goods.move, cause spill) to the store its link overflows_to names (set by households through goods.set_overflow), else to today's heap at the door"}
 queries:
   floor:          {of: building, gives: "its floor, footprint, storeys, free floor and places for lines", askers: [processing, fire, herding, senses, prompt]}
   room_for:       {of: building, gives: "whether goods fit in its store, how much more of a good it takes, and what is full in words", askers: [acts, processing, herding, exchange, book, prompt]}
@@ -66,6 +65,8 @@ queries:
   work_left:      {of: "a building or fixture", gives: "what is under way on it and the units left", askers: [acts, senses, prompt, life, fishing]}
   fitting_worn:   {of: "a fitting in a building", gives: "whether it is worn, and the factor on what is made at it", askers: [processing, acts, senses]}
   built_at:       {of: "a parcel, stretch or place", gives: "the buildings and fixtures there, by kind", askers: [acts, senses, farming, herding, fishing, roads, life, prompt]}
+  as_seen:        {of: building, gives: "a building as seen from outside: its kind, stuff, soundness in words, door, work under way", askers: [senses, memory, prompt]}
+  gaps:           {of: building, gives: "the gaps its stuff and its damage leave, by size of beast that gets through", askers: [game, pests, hunting]}
   store_of:       {of: building, gives: "its store's holder", askers: [acts, fire, processing, herding, households, book, exchange, conflict]}
 reads: [building.fittings, building.rooms, building.built_of, building.finish, building.finished, building.level, fixture.kind, fixture.level, holder.goods, holder.kind, holder.overflows_to, holder.at_door, holder.in, holder.made_day, parcel.cover, parcel.size, place.wet, place.frozen, place.wind, goods.amount, goods.weight]
 requires:
@@ -75,7 +76,7 @@ requires:
   - {of: land, need: "a cover's built ground and what may be built on it", why: "ground_free, cost"}
   - {of: place, need: "tonight's wet, cold and wind as facts", why: "R6: wear reads facts, never weather"}
 announces:
-  - {event: built, "on": building, carries: "who worked on it, what it is, where (R16: claims makes the claim; also for a fixture)"}
+  - {event: built, "on": building, carries: "the party acted for, everyone who worked on it, what it is, where (R16: claims makes the claim; also announced on a fixture: a weir, a cairn, a grave)"}
   - {event: fitted, "on": building, carries: "the fitting put in (fire makes a hearth's fire; herding hears of stalls)"}
   - {event: broke, "on": building, carries: "from and to which soundness, by what cause (also for a fixture)"}
   - {event: works_done, "on": building, carries: "a room added, rebuilt, a finer finish"}
@@ -83,7 +84,7 @@ reacts_to:
   - {event: goods_moved, of: goods, does: "spill, when the holder moved into is a store"}
   - {event: goods_made, of: goods, does: "spill, likewise"}
 answers_forms:
-  - {form: damage, "on": building, how: "soundness down by the steps given, since reset, a break mark, the broke event"}
+  - {form: damage, "on": building, how: "soundness down by the steps given, since reset, a break mark, the broken event"}
   - {form: damage, "on": fixture, how: "the same, for every kind that wears as a structure. Set gear's damage is answered by gear"}
 contributes:
   verbs: [build, write, erase]
@@ -93,9 +94,9 @@ contributes:
     - {verb: work, "on": "a worn fitting", what: "set it right"}
   rows: {buildables: 8, fittings: 8, spaces: 8, built_of: 4, finishes: 4, keeping_conditions: 9, items: 1, signs: 48, marks: 3, lore: 6, frame_lines: 1, morning: 2, params: 45}
   steps:
-    - {when: night, name: wear, what: "wear and breaks on every building and fixture that wears", after: [weather.night, fire.loose]}
+    - {when: night, name: wear, what: "wear and breaks on every building and fixture that wears", after: [weather.night, fire.loose], before: [goods.keep]}
   seed:
-    - {name: buildings, what: "buildings with rooms, fittings and soundness; fixtures with their kinds", after: [land.parcels]}
+    - {name: seed, what: "buildings with rooms, fittings and soundness; fixtures with their kinds", after: [land.parcels]}
 gaps:
   - "Fixtures other than weirs do not wear or break (see types/fixture.yaml)."
   - "Nothing built is ever pulled down."

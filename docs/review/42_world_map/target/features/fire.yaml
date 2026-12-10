@@ -44,10 +44,10 @@ operations:
   burn:       {"on": fire, changes: [burning.lit, burning.wants, burning.went_out, building.warmth, parcel.smoke, fire.scratch_night.unlit], what: "tonight's fires: a hearth fire burns if someone sleeps in the building and its store or woodpile has the fuel (all or nothing); a smoke fire if fed and fuelled; an open fire is made for those who meant to and sleep out, shared at one spot. Rain and wind raise the fuel under no roof and may put it out. Writes warmth and smoke"}
   catch:      {"on": building, changes: [], what: "a fire gets loose: a lit smoke fire by its building's chance, or an incident handed in (the harness). The kernel makes a loose fire; a reaction is offered (R19)"}
   burn_loose: {"on": fire, changes: [], what: "a loose fire burns: the building damaged (form damage), its store and what hangs in it destroyed but for the fireproof part (form reduce), each other building on the parcel catching by what it is built of; a burn mark; the fire ended"}
-  burn_fuel:  {"on": holder, changes: [], what: "fuel used up from holders in order for a given heat, cheapest first, all or nothing (through goods.use_up)"}
+  burn_fuel:  {"on": holder, changes: [], what: "fuel used up from holders in order for a given heat, cheapest first, all or nothing (through goods.use_up). Also what life calls to burn the dead: a fire of fuel enough at the spot"}
 queries:
   heat_of:     {of: "goods", gives: "the heat in a set of goods, the fuel order, and a heat in words ('2 firewood or 0.5 timber')", askers: [body, processing, senses, prompt, acts]}
-  burning:     {of: "a building, parcel or stretch", gives: "the fires there and whether each is lit", askers: [body, processing, senses, prompt, pests, game]}
+  burning:     {of: "a building, parcel or stretch", gives: "the fires there, whether each is lit, and whether one went out before morning", askers: [body, life, processing, senses, prompt, pests, game]}
   fuel_reach:  {of: fire, gives: "the heat within its reach (the store, the woodpile at the door) against what tonight wants", askers: [senses, prompt, book, processing]}
 reads: [building.fittings, building.rooms, building.built_of, building.kind, building.finished, holder.goods, holder.at_door, holder.in, body.sheltered_at, place.rain, place.wind, place.snow_lying, place.frozen, structures.floor, structures.fireproof_part, structures.store_of, goods.amount]
 requires:
@@ -72,8 +72,8 @@ contributes:
   rows: {items: 0, fittings: 0, signs: 12, marks: 1, reactions: 1, lore: 3, morning: 1, params: 14}
   steps:
     - {when: night, name: burn, what: "tonight's hearth, smoke and open fires; warmth and smoke written", after: [weather.night, body.bed_down, processing.demands]}
-    - {when: night, name: loose, what: "fires that catch, and what they burn", after: [fire.burn]}
-  seed: [{name: fires, what: "a fire for every seeded hearth and smoke room", after: [structures.buildings]}]
+    - {when: night, name: loose, what: "fires that catch, and what they burn", after: [fire.burn], before: [goods.keep]}
+  seed: [{name: fires, what: "a fire for every seeded hearth and smoke room", after: [structures.seed]}]
 gaps:
   - "Fire does not spread beyond its parcel, and never from a hearth or an open fire."
   - "Smoke is written on the parcel but nothing yet carries it (the smell web reads it where it is)."
