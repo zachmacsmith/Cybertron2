@@ -9,15 +9,14 @@ from __future__ import annotations
 
 from cybertron2.engine.data import CROPS, LORE, SEASONS
 from cybertron2.engine.features.farming import api as FM
-from cybertron2.engine.features.life import api as LF
+from cybertron2.engine.rows.life import MINOR
 from cybertron2.engine import packs as PK
-from cybertron2.engine.data import PHYSICS
 
 
 def text(key) -> str:
     if key == "sowing":
         bits = []
-        for fam, (best, well) in sowing_times().items():
+        for fam, (best, well) in FM.sowing_times().items():
             bits.append(sow_line(fam, best, well))
         wants = [d["names"][0] for d in CROPS.values() if d.get("needs_winter") is not None]
         return ("; ".join(bits).capitalize() + (f"; {' and '.join(wants)} wants a winter" if wants else "")
@@ -25,7 +24,6 @@ def text(key) -> str:
     raise KeyError(key)
 
 
-HALVES = [(h, s) for s in SEASONS for h in ("early", "late")]
 
 
 def _when(halves) -> str:
@@ -47,30 +45,9 @@ def sow_line(fam, best, well) -> str:
     return bit + (f", and well {_when(well)}" if well else "")
 
 
-def sowing_times(season_days=8, well=0.75) -> dict:
-    """Each crop's best and good times to sow, by halves of the seasons (D4-114): what a sowing then gives by the engine's own nights
-    over a year of `season_days` seasons (farm.season_run). Best: within 5% of its best half; well: at least `well` of a full crop.
-    A family knows more than one window: barley in spring, and well early in summer; beans best early in summer. The lore is the
-    engine, as a family has learnt it."""
-    year = 4 * season_days
-    season_of = lambda d: SEASONS[(d // season_days) % 4]                # noqa: E731
-    out = {}
-    for fam in [f for f in CROPS if not CROPS[f].get("strip")]:          # the field crops; flax's own lore with its growers (u3 §5)
-        g = FM.grow_days(year, fam)
-        mean = {}
-        for i, s in enumerate(SEASONS):
-            for h, ks in (("early", range(0, season_days // 2)), ("late", range(season_days // 2, season_days))):
-                mean[(h, s)] = sum(FM.season_run(fam, i * season_days + k, season_of, g, PHYSICS["farming"],
-                                                 cold_of=lambda d: season_of(d) == "winter")[1] for k in ks) / len(ks)
-        top = max(mean.values())
-        best = [x for x in HALVES if mean[x] >= 0.95 * top]
-        out[fam] = (best, [x for x in HALVES if x not in best and mean[x] >= well])
-    return out
-
-
 def best_seasons(season_days=8) -> dict:
     """The seasons in which a crop's best sowing half falls (for callers that want seasons)."""
-    return {fam: sorted({s for _, s in best}, key=SEASONS.index) for fam, (best, _) in sowing_times(season_days).items()}
+    return {fam: sorted({s for _, s in best}, key=SEASONS.index) for fam, (best, _) in FM.sowing_times(season_days).items()}
 
 
 def farmers(w) -> set:
@@ -96,7 +73,7 @@ def seed(w, name) -> None:
     if off is False:
         return
     a = w.s["people"][name]
-    if a.get("stage") in LF.MINOR:
+    if a.get("stage") in MINOR:
         return
     if w.spec.get("skills") and any(isinstance(x, dict) and x.get("source") in ("family lore", "a holding")
                                     for x in ((w.spec.get("agents") or {}).get(name) or {}).get("kept") or []):

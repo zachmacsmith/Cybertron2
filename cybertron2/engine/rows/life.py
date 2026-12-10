@@ -28,6 +28,9 @@ LIFE = {
 }
 
 
+MINOR = ("infant", "child")                                                      # the stages a household minds (D2-139)
+
+
 def lifespan(w=None) -> int:
     """Days from birth to old age, a world setting (D2-153; default 32)."""
     return int((w.spec.get("lifespan") if w is not None else None) or LIFE["lifespan"])

@@ -764,7 +764,7 @@ def _built_technique(*names) -> bool:
 
 # the farmer (u9 §5.5.2)
 def _sowing(c):
-    return LO.sowing_times(_season_days(c))
+    return FM.sowing_times(_season_days(c))
 
 
 def _sow_bit(c, fam) -> str:
