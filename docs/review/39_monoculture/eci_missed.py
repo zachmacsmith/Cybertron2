@@ -34,8 +34,10 @@ def seed_bar(ax, x, vals, colour):
     """The range of the six Haiku runs as a vertical bar at the model's ECI, with a tick for each run."""
     if not vals:
         return
-    ax.plot([x, x], [min(vals), max(vals)], color=colour, lw=1.6, alpha=0.55, zorder=2, solid_capstyle="butt")
-    ax.plot([x] * len(vals), vals, "_", color=colour, ms=9, mew=1.4, alpha=0.8, zorder=2)
+    ax.plot([x, x], [min(vals), max(vals)], color=colour, lw=2.4, alpha=0.8, zorder=2, solid_capstyle="butt")
+    ax.plot([x] * len(vals), vals, "_", color=colour, ms=12, mew=1.8, zorder=2)
+    ax.annotate(f"range of {len(vals)} runs", (x, (min(vals) + max(vals)) / 2), xytext=(-8, 0), textcoords="offset points",
+                ha="right", va="center", fontsize=7.5, color="#333")
 
 
 def pearson_r(x, y):
