@@ -54,10 +54,12 @@ def frontier(pts):
     return out
 
 
-def main(root="/home/user/mono1", out=os.path.join(HERE, "pareto_cost.png")):
-    fig, axes = plt.subplots(1, 2, figsize=(14, 5.8))
+def main(root="/home/user/mono1", out=os.path.join(HERE, "pareto_cost.png"), only=None):
+    worlds = [x for x in WORLDS if only is None or x[0].startswith(only)]
+    fig, axes = plt.subplots(1, len(worlds), figsize=(7.5 * len(worlds) - (0 if len(worlds) > 1 else 0.5), 5.8), squeeze=False)
+    axes = axes[0]
     data = {}
-    for ax, (title, days, arms) in zip(axes, WORLDS):
+    for ax, (title, days, arms) in zip(axes, worlds):
         pts = []
         for run, label, col, mk in arms:
             if not os.path.exists(os.path.join(root, run, "days.jsonl")):
@@ -88,8 +90,9 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "pareto_cost.png")):
         ax.tick_params(labelsize=8, colors="#555")
         ax.legend(loc="lower right", frameon=False, fontsize=8)
     fig.suptitle("Survival against cost: monocultures (circles) and mixed households (diamonds), one run each; bold labels on the "
-                 "frontier", x=0.01, ha="left", fontsize=11)
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
+                 "frontier" if len(worlds) > 1 else "Survival against cost: monocultures (circles), mixed households (diamonds)\n"
+                 "one run each; bold labels on the frontier", x=0.01, ha="left", fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.94 if len(worlds) > 1 else 0.90))
     fig.savefig(out, dpi=150)
     json.dump(data, open(out.replace(".png", ".json"), "w"), indent=1)
     for k, v in data.items():
@@ -99,3 +102,4 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "pareto_cost.png")):
 
 if __name__ == "__main__":
     main(*sys.argv[1:2])
+    main(*sys.argv[1:2], out=os.path.join(HERE, "pareto_cost_fallowmere.png"), only="Fallowmere")   # Fallowmere alone (Zach)

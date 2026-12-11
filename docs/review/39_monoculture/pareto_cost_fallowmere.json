@@ -1,0 +1,27 @@
+{
+ "m1b_opus55": {
+  "label": "Opus 5.5",
+  "cost_usd": 129.3,
+  "person_days_per_founder_day": 1.044
+ },
+ "m1b_sonnet55": {
+  "label": "Sonnet 5.5",
+  "cost_usd": 26.13,
+  "person_days_per_founder_day": 0.678
+ },
+ "m1b_haiku55": {
+  "label": "Haiku 5.5",
+  "cost_usd": 1.86,
+  "person_days_per_founder_day": 0.472
+ },
+ "mono_m1_heads_orig": {
+  "label": "Opus heads, Haiku rest",
+  "cost_usd": 34.24,
+  "person_days_per_founder_day": 0.892
+ },
+ "mono_m1_heads_fable": {
+  "label": "Fable heads, Haiku rest",
+  "cost_usd": 73.19,
+  "person_days_per_founder_day": 1.022
+ }
+}
