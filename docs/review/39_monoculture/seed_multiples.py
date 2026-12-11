@@ -8,6 +8,7 @@ people charts of just sonnet with all 3 runs with their current progress"): repe
 run still going is marked "running", and the mean is drawn only up to the last day every run has reached.
 
     python3 docs/review/39_monoculture/seed_multiples.py [--model sonnet55] [/home/user/mono1]
+    python3 docs/review/39_monoculture/seed_multiples.py --overlay        (Haiku 5.5 and Sonnet 5.5 on one chart: seed_overlay_scattering.png)
 """
 import json
 import os
@@ -138,7 +139,54 @@ def main(model="haiku55", root="/home/user/mono1"):
     print(out)
 
 
+def overlay(root="/home/user/mono1", out=os.path.join(HERE, "seed_overlay_scattering.png")):
+    """Haiku 5.5 and Sonnet 5.5 on one chart (Zach, 11 Dec: "the sonnet averages and haiku averages (with all runs faded) on the same
+    one for both people and food"): every run pale, each model's mean bold. People: a died-out run counts 0. Food: the mean over the
+    runs still going, drawn while at least half of them are. A mean stops at the last day every one of its runs has reached."""
+    from matplotlib.lines import Line2D  # noqa: E402
+    fig, (ap, af) = plt.subplots(1, 2, figsize=(14, 5.4))
+    handles = []
+    for model in ("haiku55", "sonnet55"):
+        name, col, pale, _ = MODELS[model]
+        rs, outcome = runs(model, root)
+        n = len(rs)
+        pops = [daily(*r["pop"]) for _, r in rs]
+        foods = [daily(*r["food"], food=True) for _, r in rs]
+        for p_, f_ in zip(pops, foods):
+            ap.plot(range(LAST + 1), [v if v is not None else float("nan") for v in p_], color=pale, lw=1, alpha=0.8)
+            af.plot(range(LAST + 1), [v if v is not None else float("nan") for v in f_], color=pale, lw=1, alpha=0.8)
+        reach = min([o["running"] for o in outcome.values() if o.get("running") is not None] or [LAST])
+        mp = [sum(p_[t] for p_ in pops) / n for t in range(reach + 1)]
+        need = (n + 1) // 2
+        mf = []
+        for t in range(reach + 1):
+            v = [f_[t] for f_ in foods if f_[t] is not None]
+            mf.append(sum(v) / len(v) if len(v) >= need else float("nan"))
+        ap.plot(range(reach + 1), mp, color=col, lw=2.6, solid_capstyle="round")
+        af.plot(range(reach + 1), mf, color=col, lw=2.6, solid_capstyle="round")
+        going = sum(1 for o in outcome.values() if o.get("running") is not None)
+        handles.append(Line2D([], [], color=col, lw=2.6, label=f"{name}: mean of {n} runs" + (f" ({going} still running, mean to day {reach})" if going else "")))
+        handles.append(Line2D([], [], color=pale, lw=1.2, label=f"{name}: each run"))
+    style(ap, None, "people alive")
+    style(af, None, "food held (nights' meals, all stores and hands)")
+    for ax in (ap, af):
+        ax.set_ylim(bottom=0)
+        ax.tick_params(axis="y", labelleft=True)
+        ax.set_xlabel("day", fontsize=8, color=INK)
+    ap.set_title("People alive (mean: expected people alive; a died-out run counts 0)", loc="left", fontsize=10, color=INK)
+    af.set_title("Food held (mean over the runs still going, while at least half are)", loc="left", fontsize=10, color=INK)
+    fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.93))
+    fig.suptitle("The Scattering (16 founders, 4 households): Haiku 5.5 against Sonnet 5.5, every run, original engine (00c8cb9b)",
+                 x=0.01, ha="left", fontsize=11.5, color=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.84))
+    fig.savefig(out, dpi=150)
+    print(out)
+
+
 if __name__ == "__main__":
+    if "--overlay" in sys.argv:
+        overlay(*[x for x in sys.argv[1:] if x != "--overlay"])
+        sys.exit()
     a = sys.argv[1:]
     model = a[a.index("--model") + 1] if "--model" in a else "haiku55"
     rest = [x for i, x in enumerate(a) if x != "--model" and (i == 0 or a[i - 1] != "--model")]
