@@ -7,7 +7,8 @@ play around with different charts and compare"). Four ways of drawing it, side b
   C. cumulative: missed meals so far per 10 person-days so far;
   D. cumulative count of missed meals (not per person).
 
-A run's rate is undefined once it has died out, so it leaves the mean then; a mean is drawn while at least half its runs are going,
+A run's daily and 7-day rates are undefined once it has died out, so it leaves those means then; in the cumulative forms it keeps its
+final value; a mean is drawn while at least half its runs are going,
 and only to the last day every run has reached. Missed meals and people alive are read from each run's days.jsonl (missed, ate, slept,
 deaths), as intermediate_measures.py does. --pooled draws the means as the runs pooled (seed_hunger_compare_pooled.png). The forms
 kept: B and C side by side (seed_hunger_scattering.png); A is too jagged to read, D is not per person, so a model with more people
@@ -65,7 +66,10 @@ def forms(rows):
         sm += m
         d.append(sm)
     pad = lambda s: s + [nan] * (LAST + 1 - len(s))  # noqa: E731
-    return {"A": pad(a), "B": pad(b), "C": pad(c), "D": pad(d), "P": pad([p for p, _ in rows])}
+    hold = lambda s: s + [s[-1] if s else nan] * (LAST + 1 - len(s))  # noqa: E731
+    # C and D are over a run's whole life, so a run that has died out keeps its final value (leaving the mean would bias it toward
+    # the survivors); A and B are rates of the day, undefined once no one is alive.
+    return {"A": pad(a), "B": pad(b), "C": hold(c), "D": hold(d), "P": pad([p for p, _ in rows])}
 
 
 MIN_PEOPLE = 4

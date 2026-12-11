@@ -1,0 +1,95 @@
+"""Hunger over time for every monoculture and mixed-household arm of Fallowmere and the Scattering on each world's original engine
+(Zach, 11 Dec: "this is more how much food strain is FELT, so probably best measure of general welfare ... the 7-day rolling and
+cumulative per 10 person-days for all the models (including mixed households) and both worlds"). One row a world: left, missed meals
+per 10 person-days over the trailing 7 days; right, missed meals so far per 10 person-days so far. A model with repeat runs (Haiku 5.5
+in both worlds, Sonnet 5.5 in the Scattering) is drawn as the mean of its runs, its runs faint; the others are one run each. The forms,
+the rules for a run that has died out and the floor of MIN_PEOPLE alive on the left are seed_hunger.py's.
+
+    python3 docs/review/39_monoculture/all_hunger.py [/home/user/mono1]
+"""
+import json
+import os
+import sys
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import seed_hunger as H  # noqa: E402
+
+INK, MUTED = "#333333", "#777777"
+WORLDS = [
+    ("Fallowmere (12 founders), days 0 to 59", 59, [
+        ("Opus 5.5", "#1baf7a", ["m1b_opus55"]), ("Fable heads, Haiku rest", "#b5338a", ["mono_m1_heads_fable"]),
+        ("Opus heads, Haiku rest", "#222222", ["mono_m1_heads_orig"]), ("Sonnet 5.5", "#eb6834", ["m1b_sonnet55"]),
+        ("Haiku 5.5", "#2a78d6", ["m1b_haiku55"] + [f"m1b_haiku55_s{s}" for s in range(2312, 2317)])]),
+    ("The Scattering (16 founders), days 0 to 49", 49, [
+        ("Opus 5.5", "#1baf7a", ["m5_opus55"]), ("Opus heads, Haiku rest", "#222222", ["mono_m5_heads_orig"]),
+        ("Sonnet 5.5", "#eb6834", ["m5_sonnet55", "m5_sonnet55_s2312", "m5_sonnet55_s2313"]),
+        ("Haiku 5.5", "#2a78d6", ["m5_haiku55"] + [f"m5_haiku55_s{s}" for s in range(2312, 2317)]),
+        ("Sonnet 5", "#e87ba4", ["m5_sonnet5"]), ("Sonnet 4.5", "#b04a1c", ["m5_sonnet45"]), ("Haiku 4.5", "#7b61c9", ["m5_haiku45"])]),
+]
+
+
+def style(ax, last):
+    ax.set_xlim(0, last + 1)
+    ax.set_ylim(bottom=0)
+    ax.grid(axis="y", color="#ececec", lw=0.8)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    for s in ("left", "bottom"):
+        ax.spines[s].set_color("#bbb")
+    ax.tick_params(labelsize=7.5, colors="#555")
+    ax.set_xlabel("day", fontsize=8, color=INK)
+
+
+def main(root="/home/user/mono1"):
+    fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+    out = {}
+    for row, (title, last, arms) in enumerate(WORLDS):
+        H.LAST = last
+        aw, ac = axes[row]
+        handles = []
+        out[title] = {}
+        for name, col, runs in arms:
+            runs = [r for r in runs if os.path.exists(os.path.join(root, r, "days.jsonl"))]
+            fs = [H.forms(H.daily(root, r)) for r in runs]
+            n = len(fs)
+            ends = {}
+            for key, ax in (("B", aw), ("C", ac)):
+                people = [f["P"] for f in fs] if key == "B" else None
+                if n > 1:
+                    for i, f in enumerate(fs):
+                        y = [v if people is None or people[i][t] >= H.MIN_PEOPLE else float("nan") for t, v in enumerate(f[key])]
+                        ax.plot(range(last + 1), y, color=col, lw=0.8, alpha=0.18)
+                line = H.mean([f[key] for f in fs], (n + 1) // 2, last, people)
+                ax.plot(range(last + 1), line, color=col, lw=2.2 if n > 1 or "heads" in name else 1.8, solid_capstyle="round")
+                ends[key] = [round(v, 3) for v in line]
+            out[title][name] = {"runs": runs, **ends}
+            handles.append(Line2D([], [], color=col, lw=2.2, label=name + (f" (mean of {n} runs)" if n > 1 else "")))
+        for ax in (aw, ac):
+            style(ax, last)
+        aw.set_title(f"{title}\nwhen: missed meals per 10 person-days, trailing {H.WINDOW} days", loc="left", fontsize=9.5, color=INK)
+        ac.set_title(f"{title}\nhow much so far: missed meals per 10 person-days since day 0", loc="left", fontsize=9.5, color=INK)
+        ac.legend(handles=handles, loc="upper left", frameon=False, fontsize=8)
+    fig.suptitle("Hunger over time, every arm on each world's original engine: how much food strain people felt", x=0.01, ha="left",
+                 fontsize=12, color=INK)
+    fig.text(0.01, 0.008, f"A run leaves a mean once it has died out; a mean is drawn while at least half its runs are going; on the left "
+             f"a run counts only on days it has at least {H.MIN_PEOPLE} people alive. Faint lines: the single runs of a model with repeats. "
+             "The right panel's last value is the arm's whole-run missed-meals figure.", fontsize=7, color=MUTED)
+    fig.tight_layout(rect=(0, 0.02, 1, 0.96))
+    fig.savefig(os.path.join(HERE, "all_hunger.png"), dpi=150)
+    json.dump(out, open(os.path.join(HERE, "all_hunger.json"), "w"))
+    for title, arms in out.items():
+        print(title)
+        for name, d in arms.items():
+            c = [v for v in d["C"] if v == v]
+            print(f"  {name:<26} cumulative at end {c[-1]:.2f}" if c else f"  {name}: no values")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])
