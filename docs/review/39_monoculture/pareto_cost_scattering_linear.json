@@ -1,0 +1,37 @@
+{
+ "m5_opus55": {
+  "label": "Opus 5.5",
+  "cost_usd": 112.52,
+  "person_days_per_founder_day": 0.868
+ },
+ "m5_sonnet55": {
+  "label": "Sonnet 5.5",
+  "cost_usd": 32.18,
+  "person_days_per_founder_day": 0.754
+ },
+ "m5_haiku55": {
+  "label": "Haiku 5.5",
+  "cost_usd": 2.41,
+  "person_days_per_founder_day": 0.525
+ },
+ "m5_sonnet5": {
+  "label": "Sonnet 5",
+  "cost_usd": 112.05,
+  "person_days_per_founder_day": 0.71
+ },
+ "m5_sonnet45": {
+  "label": "Sonnet 4.5",
+  "cost_usd": 110.56,
+  "person_days_per_founder_day": 0.618
+ },
+ "m5_haiku45": {
+  "label": "Haiku 4.5",
+  "cost_usd": 35.56,
+  "person_days_per_founder_day": 0.386
+ },
+ "mono_m5_heads_orig": {
+  "label": "Opus heads, Haiku rest",
+  "cost_usd": 28.36,
+  "person_days_per_founder_day": 0.734
+ }
+}

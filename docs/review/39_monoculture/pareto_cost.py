@@ -110,3 +110,4 @@ if __name__ == "__main__":
     main(*sys.argv[1:2])
     main(*sys.argv[1:2], out=os.path.join(HERE, "pareto_cost_fallowmere.png"), only="Fallowmere")   # Fallowmere alone (Zach)
     main(*sys.argv[1:2], out=os.path.join(HERE, "pareto_cost_fallowmere_linear.png"), only="Fallowmere", log=False)   # linear cost
+    main(*sys.argv[1:2], out=os.path.join(HERE, "pareto_cost_scattering_linear.png"), only="The Scattering", log=False)
