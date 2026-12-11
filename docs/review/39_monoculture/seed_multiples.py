@@ -3,11 +3,15 @@ runs"): one column per run (seed 2311, the original arm, and the repeats 2312 to
 on shared axes, and a last column with every run faint and the mean bold. People: a run that died out counts 0 after its end, so the
 mean is the expected number alive on that day. Food: the mean is over the runs still going, drawn while at least three are.
 Series from runs_compare.json (seed 2311) and seed_series.json (run seed_series.py first); per-run outcomes from seed_spread.json.
+With --model sonnet55 it draws the Sonnet 5.5 runs instead (seed 2311 and the repeats 2312 and 2313, Zach, 11 Dec: "the food and
+people charts of just sonnet with all 3 runs with their current progress"): repeats are read from their journals as they stand, a
+run still going is marked "running", and the mean is drawn only up to the last day every run has reached.
 
-    python3 docs/review/39_monoculture/seed_multiples.py
+    python3 docs/review/39_monoculture/seed_multiples.py [--model sonnet55] [/home/user/mono1]
 """
 import json
 import os
+import sys
 
 import matplotlib
 
@@ -16,15 +20,37 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import MaxNLocator  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BLUE, PALE, INK, MUTED = "#2a78d6", "#9ec3ee", "#333333", "#777777"
+sys.path.insert(0, HERE)
+INK, MUTED = "#333333", "#777777"
 LAST = 49
+MODELS = {"haiku55": ("Haiku 5.5", "#2a78d6", "#9ec3ee", range(2312, 2317)),
+          "sonnet55": ("Sonnet 5.5", "#eb6834", "#f6b99d", range(2312, 2314))}
 
 
-def runs():
-    base = json.load(open(os.path.join(HERE, "runs_compare.json")))["m5_haiku55"]
-    reps = json.load(open(os.path.join(HERE, "seed_series.json")))
-    out = [(2311, base)] + [(s, reps[f"m5_haiku55_s{s}"]) for s in range(2312, 2317)]
-    outcome = {r["seed"]: r for r in json.load(open(os.path.join(HERE, "seed_spread.json")))["The Scattering"]["haiku55"]}
+def runs(model="haiku55", root="/home/user/mono1"):
+    base = json.load(open(os.path.join(HERE, "runs_compare.json")))[f"m5_{model}"]
+    if model == "haiku55":
+        reps = json.load(open(os.path.join(HERE, "seed_series.json")))
+        out = [(2311, base)] + [(s, reps[f"m5_haiku55_s{s}"]) for s in MODELS[model][3]]
+        outcome = {r["seed"]: r for r in json.load(open(os.path.join(HERE, "seed_spread.json")))["The Scattering"]["haiku55"]}
+        return out, outcome
+    import mono_food as MF  # noqa: E402
+    import mono_population as MP  # noqa: E402
+    import seed_spread as SS  # noqa: E402
+    out, outcome = [(2311, base)], {}
+    for s in MODELS[model][3]:
+        path = os.path.join(root, f"m5_{model}_s{s}")
+        xs, ys, born = MP.series(path)
+        fx, fy = MF.series(path)
+        out.append((s, {"pop": (xs, ys), "food": (fx, fy), "born": born}))
+    for s, r in out:
+        xs, ys = r["pop"]
+        running = bool(ys[-1]) and xs[-1] < LAST
+        days = xs[-1] + 1 if running else LAST + 1                    # a finished run over the whole window, as seed_spread.py
+        o = SS.measure(root, "m5", model if s == 2311 else f"{model}_s{s}", days)
+        if running:                                       # still going: person-days so far, per founder-day so far
+            o.update(running=xs[-1], alive=ys[-1])
+        outcome[s] = o
     return out, outcome
 
 
@@ -51,10 +77,12 @@ def style(ax, top, ylabel=None):
         ax.set_ylabel(ylabel, fontsize=8, color=INK)
 
 
-def main(out=os.path.join(HERE, "seed_multiples_scattering.png")):
-    rs, outcome = runs()
+def main(model="haiku55", root="/home/user/mono1"):
+    name, BLUE, PALE, _ = MODELS[model]
+    out = os.path.join(HERE, "seed_multiples_scattering.png" if model == "haiku55" else f"seed_multiples_scattering_{model}.png")
+    rs, outcome = runs(model, root)
     n = len(rs)
-    fig, axes = plt.subplots(2, n + 1, figsize=(17, 6.2), sharex=True, sharey="row")
+    fig, axes = plt.subplots(2, n + 1, figsize=(17 if n > 4 else 3.4 * (n + 1), 6.2), sharex=True, sharey="row")
     ptop = max(max(r["pop"][1]) for _, r in rs) + 2
     ftop = max(max(r["food"][1]) for _, r in rs) * 1.08
     pops, foods = [], []
@@ -70,10 +98,13 @@ def main(out=os.path.join(HERE, "seed_multiples_scattering.png")):
         af.plot(fx, fy, color=BLUE, lw=1.8, solid_capstyle="round")
         o = outcome[seed]
         end = f"died out, day {o['died_out']}" if not o["alive"] else f"{o['alive']} alive at day {LAST}"
+        if o.get("running") is not None:
+            end = f"running: day {o['running']}, {o['alive']} alive"
         if not o["alive"]:
             ap.plot([xs[-1]], [0], marker="x", color=INK, ms=6, mew=1.4, clip_on=False, zorder=4)
         ap.set_title(f"seed {seed}{' (original)' if seed == 2311 else ''}\n{end}", fontsize=8.5, color=INK, loc="left")
-        af.set_title(f"person-days/founder-day {o['person_days']:.2f}\nmissed meals/10 pd {o['missed10']:.2f}", fontsize=7.5,
+        so_far = " so far" if o.get("running") is not None else ""
+        af.set_title(f"person-days/founder-day {o['person_days']:.2f}{so_far}\nmissed meals/10 pd {o['missed10']:.2f}{so_far}", fontsize=7.5,
                      color=MUTED, loc="left")
         style(ap, ptop, "people alive" if i == 0 else None)
         style(af, ftop, "food held (nights' meals)" if i == 0 else None)
@@ -81,21 +112,24 @@ def main(out=os.path.join(HERE, "seed_multiples_scattering.png")):
     for p, f in zip(pops, foods):
         ap.plot(range(LAST + 1), p, color=PALE, lw=1.1)
         af.plot(range(LAST + 1), [v if v is not None else float("nan") for v in f], color=PALE, lw=1.1)
-    mp = [sum(p[t] for p in pops) / n for t in range(LAST + 1)]
-    ap.plot(range(LAST + 1), mp, color=BLUE, lw=2.6, solid_capstyle="round")
+    reach = min([o["running"] for o in outcome.values() if o.get("running") is not None] or [LAST])
+    mp = [sum(p[t] for p in pops) / n for t in range(reach + 1)]
+    ap.plot(range(reach + 1), mp, color=BLUE, lw=2.6, solid_capstyle="round")
     mf = []
-    for t in range(LAST + 1):
+    for t in range(reach + 1):
         v = [f[t] for f in foods if f[t] is not None]
         mf.append(sum(v) / len(v) if len(v) >= 3 else float("nan"))
-    af.plot(range(LAST + 1), mf, color=BLUE, lw=2.6, solid_capstyle="round")
-    ap.set_title("all six runs (pale)\nmean, bold: expected people alive", fontsize=8.5, color=INK, loc="left")
+    af.plot(range(reach + 1), mf, color=BLUE, lw=2.6, solid_capstyle="round")
+    words = {3: "three", 6: "six"}.get(n, str(n))
+    upto = f", to day {reach}" if reach < LAST else ""
+    ap.set_title(f"all {words} runs (pale)\nmean, bold: expected people alive{upto}", fontsize=8.5, color=INK, loc="left")
     af.set_title("mean over the runs still going\n(drawn while at least 3 are)", fontsize=7.5, color=MUTED, loc="left")
     style(ap, ptop)
     style(af, ftop)
     for ax in axes[1]:
         ax.set_xlabel("day", fontsize=8, color=INK)
-    fig.suptitle("The Scattering (16 founders, 4 households): all Haiku 5.5, six runs on the original engine (00c8cb9b), days 0 to 49",
-                 x=0.01, ha="left", fontsize=11.5, color=INK)
+    fig.suptitle(f"The Scattering (16 founders, 4 households): all {name}, {words} runs on the original engine (00c8cb9b), days 0 to 49"
+                 + (" (two still running)" if reach < LAST else ""), x=0.01, ha="left", fontsize=11.5, color=INK)
     fig.text(0.01, 0.01, "Ticks: births. x: the day the last person died. Seeds vary frailty, weather, blight, wild food, births, work "
              "and road chances and act order; the map, founders, lore and stores are the same in every run.", fontsize=7,
              color=MUTED)
@@ -105,4 +139,7 @@ def main(out=os.path.join(HERE, "seed_multiples_scattering.png")):
 
 
 if __name__ == "__main__":
-    main()
+    a = sys.argv[1:]
+    model = a[a.index("--model") + 1] if "--model" in a else "haiku55"
+    rest = [x for i, x in enumerate(a) if x != "--model" and (i == 0 or a[i - 1] != "--model")]
+    main(model, *rest)
