@@ -54,6 +54,19 @@ def main(root="/home/user/mono1"):
         for s in SEEDS:
             m = "haiku55" if s is None else f"haiku55_s{s}"
             reps.append(dict(seed=s or 2311, **measure(root, pre, m, days)))
+        out.setdefault("_sonnet", {})
+        if os.path.exists(os.path.join(root, f"{pre}_sonnet55_s2312")):                 # Sonnet 5.5 repeats (the Scattering, 11 Dec)
+            son = []
+            for s in [None] + [x for x in range(2312, 2317) if os.path.exists(os.path.join(root, f"{pre}_sonnet55_s{x}"))]:
+                son.append(dict(seed=s or 2311, **measure(root, pre, "sonnet55" if s is None else f"sonnet55_s{s}", days)))
+            out["_sonnet"][wname] = son
+            print(f"\n{wname}: Sonnet 5.5, {len(son)} runs")
+            for r in son:
+                print(f"  Sonnet 5.5 s{r['seed']:<4}{r['alive']:>6}{str(r['died_out'] or ''):>9}{r['person_days']:>8.3f}"
+                      f"{r['missed10']:>10.2f}{r['cost']:>8.2f}")
+            for k, _ in keys:
+                v = [r[k] for r in son]
+                print(f"  {k:<14} mean {S.mean(v):.3f}  sd {S.stdev(v):.3f}  range {min(v):.3f} to {max(v):.3f}")
         oth = {NAMES[o]: measure(root, pre, o, days) for o in others}
         oth.update({NAMES[h]: measure(root, hpre, h, days) for h in heads})
         out[wname] = dict(haiku55=reps, others=oth)
@@ -83,6 +96,8 @@ def main(root="/home/user/mono1"):
             if ki == 0:
                 out.setdefault("_labels", []).extend(labels)
     labels = out.pop("_labels")
+    for wname, son in out.pop("_sonnet").items():
+        out[wname]["sonnet55"] = son
     for ki, ax in enumerate(axes):
         ax.set_yticks([l[0] for l in labels])
         ax.set_yticklabels([l[1] for l in labels] if ki == 0 else [], fontsize=8.5)
