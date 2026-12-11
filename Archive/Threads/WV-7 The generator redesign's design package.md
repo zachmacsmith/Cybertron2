@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # The generator redesign's design package (WV-7)
 
-*done, by agent (provisional) · c2viz · touched 8 Dec (2 days ago)*
+*done, by agent (provisional) · c2viz · touched 8 Dec (3 days ago)*
 
 > **Next:** Zach (8 Dec) rejected the 260-day plan and byte-identity: rewrite 07 as a short plan (determinism fix; the built world as a directory with manifest, creation record, attempts log, land whole; flat statement with settings split; forward stages as plain functions with typed inputs, judged by checks, range reports and reading worlds; the engine reading the built world). Offered: start steps 1-3 and rewrite 07 alongside, on Zach's go
 

@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # The craft descriptions rewritten to D5-14 (W-208)
 
-*done, by agent (provisional) · bench · touched 28 Nov (12 days ago)*
+*done, by agent (provisional) · bench · touched 28 Nov (13 days ago)*
 
 ## What it is
 Zach, 28 Nov: 'Yes, redo all 138 like that'. core_v2_write.py.

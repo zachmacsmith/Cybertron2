@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Fallowmere with each household head on Fable 5.2 and the rest on… (W-219)
 
-*done · bench · touched 30 Nov (10 days ago)*
+*done · bench · touched 30 Nov (11 days ago)*
 
 > **Next:** Finished at day 60 (30 Nov 05:50 UTC) and published: 12 alive, $72.36; charted in runs_compare.png
 

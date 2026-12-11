@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Time within a day as a spine seam (WA-2)
 
-*active · arch · touched 8 Dec (2 days ago)*
+*active · arch · touched 8 Dec (3 days ago)*
 
 > **Next:** The scheduler ([[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]]) built for the day's existing steps (wave 1.2, [[WA-11 Building wave 1 of the overhaul's build plan|WA-11]]; times calibrate, [[QA-57 What time within the day each of the day's steps stands at on the…|QA-57]]); acts at times of the day, plans with anchors and sleep as a quantity ([[DA-7 Within a day|DA-7]]) wait on the body and needs (wave 4).
 

@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Locality queue item 6, a parallel lane (WA-23)
 
-*done, by agent (provisional) · arch · touched 9 Dec (1 day ago)*
+*done, by agent (provisional) · arch · touched 9 Dec (2 days ago)*
 
 > **Next:** Done and merged into claude/arch-overhaul (299fb7d76): the engine imports none of its tools (5 -> 0). Its defaults are [[QA-77 Where the engine's start checks come from|QA-77]] and [[QA-78 Where the generator's society builder and the land format live after…|QA-78]]; what it left is listed there.
 

@@ -1,21 +1,23 @@
 ---
 id: WA-21
 kind: thread
-state: queued
-updated: "2026-12-10"
+state: paused
+updated: "2026-12-11"
 ---
 
 # The locality queue (WA-21)
 
-*queued · arch · touched 10 Dec (today)*
+*paused · arch · touched 11 Dec (today)*
 
-> **Next:** [[DA-25 The second locality queue amends DA-24|DA-25]]: items 1, 2, 4, 5b wait on [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]] (10), (11), (13), (14). Report at 22:20 (leftovers 19 and 23 closed). Next: the next report section by 02:20; hygiene --record before the session ends.
+> **Next:** Stopped at Zach's word (11 Dec, 00:17 UTC); the hourly wake-up (trig_01AfSpZrjiUkysbpQLFCLq8y) disabled. Resume only on his go. [[DA-25 The second locality queue amends DA-24|DA-25]] items 1, 2, 4, 5b wait on [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]] (10), (11), (13), (14).
 
 ## What it is
 Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).
 
 ## Done so far, and what is left
-started
+done: [[DA-25 The second locality queue amends DA-24|DA-25]] items 3, 5a, 5c, 5d, 6; item 2 at 3 (book, signs, things, each listed); item 4 for six features; imports inside functions 246 -> 148 ([[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]] (15)); leftovers 19 and 23 fixed, 31-33 logged; report to 22:20 in docs/review/41_architecture/end_of_day_9dec.md.
+
+**left:** item 1 (building reads 80, names 59), item 5b (31 reaches), the tools' shared questions; all on claude/arch-overhaul, CI green, not merged to main.
 
 ## Where
 - `docs/review/41_architecture/locality_queue.md`

@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Overnight milestone 7 (WA-19)
 
-*done, by agent (provisional) · arch · touched 9 Dec (1 day ago)*
+*done, by agent (provisional) · arch · touched 9 Dec (2 days ago)*
 
 > **Next:** Vet the woods: classify every outside forests call; landgen and capacity imports; a run with it uninstalled; then move the fire's fuel to the core and the woods to cybertron2/woods/
 

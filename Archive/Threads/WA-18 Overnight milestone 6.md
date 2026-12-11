@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Overnight milestone 6 (WA-18)
 
-*done, by agent (provisional) · arch · touched 9 Dec (1 day ago)*
+*done, by agent (provisional) · arch · touched 9 Dec (2 days ago)*
 
 > **Next:** Done: the renewal rules as one record (574b00145), the contract and read-site ratchet (519529752). In checks: the weir as one monument record (5 slots to 1). Scripted: the work hook (6 to 1), then day, signs, building and place hooks with tools ../ovs/hookify.py; then close [[WA-18 Overnight milestone 6|WA-18]] with counts and open milestone 7
 

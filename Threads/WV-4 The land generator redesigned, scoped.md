@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # The land generator redesigned, scoped (WV-4)
 
-*paused · c2viz · touched 7 Dec (3 days ago)*
+*paused · c2viz · touched 7 Dec (4 days ago)*
 
 > **Next:** Zach to read the design and the prototype's results, and answer [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|QV-7]] to [[QV-10 Whether every person is meant to set wicker traps at known once a…|QV-10]]
 

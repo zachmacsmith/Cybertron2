@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # The c2viz map caught up to the engine (WV-3)
 
-*active · c2viz · touched 7 Dec (3 days ago)*
+*active · c2viz · touched 7 Dec (4 days ago)*
 
 > **Next:** Zach exploring five new generated worlds in the viewer (highlands, inlets, gates, marsh, downs; scratchpad more/); open: cells storage ([[W-25 Keeping each world's full 150 m land with it|W-25]]), past runs' land, the generator's road cost ([[QV-3 Whether the generator's roads should cost the grade along the way|QV-3]]), parcels in pieces ([[QV-5 Whether the generator should keep each parcel in one piece|QV-5]])
 

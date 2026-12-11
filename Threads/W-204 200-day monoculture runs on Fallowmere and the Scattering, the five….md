@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # 200-day monoculture runs on Fallowmere and the Scattering, the five… (W-204)
 
-*active · bench · touched 29 Nov (11 days ago)*
+*active · bench · touched 29 Nov (12 days ago)*
 
 > **Next:** 28 Nov: Fallowmere m1b stopped at day 60 and published; the Scattering all-models chart drawn 29 Nov (scattering_all_models.png)
 

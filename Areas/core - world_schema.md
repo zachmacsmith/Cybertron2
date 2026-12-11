@@ -53,5 +53,5 @@
 - [[QA-79 Grazed stubble once a night per field, not once per herd|Grazed stubble once a night per field, not once per herd (QA-79)]] (open)
 - [[QA-86 Every parcel has a farming record, whatever its cover and whether…|Every parcel has a farming record, whatever its cover and whether… (QA-86)]] (open)
 - [[QA-87 A feature's own records declared in the world's shape|A feature's own records declared in the world's shape (QA-87)]] (open)
-- [[WA-21 The locality queue|The locality queue (WA-21)]] (queued)
+- [[WA-21 The locality queue|The locality queue (WA-21)]] (paused)
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]] (active)

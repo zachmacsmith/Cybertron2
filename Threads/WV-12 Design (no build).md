@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Design (no build) (WV-12)
 
-*paused · c2viz · touched 9 Dec (1 day ago)*
+*paused · c2viz · touched 9 Dec (2 days ago)*
 
 > **Next:** Paused before writing (Zach, 9 Dec, asked what happened to A5, the engine reading the built world): area read (generation_redesign §4.4-4.5 already holds livings by affordance, which side is free, the keyed-decision graph [[DV-5 The generator is rebuilt now, lean|DV-5]] did not take; society.draw is a needs-driven greedy fill with a fixed food order; households drawn uniform from the configuration; sites_and_pins §4.2-4.3, §6). Nothing written.
 

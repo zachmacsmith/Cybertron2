@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Opus-heads arms rerun on the code their worlds' 5.5 arms ran on (W-218)
 
-*done · bench · touched 29 Nov (11 days ago)*
+*done · bench · touched 29 Nov (12 days ago)*
 
 > **Next:** Both finished and published: Fallowmere 9 alive at day 60 ($33.87), the Scattering 7 at day 50 ($28.36); charted in runs_compare.png, read in the conversation of 29 Nov
 

@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Goods with identity (WA-1)
 
-*active · arch · touched 8 Dec (2 days ago)*
+*active · arch · touched 8 Dec (3 days ago)*
 
 > **Next:** proposal written (proposals/goods_with_identity.md, discussion); Zach to read it; its 6 open questions; then step 1 waits on the stored replays ([[OA-1 Build the migration's safety net now, as test code only|OA-1]])
 

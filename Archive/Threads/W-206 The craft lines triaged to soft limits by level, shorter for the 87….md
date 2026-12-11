@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # The craft lines triaged to soft limits by level, shorter for the 87… (W-206)
 
-*done, by agent (provisional) · bench · touched 28 Nov (12 days ago)*
+*done, by agent (provisional) · bench · touched 28 Nov (13 days ago)*
 
 ## What it is
 Zach, 28 Nov: 'I think you probably gave too much information for the max knowledge levels, no? Especially the everyone knows ones. Can you go through and triage and see if they can be made more appropriately concise. Maybe nicher ones that only some people know can have longer in depth knowledge. But overall we should have soft length limits for the different levels'. In docs/cybertron2/proposals/craft_lines/.

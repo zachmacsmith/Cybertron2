@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # The generator redesign (WV-6)
 
-*active · c2viz · touched 8 Dec (2 days ago)*
+*active · c2viz · touched 8 Dec (3 days ago)*
 
 > **Next:** Zach reads design/07_build_plan.md (the package's summary) and decides the go for M0, [[QV-12 The generator redesign's ten decisions|QV-12]] and [[QV-13 The design package's five decisions beyond QV-12|QV-13]]
 

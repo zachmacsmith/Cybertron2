@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Every craft's lines by familiarity (W-205)
 
-*done, by agent (provisional) · bench · touched 28 Nov (12 days ago)*
+*done, by agent (provisional) · bench · touched 28 Nov (13 days ago)*
 
 ## What it is
 Zach, 28 Nov: 'Can you go and write all the different level of knowledge lines about all the crafts and techniques bc I'm going to sleep'. Drafted in docs/cybertron2/proposals/craft_lines/ by five parallel drafters from scratchpad dumps of each row; merged, checked against TECHNIQUES, written up as a proposal.

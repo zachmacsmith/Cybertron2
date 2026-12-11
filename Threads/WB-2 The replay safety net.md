@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # The replay safety net (WB-2)
 
-*active · builder · touched 8 Dec (2 days ago)*
+*active · builder · touched 8 Dec (3 days ago)*
 
 > **Next:** Zach's call (Tier 1) whether the behaviour check may fail a pull request; it ran green on pull request 2 in CI, 3 min, all six worlds unchanged
 

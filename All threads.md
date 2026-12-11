@@ -56,7 +56,7 @@
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]] (active)
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]] (waiting)
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]] (waiting)
-- [[WA-21 The locality queue|The locality queue (WA-21)]] (queued)
+- [[WA-21 The locality queue|The locality queue (WA-21)]] (paused)
 - [[W-12 Forays trips out into the land and back, with what is found and told|Forays: trips out into the land and back, with what is found and told (W-12)]] (queued)
 - [[WV-12 Design (no build)|Design (no build) (WV-12)]] (paused)
 - [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]] (active)

@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Node positions (W4-1)
 
-*done, by agent (provisional) · 37.4 · touched 8 Dec (2 days ago)*
+*done, by agent (provisional) · 37.4 · touched 8 Dec (3 days ago)*
 
 > **Next:** store xy in World.__init__, schema 16, tests
 

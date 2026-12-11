@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # A person's needs as a registry (WA-10)
 
-*active · arch · touched 8 Dec (2 days ago)*
+*active · arch · touched 8 Dec (3 days ago)*
 
 > **Next:** [[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]] (8 Dec): the body and needs are the overhaul's, built by arch; 37.2's body threads under this one. Next: a proposal (needs drawn; the body's conditions written only by its processes; reads: felt lines, signs, full state), fitted to the parts and the write rule; first build step moves today's hunger, missed meals, wounds, frailty, pregnancy and pushing on onto the body with nothing changed in play
 

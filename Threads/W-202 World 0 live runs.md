@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # World 0 live runs (W-202)
 
-*active · bench · touched 25 Nov (15 days ago)*
+*active · bench · touched 25 Nov (16 days ago)*
 
 > **Next:** rerun w0_matrix.py and w0_population_compare.py when Haiku 5.5 (about 03:00 UTC) and Haiku 4.5 (about 04:15) reach day 25, and update the comparison; findings so far: the fix brings tries and halves refusals in every model; no food crosses between the villages in any run (Middleham refuses); Highpool barely salts fish
 

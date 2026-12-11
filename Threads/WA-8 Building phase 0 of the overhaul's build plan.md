@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # Building phase 0 of the overhaul's build plan (WA-8)
 
-*active · arch · touched 8 Dec (2 days ago)*
+*active · arch · touched 8 Dec (3 days ago)*
 
 > **Next:** Wave 0 done: 0.1 the act tour merged (pull request 82); 0.2 the checkpoint property, pull request 84, merging on green. Wave 1 continues as [[WA-11 Building wave 1 of the overhaul's build plan|WA-11]].
 

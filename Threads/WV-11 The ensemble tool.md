@@ -7,7 +7,7 @@ updated: "2026-12-08"
 
 # The ensemble tool (WV-11)
 
-*queued · c2viz · touched 8 Dec (2 days ago)*
+*queued · c2viz · touched 8 Dec (3 days ago)*
 
 > **Next:** Scope written (proposals/ranges.md; 02zzzq_pipeline/ranges/profile.md); waits on Zach: [[QV-22 The range tool's scope|QV-22]] (the scope's choices) and [[QV-21 The generator's knobs|QV-21]] (the knobs). Nothing built.
 

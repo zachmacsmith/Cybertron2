@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # The lean generator rebuild, built (WV-8)
 
-*active · c2viz · touched 9 Dec (1 day ago)*
+*active · c2viz · touched 9 Dec (2 days ago)*
 
 > **Next:** Waiting on Zach: [[QV-29 Where Zach's decisions on the world format disagree with each other|QV-29]] (where his decisions on the world format disagree, decision_check.md §4). Then the principles become his decisions grouped and cited, and world_schema.md changes once against decision_check.md §3. Nothing built meanwhile ([[DV-17 Schema first|DV-17]]).
 

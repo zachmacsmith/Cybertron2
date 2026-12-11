@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Overnight run of 9 to 10 Dec on the restructure (WA-12)
 
-*done, by zach · arch · touched 9 Dec (1 day ago)*
+*done, by zach · arch · touched 9 Dec (2 days ago)*
 
 > **Next:** Superseded 9 Dec by the locality queue ([[DA-24 The restructure's goal is locality|DA-24]]), its own thread; the herds-queries step finishes there.
 
