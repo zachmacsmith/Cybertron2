@@ -1,8 +1,9 @@
 """Missed meals per 10 person-days in the Scattering (each model's monoculture arm, whole run) against the model's Epoch Capabilities
 Index: one panel from eci_measures.json (run eci_measures.py first). One run a model; ECI values (Epoch AI's, 29 Nov) and their 95% intervals as there.
 Haiku 5.5 also has five repeat runs (seeds 2312 to 2316, W-220; seed_spread.json, run seed_spread.py first): its point is the mean of
-the six runs and its vertical bar the 95% confidence interval of that mean (t with 5 degrees of freedom), each run a faint tick; the
-line and r use that mean. Zach, 11 Dec: "Surely it should be the mean and then 95% CI for the mean?"
+the runs and its vertical bar the mean ± one standard deviation, each run a faint tick; the line and r use that mean (Sonnet 5.5 the
+same with its three runs). First drawn with the 95% CI of the mean (Zach, 11 Dec: "Surely it should be the mean and then 95% CI for
+the mean?"), then ± 1 SD (Zach, 11 Dec: "with just 3 the CI is far too large").
 
     python3 docs/review/39_monoculture/eci_missed.py
 """
@@ -46,11 +47,20 @@ def mean_ci(vals):
     return m, m - h, m + h
 
 
+def mean_sd(vals):
+    """The mean and the mean ± one standard deviation of the runs (n - 1)."""
+    n = len(vals)
+    m = sum(vals) / n
+    sd = math.sqrt(sum((v - m) ** 2 for v in vals) / (n - 1))
+    return m, m - sd, m + sd
+
+
 def seed_bar(ax, x, vals, colour):
-    """The 95% CI of the six Haiku runs' mean as a vertical bar at the model's ECI, each run a faint tick."""
+    """A model's runs as a vertical bar at its ECI: the mean ± one standard deviation (Zach, 11 Dec: "use mean ± SD for the eci bars
+    bc with just 3 the CI is far too large"), each run a faint tick."""
     if not vals:
         return
-    m, lo, hi = mean_ci(vals)
+    m, lo, hi = mean_sd(vals)
     ax.plot([x] * len(vals), vals, "_", color=colour, ms=8, mew=1.2, alpha=0.35, zorder=2)
     ax.errorbar([x], [m], yerr=[[m - lo], [hi - m]], fmt="none", ecolor=colour, elinewidth=2.2, capsize=5, capthick=2, zorder=2)
 
@@ -81,7 +91,7 @@ def main(out=os.path.join(HERE, "eci_missed.png")):
         lo, hi = d["eci_ci"][m]
         ax.plot([lo, hi], [b, b], color=COLOUR[m], lw=1.6, alpha=0.5, zorder=2)              # ECI's 95% interval
         ax.plot([a], [b], "o", ms=10, color=COLOUR[m], mec="white", mew=1.5, zorder=3)
-        ax.annotate(LABEL[m] + (f"\nmean of {len(reps[m])} runs, 95% CI" if len(reps.get(m, [])) > 1 else ""), (a, b), xytext=(7, 4), textcoords="offset points", fontsize=8.5, color="#333")
+        ax.annotate(LABEL[m] + (f"\nmean of {len(reps[m])} runs, ± 1 SD" if len(reps.get(m, [])) > 1 else ""), (a, b), xytext=(7, 4), textcoords="offset points", fontsize=8.5, color="#333")
     for m, v in reps.items():
         if len(v) > 1:
             seed_bar(ax, d["eci"][m], v, COLOUR[m])
@@ -99,9 +109,9 @@ def main(out=os.path.join(HERE, "eci_missed.png")):
         ax.spines[s].set_color("#bbb")
     ax.tick_params(labelsize=8, colors="#555")
     ax.set_title("The Scattering: hunger against model capability, whole run", loc="left", fontsize=11)
-    fig.text(0.01, 0.01, "ECI: Epoch AI, 29 Nov 2026; horizontal bars are its 95% intervals. Haiku 5.5 (six runs) and Sonnet 5.5 (three): the "
-             "mean with the 95% CI of the mean; faint ticks are the runs.", fontsize=6.5, color="#777")
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.text(0.01, 0.01, "ECI: Epoch AI, 29 Nov 2026; horizontal bars are its 95% intervals.\nHaiku 5.5 (six runs) and Sonnet 5.5 (three): the "
+             "mean of the runs ± 1 standard deviation; faint ticks are the runs.", fontsize=6.5, color="#777")
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(out, dpi=150)
     print(out, round(r, 3))
 
