@@ -36,6 +36,9 @@ OFFSET = {("Fall", "Fable heads, Haiku rest"): (-120, 10), ("Fall", "Opus 5.5"):
           ("The ", "Opus heads, Haiku rest"): (-20, -32), ("The ", "Sonnet 5.5"): (8, 6)}   # labels kept apart (presentation only)
 
 
+LINEAR_OFFSET = {("Fall", "Fable heads, Haiku rest"): (-60, 12)}
+
+
 def point(root, run, days):
     xs, ys, _ = MP.series(os.path.join(root, run))
     p = dict(zip(xs, ys))
@@ -54,7 +57,7 @@ def frontier(pts):
     return out
 
 
-def main(root="/home/user/mono1", out=os.path.join(HERE, "pareto_cost.png"), only=None):
+def main(root="/home/user/mono1", out=os.path.join(HERE, "pareto_cost.png"), only=None, log=True):
     worlds = [x for x in WORLDS if only is None or x[0].startswith(only)]
     fig, axes = plt.subplots(1, len(worlds), figsize=(7.5 * len(worlds) - (0 if len(worlds) > 1 else 0.5), 5.8), squeeze=False)
     axes = axes[0]
@@ -73,14 +76,17 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "pareto_cost.png"), onl
             on = any(abs(c - a) < 1e-9 and abs(v - b) < 1e-9 for a, b in fr)
             ax.plot([c], [v], mk, ms=10, color=col if mk == "o" else "white", mec=col if mk == "D" else "white",
                     mew=2.2 if mk == "D" else 1.4, zorder=3)
-            off = OFFSET.get((title[:4], label), (7, -4 if mk == "D" else 4))
+            off = (LINEAR_OFFSET if not log else {}).get((title[:4], label)) or OFFSET.get((title[:4], label), (7, -4 if mk == "D" else 4))
             ax.annotate(f"{label}\n${c:.0f}", (c, v), xytext=off, textcoords="offset points", fontsize=7.8, ha="left",
                         color="#222" if on else "#666", weight="bold" if on else "normal")
-        ax.set_xscale("log")
-        ax.set_xlim(1, 300)
+        if log:
+            ax.set_xscale("log")
+            ax.set_xlim(1, 300)
+        else:
+            ax.set_xlim(0, max(c for c, *_ in pts) * 1.2)
         ax.set_ylim(0, max(v for _, v, *_ in pts) * 1.15)
         ax.set_title(title, loc="left", fontsize=10)
-        ax.set_xlabel("API-equivalent cost of the run (US$, log scale)", fontsize=8.5)
+        ax.set_xlabel("API-equivalent cost of the run (US$" + (", log scale)" if log else ")"), fontsize=8.5)
         ax.set_ylabel("person-days lived per founder-day", fontsize=8.5)
         ax.grid(color="#eee", lw=0.8, which="both")
         for s in ("top", "right"):
@@ -103,3 +109,4 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "pareto_cost.png"), onl
 if __name__ == "__main__":
     main(*sys.argv[1:2])
     main(*sys.argv[1:2], out=os.path.join(HERE, "pareto_cost_fallowmere.png"), only="Fallowmere")   # Fallowmere alone (Zach)
+    main(*sys.argv[1:2], out=os.path.join(HERE, "pareto_cost_fallowmere_linear.png"), only="Fallowmere", log=False)   # linear cost
