@@ -1,0 +1,27 @@
+{
+ "m1b_opus55": {
+  "label": "Opus 5.5",
+  "cost_usd": 129.3,
+  "missed_meals_per_10_person_days": 0.22
+ },
+ "m1b_sonnet55": {
+  "label": "Sonnet 5.5",
+  "cost_usd": 26.13,
+  "missed_meals_per_10_person_days": 1.39
+ },
+ "m1b_haiku55": {
+  "label": "Haiku 5.5",
+  "cost_usd": 1.86,
+  "missed_meals_per_10_person_days": 1.74
+ },
+ "mono_m1_heads_orig": {
+  "label": "Opus heads, Haiku rest",
+  "cost_usd": 34.24,
+  "missed_meals_per_10_person_days": 0.63
+ },
+ "mono_m1_heads_fable": {
+  "label": "Fable heads, Haiku rest",
+  "cost_usd": 73.19,
+  "missed_meals_per_10_person_days": 0.2
+ }
+}

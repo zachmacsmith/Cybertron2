@@ -18,6 +18,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import mono_population as MP  # noqa: E402
+import intermediate_measures as IM  # noqa: E402
 
 WORLDS = [
     ("Fallowmere (12 founders), days 0 to 59", 60, [
@@ -39,7 +40,13 @@ OFFSET = {("Fall", "Fable heads, Haiku rest"): (-120, 10), ("Fall", "Opus 5.5"):
 LINEAR_OFFSET = {("Fall", "Fable heads, Haiku rest"): (-60, 12)}
 
 
-def point(root, run, days):
+def point(root, run, days, metric="person-days"):
+    if metric == "hunger":                                                    # missed meals per 10 person-days over the run
+        IM.WINDOW = days
+        pre, model = run.rsplit("_", 1) if not run.startswith("mono_") else (run.rsplit("_", 2)[0], "_".join(run.rsplit("_", 2)[1:]))
+        r = IM.measures(root, pre, model)
+        rows = [json.loads(x) for x in open(os.path.join(root, run, "days.jsonl"))][:days]
+        return float(rows[-1].get("cost_usd") or 0), 10 * float(r["outcome: missed meals / person-day"])
     xs, ys, _ = MP.series(os.path.join(root, run))
     p = dict(zip(xs, ys))
     pd = sum(p.get(t, 0) if t <= max(xs) else 0 for t in range(days)) / (ys[0] * days)
@@ -47,17 +54,17 @@ def point(root, run, days):
     return float(rows[-1].get("cost_usd") or 0), pd
 
 
-def frontier(pts):
-    """The arms no other beats on both: sorted by cost, each one longer-lived than every cheaper one."""
-    out, best = [], -1.0
+def frontier(pts, lower=False):
+    """The arms no other beats on both: sorted by cost, each one better than every cheaper one (higher, or lower if `lower`)."""
+    out, best = [], None
     for c, v, *rest in sorted(pts):
-        if v > best:
+        if best is None or (v < best if lower else v > best):
             out.append((c, v))
             best = v
     return out
 
 
-def main(root="/home/user/mono1", out=os.path.join(HERE, "pareto_cost.png"), only=None, log=True):
+def main(root="/home/user/mono1", out=os.path.join(HERE, "pareto_cost.png"), only=None, log=True, metric="person-days"):
     worlds = [x for x in WORLDS if only is None or x[0].startswith(only)]
     fig, axes = plt.subplots(1, len(worlds), figsize=(7.5 * len(worlds) - (0 if len(worlds) > 1 else 0.5), 5.8), squeeze=False)
     axes = axes[0]
@@ -67,10 +74,10 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "pareto_cost.png"), onl
         for run, label, col, mk in arms:
             if not os.path.exists(os.path.join(root, run, "days.jsonl")):
                 continue
-            c, v = point(root, run, days)
+            c, v = point(root, run, days, metric)
             pts.append((c, v, label, col, mk))
-            data[run] = {"label": label, "cost_usd": round(c, 2), "person_days_per_founder_day": round(v, 3)}
-        fr = frontier(pts)
+            data[run] = {"label": label, "cost_usd": round(c, 2), ("missed_meals_per_10_person_days" if metric == "hunger" else "person_days_per_founder_day"): round(v, 3)}
+        fr = frontier(pts, lower=metric == "hunger")
         ax.plot([c for c, _ in fr], [v for _, v in fr], color="#999", lw=1.4, ls="--", zorder=1, label="Pareto frontier")
         for c, v, label, col, mk in pts:
             on = any(abs(c - a) < 1e-9 and abs(v - b) < 1e-9 for a, b in fr)
@@ -85,9 +92,12 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "pareto_cost.png"), onl
         else:
             ax.set_xlim(0, max(c for c, *_ in pts) * 1.2)
         ax.set_ylim(0, max(v for _, v, *_ in pts) * 1.15)
+        if metric == "hunger":
+            ax.invert_yaxis()                                                # up is better, as on the person-days charts
         ax.set_title(title, loc="left", fontsize=10)
         ax.set_xlabel("API-equivalent cost of the run (US$" + (", log scale)" if log else ")"), fontsize=8.5)
-        ax.set_ylabel("person-days lived per founder-day", fontsize=8.5)
+        ax.set_ylabel("missed meals per 10 person-days (fewer is higher)" if metric == "hunger" else "person-days lived per founder-day",
+                      fontsize=8.5)
         ax.grid(color="#eee", lw=0.8, which="both")
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
@@ -96,7 +106,7 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "pareto_cost.png"), onl
         ax.tick_params(labelsize=8, colors="#555")
         ax.legend(loc="lower right", frameon=False, fontsize=8)
     fig.suptitle("Survival against cost: monocultures (circles) and mixed households (diamonds), one run each; bold labels on the "
-                 "frontier" if len(worlds) > 1 else "Survival against cost: monocultures (circles), mixed households (diamonds)\n"
+                 "frontier" if len(worlds) > 1 else ("Hunger" if metric == "hunger" else "Survival") + " against cost: monocultures (circles), mixed households (diamonds)\n"
                  "one run each; bold labels on the frontier", x=0.01, ha="left", fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.94 if len(worlds) > 1 else 0.90))
     fig.savefig(out, dpi=150)
@@ -111,3 +121,5 @@ if __name__ == "__main__":
     main(*sys.argv[1:2], out=os.path.join(HERE, "pareto_cost_fallowmere.png"), only="Fallowmere")   # Fallowmere alone (Zach)
     main(*sys.argv[1:2], out=os.path.join(HERE, "pareto_cost_fallowmere_linear.png"), only="Fallowmere", log=False)   # linear cost
     main(*sys.argv[1:2], out=os.path.join(HERE, "pareto_cost_scattering_linear.png"), only="The Scattering", log=False)
+    for w, short in (("Fallowmere", "fallowmere"), ("The Scattering", "scattering")):              # hunger against cost (Zach)
+        main(*sys.argv[1:2], out=os.path.join(HERE, f"pareto_hunger_{short}_linear.png"), only=w, log=False, metric="hunger")
