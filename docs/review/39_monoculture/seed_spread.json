@@ -197,6 +197,35 @@
     "missed10": 1.06,
     "cost": 28.3562
    }
-  }
+  },
+  "sonnet55": [
+   {
+    "seed": 2311,
+    "founders": 16,
+    "alive": 0,
+    "died_out": 42,
+    "person_days": 0.75375,
+    "missed10": 1.51,
+    "cost": 32.1785
+   },
+   {
+    "seed": 2312,
+    "founders": 16,
+    "alive": 0,
+    "died_out": 41,
+    "person_days": 0.74625,
+    "missed10": 1.8599999999999999,
+    "cost": 30.8818
+   },
+   {
+    "seed": 2313,
+    "founders": 16,
+    "alive": 5,
+    "died_out": null,
+    "person_days": 0.8325,
+    "missed10": 1.04,
+    "cost": 32.1061
+   }
+  ]
  }
 }

@@ -87,7 +87,13 @@ def main(root="/home/user/mono1"):
             ax.scatter([r[k] for r in reps], [y0] * 6, color="#2a78d6", s=40, zorder=3, edgecolor="white", linewidth=1)
             ax.scatter([reps[0][k]], [y0], color="#2a78d6", s=90, marker="o", facecolor="none", zorder=4, linewidth=1.5)
             labels = [(y0, f"{wname}: Haiku 5.5 (6 seeds)")]
+            son = out.get("_sonnet", {}).get(wname)
             for j, (n, r) in enumerate(oth.items()):
+                if n == "Sonnet 5.5" and son:                                  # Sonnet 5.5 with repeats: its runs, the original ringed
+                    ax.scatter([x[k] for x in son], [y0 + j + 1] * len(son), color="#eb6834", s=40, zorder=3, edgecolor="white", linewidth=1)
+                    ax.scatter([son[0][k]], [y0 + j + 1], s=90, facecolor="none", edgecolor="#eb6834", zorder=4, linewidth=1.5)
+                    labels.append((y0 + j + 1, f"{wname}: Sonnet 5.5 ({len(son)} seeds)"))
+                    continue
                 ax.scatter([r[k]], [y0 + j + 1], color="#555555", s=36, marker="D" if "heads" in n else "o", zorder=3)
                 labels.append((y0 + j + 1, f"{wname}: {n}"))
             ax.set_title(label, fontsize=10)
@@ -104,7 +110,8 @@ def main(root="/home/user/mono1"):
         ax.tick_params(axis="y", length=0)
         ax.invert_yaxis()
     axes[2].set_xscale("log")
-    fig.suptitle("Haiku 5.5 across six seeds (blue; the original seed ringed) against the other models' single runs (grey)",
+    fig.suptitle("Haiku 5.5 across six seeds (blue) and Sonnet 5.5 across three in the Scattering (orange), the original seed ringed, "
+                 "against the other models' single runs (grey)",
                  fontsize=11)
     fig.tight_layout()
     fig.savefig(os.path.join(HERE, "seed_spread.png"), dpi=150)
