@@ -1,8 +1,8 @@
 """The Scattering's six monoculture arms: survival against the model's Epoch Capabilities Index (Zach, 30 Nov: "what if you chart
 survival order? Does that match?"). Left: person-days lived over days 0 to 49 (each day's people alive, summed; a died-out arm adds 0),
 a survival measure without the cutoff of the end count. Right: alive at the end of the run. ECI and its 95% intervals from
-eci_measures.json (Epoch AI, 29 Nov 2026). One run a model; Haiku 5.5's vertical bar is the range over its six runs (seeds 2311 to
-2316, seed_spread.json), the point stays at the original run, and r is also given with Haiku at its six-run mean.
+eci_measures.json (Epoch AI, 29 Nov 2026). One run a model, except Haiku 5.5: the mean of its six runs (seeds 2311 to 2316,
+seed_spread.json) with the 95% CI of that mean, as in eci_missed.py; the line and r use that mean.
 
     python3 docs/review/39_monoculture/eci_survival.py [/home/user/mono1]   (also writes eci_person_days.png, the left panel alone)
 """
@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import mono_population as MP  # noqa: E402
-from eci_missed import COLOUR, LABEL, haiku_seeds, seed_bar  # noqa: E402
+from eci_missed import COLOUR, LABEL, haiku_seeds, mean_ci, seed_bar  # noqa: E402
 
 
 def pearson(a, b):
@@ -45,6 +45,8 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "eci_survival.png"), en
         panels.append((axes[1], end, "people alive at the end of the run", "Alive at the end", haiku_seeds("alive")))
     for ax, vals, ylabel, title, seeds in panels:
         y = [vals[m] for m in models]
+        if seeds:
+            y[models.index("haiku55")] = mean_ci(seeds)[0]
         mx, my = sum(x) / len(x), sum(y) / len(y)
         slope = sum((a - mx) * (b - my) for a, b in zip(x, y)) / sum((a - mx) ** 2 for a in x)
         ax.plot([min(x) - 2, max(x) + 2], [my + slope * (v - mx) for v in (min(x) - 2, max(x) + 2)], color="#bbb", lw=1.2, zorder=1)
@@ -52,11 +54,9 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "eci_survival.png"), en
             lo, hi = d["eci_ci"][m]
             ax.plot([lo, hi], [b, b], color=COLOUR[m], lw=1.6, alpha=0.5, zorder=2)
             ax.plot([a], [b], "o", ms=10, color=COLOUR[m], mec="white", mew=1.5, zorder=3)
-            ax.annotate(f"{LABEL[m]}\n{note[m]}", (a, b), xytext=(7, 4), textcoords="offset points", fontsize=7.5, color="#333")
+            ax.annotate(f"{LABEL[m]}\n" + ("mean of 6 runs, 95% CI" if m == "haiku55" and seeds else note[m]), (a, b), xytext=(7, 4), textcoords="offset points", fontsize=7.5, color="#333")
         seed_bar(ax, d["eci"]["haiku55"], seeds, COLOUR["haiku55"])
-        txt = f"Pearson r = {pearson(x, y):+.2f}   (n = 6, one run each)"
-        if seeds:
-            txt += f"\nwith Haiku 5.5 at its six-run mean: r = {pearson(x, [sum(seeds) / len(seeds) if m == 'haiku55' else v for m, v in zip(models, y)]):+.2f}"
+        txt = f"Pearson r = {pearson(x, y):+.2f}   (n = 6 models; one run each, Haiku 5.5 the mean of six)"
         ax.text(0.02, 0.97, txt, transform=ax.transAxes, va="top", fontsize=8.5, color="#333")
         ax.set_title(title, loc="left", fontsize=10)
         ax.set_xlabel("Epoch Capabilities Index", fontsize=9)
@@ -73,8 +73,8 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "eci_survival.png"), en
         fig.suptitle("The Scattering: survival against model capability", x=0.01, ha="left", fontsize=11)
     else:
         axes[0].set_title("The Scattering: person-days lived against model capability (days 0 to 49)", loc="left", fontsize=11)
-    fig.text(0.01, 0.01, "ECI: Epoch AI, 29 Nov 2026; horizontal bars are its 95% intervals. Vertical bar: Haiku 5.5's range over six runs "
-             "(seeds 2311 to 2316), a tick for each.", fontsize=6.5, color="#777")
+    fig.text(0.01, 0.01, "ECI: Epoch AI, 29 Nov 2026; horizontal bars are its 95% intervals. Haiku 5.5: mean of six runs (seeds 2311 to 2316) "
+             "with the 95% CI of the mean; faint ticks are the runs.", fontsize=6.5, color="#777")
     fig.tight_layout(rect=(0, 0.03, 1, 0.95 if end_panel else 1))
     fig.savefig(out, dpi=150)
     print(out)

@@ -241,6 +241,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~O-221~~ | **Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on (Fallowmere 008566eb, the Scattering 00c8cb9b), with only seat_models (D5-26) carried back as one commit on a branch from each, about $70 for both** | ask Zach | 2026-12-01 | bench |
 | O-222 | **Write up a proposal: a seeded storytelling custom (on some evenings the old tales and the year's lessons are told by the hearth), as a two-arm experiment (custom against none) on one world, measured by how much seeded lore the run-born generation carries** | ask Zach | 2026-12-05 | bench |
 | O-223 | **Add two Opus-heads repeats per world (seeds 2312, 2313; each world's original code with seat_models carried back; about $125 for the four) after the three Sonnet 5.5 repeats, so the variation is measured on both sides of the frontier's bend; and read the weekly window's move during the Haiku batch to estimate a Sonnet run's share** | ask Zach | 2026-12-12 | bench |
+| O-224 | **Whether the people and food over-time charts should show Haiku 5.5 as the six-run mean with a 95% CI band (now: original run's line, band the six-run range)** | ask Zach | 2026-12-14 | bench |
 
 ## Flagged for later (deferred)
 
