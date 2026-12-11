@@ -1,0 +1,202 @@
+{
+ "Fallowmere": {
+  "haiku55": [
+   {
+    "seed": 2311,
+    "founders": 12,
+    "alive": 1,
+    "died_out": null,
+    "person_days": 0.4722222222222222,
+    "missed10": 1.7399999999999998,
+    "cost": 1.8592
+   },
+   {
+    "seed": 2312,
+    "founders": 11,
+    "alive": 2,
+    "died_out": null,
+    "person_days": 0.553030303030303,
+    "missed10": 1.51,
+    "cost": 1.8989
+   },
+   {
+    "seed": 2313,
+    "founders": 12,
+    "alive": 6,
+    "died_out": null,
+    "person_days": 0.6055555555555555,
+    "missed10": 1.4000000000000001,
+    "cost": 2.4169
+   },
+   {
+    "seed": 2314,
+    "founders": 11,
+    "alive": 1,
+    "died_out": null,
+    "person_days": 0.36666666666666664,
+    "missed10": 2.09,
+    "cost": 1.3455
+   },
+   {
+    "seed": 2315,
+    "founders": 12,
+    "alive": 0,
+    "died_out": 49,
+    "person_days": 0.3763888888888889,
+    "missed10": 2.19,
+    "cost": 1.353
+   },
+   {
+    "seed": 2316,
+    "founders": 12,
+    "alive": 0,
+    "died_out": 40,
+    "person_days": 0.26666666666666666,
+    "missed10": 3.41,
+    "cost": 0.9366
+   }
+  ],
+  "others": {
+   "Opus 5.5": {
+    "founders": 12,
+    "alive": 12,
+    "died_out": null,
+    "person_days": 1.0444444444444445,
+    "missed10": 0.21999999999999997,
+    "cost": 129.2982
+   },
+   "Sonnet 5.5": {
+    "founders": 12,
+    "alive": 6,
+    "died_out": null,
+    "person_days": 0.6777777777777778,
+    "missed10": 1.3900000000000001,
+    "cost": 26.1272
+   },
+   "Opus heads": {
+    "founders": 12,
+    "alive": 9,
+    "died_out": null,
+    "person_days": 0.8916666666666667,
+    "missed10": 0.63,
+    "cost": 34.242
+   },
+   "Fable heads": {
+    "founders": 12,
+    "alive": 12,
+    "died_out": null,
+    "person_days": 1.0222222222222221,
+    "missed10": 0.2,
+    "cost": 73.1894
+   }
+  }
+ },
+ "The Scattering": {
+  "haiku55": [
+   {
+    "seed": 2311,
+    "founders": 16,
+    "alive": 0,
+    "died_out": 41,
+    "person_days": 0.525,
+    "missed10": 1.7999999999999998,
+    "cost": 2.4139
+   },
+   {
+    "seed": 2312,
+    "founders": 16,
+    "alive": 0,
+    "died_out": 40,
+    "person_days": 0.61125,
+    "missed10": 1.79,
+    "cost": 2.7063
+   },
+   {
+    "seed": 2313,
+    "founders": 16,
+    "alive": 1,
+    "died_out": null,
+    "person_days": 0.58,
+    "missed10": 1.7399999999999998,
+    "cost": 2.4362
+   },
+   {
+    "seed": 2314,
+    "founders": 16,
+    "alive": 1,
+    "died_out": null,
+    "person_days": 0.59875,
+    "missed10": 1.6500000000000001,
+    "cost": 2.5481
+   },
+   {
+    "seed": 2315,
+    "founders": 16,
+    "alive": 5,
+    "died_out": null,
+    "person_days": 0.65625,
+    "missed10": 1.54,
+    "cost": 3.0452
+   },
+   {
+    "seed": 2316,
+    "founders": 16,
+    "alive": 0,
+    "died_out": 46,
+    "person_days": 0.54125,
+    "missed10": 1.7999999999999998,
+    "cost": 2.2509
+   }
+  ],
+  "others": {
+   "Opus 5.5": {
+    "founders": 16,
+    "alive": 9,
+    "died_out": null,
+    "person_days": 0.8675,
+    "missed10": 1.01,
+    "cost": 112.5189
+   },
+   "Sonnet 5.5": {
+    "founders": 16,
+    "alive": 0,
+    "died_out": 42,
+    "person_days": 0.75375,
+    "missed10": 1.51,
+    "cost": 32.1785
+   },
+   "Sonnet 5": {
+    "founders": 16,
+    "alive": 4,
+    "died_out": null,
+    "person_days": 0.71,
+    "missed10": 1.88,
+    "cost": 112.0463
+   },
+   "Sonnet 4.5": {
+    "founders": 16,
+    "alive": 1,
+    "died_out": null,
+    "person_days": 0.6175,
+    "missed10": 2.08,
+    "cost": 110.5636
+   },
+   "Haiku 4.5": {
+    "founders": 16,
+    "alive": 0,
+    "died_out": 36,
+    "person_days": 0.38625,
+    "missed10": 2.4699999999999998,
+    "cost": 35.5581
+   },
+   "Opus heads": {
+    "founders": 16,
+    "alive": 7,
+    "died_out": null,
+    "person_days": 0.73375,
+    "missed10": 1.06,
+    "cost": 28.3562
+   }
+  }
+ }
+}
