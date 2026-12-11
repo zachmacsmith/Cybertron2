@@ -57,17 +57,20 @@ def main(root="/home/user/mono1"):
         out[title] = {}
         for name, col, runs in arms:
             runs = [r for r in runs if os.path.exists(os.path.join(root, r, "days.jsonl"))]
-            fs = [H.forms(H.daily(root, r)) for r in runs]
+            fs = [H.forms(H.daily(root, r), H.died_out(root, r)) for r in runs]
             n = len(fs)
             ends = {}
             for key, ax in (("B", aw), ("C", ac)):
-                people = [f["P"] for f in fs] if key == "B" else None
-                if n > 1:
-                    for i, f in enumerate(fs):
-                        y = [v if people is None or people[i][t] >= H.MIN_PEOPLE else float("nan") for t, v in enumerate(f[key])]
-                        ax.plot(range(last + 1), y, color=col, lw=0.8, alpha=0.18)
-                line = H.mean([f[key] for f in fs], (n + 1) // 2, last, people)
-                ax.plot(range(last + 1), line, color=col, lw=2.2 if n > 1 or "heads" in name else 1.8, solid_capstyle="round")
+                if n == 1:                                                  # one run: its own line, ended (and ringed) where it ends
+                    H.run_line(ax, fs[0], key, col, lw=2.2 if "heads" in name else 1.8, alpha=1, ring=40)
+                    line = fs[0][key + "_"] if key == "C" else fs[0][key]
+                else:
+                    for f in fs:
+                        H.run_line(ax, f, key, col, lw=0.8, alpha=0.2, ring=18)
+                    people = [f["P"] for f in fs] if key == "B" else None
+                    alive = [f["P"] for f in fs] if key == "C" else None
+                    line = H.mean([f[key] for f in fs], (n + 1) // 2, last, people, alive)
+                    ax.plot(range(last + 1), line, color=col, lw=2.2, solid_capstyle="round")
                 ends[key] = [round(v, 3) for v in line]
             out[title][name] = {"runs": runs, **ends}
             handles.append(Line2D([], [], color=col, lw=2.2, label=name + (f" (mean of {n} runs)" if n > 1 else "")))
@@ -75,19 +78,19 @@ def main(root="/home/user/mono1"):
             style(ax, last)
         aw.set_title(f"{title}\nwhen: missed meals per 10 person-days, trailing {H.WINDOW} days", loc="left", fontsize=9.5, color=INK)
         ac.set_title(f"{title}\nhow much so far: missed meals per 10 person-days since day 0", loc="left", fontsize=9.5, color=INK)
-        ac.legend(handles=handles, loc="upper left", frameon=False, fontsize=8)
+        ac.legend(handles=handles + [H.ring_handle()], loc="upper left", frameon=False, fontsize=8)
     fig.suptitle("Hunger over time, every arm on each world's original engine: how much food strain people felt", x=0.01, ha="left",
                  fontsize=12, color=INK)
-    fig.text(0.01, 0.008, f"A run leaves a mean once it has died out; a mean is drawn while at least half its runs are going; on the left "
-             f"a run counts only on days it has at least {H.MIN_PEOPLE} people alive. Faint lines: the single runs of a model with repeats. "
-             "The right panel's last value is the arm's whole-run missed-meals figure.", fontsize=7, color=MUTED)
+    fig.text(0.01, 0.008, f"Every run's line ends on its last day; a ring marks the day its population died out. Faint lines: the runs of a "
+             f"model with repeats; its bold mean is drawn while at least half its runs are going (on the left, counting a run only on days "
+             f"it has at least {H.MIN_PEOPLE} alive; on the right, a died-out run at its final value).", fontsize=7, color=MUTED)
     fig.tight_layout(rect=(0, 0.02, 1, 0.96))
     fig.savefig(os.path.join(HERE, "all_hunger.png"), dpi=150)
     json.dump(out, open(os.path.join(HERE, "all_hunger.json"), "w"))
     for title, arms in out.items():
         print(title)
         for name, d in arms.items():
-            c = [v for v in d["C"] if v == v]
+            c = [v for v in d["C"] if v == v]   # a single run's line ends with the run: its last value is its whole-run figure
             print(f"  {name:<26} cumulative at end {c[-1]:.2f}" if c else f"  {name}: no values")
 
 

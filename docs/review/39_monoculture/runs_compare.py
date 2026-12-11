@@ -4,7 +4,8 @@ Opus 5.5 heads over Haiku 5.5 households; magenta, Fable 5.2 heads). All on the 
 the Scattering 00c8cb9b; the heads arms on those with seat_models carried back); the arms on the engine of 29 Nov are left out (Zach,
 29 Nov). An arm still running ends at its last day, marked "running". Series from mono_population.py and mono_food.py.
 
-The lighter blue band is the range (lowest to highest) of six Haiku 5.5 runs on that day: the drawn line (seed 2311) and the five
+The lighter blue band is the range (lowest to highest) of six Haiku 5.5 runs on that day (and the lighter orange one, of the three
+Sonnet 5.5 runs in the Scattering, seed 2311 and the repeats 2312 and 2313): the drawn line (seed 2311) and the five
 repeats, seeds 2312 to 2316 (W-220; series cached in seed_series.json by seed_series.py). A died-out run counts 0 people after its
 end; its food is left out after its end, and the food band stops where fewer than two runs remain.
 
@@ -40,7 +41,8 @@ ARMS = {  # world: [(run, label, colour, dashed, last day wanted)]
 
 
 SEEDS = {"m1b_haiku55": [f"m1b_haiku55_s{s}" for s in range(2312, 2317)],
-         "m5_haiku55": [f"m5_haiku55_s{s}" for s in range(2312, 2317)]}
+         "m5_haiku55": [f"m5_haiku55_s{s}" for s in range(2312, 2317)],
+         "m5_sonnet55": [f"m5_sonnet55_s{s}" for s in (2312, 2313)]}
 
 
 def band(series, want, food=False):
@@ -89,7 +91,7 @@ def style(ax, ylabel):
 
 def main(root="/home/user/mono1", out=os.path.join(HERE, "runs_compare.png"), only=None, cached=False):
     cache = json.load(open(os.path.join(HERE, "runs_compare.json"))) if cached else None
-    nseeds = 0
+    nseeds, nband = 0, {}
     worlds = {t: a for t, a in ARMS.items() if only is None or t.startswith(only)}
     fig, axes = plt.subplots(len(worlds), 2, figsize=(15, 5.2 * len(worlds) + (0 if len(worlds) > 1 else 0.6)), squeeze=False)
     data = {}
@@ -113,7 +115,10 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "runs_compare.png"), on
                 running = n - 1 < want and not dead and not os.path.exists(os.path.join(root, f"staging_{run}"))
                 data[run] = {"label": label, "engine": "29 Nov" if dashed else "original", "pop": (xs, ys), "food": (fx, fy),
                              "born": born, "running": running}
-            nseeds = max(nseeds, seed_band(ax_p, ax_f, run, data, want, col))
+            k = seed_band(ax_p, ax_f, run, data, want, col)
+            if k:
+                nband[col] = max(nband.get(col, 0), k)
+            nseeds = max(nseeds, nband.get(HAIKU, 0))
             ls = (0, (5, 2.5)) if dashed else "-"
             lw = 2.4 if col in (HEADS, FABLE) else 1.8
             ax_p.plot(xs, ys, color=col, lw=lw, ls=ls, solid_capstyle="round")
@@ -130,12 +135,12 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "runs_compare.png"), on
         style(ax_f, "food held (nights' meals, all stores and hands)")
         ax_p.set_title(f"{title}: people alive (ticks: births)", loc="left", fontsize=10)
         ax_f.set_title(f"{title}: food held in the world", loc="left", fontsize=10)
-    who = [Line2D([], [], color=c, lw=2.2, label=l) for c, l in ((OPUS, "all Opus 5.5"), (SONNET, "all Sonnet 5.5"),
+    who = [Line2D([], [], color=c, lw=2.2, label=l) for c, l in ((OPUS, "all Opus 5.5"), (SONNET, "all Sonnet 5.5" + (f" (band: range of {nband[SONNET]} runs, the Scattering)" if nband.get(SONNET) else "")),
                                                                   (HAIKU, "all Haiku 5.5" + (f" (band: range of {nseeds} seeds)" if nseeds else "")), (HEADS, "Opus 5.5 heads, Haiku 5.5 rest"),
                                                                   (FABLE, "Fable 5.2 heads, Haiku 5.5 rest" + ("" if "mono_m1_heads_fable" in data else " (queued)")))]
     fig.legend(handles=who, loc="upper center", ncol=5, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.965))
     name = "Fallowmere and the Scattering" if len(worlds) > 1 else next(iter(worlds)).split(" (")[0]
-    fig.suptitle(f"{name}: every 5.5-model arm on the world's original engine, one run each" + (f" (Haiku 5.5: {nseeds})" if nseeds else ""), x=0.01, ha="left", fontsize=11.5)
+    fig.suptitle(f"{name}: every 5.5-model arm on the world's original engine, one run each" + (f" (Haiku 5.5: {nseeds}" + (f"; Sonnet 5.5 in the Scattering: {nband[SONNET]}" if nband.get(SONNET) else "") + ")" if nseeds else ""), x=0.01, ha="left", fontsize=11.5)
     fig.tight_layout(rect=(0, 0, 1, 0.91 if len(worlds) > 1 else 0.84))
     fig.savefig(out, dpi=150)
     if cache is None:

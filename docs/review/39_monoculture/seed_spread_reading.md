@@ -48,3 +48,22 @@ meals is the Fell household (the one household with cattle, at Highcairn) slaugh
   by days 8 to 39. The meat goes into Fell House's store only: no run passes any to another household.
 - The size of the jump does not order the outcome: 2314 took the most meat (bull, cow and calf, 408 kg) and kept one person; 2315
   kept five with two calves and a cow (246 kg).
+
+## Sonnet 5.5 across three seeds in the Scattering (11 Dec)
+
+Two repeats (seeds 2312, 2313) with the original (2311), on 00c8cb9b; $63 for the pair; the weekly window went 0.56 to 0.62 over them,
+this session's own use included.
+
+| Seed | End | Person-days / founder-day | Missed meals / 10 pd | Cost |
+|---|---|---|---|---|
+| 2311 | died out day 42 | 0.754 | 1.51 | $32.18 |
+| 2312 | died out day 41 | 0.746 | 1.86 | $30.88 |
+| 2313 | 5 alive | 0.833 | 1.04 | $32.11 |
+| mean (sd) | | 0.777 (0.048) | 1.47 (0.41) | $31.72 |
+
+- Person-days separate: all three Sonnet runs (0.75 to 0.83) lie above all six Haiku runs (0.53 to 0.66), each model's sd 0.05.
+- Missed meals overlap: Sonnet's spread is four times Haiku's, and seed 2312 (1.86) is hungrier than any Haiku run (max 1.80).
+  With three runs the 95% CI of Sonnet's mean is 0.45 to 2.49 (t = 4.30).
+- Over time (seed_hunger_scattering.png): Sonnet is barely hungry until about day 12 and below Haiku until about day 28, then rises
+  past it in winter. It holds more people on thinner stores (food per head about 3 nights at day 28 against Haiku's 11) and kills
+  only calves, never a cow or the bull.

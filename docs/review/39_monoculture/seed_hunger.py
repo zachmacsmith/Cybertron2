@@ -7,8 +7,9 @@ play around with different charts and compare"). Four ways of drawing it, side b
   C. cumulative: missed meals so far per 10 person-days so far;
   D. cumulative count of missed meals (not per person).
 
-A run's daily and 7-day rates are undefined once it has died out, so it leaves those means then; in the cumulative forms it keeps its
-final value; a mean is drawn while at least half its runs are going,
+Each run's line ends on its last day, with a ring on the day its population died out. A run's daily and 7-day rates are undefined
+once it has died out, so it leaves those means then; in the cumulative means it keeps its final value (so the mean is not biased
+toward the survivors); a mean is drawn while at least half its runs are going,
 and only to the last day every run has reached. Missed meals and people alive are read from each run's days.jsonl (missed, ate, slept,
 deaths), as intermediate_measures.py does. --pooled draws the means as the runs pooled (seed_hunger_compare_pooled.png). The forms
 kept: B and C side by side (seed_hunger_scattering.png); A is too jagged to read, D is not per person, so a model with more people
@@ -49,7 +50,20 @@ def daily(root, run):
     return out
 
 
-def forms(rows):
+def died_out(root, run):
+    """The day the run's last person died, within days 0 to LAST, or None."""
+    last = None
+    for line in open(os.path.join(root, run, "days.jsonl")):
+        d = json.loads(line)
+        if d["day"] > LAST:
+            break
+        last = d
+    if last and not (set(last.get("ate") or {}) | set(last.get("slept") or {})) - set(last.get("deaths") or []):
+        return last["day"]
+    return None
+
+
+def forms(rows, dead=None):
     nan = float("nan")
     a = [10 * m / p for p, m in rows]
     b = []
@@ -69,19 +83,37 @@ def forms(rows):
     hold = lambda s: s + [s[-1] if s else nan] * (LAST + 1 - len(s))  # noqa: E731
     # C and D are over a run's whole life, so a run that has died out keeps its final value (leaving the mean would bias it toward
     # the survivors); A and B are rates of the day, undefined once no one is alive.
-    return {"A": pad(a), "B": pad(b), "C": hold(c), "D": hold(d), "P": pad([p for p, _ in rows])}
+    # Drawn, every line ends where the run does ("C_", "D_"), with a ring on the day a population died out (`dead`; Zach, 11 Dec:
+    # "add a little circle on that day and end the line there ... extending it really is misleading").
+    return {"A": pad(a), "B": pad(b), "C": hold(c), "D": hold(d), "C_": pad(c), "D_": pad(d), "P": pad([p for p, _ in rows]),
+            "dead": len(rows) - 1 if dead is not None else None}
+
+
+def run_line(ax, f, key, col, lw=1.0, alpha=0.85, ring=26):
+    """One run's line, ended where the run ends, with a ring on the day its population died out."""
+    y = f[key + "_"] if key in "CD" else f[key]
+    ax.plot(range(LAST + 1), y, color=col, lw=lw, alpha=alpha)
+    if f["dead"] is not None and not math.isnan(y[f["dead"]]):
+        ax.scatter([f["dead"]], [y[f["dead"]]], s=ring, facecolor="white", edgecolor=col, linewidth=1.3, zorder=5,
+                   alpha=min(1, alpha + 0.15))
+
+
+def ring_handle(col="#555555"):
+    from matplotlib.lines import Line2D  # noqa: E402
+    return Line2D([], [], ls="none", marker="o", ms=6, mfc="white", mec=col, mew=1.3, label="the day a population died out")
 
 
 MIN_PEOPLE = 4
 
 
-def mean(series, need, reach, people=None):
+def mean(series, need, reach, people=None, alive=None):
     """The mean over runs with a value on day t, while at least `need` have one; with `people`, a run counts only on days it has at
     least MIN_PEOPLE alive (a rate over one or two people swings from 0 to 10 on one meal)."""
     out = []
     for t in range(reach + 1):
         v = [s[t] for i, s in enumerate(series) if not math.isnan(s[t]) and (people is None or people[i][t] >= MIN_PEOPLE)]
-        out.append(sum(v) / len(v) if len(v) >= need else float("nan"))
+        going = len(v) if alive is None else sum(1 for a in alive if not math.isnan(a[t]))   # cumulative: count the runs still alive
+        out.append(sum(v) / len(v) if v and going >= need else float("nan"))
     return out
 
 
@@ -109,7 +141,7 @@ def load(root):
             if end["day"] < LAST and (set(end.get("ate") or {}) | set(end.get("slept") or {})) - set(end.get("deaths") or []):
                 going.append(r)
         reach = min([last[r] for r in going] or [LAST])
-        data[model] = {"forms": {r: forms(v) for r, v in rows.items()}, "reach": reach, "going": going, "n": len(rows),
+        data[model] = {"forms": {r: forms(v, died_out(root, r)) for r, v in rows.items()}, "reach": reach, "going": going, "n": len(rows),
                        "pooled": pooled(list(rows.values()), reach)}
     return data
 
@@ -125,10 +157,11 @@ def panel(ax, data, key):
     for model, (name, col, pale, _) in MODELS.items():
         m = data[model]
         series = [f[key] for f in m["forms"].values()]
-        for s in series:
-            ax.plot(range(LAST + 1), s, color=pale, lw=1, alpha=0.85)
+        for f in m["forms"].values():
+            run_line(ax, f, key, pale)
         people = [f["P"] for f in m["forms"].values()] if key in "AB" else None
-        line = m["pooled"][key][:m["reach"] + 1] if POOL else mean(series, (m["n"] + 1) // 2, m["reach"], people)
+        alive = [f["P"] for f in m["forms"].values()] if key in "CD" else None
+        line = m["pooled"][key][:m["reach"] + 1] if POOL else mean(series, (m["n"] + 1) // 2, m["reach"], people, alive)
         ax.plot(range(len(line)), line, color=col, lw=2.6, solid_capstyle="round")
     ax.set_xlim(0, LAST + 1)
     ax.set_ylim(bottom=0)
@@ -149,6 +182,7 @@ def legend(fig, data, y):
         extra = f" ({len(m['going'])} still running, mean to day {m['reach']})" if m["going"] else ""
         h += [Line2D([], [], color=col, lw=2.6, label=f"{name}: mean of {m['n']} runs{extra}"),
               Line2D([], [], color=pale, lw=1.2, label=f"{name}: each run")]
+    h.append(ring_handle())
     fig.legend(handles=h, loc="upper center", ncol=2, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, y))
 
 
