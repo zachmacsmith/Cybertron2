@@ -271,3 +271,21 @@ def test_vermins_illness_follows_the_rats_at_the_worlds_densities(eel):
     assert SR.ILLNESS["rats"] >= 1000
     f = SR.illness(eel, "Peter")
     assert 1.0 < f < 1.9, f
+
+
+def test_a_give_for_a_person_one_works_for_draws_on_their_hands():
+    """Fallowmere Sonnet 5.5 seed 2313, day 38 (12 Dec): a give 'for' a person one works for drew on that person's hands, and the
+    give read the source as a building's store and crashed (KeyError on the person's name). It now reads the container it draws on."""
+    from cybertron2.engine import run as R, verbs as V
+    from cybertron2.engine.here import Here, Mind
+    from cybertron2.engine.world import World, load_spec
+    w = World(load_spec("cybertron2/specs/wenbridge.yaml"))
+    w.s["today"] = R.blank_today()
+    here = Here(w, "Tom")
+    others = [p for p in here.people() if p != "Tom"]
+    boss, to = others[0], others[1]
+    w.apply("create", here.place, dst=w.hands(boss), item="grain", qty=6, why="test")
+    here.works_for = lambda party: party == boss
+    r = V.do(here, Mind(w, "Tom"), {"do": "give", "to": to, "item": "grain", "qty": 4, "for": boss})
+    assert "grain" in r and w.goods(w.hands(to)).get("grain", 0) >= 4 - 1e-9, r
+    assert abs(w.goods(w.hands(boss)).get("grain", 0) - 2) < 1e-9

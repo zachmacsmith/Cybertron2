@@ -2425,7 +2425,7 @@ def _give(here, mind, a, party):
         src = here.hands if not party or party == here.name else _out(here, party)
         if src == here.hands:
             _top_up(here, item, q)                                             # from the stores here one may use (D4-96)
-        have = here.carried().get(item, 0.0) if src == here.hands else here.stock(src[len("stock:"):]).get(item, 0.0)
+        have = here.carried().get(item, 0.0) if src == here.hands else here.contents(src).get(item, 0.0)
         if have + 1e-9 < q:
             raise Refused(f"there is only {show(have)} {item} to give" + _short_note(here, item))
         here.apply("transfer", src=src, dst=here.hands_of(to), item=item, qty=q)
@@ -2438,7 +2438,7 @@ def _give(here, mind, a, party):
     src = here.hands if not party or party == here.name else _out(here, party)      # from one's household's store (D2-37)
     if src == here.hands and here.person(to_raw) is None and here.building(to_raw) is None:
         _top_up(here, item, q)                                                 # left at a place: from the stores here too (D4-96)
-    have = here.carried().get(item, 0.0) if src == here.hands else here.stock(src[len("stock:"):]).get(item, 0.0)
+    have = here.carried().get(item, 0.0) if src == here.hands else here.contents(src).get(item, 0.0)
     if have + 1e-9 < q:
         raise Refused(f"you carry only {show(have)} {item}" if src == here.hands else f"there is only {show(have)} {item} in the store")
     if src != here.hands:                                                     # into one's hands first, then given on
