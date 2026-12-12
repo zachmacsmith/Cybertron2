@@ -47,6 +47,8 @@ SYSTEM = {"river country": (0.93, 0.95, 0.88), "scarp and vale": (0.95, 0.95, 0.
           "upland": (0.92, 0.90, 0.88), "wildwood": (0.86, 0.91, 0.85), "fen": (0.88, 0.93, 0.92), "coast": (0.90, 0.94, 0.95),
           "sea": (0.80, 0.88, 0.95)}
 OPEN = ("field", "meadow", "pasture")
+MODEL_NAME = {"claude-opus-5-5": "Opus 5.5", "claude-sonnet-5-5": "Sonnet 5.5", "claude-haiku-5-5": "Haiku 5.5"}
+PEOPLE_COL = {"Ashfolk": "#eb6834", "Reedfolk": "#2a78d6"}                       # the two peoples: categorical slots 2 and 1
 
 
 def world_at_dawn(run):
@@ -164,12 +166,13 @@ def works_line(w, n):
     return ", ".join(b for b in bits if b)
 
 
-def draw(m, run, title, out, root):
+def draw(m, run, title, out, root, specs=SPECS, peoples=None, outdir=HERE):
+    """peoples: household -> its people, for a world of two peoples (the rings then take the people's colour, the letters the household)."""
     w = world_at_dawn(os.path.join(root, run))
-    cells = np.load(os.path.join(SPECS, f"{m}.cells.npz"))
+    cells = np.load(os.path.join(specs, f"{m}.cells.npz"))
     img, ext = land_image(cells)
     xy, facts, wild_dots = place_facts(w)
-    kinds = {k: v.get("kind") for k, v in json.load(open(os.path.join(SPECS, f"{m}.report.json")))["nodes"].items()}
+    kinds = {k: v.get("kind") for k, v in json.load(open(os.path.join(specs, f"{m}.report.json")))["nodes"].items()}
     living = [n for n, p in w["people"].items() if p.get("alive", True)]
     known = set()
     for n in living:
@@ -182,13 +185,16 @@ def draw(m, run, title, out, root):
                     if node in line["text"] and node not in ((w["mind"].get(n) or {}).get("places") or {}):
                         lore.add(node)
     homes = {}
-    for i, (iid, inst) in enumerate(sorted((k, v) for k, v in w["institutions"].items() if v.get("kind") == "household")):
+    order = sorted(((k, v) for k, v in w["institutions"].items() if v.get("kind") == "household"),
+                   key=lambda kv: ((peoples or {}).get(kv[0], ""), kv[0]))
+    for i, (iid, inst) in enumerate(order):
         house = next((b for b in w["buildings"].values() if b.get("name") == f"{iid} House"), None)
         head = (inst.get("offices") or {}).get("head")
         at = (w["people"].get(head) or {}).get("at")
         node = house["node"] if house else (at if isinstance(at, str) else None)      # no house: where its head is at the start
         members = [x for x in inst.get("members") or [] if x in living]
-        homes[iid] = {"house": bool(house), "node": node, "colour": HOUSE[i % len(HOUSE)], "n": len(members), "letter": "ABCD"[i],
+        homes[iid] = {"house": bool(house), "node": node, "colour": PEOPLE_COL[peoples[iid]] if peoples else HOUSE[i % len(HOUSE)], "n": len(members), "letter": "ABCDEFGH"[i],
+                      "people": (peoples or {}).get(iid),
                       "head": (inst.get("offices") or {}).get("head")}
 
     xs = [p[0] for p in xy.values()]
@@ -244,7 +250,15 @@ def draw(m, run, title, out, root):
         s.set_color("#bbb")
     used = {f["cover"].most_common(1)[0][0] for f in facts.values() if f["parcels"]}
     hh = [Line2D([], [], marker="o", ls="", mfc="white", mec=h["colour"], mew=3, ms=11,
-                 label=f"{h['letter']}: the {hid}s {'' if h['house'] else '(no house) '}at {h['node'] or '?'}, {h['n']} people (head {h['head']})") for hid, h in homes.items()]
+                 label=(f"{h['letter']}: the {hid}s at {h['node'] or '?'}, {h['n']}, head {h['head']}" if h['people'] else
+                       f"{h['letter']}: the {hid}s {'' if h['house'] else '(no house) '}at {h['node'] or '?'}, {h['n']} people (head {h['head']})"))
+          for hid, h in homes.items()]
+    if peoples:
+        model = {}
+        for h in homes.values():
+            model.setdefault(h["people"], (w["people"].get(h["head"]) or {}).get("model", "?"))
+        hh = [Patch(fc="white", ec=PEOPLE_COL[pp], lw=2.5, label=f"ring: the {pp}, played by {MODEL_NAME.get(model.get(pp), model.get(pp, "?"))} in this run")
+              for pp in PEOPLE_COL if pp in model] + hh
     leg = hh + [Patch(fc=COVER[c], ec="#333", label=f"most of the place is {c}") for c in COVER if c in used] + [
         Line2D([], [], marker="o", ls="", mfc="#ddd", mec="#aaa", ms=9, alpha=0.6, label="no founder knows it at the start (faded)"),
         Line2D([], [], marker="*", ls="", color="#7a3db8", ms=11, label="a family-lore line names it"),
@@ -261,8 +275,8 @@ def draw(m, run, title, out, root):
     ax.set_title(f"{title}: {founders} founders in {len(homes)} households, the world at dawn on day 0 (run {run})", loc="left",
                  fontsize=11)
     fig.subplots_adjust(left=0.04, right=0.75, top=0.94, bottom=0.06)
-    fig.savefig(os.path.join(HERE, out), dpi=150)
-    print(os.path.join(HERE, out))
+    fig.savefig(os.path.join(outdir, out), dpi=150)
+    print(os.path.join(outdir, out))
 
 
 if __name__ == "__main__":
