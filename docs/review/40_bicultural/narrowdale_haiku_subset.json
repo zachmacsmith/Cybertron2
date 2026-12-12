@@ -1,8 +1,8 @@
 {
  "Ashfolk | Opus 5.5 neighbour (arm 1)": {
-  "person-days": 326,
+  "person-days": 439,
   "alive at start": 11,
-  "alive day 25": 13,
+  "alive day 45": 4,
   "deaths": {
    "illness": [
     20,
@@ -21,25 +21,34 @@
   }
  },
  "Ashfolk | Haiku 5.5 neighbour (all-Haiku arm)": {
-  "person-days": 337,
+  "person-days": 366,
   "alive at start": 11,
-  "alive day 25": 9,
+  "alive day 45": 0,
   "deaths": {
    "illness": [
-    20
+    20,
+    25
    ],
    "hunger": [
     21,
     21,
     23,
-    24
+    24,
+    26,
+    27,
+    28,
+    28,
+    28,
+    30,
+    31,
+    31
    ]
   }
  },
  "Reedfolk | Opus 5.5 neighbour (arm 2)": {
-  "person-days": 316,
+  "person-days": 476,
   "alive at start": 11,
-  "alive day 25": 13,
+  "alive day 45": 0,
   "deaths": {
    "illness": [
     6
@@ -64,18 +73,25 @@
   }
  },
  "Reedfolk | Haiku 5.5 neighbour (all-Haiku arm)": {
-  "person-days": 225,
+  "person-days": 355,
   "alive at start": 11,
-  "alive day 25": 8,
+  "alive day 45": 3,
   "deaths": {
    "hunger": [
     5,
     6,
     7,
-    7
+    7,
+    38,
+    39,
+    39,
+    40
    ],
    "illness": [
     6
+   ],
+   "old age": [
+    39
    ]
   }
  }

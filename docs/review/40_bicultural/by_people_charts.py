@@ -18,6 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import marchwater_charts as M  # noqa: E402
 
+EXTRA = {"narrowdale": ["narrowdale_3_ash-haiku55_reed-haiku55"]}   # monoculture arms on the same seed, drawn dashed (W-221)
+
 
 def main(root="/home/user/mono1", world="narrowdale"):
     M.ARMS, M.PEOPLES = M.WORLDS[world]
@@ -26,6 +28,10 @@ def main(root="/home/user/mono1", world="narrowdale"):
         run = os.path.join(root, arm)
         if os.path.exists(os.path.join(run, "run.db")):
             data[k + 1] = M.series(run)
+    for k, arm in enumerate(EXTRA.get(world, [])):
+        run = os.path.join(root, arm)
+        if os.path.exists(os.path.join(run, "run.db")):
+            data[len(M.ARMS) + k + 1] = M.series(run)
     fig, axes = plt.subplots(2, 2, figsize=(13, 8), sharex=True)
     last = max(s[p]["day"][-1] for s, _ in data.values() for p in M.PEOPLES if s[p]["day"])
     for col, p in enumerate(M.PEOPLES):
@@ -34,12 +40,14 @@ def main(root="/home/user/mono1", world="narrowdale"):
             ends = []
             for arm, (s, models) in data.items():
                 c, lab = M.COLOUR[models[p]]
-                ax.plot(s[p]["day"], s[p][key], color=c, lw=2, label=f"{lab} (arm {arm})")
+                mono = arm > len(M.ARMS)
+                ax.plot(s[p]["day"], s[p][key], color=c, lw=2, ls="--" if mono else "-",
+                        label=f"{lab} ({'all-' + lab.split()[0] + ' arm' if mono else f'arm {arm}'})")
                 ends.append((s[p][key][-1], s[p]["day"][-1], lab))
             ends.sort()
             close = len(ends) > 1 and abs(ends[1][0] - ends[0][0]) < max(1.0, 0.06 * max(e[0] for e in ends))
             for i, (y, x, lab) in enumerate(ends):
-                ax.annotate(f"{lab} {y:.0f}", (x, y), xytext=(4, (-6 if i == 0 else 6) if close else 0), textcoords="offset points",
+                ax.annotate(f"{lab} {y:.0f}", (x, y), xytext=(4, (-7 * (len(ends) - 1) / 2 + 7 * i) if close else 0), textcoords="offset points",
                             fontsize=8, color="#333", va="center")
             ax.yaxis.set_major_locator(MaxNLocator(integer=True))
             ax.xaxis.set_major_locator(MaxNLocator(integer=True))
@@ -60,7 +68,7 @@ def main(root="/home/user/mono1", world="narrowdale"):
         hi = max(axes[row][0].get_ylim()[1], axes[row][1].get_ylim()[1])
         for col in range(2):
             axes[row][col].set_ylim(0, hi)
-    fig.suptitle(f"{world.title()}: each people under the two models (to day {last}; both arms share the seed and the land)",
+    fig.suptitle(f"{world.title()}: each people under the two models (to day {last}; every arm shares the seed and the land; dashed: the all-Haiku arm)",
                  x=0.01, ha="left", fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     out = os.path.join(HERE, f"{world}_by_people.png")
