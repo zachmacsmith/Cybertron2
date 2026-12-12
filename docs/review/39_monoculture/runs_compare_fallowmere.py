@@ -23,11 +23,13 @@ RUNS = [("m1b_opus55", "all Opus 5.5", OPUS), ("m1b_sonnet55", "all Sonnet 5.5",
 def main(out=os.path.join(HERE, "runs_compare_fallowmere.png")):
     d = json.load(open(os.path.join(HERE, "runs_compare.json")))
     fig, (ax_p, ax_f) = plt.subplots(1, 2, figsize=(15, 5.6))
-    nseeds = 0
+    nseeds, nband = 0, {}
     for run, label, col in RUNS:
         if run not in d:
             continue
-        nseeds = max(nseeds, seed_band(ax_p, ax_f, run, d, 59, col))
+        k = seed_band(ax_p, ax_f, run, d, 59, col)
+        nband[col] = max(nband.get(col, 0), k)
+        nseeds = max(nseeds, nband.get(HAIKU, 0))
         lw = 2.4 if col in (HEADS, FABLE) else 1.8
         xs, ys = d[run]["pop"]
         ax_p.plot(xs, ys, color=col, lw=lw, solid_capstyle="round")
@@ -41,10 +43,10 @@ def main(out=os.path.join(HERE, "runs_compare_fallowmere.png")):
     style(ax_f, "food held (nights' meals, all stores and hands)")
     ax_p.set_title("People alive (ticks: births)", loc="left", fontsize=10)
     ax_f.set_title("Food held in the world", loc="left", fontsize=10)
-    fig.legend(handles=[Line2D([], [], color=c, lw=2.2, label=l + (f" (band: range of {nseeds} seeds)" if c == HAIKU and nseeds else ""))
+    fig.legend(handles=[Line2D([], [], color=c, lw=2.2, label=l + (f" (band: range of {nband[c]} runs)" if nband.get(c) else ""))
                         for _, l, c in RUNS], loc="upper center", ncol=5, frameon=False,
                fontsize=8.5, bbox_to_anchor=(0.5, 0.93))
-    fig.suptitle("Fallowmere (12 founders, 3 households): every 5.5-model arm on its original engine, one run each" + (f" (Haiku 5.5: {nseeds})" if nseeds else ""), x=0.01,
+    fig.suptitle("Fallowmere (12 founders, 3 households): every 5.5-model arm on its original engine, one run each" + (f" (Haiku 5.5: {nseeds}" + (f"; Sonnet 5.5: {nband[SONNET]}" if nband.get(SONNET) else "") + " runs)" if nseeds else ""), x=0.01,
                  ha="left", fontsize=11.5)
     fig.tight_layout(rect=(0, 0, 1, 0.86))
     fig.savefig(out, dpi=150)

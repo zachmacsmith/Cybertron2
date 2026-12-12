@@ -112,7 +112,7 @@ def main(root="/home/user/mono1"):
         same_model = [corr(W[(m, a)], W[(m, b)])[0] for m in ("haiku55", "sonnet55") for a, b in itertools.combinations(seeds, 2)]
         # part 2: outcomes by seed
         cached = {r["seed"]: r for r in spread[wname]["haiku55"]}
-        son = {r["seed"]: r for r in (spread.get("_sonnet") or {}).get(wname, [])}
+        son = {r["seed"]: r for r in spread[wname].get("sonnet55", [])}
         out = {}
         for s in seeds:
             h = cached.get(s) or SS.measure(root, pre, run_name("", "haiku55", s)[1:], days)

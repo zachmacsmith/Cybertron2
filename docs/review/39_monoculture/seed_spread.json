@@ -89,7 +89,36 @@
     "missed10": 0.2,
     "cost": 73.1894
    }
-  }
+  },
+  "sonnet55": [
+   {
+    "seed": 2311,
+    "founders": 12,
+    "alive": 6,
+    "died_out": null,
+    "person_days": 0.6777777777777778,
+    "missed10": 1.3900000000000001,
+    "cost": 26.1272
+   },
+   {
+    "seed": 2312,
+    "founders": 11,
+    "alive": 10,
+    "died_out": null,
+    "person_days": 1.0363636363636364,
+    "missed10": 0.32,
+    "cost": 36.4941
+   },
+   {
+    "seed": 2313,
+    "founders": 12,
+    "alive": 9,
+    "died_out": null,
+    "person_days": 0.9222222222222223,
+    "missed10": 0.5800000000000001,
+    "cost": 34.2954
+   }
+  ]
  },
  "The Scattering": {
   "haiku55": [

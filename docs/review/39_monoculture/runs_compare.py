@@ -42,7 +42,8 @@ ARMS = {  # world: [(run, label, colour, dashed, last day wanted)]
 
 SEEDS = {"m1b_haiku55": [f"m1b_haiku55_s{s}" for s in range(2312, 2317)],
          "m5_haiku55": [f"m5_haiku55_s{s}" for s in range(2312, 2317)],
-         "m5_sonnet55": [f"m5_sonnet55_s{s}" for s in (2312, 2313)]}
+         "m5_sonnet55": [f"m5_sonnet55_s{s}" for s in (2312, 2313)],
+         "m1b_sonnet55": [f"m1b_sonnet55_s{s}" for s in (2312, 2313)]}
 
 
 def band(series, want, food=False):
@@ -135,12 +136,12 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "runs_compare.png"), on
         style(ax_f, "food held (nights' meals, all stores and hands)")
         ax_p.set_title(f"{title}: people alive (ticks: births)", loc="left", fontsize=10)
         ax_f.set_title(f"{title}: food held in the world", loc="left", fontsize=10)
-    who = [Line2D([], [], color=c, lw=2.2, label=l) for c, l in ((OPUS, "all Opus 5.5"), (SONNET, "all Sonnet 5.5" + (f" (band: range of {nband[SONNET]} runs, the Scattering)" if nband.get(SONNET) else "")),
+    who = [Line2D([], [], color=c, lw=2.2, label=l) for c, l in ((OPUS, "all Opus 5.5"), (SONNET, "all Sonnet 5.5" + (f" (band: range of {nband[SONNET]} runs)" if nband.get(SONNET) else "")),
                                                                   (HAIKU, "all Haiku 5.5" + (f" (band: range of {nseeds} seeds)" if nseeds else "")), (HEADS, "Opus 5.5 heads, Haiku 5.5 rest"),
                                                                   (FABLE, "Fable 5.2 heads, Haiku 5.5 rest" + ("" if "mono_m1_heads_fable" in data else " (queued)")))]
     fig.legend(handles=who, loc="upper center", ncol=5, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.965))
     name = "Fallowmere and the Scattering" if len(worlds) > 1 else next(iter(worlds)).split(" (")[0]
-    fig.suptitle(f"{name}: every 5.5-model arm on the world's original engine, one run each" + (f" (Haiku 5.5: {nseeds}" + (f"; Sonnet 5.5 in the Scattering: {nband[SONNET]}" if nband.get(SONNET) else "") + ")" if nseeds else ""), x=0.01, ha="left", fontsize=11.5)
+    fig.suptitle(f"{name}: every 5.5-model arm on the world's original engine, one run each" + (f" (Haiku 5.5: {nseeds}" + (f"; Sonnet 5.5: {nband[SONNET]}" if nband.get(SONNET) else "") + ")" if nseeds else ""), x=0.01, ha="left", fontsize=11.5)
     fig.tight_layout(rect=(0, 0, 1, 0.91 if len(worlds) > 1 else 0.84))
     fig.savefig(out, dpi=150)
     if cache is None:

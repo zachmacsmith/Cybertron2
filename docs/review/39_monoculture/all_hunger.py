@@ -27,7 +27,7 @@ INK, MUTED = "#333333", "#777777"
 WORLDS = [
     ("Fallowmere (12 founders), days 0 to 59", 59, [
         ("Opus 5.5", "#1baf7a", ["m1b_opus55"]), ("Fable heads, Haiku rest", "#b5338a", ["mono_m1_heads_fable"]),
-        ("Opus heads, Haiku rest", "#222222", ["mono_m1_heads_orig"]), ("Sonnet 5.5", "#eb6834", ["m1b_sonnet55"]),
+        ("Opus heads, Haiku rest", "#222222", ["mono_m1_heads_orig"]), ("Sonnet 5.5", "#eb6834", ["m1b_sonnet55", "m1b_sonnet55_s2312", "m1b_sonnet55_s2313"]),
         ("Haiku 5.5", "#2a78d6", ["m1b_haiku55"] + [f"m1b_haiku55_s{s}" for s in range(2312, 2317)])]),
     ("The Scattering (16 founders), days 0 to 49", 49, [
         ("Opus 5.5", "#1baf7a", ["m5_opus55"]), ("Opus heads, Haiku rest", "#222222", ["mono_m5_heads_orig"]),

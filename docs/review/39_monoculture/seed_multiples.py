@@ -9,6 +9,7 @@ run still going is marked "running", and the mean is drawn only up to the last d
 
     python3 docs/review/39_monoculture/seed_multiples.py [--model sonnet55] [/home/user/mono1]
     python3 docs/review/39_monoculture/seed_multiples.py --overlay        (Haiku 5.5 and Sonnet 5.5 on one chart: seed_overlay_scattering.png)
+    --world fallowmere draws Fallowmere's runs instead (days 0 to 59; Zach, 12 Dec: the Sonnet repeats there finished)
 """
 import json
 import os
@@ -24,23 +25,35 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 INK, MUTED = "#333333", "#777777"
 LAST = 49
+WORLDS = {"scattering": dict(pre="m5", last=49, name="The Scattering", title="The Scattering (16 founders, 4 households)",
+                             engine="00c8cb9b"),
+          "fallowmere": dict(pre="m1b", last=59, name="Fallowmere", title="Fallowmere (12 founders, 3 households)", engine="c42fb8ee")}
+CUR = dict(WORLDS["scattering"], key="scattering")
+
+
+def set_world(key):
+    global LAST
+    CUR.clear()
+    CUR.update(WORLDS[key], key=key)
+    LAST = CUR["last"]
 MODELS = {"haiku55": ("Haiku 5.5", "#2a78d6", "#9ec3ee", range(2312, 2317)),
           "sonnet55": ("Sonnet 5.5", "#eb6834", "#f6b99d", range(2312, 2314))}
 
 
 def runs(model="haiku55", root="/home/user/mono1"):
-    base = json.load(open(os.path.join(HERE, "runs_compare.json")))[f"m5_{model}"]
+    pre = CUR["pre"]
+    base = json.load(open(os.path.join(HERE, "runs_compare.json")))[f"{pre}_{model}"]
     if model == "haiku55":
         reps = json.load(open(os.path.join(HERE, "seed_series.json")))
-        out = [(2311, base)] + [(s, reps[f"m5_haiku55_s{s}"]) for s in MODELS[model][3]]
-        outcome = {r["seed"]: r for r in json.load(open(os.path.join(HERE, "seed_spread.json")))["The Scattering"]["haiku55"]}
+        out = [(2311, base)] + [(s, reps[f"{pre}_haiku55_s{s}"]) for s in MODELS[model][3]]
+        outcome = {r["seed"]: r for r in json.load(open(os.path.join(HERE, "seed_spread.json")))[CUR["name"]]["haiku55"]}
         return out, outcome
     import mono_food as MF  # noqa: E402
     import mono_population as MP  # noqa: E402
     import seed_spread as SS  # noqa: E402
     out, outcome = [(2311, base)], {}
     for s in MODELS[model][3]:
-        path = os.path.join(root, f"m5_{model}_s{s}")
+        path = os.path.join(root, f"{pre}_{model}_s{s}")
         xs, ys, born = MP.series(path)
         fx, fy = MF.series(path)
         out.append((s, {"pop": (xs, ys), "food": (fx, fy), "born": born}))
@@ -48,7 +61,7 @@ def runs(model="haiku55", root="/home/user/mono1"):
         xs, ys = r["pop"]
         running = bool(ys[-1]) and xs[-1] < LAST
         days = xs[-1] + 1 if running else LAST + 1                    # a finished run over the whole window, as seed_spread.py
-        o = SS.measure(root, "m5", model if s == 2311 else f"{model}_s{s}", days)
+        o = SS.measure(root, pre, model if s == 2311 else f"{model}_s{s}", days)
         if running:                                       # still going: person-days so far, per founder-day so far
             o.update(running=xs[-1], alive=ys[-1])
         outcome[s] = o
@@ -70,7 +83,7 @@ def style(ax, top, ylabel=None):
     for s in ("left", "bottom"):
         ax.spines[s].set_color("#bbb")
     ax.tick_params(labelsize=7, colors="#555")
-    ax.set_xticks([0, 10, 20, 30, 40])
+    ax.set_xticks(list(range(0, LAST + 1, 10)))
     ax.yaxis.set_major_locator(MaxNLocator(integer=True, nbins=5))
     if not ylabel:
         ax.tick_params(axis="y", labelleft=False)
@@ -80,7 +93,7 @@ def style(ax, top, ylabel=None):
 
 def main(model="haiku55", root="/home/user/mono1"):
     name, BLUE, PALE, _ = MODELS[model]
-    out = os.path.join(HERE, "seed_multiples_scattering.png" if model == "haiku55" else f"seed_multiples_scattering_{model}.png")
+    out = os.path.join(HERE, f"seed_multiples_{CUR['key']}.png" if model == "haiku55" else f"seed_multiples_{CUR['key']}_{model}.png")
     rs, outcome = runs(model, root)
     n = len(rs)
     fig, axes = plt.subplots(2, n + 1, figsize=(17 if n > 4 else 3.4 * (n + 1), 6.2), sharex=True, sharey="row")
@@ -129,7 +142,7 @@ def main(model="haiku55", root="/home/user/mono1"):
     style(af, ftop)
     for ax in axes[1]:
         ax.set_xlabel("day", fontsize=8, color=INK)
-    fig.suptitle(f"The Scattering (16 founders, 4 households): all {name}, {words} runs on the original engine (00c8cb9b), days 0 to 49"
+    fig.suptitle(f"{CUR['title']}: all {name}, {words} runs on the original engine ({CUR['engine']}), days 0 to {LAST}"
                  + (" (two still running)" if reach < LAST else ""), x=0.01, ha="left", fontsize=11.5, color=INK)
     fig.text(0.01, 0.01, "Ticks: births. x: the day the last person died. Seeds vary frailty, weather, blight, wild food, births, work "
              "and road chances and act order; the map, founders, lore and stores are the same in every run.", fontsize=7,
@@ -139,7 +152,8 @@ def main(model="haiku55", root="/home/user/mono1"):
     print(out)
 
 
-def overlay(root="/home/user/mono1", out=os.path.join(HERE, "seed_overlay_scattering.png")):
+def overlay(root="/home/user/mono1", out=None):
+    out = out or os.path.join(HERE, f"seed_overlay_{CUR['key']}.png")
     """Haiku 5.5 and Sonnet 5.5 on one chart (Zach, 11 Dec: "the sonnet averages and haiku averages (with all runs faded) on the same
     one for both people and food"): every run pale, each model's mean bold. People: a died-out run counts 0. Food: the mean over the
     runs still going, drawn while at least half of them are. A mean stops at the last day every one of its runs has reached."""
@@ -176,7 +190,7 @@ def overlay(root="/home/user/mono1", out=os.path.join(HERE, "seed_overlay_scatte
     ap.set_title("People alive (mean: expected people alive; a died-out run counts 0)", loc="left", fontsize=10, color=INK)
     af.set_title("Food held (mean over the runs still going, while at least half are)", loc="left", fontsize=10, color=INK)
     fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.93))
-    fig.suptitle("The Scattering (16 founders, 4 households): Haiku 5.5 against Sonnet 5.5, every run, original engine (00c8cb9b)",
+    fig.suptitle(f"{CUR['title']}: Haiku 5.5 against Sonnet 5.5, every run, original engine ({CUR['engine']})",
                  x=0.01, ha="left", fontsize=11.5, color=INK)
     fig.tight_layout(rect=(0, 0, 1, 0.84))
     fig.savefig(out, dpi=150)
@@ -184,6 +198,10 @@ def overlay(root="/home/user/mono1", out=os.path.join(HERE, "seed_overlay_scatte
 
 
 if __name__ == "__main__":
+    if "--world" in sys.argv:
+        i = sys.argv.index("--world")
+        set_world(sys.argv[i + 1])
+        del sys.argv[i:i + 2]
     if "--overlay" in sys.argv:
         overlay(*[x for x in sys.argv[1:] if x != "--overlay"])
         sys.exit()

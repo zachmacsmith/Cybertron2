@@ -13,7 +13,7 @@ sys.path.insert(0, HERE)
 import mono_food as MF  # noqa: E402
 import mono_population as MP  # noqa: E402
 
-RUNS = [f"{w}_haiku55_s{s}" for w in ("m1b", "m5") for s in range(2312, 2317)] + [f"m5_sonnet55_s{s}" for s in (2312, 2313)]
+RUNS = [f"{w}_haiku55_s{s}" for w in ("m1b", "m5") for s in range(2312, 2317)] + [f"{w}_sonnet55_s{s}" for w in ("m1b", "m5") for s in (2312, 2313)]
 
 
 def one(path):

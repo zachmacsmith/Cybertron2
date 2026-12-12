@@ -110,7 +110,7 @@ def main(root="/home/user/mono1"):
         ax.tick_params(axis="y", length=0)
         ax.invert_yaxis()
     axes[2].set_xscale("log")
-    fig.suptitle("Haiku 5.5 across six seeds (blue) and Sonnet 5.5 across three in the Scattering (orange), the original seed ringed, "
+    fig.suptitle("Haiku 5.5 across six seeds (blue) and Sonnet 5.5 across three (orange) in each world, the original seed ringed, "
                  "against the other models' single runs (grey)",
                  fontsize=11)
     fig.tight_layout()
