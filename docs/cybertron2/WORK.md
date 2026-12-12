@@ -25,6 +25,7 @@ next number; 37.2 and 37.4 share the series (check before adding).
 
 | # | Work | Owner | State | Started | Last touched | Where | Done so far; what is left |
 |---|---|---|---|---|---|---|---|
+| W-223 | **Engine versions and a running log of every engine change and why, on the comparability branch, to be reapplied to the restructured engine (Zach, 12 Dec): v0.1 the monoculture runs' engine, v0.1.1 the later edits** | bench | queued | 12 Dec | 12 Dec | | started |
 | W-222 | **Narrowdale's Opus-heads arm (narrowdale_4_heads-opus55_rest-haiku55): every household's head Opus 5.5, the rest Haiku 5.5 (seat_models D5-26 carried back onto 1c96643a), seed 2503, to day 45, paired with the all-Haiku arm (W-221) (Zach, 12 Dec: 'Could you do a paired run of opus head haiku against just haiku on the same bicultural world')** | bench | active | 12 Dec | 12 Dec | | started |
 | W-214 | **Narrowdale's swapped arm: the Ashfolk Opus 5.5 against the Reedfolk Haiku 5.5, 20 days, then paused**: Zach, 29 Nov: 'Can you do 20 days with the swapped models in the other arm'. /home/user/mono1/narrowdale_2_ash-opus55_reed-haiku55; /home/user/mono1/bin/narrowdale.sh 19 narrowdale_2_ash-opus55_reed-haiku55; 5-hour stop at 90%. On the plough fix (D5-24) from day 0; arm 1 had it only from day 10. | bench | active | 29 Nov | 12 Dec | | started |
 | W-220 | **Repeat runs to measure variation: Haiku 5.5 five more seeds and Sonnet 5.5 three more seeds in each of Fallowmere and the Scattering, on each world's original code (Zach, 11 Dec)** | bench | active | 11 Dec | 12 Dec | | started |
