@@ -205,6 +205,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | Q-248 | **The memory spec (spec/information/memory.md, 'Kept for good') still names the kept lines' old heading: D5-28 shows them as 'Your long-term memories' (heading, request heading, start of the question); the owner to update the words** | | 37.4 |
 | Q-249 | **Whether to add one sentence to the long-term memories request saying the lines die with the person unless passed to a child in care (the care act's pass) or told to others; asked because the heading change (D5-28) may not by itself say they must be passed on** | | bench |
 | Q-250 | **Whether births are too low for a population to grow: in the monocultures the best model (Opus 5.5, the Scattering) has 1.4 births per 100 person-days against a steady-state death rate of about 1.6 at lifespan 64; 31% of its tries are with a woman already pregnant or just delivered and 41% are mutual, fed and fail on the 0.31-0.51 chance (D2-162, 'calibrate')** | | bench |
+| Q-251 | **Food calibration: whether to raise the seed return (farming ratio 3.0, +1.5 on broken ground, D4-38, calibrate), give farmers more starting seed, broken ground or a crop in the ground, or start worlds with more farming households (Zach, 12 Dec: 'the largest current calibration issue is food being too hard to come by, even when managed well. I think returns on seeds should be by default higher. The farmers should also likely start with more')** | | bench |
 
 ## Offers and promises
 
@@ -248,6 +249,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | O-227 | **Recommendations from the repeat runs (variation_findings.md): at least 3 runs a model a world; the Scattering as the ranking world; person-days headline; next runs Haiku 4.5 x2 (~$70), Sonnet 5 and 4.5 x2 each (~$450), Opus 5.5 x2 (~$225) in the Scattering; whether seeds should vary world hardship** | ask Zach | 2026-12-15 | bench |
 | O-228 | **Whether to remove the two bot smoke runs (m5_bot8, narrowdale_bots) published to the dataset on 12 Dec; Zach: bot runs need not be published** | ask Zach | 2026-12-14 | bench |
 | ~~O-229~~ | **Whether to continue the bicultural runs, which and how far: Narrowdale arms at days 28/27 (~$2.40 a day each), Marchwater arms at days 9/8 (~$0.90 a day each); on a worktree pinned to each run's engine commit; weekly window 71% on 12 Dec** | ask Zach | 2026-12-14 | bench |
+| O-230 | **Measure why the realised seed return in the runs (about 1.3 to 1.7 times the seed) is half the engine's nominal 3 times: late or green reaping, rot after the 2-day window, partial reaping, weeds, failures** | ask Zach | 2026-12-15 | bench |
 
 ## Flagged for later (deferred)
 
