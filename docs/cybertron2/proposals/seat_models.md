@@ -1,6 +1,6 @@
 # Seat models: a household's head on one model, the rest on another
 
-**Status:** retrospective, accepted: D5-26
+**Status:** retrospective, accepted: D5-26, D5-30
 **Owner:** bench
 
 ## Summary
@@ -40,6 +40,7 @@ took its model, D4-20); a grown heir who became head kept their own model, so th
 
 - 29 Nov 2026: accepted in part: D5-26 (A world may set seat_models {head, rest}: each dawn, after the day's succession,).
 - 29 Nov 2026 (bench, W-216): built at Zach's word and written up after (step 3a); D5-26.
+- 12 Dec 2026 (bench, W-222): extended at Zach's word ("And the other swap for the opus head v haiku as well?"): `households: [ids]` limits the seat models to those households, the others keep their own models, so one people of a bicultural world can have Opus heads while the other is all Haiku (Narrowdale arms 7 and 8); D5-30. Carried onto Narrowdale's code in /home/user/mono1/code/nd6 for those arms only.
 
 ## Sources
 

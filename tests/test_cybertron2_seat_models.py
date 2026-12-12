@@ -40,3 +40,22 @@ def test_the_seat_passes_with_the_headship():
     assert heir and heir != head and w.s["people"][heir]["model"] == REST
     LF.dawn(w)
     assert w.s["people"][heir]["model"] == HEAD
+
+
+def test_named_households_only_take_the_seat_models():
+    """D5-30: `households` limits the seat models to those households; the rest keep their own models."""
+    spec = load_spec("cybertron2/specs/mono/mono_m1_opus55.yaml")
+    hh = sorted(i for i, h in World(spec).s["institutions"].items() if h.get("kind") == "household")
+    spec["seat_models"] = {"head": HEAD, "rest": REST, "households": [hh[0]]}
+    w = World(spec)
+    w.s["day"] = 0
+    w.s["events"] = []
+    w.s["today"] = R.blank_today()
+    R.dawn(w)
+    PC.dawn(w)
+    LF.dawn(w)
+    heads = set(_heads(w).values())
+    for n, a in w.s["people"].items():
+        if a["alive"] and a["stage"] not in LF.MINOR:
+            want = (HEAD if n in heads else REST) if w.household_of(n) == hh[0] else "claude-opus-5-5"
+            assert a["model"] == want, (n, a["model"], w.household_of(n))
