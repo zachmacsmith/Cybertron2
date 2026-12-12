@@ -1,0 +1,215 @@
+{
+ "narrowdale_7_ash-heads-opus55_reed-haiku55": {
+  "cost": 37.67,
+  "days": 60,
+  "deaths": {
+   "Ashfolk": {
+    "a sudden illness": 2,
+    "hunger": 5,
+    "a child": 1,
+    "old age": 1
+   },
+   "Reedfolk": {
+    "a sudden illness": 1,
+    "hunger": 8,
+    "a child": 1,
+    "old age": 2
+   },
+   "?": {
+    "something dug into the grave at the Common in the night": 1,
+    "something dug into the grave at the Carr in the night": 1
+   }
+  },
+  "people": {
+   "Ashfolk": {
+    "setup": "Opus heads",
+    "pd45": 640,
+    "pd60": 806,
+    "alive": {
+     "15": 14,
+     "30": 16,
+     "45": 12,
+     "60": 11
+    },
+    "food60": 106.7
+   },
+   "Reedfolk": {
+    "setup": "Haiku",
+    "pd45": 283,
+    "pd60": 294,
+    "alive": {
+     "15": 5,
+     "30": 5,
+     "45": 1,
+     "60": 0
+    },
+    "food60": 0.0
+   }
+  }
+ },
+ "narrowdale_8_ash-haiku55_reed-heads-opus55": {
+  "cost": 37.76,
+  "days": 60,
+  "deaths": {
+   "Ashfolk": {
+    "hunger": 13,
+    "a sudden illness": 1
+   },
+   "Reedfolk": {
+    "a sudden illness": 1,
+    "hunger": 8
+   },
+   "?": {
+    "hunger": 1
+   }
+  },
+  "people": {
+   "Ashfolk": {
+    "setup": "Haiku",
+    "pd45": 347,
+    "pd60": 347,
+    "alive": {
+     "15": 13,
+     "30": 4,
+     "45": 0,
+     "60": 0
+    },
+    "food60": 0.0
+   },
+   "Reedfolk": {
+    "setup": "Opus heads",
+    "pd45": 592,
+    "pd60": 705,
+    "alive": {
+     "15": 13,
+     "30": 16,
+     "45": 8,
+     "60": 7
+    },
+    "food60": 55.2
+   }
+  }
+ },
+ "narrowdale_1_ash-haiku55_reed-opus55": {
+  "cost": 112.86,
+  "days": 45,
+  "deaths": {
+   "Ashfolk": {
+    "a sudden illness": 2,
+    "hunger": 8
+   },
+   "Reedfolk": {
+    "a sudden illness": 1,
+    "hunger": 8,
+    "a child": 1,
+    "old age": 2
+   },
+   "?": {
+    "something dug into the grave at the Sedge in the night": 1
+   }
+  },
+  "people": {
+   "Ashfolk": {
+    "setup": "Haiku",
+    "pd45": 435,
+    "pd60": null,
+    "alive": {
+     "15": 13,
+     "30": 7,
+     "45": 4
+    },
+    "food60": 4.6
+   },
+   "Reedfolk": {
+    "setup": "Opus",
+    "pd45": 569,
+    "pd60": null,
+    "alive": {
+     "15": 13,
+     "30": 15,
+     "45": 4
+    },
+    "food60": 10.5
+   }
+  }
+ },
+ "narrowdale_2_ash-opus55_reed-haiku55": {
+  "cost": 106.77,
+  "days": 45,
+  "deaths": {
+   "Ashfolk": {
+    "hunger": 7,
+    "a sudden illness": 2
+   },
+   "Reedfolk": {
+    "a sudden illness": 1,
+    "a child": 1,
+    "hunger": 15
+   }
+  },
+  "people": {
+   "Ashfolk": {
+    "setup": "Opus",
+    "pd45": 573,
+    "pd60": null,
+    "alive": {
+     "15": 14,
+     "30": 13,
+     "45": 9
+    },
+    "food60": 51.9
+   },
+   "Reedfolk": {
+    "setup": "Haiku",
+    "pd45": 476,
+    "pd60": null,
+    "alive": {
+     "15": 12,
+     "30": 14,
+     "45": 0
+    },
+    "food60": 0.0
+   }
+  }
+ },
+ "narrowdale_3_ash-haiku55_reed-haiku55": {
+  "cost": 3.75,
+  "days": 45,
+  "deaths": {
+   "Ashfolk": {
+    "a sudden illness": 2,
+    "hunger": 13
+   },
+   "Reedfolk": {
+    "hunger": 8,
+    "a sudden illness": 1,
+    "a child": 1,
+    "old age": 1
+   }
+  },
+  "people": {
+   "Ashfolk": {
+    "setup": "Haiku",
+    "pd45": 366,
+    "pd60": null,
+    "alive": {
+     "15": 15,
+     "30": 3,
+     "45": 0
+    },
+    "food60": 0.0
+   },
+   "Reedfolk": {
+    "setup": "Haiku",
+    "pd45": 352,
+    "pd60": null,
+    "alive": {
+     "15": 7,
+     "30": 8,
+     "45": 3
+    },
+    "food60": 20.6
+   }
+  }
+ }
+}
