@@ -107,6 +107,120 @@ def main():
                  "all-Haiku run (no plough fix from day 0, to day 45)", fontsize=9)
     fig.tight_layout()
     fig.savefig(os.path.join(HERE, "narrowdale_heads_pair.png"), dpi=130)
+    food_chart(data)
+    life_chart()
+
+
+def life_series(run):
+    """Running totals a day for each people: conceptions and births (by the mother's people), deaths and deaths of hunger (the dead
+    person's household; a child who never took a turn, by its mother, else by the household its death concerns)."""
+    people_of = {h: p for p, hs in M.PEOPLES.items() for h in hs}
+    hh = {}
+    for line in open(os.path.join(run, "turns.jsonl")):
+        t = json.loads(line)
+        hh[t["agent"]] = t["household"]
+    days = [json.loads(x) for x in open(os.path.join(run, "days.jsonl"))]
+    last = days[-1]["day"]
+    mother = {b["child"]: b["mother"] for d in days for b in (d.get("life") or {}).get("births") or []}
+
+    def people(n, concerns=()):
+        if n in hh:
+            return people_of.get(hh[n])
+        if n in mother:
+            return people(mother[n])
+        return next((people_of.get(hh[c]) for c in concerns if c in hh), None)
+    out = {p: {k: [0] * (last + 1) for k in ("conceived", "births", "deaths", "hunger")} for p in M.PEOPLES}
+    for d in days:
+        life = d.get("life") or {}
+        for m in life.get("conceived") or []:
+            if people(m):
+                out[people(m)]["conceived"][d["day"]] += 1
+        for b in life.get("births") or []:
+            if people(b["mother"]):
+                out[people(b["mother"])]["births"][d["day"]] += 1
+    db = sqlite3.connect(os.path.join(run, "run.db"))
+    for day, target, text, concerns in db.execute("select day, target, text, concerns from events where kind='death'"):
+        p = people(target, json.loads(concerns or "[]"))
+        if p and day <= last:
+            out[p]["deaths"][day] += 1
+            if "hunger" in text:
+                out[p]["hunger"][day] += 1
+    for p in out:
+        for k in out[p]:
+            c, t = [], 0
+            for v in out[p][k]:
+                t += v
+                c.append(t)
+            out[p][k] = c
+    return out
+
+
+def life_chart():
+    """Births and deaths over time, each people under each setup (Zach, 12 Dec: "also with food give the birth / death over time
+    charts")."""
+    fig, axes = plt.subplots(2, 2, figsize=(13, 7.5), sharex=True, sharey="row")
+    for run in PAIR:
+        s = life_series(os.path.join(ROOT, run))
+        for col, p in enumerate(M.PEOPLES):
+            setup = RUNS[run][p]
+            for row, (a, b, la, lb) in enumerate((("births", "conceived", "births", "conceptions"),
+                                                  ("deaths", "hunger", "all deaths", "of hunger"))):
+                ax = axes[row][col]
+                x = range(len(s[p][a]))
+                ax.plot(x, s[p][a], color=COL[setup], lw=2.2, label=f"{setup} ({SHORT[run]}): {la}")
+                ax.plot(x, s[p][b], color=COL[setup], lw=1.2, ls=(0, (4, 2)), label=f"{setup} ({SHORT[run]}): {lb}")
+                ax.annotate(f"{s[p][a][-1]}", (len(x) - 1, s[p][a][-1]), xytext=(4, 0), textcoords="offset points", fontsize=8,
+                            color="#333", va="center")
+                ax.set_title(f"{p}: " + ("births (solid) and conceptions (dashed), running total" if row == 0 else
+                                         "deaths (solid) and deaths of hunger (dashed), running total"), fontsize=10)
+    for row in axes:
+        for ax in row:
+            ax.yaxis.set_major_locator(MaxNLocator(integer=True))
+            ax.grid(axis="y", color="#e6e6e6", lw=0.8)
+            for sp in ("top", "right"):
+                ax.spines[sp].set_visible(False)
+            ax.tick_params(labelsize=7.5, colors="#555")
+            ax.set_xlim(0, 66)
+            ax.set_ylim(bottom=0)
+            ax.legend(fontsize=7, frameon=False, loc="upper left")
+    for ax in axes[1]:
+        ax.set_xlabel("day", fontsize=8)
+    fig.suptitle("Narrowdale, Opus heads (rest Haiku) against Haiku, swapped: births and deaths over time (runs 7 and 8)", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(os.path.join(HERE, "narrowdale_heads_pair_life.png"), dpi=130)
+
+
+def food_chart(data):
+    """Food each people holds at dawn (food value of goods in its households' hands and buildings; marchwater_charts.series), and
+    per person alive, for the swap pair only (Zach, 12 Dec: "the food over time charts for opus heads v haiku")."""
+    fig, axes = plt.subplots(2, 2, figsize=(13, 7.5), sharex=True)
+    for col, p in enumerate(M.PEOPLES):
+        for row, key in enumerate(("food", "per")):
+            ax = axes[row][col]
+            for run in PAIR:
+                s, setup = data[run][p], RUNS[run][p]
+                y = s["food"] if key == "food" else [f / a if a else None for f, a in zip(s["food"], s["alive"])]
+                ax.plot(s["day"], y, color=COL[setup], lw=2.2, label=f"{setup} ({SHORT[run]})")
+                last = next((v for v in reversed(y) if v is not None), None)
+                if last is not None:
+                    xl = max(d for d, v in zip(s["day"], y) if v is not None)
+                    ax.annotate(f"{setup} {last:.0f}", (xl, last), xytext=(4, 0), textcoords="offset points", fontsize=8,
+                                color="#333", va="center")
+            ax.set_title(f"{p}: " + ("food held at dawn (person-day rations)" if key == "food" else "food held per person alive"),
+                         fontsize=10)
+            ax.grid(axis="y", color="#e6e6e6", lw=0.8)
+            for sp in ("top", "right"):
+                ax.spines[sp].set_visible(False)
+            ax.tick_params(labelsize=7.5, colors="#555")
+            ax.set_xlim(0, 68)
+            ax.set_ylim(bottom=0)
+            if row == 1:
+                ax.set_xlabel("day", fontsize=8)
+            ax.legend(fontsize=7, frameon=False, loc="upper right")
+    fig.suptitle("Narrowdale, Opus heads (rest Haiku) against Haiku, swapped: food over time (runs 7 and 8, plough fix from day 0)",
+                 fontsize=9)
+    fig.tight_layout()
+    fig.savefig(os.path.join(HERE, "narrowdale_heads_pair_food.png"), dpi=130)
 
 
 if __name__ == "__main__":
