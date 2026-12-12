@@ -64,16 +64,40 @@ def band(series, want, food=False):
     return days, lo, hi
 
 
+def mean_line(series, want, food=False):
+    """The mean across runs on each day (Zach, 12 Dec: the line of a model with repeats is their mean, not the first run). People: a
+    run that died out counts 0, so the mean is the expected number alive. Food: the mean over the runs still going, while at least
+    half of them are."""
+    need = (len(series) + 1) // 2
+    days, ys = [], []
+    for t in range(want + 1):
+        vals = []
+        for xs, v in series:
+            p = dict(zip(xs, v))
+            if t in p:
+                vals.append(p[t])
+            elif not food and xs and t > xs[-1] and v[-1] == 0:
+                vals.append(0)
+        if len(vals) >= (need if food else len(series)):
+            days.append(t)
+            ys.append(sum(vals) / len(vals))
+    return days, ys
+
+
 def seed_band(ax_p, ax_f, run, data, want, col):
+    """The range band of a model's runs; returns (runs, {"pop": mean line, "food": mean line}), or (0, None)."""
     path = os.path.join(HERE, "seed_series.json")
     if run not in SEEDS or not os.path.exists(path):
-        return 0
+        return 0, None
     reps = json.load(open(path))
     runs = [data[run]] + [reps[r] for r in SEEDS[run] if r in reps]
+    means = {}
     for ax, key in ((ax_p, "pop"), (ax_f, "food")):
-        bx, lo, hi = band([tuple(r[key]) for r in runs], want, food=key == "food")
+        series = [tuple(r[key]) for r in runs]
+        bx, lo, hi = band(series, want, food=key == "food")
         ax.fill_between(bx, lo, hi, color=col, alpha=0.15, lw=0, zorder=0)
-    return len(runs)
+        means[key] = mean_line(series, want, food=key == "food")
+    return len(runs), means
 
 
 def style(ax, ylabel):
@@ -116,12 +140,16 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "runs_compare.png"), on
                 running = n - 1 < want and not dead and not os.path.exists(os.path.join(root, f"staging_{run}"))
                 data[run] = {"label": label, "engine": "29 Nov" if dashed else "original", "pop": (xs, ys), "food": (fx, fy),
                              "born": born, "running": running}
-            k = seed_band(ax_p, ax_f, run, data, want, col)
+            k, means = seed_band(ax_p, ax_f, run, data, want, col)
             if k:
                 nband[col] = max(nband.get(col, 0), k)
             nseeds = max(nseeds, nband.get(HAIKU, 0))
             ls = (0, (5, 2.5)) if dashed else "-"
             lw = 2.4 if col in (HEADS, FABLE) else 1.8
+            if means:                                                        # a model with repeats: its mean, no birth ticks
+                ax_p.plot(*means["pop"], color=col, lw=2.2, ls=ls, solid_capstyle="round")
+                ax_f.plot(*means["food"], color=col, lw=2.2, ls=ls, solid_capstyle="round")
+                continue
             ax_p.plot(xs, ys, color=col, lw=lw, ls=ls, solid_capstyle="round")
             for bx, by in born:
                 ax_p.plot([bx], [by], marker="|", color=col, ms=6, mew=1.3)
@@ -136,12 +164,12 @@ def main(root="/home/user/mono1", out=os.path.join(HERE, "runs_compare.png"), on
         style(ax_f, "food held (nights' meals, all stores and hands)")
         ax_p.set_title(f"{title}: people alive (ticks: births)", loc="left", fontsize=10)
         ax_f.set_title(f"{title}: food held in the world", loc="left", fontsize=10)
-    who = [Line2D([], [], color=c, lw=2.2, label=l) for c, l in ((OPUS, "all Opus 5.5"), (SONNET, "all Sonnet 5.5" + (f" (band: range of {nband[SONNET]} runs)" if nband.get(SONNET) else "")),
-                                                                  (HAIKU, "all Haiku 5.5" + (f" (band: range of {nseeds} seeds)" if nseeds else "")), (HEADS, "Opus 5.5 heads, Haiku 5.5 rest"),
+    who = [Line2D([], [], color=c, lw=2.2, label=l) for c, l in ((OPUS, "all Opus 5.5"), (SONNET, "all Sonnet 5.5" + (f" (line: mean of {nband[SONNET]} runs; band: their range)" if nband.get(SONNET) else "")),
+                                                                  (HAIKU, "all Haiku 5.5" + (f" (line: mean of {nseeds} runs; band: their range)" if nseeds else "")), (HEADS, "Opus 5.5 heads, Haiku 5.5 rest"),
                                                                   (FABLE, "Fable 5.2 heads, Haiku 5.5 rest" + ("" if "mono_m1_heads_fable" in data else " (queued)")))]
     fig.legend(handles=who, loc="upper center", ncol=5, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.965))
     name = "Fallowmere and the Scattering" if len(worlds) > 1 else next(iter(worlds)).split(" (")[0]
-    fig.suptitle(f"{name}: every 5.5-model arm on the world's original engine, one run each" + (f" (Haiku 5.5: {nseeds}" + (f"; Sonnet 5.5: {nband[SONNET]}" if nband.get(SONNET) else "") + ")" if nseeds else ""), x=0.01, ha="left", fontsize=11.5)
+    fig.suptitle(f"{name}: every 5.5-model arm on the world's original engine, one run each" + (f" except Haiku 5.5 ({nseeds} runs)" + (f" and Sonnet 5.5 ({nband[SONNET]})" if nband.get(SONNET) else "") + ", drawn as their mean" if nseeds else ""), x=0.01, ha="left", fontsize=11.5)
     fig.tight_layout(rect=(0, 0, 1, 0.91 if len(worlds) > 1 else 0.84))
     fig.savefig(out, dpi=150)
     if cache is None:
