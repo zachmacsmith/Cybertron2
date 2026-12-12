@@ -246,7 +246,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~O-226~~ | **Compute meals not eaten per founder-night (a dead person's nights counted as missed meals, over the whole window) for every arm in both worlds, to see how closely it tracks person-days per founder-day** | ask Zach | 2026-12-14 | bench |
 | O-227 | **Recommendations from the repeat runs (variation_findings.md): at least 3 runs a model a world; the Scattering as the ranking world; person-days headline; next runs Haiku 4.5 x2 (~$70), Sonnet 5 and 4.5 x2 each (~$450), Opus 5.5 x2 (~$225) in the Scattering; whether seeds should vary world hardship** | ask Zach | 2026-12-15 | bench |
 | O-228 | **Whether to remove the two bot smoke runs (m5_bot8, narrowdale_bots) published to the dataset on 12 Dec; Zach: bot runs need not be published** | ask Zach | 2026-12-14 | bench |
-| O-229 | **Whether to continue the bicultural runs, which and how far: Narrowdale arms at days 28/27 (~$2.40 a day each), Marchwater arms at days 9/8 (~$0.90 a day each); on a worktree pinned to each run's engine commit; weekly window 71% on 12 Dec** | ask Zach | 2026-12-14 | bench |
+| ~~O-229~~ | **Whether to continue the bicultural runs, which and how far: Narrowdale arms at days 28/27 (~$2.40 a day each), Marchwater arms at days 9/8 (~$0.90 a day each); on a worktree pinned to each run's engine commit; weekly window 71% on 12 Dec** | ask Zach | 2026-12-14 | bench |
 
 ## Flagged for later (deferred)
 
