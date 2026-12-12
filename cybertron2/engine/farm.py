@@ -762,7 +762,7 @@ def act(here, mind, tech, key, place_name, out, m, tm, a) -> tuple:
         _set(here, key, h, "crop", c)
         return 0.0, None, f"You went through {the_crop(names, par, h, c)} in {place_name}, marking the best ears to keep for seed.", ("parcel", key)
     if k == "break":
-        got, g, word, thing = _break(here, tech, key, place_name, out, m * tm, f, h)
+        got, g, word, thing = _break(here, tech, key, place_name, out, m * tm, f, h, under=bool((a.get("_mods") or {}).get("under")))
         note = beasts_note(here, TECHNIQUES[tech]) if TECHNIQUES[tech].get("animals") else ""   # others' oxen: seen (D4-114)
         return got, g, (word[:-1] + note + "." if note and word.endswith(".") else word + note), thing
     if k == "tend":
@@ -973,7 +973,7 @@ def _sow(here, mind, tech, key, place_name, out, m, a, f):
         rec = record(par, h)
         c = rec.get("crop")
         if c and (c["crop"] != fam or here.day >= c["ripe_day"]):
-            why = why or (f"{the_part(names, par, h)} has {c['kind']} in it: reap it, or turn it under with a hoe or plough, "
+            why = why or (f"{the_part(names, par, h)} has {c['kind']} in it: reap it, or turn it under with a hoe or plough (\"method\": \"turn under\"), "
                           f"before sowing {seed_good}")
             continue
         if plots_of(par, h) <= 0 and not c:
@@ -1082,7 +1082,7 @@ def _sow_why(here, key, a) -> str:
         c = record(par, h).get("crop")
         n = plots_of(par, h)
         if c and ((fam and c["crop"] != fam) or here.day >= c["ripe_day"]):
-            why = why or (f"{the_part(names, par, h)} has {c['kind']} in it: reap it, or turn it under with a hoe or plough, "
+            why = why or (f"{the_part(names, par, h)} has {c['kind']} in it: reap it, or turn it under with a hoe or plough (\"method\": \"turn under\"), "
                           f"before sowing {a.get('item')}" if fam else f"{the_part(names, par, h)} has {c['kind']} standing in it")
             continue
         if n <= 0 and not c:
@@ -1127,17 +1127,22 @@ def _turn_under(here, tech, key, place_name, mult, f, h, y):
     return 0.0, None, f"You {how} {t:.2g} of a plot of the {kind} in {place_name} under.{rest}", ("parcel", key)
 
 
-def _break(here, tech, key, place_name, out, mult, f, h=None):
+def _break(here, tech, key, place_name, out, mult, f, h=None, under=False):
     par = here.parcels()[key]
     rec = record(par, h)
     y = TECHNIQUES[tech]["yield"]
     crop = rec.get("crop") or {}
     sown = float(crop.get("area", 0.0))                                         # break only the ground not yet sown
     room = float(plots_of(par, h)) - float(rec.get("broken") or 0.0) - sown
-    if crop.get("area_left", 0.0) > 1e-6 and room < 0.01:                      # a standing crop and no ground unbroken beside it (a
-                                                                                # sowing's rounding leaves a ten-thousandth unsown):
-        return _turn_under(here, tech, key, place_name, mult, f, h, y)           # turned under (D4-106); the unbroken ground first,
-                                                                                # so a plough after a sowing spares the seed (D5-24)
+    if crop.get("area_left", 0.0) > 1e-6 and (under or room < 0.01):           # a standing crop, and asked to turn it under or no
+                                                                                # ground unbroken beside it (a sowing's rounding leaves
+                                                                                # a ten-thousandth unsown): the unbroken ground first, so
+                                                                                # a plough after a sowing spares the seed (D5-24)
+        if not under and not (crop.get("failed") and crop.get("shown_failed")):  # a standing crop is turned under (D4-106) only when
+            names = names_of(here)                                               # one says so; a failed crop without asking (D5-29)
+            raise Refused(f"{the_crop(names, par, h, crop)} stands in {the_part(names, par, h)} and there is no unbroken ground "
+                          f"beside it: to turn the crop under, say so (\"method\": \"turn under\")")
+        return _turn_under(here, tech, key, place_name, mult, f, h, y)
     if rec.get("dead"):
         _set(here, key, h, "dead", None)
     plots = round(min(room, float(y["plots"]) * mult), 4)

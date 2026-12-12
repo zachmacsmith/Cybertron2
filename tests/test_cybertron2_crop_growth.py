@@ -106,8 +106,8 @@ def test_a_crop_is_turned_under_with_the_hoe_and_another_sown():
     for _ in range(120):
         if not w.s["parcels"]["long_field"].get("crop"):
             break
-        r = do(w, "Edric", do="work", what="hoe", at="Long Field")
-        assert "under" in r
+        r = do(w, "Edric", do="work", what="hoe", at="Long Field", method="turn under")
+        assert "under" in r and not r.startswith("Refused"), r
     assert not w.s["parcels"]["long_field"].get("crop") and w.s["parcels"]["long_field"]["fertility"] > fert
     assert do(w, "Edric", do="work", what="sow", at="Long Field", item="beans").startswith("You sowed")
 

@@ -473,3 +473,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 29 Nov | seat models: a household's head on one model, the rest on another, passing with the headship | retrospective, accepted: D5-26 | [seat_models.md](seat_models.md) |
 | 3 Dec | the kept lines shown as "Your long-term memories" (was "Kept for good") | retrospective, accepted: D5-28 | [long_term_memories_heading.md](long_term_memories_heading.md) |
 | 3 Dec | what a person knows of places held in their own memory, not the engine's place records | deferred (Zach to revisit) | [agent_held_place_knowledge.md](agent_held_place_knowledge.md) |
+| 12 Dec | a plough or hoe asks before turning a standing crop under | retrospective, accepted: D5-29 | [plough_asks_before_turning_under.md](plough_asks_before_turning_under.md) |

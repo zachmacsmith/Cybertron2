@@ -803,6 +803,10 @@ TECHNIQUES.update({
     "bury": {"verb": "work", "label": "burying the dead", "aliases": ["burial", "bury the dead", "bury the body"], "basic": True,
              "at": {"things": ["body", "carcass"]}, "yield": {"kind": "bury"}, "units": 2, "units_by": "bury", "gives": "",
              "tags": ["death"]},                                                  # D2-96; a dead beast too (brief 3 §4)
+    "method: turn under": {"pack": "farming", "verb": "modifier", "label": "turning a standing crop under with the hoe or plough",
+                           "hint": "the crop is lost; the ground is broken for seed", "aliases": ["turn under", "turn it under", "turning under"],
+                           "basic": True, "modifies": ["work:hoe", "work:plough"], "key": "method", "value": "turn under",
+                           "changes": {"under": True}, "units": 0, "gives": "", "tags": ["farming"]},             # D5-29
     "method: shallow": {"verb": "modifier", "label": "burying it shallow", "hint": "half the digging; beasts may dig it up", "aliases": ["shallow"],
                         "basic": True, "modifies": ["work:bury"], "key": "method", "value": "shallow", "changes": {}, "units": 0,
                         "gives": "", "tags": ["death"]},

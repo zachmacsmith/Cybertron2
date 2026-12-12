@@ -349,7 +349,10 @@ def test_a_plough_or_hoe_breaks_the_unbroken_ground_before_turning_a_crop_under(
     assert abs(par["crop"]["area_left"] - sown) < 1e-9                         # the seed spared
     par["broken"] = float(FM.plots_of(par, None)) - float(par["crop"]["area"])  # every unsown plot broken
     r = do(w, "Edric", do="work", what="hoe", at="Long Field")
-    assert "under" in r, r                                                     # only now is the crop turned under
+    assert r.startswith("Refused") and "turn under" in r, r                    # not turned under unasked (D5-29)
+    assert abs(par["crop"]["area_left"] - sown) < 1e-9
+    r = do(w, "Edric", do="work", what="hoe", at="Long Field", method="turn under")
+    assert "under" in r and not r.startswith("Refused"), r                     # turned under only when one says so
 
 
 def test_a_hired_worker_puts_the_work_into_the_employers_store():
