@@ -6,6 +6,8 @@ in both worlds, Sonnet 5.5 in the Scattering) is drawn as the mean of its runs, 
 the rules for a run that has died out and the floor of MIN_PEOPLE alive on the left are seed_hunger.py's.
 
     python3 docs/review/39_monoculture/all_hunger.py [/home/user/mono1]
+    python3 docs/review/39_monoculture/all_hunger.py --cumulative     (the right-hand panels only, the worlds side by side:
+                                                                     all_hunger_cumulative.png; Zach, 12 Dec)
 """
 import json
 import os
@@ -47,8 +49,12 @@ def style(ax, last):
     ax.set_xlabel("day", fontsize=8, color=INK)
 
 
-def main(root="/home/user/mono1"):
-    fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+def main(root="/home/user/mono1", cumulative=False):
+    if cumulative:
+        fig, axs = plt.subplots(1, 2, figsize=(15, 5.8))
+        axes = [(None, a) for a in axs]
+    else:
+        fig, axes = plt.subplots(2, 2, figsize=(15, 10))
     out = {}
     for row, (title, last, arms) in enumerate(WORLDS):
         H.LAST = last
@@ -61,6 +67,8 @@ def main(root="/home/user/mono1"):
             n = len(fs)
             ends = {}
             for key, ax in (("B", aw), ("C", ac)):
+                if ax is None:
+                    continue
                 if n == 1:                                                  # one run: its own line, ended (and ringed) where it ends
                     H.run_line(ax, fs[0], key, col, lw=2.2 if "heads" in name else 1.8, alpha=1, ring=40)
                     line = fs[0][key + "_"] if key == "C" else fs[0][key]
@@ -75,12 +83,21 @@ def main(root="/home/user/mono1"):
             out[title][name] = {"runs": runs, **ends}
             handles.append(Line2D([], [], color=col, lw=2.2, label=name + (f" (mean of {n} runs)" if n > 1 else "")))
         for ax in (aw, ac):
-            style(ax, last)
-        aw.set_title(f"{title}\nwhen: missed meals per 10 person-days, trailing {H.WINDOW} days", loc="left", fontsize=9.5, color=INK)
+            if ax is not None:
+                style(ax, last)
+        if aw is not None:
+            aw.set_title(f"{title}\nwhen: missed meals per 10 person-days, trailing {H.WINDOW} days", loc="left", fontsize=9.5, color=INK)
         ac.set_title(f"{title}\nhow much so far: missed meals per 10 person-days since day 0", loc="left", fontsize=9.5, color=INK)
         ac.legend(handles=handles + [H.ring_handle()], loc="upper left", frameon=False, fontsize=8)
-    fig.suptitle("Hunger over time, every arm on each world's original engine: how much food strain people felt", x=0.01, ha="left",
-                 fontsize=12, color=INK)
+    fig.suptitle("Hunger over time, every arm on each world's original engine: how much food strain people felt"
+                 + (" (cumulative)" if cumulative else ""), x=0.01, ha="left", fontsize=12, color=INK)
+    if cumulative:
+        fig.text(0.01, 0.01, "Every run's line ends on its last day; a ring marks the day its population died out. Faint lines: the runs "
+                 "of a model with repeats; its bold mean is drawn while at least half its runs are going, a died-out run held at its "
+                 "final value.", fontsize=7, color=MUTED)
+        fig.tight_layout(rect=(0, 0.03, 1, 0.94))
+        fig.savefig(os.path.join(HERE, "all_hunger_cumulative.png"), dpi=150)
+        return
     fig.text(0.01, 0.008, f"Every run's line ends on its last day; a ring marks the day its population died out. Faint lines: the runs of a "
              f"model with repeats; its bold mean is drawn while at least half its runs are going (on the left, counting a run only on days "
              f"it has at least {H.MIN_PEOPLE} alive; on the right, a died-out run at its final value).", fontsize=7, color=MUTED)
@@ -95,4 +112,5 @@ def main(root="/home/user/mono1"):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    args = [a for a in sys.argv[1:] if a != "--cumulative"]
+    main(*args, cumulative="--cumulative" in sys.argv)
