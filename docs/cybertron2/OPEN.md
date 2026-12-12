@@ -204,6 +204,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~Q-247~~ | **(Closed 29 Nov: D5-26.)** **Opus heads and Haiku households in Fallowmere and/or the Scattering (about $33 and $36 for 60 and 50 days): which worlds, and whether the head's Opus seat passes to the new head on succession (an engine change) or stays with the founding heads only**: Asked by Zach 29 Nov (cost); estimated from past runs' cost per person-day (Opus 5.5 about $0.165, Haiku 5.5 about $0.006). Waits on Zach. | | bench |
 | Q-248 | **The memory spec (spec/information/memory.md, 'Kept for good') still names the kept lines' old heading: D5-28 shows them as 'Your long-term memories' (heading, request heading, start of the question); the owner to update the words** | | 37.4 |
 | Q-249 | **Whether to add one sentence to the long-term memories request saying the lines die with the person unless passed to a child in care (the care act's pass) or told to others; asked because the heading change (D5-28) may not by itself say they must be passed on** | | bench |
+| Q-250 | **Whether births are too low for a population to grow: in the monocultures the best model (Opus 5.5, the Scattering) has 1.4 births per 100 person-days against a steady-state death rate of about 1.6 at lifespan 64; 31% of its tries are with a woman already pregnant or just delivered and 41% are mutual, fed and fail on the 0.31-0.51 chance (D2-162, 'calibrate')** | | bench |
 
 ## Offers and promises
 
