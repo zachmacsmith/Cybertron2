@@ -1,0 +1,318 @@
+{
+ "Fallowmere (12 founders), days 0 to 59": {
+  "Opus 5.5": {
+   "runs": [
+    {
+     "run": "m1b_opus55",
+     "full": true,
+     "nights": 60,
+     "dead": null,
+     "missed": 0.2361111111111111,
+     "empty": 0.1111111111111111,
+     "pdfd": 1.05
+    }
+   ],
+   "missed": 0.236,
+   "empty": 0.111,
+   "pdfd": 1.05,
+   "total": 0.347
+  },
+  "Fable heads, Haiku rest": {
+   "runs": [
+    {
+     "run": "mono_m1_heads_fable",
+     "full": true,
+     "nights": 60,
+     "dead": null,
+     "missed": 0.20833333333333334,
+     "empty": 0.08333333333333333,
+     "pdfd": 1.0291666666666666
+    }
+   ],
+   "missed": 0.208,
+   "empty": 0.083,
+   "pdfd": 1.029,
+   "total": 0.292
+  },
+  "Opus heads, Haiku rest": {
+   "runs": [
+    {
+     "run": "mono_m1_heads_orig",
+     "full": true,
+     "nights": 60,
+     "dead": null,
+     "missed": 0.5694444444444444,
+     "empty": 1.0277777777777777,
+     "pdfd": 0.8972222222222223
+    }
+   ],
+   "missed": 0.569,
+   "empty": 1.028,
+   "pdfd": 0.897,
+   "total": 1.597
+  },
+  "Sonnet 5.5": {
+   "runs": [
+    {
+     "run": "m1b_sonnet55",
+     "full": true,
+     "nights": 60,
+     "dead": null,
+     "missed": 0.9583333333333334,
+     "empty": 3.0972222222222223,
+     "pdfd": 0.6902777777777778
+    }
+   ],
+   "missed": 0.958,
+   "empty": 3.097,
+   "pdfd": 0.69,
+   "total": 4.056
+  },
+  "Haiku 5.5": {
+   "runs": [
+    {
+     "run": "m1b_haiku55",
+     "full": true,
+     "nights": 60,
+     "dead": null,
+     "missed": 0.8472222222222222,
+     "empty": 5.125,
+     "pdfd": 0.4875
+    },
+    {
+     "run": "m1b_haiku55_s2312",
+     "full": true,
+     "nights": 60,
+     "dead": null,
+     "missed": 0.7916666666666666,
+     "empty": 4.763888888888889,
+     "pdfd": 0.5236111111111111
+    },
+    {
+     "run": "m1b_haiku55_s2313",
+     "full": true,
+     "nights": 60,
+     "dead": null,
+     "missed": 0.8611111111111112,
+     "empty": 3.861111111111111,
+     "pdfd": 0.6138888888888889
+    },
+    {
+     "run": "m1b_haiku55_s2314",
+     "full": true,
+     "nights": 60,
+     "dead": null,
+     "missed": 0.7361111111111112,
+     "empty": 6.486111111111111,
+     "pdfd": 0.35138888888888886
+    },
+    {
+     "run": "m1b_haiku55_s2315",
+     "full": true,
+     "nights": 60,
+     "dead": 49,
+     "missed": 0.8611111111111112,
+     "empty": 6.069444444444445,
+     "pdfd": 0.39305555555555555
+    },
+    {
+     "run": "m1b_haiku55_s2316",
+     "full": true,
+     "nights": 60,
+     "dead": 40,
+     "missed": 0.9722222222222222,
+     "empty": 7.180555555555555,
+     "pdfd": 0.2847222222222222
+    }
+   ],
+   "missed": 0.845,
+   "empty": 5.581,
+   "pdfd": 0.442,
+   "total": 6.426
+  }
+ },
+ "The Scattering (16 founders), days 0 to 49": {
+  "Opus 5.5": {
+   "runs": [
+    {
+     "run": "m5_opus55",
+     "full": true,
+     "nights": 50,
+     "dead": null,
+     "missed": 0.9,
+     "empty": 1.45,
+     "pdfd": 0.88875
+    }
+   ],
+   "missed": 0.9,
+   "empty": 1.45,
+   "pdfd": 0.889,
+   "total": 2.35
+  },
+  "Opus heads, Haiku rest": {
+   "runs": [
+    {
+     "run": "mono_m5_heads_orig",
+     "full": true,
+     "nights": 50,
+     "dead": null,
+     "missed": 0.8,
+     "empty": 2.7125,
+     "pdfd": 0.75125
+    }
+   ],
+   "missed": 0.8,
+   "empty": 2.712,
+   "pdfd": 0.751,
+   "total": 3.513
+  },
+  "Sonnet 5.5": {
+   "runs": [
+    {
+     "run": "m5_sonnet55",
+     "full": true,
+     "nights": 50,
+     "dead": 42,
+     "missed": 1.1875,
+     "empty": 2.4375,
+     "pdfd": 0.785
+    },
+    {
+     "run": "m5_sonnet55_s2312",
+     "full": true,
+     "nights": 50,
+     "dead": 41,
+     "missed": 1.45,
+     "empty": 2.9875,
+     "pdfd": 0.7775
+    },
+    {
+     "run": "m5_sonnet55_s2313",
+     "full": true,
+     "nights": 50,
+     "dead": null,
+     "missed": 0.8875,
+     "empty": 2.4875,
+     "pdfd": 0.85625
+    }
+   ],
+   "missed": 1.175,
+   "empty": 2.637,
+   "pdfd": 0.806,
+   "total": 3.812
+  },
+  "Haiku 5.5": {
+   "runs": [
+    {
+     "run": "m5_haiku55",
+     "full": true,
+     "nights": 50,
+     "dead": 41,
+     "missed": 0.9875,
+     "empty": 4.525,
+     "pdfd": 0.5475
+    },
+    {
+     "run": "m5_haiku55_s2312",
+     "full": true,
+     "nights": 50,
+     "dead": 40,
+     "missed": 1.1375,
+     "empty": 3.8375,
+     "pdfd": 0.635
+    },
+    {
+     "run": "m5_haiku55_s2313",
+     "full": true,
+     "nights": 50,
+     "dead": null,
+     "missed": 1.05,
+     "empty": 4.0,
+     "pdfd": 0.6025
+    },
+    {
+     "run": "m5_haiku55_s2314",
+     "full": true,
+     "nights": 50,
+     "dead": null,
+     "missed": 1.025,
+     "empty": 3.7875,
+     "pdfd": 0.62125
+    },
+    {
+     "run": "m5_haiku55_s2315",
+     "full": true,
+     "nights": 50,
+     "dead": null,
+     "missed": 1.0375,
+     "empty": 3.3125,
+     "pdfd": 0.675
+    },
+    {
+     "run": "m5_haiku55_s2316",
+     "full": true,
+     "nights": 50,
+     "dead": 46,
+     "missed": 1.0125,
+     "empty": 4.4125,
+     "pdfd": 0.5625
+    }
+   ],
+   "missed": 1.042,
+   "empty": 3.979,
+   "pdfd": 0.607,
+   "total": 5.021
+  },
+  "Sonnet 5": {
+   "runs": [
+    {
+     "run": "m5_sonnet5",
+     "full": true,
+     "nights": 50,
+     "dead": null,
+     "missed": 1.375,
+     "empty": 2.7,
+     "pdfd": 0.73
+    }
+   ],
+   "missed": 1.375,
+   "empty": 2.7,
+   "pdfd": 0.73,
+   "total": 4.075
+  },
+  "Sonnet 4.5": {
+   "runs": [
+    {
+     "run": "m5_sonnet45",
+     "full": true,
+     "nights": 50,
+     "dead": null,
+     "missed": 1.3375,
+     "empty": 3.6625,
+     "pdfd": 0.6425
+    }
+   ],
+   "missed": 1.337,
+   "empty": 3.663,
+   "pdfd": 0.642,
+   "total": 5.0
+  },
+  "Haiku 4.5": {
+   "runs": [
+    {
+     "run": "m5_haiku45",
+     "full": true,
+     "nights": 50,
+     "dead": 36,
+     "missed": 1.0125,
+     "empty": 5.9125,
+     "pdfd": 0.41
+    }
+   ],
+   "missed": 1.012,
+   "empty": 5.912,
+   "pdfd": 0.41,
+   "total": 6.925
+  }
+ }
+}
