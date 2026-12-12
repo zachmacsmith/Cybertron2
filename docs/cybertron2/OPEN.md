@@ -244,6 +244,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~O-224~~ | **Whether the people and food over-time charts should show Haiku 5.5 as the six-run mean with a 95% CI band (now: original run's line, band the six-run range)** | ask Zach | 2026-12-14 | bench |
 | ~~O-225~~ | **Whether to run two Sonnet 5.5 repeats on Fallowmere too, after the Scattering's two finish (Zach: check back after)** | ask Zach | 2026-12-12 | bench |
 | ~~O-226~~ | **Compute meals not eaten per founder-night (a dead person's nights counted as missed meals, over the whole window) for every arm in both worlds, to see how closely it tracks person-days per founder-day** | ask Zach | 2026-12-14 | bench |
+| O-227 | **Recommendations from the repeat runs (variation_findings.md): at least 3 runs a model a world; the Scattering as the ranking world; person-days headline; next runs Haiku 4.5 x2 (~$70), Sonnet 5 and 4.5 x2 each (~$450), Opus 5.5 x2 (~$225) in the Scattering; whether seeds should vary world hardship** | ask Zach | 2026-12-15 | bench |
 
 ## Flagged for later (deferred)
 
