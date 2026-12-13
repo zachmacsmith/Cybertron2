@@ -26,7 +26,8 @@ from eci_missed import COLOUR, LABEL  # noqa: E402
 ECI_OF = {"claude-opus-5-5": ECI["opus55"], "claude-sonnet-5-5": ECI["sonnet55"], "claude-haiku-5-5": ECI["haiku55"],
           "claude-fable-5-2": 173}
 WORLDS = [("The Scattering", "m5", ["opus55", "sonnet55", "haiku55", "sonnet5", "sonnet45", "haiku45"],
-           [("mono_m5", "heads_orig", "Opus heads, Haiku rest", "#222222")]),
+           [("mono_m5", "heads_orig", "Opus heads, Haiku rest", "#222222"),
+            ("mono_m5", "heads_fable", "Fable heads, Haiku rest", "#b5338a")]),          # W-225 (Zach, 13 Dec)
           ("Fallowmere", "m1b", ["opus55", "sonnet55", "haiku55"],
            [("mono_m1", "heads_orig", "Opus heads, Haiku rest", "#222222"),
             ("mono_m1", "heads_fable", "Fable heads, Haiku rest", "#b5338a")])]
