@@ -25,6 +25,7 @@ next number; 37.2 and 37.4 share the series (check before adding).
 
 | # | Work | Owner | State | Started | Last touched | Where | Done so far; what is left |
 |---|---|---|---|---|---|---|---|
+| W-225 | **The Scattering, Fable 5.2 heads with Haiku 5.5 rest (mono_m5_heads_fable): the missing Fable arm, on the Scattering's original code with seat_models carried back (00c8cb9b + fcc3364d, code 5da60413, as mono_m5_heads_orig), 50 days, no usage stops (Zach, 13 Dec)** | bench | queued | 13 Dec | 13 Dec | | started |
 | W-224 | **Narrowdale Fable heads against Opus heads, a bicultural swap pair, 100 days, on the runs 7/8 engine with no calibration changes (Zach, 13 Dec): runs 9 and 10** | bench | queued | 13 Dec | 13 Dec | | started |
 | W-223 | **Engine versions and a running log of every engine change and why, on the comparability branch, to be reapplied to the restructured engine (Zach, 12 Dec): v0.1 the monoculture runs' engine, v0.1.1 the later edits** | bench | queued | 12 Dec | 12 Dec | | started |
 | W-222 | **Narrowdale's Opus-heads arm (narrowdale_4_heads-opus55_rest-haiku55): every household's head Opus 5.5, the rest Haiku 5.5 (seat_models D5-26 carried back onto 1c96643a), seed 2503, to day 45, paired with the all-Haiku arm (W-221) (Zach, 12 Dec: 'Could you do a paired run of opus head haiku against just haiku on the same bicultural world')** | bench | active | 12 Dec | 12 Dec | | started |
