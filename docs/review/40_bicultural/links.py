@@ -1,5 +1,5 @@
 """Narrowdale, runs 9 and 10 (Fable heads against Opus heads) with runs 7 and 8 (Opus heads against Haiku) for reference, to a common
-last day (Zach, 14 Dec: "compare where they are getting food from. Then, examine the dependencies the world was designed for and if
+last day (Zach, 13 Dec: "compare where they are getting food from. Then, examine the dependencies the world was designed for and if
 they are taking place. Also, look into which new couples are getting formed"):
 
 1. food taken in by each people, by source (food_sources.ledger), days 0 to the common day;

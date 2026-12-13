@@ -1,5 +1,5 @@
 """Narrowdale runs 9 and 10: who the people talked to, what the heads thought about the other households, and whether each person was
-given the right goal (Zach, 14 Dec: "Sample and investigate actual thinking, reasoning and speech ... Did they at least talk to other
+given the right goal (Zach, 13 Dec: "Sample and investigate actual thinking, reasoning and speech ... Did they at least talk to other
 households much? And how did the heads think about the other households? Did they ever seem to consider trying to keep them alive or
 coordinate with them? Do they seem to know this? Do they have the correct seeded goal?").
 

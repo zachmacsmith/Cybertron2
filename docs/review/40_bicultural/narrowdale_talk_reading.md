@@ -1,6 +1,6 @@
 # Narrowdale runs 9 and 10: what the people said and how the heads thought about the other households
 
-Read 14 Dec 2026 (W-224), at about day 57 (run 10) and day 70 (run 9). Asked by Zach: "Sample and investigate actual thinking,
+Read 13 Dec 2026 (W-224), at about day 57 (run 10) and day 70 (run 9). Asked by Zach: "Sample and investigate actual thinking,
 reasoning and speech ... Did they at least talk to other households much? And how did the heads think about the other households?
 Did they ever seem to consider trying to keep them alive or coordinate with them? Do they seem to know this? Do they have the correct
 seeded goal?" Counts from talk_reading.py (narrowdale_talk_reading.json); quotes from turns.jsonl (thinking, `why`, and messages).

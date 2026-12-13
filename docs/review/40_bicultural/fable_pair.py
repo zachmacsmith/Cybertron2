@@ -1,7 +1,7 @@
 """Narrowdale's Fable-heads against Opus-heads pair (W-224; Zach, 13 Dec: "a pair of fable heads against opus heads for 100 days on
 the current engine with no calibration changes on the same bicultural setup"): run 9 (Ashfolk Fable heads, Reedfolk Opus heads) and
 run 10 (swapped), each head Fable 5.2 or Opus 5.5 and everyone else Haiku 5.5. References: runs 7 and 8 (Opus heads against Haiku,
-the same engine and setup) and run 3 (all Haiku, an earlier engine, to day 45). Asked 14 Dec: "Show me the relevant charts".
+the same engine and setup) and run 3 (all Haiku, an earlier engine, to day 45). Asked 13 Dec: "Show me the relevant charts".
 
     python3 docs/review/40_bicultural/fable_pair.py [/home/user/mono1]
 

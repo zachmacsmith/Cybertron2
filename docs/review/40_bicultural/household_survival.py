@@ -1,4 +1,4 @@
-"""Narrowdale: members alive by household, in every run long enough to read (runs 1, 2, 3, 7, 8, 9, 10), drawn two ways (Zach, 14 Dec:
+"""Narrowdale: members alive by household, in every run long enough to read (runs 1, 2, 3, 7, 8, 9, 10), drawn two ways (Zach, 13 Dec:
 "do one showing different models for the same household, which shows how well they each fare in the different roles, while all
 households in one run show how hard each of the households is"):
 

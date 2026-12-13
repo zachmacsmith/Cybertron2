@@ -1,5 +1,5 @@
 """Narrowdale, runs 9 and 10 (Fable heads against Opus heads): food held and people alive by household, each dawn; and food taken in
-by source for runs 7 to 10 (from narrowdale_links.json). Zach, 14 Dec: "Also make the food distribution into a chart not a table".
+by source for runs 7 to 10 (from narrowdale_links.json). Zach, 13 Dec: "Also make the food distribution into a chart not a table".
 
     python3 docs/review/40_bicultural/household_food.py [/home/user/mono1]
 

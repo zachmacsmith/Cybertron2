@@ -1,4 +1,4 @@
-"""Exchanges between different households, within each people and across (Zach, 14 Dec: "Is there much coordination / trade
+"""Exchanges between different households, within each people and across (Zach, 13 Dec: "Is there much coordination / trade
 etc between households of the same ppl? Or couples forming?"). Runs as links.RUNS, to day 51. Work on a field another household holds or
 also claims is counted apart (mostly East Field, which a Smith and a Forester claim in part each). Prints; nothing written.
 
