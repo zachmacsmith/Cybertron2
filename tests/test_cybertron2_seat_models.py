@@ -59,3 +59,23 @@ def test_named_households_only_take_the_seat_models():
         if a["alive"] and a["stage"] not in LF.MINOR:
             want = (HEAD if n in heads else REST) if w.household_of(n) == hh[0] else "claude-opus-5-5"
             assert a["model"] == want, (n, a["model"], w.household_of(n))
+
+
+def test_a_block_a_people():
+    """D5-31: a list of blocks, one a set of households: each person takes the block naming their household."""
+    spec = load_spec("cybertron2/specs/mono/mono_m1_opus55.yaml")
+    hh = sorted(i for i, h in World(spec).s["institutions"].items() if h.get("kind") == "household")
+    other = "claude-fable-5-2"
+    spec["seat_models"] = [{"head": HEAD, "rest": REST, "households": hh[:1]}, {"head": other, "rest": REST, "households": hh[1:]}]
+    w = World(spec)
+    w.s["day"] = 0
+    w.s["events"] = []
+    w.s["today"] = R.blank_today()
+    R.dawn(w)
+    PC.dawn(w)
+    LF.dawn(w)
+    heads = set(_heads(w).values())
+    for n, a in w.s["people"].items():
+        if a["alive"] and a["stage"] not in LF.MINOR:
+            head = HEAD if w.household_of(n) == hh[0] else other
+            assert a["model"] == (head if n in heads else REST), (n, a["model"], w.household_of(n))
