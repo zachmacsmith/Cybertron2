@@ -1,0 +1,1881 @@
+{
+ "end": 51,
+ "runs": {
+  "run 9": {
+   "food": {
+    "Ashfolk": {
+     "by_source": {
+      "gathering": 105,
+      "fishing": 170,
+      "milk": 99,
+      "eggs (eaten)": 36,
+      "hunting": 2,
+      "fields": 26,
+      "slaughter": 144
+     },
+     "taken_in": 581,
+     "person_nights": 602,
+     "eaten": 629,
+     "hungry_nights": 66.0
+    },
+    "Reedfolk": {
+     "by_source": {
+      "gathering": 41,
+      "fishing": 289,
+      "hunting": 3,
+      "eggs (eaten)": 39,
+      "fields": 252,
+      "milk": 11
+     },
+     "taken_in": 636,
+     "person_nights": 587,
+     "eaten": 648,
+     "hungry_nights": 45.0
+    }
+   },
+   "partners": [
+    {
+     "day": 22,
+     "a": "Hawise",
+     "a_people": "Ashfolk",
+     "b": "Roger",
+     "b_people": "Ashfolk",
+     "a_household": "Smith",
+     "b_household": "Hayward",
+     "event": "partners"
+    },
+    {
+     "day": 26,
+     "a": "Geoffrey",
+     "a_people": "Ashfolk",
+     "b": "Joan",
+     "b_people": "Ashfolk",
+     "a_household": "Miller",
+     "b_household": "Miller",
+     "event": "partners"
+    },
+    {
+     "day": 30,
+     "a": "Avice",
+     "a_people": "Reedfolk",
+     "b": "Godwin",
+     "b_people": "Reedfolk",
+     "a_household": "Forester",
+     "b_household": "Fisher",
+     "event": "partners"
+    },
+    {
+     "day": 50,
+     "a": "Felice",
+     "a_people": "Reedfolk",
+     "b": "Payn",
+     "b_people": "Reedfolk",
+     "a_household": "Forester",
+     "b_household": "Farmer",
+     "event": "partners"
+    }
+   ],
+   "births": [
+    {
+     "day": 4,
+     "child": "Eva",
+     "mother": "Edith",
+     "mother_people": "Ashfolk",
+     "mother_household": "Smith",
+     "father": "Ralph",
+     "father_people": "Ashfolk",
+     "father_household": "Smith"
+    },
+    {
+     "day": 4,
+     "child": "Godwin",
+     "mother": "Isolda",
+     "mother_people": "Reedfolk",
+     "mother_household": "Fisher",
+     "father": "Nicholas",
+     "father_people": "Reedfolk",
+     "father_household": "Fisher"
+    },
+    {
+     "day": 4,
+     "child": "William",
+     "mother": "Sabina",
+     "mother_people": "Ashfolk",
+     "mother_household": "Hayward",
+     "father": "Thomas",
+     "father_people": "Ashfolk",
+     "father_household": "Hayward"
+    },
+    {
+     "day": 7,
+     "child": "Felice",
+     "mother": "Avice",
+     "mother_people": "Reedfolk",
+     "mother_household": "Forester",
+     "father": "Gilbert",
+     "father_people": "Reedfolk",
+     "father_household": "Forester"
+    },
+    {
+     "day": 7,
+     "child": "Letice",
+     "mother": "Margery",
+     "mother_people": "Reedfolk",
+     "mother_household": "Farmer",
+     "father": "Henry",
+     "father_people": "Reedfolk",
+     "father_household": "Farmer"
+    },
+    {
+     "day": 10,
+     "child": "Dionisia",
+     "mother": "Emma",
+     "mother_people": "Ashfolk",
+     "mother_household": "Miller",
+     "father": "Geoffrey",
+     "father_people": "Ashfolk",
+     "father_household": "Miller"
+    },
+    {
+     "day": 11,
+     "child": "Simkin",
+     "mother": "Edith",
+     "mother_people": "Ashfolk",
+     "mother_household": "Smith",
+     "father": "Ralph",
+     "father_people": "Ashfolk",
+     "father_household": "Smith"
+    },
+    {
+     "day": 12,
+     "child": "Joyce",
+     "mother": "Sabina",
+     "mother_people": "Ashfolk",
+     "mother_household": "Hayward",
+     "father": "Thomas",
+     "father_people": "Ashfolk",
+     "father_household": "Hayward"
+    },
+    {
+     "day": 14,
+     "child": "Baldwin",
+     "mother": "Alice",
+     "mother_people": "Ashfolk",
+     "mother_household": "Miller",
+     "father": "Simon",
+     "father_people": "Ashfolk",
+     "father_household": "Hayward"
+    },
+    {
+     "day": 14,
+     "child": "Adam",
+     "mother": "Joan",
+     "mother_people": "Ashfolk",
+     "mother_household": "Miller",
+     "father": "Simon",
+     "father_people": "Ashfolk",
+     "father_household": "Hayward"
+    },
+    {
+     "day": 16,
+     "child": "Payn",
+     "mother": "Margery",
+     "mother_people": "Reedfolk",
+     "mother_household": "Farmer",
+     "father": "Henry",
+     "father_people": "Reedfolk",
+     "father_household": "Farmer"
+    },
+    {
+     "day": 17,
+     "child": "Isolde",
+     "mother": "Isolda",
+     "mother_people": "Reedfolk",
+     "mother_household": "Fisher",
+     "father": "Nicholas",
+     "father_people": "Reedfolk",
+     "father_household": "Fisher"
+    },
+    {
+     "day": 18,
+     "child": "Richolda",
+     "mother": "Emma",
+     "mother_people": "Ashfolk",
+     "mother_household": "Miller",
+     "father": "Geoffrey",
+     "father_people": "Ashfolk",
+     "father_household": "Miller"
+    },
+    {
+     "day": 19,
+     "child": "Petronel",
+     "mother": "Sabina",
+     "mother_people": "Ashfolk",
+     "mother_household": "Hayward",
+     "father": "Thomas",
+     "father_people": "Ashfolk",
+     "father_household": "Hayward"
+    },
+    {
+     "day": 19,
+     "child": "Petronel",
+     "mother": "Sabina",
+     "mother_people": "Ashfolk",
+     "mother_household": "Hayward",
+     "father": "Thomas",
+     "father_people": "Ashfolk",
+     "father_household": "Hayward"
+    },
+    {
+     "day": 27,
+     "child": "Randal",
+     "mother": "Edith",
+     "mother_people": "Ashfolk",
+     "mother_household": "Smith",
+     "father": "Ralph",
+     "father_people": "Ashfolk",
+     "father_household": "Smith"
+    },
+    {
+     "day": 30,
+     "child": "Florence",
+     "mother": "Isolda",
+     "mother_people": "Reedfolk",
+     "mother_household": "Fisher",
+     "father": "Nicholas",
+     "father_people": "Reedfolk",
+     "father_household": "Fisher"
+    },
+    {
+     "day": 34,
+     "child": "Lambert",
+     "mother": "Avice",
+     "mother_people": "Reedfolk",
+     "mother_household": "Forester",
+     "father": "Godwin",
+     "father_people": "Reedfolk",
+     "father_household": "Fisher"
+    }
+   ],
+   "cross": [
+    [
+     "trade",
+     "milk, cheese",
+     "Reedfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "trade",
+     "fish",
+     "Reedfolk",
+     "Ashfolk",
+     2
+    ],
+    [
+     "theft",
+     "firewood, timber",
+     "Reedfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "trade",
+     "copper",
+     "Ashfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "take",
+     "fish",
+     "Ashfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "give",
+     "other",
+     "Ashfolk",
+     "Reedfolk",
+     2
+    ],
+    [
+     "give",
+     "meat, hides, weapons",
+     "Ashfolk",
+     "Reedfolk",
+     2
+    ],
+    [
+     "grant",
+     "shelter",
+     "Ashfolk",
+     "Reedfolk",
+     2
+    ],
+    [
+     "trade",
+     "copper",
+     "Reedfolk",
+     "Ashfolk",
+     1
+    ]
+   ],
+   "within": [
+    [
+     "host",
+     "shelter",
+     "Ashfolk",
+     "Ashfolk",
+     14
+    ],
+    [
+     "trade",
+     "flour, bread",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "give",
+     "grain, beans",
+     "Ashfolk",
+     "Ashfolk",
+     5
+    ],
+    [
+     "give",
+     "withies, traps, nets, lines",
+     "Reedfolk",
+     "Reedfolk",
+     7
+    ],
+    [
+     "give",
+     "copper",
+     "Ashfolk",
+     "Ashfolk",
+     5
+    ],
+    [
+     "give",
+     "firewood, timber",
+     "Ashfolk",
+     "Ashfolk",
+     2
+    ],
+    [
+     "trade",
+     "copper",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "take",
+     "other",
+     "Ashfolk",
+     "Ashfolk",
+     2
+    ],
+    [
+     "give",
+     "meat, hides, weapons",
+     "Ashfolk",
+     "Ashfolk",
+     3
+    ],
+    [
+     "take",
+     "copper",
+     "Reedfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "give",
+     "fish",
+     "Ashfolk",
+     "Ashfolk",
+     11
+    ],
+    [
+     "give",
+     "other",
+     "Ashfolk",
+     "Ashfolk",
+     6
+    ],
+    [
+     "give",
+     "other",
+     "Reedfolk",
+     "Reedfolk",
+     10
+    ],
+    [
+     "give",
+     "fish",
+     "Reedfolk",
+     "Reedfolk",
+     15
+    ],
+    [
+     "grant",
+     "shelter",
+     "Reedfolk",
+     "Reedfolk",
+     2
+    ],
+    [
+     "host",
+     "shelter",
+     "Reedfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "take",
+     "fish",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "take",
+     "grain, beans",
+     "Reedfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "take",
+     "meat, hides, weapons",
+     "Reedfolk",
+     "Reedfolk",
+     1
+    ]
+   ],
+   "chains": [
+    [
+     "Reedfolk",
+     "traps, nets, lines",
+     28
+    ],
+    [
+     "Reedfolk",
+     "smoking, drying fish",
+     63
+    ],
+    [
+     "Reedfolk",
+     "charcoal",
+     12
+    ],
+    [
+     "Ashfolk",
+     "smelting copper",
+     9
+    ],
+    [
+     "Ashfolk",
+     "copper tools",
+     6
+    ],
+    [
+     "Ashfolk",
+     "smoking, drying meat",
+     30
+    ],
+    [
+     "Reedfolk",
+     "smoking, drying meat",
+     28
+    ],
+    [
+     "Ashfolk",
+     "baking",
+     1
+    ],
+    [
+     "Ashfolk",
+     "traps, nets, lines",
+     8
+    ],
+    [
+     "Ashfolk",
+     "smoking, drying fish",
+     24
+    ],
+    [
+     "Ashfolk",
+     "milling",
+     1
+    ]
+   ]
+  },
+  "run 10": {
+   "food": {
+    "Ashfolk": {
+     "by_source": {
+      "gathering": 118,
+      "milk": 106,
+      "hunting": 2,
+      "fishing": 148,
+      "eggs (eaten)": 40,
+      "fields": 125,
+      "slaughter": 144
+     },
+     "taken_in": 683,
+     "person_nights": 604,
+     "eaten": 655,
+     "hungry_nights": 89.0
+    },
+    "Reedfolk": {
+     "by_source": {
+      "gathering": 46,
+      "hunting": 0,
+      "fishing": 330,
+      "eggs (eaten)": 46,
+      "fields": 647,
+      "milk": 4
+     },
+     "taken_in": 1074,
+     "person_nights": 635,
+     "eaten": 732,
+     "hungry_nights": 32.0
+    }
+   },
+   "partners": [
+    {
+     "day": 21,
+     "a": "Benet",
+     "a_people": "Reedfolk",
+     "b": "Lettice",
+     "b_people": "Reedfolk",
+     "a_household": "Forester",
+     "b_household": "Fisher",
+     "event": "partners"
+    },
+    {
+     "day": 42,
+     "a": "Isolde",
+     "a_people": "Reedfolk",
+     "b": "Wat",
+     "b_people": "Reedfolk",
+     "a_household": "Fisher",
+     "b_household": "Farmer",
+     "event": "partners"
+    },
+    {
+     "day": 44,
+     "a": "Wat",
+     "a_people": "Reedfolk",
+     "b": "Isolde",
+     "b_people": "Reedfolk",
+     "a_household": "Farmer",
+     "b_household": "Fisher",
+     "event": "parted"
+    },
+    {
+     "day": 45,
+     "a": "Elena",
+     "a_people": "Ashfolk",
+     "b": "William",
+     "b_people": "Ashfolk",
+     "a_household": "Miller",
+     "b_household": "Hayward",
+     "event": "partners"
+    },
+    {
+     "day": 49,
+     "a": "Godwin",
+     "a_people": "Reedfolk",
+     "b": "Ysolt",
+     "b_people": "Reedfolk",
+     "a_household": "Fisher",
+     "b_household": "Farmer",
+     "event": "partners"
+    }
+   ],
+   "births": [
+    {
+     "day": 4,
+     "child": "Eva",
+     "mother": "Edith",
+     "mother_people": "Ashfolk",
+     "mother_household": "Smith",
+     "father": "Ralph",
+     "father_people": "Ashfolk",
+     "father_household": "Smith"
+    },
+    {
+     "day": 4,
+     "child": "Godwin",
+     "mother": "Isolda",
+     "mother_people": "Reedfolk",
+     "mother_household": "Fisher",
+     "father": "Nicholas",
+     "father_people": "Reedfolk",
+     "father_household": "Fisher"
+    },
+    {
+     "day": 4,
+     "child": "William",
+     "mother": "Sabina",
+     "mother_people": "Ashfolk",
+     "mother_household": "Hayward",
+     "father": "Thomas",
+     "father_people": "Ashfolk",
+     "father_household": "Hayward"
+    },
+    {
+     "day": 6,
+     "child": "Alys",
+     "mother": "Avice",
+     "mother_people": "Reedfolk",
+     "mother_household": "Forester",
+     "father": "Gilbert",
+     "father_people": "Reedfolk",
+     "father_household": "Forester"
+    },
+    {
+     "day": 6,
+     "child": "Ysolt",
+     "mother": "Margery",
+     "mother_people": "Reedfolk",
+     "mother_household": "Farmer",
+     "father": "Henry",
+     "father_people": "Reedfolk",
+     "father_household": "Farmer"
+    },
+    {
+     "day": 10,
+     "child": "Elena",
+     "mother": "Emma",
+     "mother_people": "Ashfolk",
+     "mother_household": "Miller",
+     "father": "Geoffrey",
+     "father_people": "Ashfolk",
+     "father_household": "Miller"
+    },
+    {
+     "day": 17,
+     "child": "Isolde",
+     "mother": "Isolda",
+     "mother_people": "Reedfolk",
+     "mother_household": "Fisher",
+     "father": "Nicholas",
+     "father_people": "Reedfolk",
+     "father_household": "Fisher"
+    },
+    {
+     "day": 17,
+     "child": "Elias",
+     "mother": "Margery",
+     "mother_people": "Reedfolk",
+     "mother_household": "Farmer",
+     "father": "Henry",
+     "father_people": "Reedfolk",
+     "father_household": "Farmer"
+    },
+    {
+     "day": 20,
+     "child": "Edric",
+     "mother": "Edith",
+     "mother_people": "Ashfolk",
+     "mother_household": "Smith",
+     "father": "Ralph",
+     "father_people": "Ashfolk",
+     "father_household": "Smith"
+    },
+    {
+     "day": 20,
+     "child": "Payn",
+     "mother": "Sabina",
+     "mother_people": "Ashfolk",
+     "mother_household": "Hayward",
+     "father": "Thomas",
+     "father_people": "Ashfolk",
+     "father_household": "Hayward"
+    },
+    {
+     "day": 23,
+     "child": "Hob",
+     "mother": "Emma",
+     "mother_people": "Ashfolk",
+     "mother_household": "Miller",
+     "father": "Geoffrey",
+     "father_people": "Ashfolk",
+     "father_household": "Miller"
+    },
+    {
+     "day": 24,
+     "child": "Bennet",
+     "mother": "Margery",
+     "mother_people": "Reedfolk",
+     "mother_household": "Farmer",
+     "father": "Henry",
+     "father_people": "Reedfolk",
+     "father_household": "Farmer"
+    },
+    {
+     "day": 25,
+     "child": "Joyce",
+     "mother": "Isolda",
+     "mother_people": "Reedfolk",
+     "mother_household": "Fisher",
+     "father": "Nicholas",
+     "father_people": "Reedfolk",
+     "father_household": "Fisher"
+    },
+    {
+     "day": 26,
+     "child": "Basilia",
+     "mother": "Lettice",
+     "mother_people": "Reedfolk",
+     "mother_household": "Fisher",
+     "father": "Benet",
+     "father_people": "Reedfolk",
+     "father_household": "Forester"
+    },
+    {
+     "day": 32,
+     "child": "Matilda",
+     "mother": "Rose",
+     "mother_people": "Reedfolk",
+     "mother_household": "Fisher",
+     "father": "Benet",
+     "father_people": "Reedfolk",
+     "father_household": "Forester"
+    },
+    {
+     "day": 33,
+     "child": "Sibyl",
+     "mother": "Isolda",
+     "mother_people": "Reedfolk",
+     "mother_household": "Fisher",
+     "father": "Nicholas",
+     "father_people": "Reedfolk",
+     "father_household": "Fisher"
+    },
+    {
+     "day": 42,
+     "child": "Wymarc",
+     "mother": "Rose",
+     "mother_people": "Reedfolk",
+     "mother_household": "Fisher",
+     "father": "Benet",
+     "father_people": "Reedfolk",
+     "father_household": "Forester"
+    },
+    {
+     "day": 51,
+     "child": "Wilmot",
+     "mother": "Elena",
+     "mother_people": "Ashfolk",
+     "mother_household": "Miller",
+     "father": "William",
+     "father_people": "Ashfolk",
+     "father_household": "Hayward"
+    }
+   ],
+   "cross": [
+    [
+     "host",
+     "shelter",
+     "Reedfolk",
+     "Ashfolk",
+     3
+    ],
+    [
+     "trade",
+     "milk, cheese",
+     "Ashfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "give",
+     "withies, traps, nets, lines",
+     "Ashfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "trade",
+     "flour, bread",
+     "Reedfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "theft",
+     "firewood, timber",
+     "Reedfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "trade",
+     "copper",
+     "Reedfolk",
+     "Ashfolk",
+     2
+    ],
+    [
+     "give",
+     "grain, beans",
+     "Reedfolk",
+     "Ashfolk",
+     5
+    ],
+    [
+     "use",
+     "oxen, plough",
+     "Ashfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "trade",
+     "grain, beans",
+     "Reedfolk",
+     "Ashfolk",
+     2
+    ],
+    [
+     "give",
+     "milk, cheese",
+     "Ashfolk",
+     "Reedfolk",
+     1
+    ]
+   ],
+   "within": [
+    [
+     "give",
+     "fish",
+     "Ashfolk",
+     "Ashfolk",
+     14
+    ],
+    [
+     "give",
+     "withies, traps, nets, lines",
+     "Reedfolk",
+     "Reedfolk",
+     2
+    ],
+    [
+     "give",
+     "copper",
+     "Ashfolk",
+     "Ashfolk",
+     4
+    ],
+    [
+     "host",
+     "shelter",
+     "Ashfolk",
+     "Ashfolk",
+     10
+    ],
+    [
+     "give",
+     "other",
+     "Ashfolk",
+     "Ashfolk",
+     16
+    ],
+    [
+     "give",
+     "other",
+     "Reedfolk",
+     "Reedfolk",
+     4
+    ],
+    [
+     "take",
+     "grain, beans",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "give",
+     "meat, hides, weapons",
+     "Ashfolk",
+     "Ashfolk",
+     10
+    ],
+    [
+     "take",
+     "grain, beans",
+     "Reedfolk",
+     "Reedfolk",
+     2
+    ],
+    [
+     "take",
+     "other",
+     "Reedfolk",
+     "Reedfolk",
+     3
+    ],
+    [
+     "give",
+     "grain, beans",
+     "Ashfolk",
+     "Ashfolk",
+     4
+    ],
+    [
+     "theft",
+     "firewood, timber",
+     "Ashfolk",
+     "Ashfolk",
+     2
+    ],
+    [
+     "take",
+     "firewood, timber",
+     "Reedfolk",
+     "Reedfolk",
+     3
+    ],
+    [
+     "host",
+     "shelter",
+     "Reedfolk",
+     "Reedfolk",
+     22
+    ],
+    [
+     "grant",
+     "shelter",
+     "Reedfolk",
+     "Reedfolk",
+     8
+    ],
+    [
+     "give",
+     "fish",
+     "Reedfolk",
+     "Reedfolk",
+     7
+    ],
+    [
+     "give",
+     "firewood, timber",
+     "Reedfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "take",
+     "fish",
+     "Reedfolk",
+     "Reedfolk",
+     11
+    ],
+    [
+     "give",
+     "flour, bread",
+     "Reedfolk",
+     "Reedfolk",
+     10
+    ],
+    [
+     "trade",
+     "copper",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "grant",
+     "shelter",
+     "Ashfolk",
+     "Ashfolk",
+     6
+    ],
+    [
+     "give",
+     "firewood, timber",
+     "Ashfolk",
+     "Ashfolk",
+     3
+    ],
+    [
+     "take",
+     "flour, bread",
+     "Reedfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "give",
+     "meat, hides, weapons",
+     "Reedfolk",
+     "Reedfolk",
+     1
+    ]
+   ],
+   "chains": [
+    [
+     "Reedfolk",
+     "smoking, drying fish",
+     66
+    ],
+    [
+     "Ashfolk",
+     "traps, nets, lines",
+     16
+    ],
+    [
+     "Ashfolk",
+     "smoking, drying fish",
+     73
+    ],
+    [
+     "Ashfolk",
+     "smelting copper",
+     7
+    ],
+    [
+     "Ashfolk",
+     "milling",
+     7
+    ],
+    [
+     "Reedfolk",
+     "traps, nets, lines",
+     21
+    ],
+    [
+     "Ashfolk",
+     "copper tools",
+     3
+    ],
+    [
+     "Reedfolk",
+     "smoking, drying meat",
+     5
+    ],
+    [
+     "Reedfolk",
+     "baking",
+     15
+    ],
+    [
+     "Ashfolk",
+     "smoking, drying meat",
+     23
+    ],
+    [
+     "Reedfolk",
+     "milling",
+     3
+    ],
+    [
+     "Reedfolk",
+     "charcoal",
+     4
+    ]
+   ]
+  },
+  "run 7": {
+   "food": {
+    "Ashfolk": {
+     "by_source": {
+      "gathering": 167,
+      "milk": 103,
+      "hunting": 2,
+      "fishing": 34,
+      "eggs (eaten)": 43,
+      "fields": 136,
+      "from another household": 73,
+      "slaughter": 115
+     },
+     "taken_in": 674,
+     "person_nights": 659,
+     "eaten": 707,
+     "hungry_nights": 74.0
+    },
+    "Reedfolk": {
+     "by_source": {
+      "gathering": 17,
+      "fishing": 231,
+      "hunting": 3,
+      "eggs (eaten)": 26,
+      "fields": 6
+     },
+     "taken_in": 283,
+     "person_nights": 276,
+     "eaten": 310,
+     "hungry_nights": 47.0
+    }
+   },
+   "partners": [
+    {
+     "day": 30,
+     "a": "Eva",
+     "a_people": "Ashfolk",
+     "b": "Warin",
+     "b_people": "Ashfolk",
+     "a_household": "Smith",
+     "b_household": "Hayward",
+     "event": "partners"
+    }
+   ],
+   "births": [
+    {
+     "day": 4,
+     "child": "Eva",
+     "mother": "Edith",
+     "mother_people": "Ashfolk",
+     "mother_household": "Hayward",
+     "father": "Ralph",
+     "father_people": "Ashfolk",
+     "father_household": "Smith"
+    },
+    {
+     "day": 4,
+     "child": "Warin",
+     "mother": "Sabina",
+     "mother_people": "Ashfolk",
+     "mother_household": "Hayward",
+     "father": "Thomas",
+     "father_people": "Ashfolk",
+     "father_household": "Hayward"
+    },
+    {
+     "day": 6,
+     "child": "Alys",
+     "mother": "Avice",
+     "mother_people": "Reedfolk",
+     "mother_household": "Forester",
+     "father": "Gilbert",
+     "father_people": "Reedfolk",
+     "father_household": "Forester"
+    },
+    {
+     "day": 10,
+     "child": "Elena",
+     "mother": "Emma",
+     "mother_people": "Ashfolk",
+     "mother_household": "Miller",
+     "father": "Geoffrey",
+     "father_people": "Ashfolk",
+     "father_household": "Miller"
+    },
+    {
+     "day": 15,
+     "child": "Odo",
+     "mother": "Edith",
+     "mother_people": "Ashfolk",
+     "mother_household": "Hayward",
+     "father": "Ralph",
+     "father_people": "Ashfolk",
+     "father_household": "Smith"
+    },
+    {
+     "day": 15,
+     "child": "Richolda",
+     "mother": "Sabina",
+     "mother_people": "Ashfolk",
+     "mother_household": "Hayward",
+     "father": "Thomas",
+     "father_people": "Ashfolk",
+     "father_household": "Hayward"
+    },
+    {
+     "day": 18,
+     "child": "Orabel",
+     "mother": "Emma",
+     "mother_people": "Ashfolk",
+     "mother_household": "Miller",
+     "father": "Geoffrey",
+     "father_people": "Ashfolk",
+     "father_household": "Miller"
+    },
+    {
+     "day": 21,
+     "child": "Wymond",
+     "mother": "Joan",
+     "mother_people": "Ashfolk",
+     "mother_household": "Miller",
+     "father": "Geoffrey",
+     "father_people": "Ashfolk",
+     "father_household": "Miller"
+    },
+    {
+     "day": 25,
+     "child": "Aldric",
+     "mother": "Emma",
+     "mother_people": "Ashfolk",
+     "mother_household": "Miller",
+     "father": "Geoffrey",
+     "father_people": "Ashfolk",
+     "father_household": "Miller"
+    },
+    {
+     "day": 28,
+     "child": "Daniel",
+     "mother": "Joan",
+     "mother_people": "Ashfolk",
+     "mother_household": "Miller",
+     "father": "Geoffrey",
+     "father_people": "Ashfolk",
+     "father_household": "Miller"
+    },
+    {
+     "day": 33,
+     "child": "Godiva",
+     "mother": "Edith",
+     "mother_people": "Ashfolk",
+     "mother_household": "Hayward",
+     "father": "Ralph",
+     "father_people": "Ashfolk",
+     "father_household": "Smith"
+    }
+   ],
+   "cross": [
+    [
+     "take",
+     "grain, beans",
+     "Ashfolk",
+     "Reedfolk",
+     6
+    ],
+    [
+     "trade",
+     "milk, cheese",
+     "Reedfolk",
+     "Ashfolk",
+     3
+    ],
+    [
+     "take",
+     "other",
+     "Ashfolk",
+     "Reedfolk",
+     2
+    ],
+    [
+     "trade",
+     "copper",
+     "Ashfolk",
+     "Reedfolk",
+     4
+    ],
+    [
+     "host",
+     "shelter",
+     "Reedfolk",
+     "Ashfolk",
+     8
+    ],
+    [
+     "grant",
+     "shelter",
+     "Ashfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "give",
+     "withies, traps, nets, lines",
+     "Ashfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "give",
+     "firewood, timber",
+     "Ashfolk",
+     "Reedfolk",
+     1
+    ]
+   ],
+   "within": [
+    [
+     "give",
+     "withies, traps, nets, lines",
+     "Ashfolk",
+     "Ashfolk",
+     11
+    ],
+    [
+     "give",
+     "other",
+     "Ashfolk",
+     "Ashfolk",
+     29
+    ],
+    [
+     "give",
+     "copper",
+     "Ashfolk",
+     "Ashfolk",
+     6
+    ],
+    [
+     "give",
+     "milk, cheese",
+     "Ashfolk",
+     "Ashfolk",
+     20
+    ],
+    [
+     "grant",
+     "shelter",
+     "Ashfolk",
+     "Ashfolk",
+     3
+    ],
+    [
+     "give",
+     "fish",
+     "Reedfolk",
+     "Reedfolk",
+     7
+    ],
+    [
+     "give",
+     "meat, hides, weapons",
+     "Ashfolk",
+     "Ashfolk",
+     11
+    ],
+    [
+     "trade",
+     "milk, cheese",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "give",
+     "grain, beans",
+     "Ashfolk",
+     "Ashfolk",
+     9
+    ],
+    [
+     "give",
+     "flour, bread",
+     "Ashfolk",
+     "Ashfolk",
+     16
+    ],
+    [
+     "give",
+     "fish",
+     "Ashfolk",
+     "Ashfolk",
+     5
+    ],
+    [
+     "trade",
+     "copper",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "take",
+     "grain, beans",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "give",
+     "withies, traps, nets, lines",
+     "Reedfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "take",
+     "meat, hides, weapons",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "give",
+     "firewood, timber",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "give",
+     "grain, beans",
+     "Reedfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "host",
+     "shelter",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "take",
+     "copper",
+     "Ashfolk",
+     "Ashfolk",
+     2
+    ],
+    [
+     "give",
+     "other",
+     "Reedfolk",
+     "Reedfolk",
+     3
+    ]
+   ],
+   "chains": [
+    [
+     "Reedfolk",
+     "traps, nets, lines",
+     28
+    ],
+    [
+     "Reedfolk",
+     "smoking, drying fish",
+     68
+    ],
+    [
+     "Ashfolk",
+     "smelting copper",
+     8
+    ],
+    [
+     "Ashfolk",
+     "copper tools",
+     5
+    ],
+    [
+     "Ashfolk",
+     "milling",
+     1
+    ],
+    [
+     "Ashfolk",
+     "smoking, drying meat",
+     19
+    ],
+    [
+     "Ashfolk",
+     "traps, nets, lines",
+     11
+    ],
+    [
+     "Ashfolk",
+     "smoking, drying fish",
+     4
+    ],
+    [
+     "Reedfolk",
+     "smoking, drying meat",
+     1
+    ],
+    [
+     "Reedfolk",
+     "charcoal",
+     2
+    ]
+   ]
+  },
+  "run 8": {
+   "food": {
+    "Ashfolk": {
+     "by_source": {
+      "gathering": 58,
+      "milk": 86,
+      "fishing": 12,
+      "hunting": 2,
+      "eggs (eaten)": 32,
+      "fields": 44
+     },
+     "taken_in": 233,
+     "person_nights": 332,
+     "eaten": 336,
+     "hungry_nights": 75.0
+    },
+    "Reedfolk": {
+     "by_source": {
+      "gathering": 67,
+      "fishing": 407,
+      "hunting": 14,
+      "eggs (eaten)": 29,
+      "fields": 165,
+      "milk": 12,
+      "slaughter": 126,
+      "from another household": 12
+     },
+     "taken_in": 832,
+     "person_nights": 608,
+     "eaten": 667,
+     "hungry_nights": 60.0
+    }
+   },
+   "partners": [
+    {
+     "day": 33,
+     "a": "Avice",
+     "a_people": "Reedfolk",
+     "b": "Godwin",
+     "b_people": "Reedfolk",
+     "a_household": "Forester",
+     "b_household": "Fisher",
+     "event": "partners"
+    },
+    {
+     "day": 33,
+     "a": "Avice",
+     "a_people": "Reedfolk",
+     "b": "Godwin",
+     "b_people": "Reedfolk",
+     "a_household": "Forester",
+     "b_household": "Fisher",
+     "event": "partners"
+    }
+   ],
+   "births": [
+    {
+     "day": 4,
+     "child": "Eva",
+     "mother": "Edith",
+     "mother_people": "Ashfolk",
+     "mother_household": "Smith",
+     "father": "Ralph",
+     "father_people": "Ashfolk",
+     "father_household": "Smith"
+    },
+    {
+     "day": 4,
+     "child": "Godwin",
+     "mother": "Isolda",
+     "mother_people": "Reedfolk",
+     "mother_household": "Fisher",
+     "father": "Nicholas",
+     "father_people": "Reedfolk",
+     "father_household": "Fisher"
+    },
+    {
+     "day": 6,
+     "child": "Wymarc",
+     "mother": "Margery",
+     "mother_people": "Reedfolk",
+     "mother_household": "Farmer",
+     "father": "Henry",
+     "father_people": "Reedfolk",
+     "father_household": "Farmer"
+    },
+    {
+     "day": 7,
+     "child": "Felice",
+     "mother": "Avice",
+     "mother_people": "Reedfolk",
+     "mother_household": "Forester",
+     "father": "Gilbert",
+     "father_people": "Reedfolk",
+     "father_household": "Forester"
+    },
+    {
+     "day": 12,
+     "child": "Ivy",
+     "mother": "Sabina",
+     "mother_people": "Ashfolk",
+     "mother_household": "Hayward",
+     "father": "Thomas",
+     "father_people": "Ashfolk",
+     "father_household": "Hayward"
+    },
+    {
+     "day": 16,
+     "child": "Absolon",
+     "mother": "Emma",
+     "mother_people": "Ashfolk",
+     "mother_household": "Miller",
+     "father": "Geoffrey",
+     "father_people": "Ashfolk",
+     "father_household": "Miller"
+    },
+    {
+     "day": 16,
+     "child": "Otes",
+     "mother": "Margery",
+     "mother_people": "Reedfolk",
+     "mother_household": "Farmer",
+     "father": "Henry",
+     "father_people": "Reedfolk",
+     "father_household": "Farmer"
+    },
+    {
+     "day": 20,
+     "child": "Payn",
+     "mother": "Sabina",
+     "mother_people": "Ashfolk",
+     "mother_household": "Hayward",
+     "father": "Thomas",
+     "father_people": "Ashfolk",
+     "father_household": "Hayward"
+    },
+    {
+     "day": 23,
+     "child": "William",
+     "mother": "Margery",
+     "mother_people": "Reedfolk",
+     "mother_household": "Farmer",
+     "father": "Henry",
+     "father_people": "Reedfolk",
+     "father_household": "Farmer"
+    },
+    {
+     "day": 28,
+     "child": "Richard",
+     "mother": "Isolda",
+     "mother_people": "Reedfolk",
+     "mother_household": "Fisher",
+     "father": "Nicholas",
+     "father_people": "Reedfolk",
+     "father_household": "Fisher"
+    },
+    {
+     "day": 32,
+     "child": "Denise",
+     "mother": "Margery",
+     "mother_people": "Reedfolk",
+     "mother_household": "Farmer",
+     "father": "Henry",
+     "father_people": "Reedfolk",
+     "father_household": "Farmer"
+    }
+   ],
+   "cross": [
+    [
+     "trade",
+     "copper",
+     "Ashfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "give",
+     "grain, beans",
+     "Reedfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "trade",
+     "meat, hides, weapons",
+     "Reedfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "trade",
+     "fish",
+     "Reedfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "theft",
+     "firewood, timber",
+     "Reedfolk",
+     "Ashfolk",
+     1
+    ]
+   ],
+   "within": [
+    [
+     "host",
+     "shelter",
+     "Ashfolk",
+     "Ashfolk",
+     5
+    ],
+    [
+     "give",
+     "other",
+     "Reedfolk",
+     "Reedfolk",
+     8
+    ],
+    [
+     "give",
+     "fish",
+     "Reedfolk",
+     "Reedfolk",
+     4
+    ],
+    [
+     "give",
+     "oxen, plough",
+     "Reedfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "give",
+     "milk, cheese",
+     "Ashfolk",
+     "Ashfolk",
+     23
+    ],
+    [
+     "take",
+     "withies, traps, nets, lines",
+     "Reedfolk",
+     "Reedfolk",
+     7
+    ],
+    [
+     "give",
+     "withies, traps, nets, lines",
+     "Reedfolk",
+     "Reedfolk",
+     2
+    ],
+    [
+     "give",
+     "firewood, timber",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "give",
+     "copper",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "take",
+     "meat, hides, weapons",
+     "Reedfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "give",
+     "meat, hides, weapons",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "give",
+     "fish",
+     "Ashfolk",
+     "Ashfolk",
+     2
+    ],
+    [
+     "host",
+     "shelter",
+     "Reedfolk",
+     "Reedfolk",
+     3
+    ],
+    [
+     "give",
+     "meat, hides, weapons",
+     "Reedfolk",
+     "Reedfolk",
+     6
+    ],
+    [
+     "grant",
+     "shelter",
+     "Reedfolk",
+     "Reedfolk",
+     5
+    ],
+    [
+     "give",
+     "grain, beans",
+     "Reedfolk",
+     "Reedfolk",
+     1
+    ],
+    [
+     "take",
+     "firewood, timber",
+     "Reedfolk",
+     "Reedfolk",
+     2
+    ],
+    [
+     "take",
+     "grain, beans",
+     "Ashfolk",
+     "Ashfolk",
+     1
+    ],
+    [
+     "take",
+     "other",
+     "Reedfolk",
+     "Reedfolk",
+     1
+    ]
+   ],
+   "chains": [
+    [
+     "Ashfolk",
+     "smoking, drying fish",
+     8
+    ],
+    [
+     "Reedfolk",
+     "charcoal",
+     14
+    ],
+    [
+     "Ashfolk",
+     "copper tools",
+     1
+    ],
+    [
+     "Ashfolk",
+     "smelting copper",
+     4
+    ],
+    [
+     "Reedfolk",
+     "traps, nets, lines",
+     18
+    ],
+    [
+     "Reedfolk",
+     "smoking, drying fish",
+     60
+    ],
+    [
+     "Reedfolk",
+     "smoking, drying meat",
+     19
+    ],
+    [
+     "Ashfolk",
+     "traps, nets, lines",
+     1
+    ]
+   ]
+  }
+ }
+}
