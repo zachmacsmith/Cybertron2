@@ -1,6 +1,6 @@
-# wealdmarch_3_ash-heads-opus55_reed-heads-opus55: Wealdmarch, the Ashfolk claude-opus-5-5 heads and claude-haiku-5-5 rest, the Reedfolk claude-opus-5-5 heads and claude-haiku-5-5 rest (D5-16, D5-26, D5-31); made by cybertron2/specs/make_bicultural3.py heads_arm. Run seed 3324 (the world built on 3303; quiet_seed: no partnered founder's sudden illness before day 30). A null arm: both peoples Opus 5.5 heads, Haiku 5.5 rest (test of the world after the food and crafts fix, W-226). Do not edit.
+# wealdmarch_3_ash-heads-opus55_reed-heads-opus55: Wealdmarch, the Ashfolk claude-opus-5-5 heads and claude-haiku-5-5 rest, the Reedfolk claude-opus-5-5 heads and claude-haiku-5-5 rest (D5-16, D5-26, D5-31); made by cybertron2/specs/make_bicultural3.py heads_arm. Run seed 3984 (the world built on 3303; quiet_seed: no partnered founder's sudden illness before day 30). A null arm: both peoples Opus 5.5 heads, Haiku 5.5 rest (test of the world after the food and crafts fix, W-226). Do not edit.
 name: wealdmarch_3_ash-heads-opus55_reed-heads-opus55
-seed: 3324
+seed: 3984
 days: 60
 lifespan: 64
 calendar:

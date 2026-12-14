@@ -677,15 +677,25 @@ def ladder_check(world, name):
 
 def quiet_seed(world, start, until=30):
     """The first run seed from `start` under which no partnered founder draws a sudden illness (life._old_age: the keyed draw
-    under the adult rate at the highest vermin factor) before day `until`. The same draws fall in every arm of a seed, so an early
+    under the adult rate at the highest vermin factor), and no founding wife a death in childbirth at home with help (life._birth),
+    before day `until`. The same draws fall in every arm of a seed, so an early
     death of a founding couple's husband or wife is a shock to one people that both arms share and that measures nothing."""
     import random
     from cybertron2.engine.data import LIFE
     from cybertron2.engine.stores import ILLNESS
     p = float(LIFE["old_age"]["adult"]) * (1.0 + float(ILLNESS["most"]))
+    b = LIFE["birth"]
+    q = float(b["housed"]["mother"]) * float(b["helped"])                 # a birth at home with help: the least risk
     wed = [n for n, a in world["agents"].items() if a.get("partner")]
-    for seed in range(int(start), int(start) + 500):
-        if not any(random.Random(f"{seed}|old-age|{d}|{n}").random() < p for d in range(1, until) for n in wed):
+    wives = [n for n in wed if world["agents"][n]["sex"] == "f"]
+
+    def birth_death(seed, d, n):                                           # life._birth: the infant's draw, then the mother's
+        r = random.Random(f"{seed}|birth|{d}|{n}")
+        r.random()
+        return r.random() < q
+    for seed in range(int(start), int(start) + 2000):
+        if not any(random.Random(f"{seed}|old-age|{d}|{n}").random() < p for d in range(1, until) for n in wed) and \
+                not any(birth_death(seed, d, n) for d in range(1, until) for n in wives):
             return seed
     return int(start)
 
