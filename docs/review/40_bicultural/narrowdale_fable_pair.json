@@ -1,44 +1,44 @@
 {
- "common_last_day": 69,
+ "common_last_day": 74,
  "runs": {
   "run 9": {
    "Ashfolk": {
     "setup": "Fable heads",
-    "pd0_69": 683,
-    "alive": 4,
-    "last_day": 96
+    "pd0_74": 701,
+    "alive": 3,
+    "last_day": 100
    },
    "Reedfolk": {
     "setup": "Opus heads",
-    "pd0_69": 673,
-    "alive": 4,
-    "last_day": 96
+    "pd0_74": 689,
+    "alive": 3,
+    "last_day": 100
    }
   },
   "run 10": {
    "Ashfolk": {
     "setup": "Opus heads",
-    "pd0_69": 796,
-    "alive": 8,
-    "last_day": 69
+    "pd0_74": 832,
+    "alive": 5,
+    "last_day": 74
    },
    "Reedfolk": {
     "setup": "Fable heads",
-    "pd0_69": 920,
-    "alive": 12,
-    "last_day": 69
+    "pd0_74": 972,
+    "alive": 9,
+    "last_day": 74
    }
   },
   "run 7": {
    "Ashfolk": {
     "setup": "Opus heads",
-    "pd0_69": 817,
+    "pd0_74": 817,
     "alive": null,
     "last_day": 60
    },
    "Reedfolk": {
     "setup": "Haiku",
-    "pd0_69": 294,
+    "pd0_74": 294,
     "alive": null,
     "last_day": 60
    }
@@ -46,13 +46,13 @@
   "run 8": {
    "Ashfolk": {
     "setup": "Haiku",
-    "pd0_69": 347,
+    "pd0_74": 347,
     "alive": null,
     "last_day": 60
    },
    "Reedfolk": {
     "setup": "Opus heads",
-    "pd0_69": 712,
+    "pd0_74": 712,
     "alive": null,
     "last_day": 60
    }
@@ -60,13 +60,13 @@
   "run 3": {
    "Ashfolk": {
     "setup": "All Haiku",
-    "pd0_69": 366,
+    "pd0_74": 366,
     "alive": null,
     "last_day": 45
    },
    "Reedfolk": {
     "setup": "All Haiku",
-    "pd0_69": 355,
+    "pd0_74": 355,
     "alive": null,
     "last_day": 45
    }
