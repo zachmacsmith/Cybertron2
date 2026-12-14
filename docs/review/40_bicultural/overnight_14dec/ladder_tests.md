@@ -197,3 +197,22 @@ It now stops at the last day.
 
 **Also seen:** Richard (Ashfolk, born day 14) slept out each night and ate raw grain from his family's store, about 8 grain a
 night where a cooked meal takes 1.5. That is the rule for raw grain (D2-160) working as written, and it is the household's play.
+
+## 14:15 UTC: Twinmere (fixed design, twinmere_3b, run seed 3115) at its end, day 40
+
+- **Alive:** 26, from 16 (Ashfolk 12, Reedfolk 14). Published at day 41.
+- **Conceptions:** 13. Births continued after the founding husbands turned elder: Lettice, a Reedfolk single aged 23 at the start,
+  conceived on day 30 and paired within her own people.
+- **Deaths:** 3.
+  - Lucy, an Ashfolk infant, on day 12.
+  - Joan, an Ashfolk youth, of sudden illness on day 18. The quiet seed covers only partnered founders.
+  - Idonea, a Reedfolk infant, on day 40.
+- **Meals missed:** 11 in all (Reedfolk 8, Ashfolk 3), against 38 in the old design's test, Twinmere 3.
+- **Tries for a child:** Reedfolk 55, Ashfolk 43.
+  - Some wives often declined: Sabina tried on days 0, 1 and 32 only, and Juliana on days 0, 1, 24 and 25.
+  - Their husbands asked many times in between. This is play; it is the standing-try question, Q-255.
+- **Reading:** the small world holds its people and grows without hunger shaping the result. The gap between the peoples comes
+  from how often each couple chose to try.
+
+The container restarted twice (about 13:09 and 14:09 UTC). Each time the stop scripts were restarted, and the runs resumed from
+their last saved day.
