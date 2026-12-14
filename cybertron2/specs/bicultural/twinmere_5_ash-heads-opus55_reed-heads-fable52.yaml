@@ -1812,8 +1812,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 147
-      beans: 13
+      grain: 189
+      beans: 25
       coin: 12
       handcart: 1
     lines:
@@ -1869,8 +1869,8 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      grain: 147
-      beans: 13
+      grain: 189
+      beans: 25
       coin: 12
       handcart: 1
   crane_house:
@@ -9041,11 +9041,11 @@ made_by_maker:
 - 'Eastmere: Eastmere_3 made field, the Haywards'' (3 plots)'
 - 'Westmere: a brine spring on Westmere_5, and the Fishers'' salt house on it'
 - a cart track on Westmere-Eastmere
+- 'Westmere: the market day painted on Fielding House'
 - 'the ladder''s holdings: the chokepoints to their holders; the farmers'' fields and the gardens with their seed; a herd and a bull each people; coin in every house; the tracks; the market day'
 - 'starting gear: snares, nets (D5-6)'
 - specialised crafts seeded (D5-8)
 - 'goals: each person''s people (D5-16); every household''s people known to all (D5-32, the world''s peoples); the valley''s places, households and trades known to all (D5-18)'
-- 'Westmere: the market day painted on Fielding House'
 skills:
   depth: full
   households:

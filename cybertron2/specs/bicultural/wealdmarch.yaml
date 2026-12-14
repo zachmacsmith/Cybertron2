@@ -3883,8 +3883,8 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      grain: 32
-      beans: 13
+      grain: 125
+      beans: 25
       coin: 12
   croft_house:
     name: Fisher House
@@ -3899,7 +3899,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      smoked fish: 64
+      smoked fish: 87
       grain: 32
       coin: 12
       flax seed: 6
@@ -3952,8 +3952,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 32
-      beans: 10
+      grain: 101
+      beans: 19
       coin: 12
   moor_forge:
     name: the Smithy
@@ -3980,7 +3980,7 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      dried meat: 48
+      dried meat: 50
       grain: 32
       coin: 12
   moor_byre:
@@ -4008,7 +4008,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      smoked fish: 64
+      smoked fish: 87
       grain: 32
       coin: 12
       flax seed: 6
@@ -4026,7 +4026,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      smoked fish: 64
+      smoked fish: 87
       grain: 32
       coin: 12
       copper hook: 4
@@ -4055,7 +4055,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      dried meat: 64
+      dried meat: 67
       grain: 48
       coin: 12
   fletcher_house:
@@ -4071,7 +4071,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      dried meat: 64
+      dried meat: 67
       grain: 32
       coin: 12
   reed_byre:
@@ -4099,8 +4099,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 176
-      beans: 16
+      grain: 228
+      beans: 31
       coin: 12
       handcart: 1
   bell_house:
@@ -4148,8 +4148,8 @@ buildings:
     stock:
       timber: 8
       firewood: 36
-      grain: 147
-      beans: 13
+      grain: 189
+      beans: 25
       coin: 12
       handcart: 1
   wright_house:
@@ -4165,8 +4165,8 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      grain: 99
-      beans: 13
+      grain: 141
+      beans: 25
       coin: 12
   lowe_byre:
     name: the Reeve Byre
@@ -4195,8 +4195,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 144
-      beans: 16
+      grain: 196
+      beans: 31
       coin: 12
       handcart: 1
   gale_house:
@@ -4244,8 +4244,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 163
-      beans: 13
+      grain: 205
+      beans: 25
       coin: 12
       handcart: 1
   ash_house:
@@ -4261,8 +4261,8 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      grain: 99
-      beans: 13
+      grain: 141
+      beans: 25
       coin: 12
   hale_byre:
     name: the Tiller Byre
@@ -13062,10 +13062,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -13291,10 +13291,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -13516,10 +13516,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -13732,10 +13732,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -13914,10 +13914,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -14096,10 +14096,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -14340,10 +14340,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -14587,10 +14587,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -14769,10 +14769,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -16669,10 +16669,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -16898,10 +16898,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -17123,10 +17123,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -17339,10 +17339,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -17521,10 +17521,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -17703,10 +17703,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -17947,10 +17947,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -18194,10 +18194,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -18376,10 +18376,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -20299,10 +20299,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Martin: of the Angler household
       Cristina: of the Angler household
       Elena: of the Angler household
@@ -20559,10 +20559,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Martin: of the Angler household
       Cristina: of the Angler household
       Elena: of the Angler household
@@ -20824,10 +20824,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Martin: of the Angler household
       Cristina: of the Angler household
       Elena: of the Angler household
@@ -21024,10 +21024,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Martin: of the Angler household
       Cristina: of the Angler household
       Elena: of the Angler household
@@ -21189,10 +21189,10 @@ agents:
       Benet: your brother
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Martin: of the Angler household
       Cristina: of the Angler household
       Elena: of the Angler household
@@ -21482,10 +21482,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Martin: of the Angler household
       Cristina: of the Angler household
       Elena: of the Angler household
@@ -21767,10 +21767,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Martin: of the Angler household
       Cristina: of the Angler household
       Elena: of the Angler household
@@ -22006,10 +22006,10 @@ agents:
       Piers: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Martin: of the Angler household
       Cristina: of the Angler household
       Elena: of the Angler household
@@ -22164,10 +22164,10 @@ agents:
       Piers: of the Fisher household
       Benet: of the Fisher household
       Edith: your wife
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Baldwin: of the Hunter household
       Eda: of the Hunter household
       Odo: of the Hunter household
@@ -22281,8 +22281,8 @@ agents:
     model: claude-opus-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
-        Reedfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
+        of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: Our forge at the Smithy has an anvil and bellows on its hearth; it burns charcoal by the sack, and holds 6 sacks now.
@@ -22404,10 +22404,10 @@ agents:
       Piers: of the Fisher household
       Benet: of the Fisher household
       Ralph: your husband
-      Hamo: your brother
+      Cecily: your sister
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Baldwin: of the Hunter household
       Eda: of the Hunter household
       Odo: of the Hunter household
@@ -22521,8 +22521,8 @@ agents:
     model: claude-haiku-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
-        Reedfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
+        of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: We hold the Smithy, where Ralph works copper. It burns charcoal.
@@ -22609,11 +22609,11 @@ agents:
       source: family lore
     - text: The Foresters work the wood; they have charcoal, timber and firewood.
       source: family lore
-  Hamo:
+  Cecily:
     household: Smith
-    born: -21
+    born: -22
     stage: youth
-    sex: m
+    sex: f
     relations:
       Walter: of the Fielding household
       Agnes: of the Fielding household
@@ -22645,7 +22645,7 @@ agents:
       Edith: your sister
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Baldwin: of the Hunter household
       Eda: of the Hunter household
       Odo: of the Hunter household
@@ -22660,10 +22660,10 @@ agents:
         skill: 1.2
       charcoal:
         level: rough
-        skill: 0.763
+        skill: 0.712
       firewood:
         level: known
-        skill: 0.83
+        skill: 0.895
       mine:
         level: rough
         skill: 0.6
@@ -22722,8 +22722,8 @@ agents:
     model: claude-haiku-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
-        Reedfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
+        of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: We hold the Smithy, where Ralph works copper. It burns charcoal.
@@ -22824,9 +22824,9 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Avice: your wife
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Baldwin: of the Hunter household
       Eda: of the Hunter household
       Odo: of the Hunter household
@@ -22945,8 +22945,8 @@ agents:
     model: claude-haiku-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
-        of Ashfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
+        Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: Highcairn Field lies empty, its soil good.
@@ -23074,9 +23074,9 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: your husband
-      Cecily: your sister
+      Hamo: your brother
       Baldwin: of the Hunter household
       Eda: of the Hunter household
       Odo: of the Hunter household
@@ -23200,8 +23200,8 @@ agents:
     model: claude-sonnet-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
-        of Ashfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
+        Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: We hold the Forester Smokehouse on Highcairn Common, which Gilbert keeps, and Highcairn Field, which Gilbert sees to. It holds about
@@ -23293,11 +23293,11 @@ agents:
       source: family lore
     - text: The Smiths work copper at their forge; they make tools and hooks, and want charcoal.
       source: family lore
-  Cecily:
+  Hamo:
     household: Forester
-    born: -22
+    born: -21
     stage: youth
-    sex: f
+    sex: m
     relations:
       Walter: of the Fielding household
       Agnes: of the Fielding household
@@ -23327,7 +23327,7 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: your sister
       Baldwin: of the Hunter household
@@ -23344,13 +23344,13 @@ agents:
         skill: 1.2
       fell:
         level: known
-        skill: 0.879
+        skill: 0.858
       cut:
         level: known
-        skill: 0.804
+        skill: 0.847
       firewood:
         level: known
-        skill: 0.895
+        skill: 0.83
       charcoal:
         level: rough
         skill: 0.6
@@ -23418,8 +23418,8 @@ agents:
     model: claude-haiku-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
-        of Ashfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
+        Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: We hold the Forester Smokehouse on Highcairn Common, which Gilbert keeps, and Highcairn Field, which Gilbert sees to. It holds about
@@ -23652,8 +23652,8 @@ agents:
     model: claude-sonnet-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
-        Reedfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
+        of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: 'Ashby and Ashford, west of the river: at Ashby the Fieldings farm with an ox team and the Haywards keep cattle and make cheese; at
@@ -23886,8 +23886,8 @@ agents:
     model: claude-haiku-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
-        Reedfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
+        of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: 'Ashby and Ashford, west of the river: at Ashby the Fieldings farm with an ox team and the Haywards keep cattle and make cheese; at
@@ -24122,8 +24122,8 @@ agents:
     model: claude-haiku-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
-        Reedfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
+        of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: 'Ashby and Ashford, west of the river: at Ashby the Fieldings farm with an ox team and the Haywards keep cattle and make cheese; at
@@ -24301,8 +24301,8 @@ agents:
     model: claude-haiku-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
-        Reedfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
+        of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: 'Ashby and Ashford, west of the river: at Ashby the Fieldings farm with an ox team and the Haywards keep cattle and make cheese; at
@@ -24533,8 +24533,8 @@ agents:
     model: claude-opus-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
-        of Ashfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
+        Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: East Field lies empty, its soil good.
@@ -24789,8 +24789,8 @@ agents:
     model: claude-sonnet-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
-        of Ashfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
+        Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: We hold the Salt House on Saltmouth Common, where Bartholomew boils salt, and East Field, which Bartholomew sees to. The pan wants
@@ -25002,8 +25002,8 @@ agents:
     model: claude-haiku-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
-        of Ashfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
+        Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: We hold the Salt House on Saltmouth Common, where Bartholomew boils salt, and East Field, which Bartholomew sees to. The pan wants
@@ -25182,8 +25182,8 @@ agents:
     model: claude-haiku-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
-        of Ashfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
+        Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: We hold the Salt House on Saltmouth Common, where Bartholomew boils salt, and East Field, which Bartholomew sees to. The pan wants
@@ -25257,10 +25257,10 @@ agents:
     relations:
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Eda: your wife
       Odo: your brother
       Ida: of the Hunter household
@@ -25496,10 +25496,10 @@ agents:
     relations:
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Baldwin: your husband
       Odo: of the Hunter household
       Ida: your sister
@@ -25729,10 +25729,10 @@ agents:
     relations:
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Baldwin: your brother
       Eda: of the Hunter household
       Ida: of the Hunter household
@@ -25896,10 +25896,10 @@ agents:
     relations:
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Baldwin: of the Hunter household
       Eda: your sister
       Odo: of the Hunter household
@@ -26057,10 +26057,10 @@ agents:
     relations:
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Baldwin: of the Hunter household
       Eda: of the Hunter household
       Odo: of the Hunter household
@@ -26296,10 +26296,10 @@ agents:
     relations:
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Baldwin: of the Hunter household
       Eda: of the Hunter household
       Odo: of the Hunter household
@@ -26529,10 +26529,10 @@ agents:
     relations:
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Baldwin: of the Hunter household
       Eda: of the Hunter household
       Odo: of the Hunter household
@@ -26696,10 +26696,10 @@ agents:
     relations:
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
       Baldwin: of the Hunter household
       Eda: of the Hunter household
       Odo: of the Hunter household
@@ -27334,9 +27334,9 @@ tree:
   origin: null
   children: []
   left: null
-- name: Hamo
-  sex: m
-  born: -21
+- name: Cecily
+  sex: f
+  born: -22
   died: null
   cause: null
   parents: []
@@ -27367,9 +27367,9 @@ tree:
   origin: null
   children: []
   left: null
-- name: Cecily
-  sex: f
-  born: -22
+- name: Hamo
+  sex: m
+  born: -21
   died: null
   cause: null
   parents: []
@@ -27782,20 +27782,20 @@ skills:
     gates: true
 peoples:
   Ashfolk:
-  - Angler
   - Fielding
+  - Forester
   - Hayward
   - Hunter
   - Mason
   - Miller
   - Reeve
-  - Smith
+  - Salter
   Reedfolk:
+  - Angler
   - Archer
   - Carpenter
   - Cowherd
   - Croft
   - Fisher
-  - Forester
-  - Salter
+  - Smith
   - Tiller

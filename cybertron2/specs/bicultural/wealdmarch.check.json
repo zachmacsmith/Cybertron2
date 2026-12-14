@@ -765,7 +765,7 @@
     "bands": {
      "Gilbert": "expert",
      "Avice": "capable",
-     "Cecily": "broad"
+     "Hamo": "broad"
     },
     "apprentices": {},
     "keepers": {
@@ -976,7 +976,7 @@
     "bands": {
      "Ralph": "expert",
      "Edith": "broad",
-     "Hamo": "broad"
+     "Cecily": "broad"
     },
     "apprentices": {},
     "keepers": {
@@ -1340,7 +1340,7 @@
     ],
     "steps": [],
     "seeded": 7,
-    "words": 242,
+    "words": 221,
     "over": false,
     "long": [],
     "ids": [
@@ -1349,7 +1349,7 @@
      "BS3",
      "BS5",
      "BS8",
-     "WO1",
+     "SM1",
      "HL"
     ]
    },
@@ -1739,7 +1739,7 @@
     ],
     "steps": [],
     "seeded": 7,
-    "words": 221,
+    "words": 242,
     "over": false,
     "long": [],
     "ids": [
@@ -1748,7 +1748,7 @@
      "BS3",
      "BS5",
      "BS8",
-     "SM1",
+     "WO1",
      "HL"
     ]
    },

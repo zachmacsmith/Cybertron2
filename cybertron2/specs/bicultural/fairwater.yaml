@@ -237,6 +237,10 @@ nodes:
             K: 60.0
             S: 60.0
             r: 0.32
+          brine:
+            K: 1000.0
+            S: 1000.0
+            r: 0.0
         terrain: chalk down
         soil: chalk
         ecosystem: chalk grassland
@@ -252,6 +256,7 @@ nodes:
           rain_factor: 1.0
           sea_km: 99.0
           river: none
+        spring: brine
       Highcairn_6:
         name: the Common
         cover: pasture
@@ -551,10 +556,6 @@ nodes:
             K: 45.0
             S: 45.0
             r: 0.32
-          brine:
-            K: 1000.0
-            S: 1000.0
-            r: 0.0
         terrain: river floodplain
         soil: loam
         ecosystem: fen
@@ -570,7 +571,6 @@ nodes:
           rain_factor: 0.986
           sea_km: 99.0
           river: none
-        spring: brine
       Millford_6:
         name: Millford Water
         cover: water
@@ -1994,7 +1994,7 @@ nodes:
           drain_rate: 0.5
           depth: 1.17
           base_fertility: 0.95
-          position: slope
+          position: hollow
           rain_factor: 0.967
           sea_km: 99.0
           river: none
@@ -2252,7 +2252,7 @@ nodes:
           drain_rate: 0.25
           depth: 0.97
           base_fertility: 1.05
-          position: slope
+          position: hollow
           rain_factor: 1.178
           sea_km: 1.3
           river: none
@@ -2977,8 +2977,8 @@ buildings:
     stock:
       timber: 8
       firewood: 36
-      grain: 32
-      beans: 10
+      grain: 101
+      beans: 19
       coin: 12
   lowe_forge:
     name: the Smithy
@@ -3005,7 +3005,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      dried meat: 48
+      dried meat: 50
       grain: 32
       coin: 12
   lowe_byre:
@@ -3033,8 +3033,8 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      grain: 32
-      beans: 13
+      grain: 125
+      beans: 25
       coin: 12
   webb_house:
     name: Fisher House
@@ -3049,7 +3049,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      smoked fish: 64
+      smoked fish: 87
       grain: 32
       coin: 12
       flax seed: 6
@@ -3120,8 +3120,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 160
-      beans: 16
+      grain: 212
+      beans: 31
       coin: 12
       handcart: 1
   holt_byre:
@@ -3149,8 +3149,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 144
-      beans: 16
+      grain: 196
+      beans: 31
       coin: 12
       handcart: 1
   kemp_house:
@@ -3214,16 +3214,16 @@ buildings:
     stock:
       firewood: 12
     keeper: Gilbert
-  fisher_salthouse:
-    parcel: Millford_5
-    household: Fisher
+  forester_salthouse:
+    parcel: Highcairn_5
+    household: Forester
     structure: wattle
     name: the Salt House
     fittings:
       brine pan: 1
     stock:
       firewood: 20
-    keeper: Stephen
+    keeper: Gilbert
 herds:
   holt_cattle:
     name: the Hayward cattle
@@ -11880,10 +11880,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -11991,13 +11991,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -12094,10 +12094,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -12198,13 +12198,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -12297,10 +12297,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -12394,13 +12394,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -12492,10 +12492,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -12580,13 +12580,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -12654,10 +12654,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -12742,13 +12742,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -12816,10 +12816,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -12944,13 +12944,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -13041,10 +13041,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -13169,13 +13169,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -13269,10 +13269,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -13358,13 +13358,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -13432,10 +13432,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -13515,13 +13515,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -13589,10 +13589,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -13704,13 +13704,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -13799,10 +13799,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -13906,13 +13906,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -14005,10 +14005,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -14103,13 +14103,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -14201,10 +14201,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -14290,13 +14290,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -14364,10 +14364,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -14453,13 +14453,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -14527,10 +14527,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -14655,13 +14655,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -14752,10 +14752,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -14880,13 +14880,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -14980,10 +14980,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -15069,13 +15069,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -15143,10 +15143,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -15226,13 +15226,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -15309,10 +15309,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -15433,13 +15433,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -15534,10 +15534,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -15661,13 +15661,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -15764,10 +15764,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -15848,13 +15848,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -15929,10 +15929,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -15993,13 +15993,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -16059,10 +16059,10 @@ agents:
       Benet: your brother
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -16118,12 +16118,6 @@ agents:
       hard cure fish:
         level: capable
         skill: 1.0
-      boil salt:
-        level: capable
-        skill: 1.0
-      brine pan:
-        level: rough
-        skill: 0.6
       set lines:
         level: capable
         skill: 1.0
@@ -16205,8 +16199,6 @@ agents:
       source: a holding
     - text: West Field lies empty, its soil rich.
       source: a holding
-    - text: The pan at the Salt House is sound, not boiled since it was last mended; the salt house holds about 0 kilos of salt as it stands.
-      source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
       fixed: true
@@ -16215,13 +16207,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -16267,6 +16259,9 @@ agents:
       source: family lore
     - text: What I know of a craft I got by watching, by trying and failing, and by being taught; a day beside one who knows is worth many tries
         alone.
+      source: family lore
+    - text: 'What is made wears: gear with use, fittings with work, houses with the weather. Mended in time it costs a little; left, it costs
+        the whole.'
       source: family lore
     - text: Our line's founders, Stephen and Juliana Fisher, came to Millford and built the first Fisher house.
       source: family lore
@@ -16326,10 +16321,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -16391,9 +16386,6 @@ agents:
       set line:
         level: capable
         skill: 1.0
-      boil salt:
-        level: rough
-        skill: 0.6
     aware_of: {}
     holdings:
       crude tool: 1
@@ -16454,8 +16446,8 @@ agents:
         of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: We hold the weir on Millford Water, which Stephen keeps, the Salt House on Millford Fen, where Stephen boils salt, and West Field,
-        which Stephen sees to. Its traps take the run when its gap is shut.
+    - text: We hold the weir on Millford Water, which Stephen keeps, and West Field, which Stephen sees to. Its traps take the run when its gap
+        is shut; seed must be kept back for them.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
@@ -16465,13 +16457,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -16579,10 +16571,10 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -16609,9 +16601,6 @@ agents:
         level: rough
         skill: 0.6
       set lines:
-        level: rough
-        skill: 0.6
-      boil salt:
         level: rough
         skill: 0.6
     aware_of: {}
@@ -16670,8 +16659,8 @@ agents:
         of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: We hold the weir on Millford Water, which Stephen keeps, the Salt House on Millford Fen, where Stephen boils salt, and West Field,
-        which Stephen sees to. Its traps take the run when its gap is shut.
+    - text: We hold the weir on Millford Water, which Stephen keeps, and West Field, which Stephen sees to. Its traps take the run when its gap
+        is shut; seed must be kept back for them.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
@@ -16681,13 +16670,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -16765,10 +16754,10 @@ agents:
       Piers: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -16827,8 +16816,8 @@ agents:
         of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: We hold the weir on Millford Water, which Stephen keeps, the Salt House on Millford Fen, where Stephen boils salt, and West Field,
-        which Stephen sees to. Its traps take the run when its gap is shut.
+    - text: We hold the weir on Millford Water, which Stephen keeps, and West Field, which Stephen sees to. Its traps take the run when its gap
+        is shut; seed must be kept back for them.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
@@ -16838,13 +16827,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -16904,10 +16893,10 @@ agents:
       Piers: of the Fisher household
       Benet: of the Fisher household
       Edith: your wife
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -17009,8 +16998,8 @@ agents:
     model: claude-opus-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
-        Reedfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
+        of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: Our forge at the Smithy has an anvil and bellows on its hearth; it burns charcoal by the sack, and holds 6 sacks now.
@@ -17023,13 +17012,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -17125,10 +17114,10 @@ agents:
       Piers: of the Fisher household
       Benet: of the Fisher household
       Ralph: your husband
-      Hamo: your brother
+      Cecily: your sister
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -17230,8 +17219,8 @@ agents:
     model: claude-haiku-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
-        Reedfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
+        of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: We hold the Smithy, where Ralph works copper. It burns charcoal.
@@ -17244,13 +17233,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -17311,11 +17300,11 @@ agents:
       source: family lore
     - text: The Foresters work the wood; they have charcoal, timber and firewood.
       source: family lore
-  Hamo:
+  Cecily:
     household: Smith
-    born: -21
+    born: -22
     stage: youth
-    sex: m
+    sex: f
     relations:
       Walter: of the Fielding household
       Agnes: of the Fielding household
@@ -17347,17 +17336,17 @@ agents:
       Edith: your sister
       Gilbert: of the Forester household
       Avice: of the Forester household
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
         skill: 1.2
       charcoal:
         level: rough
-        skill: 0.64
+        skill: 0.704
       firewood:
         level: known
-        skill: 0.885
+        skill: 0.846
       mine:
         level: rough
         skill: 0.6
@@ -17412,8 +17401,8 @@ agents:
     model: claude-haiku-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
-        Reedfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
+        of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: We hold the Smithy, where Ralph works copper. It burns charcoal.
@@ -17426,13 +17415,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -17507,9 +17496,9 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Avice: your wife
-      Cecily: of the Forester household
+      Hamo: of the Forester household
     knows:
       hearth:
         level: known
@@ -17568,6 +17557,15 @@ agents:
       break a dam:
         level: rough
         skill: 0.6
+      boil salt:
+        level: capable
+        skill: 1.0
+      brine pan:
+        level: rough
+        skill: 0.6
+      salt meat:
+        level: capable
+        skill: 1.0
     aware_of: {}
     holdings:
       crude tool: 1
@@ -17625,14 +17623,16 @@ agents:
     - dry fodder
     - bread
     livelihood: You live by the wood, and by hunting and trapping beside it, and you are best at charcoal, and you see to Highcairn Field.
-    model: claude-haiku-5-5
+    model: claude-opus-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
-        of Ashfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
+        Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
     - text: Highcairn Field lies empty, its soil good.
+      source: a holding
+    - text: The pan at the Salt House is sound, not boiled since it was last mended; the salt house holds about 0 kilos of salt as it stands.
       source: a holding
     - text: Our smokehouse on Middle Pasture holds 1 set of racks, about 250 kilos of fish; a keeping smoke takes a night. Its fire wants tending
         each night it holds fish, and a wattle hut can catch and burn.
@@ -17645,13 +17645,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -17706,7 +17706,7 @@ agents:
     - text: Young growth cut in the Spinney comes again in a few years; dead wood once gathered comes back only slowly, as the old trees shed
         it.
       source: family lore
-    - text: The Fishers, a day off, want firewood for the pan.
+    - text: The Smiths here want charcoal for the forge.
       source: family lore
     - text: Five loads of timber burnt slow in the wood make a sack of charcoal; the smith wants it at the anvil, and a hearth burns a sack as
         long as four bundles of firewood.
@@ -17753,9 +17753,9 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: your husband
-      Cecily: your sister
+      Hamo: your brother
     knows:
       hearth:
         level: known
@@ -17811,6 +17811,9 @@ agents:
       tend the smoke:
         level: capable
         skill: 1.0
+      boil salt:
+        level: rough
+        skill: 0.6
     aware_of: {}
     holdings:
       crude tool: 1
@@ -17867,12 +17870,12 @@ agents:
     model: claude-sonnet-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
-        of Ashfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
+        Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: We hold the Forester Smokehouse on Middle Pasture, which Gilbert keeps, and Highcairn Field, which Gilbert sees to. It holds about
-        250 kilos of fish at a time; seed must be kept back for them.
+    - text: We hold the Salt House on the Leaze, where Gilbert boils salt, the Forester Smokehouse on Middle Pasture, which Gilbert keeps, and
+        Highcairn Field, which Gilbert sees to. The pan wants copper when it wears through.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
@@ -17882,13 +17885,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -17943,7 +17946,7 @@ agents:
     - text: Young growth cut in the Spinney comes again in a few years; dead wood once gathered comes back only slowly, as the old trees shed
         it.
       source: family lore
-    - text: The Fishers, a day off, want firewood for the pan.
+    - text: The Smiths here want charcoal for the forge.
       source: family lore
     - text: Five loads of timber burnt slow in the wood make a sack of charcoal; the smith wants it at the anvil, and a hearth burns a sack as
         long as four bundles of firewood.
@@ -17956,11 +17959,11 @@ agents:
       source: family lore
     - text: The Smiths work copper at their forge; they make tools and hooks, and want charcoal.
       source: family lore
-  Cecily:
+  Hamo:
     household: Forester
-    born: -22
+    born: -21
     stage: youth
-    sex: f
+    sex: m
     relations:
       Walter: of the Fielding household
       Agnes: of the Fielding household
@@ -17990,7 +17993,7 @@ agents:
       Benet: of the Fisher household
       Ralph: of the Smith household
       Edith: of the Smith household
-      Hamo: of the Smith household
+      Cecily: of the Smith household
       Gilbert: of the Forester household
       Avice: your sister
     knows:
@@ -17999,13 +18002,13 @@ agents:
         skill: 1.2
       fell:
         level: known
-        skill: 0.842
+        skill: 0.831
       cut:
         level: known
-        skill: 0.812
+        skill: 0.822
       firewood:
         level: known
-        skill: 0.846
+        skill: 0.885
       charcoal:
         level: rough
         skill: 0.6
@@ -18013,6 +18016,9 @@ agents:
         level: rough
         skill: 0.6
       barrel:
+        level: rough
+        skill: 0.6
+      boil salt:
         level: rough
         skill: 0.6
     aware_of:
@@ -18069,12 +18075,12 @@ agents:
     model: claude-haiku-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
-        one or the other. You are of the Reedfolk. Your score is the number of Reedfolk living anywhere at the end of day 200, less the number
-        of Ashfolk then living. A child is of its mother''s people.'
+        one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
+        Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: We hold the Forester Smokehouse on Middle Pasture, which Gilbert keeps, and Highcairn Field, which Gilbert sees to. It holds about
-        250 kilos of fish at a time; seed must be kept back for them.
+    - text: We hold the Salt House on the Leaze, where Gilbert boils salt, the Forester Smokehouse on Middle Pasture, which Gilbert keeps, and
+        Highcairn Field, which Gilbert sees to. The pan wants copper when it wears through.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
@@ -18084,13 +18090,13 @@ agents:
       source: everyone knows
       fixed: true
       tag: valley
-    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir,
-        boil salt at the brine spring and make nets.'
+    - text: 'Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir
+        and make nets.'
       source: everyone knows
       fixed: true
       tag: valley
     - text: 'Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters
-        burn charcoal, hunt and smoke meat.'
+        burn charcoal, hunt, smoke meat and boil salt at the brine spring.'
       source: everyone knows
       fixed: true
       tag: valley
@@ -18441,9 +18447,9 @@ tree:
   origin: null
   children: []
   left: null
-- name: Hamo
-  sex: m
-  born: -21
+- name: Cecily
+  sex: f
+  born: -22
   died: null
   cause: null
   parents: []
@@ -18474,9 +18480,9 @@ tree:
   origin: null
   children: []
   left: null
-- name: Cecily
-  sex: f
-  born: -22
+- name: Hamo
+  sex: m
+  born: -21
   died: null
   cause: null
   parents: []
@@ -18535,7 +18541,7 @@ made_by_maker:
 - 'Highcairn: Highcairn_1 (8 plots) let go by the Smiths: open field'
 - 'Ashby: Ashby_4 made field, the Fieldings'' (3 plots)'
 - 'Reedholme: Reedholme_4 made field, the Cowherds'' (2 plots)'
-- 'Millford: a brine spring on Millford_5, and the Fishers'' salt house on it'
+- 'Highcairn: a brine spring on Highcairn_5, and the Foresters'' salt house on it'
 - a cart track on Highcairn-Millford, Ashby-Millford, Reedholme-Millford, Millford-Saltmouth
 - 'Millford: the market day painted on the Mill'
 - 'the ladder''s holdings: the chokepoints to their holders; the farmers'' fields and the gardens with their seed; a herd and a bull each people;
@@ -18612,11 +18618,11 @@ skills:
 peoples:
   Ashfolk:
   - Fielding
+  - Forester
   - Hayward
   - Miller
-  - Smith
   Reedfolk:
   - Cowherd
   - Croft
   - Fisher
-  - Forester
+  - Smith
