@@ -815,12 +815,12 @@ nodes:
           sea_km: 1.2
           river: none
       Saltmouth_5:
-        name: Saltmouth Heath
-        cover: heath
+        name: Saltmouth Marsh
+        cover: saltmarsh
         size: 3
         side: north
         height: 1
-        text: heather and gorse on thin sand
+        text: saltmarsh by the shore, its pools crusted white in summer
         adj:
         - Saltmouth_0
         - Saltmouth_1
@@ -834,9 +834,13 @@ nodes:
             K: 36.0
             S: 36.0
             r: 0.32
-        terrain: sandy ground
+          salt:
+            K: 1000.0
+            S: 1000.0
+            r: 0.0
+        terrain: saltmarsh
         soil: sand
-        ecosystem: lowland heath
+        ecosystem: saltmarsh
         land:
           elevation: 55.0
           exposure: 0.6
@@ -849,6 +853,7 @@ nodes:
           rain_factor: 0.982
           sea_km: 1.3
           river: none
+        holder: Angler
       Saltmouth_6:
         name: Saltmouth Water
         cover: water
@@ -2781,7 +2786,7 @@ nodes:
         size: 2
         side: centre
         height: 1
-        text: oak and ash over hazel, old and tall
+        text: oak and ash over hazel, old and tall, a brook running through it
         adj:
         - Fowlmere_0
         - Fowlmere_1
@@ -2812,7 +2817,7 @@ nodes:
           position: slope
           rain_factor: 0.989
           sea_km: 99.0
-          river: none
+          river: brook
       Fowlmere_3:
         name: Fowlmere Fen
         cover: fen
@@ -12985,6 +12990,10 @@ wild:
         areas: {}
         parcels:
         - Fowlmere_10
+  sites:
+  - kind: lodge
+    node: Fowlmere
+    parcel: Fowlmere_2
 claims:
 - thing:
   - parcel
@@ -27043,6 +27052,8 @@ made_by_maker:
 - 'Reedholme: Reedholme_3 made field, the Cowherds'' (3 plots)'
 - 'Reedwick: Reedwick_3 made field, the Carpenters'' (3 plots)'
 - 'Saltmouth: a brine spring on Saltmouth_3, and the Salters'' salt house on it'
+- 'Saltmouth: Saltmouth_5 made saltmarsh, the Anglers'' pans'
+- 'Fowlmere: a brook through Fowlmere_2, and a beaver lodge on it'
 - a cart track on Highcairn-Millford, Ashby-Millford, Ashford-Millford, Reedholme-Millford, Reedwick-Millford, Millford-Saltmouth
 - 'Millford: the market day painted on the Mill'
 - 'the ladder''s holdings: the chokepoints to their holders; the farmers'' fields and the gardens with their seed; a herd and a bull each people; coin in every house; the tracks; the market day'

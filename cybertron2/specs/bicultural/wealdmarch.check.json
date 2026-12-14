@@ -201,6 +201,7 @@
      "hunt the wild",
      "net",
      "pest work",
+     "salt pan",
      "set line",
      "shut",
      "sow",
@@ -477,7 +478,6 @@
     "pull flax",
     "reline oven",
     "repair",
-    "salt pan",
     "select seed",
     "shut the gate",
     "slaughter",
@@ -2851,7 +2851,7 @@
  "capacity": {
   "Millford": {
    "people": 8,
-   "standing": 10.2,
+   "standing": 12.5,
    "worked": 59.3,
    "best": 122.1
   },
@@ -2876,8 +2876,8 @@
   "Ashby": {
    "people": 9,
    "standing": 13.6,
-   "worked": 105.9,
-   "best": 225.6
+   "worked": 105.8,
+   "best": 225.5
   },
   "Ashford": {
    "people": 8,
@@ -2887,9 +2887,9 @@
   },
   "Reedholme": {
    "people": 9,
-   "standing": 16.3,
-   "worked": 92.5,
-   "best": 188.2
+   "standing": 17.8,
+   "worked": 92.3,
+   "best": 188.1
   },
   "Reedwick": {
    "people": 8,
@@ -2900,8 +2900,8 @@
   "(region)": {
    "people": 64,
    "standing": 81.8,
-   "worked": 585.5,
-   "best": 1254.6
+   "worked": 585.2,
+   "best": 1254.5
   }
  }
 }
