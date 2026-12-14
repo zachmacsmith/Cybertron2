@@ -1,11 +1,11 @@
 {
  "pins_eased": [
-  "Ashford: within 6.0 km"
+  "Millford: within 6.0 km",
+  "Ashford: within 6.0 km",
+  "Ashford: within 9.0 km"
  ],
  "refused": [],
- "design": [
-  "Ashford feeds 101.3 at good work and its mirror Reedwick 80.9: not within 15%"
- ],
+ "design": [],
  "gate": {
   "refuse": [],
   "warn": [
@@ -138,7 +138,6 @@
      "firewood",
      "fish by hand",
      "gather wild food",
-     "gather young",
      "gill net",
      "guard the field",
      "hay",
@@ -248,14 +247,15 @@
      "firewood",
      "fish by hand",
      "gather wild food",
-     "gather young",
      "guard the field",
      "hay",
      "hoe",
      "hunt the wild",
+     "manure",
      "milk",
      "net",
      "pest work",
+     "plough",
      "shut",
      "snare",
      "sow",
@@ -390,7 +390,6 @@
      "twist cord"
     ],
     "Oakholt": [
-     "angle",
      "break a dam",
      "clear",
      "clear for building",
@@ -399,18 +398,14 @@
      "den work",
      "fell",
      "firewood",
-     "fish by hand",
      "gather wild food",
      "gather young",
-     "gill net",
      "hay",
      "hunt the wild",
      "net",
      "pest work",
-     "set line",
      "snare",
      "stalk",
-     "trap in water",
      "twist cord"
     ],
     "Fowlmere": [
@@ -454,7 +449,7 @@
      "stalk",
      "twist cord"
     ],
-    "Flinthurst": [
+    "Ashton": [
      "clear",
      "clear for building",
      "den work",
@@ -561,21 +556,15 @@
     },
     "bands": {
      "Martin": "expert",
-     "Cristina": "capable",
+     "Cristina": "broad",
      "Elena": "broad",
      "Jocelin": "broad"
     },
     "apprentices": {
      "Elena": "weir_and_nets"
     },
-    "keepers": {
-     "field:Saltmouth_1": "Martin"
-    },
-    "holds": {
-     "fields": [
-      "field:Saltmouth_1"
-     ]
-    },
+    "keepers": {},
+    "holds": {},
     "second_hands": [
      "Cristina",
      "Martin"
@@ -598,11 +587,11 @@
     },
     "apprentices": {},
     "keepers": {
-     "field:Greenwood_3": "Godfrey"
+     "field:Greenwood_2": "Godfrey"
     },
     "holds": {
      "fields": [
-      "field:Greenwood_3"
+      "field:Greenwood_2"
      ]
     },
     "second_hands": [
@@ -626,11 +615,11 @@
     },
     "apprentices": {},
     "keepers": {
-     "field:Reedwick_2": "Ranulf"
+     "field:Reedwick_3": "Ranulf"
     },
     "holds": {
      "fields": [
-      "field:Reedwick_2"
+      "field:Reedwick_3"
      ]
     },
     "second_hands": [
@@ -655,14 +644,14 @@
     "apprentices": {},
     "keepers": {
      "field:Reedholme_3": "Nicholas",
-     "herd:pike_cattle": "Isolda"
+     "herd:gale_cattle": "Isolda"
     },
     "holds": {
      "fields": [
       "field:Reedholme_3"
      ],
      "herd": [
-      "herd:pike_cattle"
+      "herd:gale_cattle"
      ]
     },
     "second_hands": [
@@ -688,14 +677,14 @@
     "apprentices": {},
     "keepers": {
      "field:Reedholme_1": "Margery",
-     "oxen:cole_cattle": "Henry"
+     "oxen:webb_cattle": "Henry"
     },
     "holds": {
      "fields": [
       "field:Reedholme_1"
      ],
      "ox pair": [
-      "oxen:cole_cattle"
+      "oxen:webb_cattle"
      ]
     },
     "second_hands": []
@@ -717,13 +706,15 @@
     },
     "apprentices": {},
     "keepers": {
-     "field:Ashby_2": "Agnes",
-     "field:Ashby_4": "Agnes"
+     "field:Ashby_1": "Agnes",
+     "oxen:hunt_cattle": "Walter"
     },
     "holds": {
      "fields": [
-      "field:Ashby_2",
-      "field:Ashby_4"
+      "field:Ashby_1"
+     ],
+     "ox pair": [
+      "oxen:hunt_cattle"
      ]
     },
     "second_hands": []
@@ -747,14 +738,14 @@
     },
     "keepers": {
      "fisher_weir": "Stephen",
-     "field:Millford_4": "Stephen"
+     "field:Millford_1": "Stephen"
     },
     "holds": {
      "weir": [
       "fisher_weir"
      ],
      "fields": [
-      "field:Millford_4"
+      "field:Millford_1"
      ]
     },
     "second_hands": [
@@ -778,7 +769,7 @@
     },
     "apprentices": {},
     "keepers": {
-     "field:Highcairn_5": "Gilbert",
+     "field:Highcairn_1": "Gilbert",
      "forester_smokehouse": "Gilbert"
     },
     "holds": {
@@ -786,7 +777,7 @@
       "forester_smokehouse"
      ],
      "fields": [
-      "field:Highcairn_5"
+      "field:Highcairn_1"
      ]
     },
     "second_hands": [
@@ -810,15 +801,15 @@
     },
     "apprentices": {},
     "keepers": {
-     "field:Ashby_1": "Thomas",
-     "herd:ash_cattle": "Sabina"
+     "field:Ashby_3": "Thomas",
+     "herd:bell_cattle": "Sabina"
     },
     "holds": {
      "fields": [
-      "field:Ashby_1"
+      "field:Ashby_3"
      ],
      "herd": [
-      "herd:ash_cattle"
+      "herd:bell_cattle"
      ]
     },
     "second_hands": [
@@ -898,8 +889,7 @@
     },
     "apprentices": {},
     "keepers": {
-     "Millford_mill": "Geoffrey",
-     "field:Millford_1": "Emma"
+     "Millford_mill": "Emma"
     },
     "holds": {
      "mill": [
@@ -907,9 +897,6 @@
      ],
      "oven": [
       "Millford_mill"
-     ],
-     "fields": [
-      "field:Millford_1"
      ]
     },
     "second_hands": [
@@ -932,7 +919,7 @@
     },
     "apprentices": {},
     "keepers": {
-     "oxen:field_cattle": "Richard",
+     "oxen:lowe_cattle": "Richard",
      "field:Ashford_1": "Alys"
     },
     "holds": {
@@ -940,7 +927,7 @@
       "field:Ashford_1"
      ],
      "ox pair": [
-      "oxen:field_cattle"
+      "oxen:lowe_cattle"
      ]
     },
     "second_hands": []
@@ -962,7 +949,7 @@
     },
     "apprentices": {},
     "keepers": {
-     "field:Saltmouth_3": "Bartholomew",
+     "field:Saltmouth_1": "Bartholomew",
      "salter_salthouse": "Bartholomew"
     },
     "holds": {
@@ -970,7 +957,7 @@
       "salter_salthouse"
      ],
      "fields": [
-      "field:Saltmouth_3"
+      "field:Saltmouth_1"
      ]
     },
     "second_hands": [
@@ -993,15 +980,11 @@
     },
     "apprentices": {},
     "keepers": {
-     "mason_forge": "Ralph",
-     "field:Highcairn_1": "Edith"
+     "moor_forge": "Ralph"
     },
     "holds": {
      "forge": [
-      "mason_forge"
-     ],
-     "fields": [
-      "field:Highcairn_1"
+      "moor_forge"
      ]
     },
     "second_hands": [
@@ -1024,17 +1007,15 @@
     },
     "apprentices": {},
     "keepers": {
-     "oxen:ward_cattle": "Robert",
-     "field:Reedwick_1": "Amice",
-     "field:Reedwick_4": "Robert"
+     "oxen:hale_cattle": "Robert",
+     "field:Reedwick_1": "Amice"
     },
     "holds": {
      "fields": [
-      "field:Reedwick_1",
-      "field:Reedwick_4"
+      "field:Reedwick_1"
      ],
      "ox pair": [
-      "oxen:ward_cattle"
+      "oxen:hale_cattle"
      ]
     },
     "second_hands": []
@@ -1042,27 +1023,23 @@
   },
   "people": {},
   "skipped": [
-   "Angler: Cristina raised to capable to keep the fields (u11 \u00a72.3)",
-   "Angler: fields field:Saltmouth_1 kept by Martin, its only able hand",
    "Archer: Matilda raised to capable to keep the fields (u11 \u00a72.3)",
-   "Archer: fields field:Greenwood_3 kept by Godfrey, its only able hand",
+   "Archer: fields field:Greenwood_2 kept by Godfrey, its only able hand",
    "Cowherd: Isolda raised to capable to keep the herd (u11 \u00a72.3)",
    "Fisher: Juliana raised to capable to keep the fields (u11 \u00a72.3)",
-   "Fisher: fields field:Millford_4 kept by Stephen, its only able hand",
+   "Fisher: fields field:Millford_1 kept by Stephen, its only able hand",
    "Forester: Avice raised to capable to keep the fields (u11 \u00a72.3)",
-   "Forester: fields field:Highcairn_5 kept by Gilbert, its only able hand",
+   "Forester: fields field:Highcairn_1 kept by Gilbert, its only able hand",
    "Forester: smokehouse forester_smokehouse kept by Gilbert, its only able hand",
    "Hayward: Sabina raised to capable to keep the herd (u11 \u00a72.3)",
    "Hunter: Eda raised to capable to keep the fields (u11 \u00a72.3)",
    "Hunter: fields field:Greenwood_1 kept by Baldwin, its only able hand",
    "Miller: Emma raised to capable to keep the oven (u11 \u00a72.3)",
-   "Miller: oven Millford_mill kept by Geoffrey, its only able hand",
    "Reeve: Alys raised to capable to keep the fields (u11 \u00a72.3)",
    "Salter: Joanna raised to capable to keep the fields (u11 \u00a72.3)",
-   "Salter: fields field:Saltmouth_3 kept by Bartholomew, its only able hand",
+   "Salter: fields field:Saltmouth_1 kept by Bartholomew, its only able hand",
    "Salter: salt house salter_salthouse kept by Bartholomew, its only able hand",
-   "Tiller: Amice raised to capable to keep the fields (u11 \u00a72.3)",
-   "Tiller: fields field:Reedwick_4 kept by Robert, its only able hand"
+   "Tiller: Amice raised to capable to keep the fields (u11 \u00a72.3)"
   ],
   "refused": [],
   "capital": {},
@@ -1091,16 +1068,15 @@
    },
    "Agnes": {
     "wanted": 26,
-    "rendered": 24,
+    "rendered": 25,
     "skipped": [
-     "PE2",
-     "HL"
+     "PE2"
     ],
     "steps": [
      "other villages' households"
     ],
-    "seeded": 18,
-    "words": 518,
+    "seeded": 19,
+    "words": 540,
     "over": false,
     "long": [],
     "ids": [
@@ -1121,6 +1097,7 @@
      "FA8",
      "FA9",
      "FA10",
+     "HL",
      "NB-herder:Hayward"
     ]
    },
@@ -1132,7 +1109,7 @@
     ],
     "steps": [],
     "seeded": 7,
-    "words": 252,
+    "words": 256,
     "over": false,
     "long": [],
     "ids": [
@@ -1190,7 +1167,7 @@
      "other villages' households"
     ],
     "seeded": 19,
-    "words": 577,
+    "words": 572,
     "over": false,
     "long": [],
     "ids": [
@@ -1420,18 +1397,17 @@
     ]
    },
    "Cristina": {
-    "wanted": 26,
-    "rendered": 23,
+    "wanted": 23,
+    "rendered": 19,
     "skipped": [
      "PE2",
      "FI1",
-     "FI2"
+     "FI2",
+     "HL"
     ],
-    "steps": [
-     "other villages' households"
-    ],
-    "seeded": 17,
-    "words": 528,
+    "steps": [],
+    "seeded": 19,
+    "words": 473,
     "over": false,
     "long": [],
     "ids": [
@@ -1446,12 +1422,14 @@
      "BS9",
      "PE1",
      "FI3",
-     "FI4",
-     "FI5",
-     "FI9",
      "CO1",
-     "HL",
-     "NB-fisher:Salter"
+     "NV-builder:Carpenter",
+     "NV-fisher:Fisher",
+     "NV-builder:Mason",
+     "NV-miller:Miller",
+     "NV-farmer:Reeve",
+     "NB-fisher:Salter",
+     "NV-farmer:Tiller"
     ]
    },
    "Eda": {
@@ -1489,16 +1467,16 @@
     ]
    },
    "Edith": {
-    "wanted": 25,
-    "rendered": 24,
+    "wanted": 24,
+    "rendered": 23,
     "skipped": [
      "PE2"
     ],
     "steps": [
      "other villages' households"
     ],
-    "seeded": 16,
-    "words": 451,
+    "seeded": 15,
+    "words": 430,
     "over": false,
     "long": [],
     "ids": [
@@ -1513,7 +1491,6 @@
      "BS9",
      "PE1",
      "SM1",
-     "FA9",
      "FA1",
      "FA3",
      "HL",
@@ -1522,15 +1499,16 @@
    },
    "Elena": {
     "wanted": 10,
-    "rendered": 7,
+    "rendered": 6,
     "skipped": [
      "PE1",
      "FI1",
-     "FI2"
+     "FI2",
+     "HL"
     ],
     "steps": [],
-    "seeded": 7,
-    "words": 235,
+    "seeded": 6,
+    "words": 220,
     "over": false,
     "long": [],
     "ids": [
@@ -1539,8 +1517,7 @@
      "BS3",
      "BS5",
      "BS8",
-     "FI9",
-     "HL"
+     "FI9"
     ]
    },
    "Ellen": {
@@ -1565,17 +1542,17 @@
     ]
    },
    "Emma": {
-    "wanted": 31,
-    "rendered": 29,
+    "wanted": 30,
+    "rendered": 28,
     "skipped": [
      "PE2",
-     "MI3"
+     "HL"
     ],
     "steps": [
      "other villages' households"
     ],
-    "seeded": 17,
-    "words": 498,
+    "seeded": 16,
+    "words": 491,
     "over": false,
     "long": [],
     "ids": [
@@ -1591,10 +1568,9 @@
      "PE1",
      "MI1",
      "MI2",
-     "FA9",
+     "MI3",
      "FA1",
      "FA3",
-     "HL",
      "NB-fisher:Fisher"
     ]
    },
@@ -1622,15 +1598,17 @@
    },
    "Geoffrey": {
     "wanted": 30,
-    "rendered": 29,
+    "rendered": 27,
     "skipped": [
-     "PE2"
+     "PE2",
+     "MI3",
+     "MI4"
     ],
     "steps": [
      "other villages' households"
     ],
-    "seeded": 17,
-    "words": 542,
+    "seeded": 15,
+    "words": 480,
     "over": false,
     "long": [],
     "ids": [
@@ -1645,8 +1623,6 @@
      "BS9",
      "PE1",
      "MI1",
-     "MI3",
-     "MI4",
      "FA1",
      "FA3",
      "HL",
@@ -1698,7 +1674,7 @@
     ],
     "steps": [],
     "seeded": 19,
-    "words": 503,
+    "words": 506,
     "over": false,
     "long": [],
     "ids": [
@@ -1763,7 +1739,7 @@
     ],
     "steps": [],
     "seeded": 7,
-    "words": 235,
+    "words": 221,
     "over": false,
     "long": [],
     "ids": [
@@ -1871,7 +1847,7 @@
     ],
     "steps": [],
     "seeded": 20,
-    "words": 493,
+    "words": 507,
     "over": false,
     "long": [],
     "ids": [
@@ -1926,7 +1902,7 @@
     ],
     "steps": [],
     "seeded": 8,
-    "words": 260,
+    "words": 274,
     "over": false,
     "long": [],
     "ids": [
@@ -2005,7 +1981,7 @@
     ],
     "steps": [],
     "seeded": 8,
-    "words": 260,
+    "words": 274,
     "over": false,
     "long": [],
     "ids": [
@@ -2055,15 +2031,16 @@
    },
    "Jocelin": {
     "wanted": 9,
-    "rendered": 6,
+    "rendered": 5,
     "skipped": [
      "PE1",
      "FI1",
-     "FI2"
+     "FI2",
+     "HL"
     ],
     "steps": [],
-    "seeded": 6,
-    "words": 196,
+    "seeded": 5,
+    "words": 181,
     "over": false,
     "long": [],
     "ids": [
@@ -2071,8 +2048,7 @@
      "BS2",
      "BS3",
      "BS5",
-     "BS8",
-     "HL"
+     "BS8"
     ]
    },
    "John": {
@@ -2175,7 +2151,7 @@
     ],
     "steps": [],
     "seeded": 8,
-    "words": 279,
+    "words": 274,
     "over": false,
     "long": [],
     "ids": [
@@ -2269,8 +2245,8 @@
     ]
    },
    "Martin": {
-    "wanted": 28,
-    "rendered": 23,
+    "wanted": 27,
+    "rendered": 22,
     "skipped": [
      "PE2",
      "FI1",
@@ -2281,8 +2257,8 @@
     "steps": [
      "other villages' households"
     ],
-    "seeded": 17,
-    "words": 518,
+    "seeded": 16,
+    "words": 511,
     "over": false,
     "long": [],
     "ids": [
@@ -2300,7 +2276,6 @@
      "FI9",
      "FI10",
      "FI11",
-     "FA9",
      "CO1",
      "NB-fisher:Salter"
     ]
@@ -2459,7 +2434,7 @@
     ],
     "steps": [],
     "seeded": 8,
-    "words": 279,
+    "words": 274,
     "over": false,
     "long": [],
     "ids": [
@@ -2498,15 +2473,16 @@
    },
    "Ralph": {
     "wanted": 26,
-    "rendered": 25,
+    "rendered": 24,
     "skipped": [
-     "PE2"
+     "PE2",
+     "HL"
     ],
     "steps": [
      "other villages' households"
     ],
-    "seeded": 17,
-    "words": 491,
+    "seeded": 16,
+    "words": 466,
     "over": false,
     "long": [],
     "ids": [
@@ -2525,7 +2501,6 @@
      "SM4",
      "FA1",
      "FA3",
-     "HL",
      "NB-woodsman:Forester"
     ]
    },
@@ -2540,7 +2515,7 @@
      "other villages' households"
     ],
     "seeded": 18,
-    "words": 506,
+    "words": 503,
     "over": false,
     "long": [],
     "ids": [
@@ -2598,16 +2573,16 @@
     ]
    },
    "Robert": {
-    "wanted": 25,
-    "rendered": 24,
+    "wanted": 24,
+    "rendered": 23,
     "skipped": [
      "PE2"
     ],
     "steps": [
      "other villages' households"
     ],
-    "seeded": 18,
-    "words": 540,
+    "seeded": 17,
+    "words": 528,
     "over": false,
     "long": [],
     "ids": [
@@ -2626,7 +2601,6 @@
      "FA3",
      "FA6",
      "FA7",
-     "FA9",
      "HL",
      "NB-builder:Carpenter"
     ]
@@ -2686,7 +2660,7 @@
      "other villages' households"
     ],
     "seeded": 19,
-    "words": 567,
+    "words": 566,
     "over": false,
     "long": [],
     "ids": [
@@ -2780,7 +2754,7 @@
      "other villages' households"
     ],
     "seeded": 18,
-    "words": 525,
+    "words": 524,
     "over": false,
     "long": [],
     "ids": [
@@ -2806,16 +2780,15 @@
    },
    "Walter": {
     "wanted": 24,
-    "rendered": 22,
+    "rendered": 23,
     "skipped": [
-     "PE2",
-     "FA7"
+     "PE2"
     ],
     "steps": [
      "other villages' households"
     ],
-    "seeded": 16,
-    "words": 478,
+    "seeded": 17,
+    "words": 526,
     "over": false,
     "long": [],
     "ids": [
@@ -2833,6 +2806,7 @@
      "FA2",
      "FA3",
      "FA6",
+     "FA7",
      "HL",
      "NB-herder:Hayward"
     ]
@@ -2864,7 +2838,7 @@
     "skipped": [],
     "steps": [],
     "seeded": 2,
-    "words": 71,
+    "words": 75,
     "over": false,
     "long": [],
     "ids": [
@@ -2877,57 +2851,57 @@
  "capacity": {
   "Millford": {
    "people": 8,
-   "standing": 13.9,
-   "worked": 97.4,
-   "best": 209.5
+   "standing": 10.2,
+   "worked": 59.3,
+   "best": 122.1
   },
   "Highcairn": {
    "people": 6,
-   "standing": 6.4,
-   "worked": 67.4,
-   "best": 150.5
+   "standing": 4.7,
+   "worked": 49.0,
+   "best": 109.5
   },
   "Saltmouth": {
    "people": 8,
-   "standing": 8.9,
-   "worked": 76.6,
-   "best": 167.9
+   "standing": 5.3,
+   "worked": 42.2,
+   "best": 92.1
   },
   "Greenwood": {
    "people": 8,
-   "standing": 8.2,
-   "worked": 77.1,
-   "best": 170.1
+   "standing": 4.4,
+   "worked": 41.3,
+   "best": 91.2
   },
   "Ashby": {
    "people": 9,
-   "standing": 17.5,
-   "worked": 102.4,
-   "best": 210.1
+   "standing": 13.6,
+   "worked": 105.9,
+   "best": 225.6
   },
   "Ashford": {
    "people": 8,
-   "standing": 11.2,
-   "worked": 101.3,
-   "best": 222.4
+   "standing": 10.1,
+   "worked": 91.2,
+   "best": 200.2
   },
   "Reedholme": {
    "people": 9,
-   "standing": 14.9,
-   "worked": 89.8,
-   "best": 185.9
+   "standing": 16.3,
+   "worked": 92.5,
+   "best": 188.2
   },
   "Reedwick": {
    "people": 8,
-   "standing": 8.8,
-   "worked": 80.9,
-   "best": 177.8
+   "standing": 11.0,
+   "worked": 101.2,
+   "best": 222.3
   },
   "(region)": {
    "people": 64,
-   "standing": 100.4,
-   "worked": 701.8,
-   "best": 1502.7
+   "standing": 81.8,
+   "worked": 585.5,
+   "best": 1254.6
   }
  }
 }

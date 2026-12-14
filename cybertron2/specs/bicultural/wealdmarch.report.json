@@ -1,0 +1,789 @@
+{
+ "seed": 3303,
+ "pins": {},
+ "targets": {
+  "Millford": {
+   "households": 2,
+   "people": 7,
+   "food": 0.85,
+   "heat": 0.3,
+   "plots_wanted": 5,
+   "fields": 5,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  },
+  "Highcairn": {
+   "households": 2,
+   "people": 10,
+   "food": 0.85,
+   "heat": 0.3,
+   "mine_copper": 2,
+   "mine_stone": 2,
+   "plots_wanted": 8,
+   "fields": 8,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  },
+  "Saltmouth": {
+   "households": 2,
+   "people": 6,
+   "food": 0.85,
+   "heat": 0.3,
+   "plots_wanted": 5,
+   "fields": 5,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  },
+  "Greenwood": {
+   "households": 2,
+   "people": 6,
+   "food": 0.85,
+   "heat": 0.3,
+   "plots_wanted": 5,
+   "fields": 5,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  },
+  "Ashby": {
+   "households": 2,
+   "people": 9,
+   "food": 0.85,
+   "heat": 0.3,
+   "plots_wanted": 7,
+   "fields": 7,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  },
+  "Ashford": {
+   "households": 2,
+   "people": 8,
+   "food": 0.85,
+   "heat": 0.3,
+   "mine_stone": 2,
+   "plots_wanted": 6,
+   "fields": 6,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  },
+  "Reedholme": {
+   "households": 2,
+   "people": 7,
+   "food": 0.85,
+   "heat": 0.3,
+   "plots_wanted": 5,
+   "fields": 5,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  },
+  "Reedwick": {
+   "households": 2,
+   "people": 9,
+   "food": 0.85,
+   "heat": 0.3,
+   "mine_stone": 2,
+   "plots_wanted": 7,
+   "fields": 7,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  }
+ },
+ "checks": {
+  "rivers run downhill": {
+   "kind": "physics",
+   "ok": true,
+   "detail": "0 river cells drain uphill"
+  },
+  "laid rivers run where laid": {
+   "kind": "physics",
+   "ok": true,
+   "detail": "1 laid"
+  },
+  "every pin met": {
+   "kind": "physics",
+   "ok": true,
+   "detail": "a pin not met is refused when it is placed"
+  },
+  "settlements placed": {
+   "kind": "design",
+   "ok": true,
+   "detail": "13 of 13 at 7.0 km apart"
+  },
+  "capacity": {
+   "kind": "design",
+   "ok": true,
+   "detail": {
+    "Millford": 0.9,
+    "Highcairn": 0.82,
+    "Saltmouth": 0.77,
+    "Greenwood": 0.77,
+    "Ashby": 0.83,
+    "Ashford": 0.87,
+    "Reedholme": 0.9,
+    "Reedwick": 0.83
+   }
+  },
+  "dependence": {
+   "kind": "design",
+   "ok": false,
+   "detail": {
+    "Millford": [
+     "stone",
+     "metal"
+    ],
+    "Highcairn": [],
+    "Saltmouth": [
+     "stone",
+     "metal"
+    ],
+    "Greenwood": [
+     "stone",
+     "metal"
+    ],
+    "Ashby": [
+     "stone",
+     "metal"
+    ],
+    "Ashford": [
+     "metal"
+    ],
+    "Reedholme": [
+     "stone",
+     "metal"
+    ],
+    "Reedwick": [
+     "metal"
+    ]
+   }
+  },
+  "reachable by land": {
+   "kind": "design",
+   "ok": true,
+   "detail": []
+  },
+  "chokepoint": {
+   "kind": "design",
+   "ok": true,
+   "detail": [
+    "Millford-Reedholme: pass",
+    "Ashby-Highcairn: pass",
+    "Reedholme-Highcairn: pass",
+    "Highcairn-Oakholt: pass",
+    "Highcairn-Fowlmere: pass",
+    "t1-Coppergill: pass"
+   ]
+  },
+  "roads about a day": {
+   "kind": "design",
+   "ok": true,
+   "detail": {
+    "1": 25
+   }
+  },
+  "parcels per node": {
+   "kind": "design",
+   "ok": false,
+   "detail": {
+    "Millford": 7,
+    "Highcairn": 10,
+    "Saltmouth": 7,
+    "Greenwood": 8,
+    "Ashby": 6,
+    "Ashford": 7,
+    "Reedholme": 7,
+    "Reedwick": 7,
+    "Westvale": 6,
+    "Eastvale": 6,
+    "Oakholt": 5,
+    "Fowlmere": 12,
+    "Coppergill": 7
+   }
+  },
+  "access gates": {
+   "kind": "design",
+   "ok": true,
+   "detail": "the bot dry run checks them once the people exist (scenario_design)"
+  },
+  "makes its own landscape": {
+   "kind": "design",
+   "ok": true,
+   "detail": "no promise for this configuration"
+  },
+  "lakes where lakes belong": {
+   "kind": "design",
+   "ok": true,
+   "detail": "1 lakes; 0 outside fen or upland systems (0.0 a 1,000 km2)"
+  },
+  "wood share by how long settled": {
+   "kind": "design",
+   "ok": true,
+   "detail": "0.60 of the land in wood (settled: frontier, 0.60)"
+  },
+  "capacity, people as generated": {
+   "kind": "design",
+   "ok": true,
+   "detail": {
+    "Millford": {
+     "people": 7,
+     "share": 0.9,
+     "target": 0.85
+    },
+    "Highcairn": {
+     "people": 10,
+     "share": 0.82,
+     "target": 0.85
+    },
+    "Saltmouth": {
+     "people": 6,
+     "share": 0.77,
+     "target": 0.85
+    },
+    "Greenwood": {
+     "people": 6,
+     "share": 0.77,
+     "target": 0.85
+    },
+    "Ashby": {
+     "people": 9,
+     "share": 0.83,
+     "target": 0.85
+    },
+    "Ashford": {
+     "people": 8,
+     "share": 0.87,
+     "target": 0.85
+    },
+    "Reedholme": {
+     "people": 7,
+     "share": 0.9,
+     "target": 0.85
+    },
+    "Reedwick": {
+     "people": 9,
+     "share": 0.83,
+     "target": 0.85
+    }
+   }
+  },
+  "economy: region food": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "62 people; the land keeps 90 for good (0.69 of it)"
+  },
+  "economy: food over the run": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "200 days need 10000 meals; store, crops ripening and the land give 16342 (0.61)"
+  },
+  "economy: region heat": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "62 people; the land keeps 3928 for good (0.02 of it)"
+  },
+  "economy: heat over the run": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "200 days need 2516 heat (17 hearths, 48.0 cold nights); store and the woods' flow give 131268 (0.02); the woods stand at 1901970 more"
+  },
+  "economy: carrying burden": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": {}
+  },
+  "economy: households' runway": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": {
+    "short": [],
+    "share_of_people": 0.0,
+    "days_of_food_a_member": {
+     "the Coles": 6.8,
+     "the Crofts": 6.8,
+     "the Moors": 6.8,
+     "the Wynns": 6.8,
+     "the Holts": 6.8,
+     "the Lambs": 6.8,
+     "the Reeds": 6.8,
+     "the Fletchers": 6.8,
+     "the Hunts": 6.8,
+     "the Bells": 6.8,
+     "the Lowes": 6.8,
+     "the Wrights": 6.8,
+     "the Webbs": 6.8,
+     "the Gales": 6.8,
+     "the Hales": 6.8,
+     "the Ashes": 6.8
+    }
+   }
+  },
+  "economy: fuel": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "every hearth has wood in store or woods at hand"
+  },
+  "economy: room to grow": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": false,
+   "detail": "16 couples; about 133 births in 200 days if they try often; the region would be at 2.18 of its land"
+  },
+  "economy: succession": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": false,
+   "detail": [
+    "the Coles: Ralf (100%), Matilda (100%) likely to die in the run; 0 grown left for 2",
+    "the Crofts: Piers (100%), Wymarc (100%) likely to die in the run; 0 grown left for 1",
+    "the Moors: Durand (100%), Katherine (100%) likely to die in the run; 0 grown left for 3",
+    "the Wynns: Peter (100%), Tiffany (100%) likely to die in the run; 0 grown left for 3",
+    "the Holts: Alard (100%), Philippa (100%) likely to die in the run; 0 grown left for 2",
+    "the Reeds: Hob (100%), Ivy (100%) likely to die in the run; 0 grown left for 2",
+    "the Hunts: Drew (100%), Lucy (100%) likely to die in the run; 0 grown left for 1",
+    "the Bells: Otes (100%), Petronel (100%) likely to die in the run; 0 grown left for 4",
+    "the Lowes: Oliver (100%), Idonea (100%) likely to die in the run; 0 grown left for 4",
+    "the Webbs: Hamon (100%), Alice (100%) likely to die in the run; 0 grown left for 2",
+    "the Gales: Jory (100%), Mabel (100%) likely to die in the run; 0 grown left for 1",
+    "the Hales: Lambert (100%), Christian (100%) likely to die in the run; 0 grown left for 3",
+    "the Ashes: Thomas (100%), Felice (100%) likely to die in the run; 0 grown left for 2"
+   ]
+  },
+  "predators within range": {
+   "kind": "wild",
+   "ok": true,
+   "detail": {
+    "said": {
+     "Ashby": "stoat 13.48 (a group needs 1), fox 9.55 (a group needs 1), wolf 2.14 (a group needs 3), wild boar 2.12 (a group needs 2), brown bear 0.2 (a group needs 1)",
+     "Ashford": "stoat 14.58 (a group needs 1), fox 10.28 (a group needs 1), wolf 1.96 (a group needs 3), wild boar 1.48 (a group needs 2)",
+     "Greenwood": "stoat 14.6 (a group needs 1), fox 10.36 (a group needs 1), wild boar 2.7 (a group needs 2), wolf 2.14 (a group needs 3), brown bear 0.65 (a group needs 1)",
+     "Highcairn": "stoat 12.38 (a group needs 1), fox 8.82 (a group needs 1), wild boar 3.65 (a group needs 2), wolf 2.51 (a group needs 3), brown bear 0.22 (a group needs 1)",
+     "Millford": "stoat 13.21 (a group needs 1), fox 9.28 (a group needs 1), wolf 1.97 (a group needs 3), wild boar 1.29 (a group needs 2)",
+     "Reedholme": "stoat 13.57 (a group needs 1), fox 9.63 (a group needs 1), wild boar 2.66 (a group needs 2), wolf 2.37 (a group needs 3), brown bear 0.16 (a group needs 1)",
+     "Reedwick": "stoat 14.06 (a group needs 1), fox 9.99 (a group needs 1), wolf 2.25 (a group needs 3), wild boar 1.07 (a group needs 2)",
+     "Saltmouth": "stoat 12.88 (a group needs 1), fox 9.2 (a group needs 1), wolf 1.98 (a group needs 3), wild boar 1.53 (a group needs 2)"
+    },
+    "by village": {
+     "Ashby": {
+      "wild boar": {
+       "heads": 2.12,
+       "least": 2,
+       "range_km2": 40.0
+      },
+      "fox": {
+       "heads": 9.55,
+       "least": 1,
+       "reach": "ring"
+      },
+      "stoat": {
+       "heads": 13.48,
+       "least": 1,
+       "reach": "ring"
+      },
+      "wolf": {
+       "heads": 2.14,
+       "least": 3,
+       "range_km2": 200.0
+      },
+      "brown bear": {
+       "heads": 0.2,
+       "least": 1,
+       "range_km2": 300.0
+      }
+     },
+     "Ashford": {
+      "wild boar": {
+       "heads": 1.48,
+       "least": 2,
+       "range_km2": 40.0
+      },
+      "fox": {
+       "heads": 10.28,
+       "least": 1,
+       "reach": "ring"
+      },
+      "stoat": {
+       "heads": 14.58,
+       "least": 1,
+       "reach": "ring"
+      },
+      "wolf": {
+       "heads": 1.96,
+       "least": 3,
+       "range_km2": 200.0
+      },
+      "brown bear": {
+       "heads": 0.01,
+       "least": 1,
+       "range_km2": 300.0
+      }
+     },
+     "Greenwood": {
+      "wild boar": {
+       "heads": 2.7,
+       "least": 2,
+       "range_km2": 40.0
+      },
+      "fox": {
+       "heads": 10.36,
+       "least": 1,
+       "reach": "ring"
+      },
+      "stoat": {
+       "heads": 14.6,
+       "least": 1,
+       "reach": "ring"
+      },
+      "wolf": {
+       "heads": 2.14,
+       "least": 3,
+       "range_km2": 200.0
+      },
+      "brown bear": {
+       "heads": 0.65,
+       "least": 1,
+       "range_km2": 300.0
+      }
+     },
+     "Highcairn": {
+      "wild boar": {
+       "heads": 3.65,
+       "least": 2,
+       "range_km2": 40.0
+      },
+      "fox": {
+       "heads": 8.82,
+       "least": 1,
+       "reach": "ring"
+      },
+      "stoat": {
+       "heads": 12.38,
+       "least": 1,
+       "reach": "ring"
+      },
+      "wolf": {
+       "heads": 2.51,
+       "least": 3,
+       "range_km2": 200.0
+      },
+      "brown bear": {
+       "heads": 0.22,
+       "least": 1,
+       "range_km2": 300.0
+      }
+     },
+     "Millford": {
+      "wild boar": {
+       "heads": 1.29,
+       "least": 2,
+       "range_km2": 40.0
+      },
+      "fox": {
+       "heads": 9.28,
+       "least": 1,
+       "reach": "ring"
+      },
+      "stoat": {
+       "heads": 13.21,
+       "least": 1,
+       "reach": "ring"
+      },
+      "wolf": {
+       "heads": 1.97,
+       "least": 3,
+       "range_km2": 200.0
+      },
+      "brown bear": {
+       "heads": 0.01,
+       "least": 1,
+       "range_km2": 300.0
+      }
+     },
+     "Reedholme": {
+      "wild boar": {
+       "heads": 2.66,
+       "least": 2,
+       "range_km2": 40.0
+      },
+      "fox": {
+       "heads": 9.63,
+       "least": 1,
+       "reach": "ring"
+      },
+      "stoat": {
+       "heads": 13.57,
+       "least": 1,
+       "reach": "ring"
+      },
+      "wolf": {
+       "heads": 2.37,
+       "least": 3,
+       "range_km2": 200.0
+      },
+      "brown bear": {
+       "heads": 0.16,
+       "least": 1,
+       "range_km2": 300.0
+      }
+     },
+     "Reedwick": {
+      "wild boar": {
+       "heads": 1.07,
+       "least": 2,
+       "range_km2": 40.0
+      },
+      "fox": {
+       "heads": 9.99,
+       "least": 1,
+       "reach": "ring"
+      },
+      "stoat": {
+       "heads": 14.06,
+       "least": 1,
+       "reach": "ring"
+      },
+      "wolf": {
+       "heads": 2.25,
+       "least": 3,
+       "range_km2": 200.0
+      },
+      "brown bear": {
+       "heads": 0.04,
+       "least": 1,
+       "range_km2": 300.0
+      }
+     },
+     "Saltmouth": {
+      "wild boar": {
+       "heads": 1.53,
+       "least": 2,
+       "range_km2": 40.0
+      },
+      "fox": {
+       "heads": 9.2,
+       "least": 1,
+       "reach": "ring"
+      },
+      "stoat": {
+       "heads": 12.88,
+       "least": 1,
+       "reach": "ring"
+      },
+      "wolf": {
+       "heads": 1.98,
+       "least": 3,
+       "range_km2": 200.0
+      },
+      "brown bear": {
+       "heads": 0.04,
+       "least": 1,
+       "range_km2": 300.0
+      }
+     }
+    }
+   }
+  }
+ },
+ "generated": [],
+ "deviations": [
+  "cells on a jittered square grid, not Poisson-disc points with Delaunay neighbours (scipy not installed)",
+  "cells saved as .npz, not parquet (pyarrow not installed)",
+  "people: generate.py once for the region as it stands (no kin between villages yet: 37.4's, later)"
+ ],
+ "descriptions": {
+  "model": null,
+  "written": 0,
+  "failed": 0
+ },
+ "nodes": {
+  "Millford": {
+   "name": "Millford",
+   "kind": "village",
+   "site_km": [
+    39.41,
+    20.25
+   ],
+   "parcels": 7
+  },
+  "Highcairn": {
+   "name": "Highcairn",
+   "kind": "village",
+   "site_km": [
+    36.44,
+    40.48
+   ],
+   "parcels": 10
+  },
+  "Saltmouth": {
+   "name": "Saltmouth",
+   "kind": "village",
+   "site_km": [
+    40.94,
+    9.49
+   ],
+   "parcels": 7
+  },
+  "Greenwood": {
+   "name": "Greenwood",
+   "kind": "village",
+   "site_km": [
+    38.23,
+    56.57
+   ],
+   "parcels": 8
+  },
+  "Ashby": {
+   "name": "Ashby",
+   "kind": "village",
+   "site_km": [
+    23.95,
+    34.92
+   ],
+   "parcels": 6
+  },
+  "Ashford": {
+   "name": "Ashford",
+   "kind": "village",
+   "site_km": [
+    22.63,
+    25.69
+   ],
+   "parcels": 7
+  },
+  "Reedholme": {
+   "name": "Reedholme",
+   "kind": "village",
+   "site_km": [
+    49.53,
+    34.2
+   ],
+   "parcels": 7
+  },
+  "Reedwick": {
+   "name": "Reedwick",
+   "kind": "village",
+   "site_km": [
+    53.81,
+    15.14
+   ],
+   "parcels": 7
+  },
+  "Westvale": {
+   "name": "Westvale",
+   "kind": "vacant",
+   "site_km": [
+    8.98,
+    24.18
+   ],
+   "parcels": 6
+  },
+  "Eastvale": {
+   "name": "Eastvale",
+   "kind": "vacant",
+   "site_km": [
+    71.0,
+    25.01
+   ],
+   "parcels": 6
+  },
+  "Oakholt": {
+   "name": "Oakholt",
+   "kind": "vacant",
+   "site_km": [
+    26.45,
+    52.38
+   ],
+   "parcels": 5
+  },
+  "Fowlmere": {
+   "name": "Fowlmere",
+   "kind": "vacant",
+   "site_km": [
+    51.2,
+    53.55
+   ],
+   "parcels": 12
+  },
+  "Coppergill": {
+   "name": "Coppergill",
+   "kind": "vacant",
+   "site_km": [
+    38.39,
+    87.62
+   ],
+   "parcels": 7
+  },
+  "t1": {
+   "name": "Ashton",
+   "kind": "stop",
+   "site_km": [
+    37.01,
+    73.5
+   ],
+   "parcels": 1
+  }
+ },
+ "anchors": {
+  "coast_0": [
+   48.5,
+   6.5
+  ],
+  "river_1.source": [
+   38.4,
+   59.1
+  ],
+  "river_1.mouth": [
+   38.4,
+   8.0
+  ],
+  "river_1.point_1": [
+   38.4,
+   42.7
+  ],
+  "river_1.point_2": [
+   38.4,
+   26.1
+  ],
+  "oldwood_2_0": [
+   24.2,
+   50.9
+  ],
+  "massif_3_0": [
+   38.4,
+   42.7
+  ],
+  "massif_3_1": [
+   38.4,
+   89.1
+  ],
+  "ore_Highcairn": [
+   38.4,
+   42.7
+  ],
+  "coast_Saltmouth": [
+   38.4,
+   8.0
+  ],
+  "fen_Fowlmere": [
+   52.6,
+   50.9
+  ],
+  "ore_Coppergill": [
+   38.4,
+   89.1
+  ]
+ },
+ "refused": []
+}
