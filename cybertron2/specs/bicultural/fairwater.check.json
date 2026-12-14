@@ -1,0 +1,1576 @@
+{
+ "pins_eased": [],
+ "refused": [],
+ "design": [
+  "road Oakholt-Coppergill: 2 day(s) designed, not laid as one road"
+ ],
+ "gate": {
+  "refuse": [],
+  "warn": [
+   {
+    "check": "P7",
+    "level": "warn",
+    "who": null,
+    "text": "crafts held at capable or above with no lesson rows (their failures say only \"your hands\"): barrel, boil salt, charcoal, cheese, chest, coin, copper hook, copper tool, den work, dip net, ditch, dress and spin, gill net, gill nets, handcart, harness, hearth, hunting drive, milk, mine, plough, salting tub, select seed, set line, smelt, stalk, trap in water, weir, wicker trap, wooden plough"
+   },
+   {
+    "check": "M1",
+    "level": "warn",
+    "who": "Cowherd",
+    "text": "the Cowherds: making a harness needs hide, and none is to be had within a day"
+   },
+   {
+    "check": "M3",
+    "level": "warn",
+    "who": "Cowherd",
+    "text": "the Cowherds: 12 wicker traps needed by the first run in 0 days; about 31 units to make them, the spring rods at 0.75 bundles a unit"
+   },
+   {
+    "check": "M3",
+    "level": "warn",
+    "who": "Croft",
+    "text": "the Crofts: 18 wicker traps needed by the first run in 0 days; about 45 units to make them, the spring rods at 0.75 bundles a unit"
+   },
+   {
+    "check": "M3",
+    "level": "warn",
+    "who": "Fielding",
+    "text": "the Fieldings: 18 wicker traps needed by the first run in 0 days; about 45 units to make them, the spring rods at 0.75 bundles a unit"
+   },
+   {
+    "check": "M1",
+    "level": "warn",
+    "who": "Fisher",
+    "text": "the Fishers: dressing and spinning flax into cord needs retted flax, and none is to be had within a day"
+   },
+   {
+    "check": "M1",
+    "level": "warn",
+    "who": "Hayward",
+    "text": "the Haywards: making a harness needs hide, and none is to be had within a day"
+   },
+   {
+    "check": "M3",
+    "level": "warn",
+    "who": "Hayward",
+    "text": "the Haywards: 12 wicker traps needed by the first run in 0 days; about 31 units to make them, the spring rods at 0.75 bundles a unit"
+   },
+   {
+    "check": "M3",
+    "level": "warn",
+    "who": "Miller",
+    "text": "the Millers: 12 wicker traps needed by the first run in 0 days; about 31 units to make them, the spring rods at 0.75 bundles a unit"
+   }
+  ],
+  "report": [
+   {
+    "check": "probe",
+    "level": "report",
+    "who": null,
+    "text": "reap: shut everywhere in the dry probe"
+   },
+   {
+    "check": "probe",
+    "level": "report",
+    "who": null,
+    "text": "weed: shut everywhere in the dry probe"
+   }
+  ],
+  "verdict": "pass",
+  "probe": {
+   "works": {
+    "Highcairn": [
+     "break a dam",
+     "burn the stubble",
+     "clear",
+     "clear for building",
+     "cut",
+     "cut withies",
+     "den work",
+     "fell",
+     "fence",
+     "firewood",
+     "gather wild food",
+     "gather young",
+     "guard the field",
+     "hay",
+     "hoe",
+     "hunt the wild",
+     "manure",
+     "mine",
+     "net",
+     "pest work",
+     "quarry",
+     "shut",
+     "snare",
+     "sow",
+     "stalk",
+     "twist cord"
+    ],
+    "Millford": [
+     "angle",
+     "burn the stubble",
+     "clear",
+     "clear for building",
+     "clear the leat",
+     "cut",
+     "cut withies",
+     "den work",
+     "dress millstones",
+     "fell",
+     "fence",
+     "firewood",
+     "fish by hand",
+     "gather wild food",
+     "gather young",
+     "gill net",
+     "guard the field",
+     "hay",
+     "hoe",
+     "hunt the wild",
+     "manure",
+     "net",
+     "pest work",
+     "set line",
+     "shut",
+     "sow",
+     "stalk",
+     "trap in water",
+     "twist cord",
+     "wall"
+    ],
+    "Ashby": [
+     "burn the stubble",
+     "clear",
+     "clear for building",
+     "cut",
+     "cut withies",
+     "den work",
+     "fell",
+     "fence",
+     "firewood",
+     "fish by hand",
+     "gather wild food",
+     "gather young",
+     "guard the field",
+     "hay",
+     "hoe",
+     "hunt the wild",
+     "milk",
+     "net",
+     "pest work",
+     "shut",
+     "snare",
+     "sow",
+     "stalk",
+     "twist cord"
+    ],
+    "Reedholme": [
+     "burn the stubble",
+     "clear",
+     "clear for building",
+     "cut",
+     "cut withies",
+     "den work",
+     "fell",
+     "fence",
+     "firewood",
+     "fish by hand",
+     "gather wild food",
+     "guard the field",
+     "hay",
+     "hoe",
+     "hunt the wild",
+     "manure",
+     "milk",
+     "net",
+     "pest work",
+     "plough",
+     "shut",
+     "snare",
+     "sow",
+     "stalk",
+     "twist cord"
+    ],
+    "Westvale": [
+     "angle",
+     "break a dam",
+     "clear",
+     "clear for building",
+     "cut",
+     "cut withies",
+     "den work",
+     "fell",
+     "firewood",
+     "fish by hand",
+     "gather wild food",
+     "gill net",
+     "hay",
+     "hunt the wild",
+     "net",
+     "pest work",
+     "set line",
+     "snare",
+     "stalk",
+     "trap in water",
+     "twist cord"
+    ],
+    "Eastvale": [
+     "break a dam",
+     "clear",
+     "clear for building",
+     "cut",
+     "cut withies",
+     "den work",
+     "fell",
+     "firewood",
+     "fish by hand",
+     "gather wild food",
+     "hay",
+     "hunt the wild",
+     "net",
+     "pest work",
+     "set line",
+     "snare",
+     "stalk",
+     "trap in water",
+     "twist cord"
+    ],
+    "Oakholt": [
+     "angle",
+     "break a dam",
+     "clear",
+     "clear for building",
+     "cut",
+     "cut withies",
+     "den work",
+     "fell",
+     "firewood",
+     "fish by hand",
+     "gather wild food",
+     "gill net",
+     "hay",
+     "hunt the wild",
+     "net",
+     "pest work",
+     "set line",
+     "snare",
+     "stalk",
+     "trap in water",
+     "twist cord"
+    ],
+    "Saltmouth": [
+     "break a dam",
+     "clear",
+     "clear for building",
+     "cut",
+     "cut withies",
+     "den work",
+     "fell",
+     "firewood",
+     "gather wild food",
+     "hay",
+     "hunt the wild",
+     "net",
+     "pest work",
+     "snare",
+     "stalk",
+     "twist cord"
+    ],
+    "Coppergill": [
+     "clear",
+     "clear for building",
+     "cut",
+     "cut withies",
+     "den work",
+     "fell",
+     "firewood",
+     "fish by hand",
+     "gather wild food",
+     "hay",
+     "hunt the wild",
+     "net",
+     "pest work",
+     "stalk",
+     "twist cord"
+    ],
+    "Brookhurst": [
+     "clear",
+     "clear for building",
+     "den work",
+     "gather wild food",
+     "hay",
+     "hunt the wild",
+     "net",
+     "pest work",
+     "twist cord"
+    ]
+   },
+   "shut everywhere": [
+    "reap",
+    "weed"
+   ],
+   "only the moment or inputs": [
+    "burn",
+    "bury",
+    "dig a strip",
+    "ditch",
+    "dung",
+    "hunting drive",
+    "mend the brine pan",
+    "open the gate",
+    "pull flax",
+    "reline oven",
+    "repair",
+    "salt pan",
+    "select seed",
+    "shut the gate",
+    "slaughter",
+    "tend the smoke",
+    "terrace"
+   ],
+   "crashes": [],
+   "roads refused": [
+    [
+     "Highcairn",
+     "Ashby",
+     "Ashby",
+     "Refused: travel: you carry 19.5 weight; you can carry 10 on this road, so set down at least 9.5"
+    ],
+    [
+     "Highcairn",
+     "Reedholme",
+     "Reedholme",
+     "Refused: travel: you carry 19.5 weight; you can carry 10 on this road, so set down at least 9.5"
+    ],
+    [
+     "Highcairn",
+     "Millford",
+     "Millford",
+     "Refused: travel: you carry 19.5 weight; you can carry 10 on this road, so set down at least 9.5"
+    ],
+    [
+     "Highcairn",
+     "Oakholt",
+     "Oakholt",
+     "Refused: travel: you carry 19.5 weight; you can carry 10 on this road, so set down at least 9.5"
+    ]
+   ]
+  }
+ },
+ "fill": {
+  "households": {
+   "Cowherd": {
+    "livelihoods": [
+     "herder",
+     "farmer"
+    ],
+    "experts": {
+     "dairy": "Nicholas"
+    },
+    "bands": {
+     "Nicholas": "expert",
+     "Isolda": "capable",
+     "Lettice": "broad",
+     "Adam": "broad"
+    },
+    "apprentices": {},
+    "keepers": {
+     "field:Reedholme_3": "Nicholas",
+     "herd:holt_cattle": "Isolda"
+    },
+    "holds": {
+     "fields": [
+      "field:Reedholme_3"
+     ],
+     "herd": [
+      "herd:holt_cattle"
+     ]
+    },
+    "second_hands": [
+     "Isolda",
+     "Nicholas"
+    ]
+   },
+   "Croft": {
+    "livelihoods": [
+     "farmer"
+    ],
+    "experts": {
+     "ploughman": "Henry",
+     "seed_and_harvest": "Margery"
+    },
+    "bands": {
+     "Henry": "expert",
+     "Margery": "expert",
+     "John": "broad",
+     "Rose": "broad",
+     "Kate": "broad"
+    },
+    "apprentices": {},
+    "keepers": {
+     "field:Reedholme_1": "Margery",
+     "oxen:hart_cattle": "Henry"
+    },
+    "holds": {
+     "fields": [
+      "field:Reedholme_1"
+     ],
+     "ox pair": [
+      "oxen:hart_cattle"
+     ]
+    },
+    "second_hands": []
+   },
+   "Fielding": {
+    "livelihoods": [
+     "farmer"
+    ],
+    "experts": {
+     "ploughman": "Walter",
+     "seed_and_harvest": "Agnes"
+    },
+    "bands": {
+     "Walter": "expert",
+     "Agnes": "expert",
+     "Hugh": "broad",
+     "Joan": "broad",
+     "Isabel": "broad"
+    },
+    "apprentices": {},
+    "keepers": {
+     "field:Ashby_2": "Agnes",
+     "field:Ashby_4": "Agnes"
+    },
+    "holds": {
+     "fields": [
+      "field:Ashby_2",
+      "field:Ashby_4"
+     ]
+    },
+    "second_hands": []
+   },
+   "Fisher": {
+    "livelihoods": [
+     "fisher",
+     "cord and nets",
+     "farmer"
+    ],
+    "experts": {
+     "weir_and_nets": "Stephen"
+    },
+    "bands": {
+     "Stephen": "expert",
+     "Juliana": "capable",
+     "Piers": "broad"
+    },
+    "apprentices": {},
+    "keepers": {
+     "fisher_weir": "Stephen",
+     "field:Millford_3": "Stephen",
+     "fisher_salthouse": "Stephen"
+    },
+    "holds": {
+     "weir": [
+      "fisher_weir"
+     ],
+     "salt house": [
+      "fisher_salthouse"
+     ],
+     "fields": [
+      "field:Millford_3"
+     ]
+    },
+    "second_hands": [
+     "Juliana",
+     "Stephen"
+    ]
+   },
+   "Forester": {
+    "livelihoods": [
+     "woodsman",
+     "hunter",
+     "farmer"
+    ],
+    "experts": {
+     "charcoal": "Gilbert"
+    },
+    "bands": {
+     "Gilbert": "expert",
+     "Avice": "capable",
+     "Cecily": "broad"
+    },
+    "apprentices": {},
+    "keepers": {
+     "field:Highcairn_5": "Gilbert",
+     "forester_smokehouse": "Gilbert"
+    },
+    "holds": {
+     "smokehouse": [
+      "forester_smokehouse"
+     ],
+     "fields": [
+      "field:Highcairn_5"
+     ]
+    },
+    "second_hands": [
+     "Avice",
+     "Gilbert"
+    ]
+   },
+   "Hayward": {
+    "livelihoods": [
+     "herder",
+     "farmer"
+    ],
+    "experts": {
+     "dairy": "Thomas"
+    },
+    "bands": {
+     "Thomas": "expert",
+     "Sabina": "capable",
+     "Maud": "broad",
+     "Roger": "broad"
+    },
+    "apprentices": {},
+    "keepers": {
+     "field:Ashby_1": "Thomas",
+     "herd:lowe_cattle": "Sabina"
+    },
+    "holds": {
+     "fields": [
+      "field:Ashby_1"
+     ],
+     "herd": [
+      "herd:lowe_cattle"
+     ]
+    },
+    "second_hands": [
+     "Sabina",
+     "Thomas"
+    ]
+   },
+   "Miller": {
+    "livelihoods": [
+     "miller",
+     "farmer"
+    ],
+    "experts": {
+     "the_mill": "Geoffrey"
+    },
+    "bands": {
+     "Geoffrey": "expert",
+     "Emma": "capable",
+     "Alice": "broad"
+    },
+    "apprentices": {},
+    "keepers": {
+     "Millford_mill": "Geoffrey",
+     "field:Millford_1": "Emma"
+    },
+    "holds": {
+     "mill": [
+      "Millford_mill"
+     ],
+     "oven": [
+      "Millford_mill"
+     ],
+     "fields": [
+      "field:Millford_1"
+     ]
+    },
+    "second_hands": [
+     "Emma",
+     "Geoffrey"
+    ]
+   },
+   "Smith": {
+    "livelihoods": [
+     "smith",
+     "farmer"
+    ],
+    "experts": {
+     "smelting": "Ralph"
+    },
+    "bands": {
+     "Ralph": "expert",
+     "Edith": "broad",
+     "Hamo": "broad"
+    },
+    "apprentices": {},
+    "keepers": {
+     "marsh_forge": "Ralph",
+     "field:Highcairn_1": "Edith"
+    },
+    "holds": {
+     "forge": [
+      "marsh_forge"
+     ],
+     "fields": [
+      "field:Highcairn_1"
+     ]
+    },
+    "second_hands": [
+     "Edith",
+     "Ralph"
+    ]
+   }
+  },
+  "people": {},
+  "skipped": [
+   "Cowherd: Isolda raised to capable to keep the herd (u11 \u00a72.3)",
+   "Fisher: Juliana raised to capable to keep the fields (u11 \u00a72.3)",
+   "Fisher: fields field:Millford_3 kept by Stephen, its only able hand",
+   "Fisher: salt house fisher_salthouse kept by Stephen, its only able hand",
+   "Forester: Avice raised to capable to keep the fields (u11 \u00a72.3)",
+   "Forester: fields field:Highcairn_5 kept by Gilbert, its only able hand",
+   "Forester: smokehouse forester_smokehouse kept by Gilbert, its only able hand",
+   "Hayward: Sabina raised to capable to keep the herd (u11 \u00a72.3)",
+   "Miller: Emma raised to capable to keep the oven (u11 \u00a72.3)",
+   "Miller: oven Millford_mill kept by Geoffrey, its only able hand"
+  ],
+  "refused": [],
+  "capital": {},
+  "lines": {
+   "Adam": {
+    "wanted": 9,
+    "rendered": 8,
+    "skipped": [
+     "PE1"
+    ],
+    "steps": [],
+    "seeded": 8,
+    "words": 271,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS5",
+     "BS8",
+     "HE1",
+     "HE2",
+     "HL"
+    ]
+   },
+   "Agnes": {
+    "wanted": 24,
+    "rendered": 22,
+    "skipped": [
+     "PE2",
+     "HL"
+    ],
+    "steps": [
+     "other villages' households"
+    ],
+    "seeded": 18,
+    "words": 517,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "FA1",
+     "FA2",
+     "FA3",
+     "FA5",
+     "FA8",
+     "FA9",
+     "FA10",
+     "NB-herder:Hayward"
+    ]
+   },
+   "Alice": {
+    "wanted": 8,
+    "rendered": 7,
+    "skipped": [
+     "PE1"
+    ],
+    "steps": [],
+    "seeded": 7,
+    "words": 252,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS5",
+     "BS8",
+     "MI1",
+     "HL"
+    ]
+   },
+   "Avice": {
+    "wanted": 24,
+    "rendered": 23,
+    "skipped": [
+     "PE2"
+    ],
+    "steps": [
+     "other villages' households"
+    ],
+    "seeded": 17,
+    "words": 509,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "WO1",
+     "WO5",
+     "WO2",
+     "HU1",
+     "HU2",
+     "HL",
+     "NB-smith:Smith"
+    ]
+   },
+   "Benet": {
+    "wanted": 2,
+    "rendered": 2,
+    "skipped": [],
+    "steps": [],
+    "seeded": 2,
+    "words": 70,
+    "over": false,
+    "long": [],
+    "ids": [
+     "FI1",
+     "HL"
+    ]
+   },
+   "Cecily": {
+    "wanted": 8,
+    "rendered": 7,
+    "skipped": [
+     "PE1"
+    ],
+    "steps": [],
+    "seeded": 7,
+    "words": 242,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS5",
+     "BS8",
+     "WO1",
+     "HL"
+    ]
+   },
+   "Edith": {
+    "wanted": 23,
+    "rendered": 22,
+    "skipped": [
+     "PE2"
+    ],
+    "steps": [
+     "other villages' households"
+    ],
+    "seeded": 16,
+    "words": 451,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "SM1",
+     "FA9",
+     "FA1",
+     "FA3",
+     "HL",
+     "NB-woodsman:Forester"
+    ]
+   },
+   "Emma": {
+    "wanted": 25,
+    "rendered": 23,
+    "skipped": [
+     "PE2",
+     "MI3"
+    ],
+    "steps": [
+     "other villages' households"
+    ],
+    "seeded": 17,
+    "words": 498,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "MI1",
+     "MI2",
+     "FA9",
+     "FA1",
+     "FA3",
+     "HL",
+     "NB-fisher:Fisher"
+    ]
+   },
+   "Geoffrey": {
+    "wanted": 24,
+    "rendered": 23,
+    "skipped": [
+     "PE2"
+    ],
+    "steps": [
+     "other villages' households"
+    ],
+    "seeded": 17,
+    "words": 542,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "MI1",
+     "MI3",
+     "MI4",
+     "FA1",
+     "FA3",
+     "HL",
+     "NB-fisher:Fisher"
+    ]
+   },
+   "Gilbert": {
+    "wanted": 27,
+    "rendered": 24,
+    "skipped": [
+     "PE2",
+     "WO3",
+     "HL"
+    ],
+    "steps": [
+     "other villages' households"
+    ],
+    "seeded": 18,
+    "words": 519,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "WO1",
+     "WO5",
+     "WO2",
+     "FA9",
+     "FI17",
+     "HU1",
+     "HU2",
+     "NB-smith:Smith"
+    ]
+   },
+   "Hamo": {
+    "wanted": 8,
+    "rendered": 7,
+    "skipped": [
+     "PE1"
+    ],
+    "steps": [],
+    "seeded": 7,
+    "words": 235,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS5",
+     "BS8",
+     "SM1",
+     "HL"
+    ]
+   },
+   "Henry": {
+    "wanted": 22,
+    "rendered": 21,
+    "skipped": [
+     "PE2"
+    ],
+    "steps": [
+     "other villages' households"
+    ],
+    "seeded": 17,
+    "words": 526,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "FA1",
+     "FA2",
+     "FA3",
+     "FA6",
+     "FA7",
+     "HL",
+     "NB-herder:Cowherd"
+    ]
+   },
+   "Hugh": {
+    "wanted": 20,
+    "rendered": 18,
+    "skipped": [
+     "PE1",
+     "PE2"
+    ],
+    "steps": [],
+    "seeded": 18,
+    "words": 471,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "FA1",
+     "FA2",
+     "FA3",
+     "HL",
+     "NV-fisher:Fisher",
+     "NV-woodsman:Forester",
+     "NB-herder:Hayward",
+     "NV-miller:Miller",
+     "NV-smith:Smith"
+    ]
+   },
+   "Isabel": {
+    "wanted": 9,
+    "rendered": 8,
+    "skipped": [
+     "PE1"
+    ],
+    "steps": [],
+    "seeded": 8,
+    "words": 259,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS5",
+     "BS8",
+     "FA1",
+     "FA2",
+     "HL"
+    ]
+   },
+   "Isolda": {
+    "wanted": 25,
+    "rendered": 23,
+    "skipped": [
+     "PE2",
+     "HE3"
+    ],
+    "steps": [
+     "other villages' households"
+    ],
+    "seeded": 19,
+    "words": 566,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "HE1",
+     "HE2",
+     "HE4",
+     "HE5",
+     "HE7",
+     "FA1",
+     "FA3",
+     "HL",
+     "NB-farmer:Croft"
+    ]
+   },
+   "Joan": {
+    "wanted": 9,
+    "rendered": 8,
+    "skipped": [
+     "PE1"
+    ],
+    "steps": [],
+    "seeded": 8,
+    "words": 259,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS5",
+     "BS8",
+     "FA1",
+     "FA2",
+     "HL"
+    ]
+   },
+   "John": {
+    "wanted": 20,
+    "rendered": 18,
+    "skipped": [
+     "PE1",
+     "PE2"
+    ],
+    "steps": [],
+    "seeded": 18,
+    "words": 486,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "FA1",
+     "FA2",
+     "FA3",
+     "HL",
+     "NB-herder:Cowherd",
+     "NV-fisher:Fisher",
+     "NV-woodsman:Forester",
+     "NV-miller:Miller",
+     "NV-smith:Smith"
+    ]
+   },
+   "Juliana": {
+    "wanted": 26,
+    "rendered": 25,
+    "skipped": [
+     "PE2"
+    ],
+    "steps": [
+     "other villages' households"
+    ],
+    "seeded": 19,
+    "words": 627,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "FI1",
+     "FI2",
+     "FI3",
+     "FI4",
+     "FI5",
+     "FI9",
+     "CO1",
+     "HL",
+     "NB-miller:Miller"
+    ]
+   },
+   "Kate": {
+    "wanted": 9,
+    "rendered": 8,
+    "skipped": [
+     "PE1"
+    ],
+    "steps": [],
+    "seeded": 8,
+    "words": 274,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS5",
+     "BS8",
+     "FA1",
+     "FA2",
+     "HL"
+    ]
+   },
+   "Lettice": {
+    "wanted": 9,
+    "rendered": 8,
+    "skipped": [
+     "PE1"
+    ],
+    "steps": [],
+    "seeded": 8,
+    "words": 271,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS5",
+     "BS8",
+     "HE1",
+     "HE2",
+     "HL"
+    ]
+   },
+   "Margery": {
+    "wanted": 24,
+    "rendered": 23,
+    "skipped": [
+     "PE2"
+    ],
+    "steps": [
+     "other villages' households"
+    ],
+    "seeded": 19,
+    "words": 540,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "FA1",
+     "FA2",
+     "FA3",
+     "FA5",
+     "FA8",
+     "FA9",
+     "FA10",
+     "HL",
+     "NB-herder:Cowherd"
+    ]
+   },
+   "Maud": {
+    "wanted": 9,
+    "rendered": 8,
+    "skipped": [
+     "PE1"
+    ],
+    "steps": [],
+    "seeded": 8,
+    "words": 271,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS5",
+     "BS8",
+     "HE1",
+     "HE2",
+     "HL"
+    ]
+   },
+   "Nicholas": {
+    "wanted": 23,
+    "rendered": 22,
+    "skipped": [
+     "PE2"
+    ],
+    "steps": [
+     "other villages' households"
+    ],
+    "seeded": 18,
+    "words": 524,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "HE1",
+     "HE2",
+     "HE5",
+     "FA9",
+     "FA1",
+     "FA3",
+     "HL",
+     "NB-farmer:Croft"
+    ]
+   },
+   "Piers": {
+    "wanted": 9,
+    "rendered": 8,
+    "skipped": [
+     "PE1"
+    ],
+    "steps": [],
+    "seeded": 8,
+    "words": 291,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS5",
+     "BS8",
+     "FI1",
+     "FI2",
+     "HL"
+    ]
+   },
+   "Ralph": {
+    "wanted": 24,
+    "rendered": 23,
+    "skipped": [
+     "PE2"
+    ],
+    "steps": [
+     "other villages' households"
+    ],
+    "seeded": 17,
+    "words": 491,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "SM1",
+     "SM3",
+     "SM4",
+     "FA1",
+     "FA3",
+     "HL",
+     "NB-woodsman:Forester"
+    ]
+   },
+   "Roger": {
+    "wanted": 9,
+    "rendered": 8,
+    "skipped": [
+     "PE1"
+    ],
+    "steps": [],
+    "seeded": 8,
+    "words": 271,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS5",
+     "BS8",
+     "HE1",
+     "HE2",
+     "HL"
+    ]
+   },
+   "Rose": {
+    "wanted": 9,
+    "rendered": 8,
+    "skipped": [
+     "PE1"
+    ],
+    "steps": [],
+    "seeded": 8,
+    "words": 274,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS5",
+     "BS8",
+     "FA1",
+     "FA2",
+     "HL"
+    ]
+   },
+   "Sabina": {
+    "wanted": 25,
+    "rendered": 23,
+    "skipped": [
+     "PE2",
+     "HE3"
+    ],
+    "steps": [
+     "other villages' households"
+    ],
+    "seeded": 19,
+    "words": 566,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "HE1",
+     "HE2",
+     "HE4",
+     "HE5",
+     "HE7",
+     "FA1",
+     "FA3",
+     "HL",
+     "NB-farmer:Fielding"
+    ]
+   },
+   "Stephen": {
+    "wanted": 29,
+    "rendered": 27,
+    "skipped": [
+     "PE2",
+     "HL"
+    ],
+    "steps": [
+     "other villages' households",
+     "BS9"
+    ],
+    "seeded": 20,
+    "words": 613,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "PE1",
+     "FI1",
+     "FI2",
+     "FI3",
+     "FI9",
+     "FI10",
+     "FI11",
+     "FI12",
+     "FA9",
+     "SA4",
+     "CO1",
+     "NB-miller:Miller"
+    ]
+   },
+   "Thomas": {
+    "wanted": 23,
+    "rendered": 22,
+    "skipped": [
+     "PE2"
+    ],
+    "steps": [
+     "other villages' households"
+    ],
+    "seeded": 18,
+    "words": 524,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "HE1",
+     "HE2",
+     "HE5",
+     "FA9",
+     "FA1",
+     "FA3",
+     "HL",
+     "NB-farmer:Fielding"
+    ]
+   },
+   "Walter": {
+    "wanted": 22,
+    "rendered": 20,
+    "skipped": [
+     "PE2",
+     "FA7"
+    ],
+    "steps": [],
+    "seeded": 20,
+    "words": 523,
+    "over": false,
+    "long": [],
+    "ids": [
+     "BS1",
+     "BS2",
+     "BS3",
+     "BS4",
+     "BS5",
+     "BS6",
+     "BS7",
+     "BS8",
+     "BS9",
+     "PE1",
+     "FA1",
+     "FA2",
+     "FA3",
+     "FA6",
+     "HL",
+     "NV-fisher:Fisher",
+     "NV-woodsman:Forester",
+     "NB-herder:Hayward",
+     "NV-miller:Miller",
+     "NV-smith:Smith"
+    ]
+   },
+   "Wat": {
+    "wanted": 2,
+    "rendered": 2,
+    "skipped": [],
+    "steps": [],
+    "seeded": 2,
+    "words": 71,
+    "over": false,
+    "long": [],
+    "ids": [
+     "MI1",
+     "HL"
+    ]
+   }
+  }
+ },
+ "capacity": {
+  "Highcairn": {
+   "people": 6,
+   "standing": 4.7,
+   "worked": 49.0,
+   "best": 109.5
+  },
+  "Millford": {
+   "people": 8,
+   "standing": 15.5,
+   "worked": 100.4,
+   "best": 212.5
+  },
+  "Ashby": {
+   "people": 9,
+   "standing": 10.3,
+   "worked": 76.0,
+   "best": 159.7
+  },
+  "Reedholme": {
+   "people": 9,
+   "standing": 12.5,
+   "worked": 95.9,
+   "best": 203.6
+  },
+  "(region)": {
+   "people": 32,
+   "standing": 54.2,
+   "worked": 334.2,
+   "best": 697.1
+  }
+ }
+}
