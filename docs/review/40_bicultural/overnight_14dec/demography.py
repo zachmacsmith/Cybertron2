@@ -9,7 +9,8 @@ life record: conceptions, births, deaths; meals missed), turns.jsonl (each perso
 child with X", and refused tries) and state.json (each person's death day and cause). Nothing is written to a run. Per-run extracts
 are cached (default: a folder under the system temp dir); --fresh reads the runs again.
 
-Writes demography.md, demography.json, demography_fertility.png, demography_founders.png, demography_deaths.png next to this file.
+Writes demography.md, demography.json, demography_fertility.png, demography_founders.png, demography_couples.png and
+demography_deaths.png next to this file.
 
 Definitions (all counted at dawn, a day's state, with that night's conceptions and births):
 - fertile woman-day: a living woman whose stage is adult that dawn (life._try needs both partners adult; elders cannot conceive);
@@ -212,8 +213,12 @@ def scaled(days, L):
     return max(1, round(float(days) * L / float(LIFE["lifespan"])))
 
 
-def chance(units):
-    return float(LIFE["conceive"]["base"]) * (1 - math.exp(-float(LIFE["conceive"]["k"]) * float(units)))
+RUN_CONCEIVE = {"base": 0.8, "k": 0.5}     # what every run here ran on (v0.1, v0.1.1); v0.1.2 (D5-33, 14 Dec) moved LIFE to 0.9, 1.0
+
+
+def chance(units, c=None):
+    c = c or RUN_CONCEIVE
+    return float(c["base"]) * (1 - math.exp(-float(c["k"]) * float(units)))
 
 
 def rules(L=64):
@@ -231,11 +236,14 @@ def rules(L=64):
     out = {"lifespan": L, "spans": sp, "adult_at": adult_at, "elder_at": elder_at, "fertile_days": sp["adult"],
            "pregnancy": preg, "gap": gap, "cycle_min": cycle_min, "survive_to_adult": round(s_adult, 3), "max_births": {},
            "replacement": {}}
+    out["conceive_runs"], out["conceive_now"] = RUN_CONCEIVE, dict(LIFE["conceive"])
     for u in (1, 2, 3, 6):
-        p = chance(u)
-        cyc = cycle_min - 1 + 1 / p
-        out["max_births"][str(u)] = {"chance": round(p, 3), "cycle": round(cyc, 2), "per_40": round(40 * 1.0 / cyc * (sp["adult"] / 40), 2),
-                                     "per_fertile_life": round(sp["adult"] / cyc, 2)}
+        row = {}
+        for tag, c in (("", RUN_CONCEIVE), ("_v012", LIFE["conceive"])):
+            p = chance(u, c)
+            cyc = cycle_min - 1 + 1 / p
+            row.update({"chance" + tag: round(p, 3), "cycle" + tag: round(cyc, 2), "per_40" + tag: round(40 / cyc, 2)})
+        out["max_births"][str(u)] = row
     for f in (1.0, 2.0, 3.0):                       # the adult's sudden illness, times the rats' factor (stores.illness: 1 to 3)
         q = LIFE["old_age"]["adult"] * f
         lived = sum((1 - q) ** k for k in range(sp["adult"]))                                     # expected fertile days lived
@@ -392,7 +400,12 @@ def analyse(key, world, setup, note, x):
             if not any(mum in tries.get(d, {}).get(m, {}) for m in mine):
                 unmatched += 1
 
+    KEYS = ("fwd", "partnered_fwd", "able_fwd", "able_partnered_fwd", "woman_tried", "man_tried", "one_sided", "mutual", "mutual_partner",
+            "mutual_other", "mutual_able", "mutual_hungry", "mutual_unable", "eligible", "expected", "units_sum", "conceived", "births")
+
     def rates(c):
+        c = collections.Counter({k: 0 for k in KEYS}) + c
+        c = {k: c.get(k, 0) for k in KEYS}
         f = c["fwd"]
         return {**{k: round(v, 2) if isinstance(v, float) else v for k, v in c.items()},
                 "births_per_40_fwd": round(40 * c["births"] / f, 2) if f else None,
@@ -460,6 +473,9 @@ def analyse(key, world, setup, note, x):
             "conceptions_without_mutual_try": unmatched,
             "alive_series": {p: [alive_p[p][d] for d in days] for p in peoples},
             "household_series": {h: [alive_h[h].get(d, 0) for d in days] for h in households}, "days": days,
+            "fertile_women_series": [sum(1 for n, s in states[d].items() if s[0] == "adult" and (P.get(n) or {}).get("sex") == "f") for d in days],
+            "partnered_fertile_series": [sum(1 for n, s in states[d].items() if s[0] == "adult" and (P.get(n) or {}).get("sex") == "f"
+                                             and s[1] in states[d] and states[d][s[1]][0] == "adult") for d in days],
             "by_woman": {n: dict(c) for n, c in by_woman.items()}}
 
 
@@ -521,7 +537,7 @@ def charts(res, worlds, R):
     ax.axvline(rep, color=INK, lw=1, ls=(0, (4, 2)))
     ax.axvline(mx, color=GREY, lw=1, ls=":")
     ax.annotate(f"replacement {rep}", (rep, y[0] + 0.9), fontsize=7.5, color=INK, ha="center")
-    ax.annotate(f"rules' ceiling, 2 units a try: {mx}", (mx, y[0] + 0.9), fontsize=7.5, color=INK2, ha="center")
+    ax.annotate(f"rules' ceiling, 2 units a try: {mx}", (mx, y[0] + 0.9), fontsize=7.5, color=INK2, ha="right")
     ax.set_yticks(y)
     ax.set_yticklabels([r[0] for r in rows], fontsize=7)
     for sp in ("top", "right"):
@@ -567,6 +583,32 @@ def charts(res, worlds, R):
     fig.suptitle("Founders' fertile spans in run days, by world", fontsize=10.5, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     fig.savefig(os.path.join(HERE, "demography_founders.png"), dpi=140)
+    plt.close(fig)
+
+    # 4. women who can bear and have a grown partner, over the run, by world
+    ws4 = ["narrowdale", "fallowmere", "scattering"]
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.4), sharey=True)
+    for ax, w in zip(axes, ws4):
+        rr = [r for r in res if r["world"] == w]
+        for r in rr:
+            ax.plot(r["days"], r["fertile_women_series"], color=GREY, lw=1, alpha=0.6)
+            ax.plot(r["days"], r["partnered_fertile_series"], color=ORANGE, lw=1.4, alpha=0.75)
+        for x0 in range(24, 110, 32):                                   # winters: days 24-31 of each 32-day year
+            ax.axvspan(x0, x0 + 8, color="#e6eef9", zorder=0)
+        ax.set_title(f"{WORLD_NAME[w]} ({len(rr)} runs)", fontsize=9.5, loc="left")
+        ax.grid(axis="y", color="#e6e6e6", lw=0.8)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        ax.tick_params(labelsize=7.5, colors=INK2)
+        ax.set_xlabel("day (shaded: winter)", fontsize=8)
+        ax.set_xlim(0, max(r["days"][-1] for r in rr) + 2)
+    axes[0].set_ylabel("women", fontsize=8)
+    fig.legend([plt.Line2D([0], [0], color=GREY, lw=1.5), plt.Line2D([0], [0], color=ORANGE, lw=1.8)],
+               ["adult women alive (may bear)", "of them with a living adult partner"], loc="upper right", ncol=2, frameon=False,
+               fontsize=8)
+    fig.suptitle("Women who may bear, and those with a partner who may father, each dawn (a line a run)", fontsize=10.5, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    fig.savefig(os.path.join(HERE, "demography_couples.png"), dpi=140)
     plt.close(fig)
 
     # 3. deaths by kind, pooled by world and people status
@@ -640,9 +682,12 @@ def write_md(res, worlds, R):
             f"{R['cycle_min']} nights. An elder's median days left: {R['elder_median_days']}.",
             f"- Born child reaching adulthood with care, housed and helped at birth, fed: {R['survive_to_adult']} (birth 0.015, infant 0.02 "
             "a night for 4 nights, child 0.005 a night for 8; youths have no age death).", "",
-            "| units a try | chance a night | mean cycle (nights) | births in a 40-day fertile span, at most |", "|---|---|---|---|"]
+            f"Conception odds a mutual try-night: the runs' {R['conceive_runs']} (0.8 x (1 - e^(-0.5 x units))); v0.1.2 (D5-33, built 14 Dec "
+            f"after every run here) {R['conceive_now']}.", "",
+            "| units a try | chance a night (runs) | mean cycle, nights (runs) | births in a 40-day span at most (runs) | chance (v0.1.2) | "
+            "births in 40 days at most (v0.1.2) |", "|---|---|---|---|---|---|"]
     for u, m in R["max_births"].items():
-        out.append(f"| {u} | {m['chance']} | {m['cycle']} | {m['per_40']} |")
+        out.append(f"| {u} | {m['chance']} | {m['cycle']} | {m['per_40']} | {m['chance_v012']} | {m['per_40_v012']} |")
     out += ["", "| adult illness factor (rats, 1 to 3) | fertile days lived of 40 | births per woman's span for replacement |", "|---|---|---|"]
     for f, m in R["replacement"].items():
         out.append(f"| x{f} | {m['fertile_days_lived']} | {m['births_per_fertile_life']} |")

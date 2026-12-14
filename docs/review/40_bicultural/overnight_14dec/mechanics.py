@@ -377,18 +377,34 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default="/home/user/mono1")
     ap.add_argument("--out", default=str(HERE / "mechanics.json"))
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--reaggregate", action="store_true", help="recompute the per-technique and per-verb tables from --out")
     args = ap.parse_args()
+    if args.reaggregate:
+        out = aggregate(json.loads(Path(args.out).read_text()))
+        Path(args.out).write_text(json.dumps(out, indent=1, sort_keys=False, default=str))
+        return
     root = Path(args.runs)
     fams = run_dirs(root)
     out = {"families": {}, "runs": {}, "worlds": {}, "engine": {}}
-    for fam, ds in fams.items():
-        out["families"][fam] = [d.name for d in ds]
-        if ds:
-            print("seeding", fam, ds[0].name, file=sys.stderr)
-            out["worlds"][fam] = seeding(ds[0])
-        for d in ds:
-            print("counting", d.name, file=sys.stderr)
-            out["runs"][d.name] = {"family": fam, **count_run(d)}
+    from concurrent.futures import ProcessPoolExecutor
+    jobs = {}
+    with ProcessPoolExecutor(max_workers=args.workers) as ex:
+        for fam, ds in fams.items():
+            out["families"][fam] = [d.name for d in ds]
+            if ds:                                                   # a world seeded as the LLM runs were (not the 8-day bot run)
+                first = next((d for d in ds if "bot" not in d.name), ds[0])
+                jobs[("world", fam)] = ex.submit(seeding, first)
+            for d in ds:
+                jobs[("run", fam, d.name)] = ex.submit(count_run, d)
+        for key, fut in jobs.items():
+            res = fut.result()
+            print("done", key, file=sys.stderr, flush=True)
+            if key[0] == "world":
+                out["worlds"][key[1]] = res
+            else:
+                out["runs"][key[2]] = {"family": key[1], **res}
+    out["runs"] = {k: out["runs"][k] for fam in fams for k in out["families"][fam]}
     out["engine"] = {
         "verbs": list(V.VERB),
         "techniques": {t: {"verb": x["verb"], "basic": bool(x.get("basic")), "pack": x.get("pack"), "units": x.get("units"),
@@ -410,23 +426,35 @@ def main():
         tot[fam] = {k: dict(v) for k, v in agg.items()}
         tot[fam]["planned_model"] = {k: dict(v) for k, v in pm.items()}
     out["totals"] = tot
-    # per technique, across all families
+    aggregate(out)
+    Path(args.out).write_text(json.dumps(out, indent=1, sort_keys=False, default=str))
+    print("wrote", args.out, file=sys.stderr)
+
+
+DOING = ("gather", "work", "make", "build", "set", "tend")     # acts that do a craft (teach, learn, watch name one: counted apart)
+
+
+def aggregate(out):
+    """Per technique and per verb, across families, from the per-family totals."""
+    tot = out["totals"]
     per = {}
     for t in TECH:
-        row = {"planned": 0, "done": 0, "refused": 0, "failed": 0, "by_family": {}, "planned_by_model": collections.Counter()}
+        row = {"planned": 0, "done": 0, "refused": 0, "failed": 0, "lessons": 0, "by_family": {}, "planned_by_model": collections.Counter()}
         for fam, T in tot.items():
-            p = sum(n for k, n in T["planned"].items() if k.split("|", 1)[1] == t)
+            p = sum(n for k, n in T["planned"].items() if k.split("|", 1)[1] == t and k.split("|", 1)[0] in DOING)
+            ls = sum(n for k, n in T["planned"].items() if k.split("|", 1)[1] == t and k.split("|", 1)[0] in ("teach", "learn", "watch"))
             dn = sum(n for k, n in T["done"].items() if k.split("|", 1)[1] == t)
             rf = sum(n for k, n in T["refused"].items() if k.split("|", 1)[1] == t)
             fl = T["failed"].get(t, 0)
             for k, v in T["planned_model"].items():
-                if k.split("|", 1)[1] == t:
+                if k.split("|", 1)[1] == t and k.split("|", 1)[0] in DOING:
                     row["planned_by_model"].update(v)
-            row["by_family"][fam] = {"planned": p, "done": dn, "refused": rf, "failed": fl}
+            row["by_family"][fam] = {"planned": p, "done": dn, "refused": rf, "failed": fl, "lessons": ls}
             row["planned"] += p
             row["done"] += dn
             row["refused"] += rf
             row["failed"] += fl
+            row["lessons"] += ls
         row["planned_by_model"] = dict(row["planned_by_model"])
         per[t] = row
     out["per_technique"] = per
@@ -448,8 +476,7 @@ def main():
         row["planned_by_model"] = dict(row["planned_by_model"])
         perv[v] = row
     out["per_verb"] = perv
-    Path(args.out).write_text(json.dumps(out, indent=1, sort_keys=False, default=str))
-    print("wrote", args.out, file=sys.stderr)
+    return out
 
 
 if __name__ == "__main__":

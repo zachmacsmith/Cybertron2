@@ -1,0 +1,290 @@
+# Food returns
+
+<!-- the tables below are written by food_returns.py; edit above this line -->
+
+## Table 0. By source, all runs pooled (Narrowdale, Fallowmere, the Scattering, the heads arms; Marchwater's 8 days left out)
+
+Fields' nominal is net of seed (a hoed, weeded plot); milk's is a full act (6 cows in milk); slaughter's a cow. Eggs take no act. The weir's acts are the takings from it.
+
+| Source | Meals made | Share of food made | Acts | Units of work | Meals an act | Meals a unit | Rules' nominal a unit | Capital it needs |
+|---|---|---|---|---|---|---|---|---|
+| fields | 6007 | 19% | 6626 | 6745 | 0.91 | 0.89 (net of seed: 0.36) | 1.6 | seed, field plots, oxen and plough (to break ground) |
+| gathering | 3280 | 10% | 20633 | 20633 | 0.16 | 0.16 | 0.45 | none |
+| fishing: line | 4624 | 14% | 6127 | 6127 | 0.75 | 0.75 | 0.46 | a hand line or rod |
+| fishing: by hand | 718 | 2% | 3379 | 3379 | 0.21 | 0.21 | 0.28 | none |
+| fishing: weir | 4599 | 14% | 270 | 270 | 17.03 | 17.03 | - | a weir (built: 12 units, 20 timber, 10 withies) |
+| fishing: water sets | 2402 | 7% | 2182 | 2182 | 1.10 | 1.10 | 1.5 | wicker traps, gill nets, set lines |
+| hunting: active | 277 | 1% | 1450 | 3336 | 0.19 | 0.08 | 0.5 | a weapon (x2 to x6) |
+| hunting: snares | 776 | 2% | 1557 | 1557 | 0.50 | 0.50 | 0.5 | snares |
+| milk | 1964 | 6% | 1171 | 1171 | 1.68 | 1.68 | 4.6 | cows in milk |
+| slaughter | 5908 | 18% | 114 | 228 | 51.82 | 25.91 | 45.0 | the herd itself (drawn down) |
+| eggs | 1610 | 5% | 0 | 0 | 0.00 | 0.00 | - | hens |
+
+## Table 1. Food made by source, every run (meals; share of all food made in brackets)
+
+Food made = the food value of every good the source brought into being (the engine's `create` ledger), days 0 to the run's last day. Not counted as made: herd beasts that died (`died`: their meat lay as a carcass; `taken`: what of it anyone took up). Lost = spoilt in store, gone off in hand or in a set, eaten in store or robbed by wild kinds. Eaten and stores in meals; a person eats about 1.0 to 1.3 a night.
+
+| Run | Days | Person-nights | fields | gather | line | hand-fish | weir | water sets | hunt | snares | milk | slaughter | eggs | made a person-night | eaten a person-night | lost | store at start (a head) | store at end | died / taken |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Narrowdale** | | | | | | | | | | | | | | | | | | | |
+| Narrowdale 1 (Ash haiku55, Reed opus55) | 46 | 988 | 29 (2%) | 150 (13%) | 219 (19%) | 17 (1%) | 130 (11%) | 267 (23%) | 26 (2%) | 59 (5%) | 117 (10%) | 58 (5%) | 100 (8%) | 1.19 | 1.09 | 494 | 483 (22) | 16 | 76 / 0 |
+| Narrowdale 2 (Ash opus55, Reed haiku55) | 46 | 1015 | 164 (13%) | 146 (12%) | 199 (16%) | 44 (4%) | 73 (6%) | 163 (13%) | 21 (2%) | 14 (1%) | 76 (6%) | 241 (19%) | 99 (8%) | 1.22 | 1.07 | 443 | 483 (22) | 108 | 38 / 0 |
+| Narrowdale 3 (Ash haiku55, Reed haiku55) | 46 | 708 | 74 (11%) | 98 (14%) | 50 (7%) | 44 (6%) | 61 (9%) | 152 (22%) | 1 (0%) | 40 (6%) | 74 (11%) |  | 98 (14%) | 0.98 | 1.08 | 336 | 483 (22) | 101 | 110 / 0 |
+| Narrowdale 7 (Ash heads opus55, Reed haiku55) | 61 | 1092 | 143 (10%) | 215 (15%) | 231 (16%) | 34 (2%) | 28 (2%) | 254 (18%) | 6 (0%) | 30 (2%) | 126 (9%) | 263 (19%) | 79 (6%) | 1.29 | 1.09 | 600 | 483 (22) | 107 | 138 / 3 |
+| Narrowdale 8 (Ash haiku55, Reed heads opus55) | 61 | 1038 | 250 (19%) | 154 (12%) | 174 (13%) | 29 (2%) | 156 (12%) | 176 (13%) | 25 (2%) | 47 (4%) | 86 (6%) | 155 (12%) | 72 (6%) | 1.28 | 1.07 | 564 | 483 (22) | 62 | 61 / 36 |
+| Narrowdale 9 (Ash heads fable52, Reed heads opus55) | 101 | 1526 | 311 (15%) | 219 (11%) | 444 (22%) | 37 (2%) | 139 (7%) | 234 (11%) | 5 (0%) | 114 (6%) | 196 (10%) | 259 (13%) | 90 (4%) | 1.34 | 1.09 | 812 | 483 (22) | 13 | 147 / 78 |
+| Narrowdale 10 (Ash heads opus55, Reed heads fable52) | 91 | 1953 | 867 (27%) | 275 (9%) | 541 (17%) | 69 (2%) | 352 (11%) | 327 (10%) | 9 (0%) | 66 (2%) | 142 (4%) | 443 (14%) | 95 (3%) | 1.63 | 1.13 | 1188 | 483 (22) | 130 | 174 / 9 |
+| **Marchwater** | | | | | | | | | | | | | | | | | | | |
+| Marchwater 1 (Ash sonnet55, Reed haiku55) | 9 | 295 |  | 31 (18%) | 27 (15%) | 7 (4%) |  | 39 (22%) |  | 2 (1%) | 20 (12%) |  | 48 (28%) | 0.60 | 1.02 | 107 | 693 (22) | 432 | 0 / 0 |
+| Marchwater 2 (Ash haiku55, Reed sonnet55) | 8 | 262 | 2 (1%) | 15 (10%) | 33 (21%) | 6 (4%) |  | 26 (17%) |  | 10 (6%) | 18 (12%) |  | 46 (30%) | 0.59 | 1.05 | 77 | 693 (22) | 369 | 0 / 0 |
+| **Fallowmere, monocultures** | | | | | | | | | | | | | | | | | | | |
+| Fallowmere haiku55 s2311 | 60 | 339 | 148 (21%) | 43 (6%) | 18 (2%) | 1 (0%) | 407 (57%) | 28 (4%) |  | 3 (0%) | 32 (4%) |  | 30 (4%) | 2.09 | 1.02 | 368 | 242 (20) | 88 | 552 / 0 |
+| Fallowmere haiku55 s2312 | 60 | 372 | 44 (6%) | 77 (11%) | 12 (2%) | 19 (3%) | 456 (63%) | 26 (4%) |  | 14 (2%) | 27 (4%) |  | 50 (7%) | 1.95 | 1.06 | 386 | 242 (20) | 103 | 116 / 0 |
+| Fallowmere haiku55 s2313 | 60 | 429 | 44 (5%) | 90 (10%) | 74 (8%) | 9 (1%) | 383 (41%) | 28 (3%) | 5 (1%) | 8 (1%) | 11 (1%) | 252 (27%) | 29 (3%) | 2.18 | 1.10 | 514 | 242 (20) | 78 | 0 / 0 |
+| Fallowmere haiku55 s2314 | 60 | 245 | 8 (3%) | 27 (10%) | 58 (22%) | 6 (2%) | 64 (24%) | 28 (10%) | 1 (0%) | 11 (4%) | 27 (10%) |  | 36 (14%) | 1.09 | 1.03 | 142 | 242 (20) | 72 | 428 / 0 |
+| Fallowmere haiku55 s2315 | 50 | 282 | 42 (8%) | 58 (11%) |  | 3 (1%) | 263 (52%) | 38 (8%) | 1 (0%) | 21 (4%) | 50 (10%) |  | 31 (6%) | 1.80 | 0.98 | 323 | 242 (20) | 115 | 14 / 6 |
+| Fallowmere haiku55 s2316 | 41 | 200 |  | 34 (26%) |  | 3 (2%) | 5 (4%) | 27 (21%) |  | 3 (2%) | 18 (14%) |  | 38 (29%) | 0.64 | 0.87 | 64 | 242 (20) | 73 | 53 / 0 |
+| Fallowmere opus55 s2311 | 60 | 752 | 343 (21%) | 55 (3%) | 393 (24%) | 8 (0%) | 581 (36%) | 82 (5%) | 1 (0%) | 51 (3%) | 44 (3%) | 29 (2%) | 51 (3%) | 2.18 | 1.17 | 423 | 242 (20) | 262 | 578 / 0 |
+| Fallowmere sonnet55 s2311 | 60 | 474 | 73 (11%) | 78 (12%) |  | 32 (5%) | 232 (36%) | 32 (5%) |  |  | 82 (13%) | 86 (13%) | 28 (4%) | 1.36 | 1.04 | 245 | 242 (20) | 31 | 41 / 7 |
+| Fallowmere sonnet55 s2312 | 60 | 684 | 332 (23%) | 65 (4%) | 288 (20%) | 24 (2%) | 385 (27%) | 30 (2%) | 1 (0%) |  | 84 (6%) | 173 (12%) | 60 (4%) | 2.11 | 1.10 | 505 | 242 (20) | 186 | 0 / 0 |
+| Fallowmere sonnet55 s2313 | 60 | 661 | 578 (43%) | 87 (6%) | 358 (27%) | 4 (0%) | 42 (3%) | 31 (2%) | 10 (1%) |  | 86 (6%) | 115 (9%) | 34 (2%) | 2.04 | 1.12 | 286 | 242 (20) | 321 | 7 / 0 |
+| **the Scattering, monocultures** | | | | | | | | | | | | | | | | | | | |
+| Scattering haiku45 s2311 | 37 | 314 |  | 44 (40%) | 9 (8%) | 9 (8%) |  | 4 (3%) | 1 (1%) | 5 (5%) | 9 (8%) |  | 30 (27%) | 0.35 | 1.01 | 73 | 349 (22) | 13 | 187 / 0 |
+| Scattering haiku55 s2311 | 42 | 423 | 26 (8%) | 69 (22%) | 12 (4%) | 14 (4%) |  | 30 (10%) |  | 14 (4%) | 30 (10%) | 90 (28%) | 31 (10%) | 0.75 | 1.05 | 215 | 349 (22) | 37 | 227 / 67 |
+| Scattering haiku55 s2312 | 41 | 492 | 30 (6%) | 79 (16%) | 11 (2%) | 26 (5%) |  | 22 (4%) |  | 32 (6%) | 47 (10%) | 209 (43%) | 30 (6%) | 0.99 | 1.06 | 244 | 349 (22) | 12 | 93 / 17 |
+| Scattering haiku55 s2313 | 50 | 473 | 40 (8%) | 82 (16%) | 29 (6%) | 19 (4%) |  | 38 (8%) |  | 22 (4%) | 34 (7%) | 209 (42%) | 25 (5%) | 1.05 | 1.08 | 264 | 349 (22) | 36 | 72 / 9 |
+| Scattering haiku55 s2314 | 50 | 490 | 1 (0%) | 78 (14%) | 65 (11%) | 16 (3%) |  | 35 (6%) | 3 (0%) | 29 (5%) | 54 (9%) | 245 (43%) | 47 (8%) | 1.17 | 1.06 | 358 | 349 (22) | 38 | 177 / 12 |
+| Scattering haiku55 s2315 | 50 | 522 | 53 (10%) | 88 (16%) | 87 (16%) | 17 (3%) |  | 38 (7%) |  | 30 (6%) | 47 (9%) | 148 (27%) | 36 (7%) | 1.04 | 1.10 | 282 | 349 (22) | 68 | 114 / 66 |
+| Scattering haiku55 s2316 | 47 | 444 | 28 (8%) | 58 (17%) | 57 (17%) | 9 (3%) |  | 22 (7%) |  | 38 (12%) | 41 (12%) | 58 (17%) | 21 (6%) | 0.75 | 1.07 | 144 | 349 (22) | 28 | 166 / 28 |
+| Scattering opus55 s2311 | 50 | 695 | 320 (26%) | 89 (7%) | 336 (27%) | 8 (1%) |  | 46 (4%) |  | 66 (5%) | 62 (5%) | 295 (24%) | 32 (3%) | 1.80 | 1.14 | 452 | 349 (22) | 210 | 113 / 32 |
+| Scattering sonnet45 s2311 | 50 | 488 | 202 (21%) | 75 (8%) | 4 (0%) | 15 (2%) |  | 25 (3%) |  | 4 (0%) | 28 (3%) | 572 (60%) | 32 (3%) | 1.96 | 1.04 | 621 | 349 (22) | 37 | 76 / 0 |
+| Scattering sonnet5 s2311 | 50 | 565 | 44 (8%) | 106 (20%) | 117 (22%) | 50 (10%) |  | 25 (5%) |  | 5 (1%) | 40 (8%) | 115 (22%) | 32 (6%) | 0.94 | 1.09 | 246 | 349 (22) | 9 | 203 / 33 |
+| Scattering sonnet55 s2311 | 43 | 614 | 84 (16%) | 81 (15%) | 181 (34%) | 38 (7%) |  | 32 (6%) | 1 (0%) | 8 (2%) | 37 (7%) | 29 (6%) | 36 (7%) | 0.86 | 1.04 | 159 | 349 (22) | 2 | 135 / 13 |
+| Scattering sonnet55 s2312 | 42 | 587 | 10 (2%) | 104 (20%) | 160 (31%) | 32 (6%) |  | 26 (5%) |  | 6 (1%) | 49 (10%) | 86 (17%) | 38 (8%) | 0.87 | 1.09 | 176 | 349 (22) | 4 | 255 / 33 |
+| Scattering sonnet55 s2313 | 50 | 673 | 58 (10%) | 156 (26%) | 85 (14%) | 22 (4%) |  | 30 (5%) | 72 (12%) | 5 (1%) | 39 (6%) | 86 (14%) | 44 (7%) | 0.89 | 1.09 | 189 | 349 (22) | 3 | 138 / 54 |
+| **heads arms** | | | | | | | | | | | | | | | | | | | |
+| Fallowmere heads: Opus heads, Haiku rest | 60 | 750 | 628 (38%) | 58 (4%) | 19 (1%) | 7 (0%) | 528 (32%) | 32 (2%) | 40 (2%) |  | 12 (1%) | 270 (16%) | 40 (2%) | 2.18 | 1.13 | 517 | 242 (20) | 258 | 173 / 0 |
+| Fallowmere heads: Fable heads, Haiku rest | 60 | 738 | 366 (20%) | 65 (4%) | 85 (5%) | 6 (0%) | 313 (17%) |  | 28 (2%) | 22 (1%) | 52 (3%) | 853 (47%) | 40 (2%) | 2.48 | 1.14 | 708 | 242 (20) | 228 | 0 / 0 |
+| the Scattering heads: Opus heads, Haiku rest | 50 | 759 | 607 (56%) | 79 (7%) | 145 (13%) | 22 (2%) |  | 32 (3%) | 10 (1%) | 4 (0%) | 56 (5%) | 86 (8%) | 41 (4%) | 1.43 | 1.10 | 258 | 349 (22) | 126 | 121 / 31 |
+| the Scattering heads: Fable heads, Haiku rest | 50 | 665 | 59 (6%) | 100 (10%) | 162 (17%) | 24 (2%) |  | 37 (4%) | 11 (1%) | 5 (0%) | 49 (5%) | 482 (50%) | 32 (3%) | 1.45 | 1.06 | 450 | 349 (22) | 76 | 83 / 0 |
+
+## Table 2. Work by source and its return, pooled by world (acts, units of work, meals an act and a unit)
+
+Units: TECHNIQUES units an act (hunt the wild 2, stalk 3, a drive 4, slaughter 2, guard the field 2, most others 1); a working day is about 6 units. Fields: every field act (sow, hoe, plough, weed, reap, manure, pest work, guarding, clearing); the meals are gross, net of seed in Table 3. Sets: setting acts plus one tending act a set a day.
+
+| Group | fields: acts / meals an act / a unit | gather: acts / meals an act / a unit | line: acts / meals an act / a unit | hand-fish: acts / meals an act / a unit | weir: acts / meals an act / a unit | water sets: acts / meals an act / a unit | hunt: acts / meals an act / a unit | snares: acts / meals an act / a unit | milk: acts / meals an act / a unit | slaughter: acts / meals an act / a unit |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Narrowdale | 1833 / 1.00 / 0.98 | 7889 / 0.16 / 0.16 | 2324 / 0.80 / 0.80 | 1163 / 0.24 / 0.24 | 60 / 15.63 / 15.63 | 1348 / 1.17 / 1.17 | 547 / 0.17 / 0.08 | 698 / 0.53 / 0.53 | 379 / 2.16 / 2.16 | 34 / 41.72 / 20.86 |
+| Marchwater | 204 / 0.01 / 0.01 | 211 / 0.22 / 0.22 | 127 / 0.47 / 0.47 | 75 / 0.16 / 0.16 | 0 | 74 / 0.89 / 0.89 | 6 / 0.00 / 0.00 | 19 / 0.63 / 0.63 | 18 / 2.16 / 2.16 | 0 |
+| Fallowmere, monocultures | 1871 / 0.86 / 0.85 | 4289 / 0.14 / 0.14 | 1527 / 0.79 / 0.79 | 415 / 0.26 / 0.26 | 168 / 16.78 / 16.78 | 165 / 2.13 / 2.13 | 183 / 0.10 / 0.04 | 199 / 0.56 / 0.56 | 317 / 1.45 / 1.45 | 16 / 40.95 / 20.48 |
+| the Scattering, monocultures | 1101 / 0.81 / 0.80 | 6351 / 0.17 / 0.17 | 1653 / 0.70 / 0.70 | 1447 / 0.19 / 0.19 | 0 | 506 / 0.74 / 0.74 | 428 / 0.18 / 0.08 | 565 / 0.47 / 0.47 | 358 / 1.44 / 1.44 | 40 / 53.55 / 26.77 |
+| heads arms | 1821 / 0.91 / 0.90 | 2104 / 0.14 / 0.14 | 623 / 0.66 / 0.66 | 354 / 0.17 / 0.17 | 42 / 20.03 / 20.03 | 163 / 0.63 / 0.63 | 292 / 0.30 / 0.13 | 95 / 0.33 / 0.33 | 117 / 1.44 / 1.44 | 24 / 70.50 / 35.25 |
+| all runs | 6830 / 0.88 / 0.86 | 20844 / 0.16 / 0.16 | 6254 / 0.75 / 0.75 | 3454 / 0.21 / 0.21 | 270 / 17.03 / 17.03 | 2256 / 1.09 / 1.09 | 1456 / 0.19 / 0.08 | 1576 / 0.50 / 0.50 | 1189 / 1.68 / 1.68 | 114 / 51.82 / 25.91 |
+
+## Table 3. Fields: seed, reaped, and the return on seed and on work, by run
+
+Reaped = grain, rye and beans reaped (green at their green value), all sowings, including crops standing at the start. Seed = grain, rye and beans used in sowing. Standing at start/end: the food a standing crop would give if reaped (its `left`, in kg of grain). Net = reaped minus seed, in meals. A unit of work is a field act's unit.
+
+| Run | Field plots | Seed sown (kg) | Reaped (meals) | Reaped / seed (food value) | Standing at start (kg) | Standing at end (kg) | Field units | Net meals a unit | Field units a share of all work |
+|---|---|---|---|---|---|---|---|---|---|
+| Narrowdale 1 (Ash haiku55, Reed opus55) | 12 | 116 | 29 | 0.36 | 0 | 18 | 139 | -0.37 | 3.2% |
+| Narrowdale 2 (Ash opus55, Reed haiku55) | 12 | 141 | 164 | 1.66 | 0 | 0 | 206 | 0.32 | 4.8% |
+| Narrowdale 3 (Ash haiku55, Reed haiku55) | 12 | 41 | 74 | 2.57 | 0 | 0 | 136 | 0.33 | 4.2% |
+| Narrowdale 7 (Ash heads opus55, Reed haiku55) | 12 | 84 | 143 | 2.42 | 0 | 0 | 119 | 0.70 | 2.4% |
+| Narrowdale 8 (Ash haiku55, Reed heads opus55) | 12 | 112 | 250 | 3.18 | 0 | 0 | 192 | 0.89 | 4.3% |
+| Narrowdale 9 (Ash heads fable52, Reed heads opus55) | 12 | 168 | 311 | 2.67 | 0 | 154 | 325 | 0.60 | 5.2% |
+| Narrowdale 10 (Ash heads opus55, Reed heads fable52) | 12 | 340 | 867 | 3.67 | 0 | 0 | 766 | 0.82 | 9.1% |
+| Marchwater 1 (Ash sonnet55, Reed haiku55) | 18 | 94 | 0 | 0.00 | 0 | 140 | 98 | -0.67 | 9.1% |
+| Marchwater 2 (Ash haiku55, Reed sonnet55) | 18 | 211 | 2 | 0.01 | 0 | 265 | 108 | -1.35 | 11.7% |
+| Fallowmere haiku55 s2311 | 10 | 167 | 148 | 1.26 | 0 | 0 | 208 | 0.15 | 14.7% |
+| Fallowmere haiku55 s2312 | 10 | 84 | 44 | 0.75 | 0 | 0 | 87 | -0.17 | 5.2% |
+| Fallowmere haiku55 s2313 | 10 | 144 | 44 | 0.44 | 0 | 0 | 141 | -0.39 | 7.2% |
+| Fallowmere haiku55 s2314 | 10 | 61 | 8 | 0.18 | 0 | 0 | 106 | -0.33 | 10.5% |
+| Fallowmere haiku55 s2315 | 10 | 59 | 42 | 1.01 | 0 | 0 | 85 | 0.01 | 7.5% |
+| Fallowmere haiku55 s2316 | 10 | 88 | 0 | 0.00 | 0 | 0 | 141 | -0.43 | 20.9% |
+| Fallowmere opus55 s2311 | 10 | 329 | 343 | 1.50 | 0 | 10 | 447 | 0.26 | 13.2% |
+| Fallowmere sonnet55 s2311 | 10 | 161 | 73 | 0.65 | 0 | 0 | 128 | -0.30 | 8.3% |
+| Fallowmere sonnet55 s2312 | 10 | 346 | 332 | 1.38 | 0 | 0 | 256 | 0.36 | 11.0% |
+| Fallowmere sonnet55 s2313 | 10 | 354 | 578 | 2.34 | 0 | 0 | 291 | 1.14 | 11.5% |
+| Scattering haiku45 s2311 | 10 | 74 | 0 | 0.00 | 0 | 0 | 61 | -0.85 | 5.0% |
+| Scattering haiku55 s2311 | 10 | 47 | 26 | 0.80 | 0 | 0 | 39 | -0.16 | 2.2% |
+| Scattering haiku55 s2312 | 10 | 103 | 30 | 0.42 | 0 | 52 | 107 | -0.39 | 5.0% |
+| Scattering haiku55 s2313 | 10 | 60 | 40 | 0.97 | 0 | 0 | 65 | -0.02 | 3.2% |
+| Scattering haiku55 s2314 | 10 | 31 | 1 | 0.05 | 0 | 0 | 83 | -0.25 | 4.0% |
+| Scattering haiku55 s2315 | 10 | 51 | 53 | 1.50 | 0 | 0 | 62 | 0.29 | 2.6% |
+| Scattering haiku55 s2316 | 10 | 86 | 28 | 0.47 | 0 | 0 | 86 | -0.37 | 4.6% |
+| Scattering opus55 s2311 | 10 | 247 | 320 | 1.90 | 0 | 49 | 212 | 0.72 | 7.2% |
+| Scattering sonnet45 s2311 | 10 | 183 | 202 | 1.58 | 0 | 0 | 116 | 0.64 | 7.5% |
+| Scattering sonnet5 s2311 | 10 | 66 | 44 | 0.94 | 0 | 0 | 122 | -0.02 | 5.3% |
+| Scattering sonnet55 s2311 | 10 | 102 | 84 | 1.19 | 0 | 15 | 63 | 0.21 | 3.0% |
+| Scattering sonnet55 s2312 | 10 | 95 | 10 | 0.16 | 0 | 0 | 58 | -0.95 | 2.9% |
+| Scattering sonnet55 s2313 | 10 | 90 | 58 | 0.91 | 0 | 0 | 50 | -0.11 | 2.1% |
+| Fallowmere heads: Opus heads, Haiku rest | 10 | 304 | 628 | 2.98 | 0 | 19 | 646 | 0.65 | 19.4% |
+| Fallowmere heads: Fable heads, Haiku rest | 10 | 393 | 366 | 1.34 | 0 | 0 | 384 | 0.24 | 12.1% |
+| the Scattering heads: Opus heads, Haiku rest | 10 | 298 | 607 | 2.92 | 0 | 268 | 649 | 0.61 | 19.4% |
+| the Scattering heads: Fable heads, Haiku rest | 10 | 110 | 59 | 0.78 | 0 | 0 | 169 | -0.10 | 6.5% |
+
+## Table 4. Herds, hens, stocks: sustainable or drawn down, by run
+
+Herd head = cows + oxen + bulls + calves, first and last dawn. Milk a cow-day: meals of milk a cow in milk a day (mean of the first and last dawn's cows in milk). Eggs a hen-day: meals. Fish and shallows S/K: the stock over its capacity, summed over the world's waters, first and last dawn. Set catch: what snares and water sets caught; taken: what was taken out of them by hand.
+
+| Run | Herd head | Slaughter meals | Beasts died (meals) / carcass meat taken | Milk meals / a cow-day | Hens | Eggs meals / a hen-day | Fish S/K | Shallows S/K | Set catch / taken (meals) | Weir builds |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Narrowdale 1 (Ash haiku55, Reed opus55) | 11 to 11 | 58 | 76 / 0 | 117 / 1.09 | 36 to 12 | 100 / 0.090 | 1.00 to 0.80 | 1.00 to 0.84 | 327 / 275 | 0 |
+| Narrowdale 2 (Ash opus55, Reed haiku55) | 11 to 9 | 241 | 38 / 0 | 76 / 0.65 | 36 to 7 | 99 / 0.100 | 1.00 to 0.84 | 1.00 to 0.91 | 177 / 161 | 0 |
+| Narrowdale 3 (Ash haiku55, Reed haiku55) | 11 to 10 | 0 | 110 / 0 | 74 / 0.68 | 36 to 8 | 98 / 0.097 | 1.00 to 0.88 | 1.00 to 0.93 | 192 / 179 | 0 |
+| Narrowdale 7 (Ash heads opus55, Reed haiku55) | 11 to 5 | 263 | 138 / 3 | 126 / 0.96 | 36 to 1 | 79 / 0.070 | 1.00 to 0.95 | 1.00 to 0.84 | 284 / 259 | 0 |
+| Narrowdale 8 (Ash haiku55, Reed heads opus55) | 11 to 12 | 155 | 61 / 36 | 86 / 0.52 | 36 to 1 | 72 / 0.064 | 1.00 to 1.02 | 1.00 to 0.92 | 223 / 199 | 0 |
+| Narrowdale 9 (Ash heads fable52, Reed heads opus55) | 11 to 5 | 259 | 147 / 78 | 196 / 0.89 | 36 to 0 | 90 / 0.050 | 1.00 to 0.89 | 1.00 to 0.96 | 348 / 307 | 0 |
+| Narrowdale 10 (Ash heads opus55, Reed heads fable52) | 11 to 1 | 443 | 174 / 9 | 142 / 1.04 | 36 to 0 | 95 / 0.058 | 1.00 to 1.29 | 1.00 to 0.88 | 393 / 345 | 0 |
+| Marchwater 1 (Ash sonnet55, Reed haiku55) | 11 to 11 | 0 | 0 / 0 | 20 / 0.92 | 48 to 28 | 48 / 0.142 | 1.00 to 0.75 | 1.00 to 0.97 | 42 / 36 | 0 |
+| Marchwater 2 (Ash haiku55, Reed sonnet55) | 11 to 11 | 0 | 0 / 0 | 18 / 0.91 | 48 to 32 | 46 / 0.143 | 1.00 to 0.85 | 1.00 to 0.97 | 36 / 27 | 0 |
+| Fallowmere haiku55 s2311 | 11 to 0 | 0 | 552 / 0 | 32 / 0.32 | 18 to 0 | 30 / 0.056 | 1.00 to 1.46 | 1.00 to 1.00 | 31 / 30 | 0 |
+| Fallowmere haiku55 s2312 | 11 to 0 | 0 | 116 / 0 | 27 / 0.24 | 18 to 2 | 50 / 0.084 | 1.00 to 1.47 | 1.00 to 0.99 | 40 / 39 | 0 |
+| Fallowmere haiku55 s2313 | 11 to 11 | 252 | 0 / 0 | 11 / 0.13 | 18 to 0 | 29 / 0.054 | 1.00 to 1.20 | 1.00 to 0.99 | 36 / 25 | 0 |
+| Fallowmere haiku55 s2314 | 11 to 2 | 0 | 428 / 0 | 27 / 0.43 | 18 to 2 | 36 / 0.061 | 1.00 to 1.33 | 1.00 to 0.99 | 39 / 28 | 0 |
+| Fallowmere haiku55 s2315 | 11 to 12 | 0 | 14 / 6 | 50 / 0.64 | 18 to 0 | 31 / 0.069 | 1.00 to 1.61 | 1.00 to 1.00 | 60 / 47 | 0 |
+| Fallowmere haiku55 s2316 | 11 to 9 | 0 | 53 / 0 | 18 / 0.30 | 18 to 0 | 38 / 0.102 | 1.00 to 1.00 | 1.00 to 1.00 | 30 / 26 | 0 |
+| Fallowmere opus55 s2311 | 11 to 0 | 29 | 578 / 0 | 44 / 0.67 | 18 to 4 | 51 / 0.077 | 1.00 to 1.10 | 1.00 to 0.99 | 133 / 114 | 0 |
+| Fallowmere sonnet55 s2311 | 11 to 9 | 86 | 41 / 7 | 82 / 1.29 | 18 to 0 | 28 / 0.052 | 1.00 to 1.35 | 1.00 to 0.99 | 32 / 24 | 0 |
+| Fallowmere sonnet55 s2312 | 11 to 9 | 173 | 0 / 0 | 84 / 0.80 | 18 to 8 | 60 / 0.076 | 1.00 to 1.20 | 1.00 to 0.99 | 30 / 29 | 0 |
+| Fallowmere sonnet55 s2313 | 11 to 11 | 115 | 7 / 0 | 86 / 1.04 | 18 to 0 | 34 / 0.063 | 1.00 to 1.07 | 1.00 to 1.00 | 31 / 27 | 0 |
+| Scattering haiku45 s2311 | 9 to 1 | 0 | 187 / 0 | 9 / 0.25 | 18 to 4 | 30 / 0.074 | 1.00 to 1.00 | 1.00 to 0.99 | 9 / 9 | 0 |
+| Scattering haiku55 s2311 | 9 to 1 | 90 | 227 / 67 | 30 / 0.72 | 18 to 3 | 31 / 0.070 | 1.00 to 0.94 | 1.00 to 0.98 | 44 / 32 | 0 |
+| Scattering haiku55 s2312 | 9 to 4 | 209 | 93 / 17 | 47 / 0.76 | 18 to 0 | 30 / 0.082 | 1.00 to 0.98 | 1.00 to 0.97 | 54 / 47 | 0 |
+| Scattering haiku55 s2313 | 9 to 3 | 209 | 72 / 9 | 34 / 0.68 | 18 to 0 | 25 / 0.056 | 1.00 to 1.29 | 1.00 to 0.99 | 60 / 44 | 0 |
+| Scattering haiku55 s2314 | 9 to 3 | 245 | 177 / 12 | 54 / 0.98 | 18 to 2 | 47 / 0.094 | 1.00 to 1.27 | 1.00 to 0.99 | 64 / 51 | 0 |
+| Scattering haiku55 s2315 | 9 to 3 | 148 | 114 / 66 | 47 / 0.92 | 18 to 2 | 36 / 0.073 | 1.00 to 1.29 | 1.00 to 0.99 | 68 / 50 | 0 |
+| Scattering haiku55 s2316 | 9 to 2 | 58 | 166 / 28 | 41 / 0.88 | 18 to 2 | 21 / 0.045 | 1.00 to 0.98 | 1.00 to 0.99 | 61 / 56 | 0 |
+| Scattering opus55 s2311 | 9 to 3 | 295 | 113 / 32 | 62 / 1.07 | 18 to 0 | 32 / 0.071 | 1.00 to 1.29 | 1.00 to 1.00 | 112 / 93 | 0 |
+| Scattering sonnet45 s2311 | 9 to 0 | 572 | 76 / 0 | 28 / 0.56 | 18 to 0 | 32 / 0.071 | 1.00 to 1.22 | 1.00 to 0.99 | 28 / 25 | 0 |
+| Scattering sonnet5 s2311 | 9 to 1 | 115 | 203 / 33 | 40 / 0.80 | 18 to 0 | 32 / 0.071 | 1.00 to 1.40 | 1.00 to 0.97 | 29 / 28 | 0 |
+| Scattering sonnet55 s2311 | 9 to 5 | 29 | 135 / 13 | 37 / 0.80 | 18 to 5 | 36 / 0.073 | 1.00 to 0.87 | 1.00 to 0.97 | 40 / 28 | 0 |
+| Scattering sonnet55 s2312 | 9 to 0 | 86 | 255 / 33 | 49 / 0.68 | 18 to 4 | 38 / 0.083 | 1.00 to 0.97 | 1.00 to 0.96 | 33 / 26 | 0 |
+| Scattering sonnet55 s2313 | 9 to 0 | 86 | 138 / 54 | 39 / 0.52 | 18 to 3 | 44 / 0.083 | 1.00 to 1.26 | 1.00 to 0.99 | 35 / 28 | 0 |
+| Fallowmere heads: Opus heads, Haiku rest | 11 to 4 | 270 | 173 / 0 | 12 / 0.20 | 18 to 3 | 40 / 0.064 | 1.00 to 1.41 | 1.00 to 0.99 | 32 / 30 | 0 |
+| Fallowmere heads: Fable heads, Haiku rest | 11 to 2 | 853 | 0 / 0 | 52 / 0.86 | 18 to 3 | 40 / 0.064 | 1.00 to 1.17 | 1.00 to 0.99 | 22 / 19 | 0 |
+| the Scattering heads: Opus heads, Haiku rest | 9 to 6 | 86 | 121 / 31 | 56 / 1.08 | 18 to 0 | 41 / 0.091 | 1.00 to 1.24 | 1.00 to 0.99 | 37 / 30 | 0 |
+| the Scattering heads: Fable heads, Haiku rest | 9 to 2 | 482 | 83 / 0 | 49 / 0.98 | 18 to 0 | 32 / 0.071 | 1.00 to 1.19 | 1.00 to 0.98 | 42 / 38 | 0 |
+
+## Table 5. What was eaten, by kind of food (share of meals eaten), by run
+
+| Run | grain and beans | fish | meat | milk and cheese | eggs | wild plants | other | hungry nights a person-night |
+|---|---|---|---|---|---|---|---|---|
+| Narrowdale 1 (Ash haiku55, Reed opus55) | 18% | 36% | 12% | 14% | 7% | 13% | 0% | 0.13 |
+| Narrowdale 2 (Ash opus55, Reed haiku55) | 23% | 31% | 14% | 12% | 8% | 13% | 0% | 0.16 |
+| Narrowdale 3 (Ash haiku55, Reed haiku55) | 22% | 29% | 11% | 15% | 10% | 13% | 0% | 0.16 |
+| Narrowdale 7 (Ash heads opus55, Reed haiku55) | 28% | 24% | 12% | 14% | 6% | 16% | 0% | 0.12 |
+| Narrowdale 8 (Ash haiku55, Reed heads opus55) | 34% | 25% | 12% | 11% | 5% | 13% | 0% | 0.14 |
+| Narrowdale 9 (Ash heads fable52, Reed heads opus55) | 24% | 32% | 14% | 13% | 4% | 12% | 0% | 0.09 |
+| Narrowdale 10 (Ash heads opus55, Reed heads fable52) | 32% | 35% | 11% | 7% | 4% | 11% | 0% | 0.09 |
+| Marchwater 1 (Ash sonnet55, Reed haiku55) | 31% | 26% | 7% | 11% | 15% | 10% | 0% | 0.05 |
+| Marchwater 2 (Ash haiku55, Reed sonnet55) | 35% | 26% | 8% | 11% | 15% | 5% | 0% | 0.00 |
+| Fallowmere haiku55 s2311 | 49% | 29% | 0% | 1% | 9% | 12% | 0% | 0.18 |
+| Fallowmere haiku55 s2312 | 32% | 33% | 3% | 6% | 10% | 16% | 0% | 0.15 |
+| Fallowmere haiku55 s2313 | 21% | 34% | 19% | 2% | 6% | 18% | 0% | 0.14 |
+| Fallowmere haiku55 s2314 | 31% | 33% | 3% | 10% | 13% | 10% | 0% | 0.22 |
+| Fallowmere haiku55 s2315 | 36% | 16% | 6% | 14% | 9% | 18% | 0% | 0.22 |
+| Fallowmere haiku55 s2316 | 43% | 12% | 2% | 8% | 19% | 16% | 0% | 0.35 |
+| Fallowmere opus55 s2311 | 28% | 52% | 5% | 5% | 6% | 5% | 0% | 0.02 |
+| Fallowmere sonnet55 s2311 | 34% | 30% | 5% | 12% | 5% | 14% | 0% | 0.15 |
+| Fallowmere sonnet55 s2312 | 29% | 38% | 10% | 8% | 7% | 8% | 0% | 0.03 |
+| Fallowmere sonnet55 s2313 | 40% | 32% | 4% | 8% | 4% | 11% | 0% | 0.06 |
+| Scattering haiku45 s2311 | 14% | 20% | 25% | 20% | 8% | 14% | 0% | 0.26 |
+| Scattering haiku55 s2311 | 11% | 19% | 30% | 19% | 6% | 15% | 0% | 0.19 |
+| Scattering haiku55 s2312 | 9% | 17% | 36% | 18% | 5% | 15% | 0% | 0.18 |
+| Scattering haiku55 s2313 | 11% | 20% | 30% | 18% | 5% | 16% | 0% | 0.18 |
+| Scattering haiku55 s2314 | 5% | 24% | 30% | 19% | 8% | 14% | 0% | 0.17 |
+| Scattering haiku55 s2315 | 13% | 21% | 32% | 14% | 6% | 14% | 0% | 0.16 |
+| Scattering haiku55 s2316 | 8% | 26% | 30% | 20% | 4% | 12% | 0% | 0.18 |
+| Scattering opus55 s2311 | 15% | 40% | 22% | 12% | 2% | 9% | 0% | 0.10 |
+| Scattering sonnet45 s2311 | 24% | 15% | 30% | 12% | 4% | 14% | 0% | 0.22 |
+| Scattering sonnet5 s2311 | 14% | 28% | 23% | 16% | 4% | 16% | 0% | 0.19 |
+| Scattering sonnet55 s2311 | 17% | 35% | 18% | 12% | 5% | 12% | 0% | 0.15 |
+| Scattering sonnet55 s2312 | 8% | 31% | 26% | 15% | 5% | 15% | 0% | 0.20 |
+| Scattering sonnet55 s2313 | 14% | 23% | 28% | 12% | 5% | 19% | 0% | 0.11 |
+| Fallowmere heads: Opus heads, Haiku rest | 56% | 20% | 12% | 1% | 4% | 6% | 0% | 0.05 |
+| Fallowmere heads: Fable heads, Haiku rest | 29% | 14% | 41% | 5% | 4% | 7% | 0% | 0.02 |
+| the Scattering heads: Opus heads, Haiku rest | 36% | 23% | 15% | 12% | 4% | 9% | 0% | 0.11 |
+| the Scattering heads: Fable heads, Haiku rest | 12% | 31% | 28% | 12% | 4% | 13% | 0% | 0.12 |
+
+## Table 7. Households: what each made, ate and got from other households (pooled over the runs of a world; meals a person-night)
+
+Made: food the household's members brought into being, by source (eggs to the house whose hens laid; a set's or the weir's catch, which comes by night, as what was taken out of them, shared by the household's tending acts). From others: food passed into the household's hands or store from another household's (given, taken, accepted), less what went the other way. A pooled figure hides the runs' spread; the json has each run.
+
+| World | Household | Person-nights | fields | gather | line | hand-fish | weir | water sets | hunt | snares | milk | slaughter | eggs | made | eaten | of it from another household's store or hands | net passed in from others |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Narrowdale | Farmer | 1468 | 0.85 | 0.09 | 0.23 | 0.01 |  | 0.01 | 0.01 | 0.03 |  | 0.09 | 0.07 | 1.39 | 1.10 | 0.03 | -0.16 |
+| Narrowdale | Fisher | 1835 |  | 0.06 | 0.29 | 0.08 | 0.47 | 0.75 |  |  |  | 0.02 | 0.06 | 1.73 | 1.08 | 0.00 | +0.12 |
+| Narrowdale | Forester | 907 | 0.13 | 0.18 | 0.02 | 0.01 |  |  | 0.05 | 0.19 |  |  | 0.10 | 0.68 | 1.15 | 0.07 | +0.00 |
+| Narrowdale | Hayward | 1946 | 0.08 | 0.21 | 0.15 | 0.03 | 0.01 | 0.01 |  | 0.01 | 0.42 | 0.58 | 0.07 | 1.57 | 1.12 | 0.05 | -0.07 |
+| Narrowdale | Miller | 1382 | 0.17 | 0.18 | 0.50 | 0.03 |  |  | 0.01 | 0.02 |  | 0.09 | 0.10 | 1.10 | 1.08 | 0.00 | +0.07 |
+| Narrowdale | Smith | 782 | 0.12 | 0.24 |  |  |  |  | 0.02 | 0.04 |  |  | 0.09 | 0.51 | 1.00 | 0.00 | +0.07 |
+| Marchwater | Farmer | 62 |  | 0.09 |  | 0.01 |  |  |  |  |  |  | 0.17 | 0.27 | 0.92 | 0.00 | +0.00 |
+| Marchwater | Fisher | 70 |  | 0.02 | 0.21 | 0.09 |  | 0.30 |  |  |  |  | 0.14 | 0.76 | 1.06 | 0.00 | +0.00 |
+| Marchwater | Forester | 68 |  | 0.24 | 0.04 | 0.03 |  |  |  | 0.07 |  |  | 0.20 | 0.58 | 1.07 | 0.00 | +0.00 |
+| Marchwater | Hayward | 71 |  | 0.04 |  |  |  |  |  |  | 0.55 |  | 0.11 | 0.70 | 1.04 | 0.00 | +0.00 |
+| Marchwater | Mason | 73 |  | 0.07 |  |  |  |  |  |  |  |  | 0.17 | 0.24 | 1.03 | 0.00 | +0.00 |
+| Marchwater | Miller | 73 |  | 0.11 | 0.41 | 0.03 |  |  |  | 0.07 |  |  | 0.19 | 0.81 | 1.06 | 0.00 | +0.00 |
+| Marchwater | Smith | 68 |  | 0.02 |  |  |  |  |  |  |  |  | 0.20 | 0.22 | 1.05 | 0.00 | +0.00 |
+| Marchwater | Strand | 72 | 0.02 | 0.06 | 0.18 | 0.01 |  | 0.45 |  |  |  |  | 0.19 | 0.91 | 1.05 | 0.00 | +0.00 |
+| Fallowmere | Ashby | 1466 | 0.49 | 0.16 | 0.17 | 0.01 |  |  |  | 0.03 |  | 0.17 | 0.08 | 1.10 | 1.02 | 0.01 | +0.11 |
+| Fallowmere | Colle | 1614 | 0.33 | 0.12 | 0.36 | 0.05 | 1.65 | 0.18 |  | 0.02 | 0.01 |  | 0.07 | 2.79 | 1.14 | 0.02 | -0.07 |
+| Fallowmere | Reeve | 1358 | 0.27 | 0.14 | 0.27 | 0.01 |  |  | 0.01 | 0.02 | 0.33 | 0.30 | 0.12 | 1.47 | 1.06 | 0.02 | -0.03 |
+| the Scattering | Fell | 2493 |  | 0.13 | 0.18 | 0.02 |  |  |  | 0.02 | 0.21 | 0.86 | 0.06 | 1.48 | 1.09 | 0.00 | +0.00 |
+| the Scattering | Holt | 1343 |  | 0.21 | 0.30 | 0.04 |  |  | 0.04 | 0.07 |  |  |  | 0.67 | 1.22 | 0.00 | +0.00 |
+| the Scattering | Meade | 1312 | 0.47 | 0.19 | 0.14 | 0.05 |  |  |  | 0.03 |  |  | 0.07 | 0.96 | 0.97 | 0.00 | +0.00 |
+| the Scattering | Strand | 1632 | 0.17 | 0.16 | 0.07 | 0.06 |  | 0.18 | 0.01 | 0.02 |  |  | 0.11 | 0.79 | 1.03 | 0.00 | +0.00 |
+
+## Table 6. Every way food came into being (all runs pooled; meals), from the engine's ledger
+
+| why the engine made it, item | meals | counted as |
+|---|---|---|
+| slaughter | meat | 5908 | slaughter |
+| reap | grain | 5569 | fields |
+| angle | fish | 4684 | fishing: line |
+| the weir | fish | 4599 | fishing: weir |
+| hot smoke fish | hot-smoked fish | 3854 | processing |
+| hot smoke meat | hot-smoked meat | 3745 | processing |
+| a dead ox | meat | 2583 | beasts died |
+| caught in a set | fish | 2467 | fishing: water sets |
+| milk | milk | 2003 | milk |
+| laid | egg | 1704 | eggs |
+| a dead cow | meat | 1328 | beasts died |
+| gather wild food | greens | 1269 | gathering |
+| smoke fish | smoking fish | 1111 | processing |
+| smoked | smoked fish | 1068 | processing |
+| dry fish | drying fish | 805 | processing |
+| caught in a set | meat | 789 | hunting: snares |
+| water mill | flour | 748 | processing |
+| fish by hand | fish | 730 | fishing: by hand |
+| dry | dried fish | 718 | processing |
+| gather wild food | watercress | 575 | gathering |
+| a dead calf | meat | 528 | beasts died |
+| gather wild food | hazel nuts | 519 | gathering |
+| a dead bull | meat | 428 | beasts died |
+| gather wild food | berries | 363 | gathering |
+| bread | bread | 339 | processing |
+| reap | green grain | 326 | fields |
+| dry meat | drying meat | 308 | processing |
+| dry | dried meat | 272 | processing |
+| gather wild food | roots | 269 | gathering |
+| hunt the wild | meat | 193 | hunting: active |
+| mill | flour | 146 | processing |
+| gather wild food | hedge fruit | 142 | gathering |
+| grind | meal | 120 | processing |
+| smoke meat | smoking meat | 107 | processing |
+| smoked | smoked meat | 103 | processing |
+| reap | beans | 94 | fields |
+| stalk | meat | 84 | hunting: active |
+| gather wild food | mushrooms | 80 | gathering |
+| oven bread | bread | 71 | processing |
+| gather wild food | samphire | 63 | gathering |
+| salt meat | salt meat | 38 | processing |
+| gathered on the way | wild food | 25 | gathering |
+| leach acorns | acorn meal | 23 | processing |
+| gather wild food | acorns | 22 | gathering |
+| reap | green beans | 20 | fields |
+| salt fish | salt fish | 13 | processing |
+| left by the hunter | meat | 1 | not income (left lying) |
+| cheese | cheese | 1 | processing |
