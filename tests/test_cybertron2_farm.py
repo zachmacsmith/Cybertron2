@@ -3,6 +3,7 @@ import copy
 
 from cybertron2.engine import farm as FM, knowledge as KN, night as N, perceive as PC, run as R
 from cybertron2.engine import verbs as V
+from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 
@@ -80,7 +81,9 @@ def test_breaking_the_soil_raises_the_harvest_and_turns_up_stone():
     give(w2, "Edric", grain=10)
     do(w2, "Edric", do="work", what="sow", at="Long Field", item="grain")
     plain = w2.s["parcels"]["long_field"]["crop"]
-    assert broken["base"] / broken["seed"] > 1.4 * plain["base"] / plain["seed"]  # D4-38: x1.5
+    f = PHYSICS["farming"]                                                        # D4-38: +1.5 on broken ground (x1.5 at ratio 3,
+    gain = (f["ratio"] + f["break_gain"]) / f["ratio"]                            # x1.375 at v0.1.2's 4, D5-33)
+    assert broken["base"] / broken["seed"] > 0.93 * gain * plain["base"] / plain["seed"]
 
 
 def test_reaping_by_ground_gives_straw_and_the_crop_wears_the_soil():

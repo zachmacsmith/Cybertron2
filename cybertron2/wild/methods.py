@@ -121,7 +121,8 @@ for _k in ("stalk", "hunt the wild", "hunting drive"):
 # a beast met is taken at 1 - e^(-take_base x gear x skill x familiarity x (1 - flee)) (brief 4c §3.1): `take_base` the bare-handed
 # novice's, by method; `gear` (on each row above; calibrate (4c)) the multiplier of what one carries, by item, on the methods it
 # serves; net and den work keep brief 4's chance (take_k x their old bare-handed factor; their weapon's ratio as gear)
-TAKE_BASE = {"hunt the wild": 0.25, "stalk": 0.06, "hunting drive": 0.1, "net": 0.25, "den work": 0.2}   # calibrate (4c), and the gear rows
+TAKE_BASE = {"hunt the wild": 0.4, "stalk": 0.1, "hunting drive": 0.16, "net": 0.25, "den work": 0.3}   # calibrate (4c), and the gear rows;
+# v0.1.2 (D5-33): hunt the wild 0.25 to 0.4, stalk 0.06 to 0.1, drive 0.1 to 0.16, den work 0.2 to 0.3 (hunting 0.08 meals a unit)
 for _k, _v in TAKE_BASE.items():
     METHODS[_k]["take_base"] = _v
 METHODS["snare"]["note"] = ("set a line of nooses where small beasts run; it catches by night for a few nights: come back to your snares and "

@@ -172,6 +172,9 @@ BEFORE_4C = "50e4f9bcfb8ec914"   # re-pinned 25 Nov (W-111: a short household's 
                                   # 20 Nov on the water merge, W-62), "a8dada811634fe2f" before
 
 
+V011 = {"ratio": 3.0, "weed_max": 0.5, "weed_tau": 8.0, "rot": 0.25, "manure": [0.35, 1.15]}
+
+
 def test_kinds_without_a_range_keep_the_rule_they_had_exactly(monkeypatch):
     """With no kind ranging (and the wolves' territorial limit and the boar's least group as they were), the same groups and raids on a fixed seed as before 4c:
     replays of older worlds stay identical."""
@@ -185,6 +188,13 @@ def test_kinds_without_a_range_keep_the_rule_they_had_exactly(monkeypatch):
     monkeypatch.setattr(WK, "RUNS", {})
     corn = dict(WK.NEAR_PEOPLE["wild boar"]["targets"][0], seasons={1: (3, 7), 2: (0, 1)})   # the corn's autumn as before (37.2, 14 Nov)
     monkeypatch.setitem(WK.NEAR_PEOPLE["wild boar"], "targets", [corn] + WK.NEAR_PEOPLE["wild boar"]["targets"][1:])
+    from cybertron2.engine.data import PHYSICS
+    for k, v in V011.items():                                                        # v0.1.1's food values (D5-33 moved them)
+        monkeypatch.setitem(PHYSICS["farming"], k, v)
+    monkeypatch.setitem(PHYSICS, "master_yield", 0.2)
+    monkeypatch.setitem(PHYSICS["cattle"], "births", 0.7)
+    monkeypatch.setitem(WK.HUNT, "meet", 0.21)
+    monkeypatch.setitem(WK.DISEASES["murrain"], "mortality", 0.45)
     log = _scenario(monkeypatch)
     raids = [(g, r) for d in log[:12] for g, r in d[2].items() if isinstance(r, dict) and not r.get("turned")]
     assert len(raids) >= 10 and {g.split("@")[0] for g, _ in raids} >= {"wolf", "wild boar", "fox"}

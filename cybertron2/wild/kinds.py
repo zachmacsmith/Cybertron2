@@ -457,9 +457,10 @@ HUNTED = {"flee": {"red deer": 0.18, "roe deer": 0.12, "wild boar": 0.09}, "hunt
 # on the way searched at `cross`;
 # a method with no sweep of its own searches `sweep` km2 a unit; how wary the game is of people is learned (WARY), not by the land's
 # kind (brief 4b §2.1)
+# v0.1.2 (D5-33): HUNT meet 0.21 to 0.3 (more meetings on a hunt); murrain's mortality 0.45 to 0.3
 # a beast led on a hunt (brief 4b §3.2, calibrate): the game knows the party sooner (meetings x seen) and flees more readily
 LEAD = {"seen": 0.85, "flee": 0.15}
-HUNT = {"meet": 0.21, "take_k": 0.25, "cross": 0.2, "sweep": 0.5, "most": 8, "set_meet": 0.03, "crew": 0.25}   # a set's night: Poisson, as before at low
+HUNT = {"meet": 0.3, "take_k": 0.25, "cross": 0.2, "sweep": 0.5, "most": 8, "set_meet": 0.03, "crew": 0.25}   # a set's night: Poisson, as before at low
 
 # ---------------------------------------------------------------------- wave 5: sites, individuals, rare regimes (wild_layer.md §6 phase 9)
 # Sites (wild_systems.md §5, colony and engineer): held on a parcel for generations, placed at world build where the land suits
@@ -773,7 +774,7 @@ GDD_BASE, REAL_DAYS = 5.0, 91.0                                                 
 # Kinds that are hosts to no disease here keep the ecology's background outbreak.
 DISEASES = {
     "murrain": {"wild": {"red deer": 0.5, "roe deer": 0.3}, "kept": ["cattle"], "beta": 1.6, "near": 0.3, "node": 0.08,
-                "wild_beta": 0.4, "arrive": 0.06, "course": 2, "mortality": 0.45, "milk": 0.8,
+                "wild_beta": 0.4, "arrive": 0.06, "course": 2, "mortality": 0.3, "milk": 0.8,
                 "rise": 0.5, "recover": 0.3, "wane": 0.01, "kill": 0.03, "mix": 0.06, "seed": 0.04, "season": 1},
     "mange": {"wild": {"fox": 1.0, "wolf": 0.4}, "rise": 0.45, "recover": 0.2, "wane": 0.03, "kill": 0.08, "mix": 0.05, "seed": 0.15, "season": 2},
     "swine fever": {"wild": {"wild boar": 1.0}, "kept": ["pigs"], "beta": 1.4, "near": 0.3, "node": 0.08, "wild_beta": 0.4,

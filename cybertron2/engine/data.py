@@ -135,9 +135,9 @@ _STORES_I.register_items(ITEMS)
 # The keeping curve (D2-289; basis §3; wave1 §2.2): a food that keeps d real days well kept loses about a quarter by
 # nights = min(d, 2) + (d - 2) / 11.4, so its base rate a night (`spoil`: well kept, D2-272) is 1 - 0.75 ** (1 / nights). The real
 # days are wave1 §2.2's. A lot in the smoke or at the hearth spoils at 0.12 out of it, 0.03 in it (DECAY smoke 0.25; basis §3).
-KEEP_DAYS = {
+KEEP_DAYS = {   # v0.1.2 (D5-33): hot-smoked fish and meat 7 to 14 days (17% of each spoilt; the autumn catch kept into winter)
     "fish": 1.5, "offal": 1, "meat": 3, "green grain": 1.5, "green rye": 1.5, "green beans": 1.5, "greens": 2,
-    "watercress": 2, "mushrooms": 2, "berries": 2, "samphire": 4, "hot-smoked fish": 7, "hot-smoked meat": 7, "bread": 5,
+    "watercress": 2, "mushrooms": 2, "berries": 2, "samphire": 4, "hot-smoked fish": 14, "hot-smoked meat": 14, "bread": 5,
     "wild food": 14, "egg": 30, "hedge fruit": 30, "roots": 60, "flour": 90, "meal": 90, "smoked fish": 90, "smoked meat": 90,
     "cheese": 120, "acorn meal": 120, "beech nuts": 120, "acorns": 180, "hard-cured fish": 270, "salt fish": 365, "salt meat": 365,
     "hard-cured meat": 365, "hazel nuts": 365, "tallow": 365, "hide": 365, "withies": 365, "dried fish": 450, "dried meat": 450,
@@ -459,7 +459,7 @@ MONUMENTS = {
 # measured year's wear (wattle about 8 levels a year, timber about 4, on the runs world's river) at `mend` 0.03 of a section's build a
 # level (was 0.06: half a wattle section's cost a year). Was: a wattle first section 12 timber and 24 units, a timber added one 10
 # timber and 25 units (the old 2 kg timber).
-WATER_WORKS = {"weir": {"position": {"first": {"share": 0.30, "hold": 100.0},
+WATER_WORKS = {"weir": {"position": {"first": {"share": 0.20, "hold": 100.0},   # v0.1.2 (D5-33): share 0.30 to 0.20
                                      "added": {"share": 0.07, "hold": 70.0, "most": 3}},
                         "material": {"wattle": {"wear": 1.0}, "timber": {"wear": 0.5}},
                         "cost": {"first": {"wattle": {"materials": {"timber": 20, "withies": 10}, "units": 12},
@@ -504,7 +504,7 @@ LINES = {
 # from `tools` means the work cannot be done with it (no mining bare-handed).
 TECHNIQUES = {
     "forage": {"verb": "gather", "label": "foraging", "world": "greens, roots, berries, nuts", "aliases": ["foraging", "gather food"], "basic": True, "off_with": ["wild"],
-               "at": {"covers": ["forest", "meadow", "pasture", "scrub", "heath", "moor", "fen", "saltmarsh"]}, "draws": "plants", "yield": {"kind": "stock", "base": 1.2},
+               "at": {"covers": ["forest", "meadow", "pasture", "scrub", "heath", "moor", "fen", "saltmarsh"]}, "draws": "plants", "yield": {"kind": "stock", "base": 1.8},
                "units": 1, "gives": "wild food", "tags": ["food"]},
     "hunt": {"verb": "gather", "label": "hunting game", "aliases": ["hunting"], "basic": True, "at": {"covers": ["forest"]}, "off_with": ["wild"],
              "draws": "game", "yield": {"kind": "chance", "p": 0.35, "range": [5, 15], "by": {"hide": 0.25}},   # a kill's meat x 2.5 on the 1,500 kcal unit (D2-258), its stock
@@ -594,7 +594,7 @@ TECHNIQUES = {
                          "aliases": ["forage", "foraging", "gather food", "gather", "pick", "gather nuts", "gather berries", "gather mushrooms",
                                      "gather acorns", "pick berries", "pick mushrooms"], "basic": True, "pack": "wild",
                          "at": {"covers": ["forest", "meadow", "pasture", "scrub", "heath", "moor", "fen", "saltmarsh"]}, "draws": "wild plants",
-                         "yield": {"kind": "wild_forage", "base": 1.2}, "units": 1, "gives": "", "tags": ["food"]},
+                         "yield": {"kind": "wild_forage", "base": 1.8}, "units": 1, "gives": "", "tags": ["food"]},   # v0.1.2 (D5-33): 1.2 to 1.8
     "make clappers": {"verb": "make", "label": "making clappers for scaring beasts off a field", "hint": "two boards on a cord", "basic": True, "pack": "wild",
                       "aliases": ["clappers", "make a clapper"], "inputs": {"timber": 0.04}, "units": 1, "gives": {"clappers": 1}, "tags": ["farming"]},   # two boards, 1 kg
     "make tallow lights": {"verb": "make", "label": "dipping rushes in tallow for lights to work by at night", "basic": True,
@@ -970,17 +970,20 @@ PHYSICS = {
     "say_units": 1,                                                                       # D4-31
     "carry": {"foot": 10},                                                                # transport.md (calibrate, OPEN C-1)
     "ground": {"wet": 0.75, "hill": 0.6},                                # D2-66: until weather exists; field works bring each to 1.0
-    "master_yield": 0.2,                                                 # D2-64: a master farmer's crops yield x1.2
+    "master_yield": 0.35,                                                # D2-64: a master farmer's crops yield x1.35 (v0.1.2, D5-33: was x1.2)
     "seed_selection": 0.85,                                              # D2-65: ripen 15% sooner
     "camping": {"out": [1.5, 2.0, 1.0], "bedroll": [1.35, 1.75, 0.5], "tent": [1.2, 1.4, 0.0], "camp": [1.2, 1.5, 0.0]},
                                                                          # D2-68: food a night, in the cold, the cold's fall (share)
-    "farming": {"plot_seed": 16.0, "ratio": 3.0, "break_gain": 1.5, "weed_max": 0.5, "weed_tau": 8.0, "window": 2, "rot": 0.25,
+    "farming": {"plot_seed": 16.0, "ratio": 4.0, "break_gain": 1.5, "weed_max": 1.0, "weed_tau": 6.0, "window": 2, "rot": 0.2,
                 "lie_loss": 0.08, "frost_loss": 0.3, "green": [0.3, 0.7], "turned_under": 0.02, "turf": 0.1,   # D4-106 (calibrate)
                 "vernal": 3,                                    # winter nights winter grain needs before it heads (D4-106)
-                "fail": [0.05, 0.15], "fallow": 0.40, "grazed": [0.50, 1.15], "manure": [0.35, 1.15], "dung_per_plot": 10.0},
-                # D2-59 (16 seed a plot), D4-38 (02l: harvest 3x the seed, +1.5 broken, weeding to +50% on a curve of tau 1.5 small
+                "fail": [0.05, 0.15], "fallow": 0.40, "grazed": [0.50, 1.15], "manure": [0.35, 1.3], "dung_per_plot": 10.0},
+                # v0.1.2 (D5-33; calibration_v0_1_2.md): ratio 3 to 4, weed_max 0.5 to 1.0 and weed_tau 8 to 6, rot 0.25 to 0.2,
+                # manure's level 1.15 to 1.3: the base and the ceiling of a sowing raised
+                # D2-59 (16 seed a plot), D4-38 (02l: harvest 3x the seed (4x from v0.1.2), +1.5 broken, weeding to +50% on a curve of tau 1.5 small
                 # plots = 8 units a plot), D4-39 (soil), D2-53 (failure 5%, 15% the same crop twice); calibrate
-    "cattle": {"births": 0.7, "survive": 0.85, "in_milk_share": 0.6, "dung": 20.0, "grass_per_plot": 25.0, "grass_r": 0.32,
+    # v0.1.2 (D5-33): cattle births 0.7 to 0.8 a cow a year
+    "cattle": {"births": 0.8, "survive": 0.85, "in_milk_share": 0.6, "dung": 20.0, "grass_per_plot": 25.0, "grass_r": 0.32,
                "stray": 0.2, "hungry_milk": 0.7, "starve_nights": 4,
                # D2-189 (L-41): grass on a cover, as a share of pasture's; rough grazing carries fewer head (calibrate)
                "grazing": {"pasture": 1.0, "meadow": 1.0, "saltmarsh": 0.7, "fen": 0.5, "heath": 0.4, "moor": 0.3}},

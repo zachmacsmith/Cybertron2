@@ -282,7 +282,8 @@ def test_the_farmers_lines_state_the_engines_figures(filled):
     assert f"{f['plot_seed']:g} kilos of seed" in line(w, rep, ralph, "FA3") and "ripens sooner" in line(w, rep, ralph, "FA3")
     assert "a third of what is growing" in line(w, rep, ralph, "FA4") and abs(f["frost_loss"] - 1 / 3) < 0.04
     fa5 = line(w, rep, ralph, "FA5")
-    assert f"more than {int(f['window'])} days" in fa5 and "a quarter each night" in fa5 and CROPS["grain"]["green"] in fa5
+    share = {0.25: "a quarter", 0.2: "a fifth"}[f["rot"]]                          # v0.1.2 (D5-33): rot 0.25 to 0.2
+    assert f"more than {int(f['window'])} days" in fa5 and f"{share} each night" in fa5 and CROPS["grain"]["green"] in fa5
     fa6 = line(w, rep, ralph, "FA6")
     assert T["reap"]["tools"]["copper"] == 1.5 and "reaps half as much again" in fa6
     assert T["fell"]["tools"]["copper"] == 2.0 and "fells twice as much" in fa6 and "four times as fast as a hoe" in fa6
@@ -484,10 +485,13 @@ def test_the_sowing_lore_is_not_seeded_twice_to_a_filled_farmer(filled):
     assert LO.text("sowing") not in texts
 
 
-def test_eelmouth_is_unchanged_by_the_new_templates():
+def test_eelmouth_is_unchanged_by_the_new_templates(monkeypatch):
     """Eelmouth's founders hold the same lines (its fisher and salter wiring as it was): FI13 and FI14 wait on bone and dressing,
-    SA7 on a saltmarsh the Brooks do not hold."""
+    SA7 on a saltmarsh the Brooks do not hold. Hot-smoked food's keeping at Eelmouth's 7 days (v0.1.2 made it 14, D5-33)."""
     import yaml
+    from cybertron2.engine import data as DA
+    for k in ("hot-smoked fish", "hot-smoked meat"):
+        monkeypatch.setitem(DA.KEEP_DAYS, k, 7)
     from cybertron2.specs import make_eelmouth as M
     w, rep = M.remake()
     old = yaml.safe_load(open("cybertron2/specs/nutrition/eelmouth.yaml"))
