@@ -978,7 +978,7 @@ nodes:
           drain_rate: 0.25
           depth: 1.17
           base_fertility: 1.0
-          position: slope
+          position: hollow
           rain_factor: 1.01
           sea_km: 99.0
           river: none
@@ -12995,6 +12995,9 @@ wild:
   - kind: lodge
     node: Fowlmere
     parcel: Fowlmere_2
+  - kind: rookery
+    node: Ashby
+    parcel: null
 claims:
 - thing:
   - parcel
@@ -27659,6 +27662,7 @@ made_by_maker:
 - 'Saltmouth: a brine spring on Saltmouth_3, and the Salters'' salt house on it'
 - 'Saltmouth: Saltmouth_5 made saltmarsh, the Anglers'' pans'
 - 'Fowlmere: a brook through Fowlmere_2, and a beaver lodge on it'
+- 'Ashby: a rookery placed on None'
 - a cart track on Highcairn-Millford, Ashby-Millford, Ashford-Millford, Reedholme-Millford, Reedwick-Millford, Millford-Saltmouth
 - 'Millford: the market day painted on the Mill'
 - 'the ladder''s holdings: the chokepoints to their holders; the farmers'' fields and the gardens with their seed; a herd and a bull each people;
