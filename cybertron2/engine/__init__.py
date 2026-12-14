@@ -1,1 +1,6 @@
 """cybertron2 engine (D4-34): the general core. See docs/review/38_space_engine/17_engine.md."""
+
+# The engine's version (D5-34; docs/cybertron2/engine_versions.md, the log of every change and why): v0.1 the monoculture runs'
+# engine, v0.1.1 the edits since (Narrowdale's runs), v0.1.2 calibration (D5-33) and every household known (D5-32). Recorded in
+# each run's run.json and journal; bumped with every change to what the engine does.
+ENGINE_VERSION = "0.1.2"

@@ -1028,6 +1028,8 @@ def p_born(w, mother, father=None):
         lives = f"{w.s['buildings'][homes[0]]['name']}, {w.s['nodes'][w.s['buildings'][homes[0]]['node']]['name']}" if homes else "no house"
         w.s["mind"][name]["kin"][x] = {"rel": theirs, "lives": lives, "household": w.household_of(x), "alive": True, "seen": w.d}
         w.s["mind"][x]["kin"][name] = {"rel": mine, "lives": lives, "household": hh, "alive": True, "seen": w.d}
+    from cybertron2.engine import households_known as HK
+    HK.inherit(w, name, mother)                                                 # the households its mother knew of (D5-32)
     return name
 
 

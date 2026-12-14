@@ -926,7 +926,8 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
     backend = backend or os.environ.get("LLM_BACKEND") or "claude_code"
     out.mkdir(parents=True, exist_ok=True)
     systems = {n: PR.system_prompt(Here(w, n), Mind(w, n)) for n in w.agents_acting()}
-    (out / "run.json").write_text(json.dumps({"spec": spec, "backend": backend, "systems": systems, "gate": gate,
+    from cybertron2.engine import ENGINE_VERSION
+    (out / "run.json").write_text(json.dumps({"spec": spec, "engine_version": ENGINE_VERSION, "backend": backend, "systems": systems, "gate": gate,
                                               "models": {n: a["model"] for n, a in w.s["people"].items()}}, indent=1))
     files = {k: open(out / f"{k}.jsonl", "a" if mode == "resume_last" else "w") for k in ("turns", "days", "perception", "memory")}
     conv = Conversations(out, chunk=int((spec.get("memory") or {}).get("chunk", 3)), backend=backend)

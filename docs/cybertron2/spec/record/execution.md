@@ -11,6 +11,7 @@ commit, and resume picks up from there without asking anything twice.
 - D1-1: running is idempotent, resumable and cancellable; a run can be paused at a chosen point.
 - D1-2: everything is written as it happens; the commit only makes a step official; what happened up to a crash stays readable.
 - D1-4: steps, attempts, keyed requests, responders, commits and replay as below.
+- D5-34: The engine carries a version (cybertron2.engine.ENGINE_VERSION), recorded in every run's run.json and journal provenance and bumped with every change to what the engine does; each version's changes and reasons are logged in docs/cybertron2/engine_versions.md. v0.1 = 008566eb (default taken, Q-252), v0.1.1 = 7ead9565, v0.1.2 = the overnight calibration and D5-32.
 
 ## Mechanics
 

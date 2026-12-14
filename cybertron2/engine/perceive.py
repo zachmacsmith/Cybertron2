@@ -89,6 +89,8 @@ def seed_knowledge(w) -> None:
             MEM.seed_line(w, name, x if isinstance(x, str) else x.get("text"),
                           (x.get("source") if isinstance(x, dict) else None) or "seeded", isinstance(x, dict) and x.get("fixed"),
                           x.get("tag") if isinstance(x, dict) else None)
+        from cybertron2.engine import households_known as HK
+        HK.seed_person(w, name)                                                 # every household and its people known (D5-32)
         founder = any(isinstance(x, dict) and x.get("source") in ("family lore", "a holding", "a custom")
                       for x in ((w.spec.get("agents") or {}).get(name) or {}).get("kept") or [])
         if founder and a.get("stage") not in LF.MINOR:                         # a founder's seeded lines (D2-308): the places that
@@ -98,6 +100,7 @@ def seed_knowledge(w) -> None:
         dist = {home: 0}
         todo = [home]
         hidden = {nid for nid, n in w.s["nodes"].items() if n.get("unexplored") and nid != home}     # D4-47
+        hidden -= HK.home_nodes(w)                                              # every household's home known (D5-32)
         hidden -= set(((w.spec.get("agents") or {}).get(name) or {}).get("places") or [])   # D2-187: unexplored places one knows
                                                                            # from the start (a smith the hill where the ore is)
         while todo:
