@@ -476,3 +476,6 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 12 Dec | a plough or hoe asks before turning a standing crop under | retrospective, accepted: D5-29 | [plough_asks_before_turning_under.md](plough_asks_before_turning_under.md) |
 | 12 Dec | seat models limited to named households | retrospective, accepted: D5-30 | [seat_models.md](seat_models.md) |
 | 13 Dec | seat models as a list of blocks, one a people | retrospective, accepted: D5-31 | [seat_models.md](seat_models.md) |
+| 14 Dec | calibration v0.1.2: conception, seed returns, hunting and the other food sources | retrospective, accepted: D5-33 | [calibration_v0_1_2.md](calibration_v0_1_2.md) |
+| 14 Dec | every household known to everyone, and which people each is of | retrospective, accepted: D5-32 | [every_household_known.md](every_household_known.md) |
+| 14 Dec | the engine's version, recorded with every run | retrospective, accepted: D5-34 | [engine_version.md](engine_version.md) |
