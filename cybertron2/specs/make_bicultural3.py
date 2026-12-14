@@ -153,6 +153,7 @@ WORLDS["fairwater"] = {
                  ("Geoffrey", "Alice"), ("Emma", "Wat"), ("Juliana", "Piers"), ("Stephen", "Benet"), ("Edith", "Cecily"), ("Avice", "Hamo")],
     "mill": "Miller", "forge": "Smith", "brine": ("Highcairn", "Forester"), "weir": ("Millford", "Fisher"), "smokehouse": "Forester",
     "lodges": [("Westvale", "Westvale_1"), ("Eastvale", "Eastvale_5")],    # one in each vale, the Ash's and the Reed's side
+    "place": [("heronry", "Westvale", "Westvale_1")],                      # the keyed draw gives Eastvale a heronry (seed 3202)
     "market": "Millford", "far": {"copper": "Coppergill"},
     "track": [("Highcairn", "Millford"), ("Ashby", "Millford"), ("Reedholme", "Millford"), ("Millford", "Saltmouth")],
     "crafts": {
@@ -274,6 +275,7 @@ WORLDS["wealdmarch"] = {
                  ("Baldwin", "Odo"), ("Eda", "Ida"), ("Godfrey", "Herbert"), ("Matilda", "Ellen")],
     "mill": "Miller", "forge": "Smith", "brine": ("Saltmouth", "Salter"), "weir": ("Millford", "Fisher"), "smokehouse": "Forester",
     "saltmarsh": ("Saltmouth", "Angler"), "lodges": [("Fowlmere", "Fowlmere_2")],
+    "place": [("rookery", "Ashby", None)],                                 # the keyed draw gives Reedholme a rookery and Ashby none (seed 3303)
     "market": "Millford", "far": {"copper": "Coppergill"},
     "track": [("Highcairn", "Millford"), ("Ashby", "Millford"), ("Ashford", "Millford"), ("Reedholme", "Millford"), ("Reedwick", "Millford"),
               ("Millford", "Saltmouth")],
@@ -577,6 +579,9 @@ def holdings(world, name):
         p["text"] = (p.get("text") or "").rstrip(".") + ", a brook running through it"
         world.setdefault("wild", {}).setdefault("sites", []).append({"kind": "lodge", "node": home, "parcel": pid})
         made.append(f"{home}: a brook through {pid}, and a beaver lodge on it")
+    for kind, home, pid in w.get("place") or ():                           # other sites placed by hand, to mirror a keyed draw
+        world.setdefault("wild", {}).setdefault("sites", []).append({"kind": kind, "node": home, "parcel": pid})
+        made.append(f"{home}: a {kind} placed on {pid}")
     for hh in peoples:
         st = house[hh].setdefault("stock", {})
         st["coin"] = int(st.get("coin") or 0) + COIN

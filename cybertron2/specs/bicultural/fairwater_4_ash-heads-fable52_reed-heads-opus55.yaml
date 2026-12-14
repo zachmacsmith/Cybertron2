@@ -1249,7 +1249,7 @@ nodes:
         size: 17
         side: east
         height: 1
-        text: oak and ash over hazel, old and tall
+        text: oak and ash over hazel, old and tall, a brook running through it
         adj:
         - Westvale_0
         state:
@@ -1278,7 +1278,7 @@ nodes:
           position: slope
           rain_factor: 1.104
           sea_km: 99.0
-          river: none
+          river: brook
       Westvale_2:
         name: the Holt
         cover: forest
@@ -1647,7 +1647,7 @@ nodes:
         size: 19
         side: centre
         height: 1
-        text: oak and ash over hazel, old and tall
+        text: oak and ash over hazel, old and tall, a brook running through it
         adj:
         - Eastvale_0
         - Eastvale_1
@@ -1681,7 +1681,7 @@ nodes:
           position: slope
           rain_factor: 0.987
           sea_km: 99.0
-          river: none
+          river: brook
       Eastvale_6:
         name: Eastvale Fen
         cover: fen
@@ -11825,6 +11825,16 @@ wild:
         areas: {}
         parcels:
         - Saltmouth_8
+  sites:
+  - kind: lodge
+    node: Westvale
+    parcel: Westvale_1
+  - kind: lodge
+    node: Eastvale
+    parcel: Eastvale_5
+  - kind: heronry
+    node: Westvale
+    parcel: Westvale_1
 claims:
 - thing:
   - parcel
@@ -18264,6 +18274,9 @@ made_by_maker:
 - 'Ashby: Ashby_4 made field, the Fieldings'' (3 plots)'
 - 'Reedholme: Reedholme_4 made field, the Cowherds'' (2 plots)'
 - 'Highcairn: a brine spring on Highcairn_5, and the Foresters'' salt house on it'
+- 'Westvale: a brook through Westvale_1, and a beaver lodge on it'
+- 'Eastvale: a brook through Eastvale_5, and a beaver lodge on it'
+- 'Westvale: a heronry placed on Westvale_1'
 - a cart track on Highcairn-Millford, Ashby-Millford, Reedholme-Millford, Millford-Saltmouth
 - 'Millford: the market day painted on the Mill'
 - 'the ladder''s holdings: the chokepoints to their holders; the farmers'' fields and the gardens with their seed; a herd and a bull each people; coin in every house; the tracks; the market day'
