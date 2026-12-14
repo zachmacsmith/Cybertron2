@@ -469,6 +469,15 @@ def holdings(world, name):
             house[hh].setdefault("stock", {})["cat"] = 1
     world["herds"] = {k: h for k, h in (world.get("herds") or {}).items()
                       if int(h.get("cows", 0)) + int(h.get("oxen", 0)) + int(h.get("bulls", 0)) + int(h.get("young", 0)) > 0}
+    for hh in peoples:                                                     # a field the generator gave a household that is not the
+        if _trade(name, hh) == "farmers":                                  # farmers, beyond a garden, is let go: open land either
+            continue                                                       # people may claim (the garden claimed on it below), and
+        pars = world["nodes"][_home(name, hh)]["parcels"]                  # the grain that came with it goes (the peoples mirrored)
+        big = [pid for pid, p in pars.items() if p.get("cover") == "field" and p.get("holder") == hh and int(p.get("size") or 1) > GARDEN + 1]
+        for pid in big:
+            pars[pid].pop("holder")
+            house[hh].setdefault("stock", {})["grain"] = 0
+            made.append(f"{_home(name, hh)}: {pid} ({pars[pid].get('size')} plots) let go by the {hh}s: open field")
     for hh in peoples:                                                     # the land: farmers FARM plots, the rest GARDEN plots
         home = _home(name, hh)
         pars = world["nodes"][home]["parcels"]

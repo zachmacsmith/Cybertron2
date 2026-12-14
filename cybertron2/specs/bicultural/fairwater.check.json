@@ -1,9 +1,7 @@
 {
  "pins_eased": [],
  "refused": [],
- "design": [
-  "Ashby feeds 76 at good work and its mirror Reedholme 95.9: not within 15%"
- ],
+ "design": [],
  "gate": {
   "refuse": [],
   "warn": [
@@ -177,6 +175,7 @@
      "firewood",
      "fish by hand",
      "gather wild food",
+     "gather young",
      "guard the field",
      "hay",
      "hoe",
@@ -204,6 +203,7 @@
      "firewood",
      "fish by hand",
      "gather wild food",
+     "gather young",
      "gill net",
      "hay",
      "hunt the wild",
@@ -216,27 +216,6 @@
      "twist cord"
     ],
     "Eastvale": [
-     "break a dam",
-     "clear",
-     "clear for building",
-     "cut",
-     "cut withies",
-     "den work",
-     "fell",
-     "firewood",
-     "fish by hand",
-     "gather wild food",
-     "hay",
-     "hunt the wild",
-     "net",
-     "pest work",
-     "set line",
-     "snare",
-     "stalk",
-     "trap in water",
-     "twist cord"
-    ],
-    "Oakholt": [
      "angle",
      "break a dam",
      "clear",
@@ -248,6 +227,7 @@
      "firewood",
      "fish by hand",
      "gather wild food",
+     "gather young",
      "gill net",
      "hay",
      "hunt the wild",
@@ -259,7 +239,7 @@
      "trap in water",
      "twist cord"
     ],
-    "Saltmouth": [
+    "Oakholt": [
      "break a dam",
      "clear",
      "clear for building",
@@ -269,12 +249,37 @@
      "fell",
      "firewood",
      "gather wild food",
+     "gather young",
      "hay",
      "hunt the wild",
      "net",
      "pest work",
      "snare",
      "stalk",
+     "twist cord"
+    ],
+    "Saltmouth": [
+     "angle",
+     "break a dam",
+     "clear",
+     "clear for building",
+     "cut",
+     "cut withies",
+     "den work",
+     "fell",
+     "firewood",
+     "fish by hand",
+     "gather wild food",
+     "gather young",
+     "gill net",
+     "hay",
+     "hunt the wild",
+     "net",
+     "pest work",
+     "set line",
+     "snare",
+     "stalk",
+     "trap in water",
      "twist cord"
     ],
     "Coppergill": [
@@ -285,8 +290,8 @@
      "den work",
      "fell",
      "firewood",
-     "fish by hand",
      "gather wild food",
+     "gather young",
      "hay",
      "hunt the wild",
      "net",
@@ -294,7 +299,7 @@
      "stalk",
      "twist cord"
     ],
-    "Brookhurst": [
+    "Marford": [
      "clear",
      "clear for building",
      "den work",
@@ -376,15 +381,15 @@
     },
     "apprentices": {},
     "keepers": {
-     "field:Reedholme_3": "Nicholas",
-     "herd:holt_cattle": "Isolda"
+     "field:Reedholme_4": "Nicholas",
+     "herd:kemp_cattle": "Isolda"
     },
     "holds": {
      "fields": [
-      "field:Reedholme_3"
+      "field:Reedholme_4"
      ],
      "herd": [
-      "herd:holt_cattle"
+      "herd:kemp_cattle"
      ]
     },
     "second_hands": [
@@ -410,14 +415,14 @@
     "apprentices": {},
     "keepers": {
      "field:Reedholme_1": "Margery",
-     "oxen:hart_cattle": "Henry"
+     "oxen:fenn_cattle": "Henry"
     },
     "holds": {
      "fields": [
       "field:Reedholme_1"
      ],
      "ox pair": [
-      "oxen:hart_cattle"
+      "oxen:fenn_cattle"
      ]
     },
     "second_hands": []
@@ -535,14 +540,14 @@
     "apprentices": {},
     "keepers": {
      "field:Ashby_1": "Thomas",
-     "herd:lowe_cattle": "Sabina"
+     "herd:holt_cattle": "Sabina"
     },
     "holds": {
      "fields": [
       "field:Ashby_1"
      ],
      "herd": [
-      "herd:lowe_cattle"
+      "herd:holt_cattle"
      ]
     },
     "second_hands": [
@@ -599,12 +604,12 @@
     },
     "apprentices": {},
     "keepers": {
-     "marsh_forge": "Ralph",
+     "lowe_forge": "Ralph",
      "field:Highcairn_1": "Edith"
     },
     "holds": {
      "forge": [
-      "marsh_forge"
+      "lowe_forge"
      ],
      "fields": [
       "field:Highcairn_1"
@@ -1544,33 +1549,33 @@
  "capacity": {
   "Highcairn": {
    "people": 6,
-   "standing": 4.7,
-   "worked": 49.0,
-   "best": 109.5
+   "standing": 5.8,
+   "worked": 61.3,
+   "best": 136.8
   },
   "Millford": {
    "people": 8,
-   "standing": 15.5,
-   "worked": 100.4,
-   "best": 212.5
+   "standing": 12.8,
+   "worked": 87.0,
+   "best": 186.6
   },
   "Ashby": {
+   "people": 9,
+   "standing": 14.8,
+   "worked": 89.4,
+   "best": 185.1
+  },
+  "Reedholme": {
    "people": 9,
    "standing": 10.3,
    "worked": 76.0,
    "best": 159.7
   },
-  "Reedholme": {
-   "people": 9,
-   "standing": 12.5,
-   "worked": 95.9,
-   "best": 203.6
-  },
   "(region)": {
    "people": 32,
-   "standing": 54.2,
-   "worked": 334.2,
-   "best": 697.1
+   "standing": 55.0,
+   "worked": 328.6,
+   "best": 683.0
   }
  }
 }
