@@ -70,3 +70,18 @@ Null arms: both peoples Opus 5.5 heads, Haiku 5.5 rest; engine v0.1.2 (worktree 
    - Highcairn's Smiths are now Reed and its Foresters Ash. The Foresters also keep the brine spring in Fairwater.
    - In Wealdmarch, Saltmouth's Salters are now Ash and its Anglers Reed.
    - Chokepoints: the Ash hold the mill, the smokehouse and the brine; the Reed hold the forge and the weir.
+
+## 08:20 UTC: Twinmere at day 40 (the old starting food)
+
+- **Alive:** 24, from 16 (Reedfolk 14, Ashfolk 10).
+- **Births:** 15 so far; the couples keep conceiving about every 8 days.
+- **Deaths:** 7 in all. The newest is Joan (Ashfolk, 18), of a sudden illness on day 37, the night after her daughter Agatha was born.
+- **Meals missed:** Ashfolk 22, Reedfolk 9.
+- **The Fieldings' hunger on day 39 (six of them):**
+  - The household holds 128 to 139 grain, kept above a seed reserve of about 100 by a household rule. Walter set it; they still
+    keep it after his death.
+  - So they go hungry on a full store, by their own rule in the second spring's sowing. This is play, not the world.
+- **The gap between the peoples:**
+  - The Ashfolk lost both founding husbands' households' heads, Walter and Thomas's wife Sabina, and two youths.
+  - The Reedfolk lost an infant, a youth and a newborn.
+  - Each people's own decisions decide its numbers here, as a test of the models should.
