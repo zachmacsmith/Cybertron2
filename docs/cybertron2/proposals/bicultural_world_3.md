@@ -66,7 +66,7 @@ grown at 24, children until 64. Within a people the unpartnered of each age are 
 day apart at most; in each mixed village the unpartnered beside each other are of the two peoples (Narrowdale's bargain over a
 match, kept), each with a match of their own people a day away.
 
-**Food and stores.** Each household starts with 16 days of its food (FIRST) and its seed; the farmers' barn holds a season's seed
+**Food and stores.** Each household starts with 30 meals a person beyond its seed, in its own trade's food (FOOD_DAYS; History, 14 Dec 09:30), and its seed; the farmers' barn holds a season's seed
 for all four plots. Capacity at good work (the capacity model, v0.1.2): each home village about 2x its people, each mixed village
 about 1.2x, the world about 1.8x; at the design check no home is short in the first 64 days at good work.
 
@@ -185,6 +185,14 @@ v0.1.2.
   Salters Ash and the Anglers Reed; the Ash hold the mill, the smokehouse and the brine, the Reed the forge and the weir. Every
   house starts with 20 days of meals a person beyond its seed (FOOD_DAYS), against about 11 days of grain before. The worlds were
   rebuilt on the same seeds; the null arms are now 3b.
+- 14 Dec 2026, 09:30 UTC (W-226): two more readings (ladder_tests.md). (1) Fairwater 3b's Edith (the Reed Smiths' wife) died of
+  hunger on day 17: partly play (extra sowing, a seed rule kept while she starved, her husband twice at market) and partly the
+  world (Highcairn is the thinnest village, hard days eat 1.24 to 1.54, the garden blighted). FOOD_DAYS is now 30; Twinmere's
+  houses already held more and are unchanged; Fairwater and Wealdmarch were rebuilt on the same seeds, only their stores changed,
+  and their arms rewritten. (2) In Twinmere 3 conceptions stopped at day 35: with lifespan 64 an adult has one 40-day window,
+  and the founding husbands (27 to 29) all turn elder on days 35 to 37. Growth after that rests on the young singles and the grown
+  children pairing. The worlds already seed singles of each sex in each people, across households; whether they pair is play, and
+  is what the runs should show. Not changed.
 ## Sources
 
 bicultural_world_1.md, bicultural_world_2.md; calibration_v0_1_2.md; docs/review/40_bicultural/overnight_14dec/ (demography.md,
