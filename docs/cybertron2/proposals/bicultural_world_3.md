@@ -161,6 +161,19 @@ v0.1.2.
 
 - 14 Dec 2026 (bench, W-226): drafted overnight from the survival, fertility, food and mechanics readings of every main run
   (overnight_14dec/), Narrowdale's design and its runs.
+- 14 Dec 2026, 06:00 to 06:45 UTC (W-226): the three worlds built (`make_bicultural3.py`). Twinmere on seed 3101 (the villages
+  97.7 and 97.9 at good work), Fairwater on 3202 (the farm villages 89.4 and 76.0, the balance check's limit), Wealdmarch on 3303
+  (the Ash farm villages 197.1, the Reed 193.7). What the builds changed in the design: (1) a farmers' field is never split for a
+  garden (the field check counts held parcels); a garden is the household's own ground made field, 2 or 3 plots as the parcel
+  falls; (2) a field the generator gave a household that is not the farmers, beyond a garden, is let go as open field, its
+  garden claimed on it (Fairwater's first build gave the Ash Smiths 8 plots and the Millers 5 against the Reed's 2 and 3), so
+  each mixed village now has open field either people may claim; (3) the mill's household has a baker; (4) a road of two days or
+  more may be laid longer or round by a waypoint; (5) mirrored villages must feed within 15% of each other at good work (the
+  first seeds of Fairwater and Wealdmarch were refused on it); (6) the market day is painted on a building at the market place
+  (the mill where it is there); (7) each arm's run seed is the first from the world's seed under which no partnered founder draws
+  a sudden illness before day 30 (seed 3101 killed both Ash heads, Walter day 10 and Thomas day 17, in every arm): Twinmere runs
+  on 3102, Fairwater 3202, Wealdmarch 3324. Arms: a null test (both peoples Opus 5.5 heads, Haiku 5.5 rest) and the Fable 5.2
+  heads against Opus 5.5 heads pair, swapped, for each world. Left unbalanced: Wealdmarch's Hunters hold 3 plots and the Archers 2.
 
 ## Sources
 
