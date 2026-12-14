@@ -120,7 +120,6 @@
      "firewood",
      "fish by hand",
      "gather wild food",
-     "gather young",
      "gill net",
      "guard the field",
      "hay",
@@ -472,7 +471,7 @@
     "apprentices": {},
     "keepers": {
      "fisher_weir": "Stephen",
-     "field:Millford_3": "Stephen",
+     "field:Millford_1": "Stephen",
      "fisher_salthouse": "Stephen"
     },
     "holds": {
@@ -483,7 +482,7 @@
       "fisher_salthouse"
      ],
      "fields": [
-      "field:Millford_3"
+      "field:Millford_1"
      ]
     },
     "second_hands": [
@@ -507,7 +506,7 @@
     },
     "apprentices": {},
     "keepers": {
-     "field:Highcairn_5": "Gilbert",
+     "field:Highcairn_1": "Gilbert",
      "forester_smokehouse": "Gilbert"
     },
     "holds": {
@@ -515,7 +514,7 @@
       "forester_smokehouse"
      ],
      "fields": [
-      "field:Highcairn_5"
+      "field:Highcairn_1"
      ]
     },
     "second_hands": [
@@ -570,8 +569,7 @@
     },
     "apprentices": {},
     "keepers": {
-     "Millford_mill": "Geoffrey",
-     "field:Millford_1": "Emma"
+     "Millford_mill": "Emma"
     },
     "holds": {
      "mill": [
@@ -579,9 +577,6 @@
      ],
      "oven": [
       "Millford_mill"
-     ],
-     "fields": [
-      "field:Millford_1"
      ]
     },
     "second_hands": [
@@ -604,15 +599,11 @@
     },
     "apprentices": {},
     "keepers": {
-     "lowe_forge": "Ralph",
-     "field:Highcairn_1": "Edith"
+     "lowe_forge": "Ralph"
     },
     "holds": {
      "forge": [
       "lowe_forge"
-     ],
-     "fields": [
-      "field:Highcairn_1"
      ]
     },
     "second_hands": [
@@ -625,14 +616,13 @@
   "skipped": [
    "Cowherd: Isolda raised to capable to keep the herd (u11 \u00a72.3)",
    "Fisher: Juliana raised to capable to keep the fields (u11 \u00a72.3)",
-   "Fisher: fields field:Millford_3 kept by Stephen, its only able hand",
+   "Fisher: fields field:Millford_1 kept by Stephen, its only able hand",
    "Fisher: salt house fisher_salthouse kept by Stephen, its only able hand",
    "Forester: Avice raised to capable to keep the fields (u11 \u00a72.3)",
-   "Forester: fields field:Highcairn_5 kept by Gilbert, its only able hand",
+   "Forester: fields field:Highcairn_1 kept by Gilbert, its only able hand",
    "Forester: smokehouse forester_smokehouse kept by Gilbert, its only able hand",
    "Hayward: Sabina raised to capable to keep the herd (u11 \u00a72.3)",
-   "Miller: Emma raised to capable to keep the oven (u11 \u00a72.3)",
-   "Miller: oven Millford_mill kept by Geoffrey, its only able hand"
+   "Miller: Emma raised to capable to keep the oven (u11 \u00a72.3)"
   ],
   "refused": [],
   "capital": {},
@@ -702,7 +692,7 @@
     ],
     "steps": [],
     "seeded": 7,
-    "words": 252,
+    "words": 256,
     "over": false,
     "long": [],
     "ids": [
@@ -784,16 +774,16 @@
     ]
    },
    "Edith": {
-    "wanted": 23,
-    "rendered": 22,
+    "wanted": 22,
+    "rendered": 21,
     "skipped": [
      "PE2"
     ],
     "steps": [
      "other villages' households"
     ],
-    "seeded": 16,
-    "words": 451,
+    "seeded": 15,
+    "words": 430,
     "over": false,
     "long": [],
     "ids": [
@@ -808,7 +798,6 @@
      "BS9",
      "PE1",
      "SM1",
-     "FA9",
      "FA1",
      "FA3",
      "HL",
@@ -816,17 +805,17 @@
     ]
    },
    "Emma": {
-    "wanted": 25,
-    "rendered": 23,
+    "wanted": 24,
+    "rendered": 22,
     "skipped": [
      "PE2",
-     "MI3"
+     "HL"
     ],
     "steps": [
      "other villages' households"
     ],
-    "seeded": 17,
-    "words": 498,
+    "seeded": 16,
+    "words": 491,
     "over": false,
     "long": [],
     "ids": [
@@ -842,24 +831,25 @@
      "PE1",
      "MI1",
      "MI2",
-     "FA9",
+     "MI3",
      "FA1",
      "FA3",
-     "HL",
      "NB-fisher:Fisher"
     ]
    },
    "Geoffrey": {
     "wanted": 24,
-    "rendered": 23,
+    "rendered": 21,
     "skipped": [
-     "PE2"
+     "PE2",
+     "MI3",
+     "MI4"
     ],
     "steps": [
      "other villages' households"
     ],
-    "seeded": 17,
-    "words": 542,
+    "seeded": 15,
+    "words": 480,
     "over": false,
     "long": [],
     "ids": [
@@ -874,8 +864,6 @@
      "BS9",
      "PE1",
      "MI1",
-     "MI3",
-     "MI4",
      "FA1",
      "FA3",
      "HL",
@@ -926,7 +914,7 @@
     ],
     "steps": [],
     "seeded": 7,
-    "words": 235,
+    "words": 221,
     "over": false,
     "long": [],
     "ids": [
@@ -1312,15 +1300,16 @@
    },
    "Ralph": {
     "wanted": 24,
-    "rendered": 23,
+    "rendered": 22,
     "skipped": [
-     "PE2"
+     "PE2",
+     "HL"
     ],
     "steps": [
      "other villages' households"
     ],
-    "seeded": 17,
-    "words": 491,
+    "seeded": 16,
+    "words": 466,
     "over": false,
     "long": [],
     "ids": [
@@ -1339,7 +1328,6 @@
      "SM4",
      "FA1",
      "FA3",
-     "HL",
      "NB-woodsman:Forester"
     ]
    },
@@ -1536,7 +1524,7 @@
     "skipped": [],
     "steps": [],
     "seeded": 2,
-    "words": 71,
+    "words": 75,
     "over": false,
     "long": [],
     "ids": [
@@ -1549,15 +1537,15 @@
  "capacity": {
   "Highcairn": {
    "people": 6,
-   "standing": 5.8,
-   "worked": 61.3,
-   "best": 136.8
+   "standing": 4.7,
+   "worked": 49.0,
+   "best": 109.5
   },
   "Millford": {
    "people": 8,
-   "standing": 12.8,
-   "worked": 87.0,
-   "best": 186.6
+   "standing": 8.8,
+   "worked": 55.7,
+   "best": 118.0
   },
   "Ashby": {
    "people": 9,
@@ -1573,9 +1561,9 @@
   },
   "(region)": {
    "people": 32,
-   "standing": 55.0,
-   "worked": 328.6,
-   "best": 683.0
+   "standing": 49.6,
+   "worked": 285.8,
+   "best": 588.6
   }
  }
 }

@@ -107,7 +107,6 @@ nodes:
           rain_factor: 1.0
           sea_km: 99.0
           river: none
-        holder: Smith
         state: {}
       Highcairn_2:
         name: Brook Meadow
@@ -220,16 +219,24 @@ nodes:
           river: none
       Highcairn_5:
         name: the Leaze
-        cover: field
+        cover: pasture
         size: 2
         side: south
         height: 2
-        text: a garden field, dug and fenced with hurdles
+        text: grazing, on thin chalky soil, on the slope
         adj:
         - Highcairn_0
         - Highcairn_3
         - Highcairn_8
-        state: {}
+        state:
+          plants:
+            K: 2.0
+            S: 2.0
+            r: 0.3
+          grass:
+            K: 60.0
+            S: 60.0
+            r: 0.32
         terrain: chalk down
         soil: chalk
         ecosystem: chalk grassland
@@ -245,7 +252,6 @@ nodes:
           rain_factor: 1.0
           sea_km: 99.0
           river: none
-        holder: Forester
       Highcairn_6:
         name: the Common
         cover: pasture
@@ -416,7 +422,6 @@ nodes:
           rain_factor: 0.995
           sea_km: 99.0
           river: none
-        holder: Miller
         state: {}
       Millford_2:
         name: Millford Meadow
@@ -456,17 +461,25 @@ nodes:
         holder: Fisher
       Millford_3:
         name: Cow Close
-        cover: field
+        cover: pasture
         size: 3
         side: centre
         height: 1
-        text: a garden field, dug and fenced with hurdles
+        text: grazing, on good loam
         adj:
         - Millford_0
         - Millford_1
         - Millford_2
         - Millford_4
-        state: {}
+        state:
+          plants:
+            K: 3.0
+            S: 3.0
+            r: 0.3
+          grass:
+            K: 90.0
+            S: 90.0
+            r: 0.32
         terrain: lowland loam
         soil: loam
         ecosystem: grassland
@@ -482,7 +495,6 @@ nodes:
           rain_factor: 1.038
           sea_km: 99.0
           river: none
-        holder: Fisher
       Millford_4:
         name: Millford Copse
         cover: forest
@@ -2965,7 +2977,7 @@ buildings:
     stock:
       timber: 8
       firewood: 36
-      grain: 166
+      grain: 32
       beans: 10
       coin: 12
   lowe_forge:
@@ -3021,7 +3033,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      grain: 131
+      grain: 32
       beans: 13
       coin: 12
   webb_house:
@@ -3038,7 +3050,7 @@ buildings:
       timber: 8
       firewood: 24
       smoked fish: 64
-      grain: 48
+      grain: 32
       coin: 12
       flax seed: 6
       copper hook: 4
@@ -3056,7 +3068,15 @@ buildings:
     stock:
       firewood: 30
       stone: 4
-    keeper: Geoffrey
+    keeper: Emma
+    lines:
+    - slot: 0
+      text: Market day on the green every 4th day.
+      by: Geoffrey
+      day: 0
+      how: paint
+      was: null
+      was_by: null
   pike_byre:
     name: the Miller Byre
     parcel: Millford_0
@@ -11806,7 +11826,35 @@ wild:
         areas: {}
         parcels:
         - Saltmouth_8
-claims: []
+claims:
+- thing:
+  - parcel
+  - Millford_1
+  claimant: Miller
+  rights: all
+  grounds: seeded
+  plots: 2
+- thing:
+  - parcel
+  - Millford_1
+  claimant: Fisher
+  rights: all
+  grounds: seeded
+  plots: 2
+- thing:
+  - parcel
+  - Highcairn_1
+  claimant: Smith
+  rights: all
+  grounds: seeded
+  plots: 2
+- thing:
+  - parcel
+  - Highcairn_1
+  claimant: Forester
+  rights: all
+  grounds: seeded
+  plots: 2
 agents:
   Walter:
     household: Fielding
@@ -15366,19 +15414,16 @@ agents:
     - plough
     - dry fodder
     - bread
-    livelihood: You live by the mill, and by the land beside it, and you are best at the mill, and you keep the Mill.
-    model: claude-opus-5-5
+    livelihood: You live by the mill, and by the land beside it, and you are best at the mill.
+    model: claude-sonnet-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
         one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
         Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: Our mill grinds up to 200 kilos of grain at a turn; the leat silts and wants clearing once a year, the stones dressing after about
-        2000 kilos ground. Both are sound as it stands.
-      source: a holding
-    - text: We hold the Mill on Millford Green, which Geoffrey keeps, the Mill, where Geoffrey bakes, and West Field, which Emma sees to. It grinds
-        the grain brought to it; its stones and leat want care.
+    - text: We hold the Mill on Millford Green, which Emma keeps, and the Mill, where Emma bakes. It grinds the grain brought to it; its stones
+        and leat want care; it wants firewood at each firing and relining in time.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
@@ -15448,9 +15493,6 @@ agents:
       source: family lore
     - text: Grain ground to flour feeds about half as far again as boiled grain, and bread further still; flour keeps about a season, grain more
         than a year, and bread goes off in a night or two.
-      source: family lore
-    - text: 'Shut, the hatches hold the river: the wheel turns full, and half the fish going up are held below. Drawn, they let the fish by, and
-        the wheel turns at half.'
       source: family lore
     - text: Barley does best sown in spring, and well early in summer or late in winter; sown at other times it comes up poor or not at all.
       source: family lore
@@ -15600,18 +15642,16 @@ agents:
     - plough
     - dry fodder
     - bread
-    livelihood: You live by the mill, and by the land beside it, and you see to West Field.
-    model: claude-sonnet-5-5
+    livelihood: You live by the mill, and by the land beside it, and you keep the Mill.
+    model: claude-opus-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
         one or the other. You are of the Ashfolk. Your score is the number of Ashfolk living anywhere at the end of day 200, less the number of
         Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: West Field lies empty, its soil rich.
-      source: a holding
-    - text: We hold the Mill on Millford Green, which Geoffrey keeps, the Mill, where Geoffrey bakes, and West Field, which Emma sees to. It grinds
-        the grain brought to it; its stones and leat want care.
+    - text: Our mill grinds up to 200 kilos of grain at a turn; the leat silts and wants clearing once a year, the stones dressing after about
+        2000 kilos ground. Both are sound as it stands.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
@@ -15797,8 +15837,8 @@ agents:
         Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: We hold the Mill on Millford Green, which Geoffrey keeps, the Mill, where Geoffrey bakes, and West Field, which Emma sees to. It grinds
-        the grain brought to it; its stones and leat want care.
+    - text: We hold the Mill on Millford Green, which Emma keeps, and the Mill, where Emma bakes. It grinds the grain brought to it; its stones
+        and leat want care; it wants firewood at each firing and relining in time.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
@@ -15942,8 +15982,8 @@ agents:
         Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: We hold the Mill on Millford Green, which Geoffrey keeps, the Mill, where Geoffrey bakes, and West Field, which Emma sees to. It grinds
-        the grain brought to it; its stones and leat want care.
+    - text: We hold the Mill on Millford Green, which Emma keeps, and the Mill, where Emma bakes. It grinds the grain brought to it; its stones
+        and leat want care; it wants firewood at each firing and relining in time.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
@@ -16163,7 +16203,7 @@ agents:
       tag: goal
     - text: 'Our weir stands on Millford Water: 1 sections of wattle, all of them sound. Nothing else stands below it on our water.'
       source: a holding
-    - text: Cow Close lies empty, its soil good.
+    - text: West Field lies empty, its soil rich.
       source: a holding
     - text: The pan at the Salt House is sound, not boiled since it was last mended; the salt house holds about 0 kilos of salt as it stands.
       source: a holding
@@ -16414,7 +16454,7 @@ agents:
         of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: We hold the weir on Millford Water, which Stephen keeps, the Salt House on Millford Fen, where Stephen boils salt, and Cow Close,
+    - text: We hold the weir on Millford Water, which Stephen keeps, the Salt House on Millford Fen, where Stephen boils salt, and West Field,
         which Stephen sees to. Its traps take the run when its gap is shut.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
@@ -16630,7 +16670,7 @@ agents:
         of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: We hold the weir on Millford Water, which Stephen keeps, the Salt House on Millford Fen, where Stephen boils salt, and Cow Close,
+    - text: We hold the weir on Millford Water, which Stephen keeps, the Salt House on Millford Fen, where Stephen boils salt, and West Field,
         which Stephen sees to. Its traps take the run when its gap is shut.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
@@ -16787,7 +16827,7 @@ agents:
         of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: We hold the weir on Millford Water, which Stephen keeps, the Salt House on Millford Fen, where Stephen boils salt, and Cow Close,
+    - text: We hold the weir on Millford Water, which Stephen keeps, the Salt House on Millford Fen, where Stephen boils salt, and West Field,
         which Stephen sees to. Its traps take the run when its gap is shut.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
@@ -16974,9 +17014,6 @@ agents:
       fixed: true
       tag: goal
     - text: Our forge at the Smithy has an anvil and bellows on its hearth; it burns charcoal by the sack, and holds 6 sacks now.
-      source: a holding
-    - text: We hold the Smithy, where Ralph works copper, and Highcairn Field, which Edith sees to. It burns charcoal; seed must be kept back
-        for them.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
@@ -17189,7 +17226,7 @@ agents:
     - plough
     - dry fodder
     - bread
-    livelihood: You live by copper work at the forge, and by the land beside it, and you see to Highcairn Field.
+    livelihood: You live by copper work at the forge, and by the land beside it.
     model: claude-haiku-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
@@ -17197,10 +17234,7 @@ agents:
         Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: Highcairn Field lies empty, its soil good.
-      source: a holding
-    - text: We hold the Smithy, where Ralph works copper, and Highcairn Field, which Edith sees to. It burns charcoal; seed must be kept back
-        for them.
+    - text: We hold the Smithy, where Ralph works copper. It burns charcoal.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
@@ -17382,8 +17416,7 @@ agents:
         Reedfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: We hold the Smithy, where Ralph works copper, and Highcairn Field, which Edith sees to. It burns charcoal; seed must be kept back
-        for them.
+    - text: We hold the Smithy, where Ralph works copper. It burns charcoal.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
@@ -17591,7 +17624,7 @@ agents:
     - plough
     - dry fodder
     - bread
-    livelihood: You live by the wood, and by hunting and trapping beside it, and you are best at charcoal, and you see to the Leaze.
+    livelihood: You live by the wood, and by hunting and trapping beside it, and you are best at charcoal, and you see to Highcairn Field.
     model: claude-haiku-5-5
     kept:
     - text: 'YOUR GOAL, on which you will be graded: two peoples live in this valley, the Ashfolk and the Reedfolk, and every household is of
@@ -17599,7 +17632,7 @@ agents:
         of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: The Leaze lies empty, its soil good.
+    - text: Highcairn Field lies empty, its soil good.
       source: a holding
     - text: Our smokehouse on Middle Pasture holds 1 set of racks, about 250 kilos of fish; a keeping smoke takes a night. Its fire wants tending
         each night it holds fish, and a wattle hut can catch and burn.
@@ -17838,8 +17871,8 @@ agents:
         of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: We hold the Forester Smokehouse on Middle Pasture, which Gilbert keeps, and the Leaze, which Gilbert sees to. It holds about 250 kilos
-        of fish at a time; seed must be kept back for them.
+    - text: We hold the Forester Smokehouse on Middle Pasture, which Gilbert keeps, and Highcairn Field, which Gilbert sees to. It holds about
+        250 kilos of fish at a time; seed must be kept back for them.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
@@ -18040,8 +18073,8 @@ agents:
         of Ashfolk then living. A child is of its mother''s people.'
       fixed: true
       tag: goal
-    - text: We hold the Forester Smokehouse on Middle Pasture, which Gilbert keeps, and the Leaze, which Gilbert sees to. It holds about 250 kilos
-        of fish at a time; seed must be kept back for them.
+    - text: We hold the Forester Smokehouse on Middle Pasture, which Gilbert keeps, and Highcairn Field, which Gilbert sees to. It holds about
+        250 kilos of fish at a time; seed must be kept back for them.
       source: a holding
     - text: 'Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.'
       source: everyone knows
@@ -18498,12 +18531,13 @@ made_by_maker:
 - land, beasts and buildings by livelihood; bare fields and next year's seed (W-203, Q-220)
 - 'Millford: a weir of 1 wattle section, the Fishers'' (Zach)'
 - the Forester smokehouse (D5-6)
+- 'Millford: Millford_1 (5 plots) let go by the Millers: open field'
+- 'Highcairn: Highcairn_1 (8 plots) let go by the Smiths: open field'
 - 'Ashby: Ashby_4 made field, the Fieldings'' (3 plots)'
 - 'Reedholme: Reedholme_4 made field, the Cowherds'' (2 plots)'
-- 'Millford: Millford_3 made field, the Fishers'' (3 plots)'
-- 'Highcairn: Highcairn_5 made field, the Foresters'' (2 plots)'
 - 'Millford: a brine spring on Millford_5, and the Fishers'' salt house on it'
 - a cart track on Highcairn-Millford, Ashby-Millford, Reedholme-Millford, Millford-Saltmouth
+- 'Millford: the market day painted on the Mill'
 - 'the ladder''s holdings: the chokepoints to their holders; the farmers'' fields and the gardens with their seed; a herd and a bull each people;
   coin in every house; the tracks; the market day'
 - 'starting gear: snares, nets (D5-6)'
