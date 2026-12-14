@@ -50,7 +50,7 @@ phase(){   # $1 worktree, $2 last day
   log "$A to day $2 on $1"
   engine $1 $2
   for i in $(seq 1 60); do
-    d=$(days); [ "$d" -ge $(($2 + 1)) ] && return 0
+    d=$(days); [ "$d" -ge $2 ] && return 0
     grep -E '^day [0-9]+:' $M/$A.log | tail -1 | grep -q ' alive 0,' && return 1
     { [ -n "$WEEKLY" ] || tail -n 5 $M/$A.log | grep -q "weekly window is"; } && { log "$A stopped at the weekly 90% stop, day $d"; return 1; }
     publish "paused at a limit"

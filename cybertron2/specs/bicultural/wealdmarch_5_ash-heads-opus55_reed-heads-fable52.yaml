@@ -3882,8 +3882,8 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      grain: 125
-      beans: 25
+      grain: 170
+      beans: 38
       coin: 12
   croft_house:
     name: Fisher House
@@ -3898,7 +3898,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      smoked fish: 87
+      smoked fish: 130
       grain: 32
       coin: 12
       flax seed: 6
@@ -3951,8 +3951,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 101
-      beans: 19
+      grain: 136
+      beans: 29
       coin: 12
   moor_forge:
     name: the Smithy
@@ -3979,7 +3979,7 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      dried meat: 50
+      dried meat: 75
       grain: 32
       coin: 12
   moor_byre:
@@ -4007,7 +4007,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      smoked fish: 87
+      smoked fish: 130
       grain: 32
       coin: 12
       flax seed: 6
@@ -4025,7 +4025,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      smoked fish: 87
+      smoked fish: 130
       grain: 32
       coin: 12
       copper hook: 4
@@ -4054,7 +4054,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      dried meat: 67
+      dried meat: 100
       grain: 48
       coin: 12
   fletcher_house:
@@ -4070,7 +4070,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      dried meat: 67
+      dried meat: 100
       grain: 32
       coin: 12
   reed_byre:
@@ -4098,8 +4098,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 228
-      beans: 31
+      grain: 285
+      beans: 48
       coin: 12
       handcart: 1
   bell_house:
@@ -4116,7 +4116,7 @@ buildings:
     stock:
       timber: 8
       firewood: 36
-      cheese: 64
+      cheese: 75
       cat: 1
       grain: 48
       coin: 12
@@ -4147,8 +4147,8 @@ buildings:
     stock:
       timber: 8
       firewood: 36
-      grain: 189
-      beans: 25
+      grain: 234
+      beans: 38
       coin: 12
       handcart: 1
   wright_house:
@@ -4164,8 +4164,8 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      grain: 141
-      beans: 25
+      grain: 186
+      beans: 38
       coin: 12
   lowe_byre:
     name: the Reeve Byre
@@ -4194,8 +4194,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 196
-      beans: 31
+      grain: 253
+      beans: 48
       coin: 12
       handcart: 1
   gale_house:
@@ -4212,7 +4212,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      cheese: 64
+      cheese: 75
       cat: 1
       grain: 48
       coin: 12
@@ -4243,8 +4243,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 205
-      beans: 25
+      grain: 250
+      beans: 38
       coin: 12
       handcart: 1
   ash_house:
@@ -4260,8 +4260,8 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      grain: 141
-      beans: 25
+      grain: 186
+      beans: 38
       coin: 12
   hale_byre:
     name: the Tiller Byre

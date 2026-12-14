@@ -1993,7 +1993,7 @@ nodes:
           drain_rate: 0.5
           depth: 1.17
           base_fertility: 0.95
-          position: hollow
+          position: slope
           rain_factor: 0.967
           sea_km: 99.0
           river: none
@@ -2251,7 +2251,7 @@ nodes:
           drain_rate: 0.25
           depth: 0.97
           base_fertility: 1.05
-          position: hollow
+          position: slope
           rain_factor: 1.178
           sea_km: 1.3
           river: none
@@ -2976,8 +2976,8 @@ buildings:
     stock:
       timber: 8
       firewood: 36
-      grain: 101
-      beans: 19
+      grain: 136
+      beans: 29
       coin: 12
   lowe_forge:
     name: the Smithy
@@ -3004,7 +3004,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      dried meat: 50
+      dried meat: 75
       grain: 32
       coin: 12
   lowe_byre:
@@ -3032,8 +3032,8 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      grain: 125
-      beans: 25
+      grain: 170
+      beans: 38
       coin: 12
   webb_house:
     name: Fisher House
@@ -3048,7 +3048,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      smoked fish: 87
+      smoked fish: 130
       grain: 32
       coin: 12
       flax seed: 6
@@ -3102,7 +3102,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      cheese: 64
+      cheese: 75
       grain: 32
       cat: 1
       coin: 12
@@ -3119,8 +3119,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 212
-      beans: 31
+      grain: 269
+      beans: 48
       coin: 12
       handcart: 1
   holt_byre:
@@ -3148,8 +3148,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 196
-      beans: 31
+      grain: 253
+      beans: 48
       coin: 12
       handcart: 1
   kemp_house:
@@ -3166,7 +3166,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      cheese: 64
+      cheese: 75
       cat: 1
       grain: 32
       coin: 12

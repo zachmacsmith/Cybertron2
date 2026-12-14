@@ -45,7 +45,8 @@ FARM = 4                         # plots the farmers hold at the least
 ORE = 6                          # copper ore a smith holds at the start: enough for a smelt at capable (mechanics.md: 4.2 to 5.4)
 COIN = 12                        # copper coin in each house at the start (a reason for the market; money_and_markets.md)
 MARKET_EVERY = 4
-FOOD_DAYS = 20                   # meals a person in each house's store at the start, beyond its seed (the first harvest about day 10-16)
+FOOD_DAYS = 30                   # meals a person in each house's store at the start, beyond its seed (the first harvest about day 10-16; 20 left the
+                                 # Fairwater hill houses short: ladder_tests.md, Edith of hunger on day 17)
 BALANCE = 0.85                   # a mirrored village's capacity at good work at least this share of its mirror's
 
 GOAL = MB.GOAL                   # D5-16: unchanged

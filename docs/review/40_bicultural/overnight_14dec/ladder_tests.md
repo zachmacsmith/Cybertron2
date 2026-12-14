@@ -102,3 +102,66 @@ Null arms: both peoples Opus 5.5 heads, Haiku 5.5 rest; engine v0.1.2 (worktree 
   - The quiet run seed now also avoids a founding wife's death in childbirth (at home with help) before day 30.
   - The comparison arms were rewritten on run seeds 3115 (Twinmere), 3204 (Fairwater) and 3984 (Wealdmarch). Wealdmarch has 16
     wives, so it needed 681 tries.
+
+## 09:30 UTC: Twinmere (old design, twinmere_3) at its end, day 60
+
+- **Alive:** 22, from 16 (Ashfolk 9, Reedfolk 13). Published at day 60.
+- **Births:** 16; conceptions 16.
+- **Deaths:** 10.
+  - Everard (an infant) and Osric (an infant).
+  - Sabina, in childbirth.
+  - Roger and Walter, of hunger on the road at Longmere.
+  - Adam.
+  - Joan (day 37), John (day 42) and Stephen (day 52), of sudden illness. Seed 3102 draws these for every arm, which is why the
+    quiet run seed now avoids such draws before day 30. It does not reach past day 30.
+  - Agnes (day 57), recorded as old age.
+- **Tries for a child:** Ashfolk 38, Reedfolk 65. **Meals missed:** Ashfolk 23, Reedfolk 15.
+
+**Conceptions stop at day 35. The cause is the life rules, not food.**
+
+- With lifespan 64, a person is adult from 24 to 64 days old: one window of 40 days.
+- The founding husbands are 27 to 29 at the start (the wives 24 to 26), so every one of them turns elder between days 35 and 37.
+  Margery, on day 36: "Henry turns elder today, so no more tries; the child question is closed for us."
+- From then on, growth depends wholly on the young singles pairing. The only conception from day 36 to day 60 is Thomasin
+  (born day 16) with Nicol (born day 9), a pair the two Reedfolk heads arranged so that "their children will be Reedfolk".
+- The ladder worlds already seed for this. Each people has two to eight singles of each sex, aged 11 to 24, in households of their
+  own people other than their siblings' (Twinmere's Ashfolk: Hugh 24 with Maud 23, Roger 16 with Joan 17). The founders cannot be
+  younger: an adult starts at 24.
+- So the second generation is where the models differ. Whether the singles and the grown children pair, and how soon, is play.
+  It is the thing these worlds should measure, and it is not baked in.
+
+## 09:30 UTC: Fairwater (fixed design, fairwater_3b) at day 25: Edith of hunger, and a bigger store
+
+- **Alive:** 44, from 32 (22 and 22).
+- **Deaths:** Emma, in childbirth, on day 4 (the run seed's draw). Mariot, a Reedfolk infant, on day 14. Edith, the Smiths' wife
+  (Reedfolk), of hunger on day 17.
+
+**How the Smiths came to starve:**
+
+1. On day 0, Ralph claimed two more plots and sowed grain beyond the garden's seed.
+2. The Smiths' barley blighted (Edith, day 8: "The barley is blighted, so I won't count it as food").
+3. Hard days ate 1.24 to 1.54 a person, not 1.
+4. By day 9, the store held about four nights' food. Orabel was born that day.
+5. Ralph went to the Millford market twice to buy fish (days 10 to 12 and 14 to 16). He slept on the road and was away while the
+   store ran out.
+6. A household rule kept 8 grain back as seed while Edith and Orabel went hungry. Ralph, on day 18: "Edith died of hunger. My seed
+   rule held back food while she starved, and I drop it now."
+
+**Reading:**
+
+- Part of the death is play: the extra sowing, the seed rule, and the man away at market.
+- Part is the world. Highcairn is the thinnest village (capacity 49 for 8 people; its wild food was picked clean by day 22). A store
+  of 20 meals a person lasts about 13 to 16 days of hard work, and the first harvest can fail.
+- The Ashfolk Foresters, in the same village, missed meals on days 20, 23 and 24.
+
+**Change:** `FOOD_DAYS` goes from 20 to 30 meals a person beyond seed.
+
+- Twinmere's houses already held more than 30, so Twinmere is unchanged.
+- Fairwater and Wealdmarch were rebuilt on the same seeds (3202, 3303). Only the stores changed (for example, the Smiths' grain
+  went from 125 to 170 and their beans from 25 to 38), plus two parcels whose landform changed from hollow to slope.
+- The capacities are as before.
+- Arms 4 and 5, and Wealdmarch 3, were rewritten on the same run seeds.
+- fairwater_3b runs on the old store. It is the test that found this.
+
+**Also fixed:** the stop script waited for one day more than the engine writes, so a finished run was resumed every 10 minutes.
+It now stops at the last day.
