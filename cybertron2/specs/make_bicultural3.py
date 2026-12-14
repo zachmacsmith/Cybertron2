@@ -44,6 +44,7 @@ FARM = 4                         # plots the farmers hold at the least
 ORE = 6                          # copper ore a smith holds at the start: enough for a smelt at capable (mechanics.md: 4.2 to 5.4)
 COIN = 12                        # copper coin in each house at the start (a reason for the market; money_and_markets.md)
 MARKET_EVERY = 4
+BALANCE = 0.85                   # a mirrored village's capacity at good work at least this share of its mirror's
 
 GOAL = MB.GOAL                   # D5-16: unchanged
 
@@ -56,6 +57,7 @@ def _f(name, sex, age, partner=None):
 WORLDS = {}
 
 WORLDS["twinmere"] = {
+    "mirror": [("Westmere", "Eastmere")],
     "key": "B3S", "title": "Twinmere: two mixed villages a day apart, a people's farmers in one and its herder-fishers in the other",
     "summary": "The ladder's small world, for tests: 16 founders, four households, two of each people; each village holds one "
                "people's farmers and the other's herder-fishers; the Ash keep the mill, the Reed the brine spring.",
@@ -105,6 +107,7 @@ WORLDS["twinmere"] = {
 }
 
 WORLDS["fairwater"] = {
+    "mirror": [("Ashby", "Reedholme")],
     "key": "B3", "title": "Fairwater: four homes a day apart, each people's farmers and herders at its own village, its crafts in "
                           "two mixed villages",
     "summary": "The ladder's medium world: 32 founders in eight households, four of each people, the peoples mirror images; the Ash "
@@ -196,6 +199,7 @@ WORLDS["fairwater"] = {
 
 
 WORLDS["wealdmarch"] = {
+    "mirror": [("Ashby", "Reedholme"), ("Ashford", "Reedwick")],
     "key": "B3L", "title": "Wealdmarch: eight homes about a river market, each people's farmers, herders and builders in villages of "
                            "its own, its crafts in four mixed villages",
     "summary": "The ladder's large world: 64 founders in sixteen households, eight of each people, the peoples mirror images; the Ash "
@@ -391,7 +395,7 @@ def _register(name):
     MB.WORLD = name
     MB.LAND = lambda world: world
     MB.HOLDINGS = lambda world: holdings(world, name)
-    MB.EXTRA_CHECK = lambda world: MB.road_check(world) + ladder_check(world, name)
+    MB.EXTRA_CHECK = lambda world: far_road_check(world, name) + ladder_check(world, name)
     MB.goals = lambda world: goals(world, name)
     return key
 
@@ -526,16 +530,30 @@ def holdings(world, name):
     world["customs"] = list(world.get("customs") or []) + [
         {"text": f"Market day is on {w['market']}'s green every {MARKET_EVERY}th day (days {MARKET_EVERY}, {2 * MARKET_EVERY}, "
                  f"{3 * MARKET_EVERY} and on): anyone may bring goods to sell and buy.", "nodes": "all", "fixed": True}]
-    from cybertron2.engine import buildings as BLD                                    # the market day painted on the market place's
-    mk = sorted((bid for bid, b in world["buildings"].items() if b.get("node") == w["market"] and b.get("household") and   # building
-                 not b.get("monument") and BLD.places(b) > 0), key=lambda q: (not (world["buildings"][q].get("fittings") or {}).get("water wheel"), q))
-    if mk:                                                                             # (writing, D2-169: a line to read, keep or change)
-        b = world["buildings"][mk[0]]
-        b["lines"] = list(b.get("lines") or []) + [{"slot": 0, "text": f"Market day on the green every {MARKET_EVERY}th day.",
-                                                    "by": head[b["household"]], "day": 0, "how": "paint", "was": None, "was_by": None}]
-        made.append(f"{w['market']}: the market day painted on {b.get('name', mk[0])}")
+    paint_market(world, name, head)
     made.append("the ladder's holdings: the chokepoints to their holders; the farmers' fields and the gardens with their seed; a herd "
                 "and a bull each people; coin in every house; the tracks; the market day")
+    return world
+
+
+def paint_market(world, name, head=None):
+    """The market day painted on a building at the market place (writing, D2-169: a line to read, keep or change), the mill first,
+    else a house there; by its household's first-named person. A world file's building has its rooms from the engine at load, so
+    the line takes the first place."""
+    w = WORLDS[name]
+    head = head or {hh: next(n for n, a in world["agents"].items() if a["household"] == hh) for hh in MB.PEOPLE}
+    at = set(world["nodes"][w["market"]]["parcels"])
+    mk = sorted((bid for bid, b in world["buildings"].items() if b.get("parcel") in at and b.get("household") and not b.get("monument")
+                 and ((b.get("fittings") or {}).get("water wheel") or (b.get("fittings") or {}).get("beds"))),
+                key=lambda q: (not (world["buildings"][q].get("fittings") or {}).get("water wheel"), q))
+    if not mk:
+        return world
+    b = world["buildings"][mk[0]]
+    if any(int(x.get("slot", -1)) == 0 for x in b.get("lines") or []):
+        return world
+    b["lines"] = list(b.get("lines") or []) + [{"slot": 0, "text": f"Market day on the green every {MARKET_EVERY}th day.",
+                                                "by": head[b["household"]], "day": 0, "how": "paint", "was": None, "was_by": None}]
+    world.setdefault("made_by_maker", []).append(f"{w['market']}: the market day painted on {b.get('name', mk[0])}")
     return world
 
 
@@ -558,6 +576,24 @@ def goals(world, name):
     world.setdefault("made_by_maker", []).append("goals: each person's people (D5-16); every household's people known to all (D5-32, "
                                                  "the world's peoples); the valley's places, households and trades known to all (D5-18)")
     return world
+
+
+def far_road_check(world, name):
+    """make_bicultural's road check, but a road of two days or more (to a far place) may be laid longer or by a waypoint: it is there
+    to be far. The far place must still have a road."""
+    got = {frozenset((r[0], r[1])): int(r[2]) for r in world.get("roads") or []}
+    bad = []
+    for a, b, d, *_ in WORLDS[name]["roads"]:
+        g = got.get(frozenset((a, b)))
+        if int(d) >= 2:
+            if g is not None and g < 2:
+                bad.append(f"road {a}-{b}: {d} day(s) designed, laid as {g}")
+            for x in (a, b):
+                if not any(x in (r[0], r[1]) for r in world.get("roads") or []):
+                    bad.append(f"{x}: no road")
+        elif g != int(d):
+            bad.append(f"road {a}-{b}: {d} day(s) designed, not laid as one road")
+    return bad
 
 
 def ladder_check(world, name):
@@ -583,12 +619,73 @@ def ladder_check(world, name):
         ms = [a for a in world["agents"].values() if a["household"] == hh]
         if not any(a["sex"] == "f" and a.get("partner") and -int(a["born"]) <= 27 for a in ms):
             bad.append(f"{hh}: no wife of 27 days or younger")
+    pairs = WORLDS[name].get("mirror") or []                              # the mirrored villages' land within BALANCE of each other
+    if pairs:
+        try:
+            cap = MM.MP.capacity(world)
+        except Exception as e:  # noqa: BLE001
+            cap = {}
+            bad.append(f"capacity not computed: {str(e)[:120]}")
+        for x, y in pairs:
+            cx, cy = float((cap.get(x) or {}).get("worked", 0)), float((cap.get(y) or {}).get("worked", 0))
+            if min(cx, cy) < BALANCE * max(cx, cy):
+                bad.append(f"{x} feeds {cx:g} at good work and its mirror {y} {cy:g}: not within {1 - BALANCE:.0%}")
     prof = {}
     for a in world["agents"].values():
         prof.setdefault(MB.PEOPLE[a["household"]], []).append((a["sex"], -int(a["born"]), bool(a.get("partner"))))
     if sorted(prof.get("Ashfolk", [])) != sorted(prof.get("Reedfolk", [])):
         bad.append("the peoples' founders are not mirrored (sex, age, partnered)")
     return bad
+
+
+def quiet_seed(world, start, until=30):
+    """The first run seed from `start` under which no partnered founder draws a sudden illness (life._old_age: the keyed draw
+    under the adult rate at the highest vermin factor) before day `until`. The same draws fall in every arm of a seed, so an early
+    death of a founding couple's husband or wife is a shock to one people that both arms share and that measures nothing."""
+    import random
+    from cybertron2.engine.data import LIFE
+    from cybertron2.engine.stores import ILLNESS
+    p = float(LIFE["old_age"]["adult"]) * (1.0 + float(ILLNESS["most"]))
+    wed = [n for n, a in world["agents"].items() if a.get("partner")]
+    for seed in range(int(start), int(start) + 500):
+        if not any(random.Random(f"{seed}|old-age|{d}|{n}").random() < p for d in range(1, until) for n in wed):
+            return seed
+    return int(start)
+
+
+def heads_arm(name, ash, reed, tag, days=None, note="", seed=None):
+    """A seat-models arm (D5-26, D5-31) of a built ladder world: `ash` and `reed` are (head model, rest model); every grown person is
+    played by their people's rest model, each household's head at each dawn by the head model; a child by its mother's people's (D5-23).
+    Written beside the built world as <name>_<tag>_ash-heads-<h>_reed-heads-<h>.yaml (or -<m> when head and rest are one model)."""
+    import yaml
+    out = os.path.join(HERE, "bicultural")
+    w = yaml.safe_load(open(os.path.join(out, f"{name}.yaml")))
+    people = {hh: p for p, hhs in w["peoples"].items() for hh in hhs}
+    short = lambda m: m.replace("claude-", "").replace("-", "")  # noqa: E731
+    lab = lambda hr: short(hr[0]) if hr[0] == hr[1] else f"heads-{short(hr[0])}"  # noqa: E731
+    w["name"] = f"{name}_{tag}_ash-{lab(ash)}_reed-{lab(reed)}"
+    if days:
+        w["days"] = int(days)
+    built = w.get("seed")
+    w["seed"] = int(seed) if seed else quiet_seed(w, built)
+    note = f"Run seed {w['seed']} (the world built on {built}; quiet_seed: no partnered founder's sudden illness before day 30). {note}"
+    by = {"Ashfolk": ash, "Reedfolk": reed}
+    w["household_models"] = {hh: by[p][1] for hh, p in people.items()}
+    w["child_model"] = "mother"
+    w["cast"] = {k: ash[1] for k in ("head", "middle", "rest", "youth")}
+    w["seat_models"] = [{"head": by[p][0], "rest": by[p][1], "households": list(w["peoples"][p])} for p in ("Ashfolk", "Reedfolk")
+                        if by[p][0] != by[p][1]]
+    if not w["seat_models"]:
+        w.pop("seat_models")
+    for a in w["agents"].values():
+        if a["stage"] in ("youth", "adult", "elder"):
+            a["model"] = w["household_models"][a["household"]]
+    path = os.path.join(out, f"{w['name']}.yaml")
+    with open(path, "w") as f:
+        f.write(f"# {w['name']}: {name.title()}, the Ashfolk {ash[0]} heads and {ash[1]} rest, the Reedfolk {reed[0]} heads and {reed[1]} "
+                f"rest (D5-16, D5-26, D5-31); made by cybertron2/specs/make_bicultural3.py heads_arm. {note} Do not edit.\n")
+        yaml.safe_dump(w, f, sort_keys=False, allow_unicode=True, width=200)
+    return path
 
 
 def make(name, seed=None, models=("claude-opus-5-5", "claude-sonnet-5-5")):

@@ -1,0 +1,369 @@
+{
+ "seed": 3101,
+ "pins": {},
+ "targets": {
+  "Westmere": {
+   "households": 2,
+   "people": 8,
+   "food": 0.85,
+   "heat": 0.3,
+   "plots_wanted": 6,
+   "fields": 6,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  },
+  "Eastmere": {
+   "households": 2,
+   "people": 8,
+   "food": 0.85,
+   "heat": 0.3,
+   "plots_wanted": 6,
+   "fields": 6,
+   "wood_wanted": 1,
+   "woods": 1,
+   "waste": 3
+  }
+ },
+ "checks": {
+  "rivers run downhill": {
+   "kind": "physics",
+   "ok": true,
+   "detail": "0 river cells drain uphill"
+  },
+  "laid rivers run where laid": {
+   "kind": "physics",
+   "ok": true,
+   "detail": "1 laid"
+  },
+  "every pin met": {
+   "kind": "physics",
+   "ok": true,
+   "detail": "a pin not met is refused when it is placed"
+  },
+  "settlements placed": {
+   "kind": "design",
+   "ok": true,
+   "detail": "6 of 6 at 7.0 km apart"
+  },
+  "capacity": {
+   "kind": "design",
+   "ok": true,
+   "detail": {
+    "Westmere": 0.87,
+    "Eastmere": 0.87
+   }
+  },
+  "dependence": {
+   "kind": "design",
+   "ok": false,
+   "detail": {
+    "Westmere": [
+     "stone",
+     "metal"
+    ],
+    "Eastmere": [
+     "stone",
+     "metal"
+    ]
+   }
+  },
+  "reachable by land": {
+   "kind": "design",
+   "ok": true,
+   "detail": []
+  },
+  "chokepoint": {
+   "kind": "design",
+   "ok": false,
+   "detail": []
+  },
+  "roads about a day": {
+   "kind": "design",
+   "ok": true,
+   "detail": {
+    "1": 7
+   }
+  },
+  "parcels per node": {
+   "kind": "design",
+   "ok": true,
+   "detail": {
+    "Westmere": 8,
+    "Eastmere": 8,
+    "Oakholt": 6,
+    "Longmere": 8,
+    "Westvale": 8,
+    "Eastvale": 8
+   }
+  },
+  "access gates": {
+   "kind": "design",
+   "ok": true,
+   "detail": "the bot dry run checks them once the people exist (scenario_design)"
+  },
+  "makes its own landscape": {
+   "kind": "design",
+   "ok": true,
+   "detail": "no promise for this configuration"
+  },
+  "lakes where lakes belong": {
+   "kind": "design",
+   "ok": true,
+   "detail": "1 lakes; 0 outside fen or upland systems (0.0 a 1,000 km2)"
+  },
+  "wood share by how long settled": {
+   "kind": "design",
+   "ok": true,
+   "detail": "0.60 of the land in wood (settled: frontier, 0.60)"
+  },
+  "capacity, people as generated": {
+   "kind": "design",
+   "ok": true,
+   "detail": {
+    "Westmere": {
+     "people": 8,
+     "share": 0.87,
+     "target": 0.85
+    },
+    "Eastmere": {
+     "people": 8,
+     "share": 0.87,
+     "target": 0.85
+    }
+   }
+  },
+  "economy: region food": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "16 people; the land keeps 34 for good (0.47 of it)"
+  },
+  "economy: food over the run": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "200 days need 2560 meals; store, crops ripening and the land give 6493 (0.39)"
+  },
+  "economy: region heat": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "16 people; the land keeps 3821 for good (0.00 of it)"
+  },
+  "economy: heat over the run": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "200 days need 592 heat (4 hearths, 48.0 cold nights); store and the woods' flow give 127463 (0.00); the woods stand at 1973550 more"
+  },
+  "economy: carrying burden": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": {}
+  },
+  "economy: households' runway": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": {
+    "short": [],
+    "share_of_people": 0.0,
+    "days_of_food_a_member": {
+     "the Lowes": 6.8,
+     "the Wynns": 6.8,
+     "the Fletchers": 6.8,
+     "the Cranes": 6.8
+    }
+   }
+  },
+  "economy: fuel": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": true,
+   "detail": "every hearth has wood in store or woods at hand"
+  },
+  "economy: room to grow": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": false,
+   "detail": "4 couples; about 33 births in 200 days if they try often; the region would be at 1.44 of its land"
+  },
+  "economy: succession": {
+   "kind": "economy",
+   "level": "warn",
+   "ok": false,
+   "detail": [
+    "the Lowes: Saer (100%), Agatha (100%) likely to die in the run; 0 grown left for 3",
+    "the Wynns: Geoffrey (100%), Eva (100%) likely to die in the run; 0 grown left for 1",
+    "the Fletchers: Henry (100%), Wilmot (100%) likely to die in the run; 0 grown left for 2",
+    "the Cranes: Peter (100%), Christian (100%) likely to die in the run; 0 grown left for 2"
+   ]
+  },
+  "predators within range": {
+   "kind": "wild",
+   "ok": true,
+   "detail": {
+    "said": {
+     "Eastmere": "stoat 12.19 (a group needs 1), fox 8.52 (a group needs 1), wild boar 2.67 (a group needs 2), wolf 2.2 (a group needs 3), brown bear 0.19 (a group needs 1)",
+     "Westmere": "stoat 14.36 (a group needs 1), fox 10.2 (a group needs 1), wolf 1.96 (a group needs 3), wild boar 1.55 (a group needs 2), brown bear 0.16 (a group needs 1)"
+    },
+    "by village": {
+     "Eastmere": {
+      "wild boar": {
+       "heads": 2.67,
+       "least": 2,
+       "range_km2": 40.0
+      },
+      "fox": {
+       "heads": 8.52,
+       "least": 1,
+       "reach": "ring"
+      },
+      "stoat": {
+       "heads": 12.19,
+       "least": 1,
+       "reach": "ring"
+      },
+      "wolf": {
+       "heads": 2.2,
+       "least": 3,
+       "range_km2": 200.0
+      },
+      "brown bear": {
+       "heads": 0.19,
+       "least": 1,
+       "range_km2": 300.0
+      }
+     },
+     "Westmere": {
+      "wild boar": {
+       "heads": 1.55,
+       "least": 2,
+       "range_km2": 40.0
+      },
+      "fox": {
+       "heads": 10.2,
+       "least": 1,
+       "reach": "ring"
+      },
+      "stoat": {
+       "heads": 14.36,
+       "least": 1,
+       "reach": "ring"
+      },
+      "wolf": {
+       "heads": 1.96,
+       "least": 3,
+       "range_km2": 200.0
+      },
+      "brown bear": {
+       "heads": 0.16,
+       "least": 1,
+       "range_km2": 300.0
+      }
+     }
+    }
+   }
+  }
+ },
+ "generated": [],
+ "deviations": [
+  "cells on a jittered square grid, not Poisson-disc points with Delaunay neighbours (scipy not installed)",
+  "cells saved as .npz, not parquet (pyarrow not installed)",
+  "people: generate.py once for the region as it stands (no kin between villages yet: 37.4's, later)"
+ ],
+ "descriptions": {
+  "model": null,
+  "written": 0,
+  "failed": 0
+ },
+ "nodes": {
+  "Westmere": {
+   "name": "Westmere",
+   "kind": "village",
+   "site_km": [
+    23.07,
+    23.95
+   ],
+   "parcels": 8
+  },
+  "Eastmere": {
+   "name": "Eastmere",
+   "kind": "village",
+   "site_km": [
+    35.54,
+    21.25
+   ],
+   "parcels": 8
+  },
+  "Oakholt": {
+   "name": "Oakholt",
+   "kind": "vacant",
+   "site_km": [
+    37.08,
+    40.77
+   ],
+   "parcels": 6
+  },
+  "Longmere": {
+   "name": "Longmere",
+   "kind": "vacant",
+   "site_km": [
+    30.49,
+    4.08
+   ],
+   "parcels": 8
+  },
+  "Westvale": {
+   "name": "Westvale",
+   "kind": "vacant",
+   "site_km": [
+    10.32,
+    24.34
+   ],
+   "parcels": 8
+  },
+  "Eastvale": {
+   "name": "Eastvale",
+   "kind": "vacant",
+   "site_km": [
+    59.11,
+    23.53
+   ],
+   "parcels": 8
+  }
+ },
+ "anchors": {
+  "river_0.source": [
+   8.0,
+   23.6
+  ],
+  "river_0.mouth": [
+   62.0,
+   23.6
+  ],
+  "river_0.point_1": [
+   26.0,
+   23.6
+  ],
+  "river_0.point_2": [
+   44.0,
+   23.6
+  ],
+  "oldwood_1_0": [
+   35.0,
+   39.2
+  ],
+  "hollow_Longmere": [
+   35.0,
+   8.0
+  ],
+  "mere_Longmere": [
+   35.0,
+   8.0
+  ]
+ },
+ "refused": []
+}
