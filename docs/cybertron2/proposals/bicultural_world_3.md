@@ -1,6 +1,6 @@
 # The third bicultural worlds: a ladder (Twinmere, Fairwater, Wealdmarch)
 
-**Status:** retrospective (built overnight 14 Dec at Zach's request, W-226); the designs are for Zach to accept, change or reject
+**Status:** retrospective (D5-35 on the stores and asymmetry) (built overnight 14 Dec at Zach's request, W-226); the designs are for Zach to accept, change or reject
 **Owner:** bench
 
 ## Summary
@@ -66,7 +66,7 @@ grown at 24, children until 64. Within a people the unpartnered of each age are 
 day apart at most; in each mixed village the unpartnered beside each other are of the two peoples (Narrowdale's bargain over a
 match, kept), each with a match of their own people a day away.
 
-**Food and stores.** Each household starts with 30 meals a person beyond its seed, in its own trade's food (FOOD_DAYS; History, 14 Dec 09:30), and its seed; the farmers' barn holds a season's seed
+**Food and stores.** Each household starts with 20 meals a person beyond its seed, in its own trade's food (FOOD_DAYS; D5-35), and its seed; the farmers' barn holds a season's seed
 for all four plots. Capacity at good work (the capacity model, v0.1.2): each home village about 2x its people, each mixed village
 about 1.2x, the world about 1.8x; at the design check no home is short in the first 64 days at good work.
 
@@ -161,6 +161,7 @@ v0.1.2.
 
 ## History
 
+- 14 Dec 2026: accepted in part: D5-35 (The ladder worlds start each house with 20 meals a person beyond its seed (the 3).
 - 14 Dec 2026 (bench, W-226): drafted overnight from the survival, fertility, food and mechanics readings of every main run
   (overnight_14dec/), Narrowdale's design and its runs.
 - 14 Dec 2026, 06:00 to 06:45 UTC (W-226): the three worlds built (`make_bicultural3.py`). Twinmere on seed 3101 (the villages
@@ -200,6 +201,16 @@ v0.1.2.
   side, Eastvale on the Reed side); Wealdmarch has one in Fowlmere's wood, reached from Greenwood, which both peoples share, and a
   saltmarsh at Saltmouth held by the Reed Anglers (summer salt for no fuel), so that each people holds three chokepoints: the Ash
   the mill, the smokehouse and the brine spring; the Reed the forge, the weir and the saltmarsh.
+- 14 Dec 2026, 15:00 UTC (W-226): Zach decided D5-35. "The two villages are allowed to be asymmetrical. That's the point of
+  running paired runs." On the store: "idk if just increase starting stores is good. Either it delays, or I guess it gives those
+  households more time to try and sort another way to get food?" and "Yes but just the craft ones that have no food source give them
+  some other way to potentially get food maybe? Just not at much scale".
+  - The store is back to 20 meals a person. Fairwater 3b had shown 20 was enough time to find food: the Foresters, in the same hill
+    village as the Smiths, turned to hunting by days 16 to 23 and lived.
+  - The Smiths now start with 2 snares each and know snaring at capable, as the builders do; the Millers have a rod.
+  - The mirrored villages' balance is reported, not required.
+  - Fairwater and Wealdmarch were rebuilt on the same seeds and their arms rewritten. Fairwater 3c runs on the 30-meal store, as a
+    check of the lodges and v0.2.0 only.
 ## Sources
 
 bicultural_world_1.md, bicultural_world_2.md; calibration_v0_1_2.md; docs/review/40_bicultural/overnight_14dec/ (demography.md,

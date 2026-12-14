@@ -1132,3 +1132,9 @@ forage, the weir's share, cattle births, hunting and murrain) want lines in 37.2
 parameter tables; the engine version recorded in run.json and journal provenance (D5-34; `engine_versions.md`) wants a line in
 37.1's `record/execution.md`. Bench has not edited either file. D5-32 (every household known) is in `agents/aims.md` with the
 bicultural rules.
+
+**14 Dec 2026, bench (W-226), for 37.4:** D5-35 (Zach, 14 Dec): the ladder worlds start each house with 20 meals a person beyond
+its seed; a craft household whose trade makes no food gets a small way to food, not at scale; the two peoples' villages may be
+asymmetrical, the swapped pair of runs being the control. It is a seeding rule for worlds of peoples. Could it have a line in
+`seeding/populations.md`? It is built in `cybertron2/specs/make_bicultural3.py`, and the reason is in `proposals/bicultural_world_3.md`.
+Bench has not edited the file.

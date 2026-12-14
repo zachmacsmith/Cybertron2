@@ -977,7 +977,7 @@ nodes:
           drain_rate: 0.25
           depth: 1.17
           base_fertility: 1.0
-          position: hollow
+          position: slope
           rain_factor: 1.01
           sea_km: 99.0
           river: none
@@ -3887,8 +3887,8 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      grain: 170
-      beans: 38
+      grain: 125
+      beans: 25
       coin: 12
   croft_house:
     name: Fisher House
@@ -3903,7 +3903,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      smoked fish: 130
+      smoked fish: 87
       grain: 32
       coin: 12
       flax seed: 6
@@ -3956,8 +3956,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 136
-      beans: 29
+      grain: 101
+      beans: 19
       coin: 12
   moor_forge:
     name: the Smithy
@@ -3984,7 +3984,7 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      dried meat: 75
+      dried meat: 50
       grain: 32
       coin: 12
   moor_byre:
@@ -4012,7 +4012,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      smoked fish: 130
+      smoked fish: 87
       grain: 32
       coin: 12
       flax seed: 6
@@ -4030,7 +4030,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      smoked fish: 130
+      smoked fish: 87
       grain: 32
       coin: 12
       copper hook: 4
@@ -4059,7 +4059,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      dried meat: 100
+      dried meat: 67
       grain: 48
       coin: 12
   fletcher_house:
@@ -4075,7 +4075,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      dried meat: 100
+      dried meat: 67
       grain: 32
       coin: 12
   reed_byre:
@@ -4103,8 +4103,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 285
-      beans: 48
+      grain: 228
+      beans: 31
       coin: 12
       handcart: 1
   bell_house:
@@ -4121,7 +4121,7 @@ buildings:
     stock:
       timber: 8
       firewood: 36
-      cheese: 75
+      cheese: 64
       cat: 1
       grain: 48
       coin: 12
@@ -4152,8 +4152,8 @@ buildings:
     stock:
       timber: 8
       firewood: 36
-      grain: 234
-      beans: 38
+      grain: 189
+      beans: 25
       coin: 12
       handcart: 1
   wright_house:
@@ -4169,8 +4169,8 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      grain: 186
-      beans: 38
+      grain: 141
+      beans: 25
       coin: 12
   lowe_byre:
     name: the Reeve Byre
@@ -4199,8 +4199,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 253
-      beans: 48
+      grain: 196
+      beans: 31
       coin: 12
       handcart: 1
   gale_house:
@@ -4217,7 +4217,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      cheese: 75
+      cheese: 64
       cat: 1
       grain: 48
       coin: 12
@@ -4248,8 +4248,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 250
-      beans: 38
+      grain: 205
+      beans: 25
       coin: 12
       handcart: 1
   ash_house:
@@ -4265,8 +4265,8 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      grain: 186
-      beans: 38
+      grain: 141
+      beans: 25
       coin: 12
   hale_byre:
     name: the Tiller Byre
@@ -21823,6 +21823,9 @@ agents:
       guard the field:
         level: known
         skill: 1.092
+      snare:
+        level: capable
+        skill: 1.0
       coin:
         level: capable
         skill: 1.0
@@ -21833,6 +21836,7 @@ agents:
     holdings:
       crude tool: 1
       copper ore: 6
+      snare: 2
     concerns:
     - food
     - family
@@ -22051,6 +22055,9 @@ agents:
       bread:
         level: capable
         skill: 0.874
+      snare:
+        level: capable
+        skill: 1.0
       smelt:
         level: rough
         skill: 0.6
@@ -22067,6 +22074,7 @@ agents:
     holdings:
       crude tool: 1
       copper ore: 6
+      snare: 2
     concerns:
     - food
     - family

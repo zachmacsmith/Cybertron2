@@ -45,9 +45,10 @@ FARM = 4                         # plots the farmers hold at the least
 ORE = 6                          # copper ore a smith holds at the start: enough for a smelt at capable (mechanics.md: 4.2 to 5.4)
 COIN = 12                        # copper coin in each house at the start (a reason for the market; money_and_markets.md)
 MARKET_EVERY = 4
-FOOD_DAYS = 30                   # meals a person in each house's store at the start, beyond its seed (the first harvest about day 10-16; 20 left the
-                                 # Fairwater hill houses short: ladder_tests.md, Edith of hunger on day 17)
-BALANCE = 0.85                   # a mirrored village's capacity at good work at least this share of its mirror's
+FOOD_DAYS = 20                   # meals a person in each house's store at the start, beyond its seed (the first harvest about day 10-16;
+                                 # 30 tried and put back: a larger store only delays when a household must find food, Zach 14 Dec, D5-35)
+BALANCE = 0.85                   # a mirrored village's capacity at good work against its mirror's: reported, not required (D5-35:
+                                 # the paired runs control for a world that favours one people)
 
 GOAL = MB.GOAL                   # D5-16: unchanged
 
@@ -186,7 +187,7 @@ WORLDS["fairwater"] = {
     "gear": {"Forester": {"each": {"crude weapon": 1, "pack": 1, "snare": 4}, "knows": {}, "smokehouse": True},
              "Fisher": {"each": {"wicker trap": 3, "gill net": 1, "set line": 1},
                         "knows": {"trap in water": "capable", "gill net": "capable", "set line": "capable"}},
-             "Smith": {"each": {"copper ore": ORE}, "knows": {}},
+             "Smith": {"each": {"copper ore": ORE, "snare": 2}, "knows": {"snare": "capable"}},   # a small way to food (D5-35)
              "Hayward": {"each": {"snare": 2}, "knows": {"snare": "capable"}}, "Cowherd": {"each": {"snare": 2}, "knows": {"snare": "capable"}},
              "Miller": {"each": {"fishing rod": 1}, "knows": {"angle": "capable"}}},
     "valley": [
@@ -335,7 +336,7 @@ WORLDS["wealdmarch"] = {
              "Angler": {"each": {"wicker trap": 3, "gill net": 1, "set line": 1},
                         "knows": {"trap in water": "capable", "gill net": "capable", "set line": "capable"}},
              "Salter": {"each": {"wicker trap": 2, "set line": 1}, "knows": {"trap in water": "capable", "set line": "capable"}},
-             "Smith": {"each": {"copper ore": ORE}, "knows": {}},
+             "Smith": {"each": {"copper ore": ORE, "snare": 2}, "knows": {"snare": "capable"}},   # a small way to food (D5-35)
              "Hayward": {"each": {"snare": 2}, "knows": {"snare": "capable"}}, "Cowherd": {"each": {"snare": 2}, "knows": {"snare": "capable"}},
              "Mason": {"each": {"snare": 2}, "knows": {"snare": "capable"}}, "Carpenter": {"each": {"snare": 2}, "knows": {"snare": "capable"}},
              "Miller": {"each": {"fishing rod": 1}, "knows": {"angle": "capable"}}},
@@ -693,7 +694,7 @@ def ladder_check(world, name):
         for x, y in pairs:
             cx, cy = float((cap.get(x) or {}).get("worked", 0)), float((cap.get(y) or {}).get("worked", 0))
             if min(cx, cy) < BALANCE * max(cx, cy):
-                bad.append(f"{x} feeds {cx:g} at good work and its mirror {y} {cy:g}: not within {1 - BALANCE:.0%}")
+                print(f"note: {x} feeds {cx:g} at good work and its mirror {y} {cy:g}: not within {1 - BALANCE:.0%} (allowed, D5-35)")
     prof = {}
     for a in world["agents"].values():
         prof.setdefault(MB.PEOPLE[a["household"]], []).append((a["sex"], -int(a["born"]), bool(a.get("partner"))))

@@ -2977,8 +2977,8 @@ buildings:
     stock:
       timber: 8
       firewood: 36
-      grain: 136
-      beans: 29
+      grain: 101
+      beans: 19
       coin: 12
   lowe_forge:
     name: the Smithy
@@ -3005,7 +3005,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      dried meat: 75
+      dried meat: 50
       grain: 32
       coin: 12
   lowe_byre:
@@ -3033,8 +3033,8 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      grain: 170
-      beans: 38
+      grain: 125
+      beans: 25
       coin: 12
   webb_house:
     name: Fisher House
@@ -3049,7 +3049,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      smoked fish: 130
+      smoked fish: 87
       grain: 32
       coin: 12
       flax seed: 6
@@ -3103,7 +3103,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      cheese: 75
+      cheese: 64
       grain: 32
       cat: 1
       coin: 12
@@ -3120,8 +3120,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 269
-      beans: 48
+      grain: 212
+      beans: 31
       coin: 12
       handcart: 1
   holt_byre:
@@ -3149,8 +3149,8 @@ buildings:
     stock:
       timber: 8
       firewood: 30
-      grain: 253
-      beans: 48
+      grain: 196
+      beans: 31
       coin: 12
       handcart: 1
   kemp_house:
@@ -3167,7 +3167,7 @@ buildings:
     stock:
       timber: 8
       firewood: 24
-      cheese: 75
+      cheese: 64
       cat: 1
       grain: 32
       coin: 12
@@ -16956,6 +16956,9 @@ agents:
       guard the field:
         level: known
         skill: 1.077
+      snare:
+        level: capable
+        skill: 1.0
       coin:
         level: capable
         skill: 1.0
@@ -16966,6 +16969,7 @@ agents:
     holdings:
       crude tool: 1
       copper ore: 6
+      snare: 2
     concerns:
     - food
     - family
@@ -17174,6 +17178,9 @@ agents:
       bread:
         level: capable
         skill: 0.828
+      snare:
+        level: capable
+        skill: 1.0
       smelt:
         level: rough
         skill: 0.6
@@ -17190,6 +17197,7 @@ agents:
     holdings:
       crude tool: 1
       copper ore: 6
+      snare: 2
     concerns:
     - food
     - family
