@@ -479,3 +479,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 14 Dec | calibration v0.1.2: conception, seed returns, hunting and the other food sources | retrospective, accepted: D5-33 | [calibration_v0_1_2.md](calibration_v0_1_2.md) |
 | 14 Dec | every household known to everyone, and which people each is of | retrospective, accepted: D5-32 | [every_household_known.md](every_household_known.md) |
 | 14 Dec | the engine's version, recorded with every run | retrospective, accepted: D5-34 | [engine_version.md](engine_version.md) |
+| 14 Dec | the third bicultural worlds: a ladder (Twinmere, Fairwater, Wealdmarch), built and test-run overnight | retrospective, for Zach to accept | [bicultural_world_3.md](bicultural_world_3.md) |
