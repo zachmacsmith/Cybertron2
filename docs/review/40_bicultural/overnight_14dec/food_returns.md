@@ -1,4 +1,167 @@
-# Food returns
+# Where food came from, what it cost, and what it returned (overnight 14 Dec)
+
+Research for the overnight calibration of 14 Dec (W-226). It covers every main run in `/home/user/mono1/`, 36 in all: Narrowdale
+1, 2, 3, 7, 8, 9 and 10 (10 was still running and was read up to its day 91); Marchwater 1 and 2; the Fallowmere monocultures
+(m1b_*); the Scattering monocultures (m5_*); and the four heads arms. No run was started or resumed, and no model was called.
+Everything here comes from the engine's own ledger in each `run.db`, the checkpoints and `days.jsonl`. The script is
+`food_returns.py`, the numbers are in `food_returns.json`, and the tables at the foot of this file are written by the script.
+
+A **meal** is the food value of a good (ITEMS `food`, meals a kg, D2-258); a person eats about 1.0 to 1.3 meals a night. A
+**unit** is a technique's TECHNIQUES `units` (the engine keeps no per-act record of units). A person has about 4.1 units a night.
+**Made** means brought into being by a source. Smoking, drying, milling and baking turn one food into another and are not counted
+as made.
+
+## Findings
+
+**The whole picture**
+
+1. Across 36 runs and 23,007 person-nights, people made 32,495 meals (1.41 a person-night) and ate 25,106 (1.09). They lost 13,232
+   meals, 41% of what they made.
+2. The stores they began with fell from 12,916 meals to 3,854 (−70%). Herds fell from 366 head to 178, and hens from 834 to 136.
+   A good part of what was eaten came from running down stocks, not from income.
+3. Food work took 54% of all units (42% to 70% by run). Hungry nights were 0.125 a person-night.
+4. **Shares of food made:** fields 19%, slaughter 18%, line fishing 14%, the weir 14%, gathering 10%, water sets 7%, milk 6%,
+   eggs 5%, snares 2%, hand-fishing 2%, active hunting 1%.
+5. **Diet (share of meals eaten):** fish 29%, grain and beans 25%, meat 17%, wild plants 12%, milk and cheese 11%, eggs 6%.
+   Food binds, but in most worlds no single source dominates. The exceptions are the weir in Fallowmere and slaughter in the
+   Scattering (point 13).
+
+**Return per unit of work**
+
+The rules' nominal return is set against what people got, pooled over all runs.
+
+6. **Fields:** 0.89 meals a unit gross and **0.36 net of seed**. The nominal for a hoed, weeded plot is 1.6 net. Reaped over seed
+   (food value) ranged from 0 to 3.67 by run. The best runs were Narrowdale 10 (3.67, Opus and Fable heads) and Narrowdale 8
+   (3.18). The cleaner measure, by sowing, is in `../seed_return_findings.md`: base 4.26× seed at sowing, 68% of seed sown into
+   sowings later turned under, and 1.74× reaped where a sowing was left untended.
+7. **Line fishing:** 0.75 a unit (0.36 to 1.34 by run). That is above its nominal of 0.46 to 0.69, helped by skill and the autumn
+   run of fish. A third of a household's labour on lines feeds it.
+8. **Water sets** (wicker traps, nets, set lines): 1.10 a unit, counting one tending act a set a day. Nominal is about 1.5. They
+   are the best return any household can get without a weir.
+9. **The weir:** 17 meals for each act of taking from it. A weir needs no other work. Only two weirs stood, and both were there
+   from the start (Colle's at The Ford in Fallowmere, the Fishers' at Upper Reach in Narrowdale). No one built a weir in any run.
+   They gave 14% of all food. Colle's household made 2.79 meals a person-night, 1.65 of it from the weir. **It is too strong.**
+10. **Snares:** 0.50 a unit, on nominal.
+11. **Milk:** 1.68 meals a milking act, against a nominal of up to 4.6 (six cows in milk at 3 kg). Herds are small, so an act
+    usually milks fewer cows. A cow in milk gave a median 0.78 meals a day; nominal is 0.77.
+12. **Gathering wild food:** 0.16 a unit (0.10 to 0.26 by run), against a nominal of about 0.3 to 0.7. It took the most acts of
+    any source (20,633) and gave 10% of food. Watercress (14,019 kg at 0.041 meals a kg) and greens (12,945 kg at 0.098) make
+    up most of what was picked: plenty of weight, little food.
+13. **Slaughter:** 26 meals a unit (a cow is 90 meals for 2 units). This is capital being eaten, not a return. It was 30% of the
+    Scattering's food and up to 60% in one run (Scattering, Sonnet 4.5).
+14. **Hand-fishing:** 0.21 a unit (nominal 0.28).
+15. **Active hunting** is the weakest source, at 0.08 a unit (hunt the wild 1,017 acts for 193 meals; stalk 414 acts for 84).
+    The nominal is uncertain (about 0.15 to 0.5 a unit; see the caveats). Drives and nets were never used, den work only 24
+    times. Hunting is 1% of food.
+16. **Eggs** take no work: 0.071 meals a hen-day (median; nominal 0.084 averaged over the seasons), 5% of food. But foxes and
+    stoats took most of the hens (834 down to 136).
+
+**Return on capital**
+
+17. **Seed** returned 1.36× in food value pooled (seed_return), and 0 to 3.67 by run here. The rules allow 4.26× at sowing for a
+    novice on half-broken ground, and about 6.75× to 9.3× with full breaking, weeding, manure and a master. People get a third
+    to a half of the base, because of turned-under sowings and losses on sowings left untended (night draws, rot, frost, blight).
+18. **Model matters most for fields.** Haiku 5.5 reaped 0.68× seed, which is net negative. Opus monocultures reaped 1.5× and
+    1.9×; Opus heads 2.4× to 3.2×; Opus and Fable heads 2.7× and 3.7× in Narrowdale.
+19. **A field household** (Narrowdale's Farmers) made 0.85 meals a person-night from fields, out of 1.39 in all. Fallowmere's
+    Ashby made 0.49 and the Scattering's Meade 0.47. None of them makes a real surplus.
+20. **Herds** are a wasting asset. Births (0.7 a cow a year) do not keep pace with slaughter and murrain. Murrain killed beasts
+    worth 4,867 meals, and only 534 of that meat was taken up; 56% of those deaths came in winter.
+
+**Sustainable or drawing down**
+
+21. Fish are not depleted. At the end of every run, fish stocks stood at 0.75 to 1.61 of capacity, and the shallows at 0.84 to
+    1.0. Fishing and the weir are sustainable at these numbers of people.
+22. Stores (−70%), herds (−51%) and hens (−84%) are all drawn down. Wild plants hold up, but in winter gathering falls to 10% of
+    its yearly take.
+23. **Losses are 41% of food made.** Of the 11,304 meals spoilt, fresh fish was 20%, hot-smoked fish 17%, hot-smoked meat 17%
+    and fresh meat 17%. Hot-smoked food keeps only 7 days (KEEP_DAYS). A further 3,943 meals were carcass meat left to go off,
+    and 712 were eaten in store by wild kinds.
+24. **Salt is almost unused**: salt fish 13 meals, salt meat 38. Without it, autumn's fish (52% of line fishing and 50% of the
+    weir fall in autumn) cannot be carried into winter.
+
+**Can each kind of household feed itself?**
+
+25. A person needs about 1.1 meals a night and has about 4.1 units. A household that spends half its labour on food therefore
+    needs about **0.54 meals a unit**; one that spends all its labour on food needs 0.27. On the measured returns:
+    - Gatherers (0.16 a unit) and hunters (0.08) cannot feed themselves even on all their labour.
+    - Line fishers (0.75) need about 36% of their labour.
+    - Water sets (1.1) need about 25%.
+    - Fields at 0.36 net need about 75%. Narrowdale's 0.61 needs 45%, and the best farmers' 0.82 to 1.14 needs 25% to 33%.
+    - A weir feeds a village in season.
+
+    Per household, Narrowdale's Fisher made 1.73 a person-night, Hayward 1.57 (milk 0.42, slaughter 0.58), Farmer 1.39, Miller
+    1.10 (lines), Forester 0.68 and Smith 0.51. The Smith's household ate 1.00, but only 0.00 to 0.07 a person-night came to any
+    household from another's store or hands. Households without a food craft live off their starting store. There is almost no
+    exchange of food between households.
+
+## What to change (calibration levers)
+
+Estimates are first-order: they assume people act as they did. Per unit means meals a unit of work.
+
+| Lever | Where | Now | Suggested direction | Estimated effect |
+|---|---|---|---|---|
+| Field base ratio (`ratio`) | `cybertron2/engine/data.py:977` | 3.0 (+ `break_gain` 1.5 on broken ground) | 4.5 | Base at sowing from 4.26× to about 5.8× seed (×1.35). Measured net per unit from 0.36 to about 0.65. A field household reaches a surplus. |
+| Weeding ceiling (`weed_max`, `weed_tau`) | `engine/data.py:977`; formula `engine/farm.py:31` | 0.5, 8.0 units a plot | 1.0, 6.0 | Raises the ceiling for good tending only (fully tended plot ×1.5 → ×2.0). Widens the gap between a careful farmer and a careless one. |
+| Losses on a sowing left untended (`rot`, `lie_loss`, `frost_loss`, `fail`, `green`) | `engine/data.py:977-980` | 0.25, 0.08, 0.3, [0.05, 0.15], [0.3, 0.7] | lower `rot` and `frost_loss` | Untended sowings lose about 45% now (seed_return). Halving rot and frost takes about 0.24 of seed back (1.74 → about 2.0 reaped). |
+| Turning under | behaviour (`farm.py:66-69`; `turned_under` 0.02) | 68% of seed went into sowings later turned under | the "harrowing" fix in seed_return_findings | Pooled reaped over seed from 1.36 to about 2.35 (seed_return). The biggest single field gain. |
+| Master farmer (`master_yield`) | `engine/data.py:973` | 0.2 | 0.3 to 0.5 | Ceiling from ×1.2 to ×1.3–1.5, for the trade farmer only: a comparative advantage. |
+| Weir catch (`share`, `hold`) | `engine/data.py:462` (WATER_WORKS) | 0.30 of the passing run, up to 100 kg a night; cost 12 units, 20 timber, 10 withies | `hold` 40, or `share` 0.15 | 17 meals for each act of taking now. Halving either roughly halves the autumn take (Colle 1.65 → about 0.8 meals a person-night). Still the best food asset. |
+| Wild food (`base` of gather wild food, forage) | `engine/data.py:597`, `:507` | 1.2 | 2.0, or more food a kg in watercress and greens | 0.16 → about 0.27 a unit: enough for a gathering household to live on all its labour, not on half. |
+| Food in watercress and greens | `engine/data.py:71` (greens 0.098), watercress row | 0.098 and 0.041 meals a kg | leave alone (true to life) | Raise the plants' kg or the gatherer's skill instead. |
+| Hunting take (`TAKE_BASE`) | `cybertron2/wild/methods.py:124` | hunt the wild 0.25, stalk 0.06, drive 0.1, net 0.25, den 0.2 | hunt the wild 0.5, stalk 0.2 | 0.08 → about 0.15 a unit. Hunting would still need the meeting rate (below). |
+| Hunting meetings (`HUNT` meet, take_k) | `cybertron2/wild/kinds.py:462` | meet 0.21, take_k 0.25, set_meet 0.03 | meet 0.4 | With TAKE_BASE doubled, about 0.3 a unit: a hunter matches hand-fishing and can live off the hunt in a good season. UNSURE: the meeting draw, flight and gear factors make this estimate rough. |
+| Hunting sweep (`SWEEP`) | `wild/methods.py:116` | stalk 0.4, hunt the wild 1.0, drive 2.0 | — | Drives and nets were never used, so tune them only once someone uses them. |
+| Units a hunt costs | TECHNIQUES hunt the wild 2, stalk 3 | — | hunt the wild 1 | Doubles per unit without changing the take. |
+| Game given (`TAKEN`) | `wild/kinds.py:640-664` | red deer 33 kg meat, roe 8.1, boar 29, hare 1.25 | — | Already true to life. |
+| Snares (`SETS` snare) | `wild/methods.py:107` | life 4, line 5, meet 0.08 | — | 0.50 a unit, on nominal. |
+| Water sets (`SETS`, trap in water) | `wild/methods.py:107` | holds 20, meet 0.3 | — | 1.1 a unit. Strong but fair; it is what a fisher household should rely on. |
+| Angling (`angle` base, rod, line) | `engine/data.py:720-721` | base 1.0, spread 0.5; rod 1.5, line 1.0 | — | 0.75 a unit. Fine. |
+| Fish by hand | `engine/data.py:715` | base 0.6, spread 0.5 | — | 0.21 a unit; a no-gear fallback. |
+| Fish regrowth, autumn run | `engine/night.py:706`; `specs/make_mono_worlds.py:473` | r 0.3, 0.01(K−S) fast; run_K = 4K, run_r 0.35 | — | Stocks are not depleted (S/K 0.75 to 1.61 at the end). There is room for more fishers. |
+| Milk (`yield` cows, each) | `engine/data.py:652` | 6 cows, 3.0 kg each | — | 0.78 meals a cow-day, on nominal. |
+| Herd growth (`cattle` births, survive, in_milk_share) | `engine/data.py:983` | births 0.7, survive 0.85, in_milk_share 0.6 | births 0.9 | Herds fell 51%. More births alone cannot outrun slaughter and murrain. |
+| Murrain (`mortality`, `arrive`, `beta`) | `wild/kinds.py:775-777` | arrive 0.06, beta 1.6, mortality 0.45 | mortality 0.25, or arrive 0.03 | Murrain killed beasts worth 4,867 meals (0.8× all slaughter of live beasts). Halving it keeps about 25 more head across the runs. |
+| Slaughter (`gives`) | `engine/data.py:666` | cow 150 kg meat, ox 210, young 48 | — | True to life. The fix is herd growth, not yield. |
+| Hens and their raiders | `engine/wild.py:2252` (lay 5, 4, 2, 0.5 eggs a hen-day by season; `EGG_KG` 0.045 at `:25`); fox and stoat rows in `wild/kinds.py` | hens 834 → 136 | weaker fox and stoat take, or `shut` that works | Eggs are 5% of food for no work, while the hens last. |
+| Hot-smoked food keeping (`KEEP_DAYS`) | `engine/data.py:138-143` | hot-smoked fish and meat 7 days; fish 1.5; meat 3 | hot-smoked 14 to 21 | Hot-smoked food is 34% of the 11,304 meals spoilt (about 3,800). Tripling the keep saves perhaps half: about 1,900 meals, or 6% of food made. |
+| Salt | salt fish and salt meat at `engine/data.py:739` and the next row; salt sources in the worlds | used for 51 meals | salt at more places, or a cheaper salting step | Lets autumn's fish reach winter. UNSURE why it is unused: salt is scarce in most worlds, or people did not think of it. |
+| Food values (`ITEMS` food) | `engine/data.py:23` grain 0.7, `:26` beans 0.6, `:50` fish 0.46, `:62` meat 0.6, `:63` milk 0.256, `:67` egg 0.6 | — | — | Set from FDC kcal (D2-258). Do not tune; tune the yields. |
+| Skill (`SKILL`) | `engine/data.py:865` | trade [0.5, 2.0], basic [1.0, 1.5], tau 50 | — | The spread a skilled worker gets. A comparative-advantage lever. |
+| Plant regrowth (`refuge`, `regrow_winter`, `game_threshold`) | `engine/data.py:958-960` | 0.1, 0.25, 0.15 | — | Wild stocks were not the limit. |
+
+**For worlds where every household has some food source:**
+
+- Give the farmers a ratio that makes a surplus (ratio 4.5; the harrowing fix).
+- Give every other household one small own source at about 0.5 to 1.0 a unit:
+  - a fisher: water sets and a line;
+  - a herder: milk from a herd that grows;
+  - a forester: snares, plus hunting raised to about 0.3;
+  - a smith or miller: a garden plot and hens.
+- That covers a third to a half of a household's food. The rest comes from its craft, through exchange. Exchange of food between
+  households is near zero now (0.00 to 0.07 a person-night), so that half of the design needs a reason to trade as well.
+- Cut the weir so that one household cannot feed a village from it.
+
+## Caveats
+
+- **Units are nominal.** Each act counts its technique's units. A unit of work is not recorded, so long acts and short acts weigh
+  the same.
+- **Fields are measured over a window.** Sowings still standing at the end count as seed spent with nothing reaped (Narrowdale 9
+  had 154 kg standing). For the clean measure, read `../seed_return.json` and `seed_return_findings.md`.
+- **Food values are today's ITEMS values,** applied to old runs too. Older runs used other values in play, but this keeps the
+  sources comparable.
+- **Marchwater is 8 to 9 days.** Nothing ripened, and its people lived off stores. It is left out of Table 0 and the per-unit
+  chart.
+- **Narrowdale 10 was still running** and was read to day 91.
+- **The hunting nominal is rough.** It depends on meetings (about 1 a trip), a take of 1 − e^(−0.25·gear·skill·(1 − flee)), and
+  the game's flight.
+- **Set and weir catch has no actor.** It is credited to households by their tending acts, and "taken" is what was lifted out.
+- **"Beasts died" is not counted as made.** The carcass meat of herd beasts that died is listed apart.
+
+## Charts
+
+- `food_returns_by_run.png`: food made by source, run by run. Beasts that died are hatched and not counted.
+- `food_returns_per_unit.png`: meals a unit by source and world group, against the rules' nominal (dashed). The scale is symlog.
 
 <!-- the tables below are written by food_returns.py; edit above this line -->
 
@@ -9,13 +172,13 @@ Fields' nominal is net of seed (a hoed, weeded plot); milk's is a full act (6 co
 | Source | Meals made | Share of food made | Acts | Units of work | Meals an act | Meals a unit | Rules' nominal a unit | Capital it needs |
 |---|---|---|---|---|---|---|---|---|
 | fields | 6007 | 19% | 6626 | 6745 | 0.91 | 0.89 (net of seed: 0.36) | 1.6 | seed, field plots, oxen and plough (to break ground) |
-| gathering | 3280 | 10% | 20633 | 20633 | 0.16 | 0.16 | 0.45 | none |
-| fishing: line | 4624 | 14% | 6127 | 6127 | 0.75 | 0.75 | 0.46 | a hand line or rod |
-| fishing: by hand | 718 | 2% | 3379 | 3379 | 0.21 | 0.21 | 0.28 | none |
-| fishing: weir | 4599 | 14% | 270 | 270 | 17.03 | 17.03 | - | a weir (built: 12 units, 20 timber, 10 withies) |
-| fishing: water sets | 2402 | 7% | 2182 | 2182 | 1.10 | 1.10 | 1.5 | wicker traps, gill nets, set lines |
+| gathering | 3282 | 10% | 20653 | 20653 | 0.16 | 0.16 | 0.45 | none |
+| fishing: line | 4628 | 14% | 6134 | 6134 | 0.75 | 0.75 | 0.46 | a hand line or rod |
+| fishing: by hand | 718 | 2% | 3380 | 3380 | 0.21 | 0.21 | 0.28 | none |
+| fishing: weir | 4604 | 14% | 271 | 271 | 16.99 | 16.99 | - | a weir (built: 12 units, 20 timber, 10 withies) |
+| fishing: water sets | 2405 | 7% | 2187 | 2187 | 1.10 | 1.10 | 1.5 | wicker traps, gill nets, set lines |
 | hunting: active | 277 | 1% | 1450 | 3336 | 0.19 | 0.08 | 0.5 | a weapon (x2 to x6) |
-| hunting: snares | 776 | 2% | 1557 | 1557 | 0.50 | 0.50 | 0.5 | snares |
+| hunting: snares | 777 | 2% | 1557 | 1557 | 0.50 | 0.50 | 0.5 | snares |
 | milk | 1964 | 6% | 1171 | 1171 | 1.68 | 1.68 | 4.6 | cows in milk |
 | slaughter | 5908 | 18% | 114 | 228 | 51.82 | 25.91 | 45.0 | the herd itself (drawn down) |
 | eggs | 1610 | 5% | 0 | 0 | 0.00 | 0.00 | - | hens |
@@ -33,7 +196,7 @@ Food made = the food value of every good the source brought into being (the engi
 | Narrowdale 7 (Ash heads opus55, Reed haiku55) | 61 | 1092 | 143 (10%) | 215 (15%) | 231 (16%) | 34 (2%) | 28 (2%) | 254 (18%) | 6 (0%) | 30 (2%) | 126 (9%) | 263 (19%) | 79 (6%) | 1.29 | 1.09 | 600 | 483 (22) | 107 | 138 / 3 |
 | Narrowdale 8 (Ash haiku55, Reed heads opus55) | 61 | 1038 | 250 (19%) | 154 (12%) | 174 (13%) | 29 (2%) | 156 (12%) | 176 (13%) | 25 (2%) | 47 (4%) | 86 (6%) | 155 (12%) | 72 (6%) | 1.28 | 1.07 | 564 | 483 (22) | 62 | 61 / 36 |
 | Narrowdale 9 (Ash heads fable52, Reed heads opus55) | 101 | 1526 | 311 (15%) | 219 (11%) | 444 (22%) | 37 (2%) | 139 (7%) | 234 (11%) | 5 (0%) | 114 (6%) | 196 (10%) | 259 (13%) | 90 (4%) | 1.34 | 1.09 | 812 | 483 (22) | 13 | 147 / 78 |
-| Narrowdale 10 (Ash heads opus55, Reed heads fable52) | 91 | 1953 | 867 (27%) | 275 (9%) | 541 (17%) | 69 (2%) | 352 (11%) | 327 (10%) | 9 (0%) | 66 (2%) | 142 (4%) | 443 (14%) | 95 (3%) | 1.63 | 1.13 | 1188 | 483 (22) | 130 | 174 / 9 |
+| Narrowdale 10 (Ash heads opus55, Reed heads fable52) | 94 | 1985 | 867 (27%) | 276 (9%) | 546 (17%) | 69 (2%) | 358 (11%) | 330 (10%) | 9 (0%) | 66 (2%) | 142 (4%) | 443 (14%) | 95 (3%) | 1.61 | 1.13 | 1201 | 483 (22) | 98 | 212 / 27 |
 | **Marchwater** | | | | | | | | | | | | | | | | | | | |
 | Marchwater 1 (Ash sonnet55, Reed haiku55) | 9 | 295 |  | 31 (18%) | 27 (15%) | 7 (4%) |  | 39 (22%) |  | 2 (1%) | 20 (12%) |  | 48 (28%) | 0.60 | 1.02 | 107 | 693 (22) | 432 | 0 / 0 |
 | Marchwater 2 (Ash haiku55, Reed sonnet55) | 8 | 262 | 2 (1%) | 15 (10%) | 33 (21%) | 6 (4%) |  | 26 (17%) |  | 10 (6%) | 18 (12%) |  | 46 (30%) | 0.59 | 1.05 | 77 | 693 (22) | 369 | 0 / 0 |
@@ -74,12 +237,12 @@ Units: TECHNIQUES units an act (hunt the wild 2, stalk 3, a drive 4, slaughter 2
 
 | Group | fields: acts / meals an act / a unit | gather: acts / meals an act / a unit | line: acts / meals an act / a unit | hand-fish: acts / meals an act / a unit | weir: acts / meals an act / a unit | water sets: acts / meals an act / a unit | hunt: acts / meals an act / a unit | snares: acts / meals an act / a unit | milk: acts / meals an act / a unit | slaughter: acts / meals an act / a unit |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Narrowdale | 1833 / 1.00 / 0.98 | 7889 / 0.16 / 0.16 | 2324 / 0.80 / 0.80 | 1163 / 0.24 / 0.24 | 60 / 15.63 / 15.63 | 1348 / 1.17 / 1.17 | 547 / 0.17 / 0.08 | 698 / 0.53 / 0.53 | 379 / 2.16 / 2.16 | 34 / 41.72 / 20.86 |
+| Narrowdale | 1833 / 1.00 / 0.98 | 7909 / 0.16 / 0.16 | 2331 / 0.80 / 0.80 | 1164 / 0.23 / 0.23 | 61 / 15.47 / 15.47 | 1353 / 1.17 / 1.17 | 547 / 0.17 / 0.08 | 698 / 0.53 / 0.53 | 379 / 2.16 / 2.16 | 34 / 41.72 / 20.86 |
 | Marchwater | 204 / 0.01 / 0.01 | 211 / 0.22 / 0.22 | 127 / 0.47 / 0.47 | 75 / 0.16 / 0.16 | 0 | 74 / 0.89 / 0.89 | 6 / 0.00 / 0.00 | 19 / 0.63 / 0.63 | 18 / 2.16 / 2.16 | 0 |
 | Fallowmere, monocultures | 1871 / 0.86 / 0.85 | 4289 / 0.14 / 0.14 | 1527 / 0.79 / 0.79 | 415 / 0.26 / 0.26 | 168 / 16.78 / 16.78 | 165 / 2.13 / 2.13 | 183 / 0.10 / 0.04 | 199 / 0.56 / 0.56 | 317 / 1.45 / 1.45 | 16 / 40.95 / 20.48 |
 | the Scattering, monocultures | 1101 / 0.81 / 0.80 | 6351 / 0.17 / 0.17 | 1653 / 0.70 / 0.70 | 1447 / 0.19 / 0.19 | 0 | 506 / 0.74 / 0.74 | 428 / 0.18 / 0.08 | 565 / 0.47 / 0.47 | 358 / 1.44 / 1.44 | 40 / 53.55 / 26.77 |
 | heads arms | 1821 / 0.91 / 0.90 | 2104 / 0.14 / 0.14 | 623 / 0.66 / 0.66 | 354 / 0.17 / 0.17 | 42 / 20.03 / 20.03 | 163 / 0.63 / 0.63 | 292 / 0.30 / 0.13 | 95 / 0.33 / 0.33 | 117 / 1.44 / 1.44 | 24 / 70.50 / 35.25 |
-| all runs | 6830 / 0.88 / 0.86 | 20844 / 0.16 / 0.16 | 6254 / 0.75 / 0.75 | 3454 / 0.21 / 0.21 | 270 / 17.03 / 17.03 | 2256 / 1.09 / 1.09 | 1456 / 0.19 / 0.08 | 1576 / 0.50 / 0.50 | 1189 / 1.68 / 1.68 | 114 / 51.82 / 25.91 |
+| all runs | 6830 / 0.88 / 0.86 | 20864 / 0.16 / 0.16 | 6261 / 0.75 / 0.75 | 3455 / 0.21 / 0.21 | 271 / 16.99 / 16.99 | 2261 / 1.09 / 1.09 | 1456 / 0.19 / 0.08 | 1576 / 0.50 / 0.50 | 1189 / 1.68 / 1.68 | 114 / 51.82 / 25.91 |
 
 ## Table 3. Fields: seed, reaped, and the return on seed and on work, by run
 
@@ -93,7 +256,7 @@ Reaped = grain, rye and beans reaped (green at their green value), all sowings, 
 | Narrowdale 7 (Ash heads opus55, Reed haiku55) | 12 | 84 | 143 | 2.42 | 0 | 0 | 119 | 0.70 | 2.4% |
 | Narrowdale 8 (Ash haiku55, Reed heads opus55) | 12 | 112 | 250 | 3.18 | 0 | 0 | 192 | 0.89 | 4.3% |
 | Narrowdale 9 (Ash heads fable52, Reed heads opus55) | 12 | 168 | 311 | 2.67 | 0 | 154 | 325 | 0.60 | 5.2% |
-| Narrowdale 10 (Ash heads opus55, Reed heads fable52) | 12 | 340 | 867 | 3.67 | 0 | 0 | 766 | 0.82 | 9.1% |
+| Narrowdale 10 (Ash heads opus55, Reed heads fable52) | 12 | 340 | 867 | 3.67 | 0 | 0 | 766 | 0.82 | 9.0% |
 | Marchwater 1 (Ash sonnet55, Reed haiku55) | 18 | 94 | 0 | 0.00 | 0 | 140 | 98 | -0.67 | 9.1% |
 | Marchwater 2 (Ash haiku55, Reed sonnet55) | 18 | 211 | 2 | 0.01 | 0 | 265 | 108 | -1.35 | 11.7% |
 | Fallowmere haiku55 s2311 | 10 | 167 | 148 | 1.26 | 0 | 0 | 208 | 0.15 | 14.7% |
@@ -136,7 +299,7 @@ Herd head = cows + oxen + bulls + calves, first and last dawn. Milk a cow-day: m
 | Narrowdale 7 (Ash heads opus55, Reed haiku55) | 11 to 5 | 263 | 138 / 3 | 126 / 0.96 | 36 to 1 | 79 / 0.070 | 1.00 to 0.95 | 1.00 to 0.84 | 284 / 259 | 0 |
 | Narrowdale 8 (Ash haiku55, Reed heads opus55) | 11 to 12 | 155 | 61 / 36 | 86 / 0.52 | 36 to 1 | 72 / 0.064 | 1.00 to 1.02 | 1.00 to 0.92 | 223 / 199 | 0 |
 | Narrowdale 9 (Ash heads fable52, Reed heads opus55) | 11 to 5 | 259 | 147 / 78 | 196 / 0.89 | 36 to 0 | 90 / 0.050 | 1.00 to 0.89 | 1.00 to 0.96 | 348 / 307 | 0 |
-| Narrowdale 10 (Ash heads opus55, Reed heads fable52) | 11 to 1 | 443 | 174 / 9 | 142 / 1.04 | 36 to 0 | 95 / 0.058 | 1.00 to 1.29 | 1.00 to 0.88 | 393 / 345 | 0 |
+| Narrowdale 10 (Ash heads opus55, Reed heads fable52) | 11 to 0 | 443 | 212 / 27 | 142 / 1.00 | 36 to 0 | 95 / 0.056 | 1.00 to 0.99 | 1.00 to 0.88 | 396 / 348 | 0 |
 | Marchwater 1 (Ash sonnet55, Reed haiku55) | 11 to 11 | 0 | 0 / 0 | 20 / 0.92 | 48 to 28 | 48 / 0.142 | 1.00 to 0.75 | 1.00 to 0.97 | 42 / 36 | 0 |
 | Marchwater 2 (Ash haiku55, Reed sonnet55) | 11 to 11 | 0 | 0 / 0 | 18 / 0.91 | 48 to 32 | 46 / 0.143 | 1.00 to 0.85 | 1.00 to 0.97 | 36 / 27 | 0 |
 | Fallowmere haiku55 s2311 | 11 to 0 | 0 | 552 / 0 | 32 / 0.32 | 18 to 0 | 30 / 0.056 | 1.00 to 1.46 | 1.00 to 1.00 | 31 / 30 | 0 |
@@ -214,10 +377,10 @@ Made: food the household's members brought into being, by source (eggs to the ho
 
 | World | Household | Person-nights | fields | gather | line | hand-fish | weir | water sets | hunt | snares | milk | slaughter | eggs | made | eaten | of it from another household's store or hands | net passed in from others |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Narrowdale | Farmer | 1468 | 0.85 | 0.09 | 0.23 | 0.01 |  | 0.01 | 0.01 | 0.03 |  | 0.09 | 0.07 | 1.39 | 1.10 | 0.03 | -0.16 |
-| Narrowdale | Fisher | 1835 |  | 0.06 | 0.29 | 0.08 | 0.47 | 0.75 |  |  |  | 0.02 | 0.06 | 1.73 | 1.08 | 0.00 | +0.12 |
+| Narrowdale | Farmer | 1474 | 0.85 | 0.09 | 0.23 | 0.01 |  | 0.01 | 0.01 | 0.03 |  | 0.09 | 0.07 | 1.39 | 1.10 | 0.03 | -0.16 |
+| Narrowdale | Fisher | 1856 |  | 0.06 | 0.29 | 0.08 | 0.47 | 0.75 |  |  |  | 0.02 | 0.06 | 1.71 | 1.09 | 0.00 | +0.12 |
 | Narrowdale | Forester | 907 | 0.13 | 0.18 | 0.02 | 0.01 |  |  | 0.05 | 0.19 |  |  | 0.10 | 0.68 | 1.15 | 0.07 | +0.00 |
-| Narrowdale | Hayward | 1946 | 0.08 | 0.21 | 0.15 | 0.03 | 0.01 | 0.01 |  | 0.01 | 0.42 | 0.58 | 0.07 | 1.57 | 1.12 | 0.05 | -0.07 |
+| Narrowdale | Hayward | 1951 | 0.08 | 0.21 | 0.15 | 0.03 | 0.01 | 0.01 |  | 0.01 | 0.42 | 0.58 | 0.07 | 1.57 | 1.12 | 0.05 | -0.07 |
 | Narrowdale | Miller | 1382 | 0.17 | 0.18 | 0.50 | 0.03 |  |  | 0.01 | 0.02 |  | 0.09 | 0.10 | 1.10 | 1.08 | 0.00 | +0.07 |
 | Narrowdale | Smith | 782 | 0.12 | 0.24 |  |  |  |  | 0.02 | 0.04 |  |  | 0.09 | 0.51 | 1.00 | 0.00 | +0.07 |
 | Marchwater | Farmer | 62 |  | 0.09 |  | 0.01 |  |  |  |  |  |  | 0.17 | 0.27 | 0.92 | 0.00 | +0.00 |
@@ -242,18 +405,18 @@ Made: food the household's members brought into being, by source (eggs to the ho
 |---|---|---|
 | slaughter | meat | 5908 | slaughter |
 | reap | grain | 5569 | fields |
-| angle | fish | 4684 | fishing: line |
-| the weir | fish | 4599 | fishing: weir |
-| hot smoke fish | hot-smoked fish | 3854 | processing |
-| hot smoke meat | hot-smoked meat | 3745 | processing |
+| angle | fish | 4688 | fishing: line |
+| the weir | fish | 4604 | fishing: weir |
+| hot smoke fish | hot-smoked fish | 3859 | processing |
+| hot smoke meat | hot-smoked meat | 3759 | processing |
 | a dead ox | meat | 2583 | beasts died |
-| caught in a set | fish | 2467 | fishing: water sets |
+| caught in a set | fish | 2470 | fishing: water sets |
 | milk | milk | 2003 | milk |
 | laid | egg | 1704 | eggs |
 | a dead cow | meat | 1328 | beasts died |
 | gather wild food | greens | 1269 | gathering |
-| smoke fish | smoking fish | 1111 | processing |
-| smoked | smoked fish | 1068 | processing |
+| smoke fish | smoking fish | 1119 | processing |
+| smoked | smoked fish | 1076 | processing |
 | dry fish | drying fish | 805 | processing |
 | caught in a set | meat | 789 | hunting: snares |
 | water mill | flour | 748 | processing |
@@ -262,7 +425,7 @@ Made: food the household's members brought into being, by source (eggs to the ho
 | gather wild food | watercress | 575 | gathering |
 | a dead calf | meat | 528 | beasts died |
 | gather wild food | hazel nuts | 519 | gathering |
-| a dead bull | meat | 428 | beasts died |
+| a dead bull | meat | 466 | beasts died |
 | gather wild food | berries | 363 | gathering |
 | bread | bread | 339 | processing |
 | reap | green grain | 326 | fields |
@@ -271,7 +434,7 @@ Made: food the household's members brought into being, by source (eggs to the ho
 | gather wild food | roots | 269 | gathering |
 | hunt the wild | meat | 193 | hunting: active |
 | mill | flour | 146 | processing |
-| gather wild food | hedge fruit | 142 | gathering |
+| gather wild food | hedge fruit | 143 | gathering |
 | grind | meal | 120 | processing |
 | smoke meat | smoking meat | 107 | processing |
 | smoked | smoked meat | 103 | processing |

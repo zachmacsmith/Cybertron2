@@ -6413,7 +6413,7 @@
 "run": "narrowdale_10_ash-heads-opus55_reed-heads-fable52",
 "world": "Narrowdale",
 "label": "Narrowdale 10 (Ash heads opus55, Reed heads fable52)",
-"last_day": 90,
+"last_day": 93,
 "models": {
 "Smith": "claude-haiku-5-5",
 "Hayward": "claude-haiku-5-5",
@@ -6450,48 +6450,48 @@
 "Miller",
 "Smith"
 ],
-"person_nights": 1953,
+"person_nights": 1985,
 "person_nights_hh": {
 "Miller": 312,
 "Forester": 134,
 "Smith": 148,
-"Farmer": 425,
-"Fisher": 538,
-"Hayward": 396
+"Farmer": 431,
+"Fisher": 559,
+"Hayward": 401
 },
-"hungry_nights": 167,
-"ate": 2208.1,
+"hungry_nights": 169,
+"ate": 2247.1,
 "ate_hh": {
 "Miller": 342.9,
 "Forester": 162.8,
 "Smith": 145.5,
-"Farmer": 505.6,
-"Fisher": 600.2,
-"Hayward": 451.0
+"Farmer": 513.0,
+"Fisher": 626.3,
+"Hayward": 456.5
 },
 "diet": {
-"grain and beans": 715.8,
-"wild plants": 255.2,
-"meat": 238.2,
-"fish": 788.8,
+"grain and beans": 740.4,
+"wild plants": 257.1,
+"meat": 245.3,
+"fish": 803.9,
 "milk and cheese": 166.6,
 "eggs": 92.6
 },
-"units_available": 8432.0,
+"units_available": 8550.0,
 "units_hh": {
 "Miller": 1362.0,
 "Forester": 665.0,
 "Smith": 643.0,
-"Farmer": 1836.0,
-"Fisher": 2219.0,
-"Hayward": 1707.0
+"Farmer": 1866.0,
+"Fisher": 2285.0,
+"Hayward": 1729.0
 },
 "prod": {
 "gathering": {
 "Miller": 48.14,
 "Forester": 19.24,
-"Fisher": 65.38,
-"Hayward": 77.63,
+"Fisher": 66.27,
+"Hayward": 77.86,
 "Smith": 38.59,
 "Farmer": 26.39
 },
@@ -6506,17 +6506,17 @@
 "Hayward": 141.66
 },
 "fishing: line": {
-"Fisher": 144.49,
+"Fisher": 148.9,
 "Miller": 249.75,
 "Farmer": 72.82,
 "Hayward": 73.89,
 "Forester": 0.32
 },
 "fishing: water sets": {
-"none": 327.18
+"none": 330.12
 },
 "hunting: snares": {
-"none": 66.05
+"none": 66.38
 },
 "eggs": {
 "Forester": 12.47,
@@ -6527,13 +6527,13 @@
 "Farmer": 17.93
 },
 "processing": {
-"Fisher": 526.86,
-"none": 516.54,
+"Fisher": 539.98,
+"none": 524.25,
 "Miller": 338.13,
 "Forester": 8.57,
 "Farmer": 703.74,
 "Smith": 0.75,
-"Hayward": 373.92
+"Hayward": 388.63
 },
 "fields": {
 "Miller": 25.7,
@@ -6549,13 +6549,13 @@
 "Hayward": 0.75
 },
 "fishing: weir": {
-"none": 352.32
+"none": 357.95
 },
 "slaughter": {
 "Hayward": 442.8
 },
 "beasts died": {
-"none": 173.88
+"none": 211.68
 }
 },
 "prod_season": {
@@ -6571,7 +6571,7 @@
 "8": 22.88,
 "9": 34.35,
 "10": 12.78,
-"11": 2.43
+"11": 3.55
 },
 "fishing: by hand": {
 "0": 3.23,
@@ -6611,7 +6611,7 @@
 "8": 19.76,
 "9": 4.89,
 "10": 77.66,
-"11": 21.33
+"11": 25.75
 },
 "fishing: water sets": {
 "0": 46.4,
@@ -6625,7 +6625,7 @@
 "8": 12.11,
 "9": 4.45,
 "10": 36.82,
-"11": 2.93
+"11": 5.87
 },
 "hunting: snares": {
 "0": 3.0,
@@ -6639,7 +6639,7 @@
 "8": 4.5,
 "9": 9.75,
 "10": 1.5,
-"11": 0.34
+"11": 0.67
 },
 "eggs": {
 "0": 37.26,
@@ -6666,7 +6666,7 @@
 "8": 75.23,
 "9": 64.31,
 "10": 341.57,
-"11": 17.2
+"11": 52.74
 },
 "fields": {
 "1": 380.42,
@@ -6693,7 +6693,7 @@
 "7": 9.85,
 "8": 9.85,
 "10": 112.59,
-"11": 7.04
+"11": 12.67
 },
 "slaughter": {
 "2": 28.8,
@@ -6708,21 +6708,22 @@
 "beasts died": {
 "6": 8.64,
 "7": 156.6,
-"8": 8.64
+"8": 8.64,
+"11": 37.8
 }
 },
 "prod_items": {
 "gathering": {
-"watercress": 1712.29,
-"greens": 973.07,
-"roots": 72.11,
+"watercress": 1714.68,
+"greens": 976.96,
+"roots": 73.2,
 "wild food": 10.0,
-"berries": 113.08,
-"acorns": 69.25,
-"hazel nuts": 47.09,
-"hedge fruit": 35.46,
+"berries": 113.17,
+"acorns": 69.38,
+"hazel nuts": 47.18,
+"hedge fruit": 36.16,
 "beech nuts": 0.01,
-"mushrooms": 49.39
+"mushrooms": 49.45
 },
 "fishing: by hand": {
 "fish": 149.6
@@ -6731,13 +6732,13 @@
 "milk": 553.34
 },
 "fishing: line": {
-"fish": 1176.67
+"fish": 1186.27
 },
 "fishing: water sets": {
-"fish": 711.27
+"fish": 717.65
 },
 "hunting: snares": {
-"meat": 110.08
+"meat": 110.64
 },
 "eggs": {
 "egg": 158.29
@@ -6746,13 +6747,13 @@
 "drying fish": 70.93,
 "dried fish": 34.4,
 "flour": 451.53,
-"smoking fish": 1085.87,
-"smoked fish": 517.6,
+"smoking fish": 1103.16,
+"smoked fish": 525.98,
 "drying meat": 11.75,
 "dried meat": 5.7,
 "acorn meal": 2.52,
-"hot-smoked fish": 362.58,
-"hot-smoked meat": 374.42,
+"hot-smoked fish": 370.06,
+"hot-smoked meat": 390.77,
 "bread": 254.36,
 "meal": 39.0,
 "smoking meat": 3.2,
@@ -6768,49 +6769,49 @@
 "meat": 14.35
 },
 "fishing: weir": {
-"fish": 765.92
+"fish": 778.16
 },
 "slaughter": {
 "meat": 738.0
 },
 "beasts died": {
-"meat": 289.8
+"meat": 352.8
 }
 },
 "whys": {
-"gather wild food | watercress": 70.2,
-"gather wild food | greens": 95.36,
+"gather wild food | watercress": 70.3,
+"gather wild food | greens": 95.74,
 "fish by hand | fish": 68.82,
 "milk | milk": 141.66,
-"angle | fish": 541.27,
-"caught in a set | fish": 327.18,
-"caught in a set | meat": 66.05,
+"angle | fish": 545.68,
+"caught in a set | fish": 330.12,
+"caught in a set | meat": 66.38,
 "laid | egg": 94.97,
-"gather wild food | roots": 18.96,
+"gather wild food | roots": 19.25,
 "dry fish | drying fish": 32.63,
 "dry | dried fish": 31.65,
 "mill | flour": 12.1,
 "water mill | flour": 439.42,
-"smoke fish | smoking fish": 499.5,
-"smoked | smoked fish": 476.19,
+"smoke fish | smoking fish": 507.45,
+"smoked | smoked fish": 483.9,
 "gathered on the way | wild food": 4.1,
 "reap | grain": 831.77,
-"gather wild food | berries": 18.88,
+"gather wild food | berries": 18.9,
 "reap | green beans": 1.73,
 "dry meat | drying meat": 7.05,
 "hunt the wild | meat": 8.61,
 "dry | dried meat": 6.84,
 "reap | green grain": 24.2,
 "reap | beans": 9.64,
-"gather wild food | acorns": 2.35,
-"gather wild food | hazel nuts": 48.5,
-"gather wild food | hedge fruit": 11.7,
+"gather wild food | acorns": 2.36,
+"gather wild food | hazel nuts": 48.6,
+"gather wild food | hedge fruit": 11.93,
 "leach acorns | acorn meal": 2.52,
-"the weir | fish": 352.32,
+"the weir | fish": 357.95,
 "gather wild food | beech nuts": 0.01,
-"hot smoke fish | hot-smoked fish": 250.18,
-"gather wild food | mushrooms": 5.28,
-"hot smoke meat | hot-smoked meat": 336.97,
+"hot smoke fish | hot-smoked fish": 255.34,
+"gather wild food | mushrooms": 5.29,
+"hot smoke meat | hot-smoked meat": 351.69,
 "bread | bread": 308.33,
 "slaughter | meat": 442.8,
 "a dead calf | meat": 17.28,
@@ -6819,58 +6820,59 @@
 "a dead ox | meat": 75.6,
 "grind | meal": 39.0,
 "smoke meat | smoking meat": 1.92,
-"smoked | smoked meat": 1.86
+"smoked | smoked meat": 1.86,
+"a dead bull | meat": 37.8
 },
 "destroyed": {
 "seed sown": 236.06,
-"eaten": 2232.19,
-"spoilt": 964.97,
-"eaten in store by wild kinds": 44.21,
-"robbed in the night (set)": 46.23,
-"used in a craft": 1739.65,
-"spoilt (pile)": 109.11,
+"eaten": 2280.83,
+"spoilt": 966.9,
+"eaten in store by wild kinds": 44.99,
+"robbed in the night (set)": 46.49,
+"used in a craft": 1767.38,
+"spoilt (pile)": 111.23,
 "dry (pile)": 38.49,
-"smoked (pile)": 478.05,
+"smoked (pile)": 485.76,
 "eaten (pile)": 24.95,
 "spoilt (set)": 17.07,
-"spoilt (remains)": 4.72,
+"spoilt (remains)": 13.06,
 "eaten by vermin at the door (pile)": 0.1,
 "taken from the snare in the night (set)": 1.43,
 "taken by a wild boar": 0.5,
-"eaten by carrion birds and beasts (carcass)": 0.64,
-"went off (carcass)": 156.92,
+"eaten by carrion birds and beasts (carcass)": 0.8,
+"went off (carcass)": 176.56,
 "eaten by a brown bear (carcass)": 7.68,
 "fire": 9.92,
 "fire (pile)": 66.76
 },
 "eaten_items": {
-"grain": 350.5,
-"greens": 88.06,
+"grain": 375.16,
+"greens": 88.46,
 "dried meat": 56.44,
-"fish": 299.09,
-"smoked fish": 318.39,
-"watercress": 61.77,
+"fish": 301.53,
+"smoked fish": 327.49,
+"watercress": 61.93,
 "cheese": 69.23,
 "milk": 97.32,
 "egg": 92.56,
-"meat": 71.25,
-"roots": 17.54,
+"meat": 74.7,
+"roots": 17.84,
 "flour": 124.2,
 "dried fish": 21.29,
 "wild food": 4.03,
-"berries": 16.66,
+"berries": 16.67,
 "beans": 26.05,
 "green beans": 1.73,
 "green grain": 5.23,
-"hedge fruit": 11.04,
-"acorns": 2.13,
-"hazel nuts": 46.0,
+"hedge fruit": 11.27,
+"acorns": 2.16,
+"hazel nuts": 46.78,
 "acorn meal": 2.36,
 "beech nuts": 0.01,
 "mushrooms": 5.04,
-"hot-smoked fish": 126.38,
+"hot-smoked fish": 129.85,
 "bread": 174.35,
-"hot-smoked meat": 108.0,
+"hot-smoked meat": 111.59,
 "meal": 33.72,
 "smoked meat": 1.83
 },
@@ -6885,11 +6887,11 @@
 "Farmer": 151.09
 },
 "set_taken": {
-"fishing: water sets": 295.52459842000013,
+"fishing: water sets": 298.26179842000016,
 "hunting: snares": 49.314765599999994,
-"fishing: weir": 334.8524
+"fishing: weir": 340.4828
 },
-"carcass_taken": 8.64,
+"carcass_taken": 26.64,
 "flows": {
 "accept | Hayward | Farmer": 3.22,
 "give | Hayward | Miller": 20.58,
@@ -6901,7 +6903,7 @@
 "give | Forester | Smith": 8.4,
 "give | Forester | Fisher": 6.3,
 "give | Hayward | Fisher": 1.61,
-"give | Farmer | Fisher": 165.8,
+"give | Farmer | Fisher": 167.37,
 "None | Hayward | Miller": 1.1,
 "give | Miller | Hayward": 1.23,
 "give | Fisher | Forester": 4.98,
@@ -6911,7 +6913,7 @@
 },
 "acts": {
 "herd": {
-"Hayward": 60
+"Hayward": 61
 },
 "trap in water": {
 "Fisher": 70,
@@ -6925,9 +6927,9 @@
 "twist cord": {
 "Miller": 29,
 "Farmer": 102,
-"Fisher": 166,
+"Fisher": 170,
 "Smith": 92,
-"Hayward": 290,
+"Hayward": 297,
 "Forester": 25
 },
 "hoe": {
@@ -6944,13 +6946,13 @@
 "gather wild food": {
 "Miller": 405,
 "Forester": 91,
-"Fisher": 470,
-"Hayward": 543,
+"Fisher": 486,
+"Hayward": 547,
 "Smith": 215,
 "Farmer": 194
 },
 "fish by hand": {
-"Fisher": 155,
+"Fisher": 156,
 "Miller": 19,
 "Farmer": 39,
 "Hayward": 62,
@@ -6964,7 +6966,7 @@
 "Smith": 3,
 "Hayward": 17,
 "Fisher": 24,
-"Farmer": 10
+"Farmer": 13
 },
 "crude weapon": {
 "Miller": 5,
@@ -6978,7 +6980,7 @@
 "cut withies": {
 "Fisher": 81,
 "Miller": 10,
-"Farmer": 81,
+"Farmer": 96,
 "Hayward": 49
 },
 "manure": {
@@ -6989,11 +6991,11 @@
 "Farmer": 23
 },
 "firewood": {
-"Fisher": 99,
+"Fisher": 108,
 "Farmer": 88,
 "Smith": 41,
 "Miller": 43,
-"Hayward": 41,
+"Hayward": 43,
 "Forester": 59
 },
 "crude tool": {
@@ -7014,7 +7016,7 @@
 "Forester": 5
 },
 "angle": {
-"Fisher": 203,
+"Fisher": 210,
 "Miller": 310,
 "Farmer": 88,
 "Hayward": 61,
@@ -7065,10 +7067,10 @@
 },
 "repair": {
 "Forester": 22,
-"Fisher": 25,
+"Fisher": 27,
 "Smith": 3,
-"Hayward": 11,
-"Farmer": 7,
+"Hayward": 12,
+"Farmer": 11,
 "Miller": 7
 },
 "snares": {
@@ -7092,7 +7094,7 @@
 "Farmer": 3
 },
 "smoke fish": {
-"Fisher": 107,
+"Fisher": 108,
 "Farmer": 5
 },
 "fishing rod": {
@@ -7155,12 +7157,12 @@
 "Miller": 85,
 "Farmer": 22,
 "Hayward": 25,
-"Fisher": 2
+"Fisher": 7
 },
 "hot smoke meat": {
 "Farmer": 1,
 "Smith": 1,
-"Hayward": 60,
+"Hayward": 63,
 "Forester": 4
 },
 "bread": {
@@ -7188,8 +7190,8 @@
 "Fisher": 2
 },
 "(tending) fishing: water sets": {
-"Fisher": 200,
-"Farmer": 8
+"Fisher": 202,
+"Farmer": 11
 },
 "(tending) hunting: snares": {
 "Forester": 20,
@@ -7199,7 +7201,7 @@
 "Hayward": 1
 },
 "(tending) fishing: weir": {
-"Fisher": 22
+"Fisher": 23
 }
 },
 "weir_builds": 0,
@@ -7314,19 +7316,19 @@
 },
 "end": {
 "food": {
-"stock": 114.0,
-"hands": 5.2,
-"pile": 10.8
+"stock": 79.3,
+"hands": 0.8,
+"pile": 18.0
 },
-"food_total": 129.9,
+"food_total": 98.1,
 "food_hh": {
 "Forester": 1.0,
 "Smith": 0.0,
-"Fisher": 118.0,
-"Hayward": 0.2,
+"Fisher": 78.3,
+"Hayward": 0.8,
 "Farmer": 0.0,
 "Miller": 0.0,
-"none": 10.8
+"none": 18.0
 },
 "gear": {
 "hen": 0.0,
@@ -7340,11 +7342,11 @@
 "hand line": 2.0,
 "gill net": 0.0
 },
-"seed_in_store": 145.5,
+"seed_in_store": 108.9,
 "herds": {
 "cows": 0,
 "oxen": 0,
-"bulls": 1,
+"bulls": 0,
 "young": 0,
 "in_milk": 0.0
 },
@@ -7352,82 +7354,82 @@
 "parcels": 2,
 "plots": 12.0,
 "broken": 0.56,
-"crop_left": 0.27
+"crop_left": 0.11
 },
 "res": {
 "grass": [
-5488.7,
+5477.4,
 5531.0
 ],
 "berries": [
-68.3,
+18.7,
 349.4
 ],
 "hedge fruit": [
-193.3,
+152.8,
 252.6
 ],
 "mushrooms": [
-104.7,
+13.1,
 1635.3
 ],
 "roots": [
-322.2,
+286.5,
 468.9
 ],
 "watercress": [
-82.0,
+27.1,
 681.1
 ],
 "wild greens": [
-208.7,
+151.1,
 1164.9
 ],
 "acorns": [
-41.3,
+26.3,
 78.8
 ],
 "hazel nuts": [
-49.0,
+27.8,
 96.9
 ],
 "shallows": [
-108.4,
+108.7,
 123.0
 ],
 "fish": [
-204.8,
+157.4,
 158.4
 ],
 "samphire": [
-10.4,
+3.6,
 56.8
 ]
 },
 "game_heads": {
-"red deer": 5919.6,
-"roe deer": 29119.5,
-"wild boar": 5586.0,
-"brown hare": 84505.4,
-"woodpigeon": 108724.6,
-"rats": 15464.7,
-"wildfowl": 83593.0,
-"eel": 31372.6,
+"red deer": 5798.1,
+"roe deer": 28005.0,
+"wild boar": 5294.7,
+"brown hare": 76664.2,
+"woodpigeon": 101834.5,
+"rats": 15557.3,
+"wildfowl": 82521.1,
+"eel": 30193.9,
 "salmon": 0.0,
 "lamprey": 0.0,
-"otter": 452.5,
-"voles and mice": 1037222.6,
-"owls": 1051.2,
-"fox": 2344.3,
-"stoat": 2870.1,
-"wolf": 94.7,
-"raven": 404.5,
-"brown bear": 87.9
+"otter": 441.4,
+"voles and mice": 750767.2,
+"owls": 1007.9,
+"fox": 2176.4,
+"stoat": 2691.3,
+"wolf": 91.7,
+"raven": 396.1,
+"brown bear": 87.5
 },
-"alive": 11
+"alive": 10
 },
 "first_dawn": "d0.dawn",
-"last_dawn": "d91.dawn",
+"last_dawn": "d94.dawn",
 "eat_from": {
 "Miller": {
 "own": 342.8,
@@ -7441,16 +7443,16 @@
 "own": 149.5
 },
 "Farmer": {
-"own": 473.0,
-"another household's": 41.5
+"own": 473.4,
+"another household's": 48.6
 },
 "Fisher": {
-"own": 574.1,
+"own": 608.4,
 "unknown": 24.9,
 "another household's": 4.0
 },
 "Hayward": {
-"own": 468.4,
+"own": 475.4,
 "another household's": 13.3,
 "unknown": 0.0
 }
@@ -7468,45 +7470,45 @@
 "net_per_unit": 0.82,
 "reaped_over_seed": 3.67,
 "crop_standing_start": 0.0,
-"crop_standing_end": 0.27,
-"share": 0.272
+"crop_standing_end": 0.11,
+"share": 0.271
 },
 "gathering": {
-"meals": 275.4,
-"acts": 1918,
-"units": 1918.0,
+"meals": 276.5,
+"acts": 1938,
+"units": 1938.0,
 "meals_per_act": 0.14,
 "meals_per_unit": 0.14,
 "share": 0.086
 },
 "fishing: line": {
-"meals": 541.3,
-"acts": 665,
-"units": 665.0,
+"meals": 545.7,
+"acts": 672,
+"units": 672.0,
 "meals_per_act": 0.81,
 "meals_per_unit": 0.81,
 "share": 0.17
 },
 "fishing: by hand": {
 "meals": 68.8,
-"acts": 276,
-"units": 276.0,
+"acts": 277,
+"units": 277.0,
 "meals_per_act": 0.25,
 "meals_per_unit": 0.25,
-"share": 0.022
+"share": 0.021
 },
 "fishing: weir": {
-"meals": 352.3,
-"acts": 22,
-"units": 22,
-"meals_per_act": 16.01,
-"meals_per_unit": 16.01,
-"share": 0.111
+"meals": 357.9,
+"acts": 23,
+"units": 23,
+"meals_per_act": 15.56,
+"meals_per_unit": 15.56,
+"share": 0.112
 },
 "fishing: water sets": {
-"meals": 327.2,
-"acts": 291,
-"units": 291.0,
+"meals": 330.1,
+"acts": 296,
+"units": 296.0,
 "meals_per_act": 1.12,
 "meals_per_unit": 1.12,
 "share": 0.103
@@ -7520,7 +7522,7 @@
 "share": 0.003
 },
 "hunting: snares": {
-"meals": 66.0,
+"meals": 66.4,
 "acts": 104,
 "units": 104.0,
 "meals_per_act": 0.64,
@@ -7541,10 +7543,10 @@
 "units": 18.0,
 "meals_per_act": 49.2,
 "meals_per_unit": 24.6,
-"share": 0.139
+"share": 0.138
 },
 "beasts died": {
-"meals": 173.9,
+"meals": 211.7,
 "acts": 0.0,
 "units": 0.0,
 "meals_per_act": null,
@@ -7561,8 +7563,8 @@
 },
 "herd upkeep": {
 "meals": 0.0,
-"acts": 139,
-"units": 139.0,
+"acts": 140,
+"units": 140.0,
 "meals_per_act": 0.0,
 "meals_per_unit": 0.0
 },
@@ -7574,7 +7576,7 @@
 "meals_per_unit": 0.0
 },
 "processing": {
-"meals": 2468.5,
+"meals": 2504.1,
 "acts": 0.0,
 "units": 0.0,
 "meals_per_act": null,
@@ -7582,62 +7584,62 @@
 },
 "herd, all": {
 "meals": 584.5,
-"units": 228.0,
-"meals_per_unit": 2.56
+"units": 229.0,
+"meals_per_unit": 2.55
 }
 },
-"primary_total": 3186.5,
-"food_units": 4684.0,
-"food_unit_share": 0.556,
-"per_person_night": 1.63,
+"primary_total": 3200.9,
+"food_units": 4719.0,
+"food_unit_share": 0.552,
+"per_person_night": 1.61,
 "ate_per_person_night": 1.13,
 "store_start": 482.7,
-"store_end": 129.9,
+"store_end": 98.1,
 "store_start_per_person": 21.9,
 "herd_head": [
 11,
-1
+0
 ],
 "hens": [
 36.0,
 0.0
 ],
-"eggs_per_hen_day": 0.058,
-"milk_per_cow_in_milk_day": 1.04,
+"eggs_per_hen_day": 0.056,
+"milk_per_cow_in_milk_day": 1.0,
 "field_plots": 12.0,
-"fields_per_plot_per_season": 6.35,
+"fields_per_plot_per_season": 6.15,
 "fish_SK": [
 1.0,
-1.29
+0.99
 ],
 "shallows_SK": [
 1.0,
 0.88
 ],
 "diet_share": {
-"grain and beans": 0.317,
-"wild plants": 0.113,
+"grain and beans": 0.321,
+"wild plants": 0.111,
 "meat": 0.106,
 "fish": 0.349,
-"milk and cheese": 0.074,
-"eggs": 0.041
+"milk and cheese": 0.072,
+"eggs": 0.04
 },
-"set_caught": 393.2,
-"set_taken": 344.8,
+"set_caught": 396.5,
+"set_taken": 347.6,
 "losses": {
-"spoilt": 965.0,
-"eaten in store by wild kinds": 44.2,
-"robbed in the night (set)": 46.2,
-"spoilt (pile)": 109.1,
+"spoilt": 966.9,
+"eaten in store by wild kinds": 45.0,
+"robbed in the night (set)": 46.5,
+"spoilt (pile)": 111.2,
 "spoilt (set)": 17.1,
-"spoilt (remains)": 4.7,
+"spoilt (remains)": 13.1,
 "eaten by vermin at the door (pile)": 0.1,
 "taken from the snare in the night (set)": 1.4
 },
-"loss_total": 1187.8,
-"eaten_destroyed": 2232.2,
-"beasts_died_meals": 173.9,
-"carcass_taken": 8.64
+"loss_total": 1201.3,
+"eaten_destroyed": 2280.8,
+"beasts_died_meals": 211.7,
+"carcass_taken": 26.64
 }
 },
 {
