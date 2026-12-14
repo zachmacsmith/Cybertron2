@@ -13,7 +13,18 @@ asked in Q-252; the default taken is Fallowmere's, 008566eb.
 | v0.1 | 008566eb | 26 Nov 2026 | Fallowmere's monoculture runs (m1b_*); the base of every Narrowdale run |
 | v0.1.1 | 7ead9565 | 13 Dec 2026 | Narrowdale runs 7 to 10 (each on the engine as it stood at its start; runs 1 to 3 before the plough fix) |
 | v0.1.2 | 75944e28 | 14 Dec 2026 | the third bicultural worlds' test runs (Twinmere 3 and 3b, Fairwater 3b) |
-| v0.1.3 | 5349a3c2 | 14 Dec 2026 | the third bicultural worlds' comparison arms (bicultural_world_3.md) |
+| v0.1.3 | 5349a3c2 | 14 Dec 2026 | none |
+| v0.2.0 | this branch, 14 Dec 2026 | 14 Dec 2026 | the third bicultural worlds' comparison arms (bicultural_world_3.md) |
+
+## v0.2.0 (14 Dec 2026; W-226)
+
+- **A hungry meal line names the share rule that kept one's food for others** (a change to what a person is told, so a minor
+  number): a `share` rule that gives goods to others (`who` not including the eater) keeps those goods from the eater's meal
+  (D2-339). A hungry eater who held or could take them was told "there was not enough for everyone". Fairwater 3b's Maud set
+  "grain to the children, Eva, Beatrix and Richard, in that order" on day 29, held 4 to 6 grain each night, ate none of it, and
+  died of hunger on day 31 with that line each morning. The line now reads, for example, "your rule 1 (“the salt fish goes to
+  children”) keeps the salt fish for others, so you ate none of the 0.3 salt fish you could reach" (`book.meal` returns the share
+  rules that kept goods from the eater, `kept_for`; `night._meal_record` sets why "shared off").
 
 ## v0.1.3 (14 Dec 2026; W-226)
 

@@ -1121,7 +1121,7 @@ def meal(w, name) -> dict:
     share keeps for them}. One's own rules before the household's (D2-339)."""
     hh = w.household_of(name)
     node = w.at(name)
-    first, ration, skip, set_ration, used = [], 1.0, [], False, []
+    first, ration, skip, set_ration, used, kept_for = [], 1.0, [], False, [], []
     mine_rs = _ranked(w, own_rules(w, name))
     own = {id(r) for r in mine_rs}
     rs = mine_rs + _ranked(w, household_rules(w, hh))
@@ -1149,9 +1149,11 @@ def meal(w, name) -> dict:
                     first = [i for i in gs if i not in first] + first
                 else:
                     skip += [i for i in gs if i not in skip]
+                    kept_for.append({"n": r.get("n"), "own": id(r) in own, "goods": gs,             # whose share keeps the goods from
+                                     "words": str(r.get("words") or "").strip() or reading(w, r)})   # one, for the meal line (v0.2.0)
             if mine and (sets or gs):
                 by(r, gs, ration=sets and ration < 1 - 1e-9)
-    return {"first": first, "ration": ration, "skip": [i for i in skip if i not in first], "rules": used}
+    return {"first": first, "ration": ration, "skip": [i for i in skip if i not in first], "rules": used, "kept_for": kept_for}
 
 
 def _voice(w, hh):

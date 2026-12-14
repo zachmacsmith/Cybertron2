@@ -289,3 +289,18 @@ def test_a_give_for_a_person_one_works_for_draws_on_their_hands():
     r = V.do(here, Mind(w, "Tom"), {"do": "give", "to": to, "item": "grain", "qty": 4, "for": boss})
     assert "grain" in r and w.goods(w.hands(to)).get("grain", 0) >= 4 - 1e-9, r
     assert abs(w.goods(w.hands(boss)).get("grain", 0) - 2) < 1e-9
+
+
+def test_a_share_rule_that_keeps_food_from_its_maker_says_so_at_the_meal(eel):
+    """v0.2.0 (Fairwater 3b's Maud starved on grain in her own hands, kept by her rule for the children, and was told only
+    "there was not enough for everyone"): the hungry meal line names the share rule and what it kept."""
+    from cybertron2.engine import night as N
+    other = next(m for m in eel.members("Marsh") if m != "Peter")
+    _short_marsh(eel, food=0.0)
+    eel.s["containers"][eel.hands("Peter")]["goods"]["salt fish"] = 3.0
+    BK.act(Here(eel, "Peter"), {"rule": "share", "who": other, "goods": "salt fish", "for": "me", "words": f"the salt fish for {other}"})
+    rec = N.night(eel)
+    m = rec["meal"]["Peter"]
+    assert m["how"] == "hungry" and m["why"] == "shared off", m
+    line = N.meal_lines(eel, "Peter", rec)[0]
+    assert "your rule" in line and "salt fish for others" in line, line

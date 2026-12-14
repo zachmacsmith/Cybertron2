@@ -521,8 +521,16 @@ def _meal_record(w, rec, name, took, bm, need, full, ate, stores, hearth, part=1
                     if i in EDIBLE and q > 1e-9 and eaten_worth(i, hearth) > 0:
                         kept += [{"n": r.get("n"), "words": r.get("words"), "item": i, "qty": round(h, 2)}
                                  for r, h in BK.holding(w, name, cid, i)]
+        shared_off = []                                                        # what a share rule keeps for others, though one holds
+        for r in bm.get("kept_for") or ():                                     # it (v0.2.0: Fairwater 3b's Maud starved on her own
+            for i in r["goods"]:                                               # grain, kept for the children, told only "there was
+                q = sum(float(w.goods(cid).get(i, 0.0)) for cid in stores)     # not enough for everyone")
+                if i in (bm.get("skip") or ()) and q > 1e-9 and eaten_worth(i, hearth) > 0:
+                    shared_off.append({"n": r.get("n"), "own": r.get("own"), "words": r.get("words"), "item": i, "qty": round(q, 2)})
         if float(bm.get("ration", 1.0)) < 1 - 1e-9:
             why = "ration"
+        elif shared_off:
+            why = "shared off"
         elif kept:
             why = "kept back"                                                  # the household's own rule: named (W-111)
         elif part < 1 - 1e-9:
@@ -532,7 +540,8 @@ def _meal_record(w, rec, name, took, bm, need, full, ate, stores, hearth, part=1
         else:
             why = "not enough for everyone" if shared else "nothing more"
     rec.setdefault("meal", {})[name] = {"ate": [[cid, i, round(q, 3)] for cid, i, q in took], "rules": rules, "how": how, "why": why,
-                                        "ration": float(bm.get("ration", 1.0)), **({"kept": kept} if how == "hungry" and kept else {})}
+                                        "ration": float(bm.get("ration", 1.0)), **({"kept": kept} if how == "hungry" and kept else {}),
+                                        **({"shared_off": shared_off} if how == "hungry" and why == "shared off" else {})}
     hands = w.hands(name)
     for cid, i, q in took:
         if cid != hands and cid in w.s["containers"]:
@@ -543,6 +552,17 @@ def _meal_record(w, rec, name, took, bm, need, full, ate, stores, hearth, part=1
 HUNGER_WHY = {"kept back": "the rest was kept back", "not enough for everyone": "there was not enough for everyone",
               "shared out": "the household's food was shared out evenly, and there was not enough for everyone",
               "nothing more": "there was nothing more you could eat"}
+
+
+def _shared_off_words(m) -> str:
+    """Which share rule kept food one held, or could take, for others while one went hungry (v0.2.0)."""
+    by = {}
+    for k in m["shared_off"]:
+        e = by.setdefault((k.get("n"), k.get("words"), bool(k.get("own"))), {})
+        e[k["item"]] = e.get(k["item"], 0.0) + float(k["qty"])
+    return "; ".join(f"{'your' if own else 'the household' + chr(39) + 's'} rule {n}" + (f" (“{words}”)" if words else "")
+                     + " keeps the " + _and(sorted(g)) + " for others, so you ate none of the " + _and([f"{show_fine(q)} {i}" for i, q in sorted(g.items())])
+                     + " you could reach" for (n, words, own), g in by.items()) + "."
 
 
 def _kept_words(m) -> str:
@@ -599,6 +619,7 @@ def meal_lines(w, name, rec) -> list:
         share = "half" if abs(r - 0.5) < 1e-6 else f"{r:g} of a full meal"
         line += ": you were still hungry; " + (f"the rule gave you a {share} share." if m["why"] == "ration"
                                                 else _kept_words(m) if m["why"] == "kept back" and m.get("kept")
+                                                else _shared_off_words(m) if m["why"] == "shared off" and m.get("shared_off")
                                                 else HUNGER_WHY.get(m["why"], "there was not enough") + ".")
     out = [line]
     from cybertron2.engine import book as BK

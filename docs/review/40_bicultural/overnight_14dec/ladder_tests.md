@@ -165,3 +165,35 @@ Null arms: both peoples Opus 5.5 heads, Haiku 5.5 rest; engine v0.1.2 (worktree 
 
 **Also fixed:** the stop script waited for one day more than the engine writes, so a finished run was resumed every 10 minutes.
 It now stops at the last day.
+
+## 10:30 UTC: Fairwater (fixed design, fairwater_3b) at its end, day 40
+
+- **Alive:** 48, from 32 (Ashfolk 25, Reedfolk 23). Published at day 40 (on the old store of 20 meals).
+- **Conceptions:** 23, spread over the whole run (Agnes, Isolda and Margery conceived three or four times each). The founders here
+  turn elder on days 35 to 37, as in Twinmere.
+- **Tries:** Ashfolk 68, Reedfolk 74. **Meals missed:** Ashfolk 28, Reedfolk 41.
+- **Deaths:** 7.
+  - Emma, in childbirth, on day 4.
+  - Mariot (infant), day 14.
+  - The Reedfolk Smiths: Edith (day 17), Ralph (day 27) and their infant Orabel (day 30), all of hunger.
+  - Maud (Ashfolk), of hunger, day 31.
+  - Edric (infant), day 37.
+- **The Smiths' household fell:** of four only Cecily lives. Ralph walked to the Millford market and back three times for fish,
+  slept on the road, and came home to an empty store in winter. This happened on the old store; the new one is half as large again.
+- **Mechanics in use** (beyond farming, herding and fishing):
+  - mining, smelting and the water mill;
+  - teaching (14) and learning (25);
+  - snares (117), hot-smoking fish and meat, drying fish and meat;
+  - stalking, guarding fields, manuring and making dry fodder.
+
+**Maud's death was an engine fault, fixed in v0.2.0.**
+
+- Maud had married the Miller Geoffrey and slept at her family's house. On day 29 she set her own rule: "grain to the children,
+  Eva, Beatrix and Richard, in that order".
+- A share rule that gives goods to others keeps those goods from its maker's own meal (D2-339). She held 4 to 6 grain each night,
+  ate none, and died on day 31.
+- Each morning she was told only "there was not enough for everyone", so she could not see that her rule was the cause.
+- The line now names the rule and what it kept (engine_versions.md, v0.2.0). The comparison arms will run on v0.2.0.
+
+**Also seen:** Richard (Ashfolk, born day 14) slept out each night and ate raw grain from his family's store, about 8 grain a
+night where a cooked meal takes 1.5. That is the rule for raw grain (D2-160) working as written, and it is the household's play.
