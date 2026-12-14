@@ -85,3 +85,20 @@ Null arms: both peoples Opus 5.5 heads, Haiku 5.5 rest; engine v0.1.2 (worktree 
   - The Ashfolk lost Walter (the farmers' head), Sabina (Thomas's wife), Joan, and the youth Roger.
   - The Reedfolk lost an infant, a youth and a newborn.
   - Each people's own decisions decide its numbers here, as a test of the models should.
+
+## 08:30 UTC: Fairwater (fixed design, fairwater_3b) at day 10
+
+- **Missed meals are even:** Ashfolk 6, Reedfolk 5. In the first test the Ashfolk had all 20 by day 13.
+- **Tries for a child are even:** 27 for each people.
+- **Mechanics in use:** hoeing, sowing, reaping and weeding lead. Also in use:
+  - mining, smelting and copper tools;
+  - the water mill;
+  - teaching and learning;
+  - claiming land;
+  - gill nets, set lines and dried fish;
+  - charcoal and boiling salt.
+- **Emma (Millers) died in childbirth on day 4 again.**
+  - The draw is keyed by the run seed, the day and the mother, so every arm on seed 3202 loses her.
+  - The quiet run seed now also avoids a founding wife's death in childbirth (at home with help) before day 30.
+  - The comparison arms were rewritten on run seeds 3115 (Twinmere), 3204 (Fairwater) and 3984 (Wealdmarch). Wealdmarch has 16
+    wives, so it needed 681 tries.
