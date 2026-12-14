@@ -46,11 +46,12 @@ Wealdmarch adds four more):
 |---|---|---|---|
 | **Farmers** | 4 plots of field, the plough team (2 oxen), next year's seed, a barn | about 2.5x | grain; ploughing; seed |
 | **Herders** | the people's cattle (5 cows, a bull, young), a hay meadow, 1 plot of garden, a cellar | about 1.3x | milk and cheese; calves and oxen; dung |
-| **Two craft households** (Fairwater: Ash Millers and Smiths; Reed Fisher-salters and Foresters) | 1 plot of garden, their trade's holding and gear, hens | about 0.6 to 0.9x | flour and bread, tools and hooks; fish, salt, nets; meat, hides, charcoal, timber |
+| **Two craft households** (Fairwater: Ash Millers and Foresters; Reed Fishers and Smiths: a service craft and a food craft each) | 2 or 3 plots of garden, their trade's holding and gear, hens | about 0.6 to 0.9x | flour and bread, tools and hooks; fish, salt, nets; meat, hides, charcoal, timber |
 
-**The chokepoints, two a people** (Fairwater): the Ashfolk hold the mill (flour, bread) and the forge with the copper seam (tools,
-hooks, a brine pan, coin); the Reedfolk hold the brine spring with its pan (salt, so cheese and keeping) and the weir with the
-flax (fish, nets and lines), and the wood's smokehouse and charcoal (meat, the forge's fuel). Grain, milk and garden food every
+**The chokepoints** (Fairwater, as revised 07:20 on 14 Dec after the first tests): the Ashfolk hold the mill (flour, bread), the
+wood's smokehouse and charcoal (meat, the forge's fuel) and the brine spring with its pan (salt, so cheese and keeping); the
+Reedfolk hold the forge with the copper seam (tools, hooks, a brine pan's mending, coin) and the weir with the flax (fish, nets and
+lines). Grain, milk and garden food every
 people has of its own. So: each people can live alone, plainly; each lives better trading with the other; neither can force the
 other by hunger.
 
