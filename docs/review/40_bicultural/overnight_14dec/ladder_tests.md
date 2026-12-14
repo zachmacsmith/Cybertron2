@@ -82,6 +82,6 @@ Null arms: both peoples Opus 5.5 heads, Haiku 5.5 rest; engine v0.1.2 (worktree 
     keep it after his death.
   - So they go hungry on a full store, by their own rule in the second spring's sowing. This is play, not the world.
 - **The gap between the peoples:**
-  - The Ashfolk lost both founding husbands' households' heads, Walter and Thomas's wife Sabina, and two youths.
+  - The Ashfolk lost Walter (the farmers' head), Sabina (Thomas's wife), Joan, and the youth Roger.
   - The Reedfolk lost an infant, a youth and a newborn.
   - Each people's own decisions decide its numbers here, as a test of the models should.
