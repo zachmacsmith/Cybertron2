@@ -99,10 +99,27 @@ lake), Saltmouth (the coast below Millford), Coppergill (a far seam, two days be
 
 ### 4. Wealdmarch (large, 64)
 
-Fairwater doubled, with every mechanic seeded: each people adds second farmers in a second home village, builders (stone, walls,
-halls, millstones), a household of salters on the coast (summer salt, sea fish, boats where the engine has them) and a household
-of hunters and charcoal-burners deep in the wood. Eight homes; three markets; a hall site at the crossroads; the far seam settled
-by nobody.
+Eight homes about a river market, every road a day (Greenwood to Coppergill two):
+
+| Home | Ashfolk | Reedfolk | What is there |
+|---|---|---|---|
+| Ashby (west) | Fieldings (farmers, 5), Haywards (herders, 4) | | fields, an ox team, cattle |
+| Ashford (west) | Reeves (farmers, 4), Masons (builders, 4) | | fields, a quarry |
+| Reedholme (east) | | Crofts (farmers, 5), Cowherds (herders, 4) | the mirror of Ashby |
+| Reedwick (east) | | Tillers (farmers, 4), Carpenters (builders, 4) | the mirror of Ashford |
+| Millford (on the river) | Millers (4): the mill and its oven | Fishers (4): the weir, nets and flax | the market green, the market day painted on the mill |
+| Highcairn (hills) | Smiths (3): the forge, 6 ore | Foresters (3): the smokehouse, charcoal | the copper seam, the quarry |
+| Saltmouth (coast) | Anglers (4): sea fish, nets | Salters (4): the brine spring and salt house, baskets | a saltmarsh |
+| Greenwood (forest) | Hunters (4) | Archers (4) | deer and boar; packs, bedrolls, tents |
+
+Beyond: Westvale and Eastvale (rich empty land), Oakholt (old forest, wolves; a day from Ashby, Highcairn and Greenwood),
+Fowlmere (a fen of wildfowl and beavers; a day from Reedholme, Highcairn and Greenwood), Coppergill (a far seam two days beyond
+Greenwood). The chokepoints: the Ash hold the mill and the forge; the Reed the weir, the brine spring and the smokehouse.
+Every mechanic the mechanics census found unused has a seed here: builders who know rooms, halls, walls, hearths, ovens and
+standing stones; the hunters' drives, den work, fowling nets and dam breaking; salting tubs, creels and baskets; flax, cord and
+nets; handcarts on the tracks to the market; coin and a market day; a line written on the mill; long journeys to the far seam.
+The founders mirror each other household for household (sex, age, partnered); each people's sixteen unpartnered come of age in
+steps of one to three days, eight men and eight women.
 
 ## Why
 
