@@ -93,7 +93,7 @@ def test_children_off_has_no_try():
 
 
 def test_the_chance_a_night_matches_the_formula_and_hungry_or_apart_none(monkeypatch):
-    for u, p in ((1, 0.315), (2, 0.506), (3, 0.622), (6, 0.760)):                # D2-162
+    for u, p in ((1, 0.569), (2, 0.778), (3, 0.855), (6, 0.898)):                # D2-162; v0.1.2 (D5-33)
         assert abs(LF.chance(u) - p) < 0.002
     f, m = COUPLES[0]
     for case in ("hungry", "apart"):
@@ -326,9 +326,10 @@ def _births_a_woman(share, seeds=24):
 
 
 def test_couples_who_try_have_births_near_the_model():
-    """D2-162 (02ze): about 3.0 births a woman trying every night, about 1.96 trying half the nights."""
-    assert 2.7 <= _births_a_woman(1.0) <= 3.3
-    assert 1.65 <= _births_a_woman(0.5) <= 2.25
+    """D2-162 (02ze), at v0.1.2's odds (D5-33): about 4.0 births a woman trying every night, about 2.9 trying half the nights
+    (at v0.1's: 3.0 and 1.96)."""
+    assert 3.6 <= _births_a_woman(1.0) <= 4.3
+    assert 2.6 <= _births_a_woman(0.5) <= 3.3
 
 
 def test_nothing_is_paid_to_the_dead():

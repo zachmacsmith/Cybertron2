@@ -1351,7 +1351,7 @@ LIFE = {
     # are at the default and scale with lifespan / 32
     "lifespan": 32,
     "shares": [["infant", 1 / 16], ["child", 1 / 8], ["youth", 3 / 16], ["adult", 5 / 8]],          # then elder
-    "conceive": {"base": 0.8, "k": 0.5},                    # 0.8 x (1 - e^(-0.5 x units)) a night (D2-146, D2-162)
+    "conceive": {"base": 0.9, "k": 1.0},                    # 0.9 x (1 - e^(-1.0 x units)) a night (D2-146, D2-162; v0.1.2, D5-33: was 0.8, 0.5)
     # D2-141, D2-162; days, late, signs scaled. late (the last day) and signs_from (the day after conception) follow from 2 days
     # (proposals/fertility.md Q5, to confirm)
     "pregnancy": {"days": 2, "food": 0.3, "late": 1, "late_units": 1, "road_loss": 0.05, "signs_from": 1},
