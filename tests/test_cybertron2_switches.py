@@ -241,3 +241,26 @@ def test_every_world_without_a_switch_is_unchanged_after_load_and_three_bot_nigh
         before = _digest(path, tmp_path / "before")
     assert now[0] == before[0], "the state after load differs"
     assert now[1] == before[1], "the state after three nights with bots differs"
+
+
+# ---------------------------------------------------------------------- sites a world places by hand (v0.1.3, W-226)
+def test_a_world_places_a_site_by_hand_where_its_land_suits_and_refuses_where_it_does_not():
+    s = _spec(RUNS, wild={"history_years": 1})
+    home = set(((s.get("wild") or {}).get("land") or {}).get("home") or {})
+    node, pid = next((n, q) for n, nd in sorted(s["nodes"].items()) if n in home
+                     for q, p in sorted((nd.get("parcels") or {}).items()) if p.get("cover") in ("forest", "meadow"))
+    s["nodes"][node]["parcels"][pid].setdefault("land", {})["river"] = "brook"
+    w = World(_spec_with(s, {"sites": [{"kind": "lodge", "node": node, "parcel": pid}]}))
+    site = w.s["wild"]["sites"][f"lodge@{pid}"]
+    assert site["node"] == node and site["dam"] is True
+    with pytest.raises(ValueError):
+        SW.sites_placed({"wild": {"sites": [{"kind": "castle", "node": node}]}})
+    dry = next(q for q, p in sorted(s["nodes"][node]["parcels"].items()) if p.get("cover") in ("field", "built", "pasture"))
+    with pytest.raises(ValueError):
+        World(_spec_with(_spec(RUNS, wild={"history_years": 1}), {"sites": [{"kind": "lodge", "node": node, "parcel": dry}]}))
+
+
+def _spec_with(s, wild):
+    s = copy.deepcopy(s)
+    s["wild"] = {**(s.get("wild") or {}), **wild}
+    return s

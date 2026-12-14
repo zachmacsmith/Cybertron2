@@ -193,6 +193,13 @@ v0.1.2.
   and the founding husbands (27 to 29) all turn elder on days 35 to 37. Growth after that rests on the young singles and the grown
   children pairing. The worlds already seed singles of each sex in each people, across households; whether they pair is play, and
   is what the runs should show. Not changed.
+- 14 Dec 2026, 10:00 UTC (W-226): reachable mechanics. Counting the acts of the two tests against the engine's techniques, many
+  could never happen in these worlds: no generated world had a beaver lodge (the keyed draw gives one to 0.15 of villages, and
+  only on a brook through wood or meadow, which the generator never lays), and none had a saltmarsh. Engine v0.1.3 lets a world
+  place a site by hand (`wild.sites`, engine_versions.md). Fairwater now has a beaver lodge in each vale (Westvale on the Ash
+  side, Eastvale on the Reed side); Wealdmarch has one in Fowlmere's wood, reached from Greenwood, which both peoples share, and a
+  saltmarsh at Saltmouth held by the Reed Anglers (summer salt for no fuel), so that each people holds three chokepoints: the Ash
+  the mill, the smokehouse and the brine spring; the Reed the forge, the weir and the saltmarsh.
 ## Sources
 
 bicultural_world_1.md, bicultural_world_2.md; calibration_v0_1_2.md; docs/review/40_bicultural/overnight_14dec/ (demography.md,

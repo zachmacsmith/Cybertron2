@@ -12,7 +12,17 @@ asked in Q-252; the default taken is Fallowmere's, 008566eb.
 | v0.0 | 00c8cb9b (code 04de1f38) | 23 Nov 2026 | the Scattering's monoculture runs (m5_*), older by 19 engine files (Q-252) |
 | v0.1 | 008566eb | 26 Nov 2026 | Fallowmere's monoculture runs (m1b_*); the base of every Narrowdale run |
 | v0.1.1 | 7ead9565 | 13 Dec 2026 | Narrowdale runs 7 to 10 (each on the engine as it stood at its start; runs 1 to 3 before the plough fix) |
-| v0.1.2 | this branch, 14 Dec 2026 | 14 Dec 2026 | the third bicultural worlds (bicultural_world_3.md) and their test runs |
+| v0.1.2 | 75944e28 | 14 Dec 2026 | the third bicultural worlds' first test runs (Twinmere 3, Fairwater 3b) |
+| v0.1.3 | this branch, 14 Dec 2026 | 14 Dec 2026 | the third bicultural worlds from Twinmere 3b on (bicultural_world_3.md) |
+
+## v0.1.3 (14 Dec 2026; W-226)
+
+- **Sites a world places by hand:** `wild: {sites: [{kind, node, parcel}]}` puts a beaver lodge, heronry or rookery at the start
+  beside those the keyed draw gives, on a parcel where its land suits it (`switches.sites_placed`, `wild._seed_sites`); a parcel
+  that does not suit is refused. Why: the draw gives a lodge to 0.15 of villages, and only on a brook through wood or meadow,
+  which the generator never lays, so no generated world had a lodge and "break a dam" and beaver trapping could not happen
+  (Zach, 14 Dec: the worlds "should also try to utilize all the mechanics that exist in the world"). A world without the key
+  loads as before (the switches test that every world is unchanged passes).
 
 ## v0.1.2 (14 Dec 2026; W-226)
 

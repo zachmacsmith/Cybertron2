@@ -115,7 +115,7 @@ WORLDS["fairwater"] = {
                           "two mixed villages",
     "summary": "The ladder's medium world: 32 founders in eight households, four of each people, the peoples mirror images; each people "
                "has one craft household that sells a service and one that makes food: the Ash keep the mill, the wood's smokehouse and "
-               "the brine spring, the Reed the forge and the weir.",
+               "the brine spring, the Reed the forge and the weir; a beaver lodge on a brook in each vale.",
     "shore": {"south": ["Saltmouth"]},
     "places": [
         M("Highcairn", 0, 0.5, "rock hills", "poor", ["seam", "quarry", "grass", "wood", "game"], "home:A", room=2),
@@ -152,6 +152,7 @@ WORLDS["fairwater"] = {
                  ("Henry", "John"), ("Margery", "Rose"), ("Henry", "Kate"), ("Nicholas", "Lettice"), ("Isolda", "Adam"),
                  ("Geoffrey", "Alice"), ("Emma", "Wat"), ("Juliana", "Piers"), ("Stephen", "Benet"), ("Edith", "Cecily"), ("Avice", "Hamo")],
     "mill": "Miller", "forge": "Smith", "brine": ("Highcairn", "Forester"), "weir": ("Millford", "Fisher"), "smokehouse": "Forester",
+    "lodges": [("Westvale", "Westvale_1"), ("Eastvale", "Eastvale_5")],    # one in each vale, the Ash's and the Reed's side
     "market": "Millford", "far": {"copper": "Coppergill"},
     "track": [("Highcairn", "Millford"), ("Ashby", "Millford"), ("Reedholme", "Millford"), ("Millford", "Saltmouth")],
     "crafts": {
@@ -208,7 +209,7 @@ WORLDS["wealdmarch"] = {
     "key": "B3L", "title": "Wealdmarch: eight homes about a river market, each people's farmers, herders and builders in villages of "
                            "its own, its crafts in four mixed villages",
     "summary": "The ladder's large world: 64 founders in sixteen households, eight of each people, the peoples mirror images; the Ash "
-               "keep the mill, the wood's smokehouse and the brine spring, the Reed the forge and the weir; a far copper seam, a fen "
+               "keep the mill, the wood's smokehouse and the brine spring, the Reed the forge, the weir and the saltmarsh; a far copper seam, a fen "
                "of wildfowl and beavers, an old forest of deer and boar, two empty vales.",
     "shore": {"south": ["Saltmouth"]},
     "places": [
@@ -272,6 +273,7 @@ WORLDS["wealdmarch"] = {
                  ("Cristina", "Elena"), ("Martin", "Jocelin"), ("Joanna", "Felice"), ("Bartholomew", "Clement"),
                  ("Baldwin", "Odo"), ("Eda", "Ida"), ("Godfrey", "Herbert"), ("Matilda", "Ellen")],
     "mill": "Miller", "forge": "Smith", "brine": ("Saltmouth", "Salter"), "weir": ("Millford", "Fisher"), "smokehouse": "Forester",
+    "saltmarsh": ("Saltmouth", "Angler"), "lodges": [("Fowlmere", "Fowlmere_2")],
     "market": "Millford", "far": {"copper": "Coppergill"},
     "track": [("Highcairn", "Millford"), ("Ashby", "Millford"), ("Ashford", "Millford"), ("Reedholme", "Millford"), ("Reedwick", "Millford"),
               ("Millford", "Saltmouth")],
@@ -556,6 +558,25 @@ def holdings(world, name):
         world["buildings"][f"{hh.lower()}_salthouse"] = {"parcel": pid, "household": hh, "structure": "wattle", "name": "the Salt House",
                                                          "fittings": {"brine pan": 1}, "stock": {"firewood": 20}, "keeper": head[hh]}
         made.append(f"{home}: a brine spring on {pid}, and the {hh}s' salt house on it")
+    if w.get("saltmarsh"):                                                 # a saltmarsh by the shore, its pans the holders' (the salt pan
+        home, hh = w["saltmarsh"]                                          # craft: summer salt for no fuel, against the brine's firewood)
+        pars = world["nodes"][home]["parcels"]
+        housed = {b["parcel"] for b in world["buildings"].values()}
+        pid = sorted((q for q, p in pars.items() if p.get("cover") in ("heath", "fen", "pasture", "meadow") and not p.get("holder")
+                      and not p.get("spring") and q not in housed),
+                     key=lambda q: (float((pars[q].get("land") or {}).get("elevation") or 0), q))[0]
+        p = pars[pid]
+        p.update({"cover": "saltmarsh", "name": f"{home} Marsh", "text": "saltmarsh by the shore, its pools crusted white in summer",
+                  "terrain": "saltmarsh", "ecosystem": "saltmarsh", "holder": hh})
+        p.setdefault("state", {})["salt"] = {"K": 1000.0, "S": 1000.0, "r": 0.0}
+        made.append(f"{home}: {pid} made saltmarsh, the {hh}s' pans")
+    for home, pid in w.get("lodges") or ():                                # a beaver lodge on a wooded brook (v0.1.3: a world places
+        p = world["nodes"][home]["parcels"][pid]                           # a site by hand; the keyed draw is 0.15 a village and needs
+                                                                           # a brook through wood or meadow, which the generator never lays)
+        p.setdefault("land", {})["river"] = "brook"
+        p["text"] = (p.get("text") or "").rstrip(".") + ", a brook running through it"
+        world.setdefault("wild", {}).setdefault("sites", []).append({"kind": "lodge", "node": home, "parcel": pid})
+        made.append(f"{home}: a brook through {pid}, and a beaver lodge on it")
     for hh in peoples:
         st = house[hh].setdefault("stock", {})
         st["coin"] = int(st.get("coin") or 0) + COIN

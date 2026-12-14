@@ -730,6 +730,19 @@ def _seed_sites(w) -> None:
             lo, hi = sp["size"]
             sites[f"{kind}@{pid}"] = {"kind": kind, "node": node, "parcel": pid, "size": float(lo + int(r.random() * (hi - lo + 1))),
                                       "last": None, "gone": None, "back": None, "dam": bool(sp.get("dam")), "k0": {}}
+    for x in SW.sites_placed(w.spec):                                     # sites a world places by hand (v0.1.3, W-226)
+        kind, node, sp = x["kind"], x["node"], SITES[x["kind"]]
+        if kind in off or any(s["kind"] == kind and s["node"] == node for s in sites.values()):
+            continue
+        cand = _site_candidates(w, node, sp["where"])
+        cand = [q for q in cand if q == x["parcel"]] if x.get("parcel") else cand
+        if not cand:
+            raise ValueError(f"wild.sites: no parcel at {node} suits a {kind} ({sp['where']})")
+        r = w.rng("wild-site-placed", node, kind)
+        pid = cand[int(r.random() * len(cand))]
+        lo, hi = sp["size"]
+        sites[f"{kind}@{pid}"] = {"kind": kind, "node": node, "parcel": pid, "size": float(lo + int(r.random() * (hi - lo + 1))),
+                                  "last": None, "gone": None, "back": None, "dam": bool(sp.get("dam")), "k0": {}}
     w.s["wild"]["sites"] = sites
     for sid, site in sorted(sites.items()):
         if site["dam"]:

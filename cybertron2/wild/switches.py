@@ -65,6 +65,18 @@ def sites_off(spec) -> frozenset:
     return frozenset(k for k in _named(spec) if k in WK.SITES)
 
 
+def sites_placed(spec) -> list:
+    """The sites a world places by hand (v0.1.3, W-226): `wild: {sites: [{kind: lodge, node: Fowlmere, parcel: Fowlmere_2}]}`, each
+    standing at the start beside those the keyed draw gives; `parcel` is optional (a keyed draw among the node's candidates)."""
+    out = []
+    for x in _wild(spec).get("sites") or ():
+        kind, node = str(x.get("kind")), x.get("node")
+        if kind not in WK.SITES or not node:
+            raise ValueError(f"wild.sites: {x} names no site kind of {sorted(WK.SITES)} and node")
+        out.append({"kind": kind, "node": str(node), "parcel": x.get("parcel")})
+    return out
+
+
 def runs_off(spec) -> frozenset:
     """The kinds whose runs do not run: those `runs_off` names (all, for true) and every kind switched off."""
     r = _wild(spec).get("runs_off")
