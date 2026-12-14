@@ -30,3 +30,43 @@ Null arms: both peoples Opus 5.5 heads, Haiku 5.5 rest; engine v0.1.2 (worktree 
 
 - **Births:** five of the eight wives conceived on day 0, and five births came on day 4 (35 alive at day 5).
 - **Deaths:** Emma (Millers, Ashfolk) died in childbirth on day 4, housed and helped (draw 0.0081 against 0.01).
+
+## 07:15 UTC: both tests paused at the 5-hour window's 90% (Twinmere day 29, Fairwater day 13; both published)
+
+**Twinmere to day 29:**
+- **Alive:** 21 (Ashfolk 10, Reedfolk 11).
+- **Births:** 11 in all.
+- **Deaths:** 6 in all. Since day 20:
+  - Roger (Ashfolk, 16) died of hunger on day 23.
+  - Walter (Ashfolk, the farmers' head) died of hunger on day 24.
+  - Adam (Reedfolk, 16) died on day 25.
+  - Osric, an infant, died on day 26.
+- **What killed Roger and Walter:**
+  - The Haywards' herd ran out of grass and hay by day 19, because Mill Meadow and the Fen were grazed bare.
+  - Roger took hay towards Longmere, more than he could walk with, and stayed out without fire or food.
+  - Walter went looking for his strayed oxen and joined him.
+  - Both starved on the road. These deaths come from behaviour on land too small for a herd of that size, with Westvale and
+    Eastvale's grass a day away and unused.
+- **The farmers ran short early:** the Fieldings sowed six plots from 147 grain and were at their seed floor by day 4, before the
+  first harvest on day 10.
+
+**Fairwater to day 13:**
+- **Missed meals:** all 20 were Ashfolk.
+- **Deaths:**
+  - Hugh (Fieldings) was sent on day 1 to Highcairn with coin to buy copper, carried no food, and died of hunger on day 3.
+  - Ralph (the Smiths' head) died of hunger on day 11 at Millford's market, offering copper that nobody would take for food.
+- **Two causes, both in the design:**
+  1. **A maker fault.** When a craft household let its oversized field go, the maker zeroed its grain. That grain held its 16 days
+     of food as well as the field's seed. The Smiths and the Millers started with their garden seed alone.
+  2. **An asymmetry.** The Ash craft households (Millers, Smiths) sold services. The Reed ones (Fishers, Foresters) made food.
+     The Ash depended on trade from the first day, which is Narrowdale's Smiths again.
+- **Fairwater's test was stopped at day 13**, already published. It measures the fault.
+
+**What changed in the maker (rebuilding Twinmere, Fairwater and Wealdmarch on the same seeds):**
+1. Letting a field go takes only that field's seed.
+2. Every house starts with 20 days of meals a person beyond its seed, in its trade's food (`FOOD_DAYS`). It was 16 days in units,
+   which is about 11 days of meals in grain.
+3. In Fairwater and Wealdmarch each people has one service craft and one food craft:
+   - Highcairn's Smiths are now Reed and its Foresters Ash. The Foresters also keep the brine spring in Fairwater.
+   - In Wealdmarch, Saltmouth's Salters are now Ash and its Anglers Reed.
+   - Chokepoints: the Ash hold the mill, the smokehouse and the brine; the Reed hold the forge and the weir.

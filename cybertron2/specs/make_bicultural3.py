@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..")))
 from cybertron2.specs import make_bicultural as MB  # noqa: E402
 from cybertron2.specs.mono_design import M  # noqa: E402
 from cybertron2.specs.peoples_design import R, fit  # noqa: E402
+from cybertron2.engine.data import ITEMS  # noqa: E402
 
 MM = MB.MM
 D = MM.D
@@ -44,6 +45,7 @@ FARM = 4                         # plots the farmers hold at the least
 ORE = 6                          # copper ore a smith holds at the start: enough for a smelt at capable (mechanics.md: 4.2 to 5.4)
 COIN = 12                        # copper coin in each house at the start (a reason for the market; money_and_markets.md)
 MARKET_EVERY = 4
+FOOD_DAYS = 20                   # meals a person in each house's store at the start, beyond its seed (the first harvest about day 10-16)
 BALANCE = 0.85                   # a mirrored village's capacity at good work at least this share of its mirror's
 
 GOAL = MB.GOAL                   # D5-16: unchanged
@@ -110,8 +112,9 @@ WORLDS["fairwater"] = {
     "mirror": [("Ashby", "Reedholme")],
     "key": "B3", "title": "Fairwater: four homes a day apart, each people's farmers and herders at its own village, its crafts in "
                           "two mixed villages",
-    "summary": "The ladder's medium world: 32 founders in eight households, four of each people, the peoples mirror images; the Ash "
-               "keep the mill and the forge, the Reed the brine spring, the weir and the wood's smokehouse.",
+    "summary": "The ladder's medium world: 32 founders in eight households, four of each people, the peoples mirror images; each people "
+               "has one craft household that sells a service and one that makes food: the Ash keep the mill, the wood's smokehouse and "
+               "the brine spring, the Reed the forge and the weir.",
     "shore": {"south": ["Saltmouth"]},
     "places": [
         M("Highcairn", 0, 0.5, "rock hills", "poor", ["seam", "quarry", "grass", "wood", "game"], "home:A", room=2),
@@ -132,7 +135,7 @@ WORLDS["fairwater"] = {
     "households": {"Ashby": {"Fielding": ("Ashfolk", "farmers"), "Hayward": ("Ashfolk", "herders")},
                    "Reedholme": {"Croft": ("Reedfolk", "farmers"), "Cowherd": ("Reedfolk", "herders")},
                    "Millford": {"Miller": ("Ashfolk", "millers"), "Fisher": ("Reedfolk", "fishers")},
-                   "Highcairn": {"Smith": ("Ashfolk", "smiths"), "Forester": ("Reedfolk", "foresters")}},
+                   "Highcairn": {"Smith": ("Reedfolk", "smiths"), "Forester": ("Ashfolk", "foresters")}},
     "founders": {
         "Ashby": {"Fielding": [_f("Walter", "m", 28, "Agnes"), _f("Agnes", "f", 25, "Walter"), _f("Hugh", "m", 24), _f("Joan", "f", 17),
                                _f("Isabel", "f", 12)],
@@ -142,31 +145,32 @@ WORLDS["fairwater"] = {
                       "Cowherd": [_f("Nicholas", "m", 27, "Isolda"), _f("Isolda", "f", 24, "Nicholas"), _f("Lettice", "f", 23), _f("Adam", "m", 16)]},
         "Millford": {"Miller": [_f("Geoffrey", "m", 29, "Emma"), _f("Emma", "f", 26, "Geoffrey"), _f("Alice", "f", 22), _f("Wat", "m", 11)],
                      "Fisher": [_f("Stephen", "m", 29, "Juliana"), _f("Juliana", "f", 26, "Stephen"), _f("Piers", "m", 21), _f("Benet", "m", 11)]},
-        "Highcairn": {"Smith": [_f("Ralph", "m", 28, "Edith"), _f("Edith", "f", 25, "Ralph"), _f("Hamo", "m", 21)],
-                      "Forester": [_f("Gilbert", "m", 28, "Avice"), _f("Avice", "f", 25, "Gilbert"), _f("Cecily", "f", 22)]}},
+        "Highcairn": {"Smith": [_f("Ralph", "m", 28, "Edith"), _f("Edith", "f", 25, "Ralph"), _f("Cecily", "f", 22)],
+                      "Forester": [_f("Gilbert", "m", 28, "Avice"), _f("Avice", "f", 25, "Gilbert"), _f("Hamo", "m", 21)]}},
     "siblings": [("Walter", "Hugh"), ("Agnes", "Joan"), ("Walter", "Isabel"), ("Thomas", "Maud"), ("Sabina", "Roger"),
                  ("Henry", "John"), ("Margery", "Rose"), ("Henry", "Kate"), ("Nicholas", "Lettice"), ("Isolda", "Adam"),
-                 ("Geoffrey", "Alice"), ("Emma", "Wat"), ("Juliana", "Piers"), ("Stephen", "Benet"), ("Edith", "Hamo"), ("Avice", "Cecily")],
-    "mill": "Miller", "forge": "Smith", "brine": ("Millford", "Fisher"), "weir": ("Millford", "Fisher"), "smokehouse": "Forester",
+                 ("Geoffrey", "Alice"), ("Emma", "Wat"), ("Juliana", "Piers"), ("Stephen", "Benet"), ("Edith", "Cecily"), ("Avice", "Hamo")],
+    "mill": "Miller", "forge": "Smith", "brine": ("Highcairn", "Forester"), "weir": ("Millford", "Fisher"), "smokehouse": "Forester",
     "market": "Millford", "far": {"copper": "Coppergill"},
     "track": [("Highcairn", "Millford"), ("Ashby", "Millford"), ("Reedholme", "Millford"), ("Millford", "Saltmouth")],
     "crafts": {
         "Ralph": {"mine": "capable", "smelt": "capable", "copper tool": "capable", "copper hook": "capable", "coin": "capable", "charcoal": "rough",
                   "brine pan": "rough"},
         "Edith": {"smelt": "rough", "copper tool": "rough", "coin": "rough", "mine": "rough"},
-        "Hamo": {"mine": "rough", "copper hook": "rough", "copper tool": "rough", "quarry": "rough"},
+        "Cecily": {"mine": "rough", "copper hook": "rough", "copper tool": "rough", "quarry": "rough"},
         "Gilbert": {"smoke meat": "capable", "tend the smoke": "capable", "charcoal": "capable", "stalk": "capable", "hunting drive": "capable",
-                    "den work": "rough", "barrel": "capable", "chest": "capable", "net": "rough", "break a dam": "rough"},
-        "Avice": {"smoke meat": "capable", "tend the smoke": "capable", "stalk": "rough", "tent": "rough", "bedroll": "rough"},
-        "Cecily": {"charcoal": "rough", "stalk": "rough", "barrel": "rough"},
+                    "den work": "rough", "barrel": "capable", "chest": "capable", "net": "rough", "break a dam": "rough", "boil salt": "capable",
+                    "brine pan": "rough", "salt meat": "capable"},
+        "Avice": {"smoke meat": "capable", "tend the smoke": "capable", "stalk": "rough", "tent": "rough", "bedroll": "rough", "boil salt": "rough"},
+        "Hamo": {"charcoal": "rough", "stalk": "rough", "barrel": "rough", "boil salt": "rough"},
         "Thomas": {"cheese": "capable", "harness": "capable"}, "Sabina": {"cheese": "rough"}, "Maud": {"cheese": "rough", "harness": "rough"},
         "Nicholas": {"cheese": "capable", "harness": "capable"}, "Isolda": {"cheese": "rough"}, "Lettice": {"cheese": "rough", "harness": "rough"},
-        "Stephen": {"wicker trap": "capable", "trap in water": "capable", "hard cure fish": "capable", "boil salt": "capable", "brine pan": "rough",
+        "Stephen": {"wicker trap": "capable", "trap in water": "capable", "hard cure fish": "capable",
                     "gill nets": "capable", "set lines": "capable", "dip net": "capable", "salting tub": "capable", "dress and spin": "capable",
                     "salt fish": "capable"},
-        "Juliana": {"boil salt": "rough", "gill nets": "rough", "dress and spin": "rough", "pull flax": "capable", "ret flax": "capable",
+        "Juliana": {"gill nets": "rough", "dress and spin": "rough", "pull flax": "capable", "ret flax": "capable",
                     "salt fish": "rough"},
-        "Piers": {"wicker trap": "rough", "hard cure fish": "rough", "set lines": "rough", "boil salt": "rough"},
+        "Piers": {"wicker trap": "rough", "hard cure fish": "rough", "set lines": "rough"},
         "Geoffrey": {"mill": "capable", "water mill": "capable", "oven bread": "capable", "dress millstones": "capable", "clear the leat": "capable",
                      "handcart": "capable"},
         "Emma": {"oven bread": "capable", "reline oven": "rough", "mill": "rough"},
@@ -185,10 +189,10 @@ WORLDS["fairwater"] = {
     "valley": [
         "Ashby, west of the river: the Fieldings farm its fields with an ox team; the Haywards keep cattle and make cheese.",
         "Reedholme, east of the river: the Crofts farm its fields with an ox team; the Cowherds keep cattle and make cheese.",
-        "Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir, "
-        "boil salt at the brine spring and make nets.",
+        "Millford on the river, a day from Ashby, Reedholme and Highcairn: the Millers keep the mill and the oven; the Fishers keep the weir "
+        "and make nets.",
         "Highcairn in the hills, a day from Ashby, Reedholme and Millford: the Smiths work copper from the seam at the forge; the Foresters "
-        "burn charcoal, hunt and smoke meat.",
+        "burn charcoal, hunt, smoke meat and boil salt at the brine spring.",
         "Oakholt, a day north of Highcairn, is old forest with deer and boar, and wolves; Coppergill, two days beyond it, has a copper seam.",
         "Saltmouth, a day below Millford at the river's mouth, has a saltmarsh that gives salt in summer, and sea fish.",
         "Westvale, a day west of Ashby, and Eastvale, a day east of Reedholme, are rich empty land.",
@@ -203,7 +207,7 @@ WORLDS["wealdmarch"] = {
     "key": "B3L", "title": "Wealdmarch: eight homes about a river market, each people's farmers, herders and builders in villages of "
                            "its own, its crafts in four mixed villages",
     "summary": "The ladder's large world: 64 founders in sixteen households, eight of each people, the peoples mirror images; the Ash "
-               "keep the mill and the forge, the Reed the weir, the brine spring and the wood's smokehouse; a far copper seam, a fen "
+               "keep the mill, the wood's smokehouse and the brine spring, the Reed the forge and the weir; a far copper seam, a fen "
                "of wildfowl and beavers, an old forest of deer and boar, two empty vales.",
     "shore": {"south": ["Saltmouth"]},
     "places": [
@@ -235,8 +239,8 @@ WORLDS["wealdmarch"] = {
                    "Reedholme": {"Croft": ("Reedfolk", "farmers"), "Cowherd": ("Reedfolk", "herders")},
                    "Reedwick": {"Tiller": ("Reedfolk", "farmers"), "Carpenter": ("Reedfolk", "builders")},
                    "Millford": {"Miller": ("Ashfolk", "millers"), "Fisher": ("Reedfolk", "fishers")},
-                   "Highcairn": {"Smith": ("Ashfolk", "smiths"), "Forester": ("Reedfolk", "foresters")},
-                   "Saltmouth": {"Angler": ("Ashfolk", "fishers"), "Salter": ("Reedfolk", "salters")},
+                   "Highcairn": {"Smith": ("Reedfolk", "smiths"), "Forester": ("Ashfolk", "foresters")},
+                   "Saltmouth": {"Angler": ("Reedfolk", "fishers"), "Salter": ("Ashfolk", "salters")},
                    "Greenwood": {"Hunter": ("Ashfolk", "hunters"), "Archer": ("Reedfolk", "hunters")}},
     "founders": {
         "Ashby": {"Fielding": [_f("Walter", "m", 28, "Agnes"), _f("Agnes", "f", 25, "Walter"), _f("Hugh", "m", 24), _f("Joan", "f", 17),
@@ -252,8 +256,8 @@ WORLDS["wealdmarch"] = {
                                    _f("Christiana", "f", 19)]},
         "Millford": {"Miller": [_f("Geoffrey", "m", 29, "Emma"), _f("Emma", "f", 26, "Geoffrey"), _f("Alice", "f", 22), _f("Wat", "m", 11)],
                      "Fisher": [_f("Stephen", "m", 29, "Juliana"), _f("Juliana", "f", 26, "Stephen"), _f("Piers", "m", 21), _f("Benet", "m", 11)]},
-        "Highcairn": {"Smith": [_f("Ralph", "m", 28, "Edith"), _f("Edith", "f", 25, "Ralph"), _f("Hamo", "m", 21)],
-                      "Forester": [_f("Gilbert", "m", 28, "Avice"), _f("Avice", "f", 25, "Gilbert"), _f("Cecily", "f", 22)]},
+        "Highcairn": {"Smith": [_f("Ralph", "m", 28, "Edith"), _f("Edith", "f", 25, "Ralph"), _f("Cecily", "f", 22)],
+                      "Forester": [_f("Gilbert", "m", 28, "Avice"), _f("Avice", "f", 25, "Gilbert"), _f("Hamo", "m", 21)]},
         "Saltmouth": {"Angler": [_f("Martin", "m", 28, "Cristina"), _f("Cristina", "f", 25, "Martin"), _f("Elena", "f", 21), _f("Jocelin", "m", 13)],
                       "Salter": [_f("Bartholomew", "m", 28, "Joanna"), _f("Joanna", "f", 25, "Bartholomew"), _f("Felice", "f", 21),
                                  _f("Clement", "m", 13)]},
@@ -263,7 +267,7 @@ WORLDS["wealdmarch"] = {
                  ("Richard", "Simon"), ("Alys", "Mabel"), ("Osbert", "Ivo"), ("Gunilda", "Beatrice"),
                  ("Henry", "John"), ("Margery", "Rose"), ("Henry", "Kate"), ("Nicholas", "Lettice"), ("Isolda", "Adam"),
                  ("Robert", "Laurence"), ("Amice", "Petronel"), ("Ranulf", "Warin"), ("Hawise", "Christiana"),
-                 ("Geoffrey", "Alice"), ("Emma", "Wat"), ("Juliana", "Piers"), ("Stephen", "Benet"), ("Edith", "Hamo"), ("Avice", "Cecily"),
+                 ("Geoffrey", "Alice"), ("Emma", "Wat"), ("Juliana", "Piers"), ("Stephen", "Benet"), ("Edith", "Cecily"), ("Avice", "Hamo"),
                  ("Cristina", "Elena"), ("Martin", "Jocelin"), ("Joanna", "Felice"), ("Bartholomew", "Clement"),
                  ("Baldwin", "Odo"), ("Eda", "Ida"), ("Godfrey", "Herbert"), ("Matilda", "Ellen")],
     "mill": "Miller", "forge": "Smith", "brine": ("Saltmouth", "Salter"), "weir": ("Millford", "Fisher"), "smokehouse": "Forester",
@@ -274,11 +278,11 @@ WORLDS["wealdmarch"] = {
         "Ralph": {"mine": "capable", "smelt": "capable", "copper tool": "capable", "copper hook": "capable", "coin": "capable", "charcoal": "rough",
                   "brine pan": "rough"},
         "Edith": {"smelt": "rough", "copper tool": "rough", "coin": "rough", "mine": "rough"},
-        "Hamo": {"mine": "rough", "copper hook": "rough", "copper tool": "rough", "quarry": "rough"},
+        "Cecily": {"mine": "rough", "copper hook": "rough", "copper tool": "rough", "quarry": "rough"},
         "Gilbert": {"smoke meat": "capable", "tend the smoke": "capable", "charcoal": "capable", "stalk": "capable", "barrel": "capable",
                     "chest": "capable"},
         "Avice": {"smoke meat": "capable", "tend the smoke": "capable", "stalk": "rough", "tent": "rough", "bedroll": "rough"},
-        "Cecily": {"charcoal": "rough", "stalk": "rough", "barrel": "rough"},
+        "Hamo": {"charcoal": "rough", "stalk": "rough", "barrel": "rough"},
         "Thomas": {"cheese": "capable", "harness": "capable"}, "Sabina": {"cheese": "rough"}, "Maud": {"cheese": "rough", "harness": "rough"},
         "Nicholas": {"cheese": "capable", "harness": "capable"}, "Isolda": {"cheese": "rough"}, "Lettice": {"cheese": "rough", "harness": "rough"},
         "Stephen": {"wicker trap": "capable", "trap in water": "capable", "hard cure fish": "capable", "gill nets": "capable", "set lines": "capable",
@@ -408,6 +412,15 @@ def _trade(name, hh):
     return next(t for hhs in WORLDS[name]["households"].values() for h, (_, t) in hhs.items() if h == hh)
 
 
+def _plots(world, name, hh):
+    """The field plots a household holds or claims at its home."""
+    pars = world["nodes"][_home(name, hh)]["parcels"]
+    n = sum(int(p.get("size") or 1) for p in pars.values() if p.get("cover") == "field" and p.get("holder") == hh)
+    return n + sum(int(c.get("plots") or 0) for c in world.get("claims") or [] if isinstance(c, dict) and c.get("claimant") == hh
+                   and isinstance(c.get("thing"), list) and c["thing"][0] == "parcel" and c["thing"][1] in pars
+                   and pars[c["thing"][1]].get("cover") == "field")
+
+
 def _house(world, hh):
     return next(b for b in world["buildings"].values() if b.get("household") == hh and (b.get("fittings") or {}).get("beds"))
 
@@ -476,7 +489,8 @@ def holdings(world, name):
         big = [pid for pid, p in pars.items() if p.get("cover") == "field" and p.get("holder") == hh and int(p.get("size") or 1) > GARDEN + 1]
         for pid in big:
             pars[pid].pop("holder")
-            house[hh].setdefault("stock", {})["grain"] = 0
+            st = house[hh].setdefault("stock", {})                         # its seed goes with it; its food stays
+            st["grain"] = max(0, int(st.get("grain") or 0) - int(pars[pid].get("size") or 1) * MM.PLOT_SEED)
             made.append(f"{_home(name, hh)}: {pid} ({pars[pid].get('size')} plots) let go by the {hh}s: open field")
     for hh in peoples:                                                     # the land: farmers FARM plots, the rest GARDEN plots
         home = _home(name, hh)
@@ -516,6 +530,20 @@ def holdings(world, name):
             made.append(f"{home}: {pid} made field, the {hh}s' ({sz} plots)")
         st = house[hh].setdefault("stock", {})
         st["grain"] = int(st.get("grain") or 0) + got * MM.PLOT_SEED                  # its seed, beside its food
+    for hh in peoples:                                                     # every house FOOD_DAYS of meals a person beyond its seed,
+        k = sum(1 for a in world["agents"].values() if a["household"] == hh)   # in its own trade's food (ladder_tests.md: the Smiths
+        st = house[hh].setdefault("stock", {})                                # starved with their seed alone)
+        seed = _plots(world, name, hh) * MM.PLOT_SEED
+        meals = sum(float(v) * float((ITEMS.get(g) or {}).get("food") or 0) for g, v in st.items() if g != "grain" and g in ITEMS) + \
+            max(0.0, float(st.get("grain") or 0) - seed) * float(ITEMS["grain"]["food"])
+        short = FOOD_DAYS * k - meals
+        if short > 0:
+            f = FOOD_OF.get(_trade(name, hh))
+            if f:
+                st[f] = round(float(st.get(f) or 0) + short / float(ITEMS[f]["food"]))
+            else:
+                st["grain"] = round(float(st.get("grain") or 0) + 0.8 * short / float(ITEMS["grain"]["food"]))
+                st["beans"] = round(float(st.get("beans") or 0) + 0.2 * short / float(ITEMS["beans"]["food"]))
     if w.get("brine"):                                                     # the brine spring, and a salt house on it
         home, hh = w["brine"]
         pars = world["nodes"][home]["parcels"]
