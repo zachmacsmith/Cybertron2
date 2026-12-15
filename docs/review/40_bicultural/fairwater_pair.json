@@ -1,0 +1,38 @@
+{
+ "world": "fairwater",
+ "common_last_dawn": 4,
+ "runs": {
+  "arm 4": {
+   "Ashfolk": {
+    "setup": "Fable heads",
+    "pd0_4": 80,
+    "alive": 16,
+    "food": 281.8,
+    "last_day": 4
+   },
+   "Reedfolk": {
+    "setup": "Opus heads",
+    "pd0_4": 80,
+    "alive": 16,
+    "food": 287.7,
+    "last_day": 4
+   }
+  },
+  "arm 5": {
+   "Ashfolk": {
+    "setup": "Opus heads",
+    "pd0_4": 80,
+    "alive": 16,
+    "food": 299.1,
+    "last_day": 4
+   },
+   "Reedfolk": {
+    "setup": "Fable heads",
+    "pd0_4": 80,
+    "alive": 16,
+    "food": 309.7,
+    "last_day": 4
+   }
+  }
+ }
+}
