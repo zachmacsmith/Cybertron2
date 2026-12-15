@@ -14,7 +14,18 @@ asked in Q-252; the default taken is Fallowmere's, 008566eb.
 | v0.1.1 | 7ead9565 | 13 Dec 2026 | Narrowdale runs 7 to 10 (each on the engine as it stood at its start; runs 1 to 3 before the plough fix) |
 | v0.1.2 | 75944e28 | 14 Dec 2026 | the third bicultural worlds' test runs (Twinmere 3 and 3b, Fairwater 3b) |
 | v0.1.3 | 5349a3c2 | 14 Dec 2026 | none |
-| v0.2.0 | this branch, 14 Dec 2026 | 14 Dec 2026 | the third bicultural worlds' comparison arms (bicultural_world_3.md) |
+| v0.2.0 | 74df0361 | 14 Dec 2026 | Fairwater 3c (to day 16); the four paired runs' first start, stopped at days 1 to 3 for v0.2.1 |
+| v0.2.1 | this branch, 15 Dec 2026 | 15 Dec 2026 | the four paired runs on Fairwater and Wealdmarch (W-227) |
+
+## v0.2.1 (15 Dec 2026; W-227)
+
+- **A keep rule's floor is one total across its goods** (a fix to what the engine does, so a patch number; Zach chose it on 15 Dec:
+  fix and restart the paired runs from day 0): `keep {"goods", "at least": N}` held N of EACH good the rule names, and a good's
+  name that is also a kind ("grain": grain, rye, beans, oats) names the kind. In Wealdmarch 5 on day 1 the Fieldings' head set
+  "at least 100 grain"; the store held 100 grain and 31 beans, the rule held both, and Hugh, Isabel, Joan and Walter went hungry
+  beside 131 of food. The floor is now one total filled from the first-named good on (a kind in its order, "*" the store's goods
+  by name): "at least 100 grain" holds the 100 grain and leaves the beans; with 70 grain it holds the 70 and 30 beans. "all" is
+  as before (`book._floor_of`, used by `held` and `holding`). Every earlier run had the old reading.
 
 ## v0.2.0 (14 Dec 2026; W-226)
 

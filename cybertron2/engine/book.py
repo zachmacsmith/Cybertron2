@@ -1061,11 +1061,31 @@ def holding(w, name, cid, item) -> list:
             continue
         if any(x["rule"] in ("first", "share") and item in goods_of(w, name, x.get("goods")) for x in own_rules(w, name)):
             continue
-        have = float(w.goods(cid).get(item, 0.0))
-        q = have if r["at least"] == "all" else min(have, float(r["at least"]))
+        q = _floor_of(w, cid, r["at least"], gs, item)
         if q > 1e-9:
             out.append((r, q))
     return out
+
+
+def _floor_of(w, cid, least, gs, item) -> float:
+    """What of `item` in a store a keep rule's floor holds back (v0.2.1): "all" holds every unit; a number is one floor across all the
+    rule's goods, filled from the first-named good on (a set or kind in its order; "*" the store's goods by name). Before v0.2.1 the
+    number held that much of EACH good: Wealdmarch 5's Fieldings kept "at least 100 grain", read as the grain kind, and so held
+    their 100 grain and all 31 beans, and four went hungry on day 1."""
+    goods = w.goods(cid)
+    have = float(goods.get(item, 0.0))
+    if least == "all":
+        return have
+    order = [g for g in gs if g != "*"]
+    if "*" in gs:
+        order += sorted(g for g in goods if g not in order)
+    left = float(least)
+    for g in order:
+        h = min(float(goods.get(g, 0.0)), max(0.0, left))
+        if g == item:
+            return h
+        left -= h
+    return 0.0
 
 
 def held(w, name, cid, item) -> float:
@@ -1094,9 +1114,7 @@ def held(w, name, cid, item) -> float:
         if any(x["rule"] in ("first", "share") and item in goods_of(w, name, x.get("goods")) for x in own_rules(w, name)):
             _against(w, name, r, f"{name}'s own rule takes the {item} the household keeps back")
             continue
-        q = r["at least"]
-        have = float(w.goods(cid).get(item, 0.0))
-        out += have if q == "all" else min(have, float(q))
+        out += _floor_of(w, cid, r["at least"], gs, item)
     return out
 
 

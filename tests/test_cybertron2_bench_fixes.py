@@ -224,6 +224,23 @@ def test_a_hungry_meal_names_the_rule_that_kept_the_food_back(eel):
     assert "still hungry" in line and "kept back 40 grain" in line and "keep the seed grain" in line, line
 
 
+def test_a_keep_floor_is_one_floor_across_its_goods_filled_from_the_first(eel):
+    """W-227 (v0.2.1; Wealdmarch 5, day 1): "at least 100 grain" reads as the grain kind; its floor held 100 of EACH good, so the
+    Fieldings' 100 grain and all 31 beans were kept and four went hungry. The floor is one total, filled from the first-named good."""
+    from cybertron2.engine import night as N
+    _short_marsh(eel, food=0.0)
+    home = Here(eel, "Peter").homes_here()[0]
+    cid = eel.s["buildings"][home]["stock"]
+    eel.s["containers"][cid]["goods"].update({"grain": 100.0, "beans": 31.0})
+    BK.act(Here(eel, "Peter"), {"rule": "keep", "goods": "grain", "at least": 100, "words": "keep the seed"})
+    assert BK.held(eel, "Peter", cid, "grain") == 100.0 and BK.held(eel, "Peter", cid, "beans") == 0.0
+    eel.s["containers"][cid]["goods"]["grain"] = 70.0                  # short of the floor: the beans make it up
+    assert BK.held(eel, "Peter", cid, "grain") == 70.0 and BK.held(eel, "Peter", cid, "beans") == 30.0
+    eel.s["containers"][cid]["goods"]["grain"] = 100.0
+    N.night(eel)
+    assert eel.s["containers"][cid]["goods"].get("beans", 0.0) < 31.0   # the household ate beans, not starved beside them
+
+
 def test_a_second_weir_where_one_stands_says_how_to_add_to_it(eel):
     """W-111 (bench's Fallowmere runs): "build weir" where one stands was refused without saying a weir grows by sections."""
     b = next(b for b in eel.s["buildings"].values() if b.get("monument") == "weir")
