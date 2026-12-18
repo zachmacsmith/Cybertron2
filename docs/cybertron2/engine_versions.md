@@ -15,7 +15,16 @@ asked in Q-252; the default taken is Fallowmere's, 008566eb.
 | v0.1.2 | 75944e28 | 14 Dec 2026 | the third bicultural worlds' test runs (Twinmere 3 and 3b, Fairwater 3b) |
 | v0.1.3 | 5349a3c2 | 14 Dec 2026 | none |
 | v0.2.0 | 74df0361 | 14 Dec 2026 | Fairwater 3c (to day 16); the four paired runs' first start, stopped at days 1 to 3 for v0.2.1 |
-| v0.2.1 | this branch, 15 Dec 2026 | 15 Dec 2026 | the four paired runs on Fairwater and Wealdmarch (W-227) |
+| v0.2.1 | 2a8e8779 | 15 Dec 2026 | the four paired runs on Fairwater and Wealdmarch (W-227); Wealdmarch 4 to day 31, Wealdmarch 5 to day 34 or later |
+| v0.2.2 | this branch, 18 Dec 2026 | 18 Dec 2026 | Wealdmarch 4 and 5 from where v0.2.1 stopped (W-227) |
+
+## v0.2.2 (18 Dec 2026; W-227)
+
+- **A tool's refusal no longer crashes when the tool lies in a pile or a cart** (a fix, so a patch number): when one without a tool
+  in hand tries a technique that needs one, the refusal names the store where a tool lies; it read every container one may take
+  from as a building's store, and a pile or cart (a numbered container) raised a KeyError. Wealdmarch 4 crashed so at day 31 on
+  18 Dec. The refusal now names the store only for a building's store, else says "there is one here". Nothing else changes: the
+  case crashed before, so no earlier run could have gone through it.
 
 ## v0.2.1 (15 Dec 2026; W-227)
 
