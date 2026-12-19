@@ -128,25 +128,19 @@ def end_labels(ax, ends):
 
 def world_chart(data, runs, fname, title):
     fig, axes = plt.subplots(2, 2, figsize=(13, 8), sharex=True)
-    panels = (("alive", "Alive at dawn, whole world"), ("per", "Food held per person alive (person-day rations)"),
+    panels = (("alive", "Alive at dawn, whole world"), ("food", "Food held at dawn, whole world (person-day rations)"),
               ("births", "Births, running total"), ("deaths", "Deaths, running total"))
     for ax, (key, ptitle) in zip(axes.flat, panels):
         ends = []
         for run in runs:
             short, typ, ls, _ = RUNS[run]
             d = data[run]
-            if key == "per":
-                f, a = total(d, "food"), total(d, "alive")
-                x, y = d["Ashfolk"]["day"], [fv / av if av else None for fv, av in zip(f, a)]
-            elif key == "alive":
-                x, y = d["Ashfolk"]["day"], total(d, "alive")
-            else:
-                x, y = d["Ashfolk"]["day"], total(d, key)
+            x, y = d["Ashfolk"]["day"], total(d, key)
             ax.plot(x, y, color=TCOL[typ], lw=2.0, ls=ls)
             last = max(i for i, v in enumerate(y) if v is not None)
             ends.append((y[last], x[last], f"{short} {y[last]:.0f}"))
         style(ax, ptitle, xlabel=key in ("births", "deaths"))
-        if key == "per":
+        if key == "food":
             ax.yaxis.set_major_locator(MaxNLocator())
         end_labels(ax, ends)
     types = []
