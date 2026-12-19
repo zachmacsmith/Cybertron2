@@ -213,6 +213,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | Q-256 | **Whether the ladder's comparison runs should use a run seed that spares the founding couples the engine's random deaths (sudden illness, childbirth) in the first 30 days: the draws are the same in both arms of a pair, so an early death is a shock to one people that measures nothing about the models** | | bench |
 | ~~Q-257~~ | **(Closed 14 Dec: D5-35.)** **Whether to put the ladder worlds' starting store back to 20 meals a person beyond seed (raised to 30 after Fairwater 3b's Smiths starved): in 3b the Foresters in the same hill village, on 20, turned to hunting by days 16 to 23 and lived, so 30 mostly delays the point where a household must find food, and the paired runs already control for one people's craft being worse placed** | | bench |
 | Q-258 | **Whether to turn on the weather scheduler (climate: era steady, with the runs on set nights) in the bicultural ladder worlds Fairwater, Wealdmarch and the large one for future runs; none of the bicultural worlds has it, by omission in make_bicultural.py carried into make_bicultural3.py, not by decision** | | bench |
+| Q-259 | **A household whose other members are all dead never gets a new head (succession needs someone to name one, and a named heir is not promoted), so its survivor plays on the rest model: Wealdmarch arm 5 Hunter 19 days, arm 4 Archer 7 days (heir Ysolt). Should the heir, or the last grown member, take the headship when nobody names one?** | | bench |
 
 ## Offers and promises
 
