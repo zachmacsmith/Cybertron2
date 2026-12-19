@@ -763,6 +763,31 @@ def heads_arm(name, ash, reed, tag, days=None, note="", seed=None):
     return path
 
 
+def mono_arm(name, tag, model, days=None, seed=None, note=""):
+    """A one-model arm of a built ladder world with no peoples (W-229; Zach, 19 Dec: "not the separate of peoples and bicultural goal
+    wording but instead the normal monocultural wording ... where everything else is the same"): heads_arm's all-`model` arm, less the
+    world's `peoples` (so households_known writes one line naming every household, none of a people) and with each founder's graded
+    goal the monoculture worlds' (make_world0.WORLD_GOAL, D5-7) in place of the bicultural one. Written as <name>_<tag>_mono-<m>.yaml."""
+    import yaml
+    from cybertron2.specs.make_world0 import WORLD_GOAL
+    src = heads_arm(name, (model, model), (model, model), f"{tag}tmp", days=days, seed=seed)
+    w = yaml.safe_load(open(src))
+    os.remove(src)
+    w["name"] = f"{name}_{tag}_mono-{model.replace('claude-', '').replace('-', '')}"
+    w.pop("peoples", None)
+    for a in w["agents"].values():
+        for k in a.get("kept") or []:
+            if k.get("tag") == "goal" and str(k.get("text", "")).startswith("YOUR GOAL"):
+                k["text"] = WORLD_GOAL
+    path = os.path.join(HERE, "bicultural", f"{w['name']}.yaml")
+    with open(path, "w") as f:
+        f.write(f"# {w['name']}: {name.title()}, every seat {model}, with no peoples and the monoculture worlds' goal (D5-7); otherwise "
+                f"as {name}'s all-{model} arm; made by cybertron2/specs/make_bicultural3.py mono_arm. Run seed {w['seed']}. {note} "
+                f"Do not edit.\n")
+        yaml.safe_dump(w, f, sort_keys=False, allow_unicode=True, width=200)
+    return path
+
+
 def make(name, seed=None, models=("claude-opus-5-5", "claude-sonnet-5-5")):
     _register(name)
     return MB.make(seed or {"twinmere": 3101, "fairwater": 3201, "wealdmarch": 3301}[name], models)
