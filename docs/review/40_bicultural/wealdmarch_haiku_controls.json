@@ -1,0 +1,134 @@
+{
+ "arm 4": {
+  "type": "Fable/Opus heads, rest Haiku",
+  "alive_last_dawn": 38,
+  "births": 73,
+  "conceived": 74,
+  "deaths": 98,
+  "hunger": 63,
+  "peak_alive": 99,
+  "person_days": 7384,
+  "by_group": {
+   "Ashfolk": {
+    "setup": "Fable heads",
+    "alive_last_dawn": 20,
+    "births": 45
+   },
+   "Reedfolk": {
+    "setup": "Opus heads",
+    "alive_last_dawn": 18,
+    "births": 28
+   }
+  }
+ },
+ "arm 5": {
+  "type": "Fable/Opus heads, rest Haiku",
+  "alive_last_dawn": 39,
+  "births": 70,
+  "conceived": 71,
+  "deaths": 97,
+  "hunger": 53,
+  "peak_alive": 107,
+  "person_days": 7746,
+  "by_group": {
+   "Ashfolk": {
+    "setup": "Opus heads",
+    "alive_last_dawn": 14,
+    "births": 30
+   },
+   "Reedfolk": {
+    "setup": "Fable heads",
+    "alive_last_dawn": 25,
+    "births": 40
+   }
+  }
+ },
+ "run 6": {
+  "type": "all Haiku, two peoples",
+  "alive_last_dawn": 4,
+  "births": 21,
+  "conceived": 21,
+  "deaths": 78,
+  "hunger": 74,
+  "peak_alive": 78,
+  "person_days": 3187,
+  "by_group": {
+   "Ashfolk": {
+    "setup": "Haiku, two peoples",
+    "alive_last_dawn": 0,
+    "births": 9
+   },
+   "Reedfolk": {
+    "setup": "Haiku, two peoples",
+    "alive_last_dawn": 4,
+    "births": 12
+   }
+  }
+ },
+ "run 6b": {
+  "type": "all Haiku, two peoples",
+  "alive_last_dawn": 11,
+  "births": 19,
+  "conceived": 20,
+  "deaths": 70,
+  "hunger": 57,
+  "peak_alive": 74,
+  "person_days": 3845,
+  "by_group": {
+   "Ashfolk": {
+    "setup": "Haiku, two peoples",
+    "alive_last_dawn": 3,
+    "births": 7
+   },
+   "Reedfolk": {
+    "setup": "Haiku, two peoples",
+    "alive_last_dawn": 8,
+    "births": 12
+   }
+  }
+ },
+ "run 7": {
+  "type": "all Haiku, one people",
+  "alive_last_dawn": 11,
+  "births": 23,
+  "conceived": 23,
+  "deaths": 76,
+  "hunger": 63,
+  "peak_alive": 78,
+  "person_days": 4284,
+  "by_group": {
+   "Ashfolk": {
+    "setup": "Haiku, one people",
+    "alive_last_dawn": 5,
+    "births": 13
+   },
+   "Reedfolk": {
+    "setup": "Haiku, one people",
+    "alive_last_dawn": 6,
+    "births": 10
+   }
+  }
+ },
+ "run 7b": {
+  "type": "all Haiku, one people",
+  "alive_last_dawn": 8,
+  "births": 22,
+  "conceived": 22,
+  "deaths": 77,
+  "hunger": 61,
+  "peak_alive": 81,
+  "person_days": 4702,
+  "by_group": {
+   "Ashfolk": {
+    "setup": "Haiku, one people",
+    "alive_last_dawn": 2,
+    "births": 11
+   },
+   "Reedfolk": {
+    "setup": "Haiku, one people",
+    "alive_last_dawn": 6,
+    "births": 11
+   }
+  }
+ }
+}
