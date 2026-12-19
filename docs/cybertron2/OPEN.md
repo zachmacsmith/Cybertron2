@@ -266,7 +266,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | O-236 | **Write the Wealdmarch pair's talk-and-reasoning comparison (Fable heads against Opus heads) up as a shareable page** | ask Zach | 2026-12-17 | bench |
 | O-237 | **Test whether the Fable/Opus split in Wealdmarch is the models or run-to-run spread: a second seed of the swapped pair, and a same-model control pair (Fable heads on both sides) to measure how far identical arms drift apart by day 60** | ask Zach | 2026-12-22 | bench |
 | ~~O-238~~ | **(Closed 19 Dec: done 19 Dec in answer to Zach's question on the Fable crash: arm 5's food sat in Tiller and Carpenter; the big holders gave 141 (arm 4) and 6 (arm 5) rations to other households from day 40.)** **Wealdmarch Fable-headed decline: check arm 5 household by household and whether food moved between households (gifts, shares) before the craft households starved** | ask Zach | 2026-12-22 | bench |
-| O-239 | **Wealdmarch person-days lived and missed meals per 10 person-days: bar charts and a scatter, one people at a time (Zach asked 19 Dec; stopped when he redirected to the per-people line charts)** | ask Zach | 2026-12-22 | bench |
+| ~~O-239~~ | **(Closed 19 Dec: drawn as wealdmarch_ashfolk_meals.png and wealdmarch_reedfolk_meals.png.)** **Wealdmarch person-days lived and missed meals per 10 person-days: bar charts and a scatter, one people at a time (Zach asked 19 Dec; stopped when he redirected to the per-people line charts)** | ask Zach | 2026-12-22 | bench |
 
 ## Flagged for later (deferred)
 
