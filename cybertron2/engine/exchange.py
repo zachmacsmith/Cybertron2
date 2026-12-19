@@ -37,7 +37,11 @@ def _pa():
 
 
 def _sha(path) -> str:
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    h = hashlib.sha256()
+    with open(path, "rb") as f:                                                  # v0.2.3: in chunks, not the whole file
+        for chunk in iter(lambda: f.read(1 << 24), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _redactor(strings):
@@ -71,18 +75,24 @@ def export(run, out, redact=()) -> Path:
                 "redacted": bool([s for s in redact if s]), "journal": {}, "views": {}}
     for table in JN.TABLES:
         cols = [(c[1], c[2].split()[0].upper() if c[2] else "TEXT") for c in db.execute(f"PRAGMA table_info({table})").fetchall()]
-        rows = db.execute(f"SELECT {', '.join(c for c, _ in cols)} FROM {table} ORDER BY rowid").fetchall()
-        data = {}
-        for i, (c, t) in enumerate(cols):
-            vals = [r[i] for r in rows]
-            if (table, c) in COMPRESSED and redact:
-                vals = [zlib.compress(red(zlib.decompress(v).decode()).encode(), 6) if v is not None else None for v in vals]
-            elif t == "TEXT":
-                vals = [red(v) for v in vals]
-            data[c] = pa.array(vals, type=getattr(pa, SQL_TYPES.get(t, "string"))())
+        schema = pa.schema([(c, getattr(pa, SQL_TYPES.get(t, "string"))()) for c, t in cols])
+        cur = db.execute(f"SELECT {', '.join(c for c, _ in cols)} FROM {table} ORDER BY rowid")
         f = dst / "journal" / f"{table}.parquet"
-        pq.write_table(pa.table(data), f)
-        manifest["journal"][table] = {"rows": len(rows), "columns": [c for c, _ in cols], "types": [t for _, t in cols], "sha256": _sha(f)}
+        batch = 32 if any(tc[0] == table for tc in COMPRESSED) else 50000   # v0.2.3: streamed in batches, so a long run's
+        n = 0                                                                # checkpoints never sit in memory whole
+        with pq.ParquetWriter(f, schema) as w:
+            while rows := cur.fetchmany(batch):
+                data = {}
+                for i, (c, t) in enumerate(cols):
+                    vals = [r[i] for r in rows]
+                    if (table, c) in COMPRESSED and redact:
+                        vals = [zlib.compress(red(zlib.decompress(v).decode()).encode(), 6) if v is not None else None for v in vals]
+                    elif t == "TEXT":
+                        vals = [red(v) for v in vals]
+                    data[c] = pa.array(vals, type=schema.field(c).type)
+                w.write_table(pa.table(data, schema=schema))
+                n += len(rows)
+        manifest["journal"][table] = {"rows": n, "columns": [c for c, _ in cols], "types": [t for _, t in cols], "sha256": _sha(f)}
     db.close()
     for name, rows in view_tables(run).items():
         f = dst / "views" / f"{name}.parquet"
@@ -179,15 +189,20 @@ def scan(root, strings) -> list:
         if not f.is_file():
             continue
         if f.suffix == ".parquet":
-            t = pq.read_table(f).to_pydict()
-            for col, vals in t.items():
-                for v in vals:
-                    if isinstance(v, bytes):
-                        try:
-                            v = zlib.decompress(v).decode()
-                        except Exception:
-                            continue
-                    if isinstance(v, str) and any(s in v for s in strings):
+            pf = pq.ParquetFile(f)
+            for col in pf.schema_arrow.names:                                   # v0.2.3: one column, a batch at a time
+                found = False
+                for b in pf.iter_batches(batch_size=32, columns=[col]):
+                    for v in b.column(0).to_pylist():
+                        if isinstance(v, bytes):
+                            try:
+                                v = zlib.decompress(v).decode()
+                            except Exception:
+                                continue
+                        if isinstance(v, str) and any(s in v for s in strings):
+                            found = True
+                            break
+                    if found:
                         hits.append(f"{f}:{col}")
                         break
         else:

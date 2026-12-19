@@ -16,7 +16,17 @@ asked in Q-252; the default taken is Fallowmere's, 008566eb.
 | v0.1.3 | 5349a3c2 | 14 Dec 2026 | none |
 | v0.2.0 | 74df0361 | 14 Dec 2026 | Fairwater 3c (to day 16); the four paired runs' first start, stopped at days 1 to 3 for v0.2.1 |
 | v0.2.1 | 2a8e8779 | 15 Dec 2026 | the four paired runs on Fairwater and Wealdmarch (W-227); Wealdmarch 4 to day 31, Wealdmarch 5 to day 34 or later |
-| v0.2.2 | this branch, 18 Dec 2026 | 18 Dec 2026 | Wealdmarch 4 and 5 from where v0.2.1 stopped (W-227) |
+| v0.2.2 | 1c7681be | 18 Dec 2026 | Wealdmarch 4 and 5 from where v0.2.1 stopped (W-227) |
+| v0.2.3 | this branch, 19 Dec 2026 | 19 Dec 2026 | none (publishing only; Wealdmarch 4 and 5 keep running on v0.2.2) |
+
+## v0.2.3 (19 Dec 2026; W-227)
+
+- **Publishing streams a run's tables instead of holding them whole** (a fix, so a patch number): `export` read each journal
+  table into memory at once and kept about three copies of it while redacting; the privacy scan then read each Parquet file back
+  whole. Wealdmarch 5's checkpoints (552 rows, 2.6 GB compressed, at day 69) took the publish to 14 GB and it was killed for
+  memory on 19 Dec. Export now reads and writes in batches (32 rows for the compressed tables, 50,000 for the rest), the scan reads
+  one column a batch at a time, and the file hash reads in chunks. The tables are the same (checked on m1_sonnet45: every journal
+  table equal, every view's hash equal, the scan's hits equal). What a run does is unchanged.
 
 ## v0.2.2 (18 Dec 2026; W-227)
 
