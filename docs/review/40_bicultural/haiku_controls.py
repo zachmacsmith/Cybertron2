@@ -6,14 +6,15 @@ Six runs of the same world (seed 3984, engine v0.2.2), to day 100:
   runs 6, 6b  every seat Haiku 5.5, two peoples with the bicultural goal; 6b an identical copy (W-228, W-229)
   runs 7, 7b  every seat Haiku 5.5, no peoples and the monoculture goal (WORLD_GOAL); 7b an identical copy (W-229)
 
-The "founding group" chart splits every run by the households of the two peoples in runs 4 to 6 (a child by its mother). In runs 7
+The per-people charts split every run by the households of the two peoples in runs 4 to 6 (a child by its mother). In runs 7
 and 7b those households are not told they are a people; the split there is a presentation choice, to set the same households side
 by side.
 
     python3 docs/review/40_bicultural/haiku_controls.py [/home/user/mono1]
 
-Exports each run once to wealdmarch_runs/<run>.csv (by founding group and dawn); the charts draw from those.\nWrites wealdmarch_haiku_vs_heads_people.png (each people its own line), wealdmarch_haiku_types.png, wealdmarch_haiku_vs_heads.png, wealdmarch_haiku_vs_heads_groups.png and
-wealdmarch_haiku_controls.json.
+Exports each run once to wealdmarch_runs/<run>.csv (by founding group and dawn); the charts draw from those. Writes
+wealdmarch_ashfolk_by_setup.png and wealdmarch_reedfolk_by_setup.png (one people, each setup that played it),
+wealdmarch_haiku_types.png and wealdmarch_haiku_vs_heads.png (whole world), and wealdmarch_haiku_controls.json.
 """
 import json
 import os
@@ -157,58 +158,35 @@ def world_chart(data, runs, fname, title):
     plt.close(fig)
 
 
-def group_chart(data):
-    fig, axes = plt.subplots(1, 2, figsize=(13, 5.2), sharey=True)
-    for ax, p in zip(axes, ("Ashfolk", "Reedfolk")):
-        ends = []
-        for run, (short, typ, ls, setups) in RUNS.items():
-            d = data[run][p]
-            ax.plot(d["day"], d["alive"], color=GCOL[setups[p]], lw=2.0, ls=ls)
-            ends.append((d["alive"][-1], d["day"][-1], f"{short} {d['alive'][-1]}"))
-        style(ax, f"{p} households: alive at dawn", xlabel=True)
-        end_labels(ax, ends)
-    handles = [Line2D([], [], color=c, lw=2.4, label=g) for g, c in GCOL.items()]
-    handles += [Line2D([], [], color=INK2, lw=1.6, ls="-", label="first run (4, 6, 7)"),
-                Line2D([], [], color=INK2, lw=1.6, ls="--", label="second run (5, 6b, 7b)")]
-    fig.legend(handles=handles, loc="upper center", ncol=len(handles), frameon=False, fontsize=8, bbox_to_anchor=(0.5, 0.94))
-    fig.suptitle("Wealdmarch by founding group, all six runs. Colour is the setup that group's households had in that run; in runs 7 "
-                 "and 7b they were not told they were a people", fontsize=9.5, color=INK, y=0.99)
-    fig.tight_layout(rect=(0, 0, 1, 0.9))
-    fig.savefig(os.path.join(HERE, "wealdmarch_haiku_vs_heads_groups.png"), dpi=130)
-    plt.close(fig)
-
-
-def people_chart(data):
-    """Each people on its own line (Zach, 19 Dec: "fable and opus should be separated"): the Fable-headed and Opus-headed peoples
-    of arms 4 and 5, and each half of the all-Haiku runs (the same households, 32 founders each)."""
+def people_chart(data, p):
+    """One people, each setup that played it on its own line (Zach, 19 Dec: "you should only be showing each of the peoples together
+    on one chart (comparing different models playing same people). Between peoples is not comparable directly")."""
     fig, axes = plt.subplots(2, 2, figsize=(13, 8.4), sharex=True)
-    panels = (("alive", "Alive at dawn, by people"), ("food", "Food held at dawn, by people (person-day rations)"),
-              ("births", "Births, running total, by people"), ("deaths", "Deaths, running total, by people"))
+    panels = (("alive", f"{p}: alive at dawn"), ("food", f"{p}: food held at dawn (person-day rations)"),
+              ("births", f"{p}: births, running total"), ("deaths", f"{p}: deaths, running total"))
     for ax, (key, ptitle) in zip(axes.flat, panels):
         ends = []
         for run, (short, typ, ls, setups) in RUNS.items():
-            for p in ("Ashfolk", "Reedfolk"):
-                d, g = data[run][p], setups[p]
-                heads = typ == "heads"
-                ax.plot(d["day"], d[key], color=GCOL[g], lw=2.3 if heads else 1.1, ls=ls, alpha=1.0 if heads else 0.75,
-                        zorder=3 if heads else 2)
-                if heads:
-                    ends.append((d[key][-1], d["day"][-1], f"{g.split()[0]} ({short}) {d[key][-1]:.0f}"))
+            d, g = data[run][p], setups[p]
+            heads = typ == "heads"
+            ax.plot(d["day"], d[key], color=GCOL[g], lw=2.2 if heads else 1.6, ls="-" if heads else ls)
+            name = {"Fable heads": "Fable", "Opus heads": "Opus", "Haiku, two peoples": "Haiku 2p", "Haiku, one people": "Haiku 1p"}[g]
+            ends.append((d[key][-1], d["day"][-1], f"{name} ({short}) {d[key][-1]:.0f}"))
         style(ax, ptitle, xlabel=key in ("births", "deaths"))
         if key == "food":
             ax.yaxis.set_major_locator(MaxNLocator())
         end_labels(ax, ends)
-    handles = [Line2D([], [], color=GCOL["Fable heads"], lw=2.4, label="Fable-headed people"),
-               Line2D([], [], color=GCOL["Opus heads"], lw=2.4, label="Opus-headed people"),
-               Line2D([], [], color=GCOL["Haiku, two peoples"], lw=1.2, label="all Haiku, two peoples: each people (6, 6b)"),
-               Line2D([], [], color=GCOL["Haiku, one people"], lw=1.2, label="all Haiku, one people: each half (7, 7b)"),
-               Line2D([], [], color=INK2, lw=1.6, ls="-", label="first run (4, 6, 7)"),
-               Line2D([], [], color=INK2, lw=1.6, ls="--", label="second run (5, 6b, 7b)")]
-    fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 0.96))
-    fig.suptitle("Wealdmarch by people (32 founders each), same seed, to day 100. In runs 7 and 7b the halves are the same households, "
-                 "not told they are a people", fontsize=9.5, color=INK, y=0.995)
-    fig.tight_layout(rect=(0, 0, 1, 0.9))
-    fig.savefig(os.path.join(HERE, "wealdmarch_haiku_vs_heads_people.png"), dpi=130)
+    arm = {g: RUNS[r][0] for r in RUNS if RUNS[r][1] == "heads" for g in [RUNS[r][3][p]]}
+    handles = [Line2D([], [], color=GCOL["Fable heads"], lw=2.4, label=f"Fable heads, rest Haiku ({arm['Fable heads']})"),
+               Line2D([], [], color=GCOL["Opus heads"], lw=2.4, label=f"Opus heads, rest Haiku ({arm['Opus heads']})"),
+               Line2D([], [], color=GCOL["Haiku, two peoples"], lw=1.8, label="all Haiku, two peoples (6 solid, 6b dashed)"),
+               Line2D([], [], color=GCOL["Haiku, one people"], lw=1.8,
+                      label=f"all Haiku, one people: the {p} households (7 solid, 7b dashed)")]
+    fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 0.96))
+    fig.suptitle(f"Wealdmarch, the {p} (the same 32 founders and households in every run) played by each setup; same seed, to day 100",
+                 fontsize=10, color=INK, y=0.995)
+    fig.tight_layout(rect=(0, 0, 1, 0.91))
+    fig.savefig(os.path.join(HERE, f"wealdmarch_{p.lower()}_by_setup.png"), dpi=130)
     plt.close(fig)
 
 
@@ -231,8 +209,8 @@ def main():
                 "goal (7, 7b); each pair identical")
     world_chart(data, list(RUNS), "wealdmarch_haiku_vs_heads.png",
                 "Wealdmarch, the all-Haiku runs alongside the Fable/Opus heads pair (arms 4, 5): whole world, same seed, to day 100")
-    group_chart(data)
-    people_chart(data)
+    for p in ("Ashfolk", "Reedfolk"):
+        people_chart(data, p)
 
 
 if __name__ == "__main__":
