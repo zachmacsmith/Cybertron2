@@ -263,6 +263,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | O-234 | **Record the subscription's five-hour and weekly window readings in each day's record (days.jsonl), so a run's share of the weekly allowance is known and run plans can be priced in allowance, not only dollars** | ask Zach | 2026-12-14 | bench |
 | ~~O-235~~ | **(Closed 13 Dec: Done 14 Dec under W-224: household_survival.py (narrowdale_survival_by_run.png, narrowdale_survival_by_household.png); the Smiths read from food intake, offers and trades in every run; Q-254 asks Zach what to do about them.)** **Offer Zach a chart of survival by household across every Narrowdale run (runs 1 to 10), and a look at why the Smiths die out in every run**: Zach, 14 Dec: 'splitting survival by households is very illuminating'. The Smiths at Highcairn die out in all 7 runs read (days 29 to 41), whatever plays them; the Haywards (cattle) survive unless played by Haiku. Offered, not started. | | | bench |
 | O-236 | **Write the Wealdmarch pair's talk-and-reasoning comparison (Fable heads against Opus heads) up as a shareable page** | ask Zach | 2026-12-17 | bench |
+| O-237 | **Test whether the Fable/Opus split in Wealdmarch is the models or run-to-run spread: a second seed of the swapped pair, and a same-model control pair (Fable heads on both sides) to measure how far identical arms drift apart by day 60** | ask Zach | 2026-12-22 | bench |
 
 ## Flagged for later (deferred)
 
