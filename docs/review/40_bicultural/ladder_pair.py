@@ -83,7 +83,7 @@ def main():
         style(ax, xmax, "lower right")
     top = max(max(s[p]["alive"]) for s in data.values() for p in M.PEOPLES)
     axes[0].set_ylim(0, top * 1.08)
-    fig.suptitle(f"{NAME}: Fable heads against Opus heads, swapped (arms 4, 5; every other seat Haiku 5.5; engine v0.2.1)",
+    fig.suptitle(f"{NAME}: Fable heads against Opus heads, swapped (arms 4, 5; every other seat Haiku 5.5; engine v0.2.1, v0.2.2 from day 31)",
                  fontsize=9)
     fig.tight_layout()
     fig.savefig(os.path.join(HERE, f"{WORLD}_pair.png"), dpi=130)

@@ -193,7 +193,7 @@ def main():
     ax.tick_params(labelsize=7.5, colors="#555")
     ax.legend(fontsize=7, frameon=False)
     fig.suptitle(f"{WORLD.capitalize()}: tries for a child against outcomes, Fable heads against Opus heads (arms 4 and 5, "
-                 "every other seat Haiku 5.5; engine v0.2.1). A pair counts for the woman's people.", fontsize=9.5)
+                 "every other seat Haiku 5.5; engine v0.2.1, v0.2.2 from day 31). A pair counts for the woman's people.", fontsize=9.5)
     fig.tight_layout()
     fig.savefig(os.path.join(HERE, f"{WORLD}_pair_tries.png"), dpi=130)
 
