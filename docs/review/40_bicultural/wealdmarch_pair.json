@@ -1,37 +1,37 @@
 {
  "world": "wealdmarch",
- "common_last_dawn": 65,
+ "common_last_dawn": 99,
  "runs": {
   "arm 4": {
    "Ashfolk": {
     "setup": "Fable heads",
-    "pd0_65": 3108,
-    "alive": 48,
-    "food": 1375.4,
-    "last_day": 65
+    "pd0_99": 4165,
+    "alive": 20,
+    "food": 1135.7,
+    "last_day": 99
    },
    "Reedfolk": {
     "setup": "Opus heads",
-    "pd0_65": 2509,
-    "alive": 26,
-    "food": 1597.7,
-    "last_day": 65
+    "pd0_99": 3219,
+    "alive": 18,
+    "food": 1716.4,
+    "last_day": 99
    }
   },
   "arm 5": {
    "Ashfolk": {
     "setup": "Opus heads",
-    "pd0_65": 2761,
-    "alive": 32,
-    "food": 783.7,
-    "last_day": 68
+    "pd0_99": 3490,
+    "alive": 14,
+    "food": 532.1,
+    "last_day": 99
    },
    "Reedfolk": {
     "setup": "Fable heads",
-    "pd0_65": 3013,
-    "alive": 46,
-    "food": 1542.9,
-    "last_day": 68
+    "pd0_99": 4256,
+    "alive": 25,
+    "food": 567.3,
+    "last_day": 99
    }
   }
  }

@@ -1,15 +1,15 @@
 {
  "world": "wealdmarch",
- "through_night_of_day": 65,
+ "through_night_of_day": 99,
  "by_people": {
   "arm 4 Ashfolk (Fable heads)": {
-   "acts": 271.0,
+   "acts": 300.0,
    "acts_head": 92.0,
-   "mutual": 98.0,
-   "eligible": 59.0,
-   "expected": 43.21462025030262,
-   "conceived": 42.0,
-   "births": 40.0
+   "mutual": 103.0,
+   "eligible": 63.0,
+   "expected": 46.32741323065081,
+   "conceived": 46.0,
+   "births": 45.0
   },
   "arm 4 Reedfolk (Opus heads)": {
    "acts": 160.0,
@@ -30,24 +30,24 @@
    "births": 30.0
   },
   "arm 5 Reedfolk (Fable heads)": {
-   "acts": 270.0,
+   "acts": 278.0,
    "acts_head": 93.0,
-   "mutual": 102.0,
-   "eligible": 62.0,
-   "expected": 43.456317564150304,
+   "mutual": 104.0,
+   "eligible": 63.0,
+   "expected": 44.31150920261923,
    "conceived": 41.0,
-   "births": 37.0
+   "births": 40.0
   }
  },
  "by_model": {
   "Fable": {
-   "acts": 541.0,
+   "acts": 578.0,
    "acts_head": 185.0,
-   "mutual": 200.0,
-   "eligible": 121.0,
-   "expected": 86.67093781445293,
-   "conceived": 83.0,
-   "births": 77.0
+   "mutual": 207.0,
+   "eligible": 126.0,
+   "expected": 90.63892243327004,
+   "conceived": 87.0,
+   "births": 85.0
   },
   "Opus": {
    "acts": 327.0,

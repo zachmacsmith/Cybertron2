@@ -43,7 +43,10 @@ def deaths(run):
     db = sqlite3.connect(os.path.join(run, "run.db"))
     hh = {}
     for line in open(os.path.join(run, "turns.jsonl")):
-        t = json.loads(line)
+        try:
+            t = json.loads(line)
+        except ValueError:                                                     # a line cut off by a full disk (Wealdmarch 5, 19 Dec)
+            continue
         hh[t["agent"]] = t["household"]
     people_of = {h: p for p, hs in M.PEOPLES.items() for h in hs}
     out = {p: {} for p in M.PEOPLES}
@@ -117,7 +120,10 @@ def life_series(run):
     people_of = {h: p for p, hs in M.PEOPLES.items() for h in hs}
     hh = {}
     for line in open(os.path.join(run, "turns.jsonl")):
-        t = json.loads(line)
+        try:
+            t = json.loads(line)
+        except ValueError:                                                     # a line cut off by a full disk (Wealdmarch 5, 19 Dec)
+            continue
         hh[t["agent"]] = t["household"]
     days = [json.loads(x) for x in open(os.path.join(run, "days.jsonl"))]
     last = days[-1]["day"]
