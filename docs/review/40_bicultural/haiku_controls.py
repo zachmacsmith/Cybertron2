@@ -14,7 +14,8 @@ by side.
 
 Exports each run once to wealdmarch_runs/<run>.csv (by founding group and dawn); the charts draw from those. Writes
 wealdmarch_ashfolk_by_setup.png and wealdmarch_reedfolk_by_setup.png (one people, each setup that played it),
-wealdmarch_haiku_types.png and wealdmarch_haiku_vs_heads.png (whole world), and wealdmarch_haiku_controls.json.
+wealdmarch_ashfolk_meals.png and wealdmarch_reedfolk_meals.png (person-days and missed meals),
+wealdmarch_haiku_types.png and wealdmarch_haiku_vs_heads.png (whole world), wealdmarch_haiku_controls.json and wealdmarch_meals.json.
 """
 import json
 import os
@@ -190,6 +191,133 @@ def people_chart(data, p):
     plt.close(fig)
 
 
+def meals(run):
+    """Missed meals and short meals each night by people, from days.jsonl (fast; cached as wealdmarch_runs/<run>.meals.csv). A person
+    is of their mother's people when born in the run, else of the founding household their turns name. "missed": ate less than a
+    ration (the night's hunger; three in a row risk death); "short": a ration but not the day's work share."""
+    import csv
+    out = os.path.join(CSV_DIR, run + ".meals.csv")
+    path = os.path.join(ROOT, run)
+    if not (os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(os.path.join(path, "days.jsonl"))):
+        peoples = json.load(open(os.path.join(ROOT, "wealdmarch_6_ash-haiku55_reed-haiku55", "run.json")))["spec"]["peoples"]
+        people_of = {h: q for q, hs in peoples.items() for h in hs}
+        hh = {}
+        for line in open(os.path.join(path, "turns.jsonl")):
+            try:
+                t = json.loads(line)
+            except ValueError:                                                 # a line cut off by a full disk
+                continue
+            hh.setdefault(t["agent"], t["household"])
+        days = [json.loads(x) for x in open(os.path.join(path, "days.jsonl"))]
+        mother = {b["child"]: b["mother"] for d in days for b in (d.get("life") or {}).get("births") or []}
+
+        def people(n, seen=()):
+            if n in mother and mother[n] not in seen:
+                return people(mother[n], seen + (n,))
+            return people_of.get(hh.get(n))
+        with open(out + ".tmp", "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(("day", "group", "missed", "short"))
+            for d in days:
+                c = {q: [0, 0] for q in ("Ashfolk", "Reedfolk")}
+                for i, k in enumerate(("missed", "short")):
+                    for n in d.get(k) or []:
+                        if people(n) in c:
+                            c[people(n)][i] += 1
+                for q in c:
+                    w.writerow((d["day"], q, *c[q]))
+        os.replace(out + ".tmp", out)
+    res = {q: {"day": [], "missed": [], "short": []} for q in ("Ashfolk", "Reedfolk")}
+    for r in csv.DictReader(open(out)):
+        for k in res[r["group"]]:
+            res[r["group"]][k].append(int(r[k]))
+    return res
+
+
+LABEL = {"Fable heads": "Fable heads", "Opus heads": "Opus heads", "Haiku, two peoples": "Haiku, two peoples",
+         "Haiku, one people": "Haiku, one people"}
+
+
+def meals_chart(data, p):
+    """Person-days lived and missed meals per 10 person-days, one people (Zach, 19 Dec: "bar charts or scatter plots ... of person
+    days lived and missed meals per 10 person days"), each setup that played it."""
+    rows = []
+    for run, (short, typ, ls, setups) in RUNS.items():
+        d, m = data[run][p], meals(run)[p]
+        alive = dict(zip(d["day"], d["alive"]))
+        missed = dict(zip(m["day"], m["missed"]))
+        days = sorted(set(alive) & set(missed))
+        pd = sum(alive[x] for x in days)
+        ms = sum(missed[x] for x in days)
+        win = []
+        for lo in range(0, 100, 10):
+            w_pd = sum(alive[x] for x in days if lo <= x < lo + 10)
+            w_ms = sum(missed[x] for x in days if lo <= x < lo + 10)
+            win.append((lo + 5, 10 * w_ms / w_pd if w_pd else None))
+        rows.append({"run": short, "setup": setups[p], "ls": ls, "pd": pd, "missed": ms, "rate": 10 * ms / pd, "win": win})
+    fig = plt.figure(figsize=(13, 8.6))
+    gs = fig.add_gridspec(2, 2, height_ratios=(1, 1.1))
+    names = [f"{r['setup']} ({r['run']})" for r in rows]
+    for col, (key, title, fmt) in enumerate((("pd", "Person-days lived, days 0 to 99", "{:.0f}"),
+                                             ("rate", "Missed meals per 10 person-days, days 0 to 99", "{:.2f}"))):
+        ax = fig.add_subplot(gs[0, col])
+        y = list(range(len(rows)))[::-1]
+        ax.barh(y, [r[key] for r in rows], height=0.62, color=[GCOL[r["setup"]] for r in rows], edgecolor="white", linewidth=2)
+        for yy, r in zip(y, rows):
+            ax.annotate(fmt.format(r[key]) + (f"  ({r['missed']} missed)" if key == "rate" else ""), (r[key], yy), xytext=(4, 0),
+                        textcoords="offset points", va="center", fontsize=8, color=INK)
+        ax.set_yticks(y)
+        ax.set_yticklabels(names if col == 0 else [""] * len(rows), fontsize=8, color=INK)
+        ax.set_title(title, fontsize=10, color=INK, loc="left")
+        ax.set_xlim(0, max(r[key] for r in rows) * 1.3)
+        ax.grid(axis="x", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        ax.tick_params(labelsize=7.5, colors=INK2)
+    ax = fig.add_subplot(gs[1, 0])
+    for r in rows:
+        ax.scatter(r["rate"], r["pd"], s=70, color=GCOL[r["setup"]], edgecolor="white", linewidth=2, zorder=3,
+                   marker="s" if r["run"].endswith("b") else "o")
+        left = r["run"] == "run 7b"                                     # 6b and 7b sit close: 7b labelled on the left
+        ax.annotate(r["run"], (r["rate"], r["pd"]), xytext=(-7, 0) if left else (7, 0), textcoords="offset points",
+                    fontsize=8, color=INK, va="center", ha="right" if left else "left")
+    ax.set_title("Person-days lived against missed meals per 10 person-days", fontsize=10, color=INK, loc="left")
+    ax.set_xlabel("missed meals per 10 person-days", fontsize=8, color=INK2)
+    ax.set_ylabel("person-days lived", fontsize=8, color=INK2)
+    ax.set_xlim(0, max(r["rate"] for r in rows) * 1.2)
+    ax.set_ylim(0, max(r["pd"] for r in rows) * 1.12)
+    ax.grid(color=GRID, lw=0.8)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.tick_params(labelsize=7.5, colors=INK2)
+    ax = fig.add_subplot(gs[1, 1])
+    for r in rows:
+        heads = r["setup"] in ("Fable heads", "Opus heads")
+        xs = [x for x, v in r["win"] if v is not None]
+        vs = [v for x, v in r["win"] if v is not None]
+        ax.plot(xs, vs, color=GCOL[r["setup"]], lw=2.2 if heads else 1.6, ls="-" if heads else r["ls"],
+                marker="s" if r["run"].endswith("b") else "o", ms=3.5)
+    ax.set_title("Missed meals per 10 person-days, each 10 days", fontsize=10, color=INK, loc="left")
+    ax.set_xlabel("day (middle of each 10-day window)", fontsize=8, color=INK2)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(bottom=0)
+    ax.grid(axis="y", color=GRID, lw=0.8)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.tick_params(labelsize=7.5, colors=INK2)
+    handles = [Line2D([], [], color=c, lw=6, label=g) for g, c in GCOL.items()]
+    handles += [Line2D([], [], color=INK2, lw=1.6, ls="-", marker="o", label="first run (6, 7); circle"),
+                Line2D([], [], color=INK2, lw=1.6, ls="--", marker="s", label="second run (6b, 7b); square")]
+    fig.legend(handles=handles, loc="upper center", ncol=6, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 0.955))
+    fig.suptitle(f"Wealdmarch, the {p} played by each setup: person-days lived and missed meals (a missed meal: less than a ration "
+                 "eaten that night)", fontsize=10, color=INK, y=0.99)
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    fig.savefig(os.path.join(HERE, f"wealdmarch_{p.lower()}_meals.png"), dpi=130)
+    plt.close(fig)
+    return rows
+
+
 def main():
     data = load()
     rows = {}
@@ -209,8 +337,14 @@ def main():
                 "goal (7, 7b); each pair identical")
     world_chart(data, list(RUNS), "wealdmarch_haiku_vs_heads.png",
                 "Wealdmarch, the all-Haiku runs alongside the Fable/Opus heads pair (arms 4, 5): whole world, same seed, to day 100")
+    meal_rows = {}
     for p in ("Ashfolk", "Reedfolk"):
         people_chart(data, p)
+        meal_rows[p] = meals_chart(data, p)
+        for r in meal_rows[p]:
+            print(p, r["setup"], r["run"], "person-days", r["pd"], "missed", r["missed"], "per 10", round(r["rate"], 2))
+    json.dump({p: [{k: v for k, v in r.items() if k != "ls"} for r in rs] for p, rs in meal_rows.items()},
+              open(os.path.join(HERE, "wealdmarch_meals.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":
