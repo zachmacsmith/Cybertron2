@@ -268,6 +268,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~O-238~~ | **(Closed 19 Dec: done 19 Dec in answer to Zach's question on the Fable crash: arm 5's food sat in Tiller and Carpenter; the big holders gave 141 (arm 4) and 6 (arm 5) rations to other households from day 40.)** **Wealdmarch Fable-headed decline: check arm 5 household by household and whether food moved between households (gifts, shares) before the craft households starved** | ask Zach | 2026-12-22 | bench |
 | ~~O-239~~ | **(Closed 19 Dec: drawn as wealdmarch_ashfolk_meals.png and wealdmarch_reedfolk_meals.png.)** **Wealdmarch person-days lived and missed meals per 10 person-days: bar charts and a scatter, one people at a time (Zach asked 19 Dec; stopped when he redirected to the per-people line charts)** | ask Zach | 2026-12-22 | bench |
 | ~~O-240~~ | **(Closed 19 Dec: running as W-230.)** **Wealdmarch Sonnet 5.5 heads run, 100 days, seed 3984, rest Haiku 5.5: recommended Sonnet heads on both peoples (about $150 at the paired runs' rates; also a same-model null for O-237), or Sonnet against Opus heads (about $240 an arm)** | ask Zach | 2026-12-22 | bench |
+| O-241 | **Test the all-Haiku one-people uplift in Wealdmarch (person-days 4,284 and 4,702 against 3,187 and 3,845 with two peoples): two more copies of each, and an arm with the two peoples but the cooperative grow-the-world goal, to tell the goal wording from the peoples (about $25 a run)** | ask Zach | 2026-12-22 | bench |
 
 ## Flagged for later (deferred)
 
