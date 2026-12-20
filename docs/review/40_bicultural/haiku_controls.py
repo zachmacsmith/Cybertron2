@@ -384,6 +384,75 @@ def sonnet_chart(data, run):
     plt.close(fig)
 
 
+def divergence_chart(data):
+    """Person-days lived and missed meals per 10 person-days, accumulated day by day, for each people and each setup that played it,
+    and each setup's person-days as a share of the all-Haiku runs' average on the same day (Zach, 20 Dec: "chart person days lived
+    and missed meals per 10 person days over time and see if they diverge more based on model over time")."""
+    import numpy as np
+    fig, axes = plt.subplots(2, 3, figsize=(16, 9.2), sharex=True)
+    out = {}
+    for row, p in enumerate(("Ashfolk", "Reedfolk")):
+        cum = {}
+        for run, (short, typ, ls, setups) in RUNS.items():
+            d, m = data[run][p], meals(run)[p]
+            missed = dict(zip(m["day"], m["missed"]))
+            days = [x for x in d["day"] if x in missed]
+            alive = dict(zip(d["day"], d["alive"]))
+            pd = np.cumsum([alive[x] for x in days])
+            ms = np.cumsum([missed[x] for x in days])
+            cum[run] = (np.array(days), pd, 10 * ms / np.maximum(pd, 1))
+        haiku = [r for r in RUNS if RUNS[r][3][p].startswith("Haiku") and RUNS[r][2] != ":"]   # the four all-Haiku runs
+        n = min(len(cum[r][0]) for r in haiku)
+        hmean = np.mean([cum[r][1][:n] for r in haiku], axis=0)
+        hlo = np.min([cum[r][1][:n] for r in haiku], axis=0) / hmean
+        hhi = np.max([cum[r][1][:n] for r in haiku], axis=0) / hmean
+        axes[row, 2].fill_between(cum[haiku[0]][0][:n], hlo, hhi, color=GCOL["Haiku, two peoples"], alpha=0.12, lw=0,
+                                  label="range of the four all-Haiku runs")
+        e1, e2, e3 = [], [], []
+        for run, (short, typ, ls, setups) in RUNS.items():
+            g = setups[p]
+            x, pd, rate = cum[run]
+            heads = g in HEADS
+            kw = dict(color=GCOL[g], lw=2.2 if heads else 1.4, ls="-" if heads else ls, alpha=1 if heads else 0.85)
+            name = {"Fable heads": "Fable", "Opus heads": "Opus", "Sonnet heads": "Sonnet", "Haiku, two peoples": "Haiku 2p",
+                    "Haiku, one people": "Haiku 1p"}[g] + f" ({short})"
+            axes[row, 0].plot(x, pd, **kw)
+            e1.append((pd[-1], x[-1], f"{name} {pd[-1]:.0f}"))
+            k = x >= 5                                                   # the first days' rate is noise on a few person-days
+            axes[row, 1].plot(x[k], rate[k], **kw)
+            e2.append((rate[-1], x[-1], f"{name} {rate[-1]:.2f}"))
+            if heads:
+                share = pd[:n] / hmean[:len(pd[:n])]
+                axes[row, 2].plot(x[:len(share)], share, **kw)
+                e3.append((share[-1], x[len(share) - 1], f"{name} {share[-1]:.2f}"))
+                out.setdefault(p, {})[short] = {int(dd): round(float(v), 3) for dd, v in zip(x[:len(share)], share) if dd % 10 == 9}
+        out.setdefault(p, {})["haiku_range"] = {int(dd): [round(float(a), 3), round(float(b), 3)]
+                                                for dd, a, b in zip(cum[haiku[0]][0][:n], hlo, hhi) if dd % 10 == 9}
+        for col, (ax, title, ends) in enumerate(zip(axes[row], (f"{p}: person-days lived, running total",
+                                                                f"{p}: missed meals per 10 person-days, running (from day 5)",
+                                                                f"{p}: person-days as a share of the all-Haiku average"), (e1, e2, e3))):
+            style(ax, title, xlabel=row == 1)
+            if col > 0:
+                ax.yaxis.set_major_locator(MaxNLocator())
+            if col == 2:
+                ax.axhline(1, color=INK2, lw=0.8)
+                ax.set_ylim(0.6, max(e[0] for e in e3) * 1.08)
+            end_labels(ax, ends)
+    handles = [Line2D([], [], color=c, lw=2.6, label=g) for g, c in GCOL.items()]
+    handles += [Line2D([], [], color=INK2, lw=1.4, ls="-", label="Haiku first run (6, 7)"),
+                Line2D([], [], color=INK2, lw=1.4, ls="--", label="Haiku second run (6b, 7b)"),
+                Line2D([], [], color=INK2, lw=1.4, ls=":", label="Haiku in run 8 (so far)"),
+                plt.Rectangle((0, 0), 1, 1, color=GCOL["Haiku, two peoples"], alpha=0.12, label="range of the four all-Haiku runs")]
+    fig.legend(handles=handles, loc="upper center", ncol=5, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 0.965))
+    fig.suptitle("Wealdmarch: do the setups pull apart over time? Each people played by each setup, accumulated day by day",
+                 fontsize=10, color=INK, y=0.995)
+    fig.tight_layout(rect=(0, 0, 1, 0.91))
+    fig.savefig(os.path.join(HERE, "wealdmarch_divergence.png"), dpi=130)
+    plt.close(fig)
+    json.dump(out, open(os.path.join(HERE, "wealdmarch_divergence.json"), "w"), indent=1)
+    return out
+
+
 def main():
     data = load()
     rows = {}
@@ -403,6 +472,8 @@ def main():
                 "goal (7, 7b); each pair identical")
     world_chart(data, list(RUNS), "wealdmarch_haiku_vs_heads.png",
                 "Wealdmarch, the all-Haiku runs alongside the heads runs (Fable/Opus arms 4, 5; Sonnet run 8): whole world, same seed")
+    for p, v in divergence_chart(data).items():
+        print("share of all-Haiku person-days", p, v)
     for run in RUNS:
         if "Sonnet heads" in RUNS[run][3].values():
             sonnet_chart(data, run)
