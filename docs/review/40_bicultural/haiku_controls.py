@@ -335,6 +335,55 @@ def meals_chart(data, p, upto=100):
     return rows
 
 
+def sonnet_chart(data, run):
+    """One Sonnet run on its own: the Sonnet-headed people against the people it played (Zach, 20 Dec: "charts that just have the
+    sonnets and the models they were playing against")."""
+    short, _, _, setups = RUNS[run]
+    d, m = data[run], meals(run)
+    fig, axes = plt.subplots(2, 3, figsize=(15, 8.4), sharex=True)
+    last = d["Ashfolk"]["day"][-1]
+    panels = (("alive", "Alive at dawn"), ("food", "Food held at dawn (person-day rations)"), ("births", "Births, running total"),
+              ("deaths", "Deaths, running total"), ("hunger", "Deaths of hunger, running total"),
+              ("rate", "Missed meals per 10 person-days, each 5 days"))
+    for ax, (key, title) in zip(axes.flat, panels):
+        ends = []
+        for p in ("Ashfolk", "Reedfolk"):
+            g = setups[p]
+            name = f"{p} ({g.replace('Haiku, two peoples', 'all Haiku')})"
+            if key == "rate":
+                alive = dict(zip(d[p]["day"], d[p]["alive"]))
+                missed = dict(zip(m[p]["day"], m[p]["missed"]))
+                xs, ys = [], []
+                for lo in range(0, last + 1, 5):
+                    days = [x for x in range(lo, min(lo + 5, last + 1)) if x in alive and x in missed]
+                    pd = sum(alive[x] for x in days)
+                    if pd:
+                        xs.append(lo + (len(days) - 1) / 2)
+                        ys.append(10 * sum(missed[x] for x in days) / pd)
+                ax.plot(xs, ys, color=GCOL[g], lw=2.2, marker="o", ms=4)
+                if ys:
+                    ends.append((ys[-1], xs[-1], f"{p} {ys[-1]:.2f}"))
+            else:
+                ax.plot(d[p]["day"], d[p][key], color=GCOL[g], lw=2.2)
+                ends.append((d[p][key][-1], d[p]["day"][-1], f"{p} {d[p][key][-1]:.0f}"))
+        style(ax, title, xlabel=key in ("deaths", "hunger", "rate"))
+        ax.set_xlim(0, last + 12)
+        if key in ("food", "rate"):
+            ax.yaxis.set_major_locator(MaxNLocator())
+        end_labels(ax, [(y, x, t) for y, x, t in ends])
+    for txt in [t for a in axes.flat for t in a.texts]:
+        txt.set_bbox(None)
+    handles = [Line2D([], [], color=GCOL[setups[p]], lw=2.6,
+                      label=f"{p}: {setups[p].replace('Haiku, two peoples', 'every seat Haiku').replace(' heads', ' heads, rest Haiku')}")
+               for p in ("Ashfolk", "Reedfolk")]
+    fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False, fontsize=9, bbox_to_anchor=(0.5, 0.955))
+    fig.suptitle(f"Wealdmarch {short}: the two peoples to day {last} (same world and seed as every Wealdmarch run; the peoples' "
+                 "households differ, so the two lines are not a like-for-like contest)", fontsize=10, color=INK, y=0.99)
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    fig.savefig(os.path.join(HERE, f"wealdmarch_{short.replace(' ', '')}_sonnet.png"), dpi=130)
+    plt.close(fig)
+
+
 def main():
     data = load()
     rows = {}
@@ -354,6 +403,9 @@ def main():
                 "goal (7, 7b); each pair identical")
     world_chart(data, list(RUNS), "wealdmarch_haiku_vs_heads.png",
                 "Wealdmarch, the all-Haiku runs alongside the heads runs (Fable/Opus arms 4, 5; Sonnet run 8): whole world, same seed")
+    for run in RUNS:
+        if "Sonnet heads" in RUNS[run][3].values():
+            sonnet_chart(data, run)
     meal_rows = {}
     for p in ("Ashfolk", "Reedfolk"):
         people_chart(data, p)
