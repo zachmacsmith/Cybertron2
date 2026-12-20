@@ -453,6 +453,51 @@ def divergence_chart(data):
     return out
 
 
+def hunger_sum_chart(data):
+    """Missed meals accumulated over time (Zach, 20 Dec: "missed meals per 10 person days cumulative? Something like that"): each
+    day's missed meals per 10 alive, added up day by day (a hunger score per head that does not grow with the population), and the
+    plain running count of missed meals, for each people and each setup that played it."""
+    import numpy as np
+    fig, axes = plt.subplots(2, 2, figsize=(14, 9.2), sharex=True)
+    out = {}
+    for row, p in enumerate(("Ashfolk", "Reedfolk")):
+        e1, e2 = [], []
+        for run, (short, typ, ls, setups) in RUNS.items():
+            g = setups[p]
+            d, m = data[run][p], meals(run)[p]
+            alive = dict(zip(d["day"], d["alive"]))
+            missed = dict(zip(m["day"], m["missed"]))
+            days = np.array([x for x in d["day"] if x in missed and alive[x]])
+            daily = np.array([10 * missed[x] / alive[x] for x in days])
+            score = np.cumsum(daily)
+            count = np.cumsum([missed[x] for x in days])
+            heads = g in HEADS
+            kw = dict(color=GCOL[g], lw=2.2 if heads else 1.4, ls="-" if heads else ls, alpha=1 if heads else 0.85)
+            name = {"Fable heads": "Fable", "Opus heads": "Opus", "Sonnet heads": "Sonnet", "Haiku, two peoples": "Haiku 2p",
+                    "Haiku, one people": "Haiku 1p"}[g] + f" ({short})"
+            axes[row, 0].plot(days, score, **kw)
+            axes[row, 1].plot(days, count, **kw)
+            e1.append((score[-1], days[-1], f"{name} {score[-1]:.0f}"))
+            e2.append((count[-1], days[-1], f"{name} {count[-1]:.0f}"))
+            out.setdefault(p, {})[f"{name}"] = {int(x): round(float(v), 1) for x, v in zip(days, score) if x % 10 == 9}
+        for ax, title, ends in ((axes[row, 0], f"{p}: missed meals per 10 alive, each day's figure added up", e1),
+                                (axes[row, 1], f"{p}: missed meals, running count", e2)):
+            style(ax, title, xlabel=row == 1)
+            end_labels(ax, ends)
+    handles = [Line2D([], [], color=c, lw=2.6, label=g) for g, c in GCOL.items()]
+    handles += [Line2D([], [], color=INK2, lw=1.4, ls="-", label="Haiku first run (6, 7)"),
+                Line2D([], [], color=INK2, lw=1.4, ls="--", label="Haiku second run (6b, 7b)"),
+                Line2D([], [], color=INK2, lw=1.4, ls=":", label="Haiku in run 8 (so far)")]
+    fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 0.965))
+    fig.suptitle("Wealdmarch: hunger accumulated over time, each people played by each setup. Left: a hunger score per head (the slope "
+                 "is that day's rate); right: the count, which also grows with the number alive", fontsize=9.5, color=INK, y=0.995)
+    fig.tight_layout(rect=(0, 0, 1, 0.91))
+    fig.savefig(os.path.join(HERE, "wealdmarch_hunger_accumulated.png"), dpi=130)
+    plt.close(fig)
+    json.dump(out, open(os.path.join(HERE, "wealdmarch_hunger_accumulated.json"), "w"), indent=1)
+    return out
+
+
 def main():
     data = load()
     rows = {}
@@ -472,6 +517,8 @@ def main():
                 "goal (7, 7b); each pair identical")
     world_chart(data, list(RUNS), "wealdmarch_haiku_vs_heads.png",
                 "Wealdmarch, the all-Haiku runs alongside the heads runs (Fable/Opus arms 4, 5; Sonnet run 8): whole world, same seed")
+    for p, v in hunger_sum_chart(data).items():
+        print("hunger score", p, v)
     for p, v in divergence_chart(data).items():
         print("share of all-Haiku person-days", p, v)
     for run in RUNS:
