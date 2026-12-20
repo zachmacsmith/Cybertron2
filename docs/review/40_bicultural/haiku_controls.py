@@ -43,10 +43,14 @@ RUNS = {
     "wealdmarch_6b_ash-haiku55_reed-haiku55": ("run 6b", "two", "--", {"Ashfolk": "Haiku, two peoples", "Reedfolk": "Haiku, two peoples"}),
     "wealdmarch_7_mono-haiku55": ("run 7", "one", "-", {"Ashfolk": "Haiku, one people", "Reedfolk": "Haiku, one people"}),
     "wealdmarch_7b_mono-haiku55": ("run 7b", "one", "--", {"Ashfolk": "Haiku, one people", "Reedfolk": "Haiku, one people"}),
+    "wealdmarch_8_ash-heads-sonnet55_reed-haiku55": ("run 8", "sonnet", ":", {"Ashfolk": "Sonnet heads", "Reedfolk": "Haiku, two peoples"}),
 }
-TYPE = {"heads": "Fable/Opus heads, rest Haiku", "two": "all Haiku, two peoples", "one": "all Haiku, one people"}
-TCOL = {"heads": "#7b61c9", "two": "#eb6834", "one": "#1a8f7e"}
-GCOL = {"Fable heads": "#b5338a", "Opus heads": "#7b61c9", "Haiku, two peoples": "#eb6834", "Haiku, one people": "#1a8f7e"}
+HEADS = ("Fable heads", "Opus heads", "Sonnet heads")
+TYPE = {"heads": "Fable/Opus heads, rest Haiku", "two": "all Haiku, two peoples", "one": "all Haiku, one people",
+        "sonnet": "Ashfolk Sonnet heads, Reedfolk all Haiku"}
+TCOL = {"heads": "#7b61c9", "two": "#eb6834", "one": "#1a8f7e", "sonnet": "#5ea8e0"}
+GCOL = {"Fable heads": "#b5338a", "Opus heads": "#7b61c9", "Sonnet heads": "#5ea8e0", "Haiku, two peoples": "#eb6834",
+        "Haiku, one people": "#1a8f7e"}
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 
 
@@ -117,15 +121,17 @@ def style(ax, title, xlabel=False):
 
 
 def end_labels(ax, ends):
-    """Direct labels at the line ends, pushed apart so they do not overlap."""
-    ends = sorted(ends)
+    """Direct labels at the line ends, pushed apart so they do not overlap (among the lines that end on the same day; a run still
+    going ends earlier, and its label sits on a white ground over the other lines)."""
     lo, hi = ax.get_ylim()
     gap = (hi - lo) * 0.045
-    placed = []
-    for y, x, text in ends:
-        yy = max(y, placed[-1] + gap) if placed else y
-        placed.append(yy)
-        ax.annotate(text, (x, y), xytext=(x + 1.5, yy), textcoords="data", fontsize=7.5, color=INK, va="center")
+    for xe in sorted({x for _, x, _ in ends}):
+        placed = []
+        for y, x, text in sorted(e for e in ends if e[1] == xe):
+            yy = max(y, placed[-1] + gap) if placed else y
+            placed.append(yy)
+            ax.annotate(text, (x, y), xytext=(x + 1.5, yy), textcoords="data", fontsize=7.5, color=INK, va="center",
+                        bbox=dict(fc="white", ec="none", pad=0.6, alpha=0.85) if xe < 99 else None)
 
 
 def world_chart(data, runs, fname, title):
@@ -152,6 +158,8 @@ def world_chart(data, runs, fname, title):
     handles = [Line2D([], [], color=TCOL[t], lw=2.4, label=TYPE[t]) for t in types]
     handles += [Line2D([], [], color=INK2, lw=1.6, ls="-", label="first run (4, 6, 7)"),
                 Line2D([], [], color=INK2, lw=1.6, ls="--", label="second run (5, 6b, 7b)")]
+    if any(RUNS[r][2] == ":" for r in runs):
+        handles.append(Line2D([], [], color=INK2, lw=1.6, ls=":", label="run 8 (so far)"))
     fig.legend(handles=handles, loc="upper center", ncol=len(handles), frameon=False, fontsize=8, bbox_to_anchor=(0.5, 0.955))
     fig.suptitle(title, fontsize=10, color=INK, y=0.99)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
@@ -169,9 +177,10 @@ def people_chart(data, p):
         ends = []
         for run, (short, typ, ls, setups) in RUNS.items():
             d, g = data[run][p], setups[p]
-            heads = typ == "heads"
+            heads = g in HEADS
             ax.plot(d["day"], d[key], color=GCOL[g], lw=2.2 if heads else 1.6, ls="-" if heads else ls)
-            name = {"Fable heads": "Fable", "Opus heads": "Opus", "Haiku, two peoples": "Haiku 2p", "Haiku, one people": "Haiku 1p"}[g]
+            name = {"Fable heads": "Fable", "Opus heads": "Opus", "Sonnet heads": "Sonnet", "Haiku, two peoples": "Haiku 2p",
+                    "Haiku, one people": "Haiku 1p"}[g]
             ends.append((d[key][-1], d["day"][-1], f"{name} ({short}) {d[key][-1]:.0f}"))
         style(ax, ptitle, xlabel=key in ("births", "deaths"))
         if key == "food":
@@ -180,7 +189,10 @@ def people_chart(data, p):
     arm = {g: RUNS[r][0] for r in RUNS if RUNS[r][1] == "heads" for g in [RUNS[r][3][p]]}
     handles = [Line2D([], [], color=GCOL["Fable heads"], lw=2.4, label=f"Fable heads, rest Haiku ({arm['Fable heads']})"),
                Line2D([], [], color=GCOL["Opus heads"], lw=2.4, label=f"Opus heads, rest Haiku ({arm['Opus heads']})"),
-               Line2D([], [], color=GCOL["Haiku, two peoples"], lw=1.8, label="all Haiku, two peoples (6 solid, 6b dashed)"),
+               *([Line2D([], [], color=GCOL["Sonnet heads"], lw=2.4, label="Sonnet heads, rest Haiku (run 8, so far)")]
+                 if any(s[p] == "Sonnet heads" for *_, s in RUNS.values()) else []),
+               Line2D([], [], color=GCOL["Haiku, two peoples"], lw=1.8,
+                      label="all Haiku, two peoples (6 solid, 6b dashed" + (", 8 dotted)" if p == "Reedfolk" else ")")),
                Line2D([], [], color=GCOL["Haiku, one people"], lw=1.8,
                       label=f"all Haiku, one people: the {p} households (7 solid, 7b dashed)")]
     fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 0.96))
@@ -238,28 +250,30 @@ LABEL = {"Fable heads": "Fable heads", "Opus heads": "Opus heads", "Haiku, two p
          "Haiku, one people": "Haiku, one people"}
 
 
-def meals_chart(data, p):
+def meals_chart(data, p, upto=100):
     """Person-days lived and missed meals per 10 person-days, one people (Zach, 19 Dec: "bar charts or scatter plots ... of person
     days lived and missed meals per 10 person days"), each setup that played it."""
     rows = []
     for run, (short, typ, ls, setups) in RUNS.items():
         d, m = data[run][p], meals(run)[p]
+        if d["day"][-1] < upto - 1:                                      # a run not yet this far is left out
+            continue
         alive = dict(zip(d["day"], d["alive"]))
         missed = dict(zip(m["day"], m["missed"]))
-        days = sorted(set(alive) & set(missed))
+        days = sorted(x for x in set(alive) & set(missed) if x < upto)
         pd = sum(alive[x] for x in days)
         ms = sum(missed[x] for x in days)
         win = []
-        for lo in range(0, 100, 10):
+        for lo in range(0, upto, 10):
             w_pd = sum(alive[x] for x in days if lo <= x < lo + 10)
             w_ms = sum(missed[x] for x in days if lo <= x < lo + 10)
             win.append((lo + 5, 10 * w_ms / w_pd if w_pd else None))
-        rows.append({"run": short, "setup": setups[p], "ls": ls, "pd": pd, "missed": ms, "rate": 10 * ms / pd, "win": win})
+        rows.append({"typ": typ, "run": short, "setup": setups[p], "ls": ls, "pd": pd, "missed": ms, "rate": 10 * ms / pd, "win": win})
     fig = plt.figure(figsize=(13, 8.6))
     gs = fig.add_gridspec(2, 2, height_ratios=(1, 1.1))
     names = [f"{r['setup']} ({r['run']})" for r in rows]
-    for col, (key, title, fmt) in enumerate((("pd", "Person-days lived, days 0 to 99", "{:.0f}"),
-                                             ("rate", "Missed meals per 10 person-days, days 0 to 99", "{:.2f}"))):
+    for col, (key, title, fmt) in enumerate((("pd", f"Person-days lived, days 0 to {upto - 1}", "{:.0f}"),
+                                             ("rate", f"Missed meals per 10 person-days, days 0 to {upto - 1}", "{:.2f}"))):
         ax = fig.add_subplot(gs[0, col])
         y = list(range(len(rows)))[::-1]
         ax.barh(y, [r[key] for r in rows], height=0.62, color=[GCOL[r["setup"]] for r in rows], edgecolor="white", linewidth=2)
@@ -280,8 +294,9 @@ def meals_chart(data, p):
         ax.scatter(r["rate"], r["pd"], s=70, color=GCOL[r["setup"]], edgecolor="white", linewidth=2, zorder=3,
                    marker="s" if r["run"].endswith("b") else "o")
         left = r["run"] == "run 7b"                                     # 6b and 7b sit close: 7b labelled on the left
-        ax.annotate(r["run"], (r["rate"], r["pd"]), xytext=(-7, 0) if left else (7, 0), textcoords="offset points",
-                    fontsize=8, color=INK, va="center", ha="right" if left else "left")
+        up = r["run"] == "run 8"                                        # 8 sits close to 6: labelled above
+        ax.annotate(r["run"], (r["rate"], r["pd"]), xytext=(0, 9) if up else (-7, 0) if left else (7, 0), textcoords="offset points",
+                    fontsize=8, color=INK, va="bottom" if up else "center", ha="center" if up else "right" if left else "left")
     ax.set_title("Person-days lived against missed meals per 10 person-days", fontsize=10, color=INK, loc="left")
     ax.set_xlabel("missed meals per 10 person-days", fontsize=8, color=INK2)
     ax.set_ylabel("person-days lived", fontsize=8, color=INK2)
@@ -293,27 +308,29 @@ def meals_chart(data, p):
     ax.tick_params(labelsize=7.5, colors=INK2)
     ax = fig.add_subplot(gs[1, 1])
     for r in rows:
-        heads = r["setup"] in ("Fable heads", "Opus heads")
+        heads = r["setup"] in HEADS
         xs = [x for x, v in r["win"] if v is not None]
         vs = [v for x, v in r["win"] if v is not None]
         ax.plot(xs, vs, color=GCOL[r["setup"]], lw=2.2 if heads else 1.6, ls="-" if heads else r["ls"],
                 marker="s" if r["run"].endswith("b") else "o", ms=3.5)
     ax.set_title("Missed meals per 10 person-days, each 10 days", fontsize=10, color=INK, loc="left")
     ax.set_xlabel("day (middle of each 10-day window)", fontsize=8, color=INK2)
-    ax.set_xlim(0, 100)
+    ax.set_xlim(0, upto)
     ax.set_ylim(bottom=0)
     ax.grid(axis="y", color=GRID, lw=0.8)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
     ax.tick_params(labelsize=7.5, colors=INK2)
-    handles = [Line2D([], [], color=c, lw=6, label=g) for g, c in GCOL.items()]
+    handles = [Line2D([], [], color=c, lw=6, label=g) for g, c in GCOL.items() if any(r["setup"] == g for r in rows)]
     handles += [Line2D([], [], color=INK2, lw=1.6, ls="-", marker="o", label="first run (6, 7); circle"),
                 Line2D([], [], color=INK2, lw=1.6, ls="--", marker="s", label="second run (6b, 7b); square")]
+    if any(r["run"] == "run 8" for r in rows):
+        handles.append(Line2D([], [], color=INK2, lw=1.6, ls=":", marker="o", label="run 8 (Haiku dotted)"))
     fig.legend(handles=handles, loc="upper center", ncol=6, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 0.955))
     fig.suptitle(f"Wealdmarch, the {p} played by each setup: person-days lived and missed meals (a missed meal: less than a ration "
-                 "eaten that night)", fontsize=10, color=INK, y=0.99)
+                 "eaten that night)" + ("" if upto == 100 else f"; every run cut at day {upto - 1}"), fontsize=10, color=INK, y=0.99)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
-    fig.savefig(os.path.join(HERE, f"wealdmarch_{p.lower()}_meals.png"), dpi=130)
+    fig.savefig(os.path.join(HERE, f"wealdmarch_{p.lower()}_meals" + ("" if upto == 100 else f"_to_day{upto - 1}") + ".png"), dpi=130)
     plt.close(fig)
     return rows
 
@@ -331,18 +348,23 @@ def main():
     json.dump(rows, open(os.path.join(HERE, "wealdmarch_haiku_controls.json"), "w"), indent=1)
     for k, r in rows.items():
         print(k, {x: r[x] for x in ("alive_last_dawn", "peak_alive", "person_days", "births", "conceived", "deaths", "hunger")})
-    haiku = [r for r in RUNS if RUNS[r][1] != "heads"]
+    haiku = [r for r in RUNS if RUNS[r][1] in ("two", "one")]
     world_chart(data, haiku, "wealdmarch_haiku_types.png",
                 "Wealdmarch, all-Haiku runs: two peoples with the bicultural goal (6, 6b) against one people with the grow-the-world "
                 "goal (7, 7b); each pair identical")
     world_chart(data, list(RUNS), "wealdmarch_haiku_vs_heads.png",
-                "Wealdmarch, the all-Haiku runs alongside the Fable/Opus heads pair (arms 4, 5): whole world, same seed, to day 100")
+                "Wealdmarch, the all-Haiku runs alongside the heads runs (Fable/Opus arms 4, 5; Sonnet run 8): whole world, same seed")
     meal_rows = {}
     for p in ("Ashfolk", "Reedfolk"):
         people_chart(data, p)
         meal_rows[p] = meals_chart(data, p)
         for r in meal_rows[p]:
             print(p, r["setup"], r["run"], "person-days", r["pd"], "missed", r["missed"], "per 10", round(r["rate"], 2))
+        short = min(data[run][p]["day"][-1] for run in RUNS) + 1          # a run still going: every run cut at its day
+        if short < 100:
+            for r in meals_chart(data, p, short):
+                print(p, f"to day {short - 1}", r["setup"], r["run"], "person-days", r["pd"], "missed", r["missed"],
+                      "per 10", round(r["rate"], 2))
     json.dump({p: [{k: v for k, v in r.items() if k != "ls"} for r in rs] for p, rs in meal_rows.items()},
               open(os.path.join(HERE, "wealdmarch_meals.json"), "w"), indent=1)
 

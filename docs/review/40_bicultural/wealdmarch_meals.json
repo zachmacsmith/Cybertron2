@@ -1,6 +1,7 @@
 {
  "Ashfolk": [
   {
+   "typ": "heads",
    "run": "arm 4",
    "setup": "Fable heads",
    "pd": 4165,
@@ -50,6 +51,7 @@
    ]
   },
   {
+   "typ": "heads",
    "run": "arm 5",
    "setup": "Opus heads",
    "pd": 3490,
@@ -99,6 +101,7 @@
    ]
   },
   {
+   "typ": "two",
    "run": "run 6",
    "setup": "Haiku, two peoples",
    "pd": 1404,
@@ -148,6 +151,7 @@
    ]
   },
   {
+   "typ": "two",
    "run": "run 6b",
    "setup": "Haiku, two peoples",
    "pd": 1663,
@@ -197,6 +201,7 @@
    ]
   },
   {
+   "typ": "one",
    "run": "run 7",
    "setup": "Haiku, one people",
    "pd": 2151,
@@ -246,6 +251,7 @@
    ]
   },
   {
+   "typ": "one",
    "run": "run 7b",
    "setup": "Haiku, one people",
    "pd": 2417,
@@ -297,6 +303,7 @@
  ],
  "Reedfolk": [
   {
+   "typ": "heads",
    "run": "arm 4",
    "setup": "Opus heads",
    "pd": 3219,
@@ -346,6 +353,7 @@
    ]
   },
   {
+   "typ": "heads",
    "run": "arm 5",
    "setup": "Fable heads",
    "pd": 4256,
@@ -395,6 +403,7 @@
    ]
   },
   {
+   "typ": "two",
    "run": "run 6",
    "setup": "Haiku, two peoples",
    "pd": 1783,
@@ -444,6 +453,7 @@
    ]
   },
   {
+   "typ": "two",
    "run": "run 6b",
    "setup": "Haiku, two peoples",
    "pd": 2182,
@@ -493,6 +503,7 @@
    ]
   },
   {
+   "typ": "one",
    "run": "run 7",
    "setup": "Haiku, one people",
    "pd": 2133,
@@ -542,6 +553,7 @@
    ]
   },
   {
+   "typ": "one",
    "run": "run 7b",
    "setup": "Haiku, one people",
    "pd": 2285,

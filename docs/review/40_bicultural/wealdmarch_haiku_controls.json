@@ -130,5 +130,27 @@
     "births": 11
    }
   }
+ },
+ "run 8": {
+  "type": "Ashfolk Sonnet heads, Reedfolk all Haiku",
+  "alive_last_dawn": 66,
+  "births": 37,
+  "conceived": 37,
+  "deaths": 35,
+  "hunger": 28,
+  "peak_alive": 85,
+  "person_days": 2879,
+  "by_group": {
+   "Ashfolk": {
+    "setup": "Sonnet heads",
+    "alive_last_dawn": 36,
+    "births": 24
+   },
+   "Reedfolk": {
+    "setup": "Haiku, two peoples",
+    "alive_last_dawn": 30,
+    "births": 13
+   }
+  }
  }
 }
