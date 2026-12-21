@@ -98,7 +98,8 @@ def main(root="/home/user/mono1", cached=False):
     print(out)
     print("world | setup | 5.6 day | alive 5.6 | alive 5.5 same day | 5.6 births | food 5.6 | food 5.5 (day)")
     for w, s, d, a6, a5, b, f6, f5, fd in rows:
-        print(f"{w} | {s} | {d} | {a6} | {a5} | {b} | {f6:.0f} | {f5:.0f} ({fd})")
+        fmt = lambda v: "-" if v is None else f"{v:.0f}"  # a 5.5 run that died out has no food after its end
+        print(f"{w} | {s} | {d} | {a6} | {a5} | {b} | {fmt(f6)} | {fmt(f5)} ({fd})")
 
 
 if __name__ == "__main__":
