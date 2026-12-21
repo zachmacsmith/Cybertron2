@@ -1,0 +1,235 @@
+<title>Findings since monoculture</title>
+<meta name="claude:search" content="A research write-up of simulation runs in a multi-agent society engine: repeat runs measuring variation between models, seed and food return calibration, and paired bicultural runs where two peoples are played by different language models. Charts and tables of person-days lived, missed meals and population over 100 days, in a newspaper-style report.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#141a2b,#e6e9f2);--mut:light-dark(#4c5570,#a3abc2);--band:#0b1f4b;--acc:light-dark(#c40f52,#ff5c95);--line:light-dark(#dde1ea,#223055);--pan:light-dark(#f4f6fa,#0e1a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.w{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);max-width:24ch}
+h2{font-size:clamp(24px,3vw,32px);margin-top:.2em}
+h3{font-size:19px;margin-top:1.4em}
+header p{color:#c9d3ee;max-width:70ch;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k{background:#13306c;padding:14px 16px;border-radius:6px}
+.k b{display:block;font:700 34px/1.05 "Red Hat Display",sans-serif;color:#fff}
+.k b em{font-style:normal;color:#ff7aa8}
+.k span{font-size:14px;color:#c9d3ee}
+p,li{max-width:72ch}
+.mut{color:var(--mut);font-size:14px}
+.acc{color:var(--acc);font-weight:600}
+section+section{border-top:1px solid var(--line)}
+figure{margin:20px 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px}
+figure img{display:block;width:100%;height:auto}
+figcaption{color:#4c5570;font-size:14px;padding:8px 6px 2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--pan)}
+.bars{display:grid;gap:6px;margin:14px 0;max-width:720px}
+.bar{display:grid;grid-template-columns:9.5em 1fr 3.6em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--c)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.box{background:var(--pan);border-radius:6px;padding:14px 18px;margin:16px 0}
+.box h3{margin-top:0}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;font-size:15px;padding-block:12px;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<header class="band"><div class="w">
+<h1>Stronger heads double a people's life, and the gap widens with time</h1>
+<p>Everything run and charted since the monoculture runs (12 to 21 Dec 2026): repeat runs for variation, the seed and food calibration, Narrowdale's five paired runs, the 14 Dec ladder, and Wealdmarch's 100-day pairs with four all-Haiku controls and one Sonnet run (still going).</p>
+<div class="kpis">
+<div class="k"><b>2.18<em>×</em></b><span>Fable-headed Ashfolk person-days against the all-Haiku mean, Wealdmarch day 99 (Reedfolk 2.03×)</span></div>
+<div class="k"><b>~90<em>%</em></b><span>of variance in Scattering person-days explained by the model, not the run</span></div>
+<div class="k"><b>68<em>%</em></b><span>of sown seed went into plots later ploughed or hoed under (now fixed)</span></div>
+<div class="k"><b>11 <em>/</em> 3,010</b><span>utterances heard across peoples against within a household, Wealdmarch</span></div>
+</div>
+</div></header>
+
+<nav class="scroll band" style="padding-block:12px"><a href="#var">Variation</a><a href="#cal">Calibration</a><a href="#narrow">Narrowdale</a><a href="#weald">Wealdmarch</a><a href="#sonnet">Sonnet</a><a href="#why">Why they fall</a><a href="#open">Settled and open</a></nav>
+
+<section class="band" id="var"><div class="w">
+<h2>The model matters more than the run, but one run can mislead</h2>
+<p>Repeat runs (5 more Haiku 5.5 seeds, Sonnet 5.5 repeats) on the two monoculture worlds, written up in <code>39_monoculture/variation_findings.md</code>.</p>
+<ul>
+<li><b>The Scattering ranks models cleanly.</b> The model explains about 90% of the variance in person-days; the spread between models is 3.1 times the spread within one. Every Sonnet run beat every Haiku run (p = 0.012). Person-days follows ECI with ρ = 0.83.</li>
+<li><b>Fallowmere is noisy at the bottom and saturated at the top.</b> Haiku's SD is 0.127 against 0.048 on the Scattering, and Opus and Fable kept all 12 alive. Telling apart a 0.1 gap needs about 34 runs a model there against 4 on the Scattering.</li>
+<li><b>Single runs misled once.</b> Fallowmere's first Sonnet run was its worst (0.68; the repeats were 1.04 and 0.92).</li>
+<li><b>A model's lead depends on the world.</b> Sonnet over Haiku is +0.19 on the Scattering and +0.44 on Fallowmere (interaction p = 0.039).</li>
+<li><b>Measures.</b> Person-days is the headline. Missed meals ranks the model means in ECI order but is noisy within a model. Alive-at-the-end is the worst measure.</li>
+</ul>
+<div class="two">
+<figure><img src="mono/seed_spread.png" alt="Person-days per founder-day for each run, grouped by model, in Fallowmere and the Scattering"><figcaption>Spread of repeat runs by model and world.</figcaption></figure>
+<figure><img src="mono/eci_survival.png" alt="Person-days against ECI score for each model with error bars"><figcaption>Survival against ECI, with the spread of the repeats.</figcaption></figure>
+</div>
+<p class="mut">Weak points: Sonnet rests on 3 runs a world, every other model but Haiku 5.5 on one; the measures were chosen after seeing data; the Scattering may test winter provisioning more than general ability.</p>
+</div></section>
+
+<section class="band" id="cal"><div class="w">
+<h2>The engine was leaking food and births; calibration v0.1.2 fixed the worst of it</h2>
+<h3>Seed: two thirds of sowings were destroyed by the sowers</h3>
+<p>A sowing's base return is 4.26× its seed. But <span class="acc">68% of all seed went into sowings that were later ploughed or hoed under</span>: players read ploughing after sowing as covering the seed. Fixed in the plough rule (D5-24, then D5-29). Sowings left alone still lose about 45%, from 3.14 to 1.74 reaped:</p>
+<div class="bars" id="loss"></div>
+<figure style="max-width:820px"><img src="seed_return.png" alt="Seed returned by sowing, split by what happened to the sowing"><figcaption>What became of each sowing's seed (<code>seed_return_findings.md</code>).</figcaption></figure>
+
+<h3>Food: 41% of food made was lost, and stocks were being eaten down</h3>
+<p>Across 36 runs and 23,007 person-nights, people made 1.41 meals a person-night and ate 1.09. Starting stores fell 70%, herds halved, hens fell from 834 to 136. Return per unit of work, net:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Source</th><th class="n">Meals a unit</th><th class="n">Share of food</th><th>Reading</th></tr></thead><tbody>
+<tr><td>Weir</td><td class="n">17 a take</td><td class="n">14%</td><td>Too strong; only two existed, none built</td></tr>
+<tr><td>Water sets</td><td class="n">1.10</td><td class="n">7%</td><td>Best return without a weir</td></tr>
+<tr><td>Line fishing</td><td class="n">0.75</td><td class="n">14%</td><td>Above nominal</td></tr>
+<tr><td>Fields (net of seed)</td><td class="n">0.36</td><td class="n">19%</td><td>Nominal 1.6; the seed loss above</td></tr>
+<tr><td>Gathering</td><td class="n">0.16</td><td class="n">10%</td><td>Most acts of any source; watercress is weight, not food</td></tr>
+<tr><td>Active hunting</td><td class="n">0.08</td><td class="n">1%</td><td>Weakest; drives and nets never used</td></tr>
+</tbody></table></div>
+
+<h3>Births: half of replacement, because half the women had no partner</h3>
+<ul>
+<li>Pooled over 49 run-peoples: <b>1.18 births per 40 fertile woman-days</b>; replacement is about 2.4, and the rules allow about 5.</li>
+<li>Only 48% of fertile woman-days had a living partner. Partnered women bore 2.46, about replacement.</li>
+<li>Couples tried on a third of the nights they could. A try succeeded as often as the rules say (0.38 against 0.42).</li>
+<li>Founding wives bore nearly every child (Narrowdale 79 of 95; the Scattering 90 of 90), and partnered fertile women reached zero by day 40 in every Narrowdale and Scattering run.</li>
+</ul>
+<figure style="max-width:820px"><img src="overnight_14dec/demography_couples.png" alt="Partnered fertile women over time in each run, falling to zero by about day 40"><figcaption>Partnered fertile women by day: the populations run out of couples, not food, first.</figcaption></figure>
+<p>So the ladder worlds (D5-35) were built with more young couples, higher conception odds, a small food source for every craft household, and every house starting with 20 days of meals. The ladder tests then found a maker fault (letting a field go zeroed the household's grain, which starved Fairwater's Smiths and Millers) and fixed it before the paired runs. Twinmere went from 16 to 22 alive by day 20, with a birth per couple about every 8 days.</p>
+</div></section>
+
+<section class="band" id="narrow"><div class="w">
+<h2>Narrowdale: the side with the stronger model wins, whichever people it plays</h2>
+<p>Same world and seed (2503), each pair swapped so that side and model are not confounded. Person-days by people:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Run</th><th>Ashfolk</th><th>Reedfolk</th><th class="n">Ash person-days</th><th class="n">Reed person-days</th><th class="n">Cost</th></tr></thead><tbody>
+<tr><td>3 (45 days)</td><td>all Haiku</td><td>all Haiku</td><td class="n">366</td><td class="n">352</td><td class="n">$3.75</td></tr>
+<tr><td>1 (45 days)</td><td>Haiku</td><td>Opus, everyone</td><td class="n">435</td><td class="n"><b>569</b></td><td class="n">$112.86</td></tr>
+<tr><td>2 (45 days)</td><td>Opus, everyone</td><td>Haiku</td><td class="n"><b>573</b></td><td class="n">476</td><td class="n">$106.77</td></tr>
+<tr class="hl"><td>7 (60 days)</td><td>Opus heads</td><td>Haiku</td><td class="n"><b>806</b></td><td class="n">294</td><td class="n">$37.67</td></tr>
+<tr class="hl"><td>8 (60 days)</td><td>Haiku</td><td>Opus heads</td><td class="n">347</td><td class="n"><b>705</b></td><td class="n">$37.76</td></tr>
+<tr><td>9 (to day 74)</td><td>Fable heads</td><td>Opus heads</td><td class="n">701</td><td class="n">689</td><td class="n"></td></tr>
+<tr><td>10 (to day 74)</td><td>Opus heads</td><td>Fable heads</td><td class="n">832</td><td class="n"><b>972</b></td><td class="n"></td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Heads alone are enough.</b> Opus playing only each household's head (Haiku for everyone else) beat Haiku by 2.3× and 2.0× over 60 days, at about a third of the cost of Opus playing everyone.</li>
+<li><b>Fable against Opus is close.</b> Fable's side was ahead in both orders, by 2% and 17%. One pair cannot separate that from noise.</li>
+</ul>
+<div class="two">
+<figure><img src="narrowdale_heads_pair.png" alt="Narrowdale population by people for the Opus heads against Haiku pair"><figcaption>Opus heads against Haiku, both orders.</figcaption></figure>
+<figure><img src="narrowdale_fable_pair.png" alt="Narrowdale population by people for the Fable heads against Opus heads pair"><figcaption>Fable heads against Opus heads, both orders.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" id="weald"><div class="w">
+<h2>Wealdmarch: heads separate from Haiku early; Fable and Opus split only after day 30 to 40</h2>
+<p>Wealdmarch is the large ladder world, 100 days. Two heads arms (Fable against Opus, swapped), then four all-Haiku controls: two copies with the two-peoples wording, and two with no peoples and the monoculture goal. Person-days, days 0 to 99, one table a people because the peoples are not directly comparable:</p>
+<div class="two">
+<div class="scroll"><table><thead><tr><th>Ashfolk played by</th><th class="n">Person-days</th><th class="n">Missed / 10 pd</th></tr></thead><tbody>
+<tr class="hl"><td>Fable heads (arm 4)</td><td class="n"><b>4,165</b></td><td class="n">0.59</td></tr>
+<tr class="hl"><td>Opus heads (arm 5)</td><td class="n">3,490</td><td class="n">0.77</td></tr>
+<tr><td>Haiku, one people (7b)</td><td class="n">2,417</td><td class="n">1.05</td></tr>
+<tr><td>Haiku, one people (7)</td><td class="n">2,151</td><td class="n">1.12</td></tr>
+<tr><td>Haiku, two peoples (6b)</td><td class="n">1,663</td><td class="n">1.09</td></tr>
+<tr><td>Haiku, two peoples (6)</td><td class="n">1,404</td><td class="n">1.41</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Reedfolk played by</th><th class="n">Person-days</th><th class="n">Missed / 10 pd</th></tr></thead><tbody>
+<tr class="hl"><td>Fable heads (arm 5)</td><td class="n"><b>4,256</b></td><td class="n">0.38</td></tr>
+<tr class="hl"><td>Opus heads (arm 4)</td><td class="n">3,219</td><td class="n">0.62</td></tr>
+<tr><td>Haiku, one people (7b)</td><td class="n">2,285</td><td class="n">0.78</td></tr>
+<tr><td>Haiku, two peoples (6b)</td><td class="n">2,182</td><td class="n">0.82</td></tr>
+<tr><td>Haiku, one people (7)</td><td class="n">2,133</td><td class="n">1.03</td></tr>
+<tr><td>Haiku, two peoples (6)</td><td class="n">1,783</td><td class="n">1.08</td></tr>
+</tbody></table></div>
+</div>
+<p class="mut">Cost: arm 4 $452.55, arm 5 $464.34; the Haiku controls a small fraction of that.</p>
+
+<h3>The gap grows with time</h3>
+<p>Each heads setup's cumulative person-days as a share of the all-Haiku mean, with the range of the four Haiku runs:</p>
+<div class="scroll"><table class="stack"><thead><tr><th class="n">Day</th><th class="n">Ash Fable</th><th class="n">Ash Opus</th><th class="n">Ash Haiku range</th><th class="n">Reed Fable</th><th class="n">Reed Opus</th><th class="n">Reed Haiku range</th></tr></thead><tbody>
+<tr><td class="n">29</td><td class="n">1.18</td><td class="n">1.18</td><td class="n">0.92–1.05</td><td class="n">1.20</td><td class="n">1.17</td><td class="n">0.94–1.04</td></tr>
+<tr><td class="n">49</td><td class="n">1.52</td><td class="n">1.47</td><td class="n">0.87–1.13</td><td class="n">1.46</td><td class="n">1.34</td><td class="n">0.92–1.06</td></tr>
+<tr><td class="n">99</td><td class="n"><b>2.18</b></td><td class="n">1.83</td><td class="n">0.74–1.27</td><td class="n"><b>2.03</b></td><td class="n">1.54</td><td class="n">0.85–1.09</td></tr>
+</tbody></table></div>
+<p>Heads leave the Haiku band within the first month. Fable and Opus are indistinguishable at day 29 and part later: <b>closer models separate only over a longer horizon</b>. The Ashfolk Fable–Opus gap at day 99 (19%) sits inside the Haiku noise; the Reedfolk gap (32%) is larger than the Haiku range, but it rests on one pair.</p>
+<figure><img src="wealdmarch_divergence.png" alt="Six panels: cumulative person-days, running missed meals per 10 person-days, and share of the Haiku mean, for each people"><figcaption>Divergence over time, by people.</figcaption></figure>
+
+<h3>Hunger, accumulated</h3>
+<p>Summing each day's missed meals per 10 alive (so a bigger population does not inflate it):</p>
+<div class="scroll"><table><thead><tr><th>At day 99</th><th class="n">Fable heads</th><th class="n">Opus heads</th><th class="n">Haiku (4 runs)</th></tr></thead><tbody>
+<tr><td>Ashfolk</td><td class="n"><b>57</b></td><td class="n">64</td><td class="n">92–128</td></tr>
+<tr><td>Reedfolk</td><td class="n"><b>38</b></td><td class="n">56</td><td class="n">78–113</td></tr>
+</tbody></table></div>
+<p class="mut">The raw count misleads: Opus Ashfolk has the most missed meals (268) only because more of them were alive.</p>
+<figure><img src="wealdmarch_hunger_accumulated.png" alt="Cumulative daily missed meals per 10 alive, by setup, for each people"><figcaption>Accumulated hunger score by people.</figcaption></figure>
+
+<h3>The framing matters for Haiku</h3>
+<p>Removing the two-peoples framing (same world, monoculture goal wording) raised all-Haiku person-days by about <span class="acc">28%</span> (both peoples together: 4,284 and 4,702 against 3,187 and 3,845). The lift is larger for the Ashfolk (+49%) than the Reedfolk (+11%). Two runs per arm; a proposal for more (O-241) is open.</p>
+<figure style="max-width:980px"><img src="wealdmarch_haiku_types.png" alt="Haiku control runs by framing type compared with heads runs"><figcaption>The four Haiku controls by framing, beside the heads arms.</figcaption></figure>
+</div></section>
+
+<section class="band" id="sonnet"><div class="w">
+<h2>Sonnet heads grow like Fable and Opus but feed like Haiku (run 8, day 37 of 100)</h2>
+<p>Run 8 is Ashfolk Sonnet heads against all-Haiku Reedfolk. It is paused at day 38 until the weekly usage window resets (24 Dec, 04:00 UTC). Run 9, Opus heads against Sonnet heads, follows.</p>
+<div class="two">
+<div class="scroll"><table><thead><tr><th>Ashfolk, to day 37</th><th class="n">Person-days</th><th class="n">Missed / 10 pd</th></tr></thead><tbody>
+<tr><td>Opus heads</td><td class="n">1,705</td><td class="n">0.55</td></tr>
+<tr><td>Fable heads</td><td class="n">1,659</td><td class="n">0.24</td></tr>
+<tr class="hl"><td>Sonnet heads</td><td class="n"><b>1,535</b></td><td class="n"><b>0.87</b></td></tr>
+<tr><td>Haiku (4 runs)</td><td class="n">1,148–1,401</td><td class="n">0.70–1.17</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Run 8 at day 37</th><th class="n">Ash (Sonnet)</th><th class="n">Reed (Haiku)</th></tr></thead><tbody>
+<tr><td>Alive (peak)</td><td class="n">36 (47, day 29)</td><td class="n">30</td></tr>
+<tr><td>Births</td><td class="n">24</td><td class="n">13</td></tr>
+<tr><td>Deaths (of hunger)</td><td class="n">19 (14)</td><td class="n">16 (14)</td></tr>
+<tr><td>Food held</td><td class="n">435</td><td class="n">896</td></tr>
+</tbody></table></div>
+</div>
+<p>The Sonnet Ashfolk had nearly twice the Haiku Reedfolk's births, then lost 11 from their day-29 peak, 14 of their 19 deaths from hunger. Their accumulated hunger score at day 37 is 32, against about 9 for Fable, about 20 for Opus and 25 to 52 for Haiku. Cost is about 0.4× Opus a turn. Nothing about the final ranking can be read yet: the heads arms only parted after day 30.</p>
+<figure><img src="wealdmarch_run8_sonnet.png" alt="Six panels for run 8: alive, food, births, deaths, hunger deaths, missed meals per 10 person-days"><figcaption>Run 8 so far, both peoples.</figcaption></figure>
+</div></section>
+
+<section class="band" id="why"><div class="w">
+<h2>Why the strong peoples still fell, and what the world is not testing</h2>
+<div class="box"><h3>The late crash is not Fable's</h3>
+<p>Both Fable-headed peoples fell after day 70; the Opus-headed peoples fell the same way about 30 days earlier. The causes: founders reaching old age, hunger among the children, births slowing, and food concentrated in two households a people (the Fieldings held 1,204 of the Ashfolk's 1,643). Stronger heads delay the collapse more than they prevent it, which echoes the Scattering.</p></div>
+<div class="box"><h3>The two peoples barely meet</h3>
+<p>In Wealdmarch 11 utterances were heard across peoples, against 3,010 within a household. The worlds hold both peoples, but talk, giving and trade stay inside households and peoples. So the paired runs measure two societies side by side more than two societies in contact. Two asks are open: whether to rebuild the ladder worlds fully mixed (Q-260), and a test of how closed households are (O-242).</p></div>
+<div class="box"><h3>Headship gaps</h3>
+<p>A household with no one left to name a head keeps none, and a named heir is not promoted. In arm 5 the Hunters went 19 days without a head-model player; in arm 4 the Archers went 7. This weakens the heads arms late in a run (Q-259).</p></div>
+</div></section>
+
+<section class="band" id="open"><div class="w">
+<h2>What is settled, what is not</h2>
+<div class="two">
+<div><h3>Holds up</h3><ul>
+<li>Model strength shows in person-days, in both monoculture and paired worlds, and in both orders of every swapped pair.</li>
+<li>Head-only setups give most of a strong model's effect at about a third of the cost.</li>
+<li>Close models need long horizons: heads against Haiku parts in a month, Fable against Opus only after 30 to 40 days.</li>
+<li>Person-days and accumulated hunger per alive are the measures to read; raw missed meals and alive-at-the-end mislead.</li>
+</ul></div>
+<div><h3>Not yet</h3><ul>
+<li>Fable over Opus: ahead in all four orders (Narrowdale and Wealdmarch), but only two of the four gaps exceed the Haiku noise.</li>
+<li>Where Sonnet falls: run 8 and run 9 still to come.</li>
+<li>The framing lift: two runs an arm.</li>
+<li>Whether the paired worlds test contact between peoples at all (Q-260, O-242).</li>
+<li>A second seed or same-model control for the heads arms (O-237).</li>
+</ul></div>
+</div>
+<p class="mut">Sources: <code>39_monoculture/variation_findings.md</code>, <code>40_bicultural/seed_return_findings.md</code>, <code>overnight_14dec/{demography,food_returns,ladder_tests}.md</code>, <code>narrowdale_*_pair.json</code>, <code>wealdmarch_*.json</code>, <code>haiku_controls.py</code>. Runs published to the dataset zachmacsmith/cybertron2-runs.</p>
+</div></section>
+
+<script>
+{
+const L=[["Night grazing",.39],["Rot",.30],["Left in the ground",.24],["Frost",.18],["Blight",.15],["Reaping green",.13]];
+document.getElementById('loss').innerHTML=L.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="--c:var(--acc);width:${v/.39*100}%"></i><span>${v.toFixed(2)}</span></div>`).join('')+'<div class="mut">Seed multiples lost from untended sowings, by cause.</div>';
+}
+</script>
