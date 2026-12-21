@@ -1,4 +1,4 @@
-# craftlines_twinmere_haiku55: bicultural/twinmere_3_ash-heads-opus55_reed-heads-opus55.yaml with every model Haiku 5.5 and craft_lines on (W4-3). Made by make_craftlines_haiku.py.
+# craftlines_twinmere_haiku55: twinmere_3_ash-heads-opus55_reed-heads-opus55 as it ran, every model Haiku 5.5, craft_lines on; engine tm (W4-3)
 name: craftlines_twinmere_haiku55
 seed: 3102
 days: 60
@@ -1698,7 +1698,7 @@ roads:
         - Eastmere_3
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
   - track
@@ -1759,7 +1759,7 @@ roads:
         - Longmere_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Westmere
@@ -1777,7 +1777,7 @@ roads:
         - Westvale_2
         side: east
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Eastmere
@@ -1795,7 +1795,7 @@ roads:
         - Eastvale_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 buildings:

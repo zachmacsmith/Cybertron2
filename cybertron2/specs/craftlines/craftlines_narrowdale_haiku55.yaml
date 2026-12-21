@@ -1,7 +1,7 @@
-# craftlines_narrowdale_haiku55: bicultural/narrowdale_3_ash-haiku55_reed-haiku55.yaml with every model Haiku 5.5 and craft_lines on (W4-3). Made by make_craftlines_haiku.py.
+# craftlines_narrowdale_haiku55: narrowdale_3_ash-haiku55_reed-haiku55 as it ran, every model Haiku 5.5, craft_lines on; engine nd (W4-3)
 name: craftlines_narrowdale_haiku55
 seed: 2503
-days: 60
+days: 45
 lifespan: 64
 calendar:
   season: spring
@@ -2248,7 +2248,7 @@ roads:
         - Upper Reach_3
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
         - meadow
@@ -2268,7 +2268,7 @@ roads:
         - Millbridge_3
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
   - track
@@ -2287,7 +2287,7 @@ roads:
         - Saltmouth_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
   - track
@@ -2306,7 +2306,7 @@ roads:
         - Brinewick_5
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Highcairn
@@ -2324,7 +2324,7 @@ roads:
         - Oakholt_1
         side: east
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
 - - Millbridge
@@ -2342,7 +2342,7 @@ roads:
         - Broadvale_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Highcairn
@@ -2360,7 +2360,7 @@ roads:
         - Longmere_0
         side: south
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
 - - Millbridge
@@ -2378,7 +2378,7 @@ roads:
         - Southdown_1
         side: west
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
 - - Longmere
@@ -2396,7 +2396,7 @@ roads:
         - Brinewick_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Brinewick
@@ -2414,7 +2414,7 @@ roads:
         - Southdown_1
         side: west
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 buildings:

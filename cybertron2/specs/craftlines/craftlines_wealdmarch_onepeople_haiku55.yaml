@@ -1,4 +1,4 @@
-# craftlines_wealdmarch_onepeople_haiku55: bicultural/wealdmarch_7_mono-haiku55.yaml with every model Haiku 5.5 and craft_lines on (W4-3). Made by make_craftlines_haiku.py.
+# craftlines_wealdmarch_onepeople_haiku55: wealdmarch_7_mono-haiku55 as it ran, every model Haiku 5.5, craft_lines on; engine wm (W4-3)
 name: craftlines_wealdmarch_onepeople_haiku55
 seed: 3984
 days: 100
@@ -3443,7 +3443,7 @@ roads:
         - Ashby_1
         side: south
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
   - track
@@ -3462,7 +3462,7 @@ roads:
         - Ashford_3
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - spring
         - meadow
@@ -3482,7 +3482,7 @@ roads:
         - Reedholme_1
         side: west
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
         - meadow
@@ -3502,7 +3502,7 @@ roads:
         - Reedwick_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
   - track
@@ -3521,7 +3521,7 @@ roads:
         - Highcairn_4
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
   - track
@@ -3540,7 +3540,7 @@ roads:
         - Saltmouth_5
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
   - track
@@ -3559,7 +3559,7 @@ roads:
         - Ashford_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Reedholme
@@ -3591,7 +3591,7 @@ roads:
         - Highcairn_6
         side: west
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
 - - Reedholme
@@ -3609,7 +3609,7 @@ roads:
         - Highcairn_4
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
         - meadow
@@ -3628,7 +3628,7 @@ roads:
         - Saltmouth_5
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Reedwick
@@ -3660,7 +3660,7 @@ roads:
         - Greenwood_3
         side: south
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Ashby
@@ -3678,7 +3678,7 @@ roads:
         - Westvale_5
         side: east
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Ashford
@@ -3696,7 +3696,7 @@ roads:
         - Westvale_5
         side: east
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Reedholme
@@ -3714,7 +3714,7 @@ roads:
         - Eastvale_4
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Reedwick
@@ -3760,7 +3760,7 @@ roads:
         - Oakholt_1
         side: east
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
 - - Greenwood
@@ -3778,7 +3778,7 @@ roads:
         - Oakholt_1
         side: east
     stretches:
-      1:
+      '1':
         landmarks:
         - spring
         - meadow
@@ -3797,7 +3797,7 @@ roads:
         - Fowlmere_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Highcairn
@@ -3815,7 +3815,7 @@ roads:
         - Fowlmere_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
         - meadow
@@ -3834,7 +3834,7 @@ roads:
         - Fowlmere_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Greenwood
@@ -3852,7 +3852,7 @@ roads:
         - t1_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - t1
@@ -3870,7 +3870,7 @@ roads:
         - Coppergill_1
         side: south
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
 buildings:

@@ -1,4 +1,4 @@
-# craftlines_fallowmere_haiku55: mono/mono_m1_haiku55_e29.yaml with every model Haiku 5.5 and craft_lines on (W4-3). Made by make_craftlines_haiku.py.
+# craftlines_fallowmere_haiku55: mono_m1_haiku55_e29 as it ran, every model Haiku 5.5, craft_lines on; engine e29 (W4-3)
 name: craftlines_fallowmere_haiku55
 seed: 2311
 days: 60
@@ -4959,7 +4959,7 @@ roads:
         - Southmead_4
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Fallowmere
@@ -4977,7 +4977,7 @@ roads:
         - The Ford_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - The Ford
@@ -4995,7 +4995,7 @@ roads:
         - Broadwater_0
         side: south
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Fallow Wood
@@ -5013,7 +5013,7 @@ roads:
         - Hollins_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Southmead
@@ -5031,7 +5031,7 @@ roads:
         - Greenhythe_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Fallow Wood
@@ -5049,7 +5049,7 @@ roads:
         - Hartwood_2
         side: east
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Southmead
@@ -5067,7 +5067,7 @@ roads:
         - Thornheath_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Broadwater
@@ -5085,7 +5085,7 @@ roads:
         - Longmere_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Hollins
@@ -5103,7 +5103,7 @@ roads:
         - Stonebarrow_6
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
         - meadow
@@ -5122,7 +5122,7 @@ roads:
         - Upper Hollins_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - spring
         - meadow
@@ -5141,7 +5141,7 @@ roads:
         - Kingsmead_0
         side: west
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Hollins
@@ -5159,7 +5159,7 @@ roads:
         - Ashen Down_2
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Longmere
@@ -5177,7 +5177,7 @@ roads:
         - Far Meadows_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Kingsmead
@@ -5209,7 +5209,7 @@ roads:
         - Highbarrow_1
         side: south
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
 - - Kingsmead
@@ -5241,7 +5241,7 @@ roads:
         - Kingsmead_0
         side: west
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - The Ford
@@ -5273,7 +5273,7 @@ roads:
         - Hartwood_0
         side: south
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Thornheath
@@ -5291,7 +5291,7 @@ roads:
         - Greenhythe_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Upper Hollins
@@ -5309,7 +5309,7 @@ roads:
         - Ashen Down_2
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
 - - Hartwood
@@ -5327,7 +5327,7 @@ roads:
         - Stonebarrow_4
         side: east
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
 - - Far Meadows
@@ -5359,7 +5359,7 @@ roads:
         - t1_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - t1
@@ -5391,7 +5391,7 @@ roads:
         - t2_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - t2
@@ -5409,7 +5409,7 @@ roads:
         - Longmere_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Wolfcombe
@@ -5427,7 +5427,7 @@ roads:
         - t3_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - t3
@@ -5445,7 +5445,7 @@ roads:
         - Highbarrow_4
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
         - spring

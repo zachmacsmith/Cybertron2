@@ -1,4 +1,4 @@
-# craftlines_world0_haiku55: mono/world0b_haiku55.yaml with every model Haiku 5.5 and craft_lines on (W4-3). Made by make_craftlines_haiku.py.
+# craftlines_world0_haiku55: w0c_haiku55 as it ran, every model Haiku 5.5, craft_lines on; engine w0 (W4-3)
 name: craftlines_world0_haiku55
 seed: 5
 days: 25
@@ -2211,7 +2211,7 @@ roads:
         - Middleham_10
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Middleham
@@ -2229,7 +2229,7 @@ roads:
         - Lowstrand_9
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Highpool
@@ -2261,7 +2261,7 @@ roads:
         - Stanwood_2
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Middleham
@@ -2335,7 +2335,7 @@ roads:
         - w4_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
 - - Thornholt
@@ -8520,4 +8520,7 @@ household_models:
   Field: claude-haiku-5-5
   Fletcher: claude-haiku-5-5
   Marsh: claude-haiku-5-5
+gate:
+  waive:
+    P17: 'a monoculture benchmark arm: every person plays one model by design (D5-1; the all-Haiku rule is for worlds meant to show social behaviour, Q-204)'
 craft_lines: true

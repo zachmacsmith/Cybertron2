@@ -1,7 +1,7 @@
-# craftlines_scattering_haiku55: mono/mono_m5_haiku55_e29.yaml with every model Haiku 5.5 and craft_lines on (W4-3). Made by make_craftlines_haiku.py.
+# craftlines_scattering_haiku55: mono_m5_haiku55_e29 as it ran, every model Haiku 5.5, craft_lines on; engine e29 (W4-3)
 name: craftlines_scattering_haiku55
 seed: 2311
-days: 50
+days: 40
 lifespan: 64
 calendar:
   season: spring
@@ -6202,7 +6202,7 @@ roads:
         - Westmere_1
         side: west
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Westmere
@@ -6234,7 +6234,7 @@ roads:
         - Tarn_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
         - meadow
@@ -6253,7 +6253,7 @@ roads:
         - Threeways_1
         side: west
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Lowbury
@@ -6299,7 +6299,7 @@ roads:
         - Border Wood_2
         side: south
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Border Wood
@@ -6317,7 +6317,7 @@ roads:
         - Threeways_1
         side: west
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Westmere
@@ -6335,7 +6335,7 @@ roads:
         - Midwold_0
         side: south
     stretches:
-      1:
+      '1':
         landmarks:
         - spring
         - meadow
@@ -6354,7 +6354,7 @@ roads:
         - Midwold_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - spring
 - - Tarn
@@ -6386,7 +6386,7 @@ roads:
         - Fernmoor_7
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Longacre
@@ -6418,7 +6418,7 @@ roads:
         - Marchmead_1
         side: west
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Border Wood
@@ -6450,7 +6450,7 @@ roads:
         - Southfold_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Holtmouth
@@ -6468,7 +6468,7 @@ roads:
         - The Saltings_5
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - spring
 - - Holtmouth
@@ -6486,7 +6486,7 @@ roads:
         - Cove_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - spring
 - - The Saltings
@@ -6504,7 +6504,7 @@ roads:
         - Greyhaven_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Highcairn
@@ -6522,7 +6522,7 @@ roads:
         - Coppermount_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
         - meadow
@@ -6541,7 +6541,7 @@ roads:
         - Stonefell_2
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
 - - Highcairn
@@ -6559,7 +6559,7 @@ roads:
         - Highmoor_4
         side: south
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Lowbury
@@ -6577,7 +6577,7 @@ roads:
         - Millbrook_0
         side: west
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Lowbury
@@ -6595,7 +6595,7 @@ roads:
         - Wheatley_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Wheatley
@@ -6613,7 +6613,7 @@ roads:
         - Southmere_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Hartsmoot
@@ -6631,7 +6631,7 @@ roads:
         - Deepwood_1
         side: west
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Hartsmoot
@@ -6663,7 +6663,7 @@ roads:
         - Midwold_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Stonefell
@@ -6681,7 +6681,7 @@ roads:
         - Midwold_1
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
 - - Coppermount
@@ -6699,7 +6699,7 @@ roads:
         - Fernmoor_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - pass
 - - Millbrook
@@ -6717,7 +6717,7 @@ roads:
         - Fernmoor_2
         side: east
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Wheatley
@@ -6735,7 +6735,7 @@ roads:
         - Marchmead_0
         side: east
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Oakhurst
@@ -6753,7 +6753,7 @@ roads:
         - Southfold_0
         side: west
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Greyhaven
@@ -6771,7 +6771,7 @@ roads:
         - Southfold_0
         side: west
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 - - Deepwood
@@ -6803,7 +6803,7 @@ roads:
         - Southmere_0
         side: north
     stretches:
-      1:
+      '1':
         landmarks:
         - meadow
 buildings:
