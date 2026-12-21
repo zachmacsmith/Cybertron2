@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Overnight milestone 2 (WA-14)
 
-*done, by agent (provisional) · arch · touched 9 Dec (2 days ago)*
+*done, by agent (provisional) · arch · touched 9 Dec (12 days ago)*
 
 > **Next:** hoist imports
 
