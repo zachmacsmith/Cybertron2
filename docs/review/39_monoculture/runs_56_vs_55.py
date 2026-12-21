@@ -61,7 +61,7 @@ def main(root="/home/user/mono1", cached=False):
     for row, (title, arms) in enumerate(WORLDS.items()):
         ax_p, ax_f = axes[row]
         last = max(new[r]["pop"][0][-1] for r, *_ in arms)
-        xmax = last + 10
+        xmax = max(old[b]["pop"][0][-1] for _, b, *_ in arms) + 1  # the 5.5 runs in full (Zach, 21 Dec)
         for run, base, setup, col in arms:
             n, o = new[run], old[base]
             for ax, key in ((ax_p, "pop"), (ax_f, "food")):
