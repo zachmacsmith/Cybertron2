@@ -1,0 +1,716 @@
+[
+ {
+  "world": "Fallowmere",
+  "setup": "all Opus",
+  "run56": "m1b_opus56",
+  "run55": "m1b_opus55",
+  "day": 47,
+  "56": {
+   "day": 47,
+   "person-days": 625,
+   "activity": {
+    "fishing": 5.36,
+    "hunting and snaring": 1.74,
+    "gathering wild food": 2.46,
+    "farming": 14.34,
+    "herding and dairy": 0.74,
+    "wood and withies": 4.24,
+    "preserving food": 0.96,
+    "making tools and gear": 1.22,
+    "repairing buildings": 0.61,
+    "other": 0.16
+   },
+   "activity, all": 31.82,
+   "food held": {
+    "grain and beans": 268,
+    "fish": 82,
+    "meat": 13,
+    "milk, cheese, eggs": 2,
+    "wild food": 2
+   },
+   "births": {
+    "tries": 139,
+    "births": 10,
+    "births per 10 tries": 0.72,
+    "tries per 10 person-days": 2.22
+   },
+   "movement": {
+    "set off on the road": 0.69,
+    "places per person": 1.52,
+    "% of days away from home settlement": 9.0
+   },
+   "building": {
+    "begun": 0,
+    "finished": 1,
+    "fittings put in": 4,
+    "blown down": 0,
+    "buildings at the end": 6,
+    "at the start": 6,
+    "repairs per 10 person-days": 0.61
+   },
+   "exchange": {
+    "gifts": 4.59,
+    "gifts to another household": 76,
+    "use granted": 26,
+    "teaching days": 3,
+    "taken in for the night": 298,
+    "took from a store": 3.81,
+    "put into a store": 9.07,
+    "messages": 75.58,
+    "private messages to another household": 865,
+    "thefts": 1
+   }
+  },
+  "55": {
+   "day": 47,
+   "person-days": 607,
+   "activity": {
+    "fishing": 7.18,
+    "hunting and snaring": 1.15,
+    "gathering wild food": 4.76,
+    "farming": 7.96,
+    "herding and dairy": 3.16,
+    "wood and withies": 5.21,
+    "preserving food": 1.76,
+    "making tools and gear": 1.19,
+    "repairing buildings": 0.68,
+    "other": 0.05
+   },
+   "activity, all": 33.1,
+   "food held": {
+    "grain and beans": 182,
+    "fish": 124,
+    "meat": 70,
+    "milk, cheese, eggs": 2,
+    "wild food": 3
+   },
+   "births": {
+    "tries": 96,
+    "births": 4,
+    "births per 10 tries": 0.42,
+    "tries per 10 person-days": 1.58
+   },
+   "movement": {
+    "set off on the road": 0.56,
+    "places per person": 1.69,
+    "% of days away from home settlement": 5.8
+   },
+   "building": {
+    "begun": 1,
+    "finished": 2,
+    "fittings put in": 1,
+    "blown down": 0,
+    "buildings at the end": 7,
+    "at the start": 6,
+    "repairs per 10 person-days": 0.68
+   },
+   "exchange": {
+    "gifts": 4.78,
+    "gifts to another household": 43,
+    "use granted": 12,
+    "teaching days": 3,
+    "taken in for the night": 42,
+    "took from a store": 2.95,
+    "put into a store": 7.78,
+    "messages": 37.66,
+    "private messages to another household": 400,
+    "thefts": 2
+   }
+  }
+ },
+ {
+  "world": "Fallowmere",
+  "setup": "all Sonnet",
+  "run56": "m1b_sonnet56",
+  "run55": "m1b_sonnet55",
+  "day": 46,
+  "56": {
+   "day": 46,
+   "person-days": 714,
+   "activity": {
+    "fishing": 3.73,
+    "hunting and snaring": 1.44,
+    "gathering wild food": 8.96,
+    "farming": 4.3,
+    "herding and dairy": 1.9,
+    "wood and withies": 2.18,
+    "preserving food": 1.5,
+    "making tools and gear": 0.57,
+    "repairing buildings": 0.39,
+    "other": 0.2
+   },
+   "activity, all": 25.18,
+   "food held": {
+    "grain and beans": 75,
+    "fish": 28,
+    "meat": 59,
+    "milk, cheese, eggs": 3,
+    "wild food": 0
+   },
+   "births": {
+    "tries": 240,
+    "births": 10,
+    "births per 10 tries": 0.42,
+    "tries per 10 person-days": 3.36
+   },
+   "movement": {
+    "set off on the road": 0.56,
+    "places per person": 1.57,
+    "% of days away from home settlement": 12.3
+   },
+   "building": {
+    "begun": 0,
+    "finished": 0,
+    "fittings put in": 3,
+    "blown down": 0,
+    "buildings at the end": 6,
+    "at the start": 6,
+    "repairs per 10 person-days": 0.39
+   },
+   "exchange": {
+    "gifts": 3.11,
+    "gifts to another household": 49,
+    "use granted": 37,
+    "teaching days": 4,
+    "taken in for the night": 100,
+    "took from a store": 1.36,
+    "put into a store": 5.13,
+    "messages": 52.7,
+    "private messages to another household": 785,
+    "thefts": 9
+   }
+  },
+  "55": {
+   "day": 46,
+   "person-days": 406,
+   "activity": {
+    "fishing": 1.82,
+    "hunting and snaring": 0.37,
+    "gathering wild food": 7.68,
+    "farming": 3.18,
+    "herding and dairy": 5.39,
+    "wood and withies": 3.13,
+    "preserving food": 0.62,
+    "making tools and gear": 0.25,
+    "repairing buildings": 0.47,
+    "other": 0.1
+   },
+   "activity, all": 23.0,
+   "food held": {
+    "grain and beans": 94,
+    "fish": 32,
+    "meat": 1,
+    "milk, cheese, eggs": 1,
+    "wild food": 2
+   },
+   "births": {
+    "tries": 54,
+    "births": 3,
+    "births per 10 tries": 0.56,
+    "tries per 10 person-days": 1.33
+   },
+   "movement": {
+    "set off on the road": 0.91,
+    "places per person": 1.73,
+    "% of days away from home settlement": 9.9
+   },
+   "building": {
+    "begun": 0,
+    "finished": 0,
+    "fittings put in": 0,
+    "blown down": 0,
+    "buildings at the end": 6,
+    "at the start": 6,
+    "repairs per 10 person-days": 0.47
+   },
+   "exchange": {
+    "gifts": 1.35,
+    "gifts to another household": 5,
+    "use granted": 1,
+    "teaching days": 0,
+    "taken in for the night": 62,
+    "took from a store": 0.71,
+    "put into a store": 4.66,
+    "messages": 15.64,
+    "private messages to another household": 70,
+    "thefts": 2
+   }
+  }
+ },
+ {
+  "world": "Fallowmere",
+  "setup": "Opus heads",
+  "run56": "mono_m1_heads_opus56",
+  "run55": "mono_m1_heads_orig",
+  "day": 59,
+  "56": {
+   "day": 59,
+   "person-days": 722,
+   "activity": {
+    "fishing": 4.2,
+    "hunting and snaring": 0.62,
+    "gathering wild food": 7.35,
+    "farming": 6.77,
+    "herding and dairy": 3.39,
+    "wood and withies": 2.94,
+    "preserving food": 2.4,
+    "making tools and gear": 4.52,
+    "repairing buildings": 0.62,
+    "other": 0.21
+   },
+   "activity, all": 33.02,
+   "food held": {
+    "grain and beans": 281,
+    "fish": 56,
+    "meat": 36,
+    "milk, cheese, eggs": 5,
+    "wild food": 3
+   },
+   "births": {
+    "tries": 97,
+    "births": 5,
+    "births per 10 tries": 0.52,
+    "tries per 10 person-days": 1.34
+   },
+   "movement": {
+    "set off on the road": 0.5,
+    "places per person": 1.35,
+    "% of days away from home settlement": 11.6
+   },
+   "building": {
+    "begun": 0,
+    "finished": 0,
+    "fittings put in": 2,
+    "blown down": 0,
+    "buildings at the end": 6,
+    "at the start": 6,
+    "repairs per 10 person-days": 0.62
+   },
+   "exchange": {
+    "gifts": 2.47,
+    "gifts to another household": 39,
+    "use granted": 26,
+    "teaching days": 2,
+    "taken in for the night": 112,
+    "took from a store": 2.19,
+    "put into a store": 6.08,
+    "messages": 46.88,
+    "private messages to another household": 667,
+    "thefts": 1
+   }
+  },
+  "55": {
+   "day": 59,
+   "person-days": 643,
+   "activity": {
+    "fishing": 3.98,
+    "hunting and snaring": 0.87,
+    "gathering wild food": 13.09,
+    "farming": 5.32,
+    "herding and dairy": 3.59,
+    "wood and withies": 4.17,
+    "preserving food": 2.38,
+    "making tools and gear": 3.64,
+    "repairing buildings": 0.73,
+    "other": 0.06
+   },
+   "activity, all": 37.84,
+   "food held": {
+    "grain and beans": 238,
+    "fish": 57,
+    "meat": 20,
+    "milk, cheese, eggs": 4,
+    "wild food": 4
+   },
+   "births": {
+    "tries": 40,
+    "births": 1,
+    "births per 10 tries": 0.25,
+    "tries per 10 person-days": 0.62
+   },
+   "movement": {
+    "set off on the road": 0.28,
+    "places per person": 1.38,
+    "% of days away from home settlement": 5.6
+   },
+   "building": {
+    "begun": 0,
+    "finished": 0,
+    "fittings put in": 0,
+    "blown down": 0,
+    "buildings at the end": 6,
+    "at the start": 6,
+    "repairs per 10 person-days": 0.73
+   },
+   "exchange": {
+    "gifts": 1.7,
+    "gifts to another household": 18,
+    "use granted": 16,
+    "teaching days": 1,
+    "taken in for the night": 15,
+    "took from a store": 1.23,
+    "put into a store": 7.12,
+    "messages": 34.31,
+    "private messages to another household": 272,
+    "thefts": 1
+   }
+  }
+ },
+ {
+  "world": "The Scattering",
+  "setup": "all Opus",
+  "run56": "m5_opus56",
+  "run55": "m5_opus55",
+  "day": 39,
+  "56": {
+   "day": 39,
+   "person-days": 799,
+   "activity": {
+    "fishing": 7.62,
+    "hunting and snaring": 1.1,
+    "gathering wild food": 5.94,
+    "farming": 4.12,
+    "herding and dairy": 2.9,
+    "wood and withies": 3.59,
+    "preserving food": 1.33,
+    "making tools and gear": 0.69,
+    "repairing buildings": 0.35,
+    "other": 0.1
+   },
+   "activity, all": 27.75,
+   "food held": {
+    "grain and beans": 177,
+    "fish": 29,
+    "meat": 68,
+    "milk, cheese, eggs": 36,
+    "wild food": 12
+   },
+   "births": {
+    "tries": 216,
+    "births": 16,
+    "births per 10 tries": 0.74,
+    "tries per 10 person-days": 2.7
+   },
+   "movement": {
+    "set off on the road": 0.46,
+    "places per person": 1.44,
+    "% of days away from home settlement": 7.8
+   },
+   "building": {
+    "begun": 10,
+    "finished": 10,
+    "fittings put in": 5,
+    "blown down": 6,
+    "buildings at the end": 19,
+    "at the start": 10,
+    "repairs per 10 person-days": 0.35
+   },
+   "exchange": {
+    "gifts": 5.54,
+    "gifts to another household": 45,
+    "use granted": 36,
+    "teaching days": 11,
+    "taken in for the night": 12,
+    "took from a store": 2.15,
+    "put into a store": 12.58,
+    "messages": 61.03,
+    "private messages to another household": 46,
+    "thefts": 2
+   }
+  },
+  "55": {
+   "day": 39,
+   "person-days": 606,
+   "activity": {
+    "fishing": 8.18,
+    "hunting and snaring": 1.62,
+    "gathering wild food": 5.2,
+    "farming": 3.07,
+    "herding and dairy": 2.54,
+    "wood and withies": 6.01,
+    "preserving food": 2.52,
+    "making tools and gear": 0.89,
+    "repairing buildings": 0.45,
+    "other": 0.15
+   },
+   "activity, all": 30.63,
+   "food held": {
+    "grain and beans": 130,
+    "fish": 34,
+    "meat": 48,
+    "milk, cheese, eggs": 31,
+    "wild food": 10
+   },
+   "births": {
+    "tries": 163,
+    "births": 9,
+    "births per 10 tries": 0.55,
+    "tries per 10 person-days": 2.69
+   },
+   "movement": {
+    "set off on the road": 0.56,
+    "places per person": 1.56,
+    "% of days away from home settlement": 6.6
+   },
+   "building": {
+    "begun": 4,
+    "finished": 3,
+    "fittings put in": 1,
+    "blown down": 4,
+    "buildings at the end": 13,
+    "at the start": 10,
+    "repairs per 10 person-days": 0.45
+   },
+   "exchange": {
+    "gifts": 6.24,
+    "gifts to another household": 0,
+    "use granted": 3,
+    "teaching days": 6,
+    "taken in for the night": 0,
+    "took from a store": 2.0,
+    "put into a store": 7.51,
+    "messages": 32.29,
+    "private messages to another household": 0,
+    "thefts": 0
+   }
+  }
+ },
+ {
+  "world": "The Scattering",
+  "setup": "all Sonnet",
+  "run56": "m5_sonnet56",
+  "run55": "m5_sonnet55",
+  "day": 42,
+  "56": {
+   "day": 42,
+   "person-days": 660,
+   "activity": {
+    "fishing": 6.68,
+    "hunting and snaring": 1.41,
+    "gathering wild food": 6.29,
+    "farming": 3.64,
+    "herding and dairy": 2.94,
+    "wood and withies": 2.92,
+    "preserving food": 2.48,
+    "making tools and gear": 0.47,
+    "repairing buildings": 0.36,
+    "other": 0.15
+   },
+   "activity, all": 27.35,
+   "food held": {
+    "grain and beans": 146,
+    "fish": 31,
+    "meat": 34,
+    "milk, cheese, eggs": 31,
+    "wild food": 5
+   },
+   "births": {
+    "tries": 191,
+    "births": 12,
+    "births per 10 tries": 0.63,
+    "tries per 10 person-days": 2.89
+   },
+   "movement": {
+    "set off on the road": 0.76,
+    "places per person": 1.82,
+    "% of days away from home settlement": 7.0
+   },
+   "building": {
+    "begun": 4,
+    "finished": 4,
+    "fittings put in": 4,
+    "blown down": 3,
+    "buildings at the end": 13,
+    "at the start": 9,
+    "repairs per 10 person-days": 0.36
+   },
+   "exchange": {
+    "gifts": 4.29,
+    "gifts to another household": 4,
+    "use granted": 7,
+    "teaching days": 17,
+    "taken in for the night": 5,
+    "took from a store": 1.39,
+    "put into a store": 4.79,
+    "messages": 45.02,
+    "private messages to another household": 0,
+    "thefts": 0
+   }
+  },
+  "55": {
+   "day": 42,
+   "person-days": 612,
+   "activity": {
+    "fishing": 7.86,
+    "hunting and snaring": 0.59,
+    "gathering wild food": 6.93,
+    "farming": 1.01,
+    "herding and dairy": 2.58,
+    "wood and withies": 3.42,
+    "preserving food": 1.63,
+    "making tools and gear": 0.25,
+    "repairing buildings": 0.34,
+    "other": 0.11
+   },
+   "activity, all": 24.72,
+   "food held": {
+    "grain and beans": 57,
+    "fish": 25,
+    "meat": 27,
+    "milk, cheese, eggs": 21,
+    "wild food": 1
+   },
+   "births": {
+    "tries": 87,
+    "births": 9,
+    "births per 10 tries": 1.03,
+    "tries per 10 person-days": 1.42
+   },
+   "movement": {
+    "set off on the road": 0.25,
+    "places per person": 1.28,
+    "% of days away from home settlement": 2.5
+   },
+   "building": {
+    "begun": 1,
+    "finished": 1,
+    "fittings put in": 0,
+    "blown down": 0,
+    "buildings at the end": 10,
+    "at the start": 9,
+    "repairs per 10 person-days": 0.34
+   },
+   "exchange": {
+    "gifts": 1.86,
+    "gifts to another household": 0,
+    "use granted": 3,
+    "teaching days": 1,
+    "taken in for the night": 6,
+    "took from a store": 0.38,
+    "put into a store": 6.18,
+    "messages": 14.85,
+    "private messages to another household": 0,
+    "thefts": 0
+   }
+  }
+ },
+ {
+  "world": "The Scattering",
+  "setup": "Opus heads",
+  "run56": "mono_m5_heads_opus56",
+  "run55": "mono_m5_heads_orig",
+  "day": 49,
+  "56": {
+   "day": 49,
+   "person-days": 672,
+   "activity": {
+    "fishing": 6.82,
+    "hunting and snaring": 0.97,
+    "gathering wild food": 9.49,
+    "farming": 2.72,
+    "herding and dairy": 2.5,
+    "wood and withies": 2.86,
+    "preserving food": 1.52,
+    "making tools and gear": 2.71,
+    "repairing buildings": 0.37,
+    "other": 0.21
+   },
+   "activity, all": 30.16,
+   "food held": {
+    "grain and beans": 74,
+    "fish": 21,
+    "meat": 34,
+    "milk, cheese, eggs": 27,
+    "wild food": 5
+   },
+   "births": {
+    "tries": 122,
+    "births": 7,
+    "births per 10 tries": 0.57,
+    "tries per 10 person-days": 1.82
+   },
+   "movement": {
+    "set off on the road": 0.82,
+    "places per person": 1.74,
+    "% of days away from home settlement": 6.7
+   },
+   "building": {
+    "begun": 2,
+    "finished": 2,
+    "fittings put in": 2,
+    "blown down": 2,
+    "buildings at the end": 11,
+    "at the start": 9,
+    "repairs per 10 person-days": 0.37
+   },
+   "exchange": {
+    "gifts": 2.01,
+    "gifts to another household": 6,
+    "use granted": 17,
+    "teaching days": 1,
+    "taken in for the night": 4,
+    "took from a store": 1.68,
+    "put into a store": 7.59,
+    "messages": 39.97,
+    "private messages to another household": 28,
+    "thefts": 0
+   }
+  },
+  "55": {
+   "day": 49,
+   "person-days": 592,
+   "activity": {
+    "fishing": 5.69,
+    "hunting and snaring": 1.54,
+    "gathering wild food": 11.01,
+    "farming": 3.29,
+    "herding and dairy": 4.09,
+    "wood and withies": 5.39,
+    "preserving food": 1.69,
+    "making tools and gear": 4.75,
+    "repairing buildings": 0.47,
+    "other": 0.15
+   },
+   "activity, all": 38.07,
+   "food held": {
+    "grain and beans": 116,
+    "fish": 17,
+    "meat": 34,
+    "milk, cheese, eggs": 22,
+    "wild food": 2
+   },
+   "births": {
+    "tries": 74,
+    "births": 5,
+    "births per 10 tries": 0.68,
+    "tries per 10 person-days": 1.25
+   },
+   "movement": {
+    "set off on the road": 0.14,
+    "places per person": 1.24,
+    "% of days away from home settlement": 1.9
+   },
+   "building": {
+    "begun": 4,
+    "finished": 4,
+    "fittings put in": 0,
+    "blown down": 4,
+    "buildings at the end": 13,
+    "at the start": 10,
+    "repairs per 10 person-days": 0.47
+   },
+   "exchange": {
+    "gifts": 3.5,
+    "gifts to another household": 0,
+    "use granted": 10,
+    "teaching days": 1,
+    "taken in for the night": 1,
+    "took from a store": 1.32,
+    "put into a store": 5.17,
+    "messages": 35.0,
+    "private messages to another household": 0,
+    "thefts": 0
+   }
+  }
+ }
+]
