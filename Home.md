@@ -32,7 +32,7 @@
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 
-## Active threads (33)
+## Active threads (34)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -65,6 +65,7 @@
 **37.4**
 - [[W-113 Consolidating 37.4's threads and the open asks|Consolidating 37.4's threads and the open asks (W-113)]]  
   next: Zach: the six grouped decisions
+- [[W4-3 The benchmark worlds again, all Haiku, with the written craft lines on|The benchmark worlds again, all Haiku, with the written craft lines on (W4-3)]]
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  

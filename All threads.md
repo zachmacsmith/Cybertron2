@@ -75,6 +75,7 @@
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]] (queued)
 - [[WB-4 Direct-proof checks from neon's invariant proposal|Direct-proof checks from neon's invariant proposal (WB-4)]] (queued)
 - [[WV-4 The land generator redesigned, scoped|The land generator redesigned, scoped (WV-4)]] (paused)
+- [[W4-3 The benchmark worlds again, all Haiku, with the written craft lines on|The benchmark worlds again, all Haiku, with the written craft lines on (W4-3)]] (active)
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]] (active)
 - [[WV-3 The c2viz map caught up to the engine|The c2viz map caught up to the engine (WV-3)]] (active)
 - [[W4-2 Every engine mechanic and every proposed extension audited against…|Every engine mechanic and every proposed extension audited against… (W4-2)]] (waiting)
