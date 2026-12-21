@@ -32,4 +32,4 @@ none
 - [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - [[38.70 The first peoples run Twin Hollows, Opus against Sonnet, 100…|38.70: The first peoples run: Twin Hollows, Opus against Sonnet, 100…]]
 - [[38.71 From a world with these properties to a world what went…|38.71: From "a world with these properties" to a world: what went…]]
-- *and 3 index or audit notes*
+- *and 4 index or audit notes*

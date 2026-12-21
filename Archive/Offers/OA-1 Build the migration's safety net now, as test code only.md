@@ -35,4 +35,4 @@ updated: "2026-12-08"
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

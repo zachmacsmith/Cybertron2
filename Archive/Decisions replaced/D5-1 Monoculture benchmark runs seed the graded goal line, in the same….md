@@ -31,3 +31,4 @@ conversation (23 Nov: "The graded line is the point I want the same wording for 
 - [[Aims|Aims]]
 - [[02 The statement the one file an author writes to ask for a world|02: The statement: the one file an author writes to ask for a world]]
 - [[03 The orchestrator the stage contract, keys, cache, repair…|03: The orchestrator: the stage contract, keys, cache, repair…]]
+- *and 1 index or audit notes*

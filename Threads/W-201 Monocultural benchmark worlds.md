@@ -76,3 +76,4 @@ exploration proposal written (proposals/monoculture_worlds.md): axes, a 12-world
 - [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
 - [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
 - [[A stable engine for comparative runs everything built so far tidied…|A stable engine for comparative runs: everything built so far tidied…]]
+- *and 1 index or audit notes*

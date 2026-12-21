@@ -24,4 +24,4 @@ Zach 23 Nov (B1): 'is there any way to cut the ice or fish in a forzen river or 
 ## Mentioned by
 - [[The integrated design's open questions, in one place|The integrated design's open questions, in one place]]
 - [[The generator's stages as data what each computes, in what form, and…|The generator's stages as data: what each computes, in what form, and…]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

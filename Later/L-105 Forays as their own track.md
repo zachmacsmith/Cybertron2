@@ -42,4 +42,5 @@ updated: "2026-11-22"
 - [[01 The world format the built world on disk, field by field|01: The world format: the built world on disk, field by field]]
 - [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
 - [[03 failures that trace, or may trace, to how a world is stored…|03: failures that trace, or may trace, to how a world is stored…]]
-- *and 7 index or audit notes*
+- [[C. People, society, knowledge and the interface|C. People, society, knowledge and the interface]]
+- *and 8 index or audit notes*

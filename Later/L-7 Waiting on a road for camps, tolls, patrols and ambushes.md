@@ -30,4 +30,4 @@ Waiting on a road for camps, tolls, patrols and ambushes (bandits)
 - [[04 Land, features, climate and settlement (the land and place layers)|04: Land, features, climate and settlement (the land and place layers)]]
 - [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]
 - [[38.51 The decisions now open, in one list (2 Nov)|38.51: The decisions now open, in one list (2 Nov)]]
-- *and 3 index or audit notes*
+- *and 4 index or audit notes*

@@ -50,4 +50,5 @@ conversation ("I would adopt it where ... whoever gives care that day ... whoeve
 - [[38.41 Combe, the first run of the belief-built message (c1_combe…|38.41: Combe, the first run of the belief-built message (c1_combe…]]
 - [[38.53 The goal probe does a goal, and how it is worded, change what…|38.53: The goal probe: does a goal, and how it is worded, change what…]]
 - [[38.70b Twin Hollows run 1, what the agents said and did (qualitative)|38.70b: Twin Hollows run 1, what the agents said and did (qualitative)]]
+- [[E. The admission pipeline what exists, what is missing, the smallest…|E. The admission pipeline: what exists, what is missing, the smallest…]]
 - *and 4 index or audit notes*

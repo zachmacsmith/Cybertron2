@@ -52,4 +52,4 @@ started
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[08 Independent design critique of the generator redesign package…|08: Independent design critique of the generator redesign package…]]
 - [[09 The integrator's answer to the critique (08)|09: The integrator's answer to the critique (08)]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

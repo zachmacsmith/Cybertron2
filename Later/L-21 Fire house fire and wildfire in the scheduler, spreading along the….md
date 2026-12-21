@@ -35,4 +35,5 @@ Fire: house fire and wildfire in the scheduler, spreading along the parcel graph
 - [[02s build brief for 37.4 the parcel graph, herds, fences, hidden…|02s: build brief for 37.4: the parcel graph, herds, fences, hidden…]]
 - [[02zo · What is open in 37.2's area, after sweeping every proposal (5…|02zo · What is open in 37.2's area, after sweeping every proposal (5…]]
 - [[02zzl the environment as the engine runs it, and as the generator…|02zzl: the environment as the engine runs it, and as the generator…]]
+- [[B. Making, keeping, building, materials, movement and the physical…|B. Making, keeping, building, materials, movement and the physical…]]
 - *and 3 index or audit notes*

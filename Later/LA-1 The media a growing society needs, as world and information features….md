@@ -21,4 +21,4 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

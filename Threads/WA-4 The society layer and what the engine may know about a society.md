@@ -50,4 +50,4 @@ started
 - [[CA-3 speccorearchitecture.md|spec/core/architecture.md (CA-3)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

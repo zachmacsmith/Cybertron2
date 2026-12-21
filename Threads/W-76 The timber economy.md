@@ -52,6 +52,7 @@ started
 - [[L-167 The dead hedge and cheaper crop protection, thought through|The dead hedge and cheaper crop protection, thought through (L-167)]]
 - [[L-188 Smaller regressions from the wave|Smaller regressions from the wave (L-188)]]
 - [[The building clock making durable things at their real share of a…|The building clock: making durable things at their real share of a…]]
+- [[Capability-driven development a card for every mechanic, a pipeline…|Capability-driven development: a card for every mechanic, a pipeline…]]
 - [[The build plan|The build plan]]
 - [[U0 the basis in code (stage 1)|U0: the basis in code (stage 1)]]
 - [[U10. Tanning and pollution bark, lime from ash, the tan pits…|U10. Tanning and pollution: bark, lime from ash, the tan pits…]]
@@ -66,5 +67,5 @@ started
 - [[Design wave part 2 materials and making (withies, cord and flax…|Design wave part 2: materials and making (withies, cord and flax…]]
 - [[Design wave part 3a, keeping processing containers, the smokehouse…|Design wave part 3a, keeping: processing containers, the smokehouse…]]
 - [[Design wave part 4, the people what they are told, what they know…|Design wave part 4, the people: what they are told, what they know…]]
-- [[The timber economy a scouting note (the real ladder, what the engine…|The timber economy: a scouting note (the real ladder, what the engine…]]
-- *and 6 index or audit notes*
+- … and 1 more
+- *and 7 index or audit notes*

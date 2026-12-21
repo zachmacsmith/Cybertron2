@@ -17,3 +17,7 @@ updated: "2026-12-08"
 
 ## Linked
 - parent: [[W-204 200-day monoculture runs on Fallowmere and the Scattering, the five…|200-day monoculture runs on Fallowmere and the Scattering, the five… (W-204)]]
+
+
+## Mentioned by
+- [[C. People, society, knowledge and the interface|C. People, society, knowledge and the interface]]

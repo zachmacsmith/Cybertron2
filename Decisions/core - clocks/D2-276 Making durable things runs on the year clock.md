@@ -38,4 +38,4 @@ conversation (22 Nov: "conversation (22 Nov: "Let's try this redesign tbh. I thi
 - [[Design wave part 3a, keeping processing containers, the smokehouse…|Design wave part 3a, keeping: processing containers, the smokehouse…]]
 - [[Design wave part 3b, taking set and tend, snares, the weir, nets…|Design wave part 3b, taking: set and tend, snares, the weir, nets…]]
 - [[The timber economy a scouting note (the real ladder, what the engine…|The timber economy: a scouting note (the real ladder, what the engine…]]
-- *and 4 index or audit notes*
+- *and 5 index or audit notes*

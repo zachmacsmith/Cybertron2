@@ -21,3 +21,7 @@ updated: "2026-12-08"
 
 ## Linked
 - parent: [[W-202 World 0 live runs|World 0 live runs (W-202)]]
+
+
+## Mentioned by
+- [[C. People, society, knowledge and the interface|C. People, society, knowledge and the interface]]

@@ -30,4 +30,4 @@ conversation (8 Dec: "Yes"), answering [[QA-26 Whether acts are planned as an or
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[Time within a day|Time within a day]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

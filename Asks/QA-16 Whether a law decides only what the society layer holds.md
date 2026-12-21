@@ -27,4 +27,5 @@ updated: "2026-12-08"
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[Society and the engine|Society and the engine]]
 - [[Second review of the world format's schema §6, the target shape|Second review of the world format's schema: §6, the target shape]]
+- [[C. People, society, knowledge and the interface|C. People, society, knowledge and the interface]]
 - *and 2 index or audit notes*

@@ -23,4 +23,5 @@ Zach 23 Nov: 'I agree limestone will be connecting both the quarrying and leathe
 
 ## Mentioned by
 - [[The integrated design's open questions, in one place|The integrated design's open questions, in one place]]
-- *and 2 index or audit notes*
+- [[B. Making, keeping, building, materials, movement and the physical…|B. Making, keeping, building, materials, movement and the physical…]]
+- *and 3 index or audit notes*

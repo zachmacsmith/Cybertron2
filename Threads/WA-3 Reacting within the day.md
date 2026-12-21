@@ -41,4 +41,4 @@ started
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

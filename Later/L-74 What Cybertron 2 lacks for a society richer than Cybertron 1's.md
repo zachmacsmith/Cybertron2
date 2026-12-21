@@ -28,4 +28,5 @@ updated: "2026-11-22"
 - [[09 Mapping economic layers onto the engine, from foragers to the…|09: Mapping economic layers onto the engine, from foragers to the…]]
 - [[14 War, force and the economy (16 Nov 2026)|14: War, force and the economy (16 Nov 2026)]]
 - [[Audit of 37.2's replies, 22 Oct to 8 Nov 2026 commitments and…|Audit of 37.2's replies, 22 Oct to 8 Nov 2026: commitments and…]]
-- *and 4 index or audit notes*
+- [[C. People, society, knowledge and the interface|C. People, society, knowledge and the interface]]
+- *and 5 index or audit notes*

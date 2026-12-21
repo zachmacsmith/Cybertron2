@@ -19,3 +19,4 @@ Found by bench from [[W-204 200-day monoculture runs on Fallowmere and the Scatt
 
 ## Mentioned by
 - [[Each craft's lines by familiarity|Each craft's lines by familiarity]]
+- [[B. Making, keeping, building, materials, movement and the physical…|B. Making, keeping, building, materials, movement and the physical…]]

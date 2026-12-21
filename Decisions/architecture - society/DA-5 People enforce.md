@@ -34,4 +34,4 @@ conversation (7 Dec: "People enforce."), answering [[QA-15 Whether an institutio
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[Society and the engine|Society and the engine]]
 - [[The world rules|The world rules]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

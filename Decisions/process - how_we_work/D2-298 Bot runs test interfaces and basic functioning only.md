@@ -48,4 +48,5 @@ conversation (22 Nov: "Stop overcorrecting on bot runs they can test basic inter
 - [[Stage 4 of the fishing, hunting and materials wave signs, people and…|Stage 4 of the fishing, hunting and materials wave: signs, people and…]]
 - [[Brief the waters calibrated across many generated environments…|Brief: the waters calibrated across many generated environments…]]
 - [[Survey B making, taking and keeping (W-110, agent B)|Survey B: making, taking and keeping (W-110, agent B)]]
+- [[E. The admission pipeline what exists, what is missing, the smallest…|E. The admission pipeline: what exists, what is missing, the smallest…]]
 - *and 2 index or audit notes*

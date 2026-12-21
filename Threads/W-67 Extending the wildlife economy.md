@@ -82,4 +82,4 @@ started
 - [[L-170 Fowling the methods|Fowling: the methods (L-170)]]
 - [[L-171 Tanning and leather|Tanning and leather (L-171)]]
 - … and 6 more
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

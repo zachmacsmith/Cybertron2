@@ -38,4 +38,5 @@ updated: "2026-11-22"
 - [[02w build brief for 37.4 children and reproduction (Package D)|02w: build brief for 37.4: children and reproduction (Package D)]]
 - [[17 The household's own work, care and kinship (16 Nov 2026)|17: The household's own work, care and kinship (16 Nov 2026)]]
 - [[Audit of 37.2's replies, 22 Oct to 8 Nov 2026 commitments and…|Audit of 37.2's replies, 22 Oct to 8 Nov 2026: commitments and…]]
-- *and 3 index or audit notes*
+- [[C. People, society, knowledge and the interface|C. People, society, knowledge and the interface]]
+- *and 4 index or audit notes*

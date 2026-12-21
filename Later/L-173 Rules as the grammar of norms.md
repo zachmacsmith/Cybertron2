@@ -23,4 +23,4 @@ Speculation, Zach 23 Nov; proposals/rules_as_norms.md.
 
 ## Mentioned by
 - [[QA-15 Whether an institution's rule may make the engine refuse its own…|Whether an institution's rule may make the engine refuse its own… (QA-15)]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

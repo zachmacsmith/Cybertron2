@@ -15,4 +15,5 @@ started
 
 ## Mentioned by
 - [[L-13 Economy options kept out of the first worlds|Economy options kept out of the first worlds (L-13)]]
-- *and 1 index or audit notes*
+- [[B. Making, keeping, building, materials, movement and the physical…|B. Making, keeping, building, materials, movement and the physical…]]
+- *and 2 index or audit notes*

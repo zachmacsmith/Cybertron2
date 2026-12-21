@@ -20,4 +20,4 @@ Zach, 14 Nov: fish oil seems potentially valid. Proposed in economy_web.md and 0
 
 
 ## Mentioned by
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

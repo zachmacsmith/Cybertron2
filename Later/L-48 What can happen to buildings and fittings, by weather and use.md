@@ -39,4 +39,5 @@ updated: "2026-11-22"
 - [[02zo · What is open in 37.2's area, after sweeping every proposal (5…|02zo · What is open in 37.2's area, after sweeping every proposal (5…]]
 - [[02zzl the environment as the engine runs it, and as the generator…|02zzl: the environment as the engine runs it, and as the generator…]]
 - [[38.51 The decisions now open, in one list (2 Nov)|38.51: The decisions now open, in one list (2 Nov)]]
+- [[B. Making, keeping, building, materials, movement and the physical…|B. Making, keeping, building, materials, movement and the physical…]]
 - *and 2 index or audit notes*

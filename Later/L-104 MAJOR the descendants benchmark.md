@@ -42,4 +42,5 @@ updated: "2026-11-22"
 - [[Audit of 37.2's replies, 9 to 19 Nov 2026 commitments and switches|Audit of 37.2's replies, 9 to 19 Nov 2026: commitments and switches]]
 - [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
 - [[38.69 Worlds for the peoples benchmark (design, for discussion)|38.69: Worlds for the peoples benchmark (design, for discussion)]]
-- *and 4 index or audit notes*
+- [[E. The admission pipeline what exists, what is missing, the smallest…|E. The admission pipeline: what exists, what is missing, the smallest…]]
+- *and 5 index or audit notes*

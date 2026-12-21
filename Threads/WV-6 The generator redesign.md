@@ -62,4 +62,4 @@ Research done 8 Dec: survey plus seven notes in docs/review/37_growth/02zzzq_pip
 - [[03 (Opus) failures that trace, or may trace, to how a world is…|03 (Opus): failures that trace, or may trace, to how a world is…]]
 - [[05 how other generators make, store and extend worlds (Fable)|05: how other generators make, store and extend worlds (Fable)]]
 - [[02zzzq the forward generation pipeline as it stands (8 Dec 2026)|02zzzq: the forward generation pipeline as it stands (8 Dec 2026)]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

@@ -27,3 +27,4 @@ updated: "2026-12-08"
 - [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]
 - [[O-210 A Fallowmere where growth can last 200 days|A Fallowmere where growth can last 200 days (O-210)]]
 - [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
+- [[C. People, society, knowledge and the interface|C. People, society, knowledge and the interface]]

@@ -31,4 +31,4 @@ updated: "2026-12-08"
 - [[Society and the engine|Society and the engine]]
 - [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
 - [[Second review of the world format's schema §6, the target shape|Second review of the world format's schema: §6, the target shape]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

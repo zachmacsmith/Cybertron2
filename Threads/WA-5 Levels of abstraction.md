@@ -29,4 +29,4 @@ started
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[Levels of abstraction behaviour and recipes at levels behind one…|Levels of abstraction: behaviour and recipes at levels behind one…]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

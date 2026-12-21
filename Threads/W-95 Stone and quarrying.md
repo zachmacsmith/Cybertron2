@@ -18,3 +18,5 @@ started
 
 ## Mentioned by
 - [[L-172 Limestone and lime|Limestone and lime (L-172)]]
+- [[Capability-driven development a card for every mechanic, a pipeline…|Capability-driven development: a card for every mechanic, a pipeline…]]
+- *and 1 index or audit notes*

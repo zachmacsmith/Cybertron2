@@ -84,3 +84,4 @@ started
 - [[O-212 Redo the 138 craft descriptions so each names the need it answers and…|Redo the 138 craft descriptions so each names the need it answers and… (O-212)]]
 - [[O-214 A leverage world on the cybertron2 needs|A leverage world on the cybertron2 needs (O-214)]]
 - [[O-222 Write up a proposal|Write up a proposal (O-222)]]
+- *and 1 index or audit notes*

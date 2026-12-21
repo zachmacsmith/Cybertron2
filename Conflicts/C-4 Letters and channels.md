@@ -29,4 +29,5 @@ Letters and channels
 - [[02zo · What is open in 37.2's area, after sweeping every proposal (5…|02zo · What is open in 37.2's area, after sweeping every proposal (5…]]
 - [[Review 38.20 the decisions still open, by what they block|Review 38.20: the decisions still open, by what they block]]
 - [[38.51 The decisions now open, in one list (2 Nov)|38.51: The decisions now open, in one list (2 Nov)]]
+- [[C. People, society, knowledge and the interface|C. People, society, knowledge and the interface]]
 - *and 3 index or audit notes*

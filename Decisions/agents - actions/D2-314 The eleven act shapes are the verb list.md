@@ -42,4 +42,4 @@ conversation (23 Nov: "1. A3 yes")
 - [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
 - [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]
 - [[03 (Opus) failures that trace, or may trace, to how a world is…|03 (Opus): failures that trace, or may trace, to how a world is…]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

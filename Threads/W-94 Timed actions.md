@@ -32,4 +32,4 @@ started
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - [[When signs and outcomes reach people (a survey of the engine, 23 Nov…|When signs and outcomes reach people (a survey of the engine, 23 Nov…]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

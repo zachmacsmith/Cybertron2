@@ -25,5 +25,6 @@ started
 - [[L-146 Peat as fuel where there is bog|Peat as fuel where there is bog (L-146)]]
 - [[L-149 Gulls and other coastal birds, with the coast|Gulls and other coastal birds, with the coast (L-149)]]
 - [[L-181 Designed but sent later by the design itself|Designed but sent later by the design itself (L-181)]]
+- [[Capability-driven development a card for every mechanic, a pipeline…|Capability-driven development: a card for every mechanic, a pipeline…]]
 - [[The build plan|The build plan]]
-- *and 3 index or audit notes*
+- *and 4 index or audit notes*

@@ -29,3 +29,4 @@ conversation (28 Nov: "try not telling them which households are which. Will the
 - [[W-210 Design the first bicultural world|Design the first bicultural world (W-210)]]
 - [[The first bicultural world Marchwater|The first bicultural world: Marchwater]]
 - [[The second bicultural world Narrowdale|The second bicultural world: Narrowdale]]
+- [[C. People, society, knowledge and the interface|C. People, society, knowledge and the interface]]

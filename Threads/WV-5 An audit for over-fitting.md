@@ -39,4 +39,5 @@ audit done 8 Dec: docs/review/37_growth/02zzzp_overfit/README.md; three areas re
 - [[Proposal failures as evidence, and building kept apart from judging…|Proposal: failures as evidence, and building kept apart from judging…]]
 - [[Proposal the world states its present, and the generator fills and…|Proposal: the world states its present, and the generator fills and…]]
 - [[02zzzo the prototype's results (7 Dec 2026)|02zzzo: the prototype's results (7 Dec 2026)]]
+- [[E. The admission pipeline what exists, what is missing, the smallest…|E. The admission pipeline: what exists, what is missing, the smallest…]]
 - *and 1 index or audit notes*

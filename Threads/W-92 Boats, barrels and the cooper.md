@@ -20,4 +20,5 @@ started
 - [[L-13 Economy options kept out of the first worlds|Economy options kept out of the first worlds (L-13)]]
 - [[L-38 Travel by water|Travel by water (L-38)]]
 - [[L-125 Brief 5's fen and boats half (pack K4's rest)|Brief 5's fen and boats half (pack K4's rest) (L-125)]]
-- *and 2 index or audit notes*
+- [[B. Making, keeping, building, materials, movement and the physical…|B. Making, keeping, building, materials, movement and the physical…]]
+- *and 3 index or audit notes*

@@ -28,4 +28,4 @@ Zach, 22 Nov: how would this even work? Wouldn't this be a cultural thing and re
 - [[The world rules|The world rules]]
 - [[Wave 1, part 1 the physical basis (weights, shelf lives, making…|Wave 1, part 1: the physical basis (weights, shelf lives, making…]]
 - [[The timber economy a scouting note (the real ladder, what the engine…|The timber economy: a scouting note (the real ladder, what the engine…]]
-- *and 4 index or audit notes*
+- *and 5 index or audit notes*

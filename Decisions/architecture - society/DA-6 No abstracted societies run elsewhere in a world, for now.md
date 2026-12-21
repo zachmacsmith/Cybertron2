@@ -26,4 +26,4 @@ conversation (8 Dec: "I don't want the abstracted societies running elsewhere, a
 - [[Levels of abstraction behaviour and recipes at levels behind one…|Levels of abstraction: behaviour and recipes at levels behind one…]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - [[Society and the engine|Society and the engine]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

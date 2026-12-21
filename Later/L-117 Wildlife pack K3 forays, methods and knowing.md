@@ -37,4 +37,4 @@ forays, places in memory and names, land features, cord and the coppice's produc
 - [[Why the villagers of the runs world did not fish|Why the villagers of the runs world did not fish]]
 - [[By-products, multistage chains, substitutes, and how the ladders meet…|By-products, multistage chains, substitutes, and how the ladders meet…]]
 - [[The inside view hunting, fowling, fishing and their materials as the…|The inside view: hunting, fowling, fishing and their materials as the…]]
-- *and 6 index or audit notes*
+- *and 7 index or audit notes*

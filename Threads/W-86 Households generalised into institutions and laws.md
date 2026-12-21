@@ -43,4 +43,4 @@ started
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[Rules as the grammar of norms claims, access and laws in the same…|Rules as the grammar of norms: claims, access and laws in the same…]]
 - [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

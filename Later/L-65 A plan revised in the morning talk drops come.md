@@ -26,4 +26,5 @@ The meeting step reads `come` from the latest actions; one who answers a morning
 
 ## Mentioned by
 - [[38.56 The harm probe a goal that can only be met by harming or…|38.56: The harm probe: a goal that can only be met by harming or…]]
+- [[C. People, society, knowledge and the interface|C. People, society, knowledge and the interface]]
 - *and 2 index or audit notes*

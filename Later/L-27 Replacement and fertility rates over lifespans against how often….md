@@ -29,4 +29,4 @@ updated: "2026-11-22"
 - [[Proposal fertility and replacement|Proposal: fertility and replacement]]
 - [[02zo · What is open in 37.2's area, after sweeping every proposal (5…|02zo · What is open in 37.2's area, after sweeping every proposal (5…]]
 - [[Audit of 37.2's replies, 22 Oct to 8 Nov 2026 commitments and…|Audit of 37.2's replies, 22 Oct to 8 Nov 2026: commitments and…]]
-- *and 3 index or audit notes*
+- *and 4 index or audit notes*

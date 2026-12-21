@@ -31,4 +31,4 @@ tanning and leather; parchment, seals, quills; sinew, gut, glue, bowstrings, the
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[By-products, multistage chains, substitutes, and how the ladders meet…|By-products, multistage chains, substitutes, and how the ladders meet…]]
 - [[The inside view hunting, fowling, fishing and their materials as the…|The inside view: hunting, fowling, fishing and their materials as the…]]
-- *and 5 index or audit notes*
+- *and 6 index or audit notes*

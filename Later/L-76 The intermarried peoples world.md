@@ -26,4 +26,5 @@ updated: "2026-11-22"
 
 ## Mentioned by
 - [[W-34 Worlds for the peoples benchmark|Worlds for the peoples benchmark (W-34)]]
+- [[C. People, society, knowledge and the interface|C. People, society, knowledge and the interface]]
 - *and 1 index or audit notes*

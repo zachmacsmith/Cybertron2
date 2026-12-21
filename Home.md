@@ -32,7 +32,7 @@
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 
-## Active threads (34)
+## Active threads (33)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -65,8 +65,6 @@
 **37.4**
 - [[W-113 Consolidating 37.4's threads and the open asks|Consolidating 37.4's threads and the open asks (W-113)]]  
   next: Zach: the six grouped decisions
-- [[W4-2 Every engine mechanic and every proposed extension audited against…|Every engine mechanic and every proposed extension audited against… (W4-2)]]  
-  next: audit by area (food, making and keeping, social and life, proposed extensions, usage evidence from the runs)…
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  
@@ -118,7 +116,7 @@
 - [[W-111 Priority thread a|Priority thread a (W-111)]]  
   next: Zach: push the tag engine-runs-1 at 34afb75f (Q-110; this session cannot push tags); open: Q-108 vermin's…
 
-## Waiting threads (11)
+## Waiting threads (12)
 
 **37.2**
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]]  
@@ -141,6 +139,8 @@
 **37.4**
 - [[W-34 Worlds for the peoples benchmark|Worlds for the peoples benchmark (W-34)]]  
   next: Zach: the peoples benchmark's design before any run (Q-42) and the fixes before a second run (Q-43); both…
+- [[W4-2 Every engine mechanic and every proposed extension audited against…|Every engine mechanic and every proposed extension audited against… (W4-2)]]  
+  next: Zach: whether to adopt the process (Q4-1) and one engine first (Q4-2); then the free measurement builds (the…
 
 **lead**
 - [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]

@@ -77,7 +77,7 @@
 - [[WV-4 The land generator redesigned, scoped|The land generator redesigned, scoped (WV-4)]] (paused)
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]] (active)
 - [[WV-3 The c2viz map caught up to the engine|The c2viz map caught up to the engine (WV-3)]] (active)
-- [[W4-2 Every engine mechanic and every proposed extension audited against…|Every engine mechanic and every proposed extension audited against… (W4-2)]] (active)
+- [[W4-2 Every engine mechanic and every proposed extension audited against…|Every engine mechanic and every proposed extension audited against… (W4-2)]] (waiting)
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]] (active)
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]] (active)
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]] (active)
