@@ -49,9 +49,10 @@ decision, or the rule it was first written in. A new process decision is added h
 - D2-355: Tests: a change runs only the tests of the modules it touches (and a short bot smoke run where an interface changed); the full suite runs only when a whole stage merges or before a live run. Every brief says so.
 - D5-11: A suspected engine fault found while reading runs is not sent to another session to fix until Zach has confirmed it is a bug: it is shown to Zach first, with the evidence, and sent on only on his word.
 - D5-27: Every run played by models is published to the Hugging Face dataset as soon as it stops, for any reason (finished, paused at a set day, stopped at a usage limit, stopped on Zach's word), staged and privacy-checked first; no such run is left unpublished; runs of bots only are not published (Zach, 29 Nov: "Not bot runs. they don't need to be published"). Replaces the carried 'publishing only on Zach's go' (Q-67) and widens D2-332 to every run.
+- D5-36: Every bicultural comparison is run as a swapped pair: each arm is also run with the two peoples' models exchanged, so a comparison of two setups is two runs and two comparisons are four.
 
 ## Sources
 
 docs/cybertron2/proposals/records_and_workflow.md; proposals/thread_tracking.md; docs/cybertron2/README.md; CLAUDE.md.
 
-*Current as of 20 Nov 2026: D2-232 to D2-240, D2-243, D2-244, D2-253, D2-254.*
+*Current as of 21 Dec 2026: D2-232 to D2-240, D2-243, D2-244, D2-253, D2-254; D5-36.*
