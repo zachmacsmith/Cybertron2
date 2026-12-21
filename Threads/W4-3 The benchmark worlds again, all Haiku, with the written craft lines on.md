@@ -1,16 +1,16 @@
 ---
 id: W4-3
 kind: thread
-state: active
+state: waiting
 updated: "2026-12-21"
 ---
 
 # The benchmark worlds again, all Haiku, with the written craft lines on (W4-3)
 
-*active · 37.4 · touched 21 Dec (today)*
+*waiting · 37.4 · touched 21 Dec (today)*
 
 ## Done so far, and what is left
-Changed 21 Dec on Zach's word ("run them all on the same engine version they each originally ran on but just with the craft lines changed"): each world as its baseline ran it (the spec in its run.json), on that run's engine, found by matching the journal's code hash to a commit: World 0 9b0f8893 (switch ported, the only engine without it), Fallowmere and the Scattering e2b66a25 (their all-Haiku controls of 29 Nov), Narrowdale d21c09b8, Marchwater d2592645, Twinmere 0ca024e3, Fairwater 8475edaf, Wealdmarch 1c7681be. Eight of nine runs' code hash equals their baseline's. Lengths are the baselines' (Scattering 40, Narrowdale 45; Marchwater 45 a choice). Weekly stop 99% (Zach). The first form (all on v0.2.3) was stopped after 3 to 6 days and not published. Baselines that were not all-Haiku (Marchwater, Twinmere, Fairwater) differ from these in models too.
+21 Dec 08:55 UTC: six of nine finished and published (World 0, the Scattering, Fallowmere, Narrowdale, Marchwater, Twinmere); Fairwater (to day 21), Wealdmarch two peoples (day 7) and one-people (day 5) stopped at the 99% weekly stop, to resume after the 24 Dec 04:00 UTC reset (scheduled). First reading, one seed each, start minus deaths plus births, against the old-lines all-Haiku baselines on the same engine: World 0 day 25 alive 5 vs 1 (deaths 17 vs 21); Fallowmere day 60 3 vs 0 (9 vs 14); the Scattering day 40 2 vs 0 (15 vs 18); Narrowdale day 45 14 vs 3 (17 vs 26). Most deaths are hunger in both. Twinmere (all dead by day 48, against 24 alive) and Fairwater compare to Opus-headed baselines, so they say nothing about the lines alone.
 
 ## Where
 - `branch claude/craftlines-haiku-w4-3 (db2659df): cybertron2/specs/craftlines/ (specs, make_specs.py, queue)`
