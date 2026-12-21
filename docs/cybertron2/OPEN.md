@@ -215,6 +215,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | Q-258 | **Whether to turn on the weather scheduler (climate: era steady, with the runs on set nights) in the bicultural ladder worlds Fairwater, Wealdmarch and the large one for future runs; none of the bicultural worlds has it, by omission in make_bicultural.py carried into make_bicultural3.py, not by decision** | | bench |
 | Q-259 | **A household whose other members are all dead never gets a new head (succession needs someone to name one, and a named heir is not promoted), so its survivor plays on the rest model: Wealdmarch arm 5 Hunter 19 days, arm 4 Archer 7 days (heir Ysolt). Should the heir, or the last grown member, take the headship when nobody names one?** | | bench |
 | Q-260 | **Should the ladder worlds (Twinmere, Fairwater, Wealdmarch) be rebuilt with every village mixed, as Narrowdale was? As built 14 Dec (bicultural_world_3.md, never decided) each people's farmers and herders share a home village of their own and only the craft households live in mixed villages; in Wealdmarch the peoples barely speak across (11 of about 3,900 utterances heard in the mixed villages, arm 4). And do the Sonnet runs 8 and 9 go on in the built layout, for comparison with runs 4 to 7b?** | | bench |
+| Q-261 | **Restart the Sonnet chain (Wealdmarch run 8 from day 38, then run 9) now that a container restart stopped it, alongside the six 5.6 runs that share the usage window?** | | bench |
 
 ## Offers and promises
 
