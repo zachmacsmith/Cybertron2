@@ -5,7 +5,7 @@
 set -u
 NAME="$1"; DAYS="$2"
 REPO=/home/user/c2bench; BASE=/home/user/clrepeat; OUT=$BASE/$NAME; LOG=$BASE/log.txt
-export LLM_BACKEND=claude_code CYBERTRON2_WEEK_STOP=${CYBERTRON2_WEEK_STOP:-0.97} HF_HUB_DISABLE_XET=1
+export LLM_BACKEND=claude_code CYBERTRON2_WEEK_STOP=${CYBERTRON2_WEEK_STOP:-0.99} HF_HUB_DISABLE_XET=1
 cd "$REPO" || exit 2
 [ -f "$OUT/.published" ] && exit 0
 RC=1
