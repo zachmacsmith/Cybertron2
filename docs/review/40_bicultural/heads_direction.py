@@ -8,16 +8,17 @@ A turn's role is "head" if the person heads their household that dawn, else "mem
 with an actor (reaping, gathering, fishing, hunting, milking, slaughter, eggs taken...) plus food taken by hand from a fishing set or
 snare, in meals (ITEMS food). Processing (smoking, milling, baking) is not counted as made.
 
-Usage: python3 heads_direction.py [--refresh]. Cache: /tmp/heads_direction_cache (one JSON a run).
+Usage: python3 heads_direction.py [run ...]. Cache: /home/user/mono1/analysis/heads_direction (one JSON a run, keyed by the
+run's files and VERSION, written atomically: rerunning redoes only what changed). Progress: one line a run on stderr.
 """
-import collections, json, os, re, sqlite3, sys, zlib, random, statistics as st
+import collections, json, os, re, sqlite3, sys, time, zlib, random, statistics as st
 
 ROOT = "/home/user/mono1"
 sys.path.insert(0, "/home/user/mono1/code/v022")
 from cybertron2.engine.data import ITEMS  # noqa: E402
 
 FOOD = {i: float(v.get("food") or 0) for i, v in ITEMS.items() if float(v.get("food") or 0) > 0}
-CACHE = "/tmp/heads_direction_cache"
+CACHE = "/home/user/mono1/analysis/heads_direction"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 RUNS = {  # run: world
@@ -77,117 +78,132 @@ def parse_reply(r):
     return {}
 
 
-def heads_by_day(run):
-    db = sqlite3.connect(f"file:{ROOT}/{run}/run.db?mode=ro", uri=True)
-    out = {}
-    steps = [s for (s,) in db.execute("select distinct step from checkpoints where step like '%.dawn'")]
-    for s in steps:
-        d = int(s[1:].split(".")[0])
-        z = db.execute("select z from checkpoints where step=? order by attempt desc", (s,)).fetchone()[0]
-        w = json.loads(zlib.decompress(z))["world"]
-        out[d] = {k: v["offices"].get("head") for k, v in w["institutions"].items() if v["kind"] == "household"}
-    return out, db
+VERSION = 2   # bump when scan() changes what it records; cached runs of another version are scanned again
+
+
+def heads_by_day(db, change_days, last):
+    """Each household's head at each dawn. Heads change only when someone dies, leaves or joins, so the state is decoded at day 0
+    and at the dawn after each such day; the days between carry the last reading forward."""
+    have = {int(s[1:].split(".")[0]) for (s,) in db.execute("select step from checkpoints where step like '%.dawn'")}
+    out, cur = {}, {}
+    for d in range(last + 1):
+        if d in have and (d == min(have) or (d - 1) in change_days):
+            z = db.execute("select z from checkpoints where step=? order by attempt desc", (f"d{d}.dawn",)).fetchone()[0]
+            w = json.loads(zlib.decompress(z))["world"]
+            cur = {k: v["offices"].get("head") for k, v in w["institutions"].items() if v["kind"] == "household"}
+        out[d] = cur
+    return out
+
+
+MADE = ("reap", "gather wild food", "forage", "gathered on the way", "angle", "fish by hand", "the weir", "the mill race", "gill net",
+        "set line", "trap in water", "snare", "hunt the wild", "stalk", "hunting drive", "den work", "net", "gather young", "hunt",
+        "milk", "slaughter", "laid", "caught in a set")
 
 
 def food_by_actor(db, last):
-    made = collections.defaultdict(float)  # (day, actor) -> meals
-    q = "select day, primitive, arguments, cause from changes where primitive in ('create','transfer')"
-    for day, prim, args, cause in db.execute(q):
-        if day is None or day > last:
-            continue
-        if '"item"' not in args:
-            continue
-        a = json.loads(args)
-        it = a.get("item")
-        if it not in FOOD:
-            continue
-        cz = json.loads(cause) if cause and cause != "null" else {}
-        actor = cz.get("actor")
-        if not actor:
-            continue
-        v = float(a.get("qty") or 0) * FOOD[it]
-        if prim == "create":
-            why = a.get("why") or ""
-            if why in ("reap", "gather wild food", "forage", "gathered on the way", "angle", "fish by hand", "the weir", "the mill race",
-                       "gill net", "set line", "trap in water", "snare", "hunt the wild", "stalk", "hunting drive", "den work", "net",
-                       "gather young", "hunt", "milk", "slaughter", "laid", "caught in a set"):
-                made[(day, actor)] += v
-        elif a.get("src", "").startswith("set:"):
-            made[(day, actor)] += v
+    """Meals made by each actor each day: food created by a making act, and food taken by hand from a fishing set or snare."""
+    made = collections.defaultdict(float)
+    q = (f"select day, json_extract(cause,'$.actor'), json_extract(arguments,'$.item'), json_extract(arguments,'$.qty') from changes "
+         f"where day <= ? and ((primitive='create' and json_extract(arguments,'$.why') in ({','.join('?' * len(MADE))})) "
+         f"or (primitive='transfer' and json_extract(arguments,'$.src') like 'set:%'))")
+    for day, actor, it, qty in db.execute(q, (last, *MADE)):
+        if actor and it in FOOD:
+            made[(day, actor)] += float(qty or 0) * FOOD[it]
     return made
 
 
+def key_of(run):
+    fs = [f"{ROOT}/{run}/{f}" for f in ("turns.jsonl", "days.jsonl", "run.db")]
+    return [VERSION] + [[os.path.getsize(f), int(os.path.getmtime(f))] for f in fs]
+
+
 def scan(run):
+    """One run's turn records, cached by the run's file sizes and times and the script version (rerunning is idempotent)."""
     path = os.path.join(CACHE, run + ".json")
-    if os.path.exists(path) and "--refresh" not in sys.argv:
-        return json.load(open(path))
-    turns = []
-    for l in open(f"{ROOT}/{run}/turns.jsonl"):
+    key = key_of(run)
+    if os.path.exists(path):
+        c = json.load(open(path))
+        if c.get("key") == key:
+            return c, {"cached": True}
+    tm, t0 = {}, time.time()
+    turns, broken = [], 0
+    for line in open(f"{ROOT}/{run}/turns.jsonl"):
         try:
-            turns.append(json.loads(l))
-        except json.JSONDecodeError:                      # a line cut off by a container restart
-            print("  skipped a broken turn line in", run, file=sys.stderr)
+            t = json.loads(line)
+        except json.JSONDecodeError:                                   # a line cut off when a container restarted
+            broken += 1
+            continue
+        t.pop("thinking", None), t.pop("usage", None)
+        m = re.search(r"You are of the (\w+)\.", t["prompt"]) if "prompt" in t else None
+        t["_pp"] = m.group(1) if m else "one people"
+        t.pop("prompt", None)
+        for w in t.get("talk") or []:
+            w.pop("prompt", None), w.pop("thinking", None), w.pop("usage", None)
+        turns.append(t)
+    tm["turns"] = time.time() - t0
     last = max(t["day"] for t in turns)
-    heads, db = heads_by_day(run)
+    days = [json.loads(l) for l in open(f"{ROOT}/{run}/days.jsonl")]
+    change_days = {d["day"] for d in days if d.get("deaths") or d.get("departed") or d.get("joins") or d.get("admits")
+                   or (d.get("life") or {}).get("deaths")}
+    db = sqlite3.connect(f"file:{ROOT}/{run}/run.db?mode=ro", uri=True)
+    t0 = time.time()
+    heads = heads_by_day(db, change_days, last)
+    tm["heads"], tm["states_read"] = time.time() - t0, 1 + sum(1 for d in change_days if d < last)
+    t0 = time.time()
     made = food_by_actor(db, last)
+    tm["food"] = time.time() - t0
+    t0 = time.time()
+    rec = records(turns, heads, made)
+    tm["records"] = time.time() - t0
+    out = {"run": run, "key": key, "last": last, "broken_lines": broken, "rec": rec}
+    tmp = path + ".tmp"
+    json.dump(out, open(tmp, "w"))
+    os.replace(tmp, path)                                             # written whole or not at all
+    return out, tm
+
+
+def records(turns, heads, made):
     people_of = {}
     for t in turns:
-        if t["agent"] not in people_of:
-            m = re.search(r"You are of the (\w+)\.", t["prompt"])
-            people_of[t["agent"]] = m.group(1) if m else "one people"
+        people_of.setdefault(t["agent"], t["_pp"])
     hh_of = {t["agent"]: t["household"] for t in turns}
-    # what each head said: morning tells (to a person) and evening says (to a person or their house), by day
-    morning = collections.defaultdict(list)    # (day, to) -> [text]
+    morning = collections.defaultdict(list)                           # (day, member) -> the head's morning tells to them
+    evening = collections.defaultdict(list)                           # (day, head) -> [(to, text)] said in the evening
     rec = []
     for t in turns:
         d, a, hh = t["day"], t["agent"], t["household"]
-        head = (heads.get(d) or heads.get(d - 1) or {}).get(hh)
+        head = (heads.get(d) or {}).get(hh)
         role = "head" if head == a else "member"
         r = parse_reply(t.get("reply"))
         tells = [x for x in (r.get("tell") or []) if isinstance(x, dict)]
-        if role == "head":
-            for x in tells:
-                morning[(d, x.get("to"))].append(x.get("text") or "")
-        says = []
-        rev = None
+        says, rev = [], None
         for w in t.get("talk") or []:
             wr = parse_reply(w.get("reply"))
             if str(w.get("wave")).startswith("evening"):
-                for s in wr.get("say") or []:
-                    if isinstance(s, dict):
-                        says.append(s)
+                says += [s for s in (wr.get("say") or []) if isinstance(s, dict)]
             elif rev is None and wr.get("actions") is not None:
                 rev = dos(wr.get("actions"))
+        if role == "head":
+            for x in tells:
+                morning[(d, x.get("to"))].append(x.get("text") or "")
+            evening[(d, a)] += [(s.get("to") or "", s.get("text") or "") for s in says]
         first = dos(r.get("actions"))
-        final = dos(t.get("plan"))
         rec.append({"d": d, "a": a, "hh": hh, "pp": people_of[a], "m": SHORT.get(t["model"], t["model"]), "role": role,
-                    "head": head, "u": t.get("units") or 0, "used": t.get("used") or 0, "first": first, "final": final,
+                    "head": head, "u": t.get("units") or 0, "used": t.get("used") or 0, "first": first, "final": dos(t.get("plan")),
                     "revised": rev is not None and sorted(rev) != sorted(first), "had_wave": rev is not None,
                     "ntell": len(tells), "tell_words": sum(len((x.get("text") or "").split()) for x in tells),
-                    "tell_own": sum(1 for x in tells if hh_of.get(x.get("to")) == hh),
-                    "nsay": len(says), "why": r.get("why") or "", "food": round(made.get((d, a), 0.0), 3),
+                    "tell_own": sum(1 for x in tells if hh_of.get(x.get("to")) == hh), "nsay": len(says),
+                    "why": r.get("why") or "", "food": round(made.get((d, a), 0.0), 3),
                     "refused": sum(1 for x in (t.get("results") or []) if str(x).startswith("Refused"))})
     for x in rec:
-        x["told_m"] = " ".join(morning.get((x["d"], x["a"]), [])) if x["role"] == "member" and x["head"] else ""
-        x["told_e"], x["told"] = "", None
-    # evening words: only those spoken by this member's head (keyed by speaker is not kept above, so redo it per head)
-    ev_by_head = collections.defaultdict(list)  # (day, head, to) -> text
-    for t in turns:
-        d, a, hh = t["day"], t["agent"], t["household"]
-        if (heads.get(d) or {}).get(hh) != a:
-            continue
-        for w in t.get("talk") or []:
-            if str(w.get("wave")).startswith("evening"):
-                for s in parse_reply(w.get("reply")).get("say") or []:
-                    if isinstance(s, dict):
-                        ev_by_head[(d, a)].append((s.get("to") or "", s.get("text") or ""))
-    for x in rec:
         if x["role"] == "member" and x["head"]:
-            x["told_e"] = " ".join(tx for to, tx in ev_by_head.get((x["d"] - 1, x["head"]), [])
+            x["told_m"] = " ".join(morning.get((x["d"], x["a"]), []))
+            x["told_e"] = " ".join(tx for to, tx in evening.get((x["d"] - 1, x["head"]), [])
                                    if to == x["a"] or x["hh"] in to or "House" in to)
             x["told"] = bool(x["told_m"] or x["told_e"])
-    json.dump({"run": run, "last": last, "rec": rec}, open(path, "w"))
-    return {"run": run, "last": last, "rec": rec}
+        else:
+            x["told_m"], x["told_e"], x["told"] = "", "", None
+    return rec
 
 
 def matches(plan, text):
@@ -266,12 +282,17 @@ def placebo(recs):
 
 def main():
     os.makedirs(CACHE, exist_ok=True)
-    data = {}
-    for run in RUNS:
-        if not os.path.exists(f"{ROOT}/{run}/turns.jsonl"):
-            continue
-        print("scan", run, file=sys.stderr, flush=True)
-        data[run] = scan(run)
+    todo = [r for r in (sys.argv[1:] or RUNS) if os.path.exists(f"{ROOT}/{r}/turns.jsonl")]
+    data, t0 = {}, time.time()
+    import multiprocessing
+    with multiprocessing.Pool(3) as pool:                                # 3 of the 4 cores; the Sonnet chain keeps one
+        for i, (out, tm) in enumerate(pool.imap_unordered(scan, todo), 1):
+            data[out["run"]] = out
+            how = "cached" if tm.get("cached") else (" ".join(f"{k} {v:.1f}s" if isinstance(v, float) else f"{k} {v}"
+                                                             for k, v in tm.items()) + f", {out['broken_lines']} broken lines")
+            print(f"[{i}/{len(todo)} {time.time() - t0:5.0f}s] {out['run']}: {len(out['rec'])} turns; {how}", file=sys.stderr, flush=True)
+    if sys.argv[1:]:
+        return
     rows = []
     for run, d in data.items():
         by_pp = collections.defaultdict(list)
