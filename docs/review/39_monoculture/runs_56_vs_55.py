@@ -6,6 +6,7 @@ dataset); the 5.6 series are read from the running runs' journals and cached in 
 
     python3 docs/review/39_monoculture/runs_56_vs_55.py [/home/user/mono1]     (reads the 5.6 journals, about 10 s a run)
     python3 docs/review/39_monoculture/runs_56_vs_55.py --cached               (redraws from runs_56.json)
+    python3 docs/review/39_monoculture/runs_56_vs_55.py --cached --no-heads    (all Opus and all Sonnet only: runs_56_vs_55_noheads.png)
 """
 import json
 import os
@@ -42,7 +43,7 @@ def at(series, day):
     return p.get(day)
 
 
-def main(root="/home/user/mono1", cached=False):
+def main(root="/home/user/mono1", cached=False, heads=True):
     old = json.load(open(os.path.join(HERE, "runs_compare.json")))
     cpath = os.path.join(HERE, "runs_56.json")
     new = json.load(open(cpath)) if cached else {}
@@ -59,6 +60,7 @@ def main(root="/home/user/mono1", cached=False):
     fig, axes = plt.subplots(len(WORLDS), 2, figsize=(15, 10.8), squeeze=False)
     rows = []
     for row, (title, arms) in enumerate(WORLDS.items()):
+        arms = [a for a in arms if heads or a[3] != HEADS]  # --no-heads: all Opus and all Sonnet only (Zach, 22 Dec: "too cluttered")
         ax_p, ax_f = axes[row]
         last = max(new[r]["pop"][0][-1] for r, *_ in arms)
         xmax = max(old[b]["pop"][0][-1] for _, b, *_ in arms) + 1  # the 5.5 runs in full (Zach, 21 Dec)
@@ -86,14 +88,15 @@ def main(root="/home/user/mono1", cached=False):
         ax_p.set_title(f"{title}: people alive (ticks: 5.6 births; 5.6 lines nudged 0.12 apart)", loc="left", fontsize=10)
         ax_f.set_title(f"{title}: food held in the world", loc="left", fontsize=10)
     who = [Line2D([], [], color=c, lw=2.2, label=l) for c, l in ((OPUS, "all Opus"), (SONNET, "all Sonnet"),
-                                                                  (HEADS, "Opus heads, Haiku 5.5 rest"))]
-    who += [Line2D([], [], color="#666", lw=2.4, label="5.6 (running; dot: latest day)"),
+                                                                  (HEADS, "Opus heads, Haiku 5.5 rest"))
+           if heads or c != HEADS]
+    who += [Line2D([], [], color="#666", lw=2.4, label="5.6 (dot: last day)"),
             Line2D([], [], color="#666", lw=1.3, ls=(0, (4, 2.5)), label="5.5, same seed and engine")]
-    fig.legend(handles=who, loc="upper center", ncol=5, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.955))
-    fig.suptitle("Fallowmere and the Scattering: the 5.6 runs so far against the 5.5 runs (seed 2311, one run each)",
+    fig.legend(handles=who, loc="upper center", ncol=len(who), frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.955))
+    fig.suptitle("Fallowmere and the Scattering: the 5.6 runs against the 5.5 runs (seed 2311, one run each)",
                  x=0.01, ha="left", fontsize=11.5)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
-    out = os.path.join(HERE, "runs_56_vs_55.png")
+    out = os.path.join(HERE, "runs_56_vs_55.png" if heads else "runs_56_vs_55_noheads.png")
     fig.savefig(out, dpi=150)
     print(out)
     print("world | setup | 5.6 day | alive 5.6 | alive 5.5 same day | 5.6 births | food 5.6 | food 5.5 (day)")
@@ -104,5 +107,5 @@ def main(root="/home/user/mono1", cached=False):
 
 if __name__ == "__main__":
     cached = "--cached" in sys.argv
-    args = [a for a in sys.argv[1:] if a != "--cached"]
-    main(*args, cached=cached)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(*args, cached=cached, heads="--no-heads" not in sys.argv)
