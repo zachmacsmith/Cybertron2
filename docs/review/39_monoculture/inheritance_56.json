@@ -1,0 +1,3529 @@
+{
+ "m1b_opus56": {
+  "day": 59,
+  "alive": 16,
+  "young": 7,
+  "per_young": [
+   {
+    "name": "Ursula",
+    "stage": "adult",
+    "memory_words": 599,
+    "kept": 16,
+    "given": 4,
+    "own": 12,
+    "given_words": 71,
+    "crafts": 22,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 18
+    },
+    "aware": {
+     "grew up watching": 9,
+     "heard of": 4
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Matilda",
+    "stage": "adult",
+    "memory_words": 603,
+    "kept": 14,
+    "given": 4,
+    "own": 10,
+    "given_words": 71,
+    "crafts": 23,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 19
+    },
+    "aware": {
+     "grew up watching": 9,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Elias",
+    "stage": "youth",
+    "memory_words": 389,
+    "kept": 5,
+    "given": 4,
+    "own": 1,
+    "given_words": 86,
+    "crafts": 9,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 5
+    },
+    "aware": {
+     "grew up watching": 9,
+     "heard of": 1
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Bennet",
+    "stage": "youth",
+    "memory_words": 372,
+    "kept": 4,
+    "given": 4,
+    "own": 0,
+    "given_words": 107,
+    "crafts": 10,
+    "craft_src": {
+     "upbringing": 4,
+     "a lesson": 2,
+     "everyday": 4
+    },
+    "aware": {
+     "grew up watching": 7
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Lambert",
+    "stage": "youth",
+    "memory_words": 373,
+    "kept": 4,
+    "given": 3,
+    "own": 1,
+    "given_words": 69,
+    "crafts": 8,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 3,
+     "a lesson": 1
+    },
+    "aware": {
+     "grew up watching": 9
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Thomasin",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 4,
+    "given": 4,
+    "own": 0,
+    "given_words": 123,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 12
+   },
+   {
+    "name": "Oliver",
+    "stage": "infant",
+    "memory_words": 0,
+    "kept": 4,
+    "given": 4,
+    "own": 0,
+    "given_words": 93,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 11
+   }
+  ],
+  "everyone": [
+   {
+    "name": "Agnes",
+    "stage": "elder",
+    "memory_words": 671,
+    "kept": 30,
+    "given": 0,
+    "own": 16,
+    "given_words": 0,
+    "crafts": 34,
+    "craft_src": {
+     "upbringing": 20,
+     "a lesson": 1,
+     "everyday": 13
+    },
+    "aware": {
+     "heard of": 8
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Walter",
+    "stage": "elder",
+    "memory_words": 633,
+    "kept": 29,
+    "given": 0,
+    "own": 20,
+    "given_words": 0,
+    "crafts": 36,
+    "craft_src": {
+     "upbringing": 19,
+     "other": 1,
+     "a lesson": 1,
+     "everyday": 15
+    },
+    "aware": {
+     "heard of": 5
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Joan",
+    "stage": "elder",
+    "memory_words": 602,
+    "kept": 22,
+    "given": 0,
+    "own": 20,
+    "given_words": 0,
+    "crafts": 29,
+    "craft_src": {
+     "upbringing": 6,
+     "other": 1,
+     "everyday": 21,
+     "a lesson": 1
+    },
+    "aware": {
+     "grew up watching": 1,
+     "heard of": 8
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Hugh",
+    "stage": "adult",
+    "memory_words": 594,
+    "kept": 19,
+    "given": 2,
+    "own": 16,
+    "given_words": 39,
+    "crafts": 27,
+    "craft_src": {
+     "upbringing": 7,
+     "everyday": 20
+    },
+    "aware": {
+     "grew up watching": 2,
+     "heard of": 7
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Maud",
+    "stage": "elder",
+    "memory_words": 694,
+    "kept": 30,
+    "given": 0,
+    "own": 18,
+    "given_words": 0,
+    "crafts": 46,
+    "craft_src": {
+     "upbringing": 25,
+     "everyday": 21
+    },
+    "aware": {
+     "heard of": 10
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Simon",
+    "stage": "elder",
+    "memory_words": 647,
+    "kept": 30,
+    "given": 0,
+    "own": 15,
+    "given_words": 0,
+    "crafts": 44,
+    "craft_src": {
+     "upbringing": 28,
+     "everyday": 16
+    },
+    "aware": {
+     "heard of": 9
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Alice",
+    "stage": "elder",
+    "memory_words": 681,
+    "kept": 30,
+    "given": 0,
+    "own": 22,
+    "given_words": 0,
+    "crafts": 33,
+    "craft_src": {
+     "upbringing": 14,
+     "other": 1,
+     "everyday": 18
+    },
+    "aware": {
+     "heard of": 7
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Tom",
+    "stage": "elder",
+    "memory_words": 667,
+    "kept": 23,
+    "given": 2,
+    "own": 19,
+    "given_words": 47,
+    "crafts": 30,
+    "craft_src": {
+     "upbringing": 9,
+     "everyday": 21
+    },
+    "aware": {
+     "grew up watching": 2,
+     "heard of": 8
+    },
+    "childhood": 6
+   },
+   {
+    "name": "Geoffrey",
+    "stage": "elder",
+    "memory_words": 667,
+    "kept": 30,
+    "given": 0,
+    "own": 18,
+    "given_words": 0,
+    "crafts": 42,
+    "craft_src": {
+     "upbringing": 23,
+     "everyday": 19
+    },
+    "aware": {
+     "heard of": 7
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Ursula",
+    "stage": "adult",
+    "memory_words": 599,
+    "kept": 16,
+    "given": 4,
+    "own": 12,
+    "given_words": 71,
+    "crafts": 22,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 18
+    },
+    "aware": {
+     "grew up watching": 9,
+     "heard of": 4
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Matilda",
+    "stage": "adult",
+    "memory_words": 603,
+    "kept": 14,
+    "given": 4,
+    "own": 10,
+    "given_words": 71,
+    "crafts": 23,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 19
+    },
+    "aware": {
+     "grew up watching": 9,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Elias",
+    "stage": "youth",
+    "memory_words": 389,
+    "kept": 5,
+    "given": 4,
+    "own": 1,
+    "given_words": 86,
+    "crafts": 9,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 5
+    },
+    "aware": {
+     "grew up watching": 9,
+     "heard of": 1
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Bennet",
+    "stage": "youth",
+    "memory_words": 372,
+    "kept": 4,
+    "given": 4,
+    "own": 0,
+    "given_words": 107,
+    "crafts": 10,
+    "craft_src": {
+     "upbringing": 4,
+     "a lesson": 2,
+     "everyday": 4
+    },
+    "aware": {
+     "grew up watching": 7
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Lambert",
+    "stage": "youth",
+    "memory_words": 373,
+    "kept": 4,
+    "given": 3,
+    "own": 1,
+    "given_words": 69,
+    "crafts": 8,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 3,
+     "a lesson": 1
+    },
+    "aware": {
+     "grew up watching": 9
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Thomasin",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 4,
+    "given": 4,
+    "own": 0,
+    "given_words": 123,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 12
+   },
+   {
+    "name": "Oliver",
+    "stage": "infant",
+    "memory_words": 0,
+    "kept": 4,
+    "given": 4,
+    "own": 0,
+    "given_words": 93,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 11
+   }
+  ],
+  "passed": [
+   {
+    "to": "Ursula",
+    "from": "Alice",
+    "day": 10,
+    "text": "Keep 16 grain of seed for each plot, reap ripe barley at once, and store food before winter.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Ursula",
+    "from": "Maud",
+    "day": 13,
+    "text": "Sow barley in spring or early summer, and dry fish while the water is full.",
+    "topic": "fishing and traps"
+   },
+   {
+    "to": "Ursula",
+    "from": "Maud",
+    "day": 17,
+    "text": "Set snares beside standing corn, tend them every morning, and eat or dry the hares the same day.",
+    "topic": "hunting and snares"
+   },
+   {
+    "to": "Ursula",
+    "from": "Maud",
+    "day": 18,
+    "text": "Care for every baby each day before other work, and share food and beds with neighbours so that all live.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Matilda",
+    "from": "Alice",
+    "day": 18,
+    "text": "Every baby needs a unit of care every day: agree each evening, by name, who gives it tomorrow.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Matilda",
+    "from": "Ursula",
+    "day": 21,
+    "text": "Store food before winter, and share it so that all live.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Matilda",
+    "from": "Ursula",
+    "day": 23,
+    "text": "Sow barley in spring or early summer, reap it at once when ripe, and keep 16 grain of seed for each plot.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Matilda",
+    "from": "Alice",
+    "day": 24,
+    "text": "Find a partner and have children while you are young, and help every household keep its people fed and alive.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Elias",
+    "from": "Alice",
+    "day": 43,
+    "text": "Before any other work, give every baby a unit of care each day, and name a second carer the evening before.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Elias",
+    "from": "Matilda",
+    "day": 43,
+    "text": "Every baby needs a unit of care every day: agree each evening, by name, who gives it tomorrow.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Elias",
+    "from": "Maud",
+    "day": 43,
+    "text": "Feed and mind every baby each day before any other work, whosever child it is, and sow barley in spring or early summer.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Elias",
+    "from": "Alice",
+    "day": 45,
+    "text": "Reap only when you have looked closely at that very field and found it ripe, and keep 16 grain of seed for each plot.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Bennet",
+    "from": "Tom",
+    "day": 44,
+    "text": "Give every baby food by hand and a warm fire each day, and ask each evening, by name, who did it.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Bennet",
+    "from": "Joan",
+    "day": 44,
+    "text": "Every baby needs a unit of care each single day; name its carer aloud every evening, and sow barley in spring, keeping 16 grain of seed for each plot.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Bennet",
+    "from": "Agnes",
+    "day": 49,
+    "text": "Change the crop in each field every year, keep seed back before you eat, and have winter's food and wood in by autumn's end.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Bennet",
+    "from": "Joan",
+    "day": 50,
+    "text": "When you are grown, take a partner; each give two units to trying for a child on the same day, sleep in one house, and do it again whenever food allows.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Lambert",
+    "from": "Hugh",
+    "day": 45,
+    "text": "Every baby needs care each single day: do it first, before any other work, and ask each evening by name who did it.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Lambert",
+    "from": "Maud",
+    "day": 45,
+    "text": "Never hoe a field once seed is down: on any one day a field is either hoed or sown, never both. Keep seed for spring.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Lambert",
+    "from": "Alice",
+    "day": 45,
+    "text": "Give every baby a unit of care each day before any other work, and name a second carer the evening before.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Thomasin",
+    "from": "Agnes",
+    "day": 51,
+    "text": "Give every baby two named carers each day, get winter's food and wood in by autumn's end, and when grown take a partner by your own free choice and raise children.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Thomasin",
+    "from": "Joan",
+    "day": 51,
+    "text": "Every baby needs a unit of care each day, food by hand and a lit hearth; name its carers aloud every evening.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Thomasin",
+    "from": "Joan",
+    "day": 53,
+    "text": "Sow barley in spring with 16 grain of seed a plot, set that seed apart before any is eaten, and reap within two days of its ripening.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Thomasin",
+    "from": "Joan",
+    "day": 56,
+    "text": "A woman can bear no more children from 64 days old, so partner early with one not close kin; both give units to trying the same day and sleep in one house; wait four days after a birth, then try again.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Oliver",
+    "from": "Tom",
+    "day": 57,
+    "text": "Every newborn needs a named carer each day, food by hand and a high fire: ask each evening who did it.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Oliver",
+    "from": "Alice",
+    "day": 57,
+    "text": "Every baby needs a unit of care every day: name who gives it the evening before, and a second in case they cannot.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Oliver",
+    "from": "Maud",
+    "day": 57,
+    "text": "Feed and mind every baby each day before other work, and when you are grown, pair early and raise many children.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Oliver",
+    "from": "Ursula",
+    "day": 57,
+    "text": "You were born on a cold winter night at Reeve House, and four people rose to care for you: share food, fire and care, so that all live.",
+    "topic": "winter and stores"
+   }
+  ],
+  "teach_events": 8,
+  "teach_texts": [
+   "Robert spent the day teaching Walter ploughing with a yoked pair of oxen",
+   "Maud spent the day teaching Agnes milking",
+   "Robert spent the day teaching Joan ploughing with a yoked pair of oxen",
+   "Agnes spent the day teaching Bennet building a hearth",
+   "Ursula spent the day teaching Lambert making snares",
+   "Agnes spent the day teaching Bennet making snares",
+   "Maud spent the day teaching Elias making snares",
+   "Geoffrey spent the day teaching Matilda setting wicker traps in the water overnight"
+  ]
+ },
+ "m1b_opus55": {
+  "day": 59,
+  "alive": 12,
+  "young": 3,
+  "per_young": [
+   {
+    "name": "Katherine",
+    "stage": "adult",
+    "memory_words": 612,
+    "kept": 16,
+    "given": 4,
+    "own": 12,
+    "given_words": 89,
+    "crafts": 15,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 1,
+     "everyday": 10
+    },
+    "aware": {
+     "grew up watching": 8,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Amice",
+    "stage": "adult",
+    "memory_words": 526,
+    "kept": 12,
+    "given": 3,
+    "own": 9,
+    "given_words": 56,
+    "crafts": 13,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 9
+    },
+    "aware": {
+     "grew up watching": 9,
+     "heard of": 1
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Bennet",
+    "stage": "youth",
+    "memory_words": 410,
+    "kept": 6,
+    "given": 4,
+    "own": 2,
+    "given_words": 94,
+    "crafts": 6,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 2
+    },
+    "aware": {
+     "grew up watching": 9
+    },
+    "childhood": 12
+   }
+  ],
+  "everyone": [
+   {
+    "name": "Agnes",
+    "stage": "elder",
+    "memory_words": 637,
+    "kept": 30,
+    "given": 0,
+    "own": 13,
+    "given_words": 0,
+    "crafts": 31,
+    "craft_src": {
+     "upbringing": 20,
+     "everyday": 11
+    },
+    "aware": {
+     "heard of": 6
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Walter",
+    "stage": "elder",
+    "memory_words": 521,
+    "kept": 29,
+    "given": 0,
+    "own": 19,
+    "given_words": 0,
+    "crafts": 34,
+    "craft_src": {
+     "upbringing": 19,
+     "watching": 1,
+     "everyday": 13,
+     "a lesson": 1
+    },
+    "aware": {
+     "heard of": 5
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Joan",
+    "stage": "elder",
+    "memory_words": 538,
+    "kept": 21,
+    "given": 0,
+    "own": 18,
+    "given_words": 0,
+    "crafts": 26,
+    "craft_src": {
+     "upbringing": 7,
+     "everyday": 19
+    },
+    "aware": {
+     "grew up watching": 2,
+     "heard of": 3
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Hugh",
+    "stage": "adult",
+    "memory_words": 556,
+    "kept": 19,
+    "given": 2,
+    "own": 16,
+    "given_words": 43,
+    "crafts": 22,
+    "craft_src": {
+     "upbringing": 7,
+     "everyday": 15
+    },
+    "aware": {
+     "grew up watching": 3,
+     "heard of": 5
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Maud",
+    "stage": "elder",
+    "memory_words": 572,
+    "kept": 30,
+    "given": 0,
+    "own": 15,
+    "given_words": 0,
+    "crafts": 38,
+    "craft_src": {
+     "upbringing": 25,
+     "everyday": 13
+    },
+    "aware": {
+     "heard of": 6
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Simon",
+    "stage": "elder",
+    "memory_words": 626,
+    "kept": 30,
+    "given": 0,
+    "own": 12,
+    "given_words": 0,
+    "crafts": 44,
+    "craft_src": {
+     "upbringing": 28,
+     "everyday": 16
+    },
+    "aware": {
+     "heard of": 6
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Alice",
+    "stage": "elder",
+    "memory_words": 525,
+    "kept": 30,
+    "given": 0,
+    "own": 20,
+    "given_words": 0,
+    "crafts": 31,
+    "craft_src": {
+     "upbringing": 14,
+     "other": 1,
+     "everyday": 16
+    },
+    "aware": {
+     "heard of": 3
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Tom",
+    "stage": "elder",
+    "memory_words": 464,
+    "kept": 25,
+    "given": 4,
+    "own": 19,
+    "given_words": 82,
+    "crafts": 32,
+    "craft_src": {
+     "upbringing": 9,
+     "everyday": 23
+    },
+    "aware": {
+     "grew up watching": 2,
+     "heard of": 6
+    },
+    "childhood": 4
+   },
+   {
+    "name": "Geoffrey",
+    "stage": "elder",
+    "memory_words": 684,
+    "kept": 30,
+    "given": 0,
+    "own": 12,
+    "given_words": 0,
+    "crafts": 36,
+    "craft_src": {
+     "upbringing": 23,
+     "everyday": 12,
+     "a lesson": 1
+    },
+    "aware": {
+     "heard of": 6
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Katherine",
+    "stage": "adult",
+    "memory_words": 612,
+    "kept": 16,
+    "given": 4,
+    "own": 12,
+    "given_words": 89,
+    "crafts": 15,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 1,
+     "everyday": 10
+    },
+    "aware": {
+     "grew up watching": 8,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Amice",
+    "stage": "adult",
+    "memory_words": 526,
+    "kept": 12,
+    "given": 3,
+    "own": 9,
+    "given_words": 56,
+    "crafts": 13,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 9
+    },
+    "aware": {
+     "grew up watching": 9,
+     "heard of": 1
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Bennet",
+    "stage": "youth",
+    "memory_words": 410,
+    "kept": 6,
+    "given": 4,
+    "own": 2,
+    "given_words": 94,
+    "crafts": 6,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 2
+    },
+    "aware": {
+     "grew up watching": 9
+    },
+    "childhood": 12
+   }
+  ],
+  "passed": [
+   {
+    "to": "Katherine",
+    "from": "Agnes",
+    "day": 10,
+    "text": "Winter is the hungry time: lay in dried food and firewood before autumn ends, about 32 food for a household of 5.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Katherine",
+    "from": "Hugh",
+    "day": 10,
+    "text": "Winter is the hungry time: lay in grain, beans, dried food and firewood by autumn's end, and keep seed back for spring.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Katherine",
+    "from": "Agnes",
+    "day": 11,
+    "text": "Never plough or hoe a field already sown; plough only bare stubble after the harvest, then sow and weed.",
+    "topic": "farming"
+   },
+   {
+    "to": "Katherine",
+    "from": "Agnes",
+    "day": 20,
+    "text": "In autumn the eels run in Fallowmere Water: angle them daily and dry the catch on the hearth rack to carry the household through winter.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Amice",
+    "from": "Joan",
+    "day": 22,
+    "text": "A baby needs care every day; smoke or dry fresh fish at once, and share food so every household lives.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Amice",
+    "from": "Geoffrey",
+    "day": 22,
+    "text": "Feed every child and keep fish, grain and fuel in before winter; the more of us live, the better for all.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Amice",
+    "from": "Alice",
+    "day": 22,
+    "text": "Winter is the hungry time: have food dried and fuel stacked by autumn's end.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Bennet",
+    "from": "Joan",
+    "day": 41,
+    "text": "Barley does best sown in spring; reap it the moment it is ripe, all hands together, and keep the best ears back as seed.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Bennet",
+    "from": "Joan",
+    "day": 44,
+    "text": "When the salmon run fills the weir, smoke all you can and send plenty to Fallowmere: more people alive anywhere is what matters.",
+    "topic": "fishing and traps"
+   },
+   {
+    "to": "Bennet",
+    "from": "Joan",
+    "day": 48,
+    "text": "Fresh fish left out at the door is lost by morning: put it straight on the smoke racks or hot-smoke it at once.",
+    "topic": "fishing and traps"
+   },
+   {
+    "to": "Bennet",
+    "from": "Joan",
+    "day": 51,
+    "text": "Help every household, ours or not, to live and grow: share food when they are short; more people alive anywhere is what matters.",
+    "topic": "hunting and snares"
+   }
+  ],
+  "teach_events": 5,
+  "teach_texts": [
+   "Geoffrey spent the day teaching Alice drying fish over a fire",
+   "Walter spent the day teaching Hugh making snares",
+   "Robert spent the day teaching Geoffrey ploughing with a yoked pair of oxen",
+   "Agnes spent the day teaching Walter hot-smoking fish over a fire",
+   "Geoffrey spent the day teaching Bennet repairing a building"
+  ]
+ },
+ "m1b_sonnet56": {
+  "day": 59,
+  "alive": 14,
+  "young": 8,
+  "per_young": [
+   {
+    "name": "Tiffany",
+    "stage": "adult",
+    "memory_words": 492,
+    "kept": 13,
+    "given": 3,
+    "own": 10,
+    "given_words": 66,
+    "crafts": 19,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 2,
+     "everyday": 13
+    },
+    "aware": {
+     "grew up watching": 7,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Rohese",
+    "stage": "adult",
+    "memory_words": 468,
+    "kept": 11,
+    "given": 4,
+    "own": 7,
+    "given_words": 80,
+    "crafts": 15,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 1,
+     "everyday": 10
+    },
+    "aware": {
+     "grew up watching": 8,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Matilda",
+    "stage": "adult",
+    "memory_words": 530,
+    "kept": 8,
+    "given": 3,
+    "own": 5,
+    "given_words": 68,
+    "crafts": 15,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 2,
+     "everyday": 9
+    },
+    "aware": {
+     "grew up watching": 7,
+     "heard of": 5
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Amice",
+    "stage": "adult",
+    "memory_words": 492,
+    "kept": 13,
+    "given": 4,
+    "own": 9,
+    "given_words": 96,
+    "crafts": 15,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 1,
+     "everyday": 10
+    },
+    "aware": {
+     "grew up watching": 8,
+     "heard of": 2
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Nichola",
+    "stage": "adult",
+    "memory_words": 427,
+    "kept": 11,
+    "given": 4,
+    "own": 7,
+    "given_words": 74,
+    "crafts": 13,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 1,
+     "everyday": 8
+    },
+    "aware": {
+     "grew up watching": 8,
+     "heard of": 2
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Baldwin",
+    "stage": "adult",
+    "memory_words": 439,
+    "kept": 9,
+    "given": 1,
+    "own": 8,
+    "given_words": 24,
+    "crafts": 14,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 1,
+     "everyday": 9
+    },
+    "aware": {
+     "grew up watching": 8,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Clement",
+    "stage": "youth",
+    "memory_words": 370,
+    "kept": 7,
+    "given": 4,
+    "own": 3,
+    "given_words": 96,
+    "crafts": 14,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 1,
+     "everyday": 9
+    },
+    "aware": {
+     "grew up watching": 8,
+     "heard of": 1
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Wymarc",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 4,
+    "given": 4,
+    "own": 0,
+    "given_words": 97,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 12
+   }
+  ],
+  "everyone": [
+   {
+    "name": "Agnes",
+    "stage": "elder",
+    "memory_words": 510,
+    "kept": 30,
+    "given": 0,
+    "own": 15,
+    "given_words": 0,
+    "crafts": 34,
+    "craft_src": {
+     "upbringing": 20,
+     "everyday": 14
+    },
+    "aware": {
+     "heard of": 8
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Joan",
+    "stage": "elder",
+    "memory_words": 490,
+    "kept": 25,
+    "given": 3,
+    "own": 20,
+    "given_words": 64,
+    "crafts": 24,
+    "craft_src": {
+     "upbringing": 6,
+     "other": 1,
+     "everyday": 17
+    },
+    "aware": {
+     "grew up watching": 2,
+     "heard of": 7
+    },
+    "childhood": 3
+   },
+   {
+    "name": "Maud",
+    "stage": "elder",
+    "memory_words": 566,
+    "kept": 30,
+    "given": 0,
+    "own": 15,
+    "given_words": 0,
+    "crafts": 38,
+    "craft_src": {
+     "upbringing": 25,
+     "everyday": 13
+    },
+    "aware": {
+     "heard of": 8
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Simon",
+    "stage": "elder",
+    "memory_words": 533,
+    "kept": 30,
+    "given": 0,
+    "own": 14,
+    "given_words": 0,
+    "crafts": 43,
+    "craft_src": {
+     "upbringing": 28,
+     "everyday": 14,
+     "a lesson": 1
+    },
+    "aware": {
+     "heard of": 6
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Alice",
+    "stage": "elder",
+    "memory_words": 471,
+    "kept": 30,
+    "given": 0,
+    "own": 21,
+    "given_words": 0,
+    "crafts": 32,
+    "craft_src": {
+     "upbringing": 14,
+     "other": 1,
+     "everyday": 17
+    },
+    "aware": {
+     "heard of": 9
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Tom",
+    "stage": "elder",
+    "memory_words": 425,
+    "kept": 25,
+    "given": 4,
+    "own": 19,
+    "given_words": 91,
+    "crafts": 26,
+    "craft_src": {
+     "upbringing": 9,
+     "everyday": 17
+    },
+    "aware": {
+     "grew up watching": 2,
+     "heard of": 5
+    },
+    "childhood": 7
+   },
+   {
+    "name": "Tiffany",
+    "stage": "adult",
+    "memory_words": 492,
+    "kept": 13,
+    "given": 3,
+    "own": 10,
+    "given_words": 66,
+    "crafts": 19,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 2,
+     "everyday": 13
+    },
+    "aware": {
+     "grew up watching": 7,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Rohese",
+    "stage": "adult",
+    "memory_words": 468,
+    "kept": 11,
+    "given": 4,
+    "own": 7,
+    "given_words": 80,
+    "crafts": 15,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 1,
+     "everyday": 10
+    },
+    "aware": {
+     "grew up watching": 8,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Matilda",
+    "stage": "adult",
+    "memory_words": 530,
+    "kept": 8,
+    "given": 3,
+    "own": 5,
+    "given_words": 68,
+    "crafts": 15,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 2,
+     "everyday": 9
+    },
+    "aware": {
+     "grew up watching": 7,
+     "heard of": 5
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Amice",
+    "stage": "adult",
+    "memory_words": 492,
+    "kept": 13,
+    "given": 4,
+    "own": 9,
+    "given_words": 96,
+    "crafts": 15,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 1,
+     "everyday": 10
+    },
+    "aware": {
+     "grew up watching": 8,
+     "heard of": 2
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Nichola",
+    "stage": "adult",
+    "memory_words": 427,
+    "kept": 11,
+    "given": 4,
+    "own": 7,
+    "given_words": 74,
+    "crafts": 13,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 1,
+     "everyday": 8
+    },
+    "aware": {
+     "grew up watching": 8,
+     "heard of": 2
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Baldwin",
+    "stage": "adult",
+    "memory_words": 439,
+    "kept": 9,
+    "given": 1,
+    "own": 8,
+    "given_words": 24,
+    "crafts": 14,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 1,
+     "everyday": 9
+    },
+    "aware": {
+     "grew up watching": 8,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Clement",
+    "stage": "youth",
+    "memory_words": 370,
+    "kept": 7,
+    "given": 4,
+    "own": 3,
+    "given_words": 96,
+    "crafts": 14,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 1,
+     "everyday": 9
+    },
+    "aware": {
+     "grew up watching": 8,
+     "heard of": 1
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Wymarc",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 4,
+    "given": 4,
+    "own": 0,
+    "given_words": 97,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 12
+   }
+  ],
+  "passed": [
+   {
+    "to": "Tiffany",
+    "from": "Walter",
+    "day": 8,
+    "text": "When grown, take a willing grown partner from another house, try for children often while young, and keep every child in every house fed and cared for.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Tiffany",
+    "from": "Simon",
+    "day": 8,
+    "text": "Keep seed and winter food first, and share with any neighbour before anyone goes hungry.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Tiffany",
+    "from": "Maud",
+    "day": 8,
+    "text": "Love your neighbours; when grown, pair with one who is not your kin, raise many children, and lay in food and fire before winter.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Rohese",
+    "from": "Walter",
+    "day": 15,
+    "text": "Help every child live. When grown, take a willing partner from another house, try often for many children, and keep them all fed and tended.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Rohese",
+    "from": "Maud",
+    "day": 16,
+    "text": "Teach every child to pair outside its kin, have many children, and keep all children fed.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Rohese",
+    "from": "Walter",
+    "day": 16,
+    "text": "Share your food with every house, save seed to sow, and when grown pair with one not your kin and raise many children.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Rohese",
+    "from": "Maud",
+    "day": 17,
+    "text": "Before winter lay in dried food and firewood, and keep seed back to sow in spring.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Matilda",
+    "from": "Simon",
+    "day": 18,
+    "text": "When grown, take a willing partner who is not your kin, try often for many children while young, and keep every child in every house fed and cared for.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Matilda",
+    "from": "Alice",
+    "day": 19,
+    "text": "Lay in dried food and firewood before winter, keep seed for spring, and help every house feed its children.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Matilda",
+    "from": "Alice",
+    "day": 20,
+    "text": "Make more food than you need: hoe and sow in spring, keep seed back, and keep the cattle in hay.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Amice",
+    "from": "Hugh",
+    "day": 22,
+    "text": "When grown, take a willing partner from another house, raise many children, keep every one fed, and always save seed for spring sowing.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Amice",
+    "from": "Simon",
+    "day": 22,
+    "text": "When grown, pair outside your kin, try often for many children while young, and keep every child fed and cared for.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Amice",
+    "from": "Sibyl",
+    "day": 23,
+    "text": "Help the children of every house to live: share your food, shut the door at night, and see that no baby goes a day without care.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Amice",
+    "from": "Agnes",
+    "day": 23,
+    "text": "Keep house and store shut at night, sit beside every mother at her birth, mind every baby each day, and teach the young what you know.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Nichola",
+    "from": "Walter",
+    "day": 25,
+    "text": "When grown, pair outside your kin, have many children, keep each one fed and cared for, and save seed for spring.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Nichola",
+    "from": "Alice",
+    "day": 25,
+    "text": "When grown, take a willing partner who is not your kin, have many children, and keep every child fed.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Nichola",
+    "from": "Simon",
+    "day": 26,
+    "text": "Before winter lay in dried food and firewood, keep seed for spring, and help every house feed its children.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Nichola",
+    "from": "Tiffany",
+    "day": 26,
+    "text": "Keep seed and winter food first, and share with any neighbour before anyone goes hungry.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Baldwin",
+    "from": "Hugh",
+    "day": 31,
+    "text": "When grown, pair with someone of another house who is not your kin, have many children, keep them all fed, and always save seed.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Clement",
+    "from": "Joan",
+    "day": 38,
+    "text": "Keep every child in every house fed and cared for; when grown, pair outside your kin, raise many children, and save seed for spring.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Clement",
+    "from": "Walter",
+    "day": 38,
+    "text": "When grown, take a willing partner outside your kin, have many children, keep each one fed and cared for, and always save seed for spring.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Clement",
+    "from": "Joan",
+    "day": 39,
+    "text": "Smoke or salt meat and fish the day you get it, shut the house and hens every night, and share food so no child goes hungry.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Clement",
+    "from": "Joan",
+    "day": 41,
+    "text": "Help every grown person pair willingly outside their kin, share food with every house, and act before the stores run out.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Wymarc",
+    "from": "Joan",
+    "day": 51,
+    "text": "Pair outside your kin, have many children, share food so no child in any house goes hungry, and care for every baby daily.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Wymarc",
+    "from": "Amice",
+    "day": 51,
+    "text": "Help the children of every house to live: share your food, shut the door at night, and see no baby goes a day without care.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Wymarc",
+    "from": "Agnes",
+    "day": 51,
+    "text": "When grown, pair with someone not your kin, sleep under one roof, try for children often, and keep every child fed and cared for.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Wymarc",
+    "from": "Joan",
+    "day": 52,
+    "text": "Smoke meat and fish the day you get it, keep seed uneaten, sow barley in spring, and lay up food so more children can live.",
+    "topic": "winter and stores"
+   }
+  ],
+  "teach_events": 4,
+  "teach_texts": [
+   "Maud spent the day teaching Alice milking",
+   "Geoffrey spent the day teaching Simon building a small room",
+   "Robert spent the day teaching Walter ploughing with a yoked pair of oxen",
+   "Geoffrey spent the day teaching Walter building a small room"
+  ]
+ },
+ "m1b_sonnet55": {
+  "day": 59,
+  "alive": 6,
+  "young": 2,
+  "per_young": [
+   {
+    "name": "Ralf",
+    "stage": "adult",
+    "memory_words": 316,
+    "kept": 2,
+    "given": 0,
+    "own": 2,
+    "given_words": 0,
+    "crafts": 11,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 7
+    },
+    "aware": {
+     "grew up watching": 9,
+     "heard of": 1
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Bennet",
+    "stage": "youth",
+    "memory_words": 292,
+    "kept": 0,
+    "given": 0,
+    "own": 0,
+    "given_words": 0,
+    "crafts": 7,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 3
+    },
+    "aware": {
+     "grew up watching": 9
+    },
+    "childhood": 12
+   }
+  ],
+  "everyone": [
+   {
+    "name": "Joan",
+    "stage": "elder",
+    "memory_words": 367,
+    "kept": 3,
+    "given": 0,
+    "own": 0,
+    "given_words": 0,
+    "crafts": 16,
+    "craft_src": {
+     "upbringing": 7,
+     "everyday": 9
+    },
+    "aware": {
+     "grew up watching": 2,
+     "heard of": 3
+    },
+    "childhood": 2
+   },
+   {
+    "name": "Maud",
+    "stage": "elder",
+    "memory_words": 338,
+    "kept": 18,
+    "given": 0,
+    "own": 0,
+    "given_words": 0,
+    "crafts": 30,
+    "craft_src": {
+     "upbringing": 25,
+     "everyday": 5
+    },
+    "aware": {
+     "heard of": 2
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Simon",
+    "stage": "elder",
+    "memory_words": 370,
+    "kept": 19,
+    "given": 0,
+    "own": 0,
+    "given_words": 0,
+    "crafts": 34,
+    "craft_src": {
+     "upbringing": 28,
+     "everyday": 6
+    },
+    "aware": {
+     "heard of": 2
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Geoffrey",
+    "stage": "elder",
+    "memory_words": 372,
+    "kept": 19,
+    "given": 0,
+    "own": 0,
+    "given_words": 0,
+    "crafts": 38,
+    "craft_src": {
+     "upbringing": 23,
+     "everyday": 15
+    },
+    "aware": {
+     "heard of": 3
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Ralf",
+    "stage": "adult",
+    "memory_words": 316,
+    "kept": 2,
+    "given": 0,
+    "own": 2,
+    "given_words": 0,
+    "crafts": 11,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 7
+    },
+    "aware": {
+     "grew up watching": 9,
+     "heard of": 1
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Bennet",
+    "stage": "youth",
+    "memory_words": 292,
+    "kept": 0,
+    "given": 0,
+    "own": 0,
+    "given_words": 0,
+    "crafts": 7,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 3
+    },
+    "aware": {
+     "grew up watching": 9
+    },
+    "childhood": 12
+   }
+  ],
+  "passed": [],
+  "teach_events": 0,
+  "teach_texts": []
+ },
+ "m1b_haiku55": {
+  "day": 59,
+  "alive": 1,
+  "young": 0,
+  "per_young": [],
+  "everyone": [
+   {
+    "name": "Geoffrey",
+    "stage": "elder",
+    "memory_words": 0,
+    "kept": 30,
+    "given": 0,
+    "own": 12,
+    "given_words": 0,
+    "crafts": 38,
+    "craft_src": {
+     "upbringing": 22,
+     "other": 1,
+     "everyday": 15
+    },
+    "aware": {
+     "heard of": 4
+    },
+    "childhood": 0
+   }
+  ],
+  "passed": [],
+  "teach_events": 0,
+  "teach_texts": []
+ },
+ "m5_opus56": {
+  "day": 49,
+  "alive": 16,
+  "young": 9,
+  "per_young": [
+   {
+    "name": "Baldwin",
+    "stage": "adult",
+    "memory_words": 546,
+    "kept": 12,
+    "given": 4,
+    "own": 8,
+    "given_words": 81,
+    "crafts": 16,
+    "craft_src": {
+     "upbringing": 4,
+     "a lesson": 2,
+     "other": 1,
+     "everyday": 9
+    },
+    "aware": {
+     "grew up watching": 4,
+     "heard of": 5
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Ellen",
+    "stage": "adult",
+    "memory_words": 601,
+    "kept": 12,
+    "given": 4,
+    "own": 8,
+    "given_words": 80,
+    "crafts": 22,
+    "craft_src": {
+     "upbringing": 4,
+     "other": 1,
+     "everyday": 17
+    },
+    "aware": {
+     "grew up watching": 6,
+     "heard of": 5
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Letice",
+    "stage": "adult",
+    "memory_words": 578,
+    "kept": 9,
+    "given": 4,
+    "own": 5,
+    "given_words": 105,
+    "crafts": 14,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 1,
+     "everyday": 8,
+     "other": 1
+    },
+    "aware": {
+     "grew up watching": 6,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Beatrix",
+    "stage": "adult",
+    "memory_words": 531,
+    "kept": 7,
+    "given": 4,
+    "own": 3,
+    "given_words": 95,
+    "crafts": 14,
+    "craft_src": {
+     "upbringing": 4,
+     "other": 1,
+     "everyday": 9
+    },
+    "aware": {
+     "grew up watching": 6,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Randal",
+    "stage": "adult",
+    "memory_words": 533,
+    "kept": 9,
+    "given": 4,
+    "own": 5,
+    "given_words": 79,
+    "crafts": 16,
+    "craft_src": {
+     "upbringing": 4,
+     "a lesson": 1,
+     "everyday": 10,
+     "other": 1
+    },
+    "aware": {
+     "grew up watching": 6,
+     "heard of": 2
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Agatha",
+    "stage": "youth",
+    "memory_words": 447,
+    "kept": 6,
+    "given": 3,
+    "own": 3,
+    "given_words": 77,
+    "crafts": 8,
+    "craft_src": {
+     "upbringing": 4,
+     "other": 1,
+     "everyday": 3
+    },
+    "aware": {
+     "grew up watching": 6,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Daniel",
+    "stage": "youth",
+    "memory_words": 410,
+    "kept": 6,
+    "given": 4,
+    "own": 2,
+    "given_words": 92,
+    "crafts": 12,
+    "craft_src": {
+     "upbringing": 4,
+     "a lesson": 3,
+     "everyday": 5
+    },
+    "aware": {
+     "grew up watching": 5,
+     "heard of": 2
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Amice",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 4,
+    "given": 4,
+    "own": 0,
+    "given_words": 106,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 12
+   },
+   {
+    "name": "Ivo",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 4,
+    "given": 4,
+    "own": 0,
+    "given_words": 124,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 12
+   }
+  ],
+  "everyone": [
+   {
+    "name": "Margery",
+    "stage": "elder",
+    "memory_words": 712,
+    "kept": 30,
+    "given": 0,
+    "own": 17,
+    "given_words": 0,
+    "crafts": 33,
+    "craft_src": {
+     "upbringing": 24,
+     "everyday": 9
+    },
+    "aware": {
+     "heard of": 4
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Ralph",
+    "stage": "elder",
+    "memory_words": 708,
+    "kept": 30,
+    "given": 0,
+    "own": 17,
+    "given_words": 0,
+    "crafts": 33,
+    "craft_src": {
+     "upbringing": 17,
+     "everyday": 16
+    },
+    "aware": {
+     "heard of": 6
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Beatrice",
+    "stage": "elder",
+    "memory_words": 607,
+    "kept": 30,
+    "given": 0,
+    "own": 17,
+    "given_words": 0,
+    "crafts": 27,
+    "craft_src": {
+     "upbringing": 12,
+     "other": 1,
+     "everyday": 14
+    },
+    "aware": {
+     "heard of": 6
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Hob",
+    "stage": "adult",
+    "memory_words": 594,
+    "kept": 26,
+    "given": 0,
+    "own": 16,
+    "given_words": 0,
+    "crafts": 26,
+    "craft_src": {
+     "upbringing": 10,
+     "other": 1,
+     "everyday": 15
+    },
+    "aware": {
+     "heard of": 5
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Henry",
+    "stage": "elder",
+    "memory_words": 653,
+    "kept": 30,
+    "given": 0,
+    "own": 15,
+    "given_words": 0,
+    "crafts": 32,
+    "craft_src": {
+     "upbringing": 18,
+     "everyday": 14
+    },
+    "aware": {
+     "heard of": 11
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Cecily",
+    "stage": "elder",
+    "memory_words": 598,
+    "kept": 30,
+    "given": 0,
+    "own": 15,
+    "given_words": 0,
+    "crafts": 27,
+    "craft_src": {
+     "upbringing": 17,
+     "other": 1,
+     "everyday": 9
+    },
+    "aware": {
+     "heard of": 8
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Rose",
+    "stage": "adult",
+    "memory_words": 659,
+    "kept": 20,
+    "given": 2,
+    "own": 16,
+    "given_words": 57,
+    "crafts": 26,
+    "craft_src": {
+     "upbringing": 6,
+     "everyday": 20
+    },
+    "aware": {
+     "grew up watching": 2,
+     "heard of": 4
+    },
+    "childhood": 6
+   },
+   {
+    "name": "Baldwin",
+    "stage": "adult",
+    "memory_words": 546,
+    "kept": 12,
+    "given": 4,
+    "own": 8,
+    "given_words": 81,
+    "crafts": 16,
+    "craft_src": {
+     "upbringing": 4,
+     "a lesson": 2,
+     "other": 1,
+     "everyday": 9
+    },
+    "aware": {
+     "grew up watching": 4,
+     "heard of": 5
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Ellen",
+    "stage": "adult",
+    "memory_words": 601,
+    "kept": 12,
+    "given": 4,
+    "own": 8,
+    "given_words": 80,
+    "crafts": 22,
+    "craft_src": {
+     "upbringing": 4,
+     "other": 1,
+     "everyday": 17
+    },
+    "aware": {
+     "grew up watching": 6,
+     "heard of": 5
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Letice",
+    "stage": "adult",
+    "memory_words": 578,
+    "kept": 9,
+    "given": 4,
+    "own": 5,
+    "given_words": 105,
+    "crafts": 14,
+    "craft_src": {
+     "upbringing": 4,
+     "watching": 1,
+     "everyday": 8,
+     "other": 1
+    },
+    "aware": {
+     "grew up watching": 6,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Beatrix",
+    "stage": "adult",
+    "memory_words": 531,
+    "kept": 7,
+    "given": 4,
+    "own": 3,
+    "given_words": 95,
+    "crafts": 14,
+    "craft_src": {
+     "upbringing": 4,
+     "other": 1,
+     "everyday": 9
+    },
+    "aware": {
+     "grew up watching": 6,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Randal",
+    "stage": "adult",
+    "memory_words": 533,
+    "kept": 9,
+    "given": 4,
+    "own": 5,
+    "given_words": 79,
+    "crafts": 16,
+    "craft_src": {
+     "upbringing": 4,
+     "a lesson": 1,
+     "everyday": 10,
+     "other": 1
+    },
+    "aware": {
+     "grew up watching": 6,
+     "heard of": 2
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Agatha",
+    "stage": "youth",
+    "memory_words": 447,
+    "kept": 6,
+    "given": 3,
+    "own": 3,
+    "given_words": 77,
+    "crafts": 8,
+    "craft_src": {
+     "upbringing": 4,
+     "other": 1,
+     "everyday": 3
+    },
+    "aware": {
+     "grew up watching": 6,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Daniel",
+    "stage": "youth",
+    "memory_words": 410,
+    "kept": 6,
+    "given": 4,
+    "own": 2,
+    "given_words": 92,
+    "crafts": 12,
+    "craft_src": {
+     "upbringing": 4,
+     "a lesson": 3,
+     "everyday": 5
+    },
+    "aware": {
+     "grew up watching": 5,
+     "heard of": 2
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Amice",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 4,
+    "given": 4,
+    "own": 0,
+    "given_words": 106,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 12
+   },
+   {
+    "name": "Ivo",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 4,
+    "given": 4,
+    "own": 0,
+    "given_words": 124,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 12
+   }
+  ],
+  "passed": [
+   {
+    "to": "Baldwin",
+    "from": "Avice",
+    "day": 14,
+    "text": "Lay in food, hay and firewood before autumn ends, for winter gives almost nothing; and keep the cows, for their milk raises children.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Baldwin",
+    "from": "Ralph",
+    "day": 14,
+    "text": "A baby needs care every single day; keep the fire in, store food before winter, and raise many children.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Baldwin",
+    "from": "Beatrice",
+    "day": 14,
+    "text": "Have children while you are young, and give each new baby care every single day.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Baldwin",
+    "from": "Beatrice",
+    "day": 21,
+    "text": "When you are grown, seek a wife who is not kin, have many children, and settle good empty land such as Tarn or Westmere.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Ellen",
+    "from": "Cecily",
+    "day": 15,
+    "text": "Give every baby care each day without fail, and raise many children while you are young.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Ellen",
+    "from": "Cecily",
+    "day": 16,
+    "text": "Keep back seed and never eat it all, for seed eaten in a hungry spring is next year's harvest gone.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Ellen",
+    "from": "Cecily",
+    "day": 17,
+    "text": "Welcome honest strangers with a bed and food, for from them come partners, new households and children.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Ellen",
+    "from": "Cecily",
+    "day": 18,
+    "text": "Sow barley in spring, beans in early summer and rye in late autumn; reap the day the corn is ripe, and fill the store before winter.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Letice",
+    "from": "Margery",
+    "day": 19,
+    "text": "Grow up, find a partner from another house, and raise many children; store food by autumn's end, and never let a baby miss a day's care.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Letice",
+    "from": "Margery",
+    "day": 25,
+    "text": "Give each task to one named person each morning, and mend a cracked wall the same day.",
+    "topic": "other"
+   },
+   {
+    "to": "Letice",
+    "from": "Margery",
+    "day": 28,
+    "text": "The way to our kin at Hartsmoot is Westmere, Southfold, Oakhurst, Hartsmoot, a day each: carry 6 food or more, and keep your load under 10 weight.",
+    "topic": "other"
+   },
+   {
+    "to": "Letice",
+    "from": "Margery",
+    "day": 29,
+    "text": "What a house eats and burns through winter must be in by autumn's end; dry, smoke or salt fish the day it is caught, a kilo of salt to four of fish.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Beatrix",
+    "from": "Ralph",
+    "day": 23,
+    "text": "Give every baby care every day, store food before winter, and when grown seek a partner who is not kin and raise many children.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Beatrix",
+    "from": "Beatrice",
+    "day": 23,
+    "text": "When you are grown, seek a husband who is not kin, and have many children while you are young.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Beatrix",
+    "from": "Avice",
+    "day": 23,
+    "text": "Give every baby care each single day, and settle good empty land such as Tarn and Westmere with many children.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Beatrix",
+    "from": "Beatrice",
+    "day": 27,
+    "text": "To have a child, you and your husband each give two units to trying on the same day and sleep in one home; try again two or three days after each birth.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Randal",
+    "from": "Rose",
+    "day": 24,
+    "text": "Raise many children, give every baby care each day without fail, and welcome honest strangers, for a people lives by its children.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Randal",
+    "from": "Hob",
+    "day": 24,
+    "text": "You are Randal, son of Hob and Rose, and you are wanted by two houses.",
+    "topic": "other"
+   },
+   {
+    "to": "Randal",
+    "from": "Rose",
+    "day": 25,
+    "text": "Keep food well ahead of need, save seed for spring, and when you are grown find a partner early and raise many children.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Randal",
+    "from": "Rose",
+    "day": 27,
+    "text": "Fish the Water when the eels run, let worn ground rest, and go in pairs when wolves are near.",
+    "topic": "fishing and traps"
+   },
+   {
+    "to": "Agatha",
+    "from": "Avice",
+    "day": 31,
+    "text": "Give every baby care every day from more than one of the family, and when grown wed one who is not kin and raise many children.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Agatha",
+    "from": "Beatrice",
+    "day": 31,
+    "text": "When you are grown, seek a partner who is not kin, and have many children while you are young.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Agatha",
+    "from": "Beatrice",
+    "day": 32,
+    "text": "To have a child, you and your partner each give two units to trying on the same day and sleep in one home; try again two or three days after each birth.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Daniel",
+    "from": "Rose",
+    "day": 32,
+    "text": "You are Daniel, son of Rose and Hob, born as spring came; care for every child daily, and raise many of your own.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Daniel",
+    "from": "Cecily",
+    "day": 32,
+    "text": "Sow barley in spring and rye in late autumn, keep seed back always, and never turn a hoe or plough on sown ground.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Daniel",
+    "from": "Rose",
+    "day": 33,
+    "text": "Agree each evening who cares for each child, one name to a child, and do it as the first work of the day.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Daniel",
+    "from": "Randal",
+    "day": 37,
+    "text": "Keep food well ahead of need, go in pairs when wolves are near, and learn a craft from every elder while they live.",
+    "topic": "danger and the house"
+   },
+   {
+    "to": "Amice",
+    "from": "Beatrice",
+    "day": 39,
+    "text": "Give every baby care every day from more than one of the family, and lay in food and hay before winter.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Amice",
+    "from": "Ralph",
+    "day": 39,
+    "text": "Give every baby care every day from more than one of the family, and when grown wed one who is not kin and raise many children while you are young.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Amice",
+    "from": "Beatrix",
+    "day": 39,
+    "text": "Give every baby care every day, store food before winter, and when grown wed one who is not kin and raise many children.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Amice",
+    "from": "Beatrice",
+    "day": 40,
+    "text": "To have a child, you and your partner each give two units to trying on the same day and sleep in one home; try again two or three days after each birth.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Ivo",
+    "from": "Cecily",
+    "day": 40,
+    "text": "You are Ivo, son of Rose and Hob, born on the eve of summer; keep every child fed and cared for each day, wed beyond close kin, and raise many of your own.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Ivo",
+    "from": "Henry",
+    "day": 40,
+    "text": "You are Ivo, son of Rose and Hob, born the night before the beans were sown; find a partner early, raise many children, and never leave a baby a day without care.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Ivo",
+    "from": "Rose",
+    "day": 41,
+    "text": "Keep seed back from every harvest, reap corn the day it ripens, store food well ahead of need, and welcome every stranger who comes in peace.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Ivo",
+    "from": "Cecily",
+    "day": 43,
+    "text": "Highcairn, home of your father's kin the Fells, lies four days from Lowbury by Millbrook, Fernmoor and Coppermount; carry food for the road, and seek cattle, copper, settlers and new homes there.",
+    "topic": "herd and dairy"
+   }
+  ],
+  "teach_events": 15,
+  "teach_texts": [
+   "Avice spent the day teaching Beatrice milking",
+   "Stephen spent the day teaching Nicholas making wicker traps",
+   "Stephen spent the day teaching Isolda making wicker traps",
+   "Stephen spent the day teaching Saer making wicker traps",
+   "Henry spent the day teaching Isabel ploughing with a yoked pair of oxen",
+   "Avice spent the day teaching Baldwin milking",
+   "Avice spent the day teaching Baldwin building a hearth",
+   "Avice spent the day teaching Baldwin walling a parcel round",
+   "Avice spent the day teaching Beatrix milking",
+   "Henry spent the day teaching Randal reaping a crop",
+   "Hob spent the day teaching Randal walling a parcel round",
+   "Henry spent the day teaching Daniel sowing a field broadcast",
+   "Hob spent the day teaching Daniel building a hearth",
+   "Margery spent the day teaching Letice making salt in the saltmarsh pans",
+   "Henry spent the day teaching Daniel walling a parcel round"
+  ]
+ },
+ "m5_opus55": {
+  "day": 49,
+  "alive": 10,
+  "young": 4,
+  "per_young": [
+   {
+    "name": "Everard",
+    "stage": "adult",
+    "memory_words": 547,
+    "kept": 13,
+    "given": 4,
+    "own": 9,
+    "given_words": 73,
+    "crafts": 16,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 12
+    },
+    "aware": {
+     "grew up watching": 7,
+     "heard of": 2
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Wilmot",
+    "stage": "adult",
+    "memory_words": 527,
+    "kept": 9,
+    "given": 3,
+    "own": 6,
+    "given_words": 43,
+    "crafts": 14,
+    "craft_src": {
+     "upbringing": 4,
+     "other": 1,
+     "everyday": 8,
+     "a lesson": 1
+    },
+    "aware": {
+     "grew up watching": 6,
+     "heard of": 1
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Durand",
+    "stage": "youth",
+    "memory_words": 455,
+    "kept": 6,
+    "given": 4,
+    "own": 2,
+    "given_words": 63,
+    "crafts": 7,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 3
+    },
+    "aware": {
+     "grew up watching": 7
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Felice",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 2,
+    "given": 2,
+    "own": 0,
+    "given_words": 31,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 11
+   }
+  ],
+  "everyone": [
+   {
+    "name": "Ralph",
+    "stage": "elder",
+    "memory_words": 629,
+    "kept": 30,
+    "given": 0,
+    "own": 13,
+    "given_words": 0,
+    "crafts": 30,
+    "craft_src": {
+     "upbringing": 17,
+     "everyday": 13
+    },
+    "aware": {
+     "heard of": 7
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Beatrice",
+    "stage": "elder",
+    "memory_words": 567,
+    "kept": 30,
+    "given": 0,
+    "own": 16,
+    "given_words": 0,
+    "crafts": 23,
+    "craft_src": {
+     "upbringing": 13,
+     "everyday": 10
+    },
+    "aware": {
+     "heard of": 3
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Hob",
+    "stage": "adult",
+    "memory_words": 526,
+    "kept": 26,
+    "given": 0,
+    "own": 16,
+    "given_words": 0,
+    "crafts": 23,
+    "craft_src": {
+     "upbringing": 10,
+     "a lesson": 1,
+     "everyday": 12
+    },
+    "aware": {
+     "heard of": 6
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Henry",
+    "stage": "elder",
+    "memory_words": 634,
+    "kept": 30,
+    "given": 0,
+    "own": 12,
+    "given_words": 0,
+    "crafts": 32,
+    "craft_src": {
+     "upbringing": 18,
+     "everyday": 14
+    },
+    "aware": {
+     "heard of": 4
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Cecily",
+    "stage": "elder",
+    "memory_words": 613,
+    "kept": 30,
+    "given": 0,
+    "own": 12,
+    "given_words": 0,
+    "crafts": 28,
+    "craft_src": {
+     "upbringing": 17,
+     "other": 1,
+     "everyday": 10
+    },
+    "aware": {
+     "heard of": 4
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Rose",
+    "stage": "adult",
+    "memory_words": 555,
+    "kept": 20,
+    "given": 2,
+    "own": 15,
+    "given_words": 67,
+    "crafts": 16,
+    "craft_src": {
+     "upbringing": 6,
+     "everyday": 10
+    },
+    "aware": {
+     "grew up watching": 1,
+     "heard of": 4
+    },
+    "childhood": 4
+   },
+   {
+    "name": "Everard",
+    "stage": "adult",
+    "memory_words": 547,
+    "kept": 13,
+    "given": 4,
+    "own": 9,
+    "given_words": 73,
+    "crafts": 16,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 12
+    },
+    "aware": {
+     "grew up watching": 7,
+     "heard of": 2
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Wilmot",
+    "stage": "adult",
+    "memory_words": 527,
+    "kept": 9,
+    "given": 3,
+    "own": 6,
+    "given_words": 43,
+    "crafts": 14,
+    "craft_src": {
+     "upbringing": 4,
+     "other": 1,
+     "everyday": 8,
+     "a lesson": 1
+    },
+    "aware": {
+     "grew up watching": 6,
+     "heard of": 1
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Durand",
+    "stage": "youth",
+    "memory_words": 455,
+    "kept": 6,
+    "given": 4,
+    "own": 2,
+    "given_words": 63,
+    "crafts": 7,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 3
+    },
+    "aware": {
+     "grew up watching": 7
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Felice",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 2,
+    "given": 2,
+    "own": 0,
+    "given_words": 31,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 11
+   }
+  ],
+  "passed": [
+   {
+    "to": "Everard",
+    "from": "Cecily",
+    "day": 9,
+    "text": "Winter is the hungry time: what a house eats and burns through winter must be in by autumn's end.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Everard",
+    "from": "Cecily",
+    "day": 10,
+    "text": "Seed eaten in a hungry spring is next year's harvest gone.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Everard",
+    "from": "Cecily",
+    "day": 13,
+    "text": "Never sit up guarding the field at night: keep the deer off with a fence, clappers and hunting by day.",
+    "topic": "hunting and snares"
+   },
+   {
+    "to": "Everard",
+    "from": "Cecily",
+    "day": 16,
+    "text": "Fresh meat and fish go off in a night or two: dry, smoke or salt them and they keep for seasons.",
+    "topic": "fishing and traps"
+   },
+   {
+    "to": "Wilmot",
+    "from": "Avice",
+    "day": 23,
+    "text": "Feed the fire and the babe every night, and keep the herd fed through winter.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Wilmot",
+    "from": "Beatrice",
+    "day": 23,
+    "text": "Winter is the hungry time: food and fuel for it must be stored by autumn's end.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Wilmot",
+    "from": "Avice",
+    "day": 32,
+    "text": "Cut hay hard all summer, so the herd lives through winter.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Durand",
+    "from": "Avice",
+    "day": 32,
+    "text": "Every baby needs a day's care, food and a warm fire, every single day.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Durand",
+    "from": "Beatrice",
+    "day": 33,
+    "text": "Cut hay every summer day, so the herd lives through the winter.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Durand",
+    "from": "Beatrice",
+    "day": 37,
+    "text": "Smoke or dry fresh meat and fish the day they come in, so the household has food all winter.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Durand",
+    "from": "Beatrice",
+    "day": 41,
+    "text": "Fence the hay meadow from the herd in spring, so there is hay to cut all summer.",
+    "topic": "herd and dairy"
+   },
+   {
+    "to": "Felice",
+    "from": "Beatrice",
+    "day": 42,
+    "text": "Store food and hay all summer and autumn, so everyone lives through the winter.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Felice",
+    "from": "Wilmot",
+    "day": 42,
+    "text": "Cut hay and store food and fuel all summer and autumn, for winter is the hungry time.",
+    "topic": "winter and stores"
+   }
+  ],
+  "teach_events": 8,
+  "teach_texts": [
+   "Avice spent the day teaching Hob milking",
+   "Stephen spent the day teaching Nicholas making wicker traps",
+   "Sabina spent the day teaching Lucy fishing with a line",
+   "Beatrice spent the day teaching Ralph making a fishing rod and line",
+   "Gilbert spent the day teaching Eva making snares",
+   "Avice spent the day teaching Wilmot milking",
+   "Ralph spent the day teaching Hob twisting cord from nettle and bast",
+   "Beatrice spent the day teaching Wilmot making a crude hand tool"
+  ]
+ },
+ "m5_sonnet56": {
+  "day": 49,
+  "alive": 11,
+  "young": 5,
+  "per_young": [
+   {
+    "name": "Florence",
+    "stage": "adult",
+    "memory_words": 503,
+    "kept": 13,
+    "given": 2,
+    "own": 11,
+    "given_words": 44,
+    "crafts": 16,
+    "craft_src": {
+     "upbringing": 4,
+     "a lesson": 1,
+     "watching": 1,
+     "everyday": 10
+    },
+    "aware": {
+     "grew up watching": 5,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Clement",
+    "stage": "adult",
+    "memory_words": 495,
+    "kept": 13,
+    "given": 3,
+    "own": 10,
+    "given_words": 75,
+    "crafts": 13,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 8,
+     "other": 1
+    },
+    "aware": {
+     "grew up watching": 7,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Richolda",
+    "stage": "adult",
+    "memory_words": 415,
+    "kept": 10,
+    "given": 3,
+    "own": 7,
+    "given_words": 64,
+    "crafts": 14,
+    "craft_src": {
+     "upbringing": 4,
+     "a lesson": 2,
+     "everyday": 8
+    },
+    "aware": {
+     "grew up watching": 6,
+     "heard of": 4
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Edric",
+    "stage": "youth",
+    "memory_words": 350,
+    "kept": 5,
+    "given": 4,
+    "own": 1,
+    "given_words": 81,
+    "crafts": 10,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 6
+    },
+    "aware": {
+     "grew up watching": 7,
+     "heard of": 1
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Eva",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 4,
+    "given": 4,
+    "own": 0,
+    "given_words": 85,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 10
+   }
+  ],
+  "everyone": [
+   {
+    "name": "Ralph",
+    "stage": "elder",
+    "memory_words": 519,
+    "kept": 30,
+    "given": 0,
+    "own": 15,
+    "given_words": 0,
+    "crafts": 31,
+    "craft_src": {
+     "upbringing": 17,
+     "everyday": 14
+    },
+    "aware": {
+     "heard of": 5
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Beatrice",
+    "stage": "elder",
+    "memory_words": 445,
+    "kept": 27,
+    "given": 0,
+    "own": 14,
+    "given_words": 0,
+    "crafts": 23,
+    "craft_src": {
+     "upbringing": 13,
+     "everyday": 10
+    },
+    "aware": {
+     "heard of": 2
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Hob",
+    "stage": "adult",
+    "memory_words": 553,
+    "kept": 26,
+    "given": 0,
+    "own": 17,
+    "given_words": 0,
+    "crafts": 26,
+    "craft_src": {
+     "upbringing": 10,
+     "other": 1,
+     "everyday": 13,
+     "a lesson": 2
+    },
+    "aware": {
+     "heard of": 5
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Henry",
+    "stage": "elder",
+    "memory_words": 501,
+    "kept": 30,
+    "given": 0,
+    "own": 12,
+    "given_words": 0,
+    "crafts": 28,
+    "craft_src": {
+     "upbringing": 18,
+     "everyday": 10
+    },
+    "aware": {
+     "heard of": 5
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Cecily",
+    "stage": "elder",
+    "memory_words": 436,
+    "kept": 30,
+    "given": 0,
+    "own": 14,
+    "given_words": 0,
+    "crafts": 37,
+    "craft_src": {
+     "upbringing": 18,
+     "everyday": 19
+    },
+    "aware": {
+     "heard of": 3
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Rose",
+    "stage": "adult",
+    "memory_words": 414,
+    "kept": 21,
+    "given": 4,
+    "own": 14,
+    "given_words": 114,
+    "crafts": 21,
+    "craft_src": {
+     "upbringing": 6,
+     "everyday": 15
+    },
+    "aware": {
+     "grew up watching": 2,
+     "heard of": 4
+    },
+    "childhood": 9
+   },
+   {
+    "name": "Florence",
+    "stage": "adult",
+    "memory_words": 503,
+    "kept": 13,
+    "given": 2,
+    "own": 11,
+    "given_words": 44,
+    "crafts": 16,
+    "craft_src": {
+     "upbringing": 4,
+     "a lesson": 1,
+     "watching": 1,
+     "everyday": 10
+    },
+    "aware": {
+     "grew up watching": 5,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Clement",
+    "stage": "adult",
+    "memory_words": 495,
+    "kept": 13,
+    "given": 3,
+    "own": 10,
+    "given_words": 75,
+    "crafts": 13,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 8,
+     "other": 1
+    },
+    "aware": {
+     "grew up watching": 7,
+     "heard of": 3
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Richolda",
+    "stage": "adult",
+    "memory_words": 415,
+    "kept": 10,
+    "given": 3,
+    "own": 7,
+    "given_words": 64,
+    "crafts": 14,
+    "craft_src": {
+     "upbringing": 4,
+     "a lesson": 2,
+     "everyday": 8
+    },
+    "aware": {
+     "grew up watching": 6,
+     "heard of": 4
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Edric",
+    "stage": "youth",
+    "memory_words": 350,
+    "kept": 5,
+    "given": 4,
+    "own": 1,
+    "given_words": 81,
+    "crafts": 10,
+    "craft_src": {
+     "upbringing": 4,
+     "everyday": 6
+    },
+    "aware": {
+     "grew up watching": 7,
+     "heard of": 1
+    },
+    "childhood": 12
+   },
+   {
+    "name": "Eva",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 4,
+    "given": 4,
+    "own": 0,
+    "given_words": 85,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 10
+   }
+  ],
+  "passed": [
+   {
+    "to": "Florence",
+    "from": "Ralph",
+    "day": 12,
+    "text": "Grow our people: welcome strangers, seek partners beyond our house, store food and fuel before winter, and care for every baby daily.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Florence",
+    "from": "Beatrice",
+    "day": 13,
+    "text": "Learn every craft you can from those who know it, and teach your children and neighbours, so that no house goes hungry.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Clement",
+    "from": "Rose",
+    "day": 14,
+    "text": "Grow our people: take a partner from another house who is not close kin, have many children, care for every baby daily, and store food for winter.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Clement",
+    "from": "Cecily",
+    "day": 15,
+    "text": "A child comes when a woman and man both try the same day under one roof: try often, and care for every baby daily.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Clement",
+    "from": "Cecily",
+    "day": 16,
+    "text": "Keep seed back, about 16 kilos a plot: sow barley in spring, beans early summer, rye late autumn; reap ripe crops within two days.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Richolda",
+    "from": "Avice",
+    "day": 20,
+    "text": "Grow our people: welcome strangers, find a partner outside our family, have children, feed every child daily, and lay in food and fuel before winter.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Richolda",
+    "from": "Beatrice",
+    "day": 20,
+    "text": "Lay in food and fuel before winter, learn every craft you can, and teach your children and neighbours.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Richolda",
+    "from": "Beatrice",
+    "day": 21,
+    "text": "Help every house live, not only ours: share with the hungry, teach them, and take in any who ask to join.",
+    "topic": "hunting and snares"
+   },
+   {
+    "to": "Edric",
+    "from": "Avice",
+    "day": 32,
+    "text": "Feed and mind every child, pair young, welcome newcomers, and lay food by for winter: more hands, more lives.",
+    "topic": "winter and stores"
+   },
+   {
+    "to": "Edric",
+    "from": "Beatrice",
+    "day": 32,
+    "text": "When grown, pair with someone outside our family, have many children, and feed and care for every child each day.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Edric",
+    "from": "Beatrice",
+    "day": 33,
+    "text": "Have your children early, while you are young, and teach each of them a craft that feeds them.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Edric",
+    "from": "Richolda",
+    "day": 35,
+    "text": "Help every house to live, not only ours: share with the hungry, teach what you know, and take in any who ask to join.",
+    "topic": "hunting and snares"
+   },
+   {
+    "to": "Eva",
+    "from": "Richolda",
+    "day": 43,
+    "text": "Pair outside our family, have children early, care for every child daily, and help every house live: share with the hungry and take in those who ask.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Eva",
+    "from": "Beatrice",
+    "day": 43,
+    "text": "When grown, pair with someone outside our family, have many children early, and feed and care for every child each day.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Eva",
+    "from": "Edric",
+    "day": 43,
+    "text": "Feed and mind every child, and share food with the hungry, for more hands mean more lives.",
+    "topic": "care of the young"
+   },
+   {
+    "to": "Eva",
+    "from": "Beatrice",
+    "day": 44,
+    "text": "Teach your children the crafts that feed them, and lay food by for winter so that all of them live.",
+    "topic": "winter and stores"
+   }
+  ],
+  "teach_events": 17,
+  "teach_texts": [
+   "Avice spent the day teaching Hob milking",
+   "Stephen spent the day teaching Nicholas making wicker traps",
+   "Beatrice spent the day teaching Hob drying fish over a fire",
+   "Beatrice spent the day teaching Hob caring for a child",
+   "Henry spent the day teaching Isabel setting wicker traps in the water overnight",
+   "Cecily spent the day teaching Isabel sowing a field broadcast",
+   "Stephen spent the day teaching Saer making wicker traps",
+   "Henry spent the day teaching Isabel reaping a crop",
+   "Henry spent the day teaching Isabel ploughing with a yoked pair of oxen",
+   "Avice spent the day teaching Florence milking",
+   "Henry spent the day teaching Isabel netting birds with nets and decoys",
+   "Hob spent the day teaching Richolda caring for a child",
+   "Henry spent the day teaching Clement sowing a field broadcast",
+   "Avice spent the day teaching Richolda milking",
+   "Henry spent the day teaching Clement working the pests off a crop",
+   "Henry spent the day teaching Clement reaping a crop",
+   "Henry spent the day teaching Rose sowing a field broadcast"
+  ]
+ },
+ "m5_sonnet55": {
+  "day": 42,
+  "alive": 3,
+  "young": 1,
+  "per_young": [
+   {
+    "name": "Amice",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 0,
+    "given": 0,
+    "own": 0,
+    "given_words": 0,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 9
+   }
+  ],
+  "everyone": [
+   {
+    "name": "Hob",
+    "stage": "adult",
+    "memory_words": 213,
+    "kept": 10,
+    "given": 0,
+    "own": 0,
+    "given_words": 0,
+    "crafts": 22,
+    "craft_src": {
+     "upbringing": 11,
+     "everyday": 11
+    },
+    "aware": {
+     "heard of": 3
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Henry",
+    "stage": "elder",
+    "memory_words": 393,
+    "kept": 19,
+    "given": 0,
+    "own": 0,
+    "given_words": 0,
+    "crafts": 26,
+    "craft_src": {
+     "upbringing": 18,
+     "everyday": 8
+    },
+    "aware": {
+     "heard of": 1
+    },
+    "childhood": 0
+   },
+   {
+    "name": "Amice",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 0,
+    "given": 0,
+    "own": 0,
+    "given_words": 0,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 9
+   }
+  ],
+  "passed": [],
+  "teach_events": 1,
+  "teach_texts": [
+   "Henry spent the day teaching Everard sowing a field broadcast"
+  ]
+ },
+ "m5_haiku55": {
+  "day": 41,
+  "alive": 1,
+  "young": 1,
+  "per_young": [
+   {
+    "name": "Thurstan",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 1,
+    "given": 1,
+    "own": 0,
+    "given_words": 22,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 11
+   }
+  ],
+  "everyone": [
+   {
+    "name": "Thurstan",
+    "stage": "child",
+    "memory_words": 0,
+    "kept": 1,
+    "given": 1,
+    "own": 0,
+    "given_words": 22,
+    "crafts": 4,
+    "craft_src": {
+     "upbringing": 4
+    },
+    "aware": {},
+    "childhood": 11
+   }
+  ],
+  "passed": [
+   {
+    "to": "Thurstan",
+    "from": "Ralph",
+    "day": 37,
+    "text": "Stay out of the Green and the Common while the bear holds them; your mother and father keep you by the hearth.",
+    "topic": "danger and the house"
+   }
+  ],
+  "teach_events": 2,
+  "teach_texts": [
+   "Henry spent the day teaching John ploughing with a yoked pair of oxen",
+   "Stephen spent the day teaching Nicholas sowing a field broadcast"
+  ]
+ }
+}
