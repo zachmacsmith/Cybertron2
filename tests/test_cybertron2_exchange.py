@@ -86,3 +86,38 @@ def test_publish_redacts_this_machines_ids_and_the_gate_checks(model_run, tmp_pa
     root = EX.publish([run], staging=tmp_path / "stage")
     assert (root / run.name / "journal" / "responses.parquet").exists() and (root / "README.md").exists()
     assert EX.scan(root, [SECRET]) == []
+
+
+def test_viewer_files_are_built_from_the_local_run_redacted_and_only_when_finished(model_run, tmp_path, monkeypatch):
+    from c2viz.site import viewer_publish as VP
+    run, _ = model_run
+    root = EX.publish([run], staging=tmp_path / "stage")
+    sent = []
+    monkeypatch.setattr(VP, "put_up", lambda repo, folder, out, entries, names, key, gone=(): sent.append((out, entries, names)))
+    monkeypatch.setattr(VP, "finished", lambda r: False)
+    assert VP.after_publish([run], tmp_path / "stage", [SECRET], "a/b", EX.FOLDER) == [] and sent == []
+    private = [SECRET, "Meet me at the copse."]                            # the second is in the day's words: it must go from the files too
+    assert VP.after_publish([run], tmp_path / "stage", private, "a/b", EX.FOLDER, always=True) == [run.name]
+    out, entries, names = sent[0]
+    viewer = out / EX.FOLDER / run.name / "viewer"
+    day = (viewer / "day" / "1.json").read_text()
+    assert names == [run.name] and entries[run.name]["days"] == 3 and json.loads((viewer / "head.json").read_text())["meta"]["cast"]
+    assert "<redacted>" in day and EX.scan(out, private) == []
+    assert (root / run.name / "manifest.json").exists()
+
+
+def test_a_failed_viewer_build_leaves_the_run_published(model_run, tmp_path, monkeypatch, capsys):
+    import huggingface_hub
+    from c2viz.site import viewer_publish as VP
+    run, _ = model_run
+    up = []
+    monkeypatch.setenv("HF_TOKEN", "x")
+    monkeypatch.setattr(huggingface_hub, "HfApi", lambda: type("A", (), {"upload_folder": lambda self, **k: up.append(k)})())
+
+    def broken(*a, **k):
+        raise RuntimeError("no world")
+    monkeypatch.setattr(VP, "after_publish", broken)
+    EX.publish([run], staging=tmp_path / "s1", push=True, repo="a/b")
+    assert len(up) == 1 and "viewer files are not" in capsys.readouterr().out
+    EX.publish([run], staging=tmp_path / "s2", push=True, repo="a/b", viewer=False)
+    assert len(up) == 2 and "viewer files are not" not in capsys.readouterr().out

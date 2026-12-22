@@ -61,7 +61,7 @@ class RunModel:
             st["climate_layout"] = E.climate_layout(w0)                       # where the weather scheduler lays the places (km)
         people = {n: {"household": w0.household_of(n), "model": p.get("model")} for n, p in w0.s["people"].items()}
         meta = {"name": R["spec"].get("name") or Path(self.run).name, "days": len(self.days), "seed": R["seed"],
-                "source": str(Path(self.run).resolve()), "people": people, "season_days": w0.season_len, "schema": SCHEMA_VERSION}
+                "source": Path(self.run).resolve().name, "people": people, "season_days": w0.season_len, "schema": SCHEMA_VERSION}
         out = {"meta": meta, "tables": tables(), "static": st}
         ground = GR.pack(self.run, R["spec"], st["roads"], self.land)        # a generated world's ground truth (ENGINE.md §12)
         if ground:

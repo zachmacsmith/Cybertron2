@@ -247,7 +247,9 @@ def scan(root, strings) -> list:
     return hits
 
 
-def publish(runs, staging=None, push=False, repo=None) -> Path:
+def publish(runs, staging=None, push=False, repo=None, viewer=None) -> Path:
+    """Runs exported, checked and (with `push`) uploaded; then the website's viewer files for them (c2viz.site.viewer_publish), of
+    finished runs only (`viewer` None), of every run (True) or of none (False)."""
     staging = Path(staging or f"out/_publish/cybertron2_{time.strftime('%Y%m%dT%H%M%S', time.gmtime())}")
     root = staging / FOLDER
     if root.exists():
@@ -289,6 +291,13 @@ cybertron2.engine fetch <run>` downloads and rebuilds it as a local run that can
     from huggingface_hub import HfApi
     HfApi().upload_folder(repo_id=repo or P.default_repo(), repo_type="dataset", folder_path=str(staging),
                           allow_patterns=[f"{FOLDER}/**"], commit_message=f"runs ({', '.join(Path(r).name for r in runs)})")
+    if viewer is not False:
+        try:
+            from c2viz.site.viewer_publish import after_publish
+            after_publish(runs, staging, private, repo or P.default_repo(), FOLDER, always=bool(viewer))
+        except Exception as e:                                                   # noqa: BLE001 (the runs are up: say so, and how to retry)
+            print(f"the runs are published, but their viewer files are not: {type(e).__name__}: {e}\n"
+                  f"  try again: python -m c2viz.site.viewer_publish --lean --only {' '.join(Path(r).name for r in runs)}", flush=True)
     return root
 
 
