@@ -7,6 +7,8 @@ dataset); the 5.6 series are read from the running runs' journals and cached in 
     python3 docs/review/39_monoculture/runs_56_vs_55.py [/home/user/mono1]     (reads the 5.6 journals, about 10 s a run)
     python3 docs/review/39_monoculture/runs_56_vs_55.py --cached               (redraws from runs_56.json)
     python3 docs/review/39_monoculture/runs_56_vs_55.py --cached --no-heads    (all Opus and all Sonnet only: runs_56_vs_55_noheads.png)
+    python3 docs/review/39_monoculture/runs_56_vs_55.py --ext100               (the runs carried on to day 99, W-232, O-244: every series
+        from ext100.json, which ext100_charts.py reads the same way for all ten runs; runs_56_vs_55_noheads_d99.png)
 """
 import json
 import os
@@ -46,10 +48,26 @@ def at(series, day):
     return p.get(day)
 
 
-def main(root="/home/user/mono1", cached=False, heads=True):
-    old = json.load(open(os.path.join(HERE, "runs_compare.json")))
+def from_ext100():
+    """Every run's people, food and birth ticks from ext100.json (one reading for the 5.6 and the 5.5 runs alike)."""
+    E = json.load(open(os.path.join(HERE, "ext100.json")))
+    out = {}
+    for run, e in E.items():
+        b = e["births"]
+        out[run] = {"pop": (e["day"], e["alive"]), "food": (e["day"], e["food"]),
+                    "born": [(t, a) for i, (t, a) in enumerate(zip(e["day"], e["alive"])) if i and b[i] > b[i - 1]]}
+    return out
+
+
+def main(root="/home/user/mono1", cached=False, heads=True, ext=False):
+    if ext:  # the extensions to day 99 (Zach, 22 Dec: "extend the monocultural to 100 days")
+        old = new = from_ext100()
+        cached, heads = True, False
+    else:
+        old = json.load(open(os.path.join(HERE, "runs_compare.json")))
     cpath = os.path.join(HERE, "runs_56.json")
-    new = json.load(open(cpath)) if cached else {}
+    if not ext:
+        new = json.load(open(cpath)) if cached else {}
     if not cached:
         for arms in WORLDS.values():
             for run, *_ in arms:
@@ -104,10 +122,11 @@ def main(root="/home/user/mono1", cached=False, heads=True):
     who += [Line2D([], [], color="#666", lw=2.4, label="5.6 (dot: last day)"),
             Line2D([], [], color="#666", lw=1.3, ls=(0, (4, 2.5)), label="5.5, same seed and engine")]
     fig.legend(handles=who, loc="upper center", ncol=len(who), frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.955))
-    fig.suptitle("Fallowmere and the Scattering: the 5.6 runs against the 5.5 runs (seed 2311, one run each)",
+    fig.suptitle("Fallowmere and the Scattering: the 5.6 runs against the 5.5 runs (seed 2311, one run each"
+                 + (", carried on to day 99)" if ext else ")"),
                  x=0.01, ha="left", fontsize=11.5)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
-    out = os.path.join(HERE, "runs_56_vs_55.png" if heads else "runs_56_vs_55_noheads.png")
+    out = os.path.join(HERE, "runs_56_vs_55.png" if heads else "runs_56_vs_55_noheads_d99.png" if ext else "runs_56_vs_55_noheads.png")
     fig.savefig(out, dpi=150)
     print(out)
     print("world | setup | 5.6 day | alive 5.6 | alive 5.5 same day | 5.6 births | food 5.6 | food 5.5 (day)")
@@ -119,4 +138,4 @@ def main(root="/home/user/mono1", cached=False, heads=True):
 if __name__ == "__main__":
     cached = "--cached" in sys.argv
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    main(*args, cached=cached, heads="--no-heads" not in sys.argv)
+    main(*args, cached=cached, heads="--no-heads" not in sys.argv, ext="--ext100" in sys.argv)

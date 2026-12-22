@@ -5,7 +5,10 @@ a run that died out counts 0 people after its end and keeps its hunger rate. Hai
 ± one standard deviation of person-days (hunger keeps only the mean). The heads runs are mixed models and are left out.
 
     python3 docs/review/39_monoculture/bars_56.py
+    python3 docs/review/39_monoculture/bars_56.py --ext100    (the five models carried on to day 99, W-232, O-244: one run each,
+        from ext100.json; the other models and the repeat seeds were not extended (Zach, 22 Dec: "not the repeat seeds"); bars_56_d99.png)
 """
+import json
 import os
 import sys
 
@@ -20,13 +23,32 @@ from eci_56 import GRID, INK, MUTED, NEW, WORLDS, data  # noqa: E402
 from eci_missed import COLOUR, LABEL  # noqa: E402
 
 
-def main():
+EXT = {"opus56": ("Opus 5.6", "#0d6e4c", True), "sonnet56": ("Sonnet 5.6", "#a8431a", True),
+       "opus55": None, "sonnet55": None, "haiku55": None}
+
+
+def ext100(world):
+    """Day 99 (or the day a run died out, counting 0 people after) from ext100.json: person-days and missed per 10 person-days."""
+    E = json.load(open(os.path.join(HERE, "ext100.json")))
+    runs = []
+    for m, spec in EXT.items():
+        e = E[f"{WORLDS[world]['prefix']}_{m}"]
+        lab, col, new = spec or (LABEL[m], COLOUR[m], False)
+        pd_ = sum(e["alive"])
+        runs.append((lab, col, pd_, 0, 10 * sum(e["missed"]) / pd_, 1, new))
+    return max(max(E[k]["day"]) for k in E if k.startswith(WORLDS[world]["prefix"] + "_")), runs
+
+
+def main(ext=False):
     fig, axes = plt.subplots(2, 2, figsize=(13, 8.6), gridspec_kw={"height_ratios": [8, 5]})
     for row, world in enumerate(("scattering", "fallowmere")):
-        D, E, CI, old, nw = data(world)
-        runs = [(LABEL[m], COLOUR[m], old[m]["pd"], old[m]["sd"] if old[m]["n"] > 1 else 0, old[m]["missed"], old[m]["n"], False)
+        if ext:
+            D, runs = ext100(world)
+        else:
+          D, E, CI, old, nw = data(world)
+          runs = [(LABEL[m], COLOUR[m], old[m]["pd"], old[m]["sd"] if old[m]["n"] > 1 else 0, old[m]["missed"], old[m]["n"], False)
                 for m in E]
-        runs += [(lab, col, nw[r]["pd"], 0, nw[r]["missed"], 1, True) for r, (lab, col) in NEW.items()]
+          runs += [(lab, col, nw[r]["pd"], 0, nw[r]["missed"], 1, True) for r, (lab, col) in NEW.items()]
         for ax, key, title, better in ((axes[row][0], 2, f"Person-days lived, days 0 to {D}", "higher is better"),
                                        (axes[row][1], 4, f"Missed meals per 10 person-days, days 0 to {D}", "lower is better")):
             order = sorted(runs, key=lambda r: r[key], reverse=(key == 2))  # best at the top
@@ -49,13 +71,14 @@ def main():
             ax.set_xlim(0, max(r[key] + (r[3] if key == 2 else 0) for r in runs) * 1.12)
             print(f"{WORLDS[world]['name']} {'person-days' if key == 2 else 'missed'}: "
                   + ", ".join(f"{r[0]} {r[key]:.2f}" for r in order))
-    fig.suptitle("All-one-model runs, seed 2311 (hatched: the 5.6 models; bars: ± 1 SD across a model's repeat runs)",
+    fig.suptitle("All-one-model runs carried on to day 99, seed 2311, one run each (hatched: the 5.6 models)" if ext else
+                 "All-one-model runs, seed 2311 (hatched: the 5.6 models; bars: ± 1 SD across a model's repeat runs)",
                  x=0.01, ha="left", fontsize=11.5, color=INK)
     fig.tight_layout(rect=(0, 0, 1, 0.96))
-    out = os.path.join(HERE, "bars_56.png")
+    out = os.path.join(HERE, "bars_56_d99.png" if ext else "bars_56.png")
     fig.savefig(out, dpi=150)
     print(out)
 
 
 if __name__ == "__main__":
-    main()
+    main(ext="--ext100" in sys.argv)
