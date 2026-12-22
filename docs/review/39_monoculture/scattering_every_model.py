@@ -1,7 +1,7 @@
 """People alive in the Scattering, every model that has played it (Zach, 22 Dec: "Have a version of the scattering population charts
 with every model that played it"), seed 2311, days 0 to 49. Left: each model alone (Haiku 4.5, Sonnet 4.5, Sonnet 5, Haiku 5.5, Sonnet
-5.5, Opus 5.5, Sonnet 5.6, Opus 5.6); Haiku 5.5 and Sonnet 5.5 also have repeat runs (six and three seeds): the line is their mean,
-the band their lowest to highest run. Right: a strong head over Haiku 5.5 households (Opus 5.5, Fable 5.2, Opus 5.6 heads), with
+5.5, Opus 5.5, Sonnet 5.6, Opus 5.6); Haiku 5.5 and Sonnet 5.5 also have repeat runs (six and three seeds): the line is their mean
+(no band, Zach 22 Dec: "so is just the lines"). Right: a strong head over Haiku 5.5 households (Opus 5.5, Fable 5.2, Opus 5.6 heads), with
 all Haiku 5.5's mean for reference. A run that died out counts 0 after its end and is marked with a cross where it died.
 Sources: the published people_days of the older runs (/home/user/mono1/analysis/hf55), runs_56.json for the 5.6 runs.
 
@@ -59,8 +59,6 @@ def draw(ax, group, title):
         Y = np.array([s[0] for s in series])
         m = Y.mean(axis=0)
         days = np.arange(LAST + 1)
-        if len(runs) > 1:
-            ax.fill_between(days, Y.min(axis=0), Y.max(axis=0), color=col, alpha=0.13, lw=0)
         stop = next((d for d in days if m[d] == 0 and d > 0), LAST)
         ax.plot(days[: stop + 1], m[: stop + 1], color=col, lw=lw, solid_capstyle="round", zorder=3 if lw > 2 else 2)
         if m[stop] == 0:
@@ -93,7 +91,7 @@ def draw(ax, group, title):
 
 def main():
     fig, axes = plt.subplots(1, 2, figsize=(16, 6.4), gridspec_kw={"width_ratios": [1.35, 1]})
-    draw(axes[0], ALONE, "Each model alone (band: lowest to highest of a model's repeat runs)")
+    draw(axes[0], ALONE, "Each model alone (Haiku 5.5 and Sonnet 5.5: the mean of their repeat runs)")
     draw(axes[1], HEADS + [ALONE[3]], "A strong head over Haiku 5.5 households (all Haiku 5.5 for reference)")
     fig.suptitle("The Scattering (16 founders, 4 households, seed 2311): people alive, every model that has played it",
                  x=0.01, ha="left", fontsize=12, color=INK)
