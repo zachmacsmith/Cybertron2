@@ -1,7 +1,7 @@
 ---
 id: docs/cybertron2/spec/record/exchange.md
 kind: spec
-updated: "2026-10-24"
+updated: "2026-12-22"
 ---
 # Export, publish, import
 
@@ -52,7 +52,7 @@ continued from any committed step.
 
 ```
 python -m cybertron2.engine export RUN... --out DIR
-python -m cybertron2.engine publish RUN... [--push]
+python -m cybertron2.engine publish RUN... [--push] [--viewer | --no-viewer]     # website files too: by default for finished runs
 python -m cybertron2.engine import DIR --out RUN
 python -m cybertron2.engine fetch RUN_ID [--revision vX.Y] --out RUN
 ```

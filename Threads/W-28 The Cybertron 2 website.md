@@ -2,22 +2,22 @@
 id: W-28
 kind: thread
 state: waiting
-updated: "2026-11-20"
+updated: "2026-12-22"
 ---
 
 # The Cybertron 2 website (W-28)
 
-*waiting · site (c2viz, session "Cybertron website") · touched 10 Nov (41 days ago)*
+*waiting · site (c2viz, session "Cybertron website") · touched 22 Dec (today)*
 
-> **Next:** Zach sets up the Netlify site and the subdomain; `python -m c2viz.site.viewer_publish` after each publish (calling it from cybertron2/publish_hf.py is 37.4's to agree)
+> **Next:** viewer files for the older runs published since 11 Dec
 
 ## What it is
 The Cybertron 2 website: home, runs page, run explorer with each day's messages; viewer files on the Hub so it runs with no server (static on Netlify)
 
 ## Done so far, and what is left
-built and pushed; viewer files for all 64 published runs uploaded (c2viz code_key ef4c0aa36282).
+built and pushed. Publishing a finished run with --push now also builds and uploads its viewer files from the local journal (redacted and scanned; --viewer / --no-viewer to force or skip), at Zach's request. --lean fetches only what the viewer reads; a build is about 12 times faster.
 
-**Left:** Zach sets up the Netlify site and the subdomain; `python -m c2viz.site.viewer_publish` after each publish (calling it from cybertron2/publish_hf.py is 37.4's to agree)
+**Left:** viewer files for the older runs published since 11 Dec
 
 ## Where
 - `main: c2viz/site/ (viewer_publish.py, static.py, server.py, run.html, web/), netlify.toml`

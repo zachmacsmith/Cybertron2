@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Overnight milestone 5 (WA-17)
 
-*done, by agent (provisional) · arch · touched 9 Dec (12 days ago)*
+*done, by agent (provisional) · arch · touched 9 Dec (13 days ago)*
 
 > **Next:** closed: report in docs/review/41_architecture/overnight_9dec.md (milestone 5)
 

@@ -7,7 +7,7 @@ updated: "2026-12-21"
 
 # Every engine mechanic and every proposed extension audited against… (W4-2)
 
-*waiting · 37.4 · touched 21 Dec (today)*
+*waiting · 37.4 · touched 21 Dec (1 day ago)*
 
 > **Next:** Zach: whether to adopt the process ([[Q4-1 Whether to adopt capability-driven development as the standing process|Q4-1]]) and one engine first ([[Q4-2 One engine before any card or test|Q4-2]]); then the free measurement builds (the audit tool, the audit on CI's bot runs)
 

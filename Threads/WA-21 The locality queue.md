@@ -7,7 +7,7 @@ updated: "2026-12-11"
 
 # The locality queue (WA-21)
 
-*paused · arch · touched 11 Dec (10 days ago)*
+*paused · arch · touched 11 Dec (11 days ago)*
 
 > **Next:** Stopped at Zach's word (11 Dec, 00:17 UTC); the hourly wake-up (trig_01AfSpZrjiUkysbpQLFCLq8y) disabled. Resume only on his go. [[DA-25 The second locality queue amends DA-24|DA-25]] items 1, 2, 4, 5b wait on [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]] (10), (11), (13), (14).
 

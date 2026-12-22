@@ -7,7 +7,7 @@ updated: "2026-12-09"
 
 # Overnight milestone 3 (WA-15)
 
-*done, by agent (provisional) · arch · touched 9 Dec (12 days ago)*
+*done, by agent (provisional) · arch · touched 9 Dec (13 days ago)*
 
 > **Next:** read every herd write; name the operations
 
