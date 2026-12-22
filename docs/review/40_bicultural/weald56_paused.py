@@ -1,10 +1,11 @@
 """Wealdmarch runs 10 to 13 where they stood when paused on 22 Dec (Zach: "pause wealdmarch ... After kicking these off, I want charts of
 how Wealdmarch [was] going before paused"): the newer heads against the older, each pair swapped (D5-36, W-233). Each people's line
 is coloured by the head model that played it (everyone else Haiku 5.5); runs 10 and 11 solid, their swaps 12 and 13 dashed; the
-all-Haiku run 6 (grey, dotted) for reference over the same days. Rows: Ashfolk, Reedfolk; columns: food held at dawn, conceptions
+all-Haiku run 6 (grey, dotted) for reference over the same days. Rows: Ashfolk, Reedfolk; columns: people alive at dawn (Zach, 22 Dec: "Chart population for each people
+over time too"), food held at dawn, conceptions
 (running total), missed meals (running total). Numbers from haiku_controls.export (wealdmarch_runs/<run>.csv) and haiku_controls.meals.
 
-    python3 docs/review/40_bicultural/weald56_paused.py
+    python3 docs/review/40_bicultural/weald56_paused.py      (writes weald56_progress.png; weald56_paused.png is the drawing at the pause)
 """
 import csv
 import os
@@ -45,9 +46,9 @@ def main():
     data = {run: read(run) for run in list(RUNS) + [REF]}
     meals = {run: H.meals(run) for run in RUNS}
     last = max(max(d["Ashfolk"]) for r, d in data.items() if r != REF)
-    fig, axes = plt.subplots(2, 3, figsize=(15, 8))
+    fig, axes = plt.subplots(2, 4, figsize=(19.5, 8))
     for row, p in enumerate(("Ashfolk", "Reedfolk")):
-        for col, (key, title) in enumerate((("food", "food held at dawn"), ("conceived", "conceptions, running total"),
+        for col, (key, title) in enumerate((("alive", "people alive at dawn"), ("food", "food held at dawn"), ("conceived", "conceptions, running total"),
                                             ("missed", "missed meals, running total"))):
             ax = axes[row][col]
             if key != "missed":
@@ -69,7 +70,7 @@ def main():
                 print(f"{p} {short} {heads[p]} heads: {key} {ys[-1]:.1f} at day {xs[-1]}")
             ax.set_title(f"{p}: {title}", loc="left", fontsize=10, color=INK)
             ax.set_xlim(0, last + 0.3)
-            ax.set_xticks(range(0, last + 1))
+            ax.set_xticks(range(0, last + 1, max(1, (last + 9) // 10)))
             ax.grid(color=GRID, lw=0.6)
             ax.set_axisbelow(True)
             for s in ("top", "right"):
@@ -81,10 +82,10 @@ def main():
     handles += [Line2D([], [], color=INK, lw=2.4, ls="-", label="runs 10, 11"), Line2D([], [], color=INK, lw=2.4, ls="--",
                 label="runs 12, 13 (swapped)"), Line2D([], [], color=COL["all Haiku"], lw=1.4, ls=":", label="all Haiku (run 6)")]
     fig.legend(handles=handles, loc="upper center", ncol=7, frameon=False, fontsize=9, bbox_to_anchor=(0.5, 0.95))
-    fig.suptitle(f"Wealdmarch runs 10 to 13 when paused (newer against older heads, everyone else Haiku 5.5): days 0 to {last}",
+    fig.suptitle(f"Wealdmarch runs 10 to 13 so far (newer against older heads, everyone else Haiku 5.5): days 0 to {last}",
                  x=0.01, ha="left", fontsize=12, color=INK)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
-    out = os.path.join(HERE, "weald56_paused.png")
+    out = os.path.join(HERE, "weald56_progress.png")  # people alive added 22 Dec (Zach: "Chart population for each people over time too")
     fig.savefig(out, dpi=150)
     print(out)
 
