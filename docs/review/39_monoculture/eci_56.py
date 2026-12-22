@@ -38,7 +38,8 @@ def pdays(pop, D):
     return sum(p.get(t, 0) for t in range(D + 1))
 
 
-def main():
+def data():
+    """Day D, the ECI and its intervals, the six older models' measures at D (old) and the two 5.6 runs' (nw)."""
     eci = json.load(open(os.path.join(HERE, "eci_measures.json")))
     E, CI = eci["eci"], eci["eci_ci"]
     sa = json.load(open(os.path.join(HERE, "scattering_all_models.json")))
@@ -57,7 +58,11 @@ def main():
     for r in NEW:
         days, _, c = series_56(r)
         nw[r] = {"pd": pdays(new[r]["pop"], D), "missed": c[min(D, len(c) - 1)]}
+    return D, E, CI, old, nw
 
+
+def main():
+    D, E, CI, old, nw = data()
     xs = np.array([E[m] for m in E], float)
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.6))
     fig.patch.set_facecolor("white")
