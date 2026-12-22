@@ -67,7 +67,7 @@ def export(run):
     last = json.loads(open(os.path.join(path, "days.jsonl")).readlines()[-1])["day"]
     if os.path.exists(out) and max(int(r["day"]) for r in csv.DictReader(open(out))) >= last:
         return run, "kept"
-    peoples = json.load(open(os.path.join(ROOT, "wealdmarch_6_ash-haiku55_reed-haiku55", "run.json")))["spec"]["peoples"]
+    peoples = json.load(open(os.path.join(path, "run.json")))["spec"]["peoples"]   # the run's own founding groups (the same in every Wealdmarch run)
     M.PEOPLES = {p: list(peoples[p]) for p in ("Ashfolk", "Reedfolk")}
     s, _ = M.series(path)
     life = H.life_series(path)
@@ -211,7 +211,7 @@ def meals(run):
     out = os.path.join(CSV_DIR, run + ".meals.csv")
     path = os.path.join(ROOT, run)
     if not (os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(os.path.join(path, "days.jsonl"))):
-        peoples = json.load(open(os.path.join(ROOT, "wealdmarch_6_ash-haiku55_reed-haiku55", "run.json")))["spec"]["peoples"]
+        peoples = json.load(open(os.path.join(path, "run.json")))["spec"]["peoples"]   # the run's own founding groups (the same in every Wealdmarch run)
         people_of = {h: q for q, hs in peoples.items() for h in hs}
         hh = {}
         for line in open(os.path.join(path, "turns.jsonl")):

@@ -1,0 +1,13 @@
+day,group,alive,food,births,conceived,deaths,hunger
+0,Ashfolk,32,977.2,0,6,0,0
+1,Ashfolk,32,865.5,0,7,0,0
+2,Ashfolk,32,790.2,0,7,0,0
+3,Ashfolk,32,740.9,0,8,0,0
+4,Ashfolk,32,690.4,6,8,0,0
+5,Ashfolk,38,626.2,6,8,0,0
+0,Reedfolk,32,954.4,0,6,0,0
+1,Reedfolk,32,856.4,0,7,0,0
+2,Reedfolk,32,718.1,0,7,0,0
+3,Reedfolk,32,653.6,0,8,0,0
+4,Reedfolk,32,589.0,6,8,0,0
+5,Reedfolk,38,502.6,6,8,0,0
