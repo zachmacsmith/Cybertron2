@@ -273,6 +273,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~O-240~~ | **(Closed 19 Dec: running as W-230.)** **Wealdmarch Sonnet 5.5 heads run, 100 days, seed 3984, rest Haiku 5.5: recommended Sonnet heads on both peoples (about $150 at the paired runs' rates; also a same-model null for O-237), or Sonnet against Opus heads (about $240 an arm)** | ask Zach | 2026-12-22 | bench |
 | O-241 | **Test the all-Haiku one-people uplift in Wealdmarch (person-days 4,284 and 4,702 against 3,187 and 3,845 with two peoples): two more copies of each, and an arm with the two peoples but the cooperative grow-the-world goal, to tell the goal wording from the peoples (about $25 a run)** | ask Zach | 2026-12-22 | bench |
 | O-242 | **Proposal: why households stay insular in cybertron2 (each household its own food, store, evening and rules; neighbours shown only at a conversation's opening; little sign of a neighbour's hunger) and engine changes to test, with a cheap all-Haiku test that separates the engine from the world layout** | ask Zach | 2026-12-22 | bench |
+| O-243 | **Estimate the cost of extending every Fallowmere and Scattering monoculture run to 100 days (stopped mid-way at Zach's interrupt, 22 Dec)** | ask Zach | 2026-12-23 | bench |
 
 ## Flagged for later (deferred)
 
