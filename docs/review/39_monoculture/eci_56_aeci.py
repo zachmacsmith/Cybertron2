@@ -1,4 +1,4 @@
-"""The Scattering's all-one-model runs to day D (eci_56.py's day) against the AECI, and the capability score each run's survival would
+"""The all-one-model runs (the Scattering, or Fallowmere with `fallowmere`) to day D (eci_56.py's day) against the AECI, and the capability score each run's survival would
 predict (Zach, 22 Dec: "What if you use the AECI scores. Look at this chart. Model 6 is opus 5.6. Also, draw a version of the charts
 showing the eci scores the trend would predict based on each of the person days lived vs missed meals etc.").
 
@@ -8,9 +8,9 @@ Sonnet 5.5 and Sonnet 5.6 have no AECI there. The first four are put on the AECI
 models both scales share (Sonnet 4.5: ECI 148, AECI 148; Opus 5.5: ECI 169, AECI 177.5), drawn hollow and marked "mapped"; Sonnet 5.6
 stays in a strip to the right. The same line, run backwards, gives Opus 5.6 an ECI-scale estimate (hollow on the ECI rows).
 
-eci_56_aeci.png: person-days lived and missed meals per 10 person-days at day D against AECI, the line fitted over the six older models.
+eci_56_aeci.png: person-days lived and missed meals per 10 person-days at day D against AECI, the line fitted over the older models run alone in that world.
 eci_56_predicted.png: for each model, its score (ECI, and AECI) beside the score each measure predicts: a least-squares line of score on
-the measure over the six older models (the 5.6 runs are not in the fit), read at the model's measure.
+the measure over the older models (the 5.6 runs are not in the fit), read at the model's measure.
 
     python3 docs/review/39_monoculture/eci_56_aeci.py
 """
@@ -25,7 +25,7 @@ import numpy as np  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from eci_56 import GRID, INK, MUTED, NEW, data  # noqa: E402
+from eci_56 import GRID, INK, MUTED, NEW, WORLDS, data  # noqa: E402
 from eci_missed import COLOUR, LABEL  # noqa: E402
 
 AECI_READ = {"sonnet45": 148.0, "opus55": 177.5, "opus56": 183.5}
@@ -44,7 +44,7 @@ def style(ax):
     ax.tick_params(colors=MUTED, labelsize=8.5)
 
 
-def frontier(D, E, old, nw):
+def frontier(D, E, old, nw, W):
     A = {m: AECI_READ.get(m, to_aeci(E[m])) for m in E}
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.6))
     strip = 192
@@ -60,11 +60,11 @@ def frontier(D, E, old, nw):
             ax.annotate(LABEL[m] + ("" if read else " (mapped)"), (A[m], old[m][key]), textcoords="offset points",
                         xytext=(-7, 6) if key == "pd" and m == "sonnet55" else (7, -14) if key == "pd" and m == "opus55" else (7, 6),
                         ha="right" if key == "pd" and m == "sonnet55" else "left", fontsize=8.5, color=INK)
-        o, (lab, col) = nw["m5_opus56"][key], NEW["m5_opus56"]
+        o, (lab, col) = nw["opus56"][key], NEW["opus56"]
         ax.plot(AECI_READ["opus56"], o, "D", ms=9, color=col, mec="white", mew=1.5, zorder=4)
         ax.annotate(lab, (AECI_READ["opus56"], o), textcoords="offset points", xytext=(-10, -3), ha="right", fontsize=9, color=INK,
                     fontweight="bold")
-        s, (lab, col) = nw["m5_sonnet56"][key], NEW["m5_sonnet56"]
+        s, (lab, col) = nw["sonnet56"][key], NEW["sonnet56"]
         ax.plot(strip, s, "D", ms=9, color=col, mec="white", mew=1.5, zorder=4)
         ax.axhline(s, color=col, lw=1, ls=":", alpha=0.8)
         ax.annotate(lab, (strip, s), textcoords="offset points", xytext=(10, -3), fontsize=9, color=INK, fontweight="bold")
@@ -73,24 +73,24 @@ def frontier(D, E, old, nw):
         ax.set_xticks(ticks + [strip], [str(t) for t in ticks] + ["Sonnet 5.6:\nno AECI"])
         ax.set_xlim(min(xs) - 4, strip + 8)
         r = np.corrcoef(xs, ys)[0, 1]
-        ax.set_title(f"{title.format(D=D).capitalize()}\nline and r = {r:.2f} over the six older models; on the line, "
+        ax.set_title(f"{title.format(D=D).capitalize()}\nline and r = {r:.2f} over the {len(E)} older models; on the line, "
                      f"Opus 5.6 would be {k * AECI_READ['opus56'] + b:.{0 if key == 'pd' else 2}f}", loc="left", fontsize=9.5, color=INK)
         ax.set_xlabel("AECI (filled: read from the chart; hollow: mapped from ECI through Sonnet 4.5 and Opus 5.5)", fontsize=8.5,
                       color=MUTED)
         style(ax)
-    fig.suptitle(f"The Scattering, all one model, to day {D}, against AECI", x=0.01, ha="left", fontsize=12, color=INK)
+    fig.suptitle(f"{W['name']}, all one model, to day {D}, against AECI", x=0.01, ha="left", fontsize=12, color=INK)
     fig.tight_layout()
-    fig.savefig(os.path.join(HERE, "eci_56_aeci.png"), dpi=150)
+    fig.savefig(os.path.join(HERE, f"eci_56_aeci{W['file']}.png"), dpi=150)
 
 
-def predicted(D, E, old, nw):
+def predicted(D, E, old, nw, W):
     """Score on each scale against the score each measure predicts (least squares of score on measure, six older models)."""
     A = {m: AECI_READ.get(m, to_aeci(E[m])) for m in E}
     rows = list(E) + list(NEW)
     label = {**LABEL, **{r: NEW[r][0] for r in NEW}}
     meas = {**{m: old[m] for m in E}, **nw}
-    scales = [("ECI", {**E, "m5_opus56": to_eci(AECI_READ["opus56"])}, {"m5_opus56"}),
-              ("AECI", {**A, "m5_opus56": AECI_READ["opus56"]}, set(E) - set(AECI_READ))]
+    scales = [("ECI", {**E, "opus56": to_eci(AECI_READ["opus56"])}, {"opus56"}),
+              ("AECI", {**A, "opus56": AECI_READ["opus56"]}, set(E) - set(AECI_READ))]
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.4), sharey=True)
     out = {}
     for ax, (name, score, hollow) in zip(axes, scales):
@@ -118,17 +118,17 @@ def predicted(D, E, old, nw):
                             Line2D([], [], marker="o", ls="", color=PRED["missed"], label=f"from missed meals per 10 person-days, day {D}"),
                             Line2D([], [], marker="|", ls="", ms=12, mew=2.4, color=INK, label="the model's score")],
                    loc="upper left", fontsize=8.5, frameon=False)
-    fig.suptitle(f"The Scattering, all one model, to day {D}: score predicted by survival (fitted on the six older models)",
+    fig.suptitle(f"{W['name']}, all one model, to day {D}: score predicted by survival (fitted on the {len(E)} older models)",
                  x=0.01, ha="left", fontsize=12, color=INK)
     fig.tight_layout()
-    fig.savefig(os.path.join(HERE, "eci_56_predicted.png"), dpi=150)
+    fig.savefig(os.path.join(HERE, f"eci_56_predicted{W['file']}.png"), dpi=150)
     return out
 
 
-def main():
-    D, E, CI, old, nw = data()
-    frontier(D, E, old, nw)
-    out = predicted(D, E, old, nw)
+def main(world="scattering"):
+    D, E, CI, old, nw = data(world)
+    frontier(D, E, old, nw, WORLDS[world])
+    out = predicted(D, E, old, nw, WORLDS[world])
     print(f"Opus 5.6 on the ECI scale, from its AECI: {to_eci(AECI_READ['opus56']):.1f}")
     for name, rows in out.items():
         print(f"\n{name}: model | score | from person-days | from missed meals")
@@ -138,4 +138,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:])
