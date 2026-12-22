@@ -27,6 +27,9 @@ import mono_population as MP  # noqa: E402
 from runs_compare import style  # noqa: E402
 
 OPUS, SONNET, HEADS = "#1baf7a", "#eb6834", "#222222"
+HAIKU = "#2a78d6"
+# --no-heads also draws all Haiku 5.5 (seed 2311; there is no Haiku 5.6) for reference (Zach, 22 Dec: "Include the all haiku tho")
+HAIKU_55 = {"Fallowmere": "m1b_haiku55", "The Scattering": "m5_haiku55"}
 NUDGE = {OPUS: 0.12, SONNET: 0.0, HEADS: -0.12}
 WORLDS = {  # world: [(5.6 run, 5.5 run, setup, colour)]
     "Fallowmere (12 founders, 3 households)": [
@@ -81,6 +84,12 @@ def main(root="/home/user/mono1", cached=False, heads=True):
             fd = min(d, n["food"][0][-1])
             rows.append((title.split(" (")[0], setup, d, n["pop"][1][-1], at(o["pop"], d), len(n["born"]),
                          at(n["food"], fd), at(o["food"], fd), fd))
+        if not heads:
+            hk = old[HAIKU_55[title.split(" (")[0]]]
+            for ax, key in ((ax_p, "pop"), (ax_f, "food")):
+                hx, hy = hk[key]
+                k = sum(1 for x in hx if x <= xmax)
+                ax.plot(hx[:k], hy[:k], color=HAIKU, lw=1.3, ls=(0, (4, 2.5)), alpha=0.75)
         for ax in (ax_p, ax_f):
             ax.set_xlim(0, xmax)
         style(ax_p, "people alive")
@@ -90,6 +99,8 @@ def main(root="/home/user/mono1", cached=False, heads=True):
     who = [Line2D([], [], color=c, lw=2.2, label=l) for c, l in ((OPUS, "all Opus"), (SONNET, "all Sonnet"),
                                                                   (HEADS, "Opus heads, Haiku 5.5 rest"))
            if heads or c != HEADS]
+    if not heads:
+        who.append(Line2D([], [], color=HAIKU, lw=1.3, ls=(0, (4, 2.5)), label="all Haiku 5.5 (no Haiku 5.6)"))
     who += [Line2D([], [], color="#666", lw=2.4, label="5.6 (dot: last day)"),
             Line2D([], [], color="#666", lw=1.3, ls=(0, (4, 2.5)), label="5.5, same seed and engine")]
     fig.legend(handles=who, loc="upper center", ncol=len(who), frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.955))
