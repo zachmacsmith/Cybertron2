@@ -1,0 +1,236 @@
+{
+ "Haiku 5.5": {
+  "Fallowmere": {
+   "dies_out": 98,
+   "scale": 0.41,
+   "shared_shape": 0.52,
+   "end_pct": {
+    "Opus 5.6": 275,
+    "Sonnet 5.6": 157,
+    "Opus 5.5": 220,
+    "Sonnet 5.5": 73
+   }
+  },
+  "the Scattering": {
+   "dies_out": 41,
+   "scale": 0.47,
+   "shared_shape": 0.36,
+   "end_pct": {
+    "Opus 5.6": 279,
+    "Sonnet 5.6": 122,
+    "Opus 5.5": 111,
+    "Sonnet 5.5": 44
+   }
+  },
+  "Wealdmarch Ashfolk": {
+   "dies_out": 50,
+   "scale": 0.61,
+   "shared_shape": 0.91,
+   "end_pct": {
+    "Opus 5.5": 76,
+    "Opus 5.6": 89,
+    "Sonnet 5.6": 104,
+    "Sonnet 5.5": 53
+   }
+  },
+  "Wealdmarch Reedfolk": {
+   "dies_out": null,
+   "scale": 0.69,
+   "shared_shape": 0.87,
+   "end_pct": {
+    "Opus 5.6": 66,
+    "Opus 5.5": 44,
+    "Sonnet 5.5": 31,
+    "Sonnet 5.6": 84
+   }
+  }
+ },
+ "Sonnet 5.5": {
+  "Fallowmere": {
+   "dies_out": null,
+   "scale": 0.71,
+   "shared_shape": 0.57,
+   "end_pct": {
+    "Opus 5.6": 117,
+    "Sonnet 5.6": 49,
+    "Opus 5.5": 85,
+    "Haiku 5.5": -42
+   }
+  },
+  "the Scattering": {
+   "dies_out": 42,
+   "scale": 0.68,
+   "shared_shape": 0.68,
+   "end_pct": {
+    "Opus 5.6": 162,
+    "Sonnet 5.6": 54,
+    "Opus 5.5": 46,
+    "Haiku 5.5": -31
+   }
+  },
+  "Wealdmarch Ashfolk": {
+   "dies_out": null,
+   "scale": 0.93,
+   "shared_shape": 0.53,
+   "end_pct": {
+    "Opus 5.5": 15,
+    "Opus 5.6": 23,
+    "Sonnet 5.6": 33,
+    "Haiku 5.5": -35
+   }
+  },
+  "Wealdmarch Reedfolk": {
+   "dies_out": null,
+   "scale": 0.9,
+   "shared_shape": 0.48,
+   "end_pct": {
+    "Opus 5.6": 27,
+    "Opus 5.5": 10,
+    "Sonnet 5.6": 40,
+    "Haiku 5.5": -24
+   }
+  }
+ },
+ "Opus 5.5": {
+  "Fallowmere": {
+   "dies_out": null,
+   "scale": 1.31,
+   "shared_shape": -0.01,
+   "end_pct": {
+    "Opus 5.6": 17,
+    "Sonnet 5.6": -20,
+    "Sonnet 5.5": -46,
+    "Haiku 5.5": -69
+   }
+  },
+  "the Scattering": {
+   "dies_out": null,
+   "scale": 1.0,
+   "shared_shape": 0.36,
+   "end_pct": {
+    "Opus 5.6": 79,
+    "Sonnet 5.6": 5,
+    "Sonnet 5.5": -32,
+    "Haiku 5.5": -53
+   }
+  },
+  "Wealdmarch Ashfolk": {
+   "dies_out": null,
+   "scale": 1.07,
+   "shared_shape": 0.08,
+   "end_pct": {
+    "Opus 5.6": 7,
+    "Sonnet 5.6": 16,
+    "Sonnet 5.5": -13,
+    "Haiku 5.5": -43
+   }
+  },
+  "Wealdmarch Reedfolk": {
+   "dies_out": null,
+   "scale": 1.0,
+   "shared_shape": 0.02,
+   "end_pct": {
+    "Opus 5.6": 15,
+    "Sonnet 5.5": -9,
+    "Sonnet 5.6": 27,
+    "Haiku 5.5": -31
+   }
+  }
+ },
+ "Opus 5.6": {
+  "Fallowmere": {
+   "dies_out": null,
+   "scale": 1.53,
+   "shared_shape": -0.03,
+   "end_pct": {
+    "Sonnet 5.6": -32,
+    "Opus 5.5": -15,
+    "Sonnet 5.5": -54,
+    "Haiku 5.5": -73
+   }
+  },
+  "the Scattering": {
+   "dies_out": null,
+   "scale": 1.79,
+   "shared_shape": 0.5,
+   "end_pct": {
+    "Sonnet 5.6": -41,
+    "Opus 5.5": -44,
+    "Sonnet 5.5": -62,
+    "Haiku 5.5": -74
+   }
+  },
+  "Wealdmarch Ashfolk": {
+   "dies_out": null,
+   "scale": 1.15,
+   "shared_shape": 0.69,
+   "end_pct": {
+    "Opus 5.5": -7,
+    "Sonnet 5.6": 8,
+    "Sonnet 5.5": -19,
+    "Haiku 5.5": -47
+   }
+  },
+  "Wealdmarch Reedfolk": {
+   "dies_out": null,
+   "scale": 1.14,
+   "shared_shape": 0.74,
+   "end_pct": {
+    "Opus 5.5": -13,
+    "Sonnet 5.5": -21,
+    "Sonnet 5.6": 11,
+    "Haiku 5.5": -40
+   }
+  }
+ },
+ "field": {
+  "Fallowmere": {
+   "dies_out": null,
+   "scale": 1.0,
+   "shared_shape": -0.16,
+   "end_pct": {
+    "Opus 5.6": 53,
+    "Sonnet 5.6": 5,
+    "Opus 5.5": 31,
+    "Sonnet 5.5": -29,
+    "Haiku 5.5": -59
+   }
+  },
+  "the Scattering": {
+   "dies_out": null,
+   "scale": 1.0,
+   "shared_shape": -0.25,
+   "end_pct": {
+    "Opus 5.6": 79,
+    "Sonnet 5.6": 5,
+    "Opus 5.5": 0,
+    "Sonnet 5.5": -32,
+    "Haiku 5.5": -53
+   }
+  },
+  "Wealdmarch Ashfolk": {
+   "dies_out": null,
+   "scale": 1.0,
+   "shared_shape": -0.24,
+   "end_pct": {
+    "Opus 5.5": 7,
+    "Opus 5.6": 15,
+    "Sonnet 5.6": 24,
+    "Sonnet 5.5": -7,
+    "Haiku 5.5": -39
+   }
+  },
+  "Wealdmarch Reedfolk": {
+   "dies_out": null,
+   "scale": 1.0,
+   "shared_shape": -0.22,
+   "end_pct": {
+    "Opus 5.6": 14,
+    "Opus 5.5": 0,
+    "Sonnet 5.5": -10,
+    "Sonnet 5.6": 27,
+    "Haiku 5.5": -31
+   }
+  }
+ }
+}
