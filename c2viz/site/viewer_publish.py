@@ -123,7 +123,7 @@ def build_run(r: dict, path: Path, cache: Path, folder: str, out: Path) -> tuple
     return index, strip
 
 
-VIEWER_TABLES = ("meta", "steps", "changes", "events", "requests", "responses")     # with `checkpoints`, what the viewer reads
+VIEWER_TABLES = ("meta", "parts", "steps", "changes", "events", "requests", "responses")     # with `checkpoints`, what the viewer reads
 
 
 def lean_import(repo: str, folder: str, name: str, revision: str, out: Path) -> Path:
@@ -174,7 +174,7 @@ def lean_import(repo: str, folder: str, name: str, revision: str, out: Path) -> 
             db.commit()
     if want - have:
         raise RuntimeError(f"{name}: checkpoints missing from the published journal: {sorted(want - have)[:5]}")
-    for t, c in (("checkpoints", "step"), ("changes", "step"), ("events", "step"), ("responses", "key")):
+    for t, c in (("parts", "sha"), ("checkpoints", "step"), ("changes", "step"), ("events", "step"), ("responses", "key")):
         if t in man:
             db.execute(f"CREATE INDEX i_{t} ON {t} ({c})")
     db.commit()

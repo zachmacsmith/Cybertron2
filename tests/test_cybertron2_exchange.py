@@ -121,3 +121,65 @@ def test_a_failed_viewer_build_leaves_the_run_published(model_run, tmp_path, mon
     assert len(up) == 1 and "viewer files are not" in capsys.readouterr().out
     EX.publish([run], staging=tmp_path / "s2", push=True, repo="a/b", viewer=False)
     assert len(up) == 2 and "viewer files are not" not in capsys.readouterr().out
+
+
+def test_the_tables_and_the_chart_file_agree_with_the_world(model_run, tmp_path):
+    from cybertron2.engine import tables as TB
+    run, _ = model_run
+    root = EX.publish([run], staging=tmp_path / "stage")
+    entries = TB.after_publish(root, [run.name], [], "a/b", push=False)
+    out = root.parent / "tables"
+    rows = TB.Published(out / "runs" / run.name).rows
+    chart = json.loads((out / "charts" / f"{run.name}.json").read_text())
+    w = VW.state(run, "d2.memory")
+    assert chart["days"] == 3 and sum(g["alive"][-1] for g in chart["groups"]) == sum(1 for a in w["people"].values() if a["alive"])
+    assert {k for k in TB.TABLES} == set(json.loads((out / "runs" / run.name / "tables" / "index.json").read_text())["tables"])
+    assert len(rows("tables/nights.parquet")) == 3 * len(w["people"])
+    from cybertron2.engine.data import ITEMS
+    stock = sum(q * ITEMS[i]["food"] for c in w["containers"].values() for i, q in (c.get("goods") or {}).items())
+    assert abs(chart["food"][2] - stock) < 0.02
+    flow = lambda d, sign: sum(v[d] for k, v in chart["food_flow"].items() if k[0] == sign)
+    for d in (1, 2):                                                           # what was gained and lost is what the stock changed by
+        assert abs(chart["food"][d] - chart["food"][d - 1] - flow(d, "+") + flow(d, "-")) < 0.2
+    assert sum(r["meals"] for r in rows("tables/goods.parquet") if r["why"] == "eaten") > 0
+    assert entries[run.name]["days"] == 3 and json.loads((out / "charts" / "catalog.json").read_text())["runs"][0]["name"] == run.name
+
+
+def test_the_tables_pass_the_privacy_gate_or_nothing_goes_up(model_run, tmp_path, monkeypatch):
+    from cybertron2.engine import tables as TB
+    run, _ = model_run
+    root = EX.publish([run], staging=tmp_path / "stage")
+    sent = []
+    monkeypatch.setattr(TB, "put_up", lambda *a: sent.append(a))
+    with pytest.raises(RuntimeError, match="privacy gate"):
+        TB.after_publish(root, [run.name], ["Meet me at the copse."], "a/b")   # said in the run, so it is in the diaries
+    assert sent == []
+
+
+def test_which_runs_compare_is_worked_out_from_what_they_were():
+    from cybertron2.engine import tables as TB
+    H, O = "claude-haiku-5-5", "claude-opus-5-5"
+    run = lambda name, a, b, world="w", settings="s": {"name": name, "world": world, "settings": settings, "roles": {"Ash": {"head": [a], "other": [H]}, "Reed": {"head": [b], "other": [H]}}}
+    c = {r["name"]: r for r in TB.compare([run("a", O, H), run("a2", O, H), run("b", H, O), run("null", H, H), run("far", H, O, world="x")])}
+    assert c["a"]["repeats"] == ["a2"] and c["a"]["swaps"] == ["b"] and c["a"]["references"] == ["null"]
+    assert c["b"]["swaps"] == ["a", "a2"] and c["null"]["swaps"] == [] and c["far"]["references"] == []
+
+
+def test_the_viewers_lean_import_reads_a_checkpoint_in_pieces(model_run, tmp_path, monkeypatch):
+    import shutil
+
+    import huggingface_hub
+    from c2viz.site import viewer_publish as VP
+    run, _ = model_run
+    exp = EX.export(run, tmp_path / "hub")
+    prefix = "datasets/a/b@rev/runs/"
+
+    def download(repo_id, filename, repo_type, revision, local_dir):
+        to = local_dir / filename
+        to.parent.mkdir(parents=True, exist_ok=True)
+        return shutil.copy(exp.parent / filename.removeprefix("runs/"), to)
+    monkeypatch.setattr(huggingface_hub, "hf_hub_download", download)
+    monkeypatch.setattr(huggingface_hub, "HfFileSystem", lambda: type("F", (), {"open": lambda self, p, **k: open(exp.parent / p.removeprefix(prefix), "rb")})())
+    out = VP.lean_import("a/b", "runs", run.name, "rev", tmp_path / "lean" / "run")
+    assert JN.read(run / "run.db", "SELECT COUNT(*) FROM parts")[0][0] > 0
+    assert JN.checkpoint(out / "run.db", "d2.memory") == JN.checkpoint(run / "run.db", "d2.memory")

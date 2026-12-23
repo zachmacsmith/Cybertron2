@@ -27,7 +27,7 @@ FOLDER = "runs"
 SQL_TYPES = {"TEXT": "string", "INTEGER": "int64", "REAL": "float64", "BLOB": "binary"}
 ID_VARS = ("CLAUDE_CODE_SESSION_ID", "CLAUDE_CODE_REMOTE_SESSION_ID", "CLAUDE_CODE_CONTAINER_ID", "CLAUDE_CODE_ACCOUNT_UUID",
            "CLAUDE_CODE_ORGANIZATION_UUID", "CLAUDE_CODE_USER_EMAIL")
-COMPRESSED = {("blobs", "z"), ("checkpoints", "z")}
+COMPRESSED = {("blobs", "z"), ("checkpoints", "z"), ("parts", "z")}
 # The files of a run from before the journal, and the dataset's card with a line per known run.
 PRE_JOURNAL_FILES = ("run.json", "turns.jsonl", "rounds.jsonl", "days.jsonl", "perception.jsonl", "memory.jsonl", "state.json")   # those a run has   # (moved from the first prototype's publish_hf.py, 8 Dec)
 
@@ -120,6 +120,8 @@ def export(run, out, redact=()) -> Path:
     manifest = {"schema": JN.SCHEMA, "run": run.name, "exported": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "redacted": bool([s for s in redact if s]), "journal": {}, "views": {}}
     for table in JN.TABLES:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone():
+            continue                                                            # (a run begun before the journal had it)
         cols = [(c[1], c[2].split()[0].upper() if c[2] else "TEXT") for c in db.execute(f"PRAGMA table_info({table})").fetchall()]
         rows = db.execute(f"SELECT {', '.join(c for c, _ in cols)} FROM {table} ORDER BY rowid").fetchall()
         data = {}
@@ -131,7 +133,8 @@ def export(run, out, redact=()) -> Path:
                 vals = [red(v) for v in vals]
             data[c] = pa.array(vals, type=getattr(pa, SQL_TYPES.get(t, "string"))())
         f = dst / "journal" / f"{table}.parquet"
-        pq.write_table(pa.table(data), f)
+        # in small groups where the values are big: a reader takes a group whole, and one group of a gigabyte needs five times that in memory
+        pq.write_table(pa.table(data), f, row_group_size={"checkpoints": 64, "parts": 2000, "blobs": 2000}.get(table, 100_000))
         manifest["journal"][table] = {"rows": len(rows), "columns": [c for c, _ in cols], "types": [t for _, t in cols], "sha256": _sha(f)}
     db.close()
     for name, rows in view_tables(run).items():
@@ -278,6 +281,9 @@ def publish(runs, staging=None, push=False, repo=None, viewer=None) -> Path:
 `<run>/journal/*.parquet` are the run's journal tables, one to one with its `run.db` (spec/record/journal.md): `python -m
 cybertron2.engine fetch <run>` downloads and rebuilds it as a local run that can be replayed, viewed, forked and continued.
 `<run>/views/*.parquet` are tables for analysis: people_days, holdings, buildings, parcels, claims, messages, calls, layout, frames.
+`<run>/tables/*.parquet` are more tables for analysis (index.json there says what each holds): people, nights, meals, goods, acts, skills,
+households, rules, trades, happenings, houses, diaries. `charts/<run>.json` is a run in numbers a day, small enough to load many at once;
+`charts/catalog.json` lists every run with its world, models by role, engine and outcome, and the runs it compares with.
 """
     (root / "README.md").write_text(card)
     hits = scan(root, private) if private else []
@@ -291,6 +297,12 @@ cybertron2.engine fetch <run>` downloads and rebuilds it as a local run that can
     from huggingface_hub import HfApi
     HfApi().upload_folder(repo_id=repo or P.default_repo(), repo_type="dataset", folder_path=str(staging),
                           allow_patterns=[f"{FOLDER}/**"], commit_message=f"runs ({', '.join(Path(r).name for r in runs)})")
+    try:
+        from cybertron2.engine import tables as TB
+        TB.after_publish(root, [Path(r).name for r in runs], private, repo or P.default_repo())
+    except Exception as e:                                                       # noqa: BLE001 (the runs are up: say so, and how to retry)
+        print(f"the runs are published, but their tables and charts are not: {type(e).__name__}: {e}\n"
+              f"  try again: python -m cybertron2.engine tables {' '.join(Path(r).name for r in runs)}", flush=True)
     if viewer is not False:
         try:
             from c2viz.site.viewer_publish import after_publish

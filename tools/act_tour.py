@@ -24,7 +24,6 @@ import hashlib
 import json
 import sqlite3
 import sys
-import zlib
 from pathlib import Path
 
 NUMBER_KEYS = ("qty", "units", "days")
@@ -38,8 +37,7 @@ def canonical(x) -> str:
 def ready_state(run_dir: Path):
     """The state just before the last day's work step, and that step's name: the last committed checkpoint before a `dN.work`."""
     con = sqlite3.connect(str(run_dir / "run.db"))
-    rows = list(con.execute("SELECT s.step, c.z FROM steps s JOIN checkpoints c ON c.step = s.step AND c.attempt = s.attempt "
-                            "WHERE s.status = 'committed' ORDER BY s.rowid"))
+    rows = list(con.execute("SELECT step, attempt FROM steps WHERE status = 'committed' ORDER BY rowid"))
     con.close()
     before = None
     for i, (step, _) in enumerate(rows):
@@ -47,8 +45,9 @@ def ready_state(run_dir: Path):
             before = i - 1
     if before is None:
         raise SystemExit(f"{run_dir}: no committed work step to tour before")
-    step, z = rows[before]
-    return json.loads(zlib.decompress(z))["world"], step
+    step, attempt = rows[before]
+    from cybertron2.engine import journal as JN
+    return JN.checkpoint(run_dir / "run.db", step, attempt)["world"], step
 
 
 def world_for(spec: dict, state_json: str):

@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import platform
+import re
 import sqlite3
 import subprocess
 import threading
@@ -17,7 +18,7 @@ import time
 import zlib
 from pathlib import Path
 
-SCHEMA = 1
+SCHEMA = 2                                    # 2: a checkpoint's repeated pieces are stored once, in `parts`
 TABLES = {
     "meta": "key TEXT PRIMARY KEY, value TEXT",
     "data": "name TEXT PRIMARY KEY, content TEXT",
@@ -33,6 +34,7 @@ TABLES = {
     "changes": "seq INTEGER PRIMARY KEY, day INTEGER, step TEXT, attempt INTEGER, primitive TEXT, place TEXT, arguments TEXT, "
                "cause TEXT, result TEXT",
     "interventions": "id INTEGER PRIMARY KEY, submitted TEXT, applied TEXT",
+    "parts": "sha TEXT PRIMARY KEY, z BLOB",                              # the pieces checkpoints are made of, each stored once
     "abandoned": "key TEXT, attempts TEXT, parsed TEXT, at REAL",          # failed calls of an abandoned day (fail-stop)
 }
 EVENT_COLS = ("id", "day", "place", "kind", "actor", "target", "about", "concerns", "text")
@@ -52,6 +54,97 @@ def _plain(x):
 
 def sha(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
+# ---------------------------------------------------------------------- a checkpoint in pieces, each stored once
+# Eight checkpoints a day hold the whole world each, and nearly all of it is what the last one held. So a checkpoint's JSON text is cut
+# into pieces, and every piece over PART characters is stored once, by its hash, with a mark (\x01sha\x01) left in its place. The marks cannot
+# be mistaken for the text: JSON escapes control characters. Putting the pieces back is replacing text, so the JSON is the same to the
+# byte (key order too, which the engine depends on). A checkpoint with no marks is simply one that was stored whole.
+PART = 4000                                    # a piece longer than this is stored apart
+GROUP = 64                                     # small neighbours go together, this many at most: a list that grows changes only its last group
+DEPTH = 4                                      # checkpoint, world, mind, person: always opened (dumping each whole to measure it is slow)
+MARK = re.compile("\x01([0-9a-f]{16})\x01")
+
+
+def pack(x, keep, depth=0) -> str:
+    """x's JSON with its long pieces handed to `keep(text) -> sha` and marked."""
+    if not isinstance(x, (dict, list, tuple)) or not x:
+        text = dumps(x)
+        return text if len(text) <= PART else f"\x01{keep(text)}\x01"
+    if depth >= DEPTH:
+        text = dumps(x)
+        if len(text) <= PART:
+            return text
+    if isinstance(x, dict):
+        items = [dumps({k: 0})[1:-2] + pack(v, keep, depth + 1) for k, v in x.items()]
+        a, b = "{", "}"
+    else:
+        items = [pack(v, keep, depth + 1) for v in x]
+        a, b = "[", "]"
+    groups = []
+    for i in range(0, len(items), GROUP):
+        text = ",".join(items[i:i + GROUP])
+        groups.append(f"\x01{keep(text)}\x01" if len(text) > PART else text)
+    return a + ",".join(groups) + b
+
+
+def unpack(text, get) -> str:
+    """The JSON `pack` was given, to the byte: every mark replaced by its piece (`get(sha) -> text`), and theirs in turn."""
+    return MARK.sub(lambda m: unpack(get(m.group(1)), get), text) if "\x01" in text else text
+
+
+def part_reader(conn):
+    """`get` for `unpack`, reading each piece from this journal once."""
+    seen = {}
+
+    def get(h):
+        if h not in seen:
+            row = conn.execute("SELECT z FROM parts WHERE sha = ?", (h,)).fetchone()
+            if row is None:
+                raise KeyError(f"checkpoint piece {h} is not in this journal")
+            seen[h] = zlib.decompress(row[0]).decode()
+        return seen[h]
+    return get
+
+
+def checkpoints(conn, where="1", args=()):
+    """Every committed checkpoint in order: (step, attempt, {"world", "runner"})."""
+    get = part_reader(conn)
+    for step, attempt, z in conn.execute("SELECT s.step, s.attempt, c.z FROM steps s JOIN checkpoints c ON c.step = s.step AND "
+                                         f"c.attempt = s.attempt WHERE s.status = 'committed' AND {where} ORDER BY s.rowid", args):
+        yield step, attempt, json.loads(unpack(zlib.decompress(z).decode(), get))
+
+
+def prune_parts(conn) -> int:
+    """Pieces no checkpoint is made of any more, removed (after a rewind or a fork cut the later checkpoints). How many."""
+    live, todo = set(), []
+    for (z,) in conn.execute("SELECT z FROM checkpoints"):
+        todo += MARK.findall(zlib.decompress(z).decode())
+    while todo:
+        h = todo.pop()
+        if h not in live:
+            live.add(h)
+            todo += MARK.findall(zlib.decompress(conn.execute("SELECT z FROM parts WHERE sha = ?", (h,)).fetchone()[0]).decode())
+    gone = [(h,) for (h,) in conn.execute("SELECT sha FROM parts") if h not in live]
+    conn.executemany("DELETE FROM parts WHERE sha = ?", gone)
+    return len(gone)
+
+
+def code_changes(root=None) -> dict:
+    """The engine's code as this run has it, against what GitHub's main holds: {"base": a commit on main, "patch": what differs}. A
+    commit that is never pushed, or code never committed, is otherwise lost with the machine, and the run cannot be replayed (24 runs of
+    December 2026 name commits nobody has). `git apply` of the patch on the base gives the run's code. No main known here: against HEAD."""
+    root = Path(root or Path(__file__).resolve().parents[2])
+    git = lambda *a: subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True).stdout
+    base = git("merge-base", "HEAD", "origin/main").strip() or git("rev-parse", "HEAD").strip() or None
+    if base is None:
+        return {"base": None, "patch": ""}
+    what = ("--", "cybertron2", ":(exclude)cybertron2/specs")                # (the world file is in the journal, resolved)
+    patch = git("diff", "--binary", base, *what)
+    for f in git("ls-files", "--others", "--exclude-standard", *what).splitlines():
+        patch += git("diff", "--binary", "--no-index", "--", "/dev/null", f)
+    return {"base": base, "patch": patch}
 
 
 def provenance(root=None) -> dict:
@@ -101,6 +194,7 @@ class Journal:
         self.quiet = False
         self.committed = {}
         self.checked, self.mismatches = 0, []
+        self.parts = {h for (h,) in self.db.execute("SELECT sha FROM parts")}   # the pieces already stored
         self.after_commit = None               # called after each commit (branch.after_commit: a fork's settings, interventions)
         row = self.db.execute("SELECT value FROM meta WHERE key = 'fork'").fetchone()
         self.fork = json.loads(row[0]) if row else None
@@ -186,6 +280,8 @@ class Journal:
         from cybertron2.engine.schema import WORLD_SCHEMA
         self.meta("world_schema", WORLD_SCHEMA)                             # the world record's shape (D4-100)
         self.meta("provenance", prov)
+        code = code_changes()
+        self.meta("code", {"base": code["base"], "patch": self.blob(code["patch"]) if code["patch"] else None})
         self.meta("spec", spec)
         self.meta("seed", seed)
         self.meta("log_format", "cybertron2 run directory: run.json, turns, days, perception, memory (jsonl), state.json, run.db")
@@ -225,16 +321,26 @@ class Journal:
             if self.until == self.step:
                 raise Paused(f"paused after {self.step}")
             return
-        text = dumps({"world": state, "runner": runner or {}})
-        h = sha(text)
+        full = {"world": state, "runner": runner or {}}
+        h, new = sha(dumps(full)), {}
+
+        def keep(piece):
+            k = sha(piece)
+            if k not in self.parts:
+                new[k] = piece
+            return k
+        text = pack(full, keep)
         with self.lock:
             try:
                 self.db.execute("BEGIN")
+                self.db.executemany("INSERT OR IGNORE INTO parts VALUES (?, ?)",
+                                    [(k, zlib.compress(t.encode(), 6)) for k, t in new.items()])
                 self.db.execute("INSERT OR REPLACE INTO checkpoints VALUES (?, ?, ?, ?)",
                                 (self.step, self.attempt, h, zlib.compress(text.encode(), 6)))
                 self.db.execute("UPDATE steps SET status = 'committed', ended = ?, checkpoint = ? WHERE step = ? AND attempt = ?",
                                 (time.time(), h, self.step, self.attempt))
                 self.db.execute("COMMIT")
+                self.parts.update(new)
             except sqlite3.Error as e:
                 self.db.execute("ROLLBACK") if self.db.in_transaction else None
                 self.failures += 1
@@ -327,11 +433,18 @@ def unslim(x, path):
 
 
 def checkpoint(path, step, attempt=None, conn=None, lock=None) -> dict:
+    """The world and the runner's own state at a step (its latest attempt, unless one is named)."""
     sql = "SELECT z FROM checkpoints WHERE step = ? " + ("AND attempt = ?" if attempt else "ORDER BY attempt DESC LIMIT 1")
     args = (step, attempt) if attempt else (step,)
+
+    def load(c):
+        row = c.execute(sql, args).fetchone()
+        return json.loads(unpack(zlib.decompress(row[0]).decode(), part_reader(c))) if row else None
     if conn is not None:
         with lock:
-            rows = conn.execute(sql, args).fetchall()
-    else:
-        rows = read(path, sql, args)
-    return json.loads(zlib.decompress(rows[0][0]).decode()) if rows else None
+            return load(conn)
+    db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    try:
+        return load(db)
+    finally:
+        db.close()

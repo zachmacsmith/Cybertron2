@@ -1358,6 +1358,12 @@ def main(argv=None):
     pb.add_argument("--push", action="store_true")
     pb.add_argument("--viewer", action=argparse.BooleanOptionalAction, default=None,
                     help="the website's files for each run too (default: for runs that have played their planned days)")
+    tb = sub.add_parser("tables", help="analysis tables and chart files for published runs (default: those with none yet)")
+    tb.add_argument("runs", nargs="*")
+    tb.add_argument("--force", action="store_true", help="build again those already built")
+    tb.add_argument("--out", help="build here only, uploading nothing")
+    tb.add_argument("--repo")
+    tb.add_argument("--jobs", type=int, default=3)
     ft = sub.add_parser("fetch")
     ft.add_argument("run_id")
     ft.add_argument("--revision")
@@ -1419,6 +1425,9 @@ def main(argv=None):
             print(f"{'uploaded' if args.push else 'staged (dry run: add --push to upload)'}: {root}")
         else:
             print(EX.fetch(args.run_id, args.out, args.revision, args.repo))
+    elif args.cmd == "tables":
+        from cybertron2.engine import tables as TB
+        TB.backfill(args.runs or None, args.out, args.force, args.repo, args.jobs)
     elif args.cmd == "context":
         from cybertron2.engine import views as VW
         key = args.key or [r for r in VW.requests(args.run, agent=args.agent)][-1]["key"]

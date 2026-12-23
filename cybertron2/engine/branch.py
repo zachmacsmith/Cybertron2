@@ -68,6 +68,7 @@ def _cut(db: Path, to: str) -> None:
     con.execute("DELETE FROM responses WHERE key_later(key)")
     con.execute("DELETE FROM abandoned WHERE key_later(key)")
     con.execute("DELETE FROM steps WHERE status != 'committed'")
+    JN.prune_parts(con)
     con.execute("COMMIT")
     con.close()
 

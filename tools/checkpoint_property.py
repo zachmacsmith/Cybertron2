@@ -21,7 +21,6 @@ import json
 import re
 import sqlite3
 import sys
-import zlib
 from pathlib import Path
 
 DESIGNED = {
@@ -74,11 +73,10 @@ def check(run_dir) -> dict:
     run_dir = Path(run_dir)
     con = sqlite3.connect(str(run_dir / "run.db"))
     w = World(json.loads((run_dir / "run.json").read_text())["spec"])
-    cks = list(con.execute("SELECT s.step, s.attempt, c.z FROM steps s JOIN checkpoints c ON c.step = s.step AND c.attempt = "
-                           "s.attempt WHERE s.status = 'committed' ORDER BY s.rowid"))
+    cks = [(s, a, json.dumps(cp["world"])) for s, a, cp in JN.checkpoints(con)]
     diffs, errors = {}, []
     for (_, _, z0), (s1, a1, z1) in zip(cks, cks[1:], strict=False):
-        w.s = json.loads(zlib.decompress(z0))["world"]
+        w.s = json.loads(z0)
         WA.link(w)
         try:
             for prim, kw, cause, result in con.execute("SELECT primitive, arguments, cause, result FROM changes WHERE step = ? "
@@ -92,7 +90,7 @@ def check(run_dir) -> dict:
         except Exception as e:  # noqa: BLE001 -- a change that cannot be replayed is a finding, named by its step
             errors.append(f"{s1}: {prim}: {type(e).__name__}: {e}")
             continue
-        want = json.loads(zlib.decompress(z1))["world"]
+        want = json.loads(z1)
         for p in JN.differences(json.loads(json.dumps(w.s)), want):
             k = pattern(p)
             d = diffs.setdefault(k, {"count": 0, "first": [s1, p]})

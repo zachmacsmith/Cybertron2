@@ -3,11 +3,10 @@ its version; a field the engine writes that the declared shape does not list fai
 its version moving."""
 import json
 import sqlite3
-import zlib
 
 import pytest
 
-from cybertron2.engine import run as R, schema as S
+from cybertron2.engine import journal as JN, run as R, schema as S
 
 SPECS = ("cybertron2/specs/valley_s5.yaml", "cybertron2/specs/combe.yaml", "cybertron2/specs/wenbridge.yaml",
          "cybertron2/specs/goal_probe/harm_none.yaml", "cybertron2/specs/goal_probe/food_none.yaml")
@@ -27,8 +26,8 @@ def test_every_checkpoint_of_a_bot_run_holds_only_declared_fields_and_its_versio
     con = sqlite3.connect(str(out / "run.db"))
     meta = dict(con.execute("SELECT key, value FROM meta"))
     assert json.loads(meta["world_schema"]) == S.WORLD_SCHEMA
-    for step, z in con.execute("SELECT step, z FROM checkpoints"):
-        w = json.loads(zlib.decompress(z))["world"]
+    for step, _, cp in JN.checkpoints(con):
+        w = cp["world"]
         assert S.version(w) == S.WORLD_SCHEMA
         assert not S.unknown(w), (f"{spec} {step}: fields not in the declared world shape: {S.unknown(w)}; list them in "
                                   "cybertron2/engine/schema.py, bump WORLD_SCHEMA and write them in spec/core/world_schema.md")

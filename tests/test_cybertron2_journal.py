@@ -146,3 +146,66 @@ def test_replay_checks_every_committed_step(tmp_path):
     assert rep["mismatches"] == [] and rep["checked"] == len(JN.read(tmp_path / "run.db", "SELECT step FROM steps"))
     rep = R.run(None, tmp_path, mode="replay", until="d1.work")
     assert rep["at"] == "d1.work"
+
+
+def test_a_checkpoint_in_pieces_goes_back_together_to_the_byte():
+    parts = {}
+
+    def keep(t):
+        parts[JN.sha(t)] = t
+        return JN.sha(t)
+    x = {"world": {"mind": {"Ann": {"days": [{"day": d, "heard": ["said \x01 \"$part\" é" * 9] * 40} for d in range(90)], "text": "w" * 9000}},
+                   "acts": [{"day": d, 3: None, "f": 0.1 + d} for d in range(500)], "empty": {}, "none": [], "z": (1, {"b", "a"})}, "runner": {}}
+    text = JN.pack(x, keep)
+    assert len(text) < 1000 and JN.unpack(text, parts.get) == JN.dumps(x)
+    n = len(parts)
+    x["world"]["acts"].append({"day": 501})                                  # a day later: only what changed is new
+    x["world"]["mind"]["Ann"]["days"].append({"day": 90, "heard": ["x" * 5000]})
+    text = JN.pack(x, keep)
+    assert JN.unpack(text, parts.get) == JN.dumps(x) and len(parts) - n <= 8
+
+
+def test_checkpoints_share_their_pieces_and_pruning_keeps_those_in_use(bot_run, tmp_path):
+    import shutil
+    import sqlite3
+    import zlib
+    con = sqlite3.connect(str(bot_run / "run.db"))
+    con.execute("PRAGMA wal_checkpoint(FULL)")
+    con.close()
+    shutil.copy(bot_run / "run.db", tmp_path / "run.db")
+    con = sqlite3.connect(str(tmp_path / "run.db"))
+    shas = dict(con.execute("SELECT step, sha FROM checkpoints"))
+    whole = {s: JN.dumps(cp) for s, _, cp in JN.checkpoints(con)}
+    assert {s: JN.sha(t) for s, t in whole.items()} == shas                    # every one, byte for byte
+    stored = sum(len(z) for t in ("parts", "checkpoints") for (z,) in con.execute(f"SELECT z FROM {t}"))
+    assert stored < sum(len(zlib.compress(t.encode(), 6)) for t in whole.values())
+    assert JN.prune_parts(con) == 0
+    con.execute("DELETE FROM checkpoints WHERE step NOT LIKE 'd0.%'")
+    con.execute("DELETE FROM steps WHERE step NOT LIKE 'd0.%'")
+    assert JN.prune_parts(con) > 0
+    assert all(JN.sha(JN.dumps(cp)) == shas[s] for s, _, cp in JN.checkpoints(con))
+
+
+def test_code_not_on_main_is_kept_with_the_run(tmp_path):
+    import subprocess
+    root, other = tmp_path / "repo", tmp_path / "other"
+
+    def git(*a, cwd=root):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a], cwd=cwd, check=True,
+                              capture_output=True, text=True).stdout
+    (root / "cybertron2").mkdir(parents=True)
+    (root / "cybertron2" / "a.py").write_text("a = 1\n")
+    git("init", "-q")
+    git("add", ".")
+    git("commit", "-qm", "main")
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    assert JN.code_changes(root)["patch"] == ""
+    (root / "cybertron2" / "a.py").write_text("a = 2\n")
+    git("commit", "-qam", "never pushed")
+    (root / "cybertron2" / "a.py").write_text("a = 3\n")                       # not committed, and a file git does not know
+    (root / "cybertron2" / "b.py").write_text("b = 1\n")
+    code = JN.code_changes(root)
+    git("clone", "-q", str(root), str(other), cwd=tmp_path)
+    git("checkout", "-q", code["base"], cwd=other)
+    subprocess.run(["git", "apply"], input=code["patch"], cwd=other, check=True, text=True)
+    assert (other / "cybertron2" / "a.py").read_text() == "a = 3\n" and (other / "cybertron2" / "b.py").read_text() == "b = 1\n"
