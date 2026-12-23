@@ -1,3 +1,5 @@
+import numpy as np
+import math
 """The monocultural and bicultural runs side by side, one 2x2 a measure (Zach, 23 Dec: "Make a population chart 2x2 of fallowmere and
 scattering labelled as monocultural and then ash folk and reed folk labelled as bicultural. Try this with the other chart types
 including: person days lived percentage difference from whichever you think is most appropriate (the same for all) and also the
@@ -74,7 +76,20 @@ def style(ax, title, row, col):
         ax.set_xlabel("day", fontsize=9, color=MUTED)
 
 
-def draw(S, kind, out, ylabel, suptitle, ceiling=None, log=False):
+def _nice(x):
+    for e in range(0, 6):
+        for m in (1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8):
+            if m * 10 ** e >= x:
+                return m * 10 ** e
+    return x
+
+
+def _ticks(T):
+    step = next(m * 10 ** e for e in range(0, 6) for m in (1, 2, 5) if m * 10 ** e >= T / 5)
+    return [i * step for i in range(int(T // step) + 1)]
+
+
+def draw(S, kind, out, ylabel, suptitle, ceiling=None, log=False, scale=None):
     fig, axes = plt.subplots(2, 2, figsize=(14, 9.6))
     panels = (("Fallowmere", "Monocultural: Fallowmere"), ("the Scattering", "Monocultural: the Scattering"),
               ("Ashfolk", "Bicultural (Wealdmarch): the Ashfolk"), ("Reedfolk", "Bicultural (Wealdmarch): the Reedfolk"))
@@ -114,6 +129,29 @@ def draw(S, kind, out, ylabel, suptitle, ceiling=None, log=False):
             ax.plot(range(len(f)), f, color="#555555", lw=1.4, ls=(0, (1, 2)), zorder=1)
             ax.annotate(f"{c['median'][-1]:.0f}", (xs[-1], c["median"][-1]), xytext=(4, 0), textcoords="offset points",
                         va="center", fontsize=8, color=MUTED)
+        if scale == "symlog" and math.log10(max(ceiling[key][kind]["hi"]) / float(_nice(1.15 * max(max(v[0 if kind == "alive" else 1]
+                                    for v in runs[m].values()) for m in MODELS)))) < 0.15:
+            ax.set_ylim(0, None)                            # the ceiling barely above the runs: plain linear
+        elif scale == "symlog":                               # linear up to just above the runs' own top, log above (a presentation choice)
+            top = max(max(v[0 if kind == "alive" else 1] for v in runs[m].values()) for m in MODELS)
+            T = float(_nice(top * 1.15))
+            span = math.log10(max(ceiling[key][kind]["hi"]) / T)
+            ax.set_yscale("symlog", linthresh=T, linscale=2.2 * span)
+            ax.axhline(T, color=MUTED, lw=0.8, ls=(0, (4, 3)), zorder=0)
+            ax.annotate("linear below, log above", (2, T), xytext=(0, 3), textcoords="offset points", fontsize=7.5, color=MUTED)
+            lin = [x for x in _ticks(T) if x < T]
+            logt = [v for v in (50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000) if 1.8 * T < v < max(ceiling[key][kind]["hi"]) * 1.1]
+            ax.set_yticks(lin + [T] + logt)
+            ax.set_yticklabels([f"{v:,.0f}" for v in lin + [T] + logt])
+            ax.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+            ax.set_ylim(0, None)
+        if scale == "sqrt":                                 # square-root scale (a presentation choice)
+            ax.set_yscale("function", functions=(lambda v: np.sqrt(np.clip(v, 0, None)), lambda v: np.square(v)))
+            hi = max(ceiling[key][kind]["hi"])
+            t = [v for v in (0, 5, 10, 20, 50, 100, 200, 400, 700) if v <= hi * 1.05] if kind == "alive" else \
+                [v for v in (0, 500, 1000, 2500, 5000, 10000, 20000) if v <= hi * 1.05]
+            ax.set_yticks(t); ax.set_yticklabels([f"{v:,}" for v in t])
+            ax.set_ylim(0, None)
         if log:
             ax.set_yscale("log")
             ax.set_ylim(1 if kind == "alive" else 10, None)
@@ -132,7 +170,7 @@ def draw(S, kind, out, ylabel, suptitle, ceiling=None, log=False):
     fig.suptitle(suptitle, x=0.01, ha="left", fontsize=12, color=INK)
     fig.text(0.01, 0.01, "Monocultural: every person plays the named model. Bicultural: only each household's head plays it, everyone "
              "else Haiku 5.5. Ceiling and no-children line: ceiling.py, from each world's day-0 people and the engine's rules.\n"
-             "Log scale: a people at 0 is drawn on the bottom edge.",
+             + ("Log scale: a people at 0 is drawn on the bottom edge." if log else ""),
              fontsize=8.5, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 1, 0.93))
     path = os.path.join(HERE, out)
@@ -148,6 +186,11 @@ def main():
     cpath = os.path.join(HERE, "ceiling.json")
     if os.path.exists(cpath):
         C = json.load(open(cpath))
+        for sc in ("symlog", "sqrt"):
+            draw(S, "alive", f"mono_bi_population_ceiling_{sc}.png", "people alive at dawn" + (" (square-root scale)" if sc == "sqrt" else ""),
+                 "People alive against the demographic ceiling of each starting population", ceiling=C, scale=sc)
+            draw(S, "pdays", f"mono_bi_pdays_ceiling_{sc}.png", "person-days, running total" + (" (square-root scale)" if sc == "sqrt" else ""),
+                 "Person-days lived against the demographic ceiling of each starting population", ceiling=C, scale=sc)
         for log in (False, True):
             tag = "_log" if log else ""
             draw(S, "alive", f"mono_bi_population_ceiling{tag}.png", "people alive at dawn" + (" (log scale)" if log else ""),
