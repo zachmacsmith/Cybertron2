@@ -1,0 +1,408 @@
+{
+ "wealdmarch_10_ash-heads-opus55_reed-heads-opus56": {
+  "Ashfolk": {
+   "heads": "Opus 5.5",
+   "field parcels d1": 8,
+   "field parcels d64": 8,
+   "field size d1": 40.0,
+   "field size d64": 40.0,
+   "sown parcels d64": 0,
+   "fields ever cropped d64": 5,
+   "parcels newly held": 0,
+   "building places d1": [
+    "Ashby",
+    "Ashford",
+    "Greenwood",
+    "Highcairn",
+    "Millford",
+    "Saltmouth"
+   ],
+   "building places d64": [
+    "Ashby",
+    "Ashford",
+    "Greenwood",
+    "Highcairn",
+    "Millford",
+    "Saltmouth"
+   ],
+   "households d1": 8,
+   "households d64": 8,
+   "acts": {
+    "plough": 171,
+    "claim": 5,
+    "go": 263,
+    "fence": 161,
+    "build": 45,
+    "travel": 1
+   },
+   "events": {
+    "build": 18,
+    "household": 1
+   },
+   "claims": [],
+   "turns away from home places": {
+    "Westvale": 61,
+    "Fowlmere": 6
+   },
+   "head turns": 520,
+   "head words of settling/moving": 1,
+   "examples": [
+    "day 56 Isolde: ...{\"why\": \"A good hunt brought in about 6.4 meat, which went into the store. The grain at the Street was gone. Tonight I put the gathered food into the store and move the household's gathering rule to the Sedge, where there is still food. Tomorrow I hunt the Sedge again.\", \"actions\": [{\"do\": \"move\", \"item\": \"watercress\", \"qty\": 5.08, ..."
+   ]
+  },
+  "Reedfolk": {
+   "heads": "Opus 5.6",
+   "field parcels d1": 8,
+   "field parcels d64": 10,
+   "field size d1": 38.0,
+   "field size d64": 42.0,
+   "sown parcels d64": 5,
+   "fields ever cropped d64": 7,
+   "parcels newly held": 1,
+   "building places d1": [
+    "Greenwood",
+    "Highcairn",
+    "Millford",
+    "Reedholme",
+    "Reedwick",
+    "Saltmouth"
+   ],
+   "building places d64": [
+    "Greenwood",
+    "Highcairn",
+    "Millford",
+    "Reedholme",
+    "Reedwick",
+    "Saltmouth"
+   ],
+   "households d1": 8,
+   "households d64": 8,
+   "acts": {
+    "plough": 116,
+    "claim": 4,
+    "clear": 53,
+    "go": 409,
+    "fence": 251,
+    "build": 152,
+    "travel": 1
+   },
+   "events": {
+    "build": 79,
+    "household": 17
+   },
+   "claims": [],
+   "turns away from home places": {
+    "Eastvale": 2
+   },
+   "head turns": 520,
+   "head words of settling/moving": 6,
+   "examples": [
+    "day 13 Henry: ..., where I can trade grain for rye seed and a cat against the rats, and ask travellers about the oxen. The Byre needs mending before the damage grows. Tonight I settle one job for each person and sleep at home.\", \"actions\": [{\"do\": \"sleep\", \"at\": \"Croft House\"}], \"say\": [{\"to\": \"everyone\", \"text\": \"Kate and I found no oxen at Ea...",
+    "day 21 Ranulf: ...t offers his own and Petronel's hands towards the loss his oxen caused. South Pasture will not stand long, so I send them there first. Straw and grazing we can settle once the corn is in.\", \"actions\": [{\"do\": \"set\", \"thing\": \"door\", \"to\": \"barred\", \"at\": \"Carpenter House\"}, {\"do\": \"sleep\", \"at\": \"Carpenter House\"}], \"tell\": [{\"..."
+   ]
+  }
+ },
+ "wealdmarch_12_ash-heads-opus56_reed-heads-opus55": {
+  "Ashfolk": {
+   "heads": "Opus 5.6",
+   "field parcels d1": 8,
+   "field parcels d64": 13,
+   "field size d1": 40.0,
+   "field size d64": 48.0,
+   "sown parcels d64": 0,
+   "fields ever cropped d64": 12,
+   "parcels newly held": 2,
+   "building places d1": [
+    "Ashby",
+    "Ashford",
+    "Greenwood",
+    "Highcairn",
+    "Millford",
+    "Saltmouth"
+   ],
+   "building places d64": [
+    "Ashby",
+    "Ashford",
+    "Greenwood",
+    "Highcairn",
+    "Millford",
+    "Saltmouth"
+   ],
+   "households d1": 8,
+   "households d64": 8,
+   "acts": {
+    "plough": 201,
+    "claim": 20,
+    "clear": 93,
+    "go": 386,
+    "fence": 198,
+    "build": 106,
+    "travel": 2
+   },
+   "events": {
+    "claim": 6,
+    "household": 14,
+    "build": 65
+   },
+   "claims": [
+    "day 2: Geoffrey claimed 1 plot of the Common for the Millers",
+    "day 4: Geoffrey claimed 1 plot of the Common for the Millers",
+    "day 11: Geoffrey claimed 1 plot of the Common for the Millers",
+    "day 57: Baldwin claimed Middle Field for the Hunters"
+   ],
+   "turns away from home places": {
+    "Westvale": 1
+   },
+   "head turns": 520,
+   "head words of settling/moving": 9,
+   "examples": [
+    "day 1 Baldwin: ...n grain.\"}], \"tell\": [{\"to\": \"Eda\", \"text\": \"I gave 2 units to the try again today. Were you able to give yours? If you were, we'll wait and see. If not, let's settle on tomorrow.\"}, {\"to\": \"Godfrey\", \"text\": \"Neighbour, I saw signs of rats in your house store: sacks gnawed at the bottom and runs along the wall. I thought you'd...",
+    "day 9 Thomas: ...o the fen, stay with them, keep an eye on the cow near her time, and shut the hens before dark. If the fen is still bare, tell me tomorrow evening, and we will settle on taking them to Westvale, where the grass is rich.\"}]}..."
+   ]
+  },
+  "Reedfolk": {
+   "heads": "Opus 5.5",
+   "field parcels d1": 8,
+   "field parcels d64": 5,
+   "field size d1": 38.0,
+   "field size d64": 23.0,
+   "sown parcels d64": 2,
+   "fields ever cropped d64": 4,
+   "parcels newly held": 0,
+   "building places d1": [
+    "Greenwood",
+    "Highcairn",
+    "Millford",
+    "Reedholme",
+    "Reedwick",
+    "Saltmouth"
+   ],
+   "building places d64": [
+    "Reedholme",
+    "Reedwick",
+    "Saltmouth"
+   ],
+   "households d1": 8,
+   "households d64": 8,
+   "acts": {
+    "plough": 94,
+    "claim": 4,
+    "go": 93,
+    "fence": 140,
+    "build": 72,
+    "clear": 17
+   },
+   "events": {
+    "build": 30,
+    "household": 1
+   },
+   "claims": [],
+   "turns away from home places": {},
+   "head turns": 444,
+   "head words of settling/moving": 1,
+   "examples": [
+    "day 27 Robert: ...nd shut the house.\", \"tell\": [{\"to\": \"Amice\", \"text\": \"We'll be careful and go armed, and save the meat first. The house store is full, so the Byre grain can't move there yet. Once we've eaten some down, we'll shift it.\"}], \"actions\": [{\"do\": \"hunt the wild\", \"at\": \"Reedwick Copse\", \"range\": \"near\", \"looking for\": \"oxen\", \"only\"..."
+   ]
+  }
+ },
+ "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55": {
+  "Ashfolk": {
+   "heads": "Sonnet 5.6",
+   "field parcels d1": 8,
+   "field parcels d64": 7,
+   "field size d1": 40.0,
+   "field size d64": 35.0,
+   "sown parcels d64": 1,
+   "fields ever cropped d64": 6,
+   "parcels newly held": 1,
+   "building places d1": [
+    "Ashby",
+    "Ashford",
+    "Greenwood",
+    "Highcairn",
+    "Millford",
+    "Saltmouth"
+   ],
+   "building places d64": [
+    "Ashby",
+    "Ashford",
+    "Greenwood",
+    "Highcairn",
+    "Millford"
+   ],
+   "households d1": 8,
+   "households d64": 8,
+   "acts": {
+    "plough": 106,
+    "claim": 7,
+    "fence": 214,
+    "go": 205,
+    "build": 73,
+    "travel": 1
+   },
+   "events": {
+    "build": 30,
+    "household": 14,
+    "claim": 1
+   },
+   "claims": [
+    "day 42: Geoffrey claimed the Common for the Millers"
+   ],
+   "turns away from home places": {
+    "Westvale": 1
+   },
+   "head turns": 509,
+   "head words of settling/moving": 1,
+   "examples": [
+    "day 33 Gilbert: ...th me right after Mariot's care, before the snares, so your strength is not all spent. Snares can wait a day if need be. Sleep at home tonight.\"}]} {\"why\": \"We settle in behind a barred door with wolves about. I'll try again tomorrow and hunt again. Gillian being home is a chance to find her an Ashfolk husband, so I ask what sh..."
+   ]
+  },
+  "Reedfolk": {
+   "heads": "Sonnet 5.5",
+   "field parcels d1": 8,
+   "field parcels d64": 5,
+   "field size d1": 38.0,
+   "field size d64": 23.0,
+   "sown parcels d64": 3,
+   "fields ever cropped d64": 4,
+   "parcels newly held": 0,
+   "building places d1": [
+    "Greenwood",
+    "Highcairn",
+    "Millford",
+    "Reedholme",
+    "Reedwick",
+    "Saltmouth"
+   ],
+   "building places d64": [
+    "Millford",
+    "Reedholme",
+    "Reedwick"
+   ],
+   "households d1": 8,
+   "households d64": 8,
+   "acts": {
+    "plough": 221,
+    "fence": 124,
+    "go": 107,
+    "build": 33
+   },
+   "events": {
+    "build": 14
+   },
+   "claims": [],
+   "turns away from home places": {
+    "Eastvale": 8,
+    "Oakholt": 2,
+    "Fowlmere": 2
+   },
+   "head turns": 443,
+   "head words of settling/moving": 1,
+   "examples": [
+    "day 31 Henry: ...am mending the Byre first, so wait for that. Then bring H6 and H8 in and shut the door.\"}]} {\"why\": \"The Byre is sound and the oxen are on the Green. Tonight I settle in with the door barred. Tomorrow I'll see to the oxen and the field.\", \"actions\": [{\"do\": \"set\", \"thing\": \"door\", \"to\": \"barred\", \"at\": \"Croft House\"}, {\"do\": \"s..."
+   ]
+  }
+ },
+ "wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56": {
+  "Ashfolk": {
+   "heads": "Sonnet 5.5",
+   "field parcels d1": 8,
+   "field parcels d64": 6,
+   "field size d1": 40.0,
+   "field size d64": 27.0,
+   "sown parcels d64": 1,
+   "fields ever cropped d64": 6,
+   "parcels newly held": 0,
+   "building places d1": [
+    "Ashby",
+    "Ashford",
+    "Greenwood",
+    "Highcairn",
+    "Millford",
+    "Saltmouth"
+   ],
+   "building places d64": [
+    "Ashby",
+    "Ashford",
+    "Greenwood",
+    "Millford"
+   ],
+   "households d1": 8,
+   "households d64": 8,
+   "acts": {
+    "plough": 226,
+    "claim": 9,
+    "go": 130,
+    "fence": 200,
+    "build": 23
+   },
+   "events": {
+    "claim": 7,
+    "build": 11
+   },
+   "claims": [
+    "day 4: Bartholomew claimed 1 plot of East Field for the Salters",
+    "day 31: Walter claimed the Fielding oxen: 1 strays (H7) for the Fieldings",
+    "day 33: Osbert claimed the Ham for the Masons",
+    "day 33: Osbert claimed Ashford Common"
+   ],
+   "turns away from home places": {
+    "Westvale": 8,
+    "Oakholt": 1
+   },
+   "head turns": 483,
+   "head words of settling/moving": 2,
+   "examples": [
+    "day 21 Walter: ... I will move the grain; take my 8.9 straw if you need it.\"}]} {\"why\": \"Rye can't be sown while barley stands; tomorrow reap or turn it under, then sow. Tonight settle in, keep door barred.\", \"actions\": [{\"do\": \"sleep\", \"at\": \"Fielding House\"}], \"say\": [{\"to\": \"everyone\", \"text\": \"Good night, all. Tomorrow I reap the barley in A...",
+    "day 25 Gilbert: ...{\"why\": \"Deer sign is near. Tomorrow I'll stalk deer in North Wood with my crude weapon. Tonight I settle in.\", \"actions\": [{\"do\": \"set\", \"thing\": \"door\", \"to\": \"barred\", \"at\": \"Forester House\"}, {\"do\": \"sleep\", \"at\": \"Forester House\"}], \"say\": [{\"to\": \"Forester House..."
+   ]
+  },
+  "Reedfolk": {
+   "heads": "Sonnet 5.6",
+   "field parcels d1": 8,
+   "field parcels d64": 6,
+   "field size d1": 38.0,
+   "field size d64": 28.0,
+   "sown parcels d64": 1,
+   "fields ever cropped d64": 6,
+   "parcels newly held": 0,
+   "building places d1": [
+    "Greenwood",
+    "Highcairn",
+    "Millford",
+    "Reedholme",
+    "Reedwick",
+    "Saltmouth"
+   ],
+   "building places d64": [
+    "Greenwood",
+    "Highcairn",
+    "Millford",
+    "Reedholme",
+    "Reedwick"
+   ],
+   "households d1": 8,
+   "households d64": 8,
+   "acts": {
+    "plough": 68,
+    "claim": 2,
+    "build": 79,
+    "go": 260,
+    "fence": 83,
+    "clear": 4
+   },
+   "events": {
+    "household": 12,
+    "build": 30
+   },
+   "claims": [],
+   "turns away from home places": {},
+   "head turns": 465,
+   "head words of settling/moving": 6,
+   "examples": [
+    "day 11 Nicholas: ...hem to the Fen. Did your try take today?\"}]} {\"why\": \"Hay can only be cut on meadow or pasture, so the Meadow must be rested to grow back. I answer Lettice and settle in for the night.\", \"actions\": [], \"say\": [{\"to\": \"everyone\", \"text\": \"Lettice, the Fen and the stubble give no hay; it comes only from meadow or pasture. So go t...",
+    "day 12 Martin: ...{\"why\": \"The samphire and firewood came in well, but the traps were empty, so the brook needs a rest. Tonight I only share the news and settle in behind a barred door.\", \"actions\": [], \"say\": [{\"to\": \"everyone\", \"text\": \"We have 20 samphire and 26 firewood in. Eat the samphire first. The traps were empty..."
+   ]
+  }
+ }
+}
