@@ -1,0 +1,1533 @@
+{
+ "wealdmarch_10_ash-heads-opus55_reed-heads-opus56": {
+  "heads": {
+   "Ashfolk": "Opus 5.5",
+   "Reedfolk": "Opus 5.6"
+  },
+  "holdings": {
+   "8": {
+    "Ashfolk": {
+     "item": {
+      "grain": 191.67687279999998,
+      "dried meat": 79.34819399999999,
+      "cheese": 64.98978808,
+      "smoked fish": 48.29000236,
+      "beans": 45.2456526,
+      "bread": 23.0520901,
+      "egg": 10.5635922,
+      "green grain": 0.95881752,
+      "greens": 0.351682114,
+      "fish": 0.20286
+     },
+     "household": {
+      "Hayward": 71.2840394,
+      "Reeve": 67.73857971999999,
+      "Hunter": 65.862213,
+      "Fielding": 63.6240361,
+      "Salter": 62.409546940000006,
+      "Mason": 46.604270799999995,
+      "Forester": 44.078421000000006,
+      "Miller": 43.078444814
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 117.4821011,
+      "smoked fish": 81.78161796,
+      "cheese": 66.17486722000001,
+      "dried meat": 46.719108,
+      "beans": 44.0866962,
+      "egg": 18.712150799999996,
+      "bread": 5.72949,
+      "dried fish": 2.3710792,
+      "greens": 0.064272418,
+      "watercress": 0.060126664,
+      "roots": 0.015293713
+     },
+     "household": {
+      "Cowherd": 67.12456001500001,
+      "Fisher": 62.07172566,
+      "Croft": 57.1019763,
+      "Archer": 51.8697138,
+      "Tiller": 49.460289,
+      "Angler": 47.62831009999999,
+      "Carpenter": 33.2972569,
+      "Smith": 14.642971500000002
+     }
+    }
+   },
+   "12": {
+    "Ashfolk": {
+     "item": {
+      "grain": 1726.9706650000003,
+      "flour": 74.494044,
+      "dried meat": 52.1414556,
+      "cheese": 45.04530611,
+      "beans": 37.147939799999996,
+      "smoked fish": 33.48709104,
+      "bread": 16.8303876,
+      "egg": 10.1789106,
+      "hot-smoked fish": 0.40228725,
+      "watercress": 0.354762381,
+      "green grain": 0.34890024,
+      "roots": 0.172027774,
+      "greens": 0.14448669200000003,
+      "fish": 0.12419218000000001,
+      "berries": 0.033385805000000005
+     },
+     "household": {
+      "Fielding": 857.9488555400001,
+      "Reeve": 334.64657230800003,
+      "Mason": 276.30635287999996,
+      "Miller": 175.817544527,
+      "Hunter": 100.87992059999998,
+      "Forester": 87.48366779999999,
+      "Salter": 85.30037675,
+      "Hayward": 79.49255166699999
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 2020.4243597999998,
+      "cheese": 52.585609090000005,
+      "smoked fish": 43.38310232,
+      "dried meat": 34.774608,
+      "beans": 30.940537799999998,
+      "egg": 19.783971599999997,
+      "bread": 4.8373897,
+      "dried fish": 2.27578376,
+      "watercress": 0.34550208,
+      "green beans": 0.23896589999999998,
+      "greens": 0.09812024600000002,
+      "roots": 0.066509018,
+      "meat": 0.056954399999999995
+     },
+     "household": {
+      "Tiller": 598.6683102,
+      "Croft": 579.0363636000001,
+      "Cowherd": 267.103622245,
+      "Smith": 257.7154134,
+      "Carpenter": 181.71183739999998,
+      "Archer": 157.264088587,
+      "Angler": 97.322333722,
+      "Fisher": 70.98944456
+     }
+    }
+   },
+   "40": {
+    "Ashfolk": {
+     "item": {
+      "grain": 707.0171058999999,
+      "beans": 23.6059524,
+      "hot-smoked meat": 10.0370115,
+      "cheese": 2.24434,
+      "hazel nuts": 1.8662199199999998,
+      "egg": 0.9420000000000001,
+      "greens": 0.705190556,
+      "watercress": 0.425944121,
+      "roots": 0.222999278,
+      "acorns": 0.085678402,
+      "meat": 0.0121548
+     },
+     "household": {
+      "Fielding": 486.76880049999994,
+      "Hayward": 142.25029976899998,
+      "Mason": 65.5132286,
+      "Reeve": 36.094295196999994,
+      "Miller": 10.987285,
+      "Salter": 5.478438299999999,
+      "Forester": 0.072249511
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 1082.8823502,
+      "beans": 117.3862056,
+      "egg": 13.1621658,
+      "dried meat": 2.9720748,
+      "hazel nuts": 1.62803242,
+      "hot-smoked fish": 0.38520078,
+      "watercress": 0.252802392,
+      "greens": 0.160164242,
+      "salt meat": 0.039865229999999995,
+      "roots": 0.012320235
+     },
+     "household": {
+      "Tiller": 351.58876150000003,
+      "Croft": 292.9376958,
+      "Carpenter": 227.0047693,
+      "Cowherd": 215.06286880000002,
+      "Smith": 62.692814099999985,
+      "Archer": 57.612429898999984,
+      "Fisher": 10.8067516,
+      "Angler": 1.1750907
+     }
+    }
+   },
+   "45": {
+    "Ashfolk": {
+     "item": {
+      "grain": 1491.0512588999998,
+      "flour": 39.157853,
+      "beans": 15.432798599999998,
+      "cheese": 1.8613322700000001,
+      "hazel nuts": 1.7619561099999999,
+      "hot-smoked meat": 1.4527836,
+      "meat": 1.3815162,
+      "watercress": 0.6159647300000001,
+      "egg": 0.432,
+      "greens": 0.18604878600000002,
+      "acorns": 0.077183536,
+      "roots": 0.05893540700000001
+     },
+     "household": {
+      "Fielding": 831.1295028,
+      "Hayward": 207.85785945599997,
+      "Reeve": 198.30209983,
+      "Mason": 169.6541379,
+      "Forester": 79.5294899,
+      "Miller": 62.85990842,
+      "Hunter": 4.136632833
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 2832.313763299999,
+      "beans": 19.6459134,
+      "egg": 6.340959,
+      "dried meat": 1.6404096,
+      "hazel nuts": 0.7486555,
+      "green grain": 0.21907680000000002,
+      "green beans": 0.06322409999999999,
+      "salt meat": 0.03636201
+     },
+     "household": {
+      "Tiller": 874.5229573,
+      "Croft": 747.9749803999998,
+      "Carpenter": 485.17188400000003,
+      "Smith": 336.58375915999994,
+      "Cowherd": 243.95601464,
+      "Angler": 99.5645784,
+      "Fisher": 37.7815416,
+      "Archer": 35.45264820999999
+     }
+    }
+   },
+   "64": {
+    "Ashfolk": {
+     "item": {
+      "grain": 1092.5502287,
+      "dried meat": 29.953934399999998,
+      "hot-smoked fish": 17.94372393,
+      "beans": 14.3475588,
+      "cheese": 8.357711250000001,
+      "salt meat": 3.6329497199999996,
+      "hazel nuts": 1.74870825,
+      "hot-smoked meat": 1.5292143,
+      "meat": 1.3604712,
+      "fish": 1.18875822,
+      "hedge fruit": 0.16016187,
+      "roots": 0.146062836,
+      "greens": 0.140696052,
+      "watercress": 0.066875223,
+      "acorns": 0.064769218,
+      "berries": 0.010071269
+     },
+     "household": {
+      "Hayward": 600.5097641759999,
+      "Fielding": 271.03372809999996,
+      "Mason": 110.05372239999998,
+      "Reeve": 50.21493565499999,
+      "Miller": 49.44820578699999,
+      "Forester": 47.87296979999999,
+      "Hunter": 33.58688412,
+      "Salter": 10.4816852
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 2527.847301,
+      "beans": 506.4060696,
+      "hot-smoked fish": 43.66998684,
+      "fish": 22.145049980000003,
+      "bread": 11.2867235,
+      "salt fish": 7.935272320000001,
+      "dried meat": 4.797611999999999,
+      "hazel nuts": 1.5998372000000003,
+      "meat": 1.3219176000000001,
+      "egg": 0.10800000000000001,
+      "hedge fruit": 0.042305010000000004,
+      "mushrooms": 0.012980277,
+      "watercress": 0.005308844,
+      "acorns": 0.003477214,
+      "greens": 0.0015456560000000003
+     },
+     "household": {
+      "Tiller": 836.0876381,
+      "Croft": 772.9942758439998,
+      "Carpenter": 441.5491502,
+      "Fisher": 394.36834935700006,
+      "Smith": 337.97258007,
+      "Cowherd": 203.38946579999998,
+      "Angler": 134.12720296999998,
+      "Archer": 6.6947247
+     }
+    }
+   }
+  },
+  "acts": {
+   "Ashfolk": {
+    "gather wild food|member": 1628,
+    "reap|member": 508,
+    "hoe|member": 428,
+    "gather wild food|head": 299,
+    "weed|member": 266,
+    "hunt the wild|member": 263,
+    "reap|head": 262,
+    "fish by hand|member": 232,
+    "sow|member": 195,
+    "plough|head": 165,
+    "hunt the wild|head": 152,
+    "snares|member": 149,
+    "hot smoke fish|member": 146,
+    "manure|member": 132,
+    "sow|head": 123,
+    "hoe|head": 105,
+    "snares|head": 70,
+    "fish by hand|head": 68,
+    "milk|member": 51,
+    "hot smoke fish|head": 48,
+    "cheese|head": 42,
+    "hot smoke meat|head": 40,
+    "manure|head": 38,
+    "hot smoke meat|member": 38,
+    "milk|head": 34,
+    "boil salt|head": 31,
+    "weed|head": 30,
+    "gather|member": 27,
+    "dry meat|member": 23,
+    "dung|member": 18,
+    "make snares|member": 18,
+    "dry meat|head": 16,
+    "fishing rod|head": 16,
+    "smoke meat|head": 15,
+    "salt meat|head": 15,
+    "hunting drive|head": 12,
+    "boil salt|member": 11,
+    "set snares|member": 9,
+    "water mill|member": 8,
+    "make snares|head": 8,
+    "water mill|head": 7,
+    "plough|member": 6,
+    "wicker traps|member": 6,
+    "dung|head": 6,
+    "fishing rod|member": 5,
+    "dry fodder|head": 4,
+    "slaughter|member": 4,
+    "salt meat|member": 4,
+    "wicker traps|head": 3,
+    "dry fodder|member": 3,
+    "make dry meat|member": 3,
+    "salt pan|member": 2,
+    "mill|member": 2,
+    "slaughter|head": 2,
+    "dry fish|head": 2,
+    "smoke meat|member": 2,
+    "gather young|member": 2,
+    "net|head": 2,
+    "make hot smoke meat|member": 1
+   },
+   "Reedfolk": {
+    "gather wild food|member": 1385,
+    "reap|member": 1121,
+    "hoe|member": 825,
+    "weed|member": 702,
+    "sow|member": 437,
+    "reap|head": 412,
+    "sow|head": 341,
+    "hot smoke fish|member": 313,
+    "hoe|head": 267,
+    "manure|member": 180,
+    "fish by hand|member": 171,
+    "snares|member": 147,
+    "manure|head": 140,
+    "weed|head": 123,
+    "gather wild food|head": 118,
+    "hunt the wild|member": 112,
+    "hot smoke fish|head": 111,
+    "plough|head": 104,
+    "dung|member": 101,
+    "snares|head": 84,
+    "fish by hand|head": 77,
+    "salt pan|member": 51,
+    "dry meat|member": 49,
+    "make snares|head": 43,
+    "hot smoke meat|member": 43,
+    "gather|member": 42,
+    "milk|member": 41,
+    "hunt the wild|head": 36,
+    "gill nets|head": 33,
+    "dry fish|member": 32,
+    "dung|head": 32,
+    "set snares|head": 31,
+    "wicker traps|head": 26,
+    "dry meat|head": 24,
+    "gather firewood|member": 22,
+    "salt pan|head": 20,
+    "dry fodder|member": 19,
+    "hot smoke meat|head": 15,
+    "set wicker traps|head": 14,
+    "set gill nets|head": 13,
+    "make snares|member": 13,
+    "gill nets|member": 13,
+    "fishing rod|member": 13,
+    "plough|member": 12,
+    "salt meat|head": 12,
+    "wicker traps|member": 11,
+    "dry fish|head": 10,
+    "salt fish|head": 10,
+    "set snares|member": 8,
+    "fishing rod|head": 8,
+    "hunting drive|head": 8,
+    "wicker trap|head": 7,
+    "make wicker trap|head": 6,
+    "slaughter|head": 6,
+    "dry fodder|head": 6,
+    "hunting drive|member": 6,
+    "making snares|head": 4,
+    "gill net|head": 2,
+    "trap in water|head": 2,
+    "hand mill|head": 2,
+    "salt meat|member": 2,
+    "wicker trap|member": 2,
+    "gill net|member": 1
+   }
+  }
+ },
+ "wealdmarch_12_ash-heads-opus56_reed-heads-opus55": {
+  "heads": {
+   "Ashfolk": "Opus 5.6",
+   "Reedfolk": "Opus 5.5"
+  },
+  "holdings": {
+   "8": {
+    "Ashfolk": {
+     "item": {
+      "grain": 110.21352859999999,
+      "dried meat": 90.8583264,
+      "cheese": 63.6775608,
+      "beans": 48.9202374,
+      "smoked fish": 40.03712488,
+      "bread": 14.724141900000001,
+      "egg": 12.703476,
+      "flour": 7.836385,
+      "watercress": 0.81586597,
+      "greens": 0.20322436400000002,
+      "roots": 0.08994179199999999,
+      "green beans": 0.0865083
+     },
+     "household": {
+      "Hayward": 67.1466301,
+      "Mason": 58.4286342,
+      "Hunter": 56.9414295,
+      "Fielding": 52.2197964,
+      "Reeve": 46.3668129,
+      "Salter": 44.805742234,
+      "Forester": 38.298636300000005,
+      "Miller": 25.958639772
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 255.21803509999998,
+      "smoked fish": 84.92071776,
+      "cheese": 54.01352775,
+      "dried meat": 48.503386799999994,
+      "beans": 43.878755999999996,
+      "egg": 9.658182600000002,
+      "hot-smoked meat": 1.7575703999999999,
+      "green grain": 1.4705380799999999,
+      "bread": 0.8351954
+     },
+     "household": {
+      "Cowherd": 78.70453705000001,
+      "Tiller": 76.6304979,
+      "Archer": 65.798993,
+      "Fisher": 63.3976649,
+      "Croft": 61.5141467,
+      "Angler": 60.43873036,
+      "Carpenter": 53.0217336,
+      "Smith": 40.749606379999996
+     }
+    }
+   },
+   "12": {
+    "Ashfolk": {
+     "item": {
+      "grain": 2176.9889735999996,
+      "flour": 136.836466,
+      "dried meat": 70.92313920000001,
+      "beans": 62.5981764,
+      "cheese": 51.87711249,
+      "smoked fish": 22.343134720000002,
+      "egg": 11.070273599999998,
+      "bread": 5.9319715,
+      "meat": 0.9282155999999999,
+      "greens": 0.394186968,
+      "berries": 0.19359658700000004,
+      "roots": 0.112697604
+     },
+     "household": {
+      "Fielding": 768.952364056,
+      "Reeve": 605.3132153,
+      "Miller": 324.5549042999999,
+      "Hayward": 248.64730008999996,
+      "Hunter": 210.40816389499997,
+      "Mason": 168.78904989999998,
+      "Salter": 127.52782822800002,
+      "Forester": 86.00511850000001
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 986.7174821000001,
+      "smoked fish": 44.19419088,
+      "dried meat": 38.1152304,
+      "beans": 36.1439658,
+      "cheese": 34.89064649,
+      "egg": 6.219320400000001,
+      "meat": 1.2591936,
+      "roots": 0.145837971,
+      "bread": 0.11042460000000001
+     },
+     "household": {
+      "Tiller": 349.93813,
+      "Croft": 311.24516523999995,
+      "Cowherd": 134.68426940999998,
+      "Smith": 97.1882595,
+      "Carpenter": 77.7861088,
+      "Archer": 75.962043171,
+      "Angler": 61.894483380000004,
+      "Fisher": 39.09783274000001
+     }
+    }
+   },
+   "40": {
+    "Ashfolk": {
+     "item": {
+      "grain": 858.2607340999999,
+      "beans": 124.31605800000001,
+      "dried meat": 40.496938799999995,
+      "green grain": 31.736991359999998,
+      "meat": 12.6280164,
+      "bread": 10.4373633,
+      "smoked meat": 7.0513896,
+      "hot-smoked meat": 6.480813599999999,
+      "flour": 4.389113,
+      "cheese": 3.94737063,
+      "egg": 3.4112322,
+      "hazel nuts": 2.51549793,
+      "greens": 0.17087407400000001,
+      "watercress": 0.10806505300000001,
+      "roots": 0.08226114,
+      "acorns": 0.06432368200000001,
+      "hedge fruit": 0.01728243,
+      "berries": 6.3126e-05
+     },
+     "household": {
+      "Fielding": 451.20769213,
+      "Hayward": 289.4903274999999,
+      "Reeve": 140.64725804,
+      "Mason": 126.54833092,
+      "Hunter": 40.39334299699998,
+      "Forester": 32.8773567,
+      "Miller": 17.628899538,
+      "Salter": 7.3211806
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 66.7049635,
+      "beans": 16.138122,
+      "meat": 1.9344156,
+      "egg": 0.402,
+      "green grain": 0.15395087999999998,
+      "roots": 0.066666555,
+      "watercress": 0.061154165
+     },
+     "household": {
+      "Cowherd": 38.49944445,
+      "Croft": 32.7754278,
+      "Tiller": 11.37737428,
+      "Archer": 2.8090261699999997
+     }
+    }
+   },
+   "45": {
+    "Ashfolk": {
+     "item": {
+      "grain": 2555.4791997,
+      "beans": 49.4143608,
+      "dried meat": 28.2801192,
+      "cheese": 2.99533094,
+      "meat": 2.2484262,
+      "egg": 1.1880000000000002,
+      "hazel nuts": 0.97088933,
+      "green beans": 0.9431651999999999,
+      "wild food": 0.25970302,
+      "greens": 0.16005095400000002,
+      "green grain": 0.11865288,
+      "berries": 0.06962597400000001,
+      "acorns": 0.057749646,
+      "smoked meat": 0.0169152,
+      "hedge fruit": 0.006883140000000001,
+      "fish": 0.0036482600000000004,
+      "roots": 0.001110386
+     },
+     "household": {
+      "Fielding": 1008.8927691399999,
+      "Reeve": 795.4086098099999,
+      "Hayward": 434.55137449999995,
+      "Mason": 228.41417379999996,
+      "Forester": 130.710146011,
+      "Hunter": 33.82546716900001,
+      "Salter": 10.411290399999999
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 564.3656459000001,
+      "beans": 12.265974599999998,
+      "green grain": 0.8685191999999999,
+      "egg": 0.108,
+      "roots": 0.07262745,
+      "watercress": 0.068985042,
+      "berries": 0.039367745,
+      "hedge fruit": 0.0030525
+     },
+     "household": {
+      "Croft": 255.4675211,
+      "Cowherd": 149.065040989,
+      "Carpenter": 112.69428099999999,
+      "Tiller": 60.48033439999999,
+      "Smith": 0.084994948
+     }
+    }
+   },
+   "64": {
+    "Ashfolk": {
+     "item": {
+      "grain": 1718.3819827999998,
+      "beans": 309.35396820000005,
+      "flour": 77.92086,
+      "dried meat": 35.5192356,
+      "bread": 30.993145300000002,
+      "hot-smoked meat": 16.191459,
+      "hot-smoked fish": 11.868534749999998,
+      "salt fish": 7.435932660000001,
+      "hazel nuts": 6.532359910000001,
+      "meat": 5.354434199999999,
+      "fish": 2.3614302400000002,
+      "cheese": 1.9130342000000002,
+      "greens": 0.17187367400000003,
+      "roots": 0.149205686,
+      "hedge fruit": 0.11360250000000001,
+      "acorns": 0.051421192,
+      "egg": 0.042,
+      "watercress": 0.024323947,
+      "mushrooms": 0.010753072,
+      "smoked meat": 0.0039948,
+      "berries": 0.002340505,
+      "green beans": 0.0001686,
+      "green grain": 0.0001404
+     },
+     "household": {
+      "Fielding": 958.4054748400001,
+      "Reeve": 395.0900747500001,
+      "Hayward": 278.53858549999995,
+      "Mason": 206.57835423499995,
+      "Miller": 192.88054367,
+      "Forester": 115.15417991499999,
+      "Hunter": 68.83986180000002,
+      "Salter": 8.909126526
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 299.32331730000004,
+      "beans": 11.2620972,
+      "hot-smoked meat": 0.8600796,
+      "egg": 0.012
+     },
+     "household": {
+      "Croft": 147.2018087,
+      "Cowherd": 125.98834989999999,
+      "Tiller": 31.2878455,
+      "Carpenter": 6.97949
+     }
+    }
+   }
+  },
+  "acts": {
+   "Ashfolk": {
+    "gather wild food|member": 1592,
+    "reap|member": 1021,
+    "hoe|member": 858,
+    "sow|head": 416,
+    "weed|member": 405,
+    "reap|head": 392,
+    "sow|member": 375,
+    "fish by hand|member": 363,
+    "hunt the wild|member": 262,
+    "hoe|head": 259,
+    "plough|head": 197,
+    "snares|member": 178,
+    "gather wild food|head": 170,
+    "manure|head": 168,
+    "manure|member": 160,
+    "weed|head": 140,
+    "hunt the wild|head": 138,
+    "hot smoke fish|member": 114,
+    "snares|head": 86,
+    "dry meat|head": 58,
+    "fish by hand|head": 56,
+    "dung|member": 55,
+    "make snares|head": 41,
+    "hot smoke meat|member": 40,
+    "boil salt|member": 37,
+    "milk|member": 26,
+    "smoke meat|head": 24,
+    "set snares|head": 24,
+    "dry meat|member": 22,
+    "hot smoke meat|head": 22,
+    "dry fodder|member": 21,
+    "milk|head": 20,
+    "hot smoke fish|head": 19,
+    "boil salt|head": 18,
+    "hunting drive|member": 16,
+    "fishing rod|member": 15,
+    "dung|head": 14,
+    "set snares|member": 14,
+    "hunting drive|head": 14,
+    "water mill|head": 13,
+    "fishing rod|head": 12,
+    "dry fodder|head": 12,
+    "make snares|member": 10,
+    "slaughter|head": 10,
+    "dry fish|head": 10,
+    "water mill|member": 9,
+    "salt fish|head": 8,
+    "wicker traps|head": 7,
+    "set wicker traps|head": 6,
+    "salt fish|member": 6,
+    "plough|member": 4,
+    "smoke meat|member": 4,
+    "dry fish|member": 4,
+    "wicker traps|member": 2,
+    "gather firewood|member": 2,
+    "mill|head": 2,
+    "gather|member": 2
+   },
+   "Reedfolk": {
+    "gather wild food|member": 1540,
+    "reap|member": 450,
+    "hunt the wild|member": 399,
+    "hoe|member": 239,
+    "reap|head": 223,
+    "snares|member": 199,
+    "gather wild food|head": 188,
+    "hot smoke fish|member": 163,
+    "sow|member": 158,
+    "hunt the wild|head": 120,
+    "fish by hand|member": 114,
+    "sow|head": 106,
+    "plough|head": 92,
+    "hot smoke meat|member": 87,
+    "weed|member": 70,
+    "hot smoke meat|head": 68,
+    "hoe|head": 66,
+    "snares|head": 63,
+    "hot smoke fish|head": 59,
+    "wicker traps|member": 56,
+    "dung|member": 48,
+    "gill nets|head": 36,
+    "milk|member": 35,
+    "wicker trap|member": 35,
+    "dry meat|head": 35,
+    "fish by hand|head": 30,
+    "fishing rod|member": 25,
+    "manure|member": 24,
+    "wicker traps|head": 23,
+    "weed|head": 23,
+    "salt pan|member": 23,
+    "dry meat|member": 23,
+    "salt pan|head": 22,
+    "milk|head": 18,
+    "cheese|head": 18,
+    "dry fish|member": 17,
+    "make snares|head": 16,
+    "make snares|member": 14,
+    "fishing rod|head": 14,
+    "dry fish|head": 13,
+    "gather|member": 11,
+    "manure|head": 10,
+    "wicker trap|head": 7,
+    "dry fodder|member": 7,
+    "hunting drive|head": 7,
+    "make wicker trap|head": 6,
+    "gill nets|member": 6,
+    "set snares|member": 6,
+    "net|member": 6,
+    "net|head": 5,
+    "dry fodder|head": 4,
+    "dung|head": 4,
+    "slaughter|head": 4,
+    "gather firewood|member": 3,
+    "plough|member": 2,
+    "gather young|member": 2,
+    "hunting drive|member": 2,
+    "snare|member": 2
+   }
+  }
+ },
+ "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55": {
+  "heads": {
+   "Ashfolk": "Sonnet 5.6",
+   "Reedfolk": "Sonnet 5.5"
+  },
+  "holdings": {
+   "8": {
+    "Ashfolk": {
+     "item": {
+      "grain": 160.97261039999998,
+      "dried meat": 81.8855028,
+      "cheese": 67.57668778,
+      "beans": 58.109239800000005,
+      "smoked fish": 43.37214144000001,
+      "flour": 24.253436,
+      "egg": 10.9177284,
+      "greens": 0.5061556920000001,
+      "green grain": 0.34781544,
+      "roots": 0.18182347199999999,
+      "fish": 0.08740828,
+      "watercress": 0.000487572
+     },
+     "household": {
+      "Fielding": 94.74757469999999,
+      "Hayward": 69.997950044,
+      "Forester": 51.511085552,
+      "Salter": 49.13094118000001,
+      "Mason": 48.3393389,
+      "Hunter": 46.47632,
+      "Miller": 45.0815688,
+      "Reeve": 42.9262579
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 256.8931799,
+      "smoked fish": 90.96860916,
+      "cheese": 65.52672952,
+      "beans": 57.6149844,
+      "dried meat": 46.594153199999994,
+      "egg": 5.4
+     },
+     "household": {
+      "Cowherd": 83.27256312,
+      "Tiller": 80.29331679999999,
+      "Croft": 72.3448163,
+      "Angler": 69.5434355,
+      "Fisher": 62.00879466,
+      "Archer": 56.9296272,
+      "Smith": 53.0726839,
+      "Carpenter": 45.532418699999994
+     }
+    }
+   },
+   "12": {
+    "Ashfolk": {
+     "item": {
+      "grain": 1572.0578797,
+      "dried meat": 60.31495319999999,
+      "beans": 57.3398862,
+      "cheese": 44.67545691,
+      "smoked fish": 23.657282960000003,
+      "egg": 8.0367462,
+      "flour": 7.991595,
+      "roots": 0.959012142,
+      "smoked meat": 0.577602,
+      "samphire": 0.411087174,
+      "fish": 0.29604450000000004,
+      "watercress": 0.195879345,
+      "greens": 0.16182681200000001,
+      "berries": 0.11215285800000001,
+      "meat": 0.0134352
+     },
+     "household": {
+      "Fielding": 461.7110034,
+      "Miller": 387.77786719999995,
+      "Reeve": 335.8434732,
+      "Hayward": 209.15510320599998,
+      "Hunter": 180.90458409999997,
+      "Forester": 88.90975280000002,
+      "Salter": 84.997663196,
+      "Mason": 27.501393099
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 970.3407741999999,
+      "smoked fish": 52.43993192000001,
+      "cheese": 42.273747459999996,
+      "beans": 34.097834399999996,
+      "dried meat": 30.5963052,
+      "egg": 2.8080000000000003,
+      "green beans": 0.1543629
+     },
+     "household": {
+      "Tiller": 378.1332760000001,
+      "Croft": 274.27025649999996,
+      "Carpenter": 191.7288737,
+      "Archer": 82.2722165,
+      "Cowherd": 59.44186546,
+      "Angler": 51.19430816,
+      "Fisher": 48.80877376000001,
+      "Smith": 46.861386
+     }
+    }
+   },
+   "40": {
+    "Ashfolk": {
+     "item": {
+      "grain": 443.2282372,
+      "flour": 121.868294,
+      "beans": 34.9639266,
+      "meal": 10.804225,
+      "salt meat": 6.94733328,
+      "egg": 2.0220000000000002,
+      "bread": 0.8714056,
+      "watercress": 0.09518117200000001,
+      "hot-smoked fish": 0.03555846,
+      "roots": 0.032427374,
+      "greens": 0.032005918,
+      "hot-smoked meat": 0.0047421,
+      "acorns": 0.000313344
+     },
+     "household": {
+      "Miller": 220.14258326000004,
+      "Fielding": 156.8039839,
+      "Hayward": 107.9221507,
+      "Reeve": 67.0844403,
+      "Mason": 43.35987720799999,
+      "Forester": 11.731345999999998,
+      "Hunter": 7.2990198,
+      "Salter": 6.562248879999999
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 202.55711419999997,
+      "beans": 32.226477599999996,
+      "dried fish": 10.74735536,
+      "egg": 2.1431208,
+      "hot-smoked fish": 2.0177159399999995,
+      "green grain": 1.8512462399999998,
+      "meat": 0.048339599999999996,
+      "roots": 0.014850558000000002
+     },
+     "household": {
+      "Tiller": 118.63903069999999,
+      "Croft": 80.70887352000001,
+      "Carpenter": 31.28872984,
+      "Fisher": 20.435586238,
+      "Cowherd": 0.402,
+      "Archer": 0.132
+     }
+    }
+   },
+   "45": {
+    "Ashfolk": {
+     "item": {
+      "grain": 1308.4561616000003,
+      "flour": 56.465027,
+      "beans": 31.625428199999998,
+      "meal": 11.201614,
+      "green grain": 1.70321832,
+      "salt meat": 1.55667285,
+      "smoked meat": 0.8038295999999999,
+      "egg": 0.648,
+      "greens": 0.037480786,
+      "berries": 0.024029964,
+      "hot-smoked fish": 0.008796809999999999
+     },
+     "household": {
+      "Reeve": 359.24826872,
+      "Fielding": 338.28509849999995,
+      "Miller": 268.31907196,
+      "Mason": 230.4441289,
+      "Hayward": 122.4708373,
+      "Hunter": 68.74194734999999,
+      "Salter": 25.020906399999998
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 817.6770854000001,
+      "beans": 1.5359298000000001,
+      "egg": 1.004118,
+      "meat": 0.591315,
+      "green grain": 0.4167624,
+      "hot-smoked fish": 0.27089399999999997,
+      "greens": 0.011804100000000001,
+      "watercress": 0.004138909,
+      "roots": 0.001821801
+     },
+     "household": {
+      "Tiller": 535.5504861000001,
+      "Carpenter": 211.96214410000002,
+      "Croft": 63.33852370999999,
+      "Cowherd": 6.484348999999999,
+      "Fisher": 4.1783665
+     }
+    }
+   },
+   "64": {
+    "Ashfolk": {
+     "item": {
+      "grain": 302.5866241999999,
+      "meal": 95.491588,
+      "flour": 49.517449,
+      "beans": 22.468513799999997,
+      "hot-smoked meat": 10.439191800000001,
+      "fish": 3.3533678,
+      "salt fish": 2.71690536,
+      "hazel nuts": 1.6955654,
+      "meat": 0.1762188,
+      "egg": 0.024,
+      "green grain": 0.0057312,
+      "acorns": 0.003923566,
+      "hot-smoked fish": 0.00026289,
+      "greens": 0.00018002600000000001,
+      "berries": 0.00011523
+     },
+     "household": {
+      "Miller": 221.65435994999996,
+      "Reeve": 171.76447270000003,
+      "Hayward": 41.96644502,
+      "Mason": 36.775152199999994,
+      "Fielding": 12.798400399999998,
+      "Hunter": 1.992109656,
+      "Forester": 1.528697146
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 590.8482845999999,
+      "fish": 14.39141234,
+      "beans": 10.868630399999999,
+      "hot-smoked fish": 8.051394029999999,
+      "dried fish": 3.2971861600000003,
+      "hazel nuts": 0.70219941,
+      "hedge fruit": 0.07125558,
+      "egg": 0.012,
+      "greens": 0.010037748,
+      "roots": 0.009428287,
+      "acorns": 0.008156668,
+      "meat": 4.2e-06
+     },
+     "household": {
+      "Tiller": 389.77664329999993,
+      "Carpenter": 182.090545,
+      "Fisher": 26.435632975,
+      "Croft": 20.505612147999994,
+      "Cowherd": 9.461556
+     }
+    }
+   }
+  },
+  "acts": {
+   "Ashfolk": {
+    "gather wild food|member": 1476,
+    "reap|member": 782,
+    "reap|head": 362,
+    "hoe|member": 318,
+    "sow|member": 288,
+    "weed|member": 261,
+    "gather wild food|head": 222,
+    "sow|head": 214,
+    "fish by hand|member": 211,
+    "snares|member": 162,
+    "hunt the wild|member": 132,
+    "hot smoke meat|member": 128,
+    "snares|head": 98,
+    "plough|head": 84,
+    "hoe|head": 80,
+    "fish by hand|head": 68,
+    "milk|member": 65,
+    "weed|head": 47,
+    "hot smoke meat|head": 42,
+    "smoke meat|head": 37,
+    "hunt the wild|head": 33,
+    "manure|head": 26,
+    "hot smoke fish|member": 24,
+    "plough|member": 22,
+    "wicker traps|head": 20,
+    "make snares|head": 18,
+    "make snares|member": 17,
+    "water mill|head": 13,
+    "dry meat|head": 13,
+    "hot smoke fish|head": 13,
+    "manure|member": 12,
+    "set snares|member": 12,
+    "salt pan|member": 11,
+    "boil salt|head": 11,
+    "slaughter|head": 11,
+    "slaughter|member": 11,
+    "milk|head": 10,
+    "fishing rod|member": 10,
+    "salt fish|head": 10,
+    "dry fodder|head": 8,
+    "salt meat|head": 8,
+    "fishing rod|head": 7,
+    "mill|member": 6,
+    "dry meat|member": 6,
+    "gather firewood|member": 5,
+    "dry fish|member": 5,
+    "salt meat|member": 5,
+    "dung|head": 4,
+    "dry fodder|member": 4,
+    "dung|member": 4,
+    "boil salt|member": 4,
+    "wicker trap|member": 4,
+    "hand mill|head": 4,
+    "hunting drive|head": 3,
+    "gather|member": 3,
+    "salt fish|member": 3,
+    "wicker traps|member": 2,
+    "water mill|member": 2,
+    "make fishing rod|member": 2
+   },
+   "Reedfolk": {
+    "gather wild food|member": 1229,
+    "reap|member": 300,
+    "snares|member": 277,
+    "fish by hand|member": 270,
+    "hot smoke fish|member": 257,
+    "gather wild food|head": 248,
+    "reap|head": 131,
+    "plough|head": 114,
+    "weed|member": 112,
+    "sow|member": 110,
+    "plough|member": 107,
+    "hoe|member": 85,
+    "hoe|head": 83,
+    "hot smoke meat|member": 74,
+    "hunt the wild|member": 65,
+    "sow|head": 60,
+    "manure|member": 55,
+    "weed|head": 41,
+    "wicker traps|member": 36,
+    "hunt the wild|head": 34,
+    "make snares|member": 31,
+    "milk|member": 30,
+    "fish by hand|head": 30,
+    "salt pan|member": 26,
+    "dry fodder|member": 22,
+    "dry fish|head": 20,
+    "gather|member": 20,
+    "set snares|member": 19,
+    "fishing rod|member": 17,
+    "salt pan|head": 17,
+    "wicker traps|head": 15,
+    "slaughter|head": 15,
+    "hot smoke meat|head": 15,
+    "hot smoke fish|head": 14,
+    "milk|head": 12,
+    "wicker trap|head": 11,
+    "dry fish|member": 10,
+    "dung|member": 8,
+    "gill nets|member": 8,
+    "slaughter|member": 8,
+    "set wicker traps|head": 6,
+    "dry meat|member": 6,
+    "gill nets|head": 5,
+    "dry meat|head": 5,
+    "set gill nets|head": 4,
+    "gather firewood|member": 4,
+    "gather dung|member": 4,
+    "cheese|head": 3,
+    "dry fodder|head": 2,
+    "snare|member": 1,
+    "wicker trap|member": 1,
+    "net|member": 1
+   }
+  }
+ },
+ "wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56": {
+  "heads": {
+   "Ashfolk": "Sonnet 5.5",
+   "Reedfolk": "Sonnet 5.6"
+  },
+  "holdings": {
+   "8": {
+    "Ashfolk": {
+     "item": {
+      "grain": 285.3849117,
+      "dried meat": 83.4762072,
+      "cheese": 62.52183679000001,
+      "beans": 54.468965399999995,
+      "smoked fish": 43.306194000000005,
+      "meat": 6.2876388,
+      "egg": 5.885775000000001,
+      "green grain": 4.4604,
+      "dried fish": 1.5346244
+     },
+     "household": {
+      "Reeve": 102.1394041,
+      "Fielding": 94.52487232000001,
+      "Hunter": 78.242063,
+      "Hayward": 76.75095057000001,
+      "Salter": 60.0358364,
+      "Miller": 45.996726,
+      "Mason": 45.458883799999995,
+      "Forester": 44.1778171
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 144.9970417,
+      "smoked fish": 81.49197712000002,
+      "cheese": 67.46133611,
+      "beans": 58.5278982,
+      "dried meat": 51.0559992,
+      "green grain": 20.27374296,
+      "egg": 15.674240400000002,
+      "dried fish": 3.83823356,
+      "watercress": 0.25517042900000003,
+      "roots": 0.022727933999999998
+     },
+     "household": {
+      "Croft": 77.88228214299998,
+      "Cowherd": 72.26165531000001,
+      "Carpenter": 53.238319100000005,
+      "Archer": 53.04703500000001,
+      "Angler": 52.93671468,
+      "Fisher": 48.921893080000004,
+      "Tiller": 46.9870538,
+      "Smith": 38.323414500000005
+     }
+    }
+   },
+   "12": {
+    "Ashfolk": {
+     "item": {
+      "grain": 1158.7715419,
+      "dried meat": 67.867392,
+      "beans": 53.749361400000005,
+      "cheese": 33.64250365,
+      "smoked fish": 30.666783200000005,
+      "egg": 2.484,
+      "dried fish": 1.47815848,
+      "green grain": 0.3056388,
+      "fish": 0.04369678
+     },
+     "household": {
+      "Fielding": 566.0761668299999,
+      "Mason": 258.5607898,
+      "Miller": 219.88196348,
+      "Hunter": 97.43224479999999,
+      "Hayward": 75.34928352,
+      "Salter": 61.70019298000001,
+      "Reeve": 40.7285715,
+      "Forester": 29.279863299999995
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 1575.7449553999995,
+      "smoked fish": 43.91575196,
+      "cheese": 43.814224440000004,
+      "beans": 43.47154140000001,
+      "dried meat": 39.2183448,
+      "egg": 13.8564612,
+      "dried fish": 4.33793248,
+      "green grain": 1.63129056,
+      "samphire": 0.41023719999999997
+     },
+     "household": {
+      "Tiller": 412.8356944,
+      "Croft": 388.42667159999996,
+      "Carpenter": 281.06289352,
+      "Cowherd": 260.12219164999993,
+      "Archer": 165.72077209999998,
+      "Fisher": 115.30719997,
+      "Angler": 83.5005422,
+      "Smith": 59.424774
+     }
+    }
+   },
+   "40": {
+    "Ashfolk": {
+     "item": {
+      "grain": 464.45259839999994,
+      "beans": 42.598483200000004,
+      "dried meat": 11.709629999999999,
+      "meat": 1.3186692,
+      "egg": 1.1382822,
+      "green grain": 0.89648424,
+      "hazel nuts": 0.58130728,
+      "watercress": 0.23290841300000004,
+      "roots": 0.039501548,
+      "hot-smoked fish": 0.036133229999999995,
+      "acorns": 0.028247472000000003,
+      "hedge fruit": 0.0035550900000000003,
+      "mushrooms": 0.001178177,
+      "greens": 0.00081928,
+      "berries": 0.00036005200000000003
+     },
+     "household": {
+      "Fielding": 247.59667936900001,
+      "Reeve": 175.3639354,
+      "Mason": 57.78428584,
+      "Hunter": 33.5008637,
+      "Miller": 8.742160441,
+      "Hayward": 0.050233032000000004
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 218.39904309999994,
+      "beans": 39.5764566,
+      "egg": 6.2013336,
+      "green grain": 1.6097512799999998,
+      "dried meat": 0.293244,
+      "watercress": 0.091394822,
+      "greens": 0.086027242,
+      "hazel nuts": 0.0481834,
+      "hot-smoked meat": 0.038034,
+      "roots": 0.00955479,
+      "acorns": 0.0023917300000000003
+     },
+     "household": {
+      "Cowherd": 142.49744833,
+      "Croft": 33.4190865,
+      "Tiller": 26.461166879999997,
+      "Fisher": 24.099155753999998,
+      "Archer": 22.6389744,
+      "Carpenter": 17.2395827
+     }
+    }
+   },
+   "45": {
+    "Ashfolk": {
+     "item": {
+      "grain": 1441.4299648,
+      "flour": 63.03115,
+      "beans": 41.719910999999996,
+      "dried meat": 11.0767632,
+      "egg": 0.864,
+      "hazel nuts": 0.5483194699999999,
+      "watercress": 0.142750233,
+      "meat": 0.1381596,
+      "greens": 0.074284,
+      "roots": 0.056753295999999995,
+      "berries": 0.052170967000000006,
+      "acorns": 0.025429756,
+      "hot-smoked fish": 0.00893964,
+      "hedge fruit": 0.00240768,
+      "mushrooms": 0.000135248
+     },
+     "household": {
+      "Fielding": 632.4608698679999,
+      "Reeve": 623.504744813,
+      "Mason": 180.8945834,
+      "Miller": 78.20001974799999,
+      "Hunter": 30.954080699999995,
+      "Hayward": 13.156840361
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 701.6572430000001,
+      "beans": 23.513816400000003,
+      "egg": 1.1880000000000002,
+      "green grain": 0.75170328,
+      "dried meat": 0.2100888,
+      "watercress": 0.16837219900000003,
+      "hazel nuts": 0.045776290000000004,
+      "berries": 0.013734915,
+      "hot-smoked meat": 0.009410400000000001,
+      "roots": 0.007305351,
+      "acorns": 0.0021681120000000003
+     },
+     "household": {
+      "Croft": 238.6142779,
+      "Cowherd": 235.04780208599996,
+      "Tiller": 199.12009608,
+      "Carpenter": 46.22835860000001,
+      "Archer": 7.0324425999999995,
+      "Smith": 1.5056047999999997,
+      "Fisher": 0.019036681
+     }
+    }
+   },
+   "64": {
+    "Ashfolk": {
+     "item": {
+      "grain": 1013.3008788,
+      "beans": 53.97344460000001,
+      "dried meat": 8.848135199999998,
+      "salt fish": 6.01246772,
+      "meat": 2.912097,
+      "hot-smoked fish": 2.25394434,
+      "flour": 0.986515,
+      "hazel nuts": 0.46504706,
+      "fish": 0.28649076,
+      "egg": 0.054,
+      "roots": 0.036668775,
+      "acorns": 0.019114358,
+      "hedge fruit": 0.00088176,
+      "greens": 0.000356916,
+      "watercress": 0.000109019,
+      "berries": 0.00010855000000000001,
+      "mushrooms": 8.56e-07
+     },
+     "household": {
+      "Reeve": 440.96375441000004,
+      "Fielding": 405.92595072100005,
+      "Hayward": 128.06803689999998,
+      "Mason": 77.6099729,
+      "Hunter": 20.504403066000002,
+      "Miller": 16.078142717
+     }
+    },
+    "Reedfolk": {
+     "item": {
+      "grain": 90.373731,
+      "hot-smoked meat": 75.7756413,
+      "beans": 18.7390608,
+      "meat": 4.5405678,
+      "egg": 0.138,
+      "hot-smoked fish": 0.03598074,
+      "roots": 0.0006556590000000001
+     },
+     "household": {
+      "Croft": 80.40435410000002,
+      "Cowherd": 73.98294715899999,
+      "Archer": 25.809564839999997,
+      "Smith": 9.406771200000001
+     }
+    }
+   }
+  },
+  "acts": {
+   "Ashfolk": {
+    "gather wild food|member": 1058,
+    "reap|member": 346,
+    "snares|member": 295,
+    "gather wild food|head": 273,
+    "reap|head": 210,
+    "fish by hand|member": 204,
+    "plough|head": 162,
+    "hunt the wild|member": 159,
+    "weed|member": 142,
+    "sow|member": 110,
+    "sow|head": 99,
+    "hunt the wild|head": 93,
+    "hoe|member": 86,
+    "hoe|head": 70,
+    "hot smoke fish|member": 65,
+    "plough|member": 64,
+    "dry meat|head": 61,
+    "dry meat|member": 46,
+    "weed|head": 34,
+    "fish by hand|head": 32,
+    "make snares|member": 29,
+    "dry fodder|member": 29,
+    "set snares|member": 26,
+    "boil salt|head": 23,
+    "milk|head": 20,
+    "hot smoke meat|member": 14,
+    "dry fodder|head": 14,
+    "salt fish|head": 13,
+    "milk|member": 12,
+    "manure|member": 11,
+    "salt fish|member": 9,
+    "salt pan|member": 8,
+    "dry fish|member": 6,
+    "gather firewood|member": 4,
+    "water mill|member": 4,
+    "hot smoke fish|head": 4,
+    "wicker traps|member": 3,
+    "fishing rod|head": 3,
+    "fishing rod|member": 3,
+    "set wicker traps|head": 2,
+    "snares|head": 2,
+    "gather hay|member": 2,
+    "dung|member": 2,
+    "mill|head": 2,
+    "fishing at the edge|member": 2,
+    "cheese|head": 1,
+    "gather|member": 1
+   },
+   "Reedfolk": {
+    "gather wild food|member": 1780,
+    "reap|member": 883,
+    "hoe|member": 412,
+    "reap|head": 401,
+    "sow|member": 260,
+    "fish by hand|member": 241,
+    "gather wild food|head": 218,
+    "weed|member": 214,
+    "sow|head": 187,
+    "snares|member": 183,
+    "snares|head": 131,
+    "hunt the wild|member": 130,
+    "hot smoke fish|member": 106,
+    "hoe|head": 75,
+    "plough|head": 66,
+    "hot smoke meat|member": 57,
+    "milk|member": 51,
+    "fish by hand|head": 50,
+    "hot smoke meat|head": 47,
+    "weed|head": 45,
+    "make snares|head": 33,
+    "hot smoke fish|head": 33,
+    "dry fish|member": 28,
+    "manure|head": 27,
+    "wicker traps|head": 25,
+    "make snares|member": 23,
+    "wicker traps|member": 22,
+    "hunt the wild|head": 21,
+    "gill nets|head": 19,
+    "dry fish|head": 18,
+    "set snares|member": 17,
+    "salt fish|member": 15,
+    "manure|member": 15,
+    "dry meat|member": 12,
+    "gather firewood|member": 12,
+    "hunting drive|head": 12,
+    "dry meat|head": 11,
+    "fishing rod|member": 9,
+    "salt fish|head": 9,
+    "dry fodder|member": 7,
+    "fishing rod|head": 7,
+    "milk|head": 6,
+    "dung|member": 6,
+    "salt pan|member": 6,
+    "wicker trap|head": 4,
+    "slaughter|head": 4,
+    "snare|head": 4,
+    "plough|member": 2,
+    "set wicker traps|head": 2,
+    "gather|member": 2,
+    "wicker trap|member": 2,
+    "set gill nets|head": 1,
+    "set snares|head": 1,
+    "slaughter|member": 1,
+    "snare|member": 1,
+    "gather twist cord|member": 1
+   }
+  }
+ }
+}
