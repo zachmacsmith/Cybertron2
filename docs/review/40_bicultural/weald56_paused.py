@@ -3,7 +3,7 @@ how Wealdmarch [was] going before paused"): the newer heads against the older, e
 is coloured by the head model that played it (everyone else Haiku 5.5); runs 10 and 11 solid, their swaps 12 and 13 dashed; the
 all-Haiku run 6 (grey, dotted) for reference over the same days. Rows: Ashfolk, Reedfolk; columns: people alive at dawn (Zach, 22 Dec: "Chart population for each people
 over time too"), food held at dawn, conceptions
-(running total), missed meals (running total). Numbers from haiku_controls.export (wealdmarch_runs/<run>.csv) and haiku_controls.meals.
+(running total), deaths (running total; Zach, 23 Dec: "what about deaths cumulative?"), missed meals per 10 person-days (running, from the first 100 person-days). Numbers from haiku_controls.export (wealdmarch_runs/<run>.csv) and haiku_controls.meals.
 
     python3 docs/review/40_bicultural/weald56_paused.py      (writes weald56_progress.png; weald56_paused.png is the drawing at the pause)
 """
@@ -36,7 +36,7 @@ INK, MUTED, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 def read(run):
     d = {p: {} for p in ("Ashfolk", "Reedfolk")}
     for r in csv.DictReader(open(os.path.join(H.CSV_DIR, run + ".csv"))):
-        d[r["group"]][int(r["day"])] = {k: float(r[k]) for k in ("alive", "food", "conceived", "births", "deaths")}
+        d[r["group"]][int(r["day"])] = {k: float(r[k]) for k in ("alive", "food", "conceived", "births", "deaths", "hunger")}
     return d
 
 
@@ -46,28 +46,32 @@ def main():
     data = {run: read(run) for run in list(RUNS) + [REF]}
     meals = {run: H.meals(run) for run in RUNS}
     last = max(max(d["Ashfolk"]) for r, d in data.items() if r != REF)
-    fig, axes = plt.subplots(2, 4, figsize=(19.5, 8))
+    fig, axes = plt.subplots(2, 5, figsize=(24, 8))
     for row, p in enumerate(("Ashfolk", "Reedfolk")):
         for col, (key, title) in enumerate((("alive", "people alive at dawn"), ("food", "food held at dawn"), ("conceived", "conceptions, running total"),
-                                            ("missed", "missed meals, running total"))):
+                                            ("deaths", "deaths, running total"), ("missed", "missed meals per 10 person-days, running"))):
             ax = axes[row][col]
             if key != "missed":
                 ref = data[REF][p]
                 xs = [x for x in sorted(ref) if x <= last]
                 ax.plot(xs, [ref[x][key] for x in xs], color=COL["all Haiku"], lw=1.4, ls=":")
             for run, (short, ls, heads) in RUNS.items():
-                if key == "missed":
-                    m = meals[run][p]
-                    xs, tot, ys = m["day"], 0, []
-                    for v in m["missed"]:
+                if key == "missed":  # per 10 person-days, running (Zach, 23 Dec: "Is the far right chart showing missed meals per 10 person days?")
+                    m, alive = meals[run][p], data[run][p]
+                    xs, tot, pd_, ys, keep = [], 0, 0, [], []
+                    for d, v in zip(m["day"], m["missed"]):
                         tot += v
-                        ys.append(tot)
+                        pd_ += alive.get(d, {}).get("alive", 0)
+                        if pd_ >= 100:  # the first days' rate is a few people's noise
+                            xs.append(d)
+                            ys.append(10 * tot / pd_)
                 else:
                     xs = sorted(data[run][p])
                     ys = [data[run][p][x][key] for x in xs]
                 ax.plot(xs, ys, color=COL[heads[p]], lw=2.4, ls=ls)
                 ax.plot(xs[-1], ys[-1], "o", color=COL[heads[p]], ms=4)
-                print(f"{p} {short} {heads[p]} heads: {key} {ys[-1]:.1f} at day {xs[-1]}")
+                extra = f" (of hunger {data[run][p][xs[-1]]['hunger']:.0f})" if key == "deaths" else ""
+                print(f"{p} {short} {heads[p]} heads: {key} {ys[-1]:.1f}{extra} at day {xs[-1]}")
             ax.set_title(f"{p}: {title}", loc="left", fontsize=10, color=INK)
             ax.set_xlim(0, last + 0.3)
             ax.set_xticks(range(0, last + 1, max(1, (last + 9) // 10)))
