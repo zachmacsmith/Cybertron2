@@ -2,7 +2,7 @@
 how Wealdmarch [was] going before paused"): the newer heads against the older, each pair swapped (D5-36, W-233). Each people's line
 is coloured by the head model that played it (everyone else Haiku 5.5); runs 10 and 11 solid, their swaps 12 and 13 dashed; the
 all-Haiku run 6 (grey, dotted) for reference over the same days. Rows: Ashfolk, Reedfolk; columns: people alive at dawn (Zach, 22 Dec: "Chart population for each people
-over time too"), food held at dawn, conceptions
+over time too"), person-days lived (running total), food held at dawn, conceptions
 (running total), deaths (running total; Zach, 23 Dec: "what about deaths cumulative?"), missed meals per 10 person-days (running, from the first 100 person-days). Numbers from haiku_controls.export (wealdmarch_runs/<run>.csv) and haiku_controls.meals.
 
     python3 docs/review/40_bicultural/weald56_paused.py      (writes weald56_progress.png; weald56_paused.png is the drawing at the pause)
@@ -37,6 +37,11 @@ def read(run):
     d = {p: {} for p in ("Ashfolk", "Reedfolk")}
     for r in csv.DictReader(open(os.path.join(H.CSV_DIR, run + ".csv"))):
         d[r["group"]][int(r["day"])] = {k: float(r[k]) for k in ("alive", "food", "conceived", "births", "deaths", "hunger")}
+    for p in d:  # person-days lived, running total (Zach, 23 Dec: "What about the cumulative person days over times")
+        tot = 0
+        for day in sorted(d[p]):
+            tot += d[p][day]["alive"]
+            d[p][day]["pdays"] = tot
     return d
 
 
@@ -46,15 +51,17 @@ def main():
     data = {run: read(run) for run in list(RUNS) + [REF]}
     meals = {run: H.meals(run) for run in RUNS}
     last = max(max(d["Ashfolk"]) for r, d in data.items() if r != REF)
-    fig, axes = plt.subplots(2, 5, figsize=(24, 8))
+    fig, axes = plt.subplots(2, 6, figsize=(28, 8))
     for row, p in enumerate(("Ashfolk", "Reedfolk")):
-        for col, (key, title) in enumerate((("alive", "people alive at dawn"), ("food", "food held at dawn"), ("conceived", "conceptions, running total"),
+        for col, (key, title) in enumerate((("alive", "people alive at dawn"), ("pdays", "person-days lived, running total"), ("food", "food held at dawn"), ("conceived", "conceptions, running total"),
                                             ("deaths", "deaths, running total"), ("missed", "missed meals per 10 person-days, running"))):
             ax = axes[row][col]
             if key != "missed":
                 ref = data[REF][p]
                 xs = [x for x in sorted(ref) if x <= last]
                 ax.plot(xs, [ref[x][key] for x in xs], color=COL["all Haiku"], lw=1.4, ls=":")
+                if key == "pdays":
+                    print(f"{p} all Haiku run 6: pdays {ref[xs[-1]]['pdays']:.0f} at day {xs[-1]}")
             for run, (short, ls, heads) in RUNS.items():
                 if key == "missed":  # per 10 person-days, running (Zach, 23 Dec: "Is the far right chart showing missed meals per 10 person days?")
                     m, alive = meals[run][p], data[run][p]
