@@ -105,7 +105,7 @@ def draw(S, kind, out, ylabel, suptitle, ceiling=None, log=False):
             print(f"{out} {key} {m}: {lab} at day {xs[-1]}")
         if kind == "vs":
             ax.axhline(0, color=COL[BASE], lw=1.6)
-        if ceiling:                                         # the demographic ceiling (ceiling.py): no deaths, no food limit, best pairing
+        if ceiling:                                         # the demographic ceiling (ceiling.py): unavoidable deaths only, no food limit, best pairing
             c = ceiling[key][kind]
             xs = list(range(len(c["median"])))
             ax.fill_between(xs, c["lo"], c["hi"], color="#bbbbbb", alpha=0.45, lw=0, zorder=0)
@@ -126,7 +126,7 @@ def draw(S, kind, out, ylabel, suptitle, ceiling=None, log=False):
         handles.append(Line2D([], [], color=COL[BASE], lw=1.6, label=f"{BASE} (the zero line)"))
     handles.append(Line2D([], [], color=COL["Haiku 5.5"], lw=1.8, ls=":", label="bicultural Haiku 5.5: the all-Haiku run 6"))
     if ceiling:
-        handles.append(Line2D([], [], color="#555555", lw=1.6, ls="--", label="ceiling: no deaths, no food limit, best pairing (median, 95% band)"))
+        handles.append(Line2D([], [], color="#555555", lw=1.6, ls="--", label="ceiling: unavoidable deaths only, never hungry, best pairing (median, 95% band)"))
         handles.append(Line2D([], [], color="#555555", lw=1.4, ls=(0, (1, 2)), label="no-children line: founders, no births, old-age deaths only"))
     fig.legend(handles=handles, loc="upper center", ncol=min(len(handles), 4), frameon=False, fontsize=9, bbox_to_anchor=(0.5, 0.955))
     fig.suptitle(suptitle, x=0.01, ha="left", fontsize=12, color=INK)
