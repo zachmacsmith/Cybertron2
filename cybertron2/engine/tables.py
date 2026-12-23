@@ -59,10 +59,10 @@ def source(gain: bool, why: str, item: str) -> str:
     if gain:
         if why in ("reap", "pulled"):
             return "harvest"
-        if why in FISHING or (why == "caught in a set" and "fish" in item) or (why == "caught in a set" and item == "eel"):
+        if why in FISHING:
             return "fishing"
-        if why in HUNTING or why == "caught in a set":
-            return "hunting"
+        if why in HUNTING or why in ("caught in a set", "net"):               # a set or a net takes either
+            return "fishing" if "fish" in item or item == "eel" else "hunting"
         if why == "slaughter" or why.startswith("a dead "):
             return "beasts killed or dead"
         if why in ("milk", "laid"):
