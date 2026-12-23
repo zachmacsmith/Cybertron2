@@ -17,7 +17,7 @@ Three charts:
   Opus 5.5 is the baseline because it showed the fewest distortions of the five tried (baselines.py: it never dies out, is about
   the field's size, and the lines barely move together); each line runs to the last day both it and the baseline have.
 
-    python3 docs/review/39_monoculture/mono_bi_2x2.py
+    python3 docs/review/39_monoculture/mono_bi_2x2.py [--ceiling]   (--ceiling: also the charts against ceiling.json, square-root scale preferred)
 """
 import json
 import os
@@ -184,7 +184,7 @@ def main():
     draw(S, "pdays", "mono_bi_pdays.png", "person-days lived, running total",
          "Person-days lived, running total, monocultural and bicultural runs")
     cpath = os.path.join(HERE, "ceiling.json")
-    if os.path.exists(cpath):
+    if "--ceiling" in sys.argv and os.path.exists(cpath):     # only on request (Zach, 23 Dec: the ceiling shown rarely, as a comparison)
         C = json.load(open(cpath))
         for sc in ("symlog", "sqrt"):
             draw(S, "alive", f"mono_bi_population_ceiling_{sc}.png", "people alive at dawn" + (" (square-root scale)" if sc == "sqrt" else ""),
