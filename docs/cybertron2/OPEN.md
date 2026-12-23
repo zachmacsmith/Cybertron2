@@ -278,6 +278,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~O-245~~ | **(Closed 22 Dec: Not done; the timing run was stopped. The site catalog was last built 3 Dec: none of the runs since (5.6 runs, extensions to day 99, Fairwater, Wealdmarch 4-13, later Narrowdale) are on it..)** **Put the runs published since 3 Dec on the website: build viewer files with c2viz.site.viewer_publish (the 8 extended monoculture runs first, from local copies; then the rest in small batches, deleting each download after its build); timing one build (m1b_opus56) first** | do it | 2026-12-23 | bench |
 | O-246 | **Extend the older-model Scattering runs to day 99 (Zach 22 Dec: 'Could you queue extending the older models as well'): m5_sonnet5 (5 alive at day 49) and m5_sonnet45 (2 alive), seed 2311 only, on code/00c8cb9b; restoring from the dataset now; queue after the Wealdmarch runs 10-13; Haiku 4.5 died out day 36** | do it | 2026-12-23 | bench |
 | O-247 | **Write the website-charts summary (charts Zach keeps asking for, data worth exploring, how published runs are stored and what a per-day summary table at publish would need) as a brief file for the agent building the site** | ask Zach | 2026-12-24 | bench |
+| O-248 | **Add a second panel under the person-days-above-Sonnet-5.5 charts (monoculture and Wealdmarch 10 to 13): person-days over the last 10 days against the same baseline, so a collapse shows at once** | ask Zach | 2026-12-24 | bench |
 
 ## Flagged for later (deferred)
 
