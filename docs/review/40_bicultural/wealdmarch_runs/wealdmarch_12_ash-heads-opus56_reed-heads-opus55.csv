@@ -65,6 +65,12 @@ day,group,alive,food,births,conceived,deaths,hunger
 63,Ashfolk,52,2283.2,33,33,15,8
 64,Ashfolk,50,2224.4,33,33,15,8
 65,Ashfolk,50,1931.2,33,33,15,8
+66,Ashfolk,50,1833.5,33,33,16,8
+67,Ashfolk,49,1739.2,33,33,16,8
+68,Ashfolk,49,1722.4,33,34,18,8
+69,Ashfolk,47,1572.2,33,34,18,8
+70,Ashfolk,47,1545.2,33,34,19,8
+71,Ashfolk,46,1475.8,33,34,19,8
 0,Reedfolk,32,954.4,0,5,0,0
 1,Reedfolk,32,864.7,0,5,0,0
 2,Reedfolk,32,778.0,0,6,0,0
@@ -131,3 +137,9 @@ day,group,alive,food,births,conceived,deaths,hunger
 63,Reedfolk,27,334.2,28,28,32,27
 64,Reedfolk,27,311.5,28,28,33,28
 65,Reedfolk,26,280.8,28,28,33,28
+66,Reedfolk,26,243.7,28,28,33,28
+67,Reedfolk,26,229.0,28,28,33,28
+68,Reedfolk,26,203.8,28,28,33,28
+69,Reedfolk,26,193.4,28,28,38,32
+70,Reedfolk,21,175.3,28,28,39,33
+71,Reedfolk,20,159.9,28,28,39,33
