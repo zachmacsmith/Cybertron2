@@ -74,7 +74,7 @@ def style(ax, title, row, col):
         ax.set_xlabel("day", fontsize=9, color=MUTED)
 
 
-def draw(S, kind, out, ylabel, suptitle):
+def draw(S, kind, out, ylabel, suptitle, ceiling=None, log=False):
     fig, axes = plt.subplots(2, 2, figsize=(14, 9.6))
     panels = (("Fallowmere", "Monocultural: Fallowmere"), ("the Scattering", "Monocultural: the Scattering"),
               ("Ashfolk", "Bicultural (Wealdmarch): the Ashfolk"), ("Reedfolk", "Bicultural (Wealdmarch): the Reedfolk"))
@@ -105,6 +105,16 @@ def draw(S, kind, out, ylabel, suptitle):
             print(f"{out} {key} {m}: {lab} at day {xs[-1]}")
         if kind == "vs":
             ax.axhline(0, color=COL[BASE], lw=1.6)
+        if ceiling:                                         # the demographic ceiling (ceiling.py): no deaths, no food limit, best pairing
+            c = ceiling[key][kind]
+            xs = list(range(len(c["median"])))
+            ax.fill_between(xs, c["lo"], c["hi"], color="#bbbbbb", alpha=0.45, lw=0, zorder=0)
+            ax.plot(xs, c["median"], color="#555555", lw=1.6, ls="--", zorder=1)
+            ax.annotate(f"{c['median'][-1]:.0f}", (xs[-1], c["median"][-1]), xytext=(4, 0), textcoords="offset points",
+                        va="center", fontsize=8, color=MUTED)
+        if log:
+            ax.set_yscale("log")
+            ax.set_ylim(1 if kind == "alive" else 10, None)
         ax.set_xlim(0, max(last, 98) + 8)
         style(ax, title, r, c)
         if c == 0:
@@ -113,10 +123,13 @@ def draw(S, kind, out, ylabel, suptitle):
     if kind == "vs":
         handles.append(Line2D([], [], color=COL[BASE], lw=1.6, label=f"{BASE} (the zero line)"))
     handles.append(Line2D([], [], color=COL["Haiku 5.5"], lw=1.8, ls=":", label="bicultural Haiku 5.5: the all-Haiku run 6"))
-    fig.legend(handles=handles, loc="upper center", ncol=len(handles), frameon=False, fontsize=9, bbox_to_anchor=(0.5, 0.955))
+    if ceiling:
+        handles.append(Line2D([], [], color="#555555", lw=1.6, ls="--", label="ceiling: no deaths, no food limit, best pairing (median, 95% band)"))
+    fig.legend(handles=handles, loc="upper center", ncol=min(len(handles), 4), frameon=False, fontsize=9, bbox_to_anchor=(0.5, 0.955))
     fig.suptitle(suptitle, x=0.01, ha="left", fontsize=12, color=INK)
     fig.text(0.01, 0.01, "Monocultural: every person plays the named model. Bicultural: only each household's head plays it, everyone "
-             "else Haiku 5.5; each Wealdmarch run is drawn to the day it has reached (the Opus runs are behind the Sonnet runs).",
+             "else Haiku 5.5. Ceiling (ceiling.py): the engine's birth rules only, from each world's day-0 people, every adult paired each night, "
+             "no deaths, no food limit; 4,000 simulations. Log scale: a people at 0 is drawn on the bottom edge.",
              fontsize=8.5, color=MUTED)
     fig.tight_layout(rect=(0, 0.025, 1, 0.93))
     path = os.path.join(HERE, out)
@@ -129,6 +142,15 @@ def main():
     draw(S, "alive", "mono_bi_population.png", "people alive at dawn", "People alive over time, monocultural and bicultural runs")
     draw(S, "pdays", "mono_bi_pdays.png", "person-days lived, running total",
          "Person-days lived, running total, monocultural and bicultural runs")
+    cpath = os.path.join(HERE, "ceiling.json")
+    if os.path.exists(cpath):
+        C = json.load(open(cpath))
+        for log in (False, True):
+            tag = "_log" if log else ""
+            draw(S, "alive", f"mono_bi_population_ceiling{tag}.png", "people alive at dawn" + (" (log scale)" if log else ""),
+                 "People alive against the demographic ceiling of each starting population", ceiling=C, log=log)
+            draw(S, "pdays", f"mono_bi_pdays_ceiling{tag}.png", "person-days, running total" + (" (log scale)" if log else ""),
+                 "Person-days lived against the demographic ceiling of each starting population", ceiling=C, log=log)
     draw(S, "vs", "mono_bi_vs_opus55.png", "person-days above Opus 5.5, %",
          "Person-days lived above Opus 5.5 (bicultural: above the same people under Opus 5.5 heads), running")
 
