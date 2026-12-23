@@ -121,7 +121,7 @@ Rebuilt from the files on 5 Nov (status and owner as each file states them; 37.2
 | [objects_in_world.md](objects_in_world.md) | objects placed in the world | 37.4 | superseded by proposals/things_in_places.md (which extends it ... |
 | [referent_tags.md](referent_tags.md) | Short tags for things one can act on that have no unique name | 37.4 | accepted: D4-68 (2 Nov) |
 | [refusal_messages.md](refusal_messages.md) | What a refusal says | 37.4 | retrospective, accepted: D4-95, D4-96 (2 Nov) |
-| [run_data_interface.md](run_data_interface.md) | A fixed data interface for runs: versioned shapes, one read layer, one published layout | 37.4 | partly accepted: D4-100 (part 1, built at Zach's request; retrospective). Part 2: discussion. |
+| [run_data_interface.md](run_data_interface.md) | A fixed data interface for runs: versioned shapes, one read layer, one published layout | 37.4 | partly accepted: D4-100 (part 1), DE-1 (part 3, built). Part 2: discussion. |
 | [run_tools.md](run_tools.md) | Runs that stop before the weekly limit, and play on | 37.4 | retrospective, accepted: D4-79 (1 Nov) |
 | [search_on_take.md](search_on_take.md) | Taking from a place is a search | 37.4 | retrospective, accepted: D4-70 (2 Nov) |
 | [senses.md](senses.md) | the senses across every system | 37.4 | partly accepted, largely built (swept 5 Nov). Decided: one observer term, the eye for the land (D4-50, D2-91) ... |
@@ -516,3 +516,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 8 Dec | shelter a need, met by a roof; its shortfall a modifier for now, later perhaps acting on the body directly | accepted in part: DA-15 | [architecture_overhaul.md](architecture_overhaul.md) |
 | 8 Dec | time within the day on a general scheduler with clear borders, the day's existing steps moved into it | accepted in part: DA-16 | [time_of_day.md](time_of_day.md) |
 | 8 Dec | society separate from physics; D4-34's line on claims and agreements as records outdated (the split itself still open) | accepted in part: DA-17 | [architecture_society.md](architecture_society.md) |
+| 23 Dec | Runs stored and published in three layers: checkpoints in pieces stored once, tables for questions, chart files and a catalogue for the website | accepted: DE-1 | [run_data_interface.md](run_data_interface.md) |
