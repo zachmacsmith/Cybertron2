@@ -1,0 +1,166 @@
+{
+ "H": 69,
+ "seed sigma at H": {
+  "Fallowmere": 0.27152928753202155,
+  "the Scattering": 0.07378943864827685,
+  "Wealdmarch": 0.06346241397856404
+ },
+ "models": {
+  "Opus 5.6": {
+   "log ratio": {
+    "Fallowmere": 0.09726884235514545,
+    "the Scattering": 0.42593826413355346,
+    "Ashfolk": 0.12020214781284001,
+    "Reedfolk": 0.2028626487431023
+   },
+   "combined": {
+    "each panel equal": 0.21156797576116032,
+    "each world equal": 0.22824650158889004,
+    "inverse-variance": 0.2302670172950979,
+    "inverse-variance se": 0.05369013334137529,
+    "Q": 5.233037884288972,
+    "I2": 0.4267192276580244
+   },
+   "anchored": {
+    "Fallowmere": 1.105369151575056,
+    "the Scattering": 1.6251986847247608,
+    "Ashfolk": 1.1629367385336824,
+    "Reedfolk": 1.4412092996433536
+   },
+   "anchored mean": 1.3336784686192131,
+   "end state": {
+    "Fallowmere": 0.27763173659827955,
+    "the Scattering": 0.9694005571881035,
+    "Ashfolk": 0.2911970145592254,
+    "Reedfolk": 0.518344456180018
+   },
+   "end state, each world equal": 0.5506010097186683,
+   "missed meals rate ratio (MH)": 0.3606765287453447,
+   "hunger deaths rate ratio (MH)": 0.3306585648436585
+  },
+  "Sonnet 5.6": {
+   "log ratio": {
+    "Fallowmere": 0.09623844556124903,
+    "the Scattering": 0.0846218895922483,
+    "Ashfolk": 0.19102561898019046,
+    "Reedfolk": 0.26618836090589454
+   },
+   "combined": {
+    "each panel equal": 0.15951857875989559,
+    "each world equal": 0.13648910836551328,
+    "inverse-variance": 0.1879049967285018,
+    "inverse-variance se": 0.05369013334137529,
+    "Q": 1.7985835743878755,
+    "I2": 0.0
+   },
+   "anchored": {
+    "Fallowmere": 1.1042529458782502,
+    "the Scattering": 1.1242093010347833,
+    "Ashfolk": 1.258939560559876,
+    "Reedfolk": 1.5789374289262565
+   },
+   "anchored mean": 1.2665848090997915,
+   "end state": {
+    "Fallowmere": -1.6094379124341003,
+    "the Scattering": -1.2992829841302609,
+    "Ashfolk": 0.33243997309327444,
+    "Reedfolk": 0.23440070583884418
+   },
+   "end state, each world equal": -0.8751001856994339,
+   "missed meals rate ratio (MH)": 1.3220919622943699,
+   "hunger deaths rate ratio (MH)": 1.7326025549359405
+  },
+  "Sonnet 5.5": {
+   "log ratio": {
+    "Fallowmere": -0.49319906577439504,
+    "the Scattering": -0.314285817969757,
+    "Ashfolk": -0.13782240759561826,
+    "Reedfolk": -0.09561674019912296
+   },
+   "combined": {
+    "each panel equal": -0.2602310078847233,
+    "each world equal": -0.30806815254717423,
+    "inverse-variance": -0.17637717506413675,
+    "inverse-variance se": 0.05369013334137529,
+    "Q": 3.421461118747296,
+    "I2": 0.12318161864765133
+   },
+   "anchored": {
+    "Fallowmere": 0.46572853279661386,
+    "the Scattering": 0.5386864797835408,
+    "Ashfolk": 0.8131785995583432,
+    "Reedfolk": 0.7920415845952027
+   },
+   "anchored mean": 0.6524087991834251,
+   "end state": {
+    "Fallowmere": -1.0216512475319814,
+    "the Scattering": -2.3978952727983707,
+    "Ashfolk": -0.11954515064978269,
+    "Reedfolk": -0.12014431184206321
+   },
+   "end state, each world equal": -1.1797970838587584,
+   "missed meals rate ratio (MH)": 1.0546333912814747,
+   "hunger deaths rate ratio (MH)": 1.4781475187532647
+  },
+  "Haiku 5.5": {
+   "log ratio": {
+    "Fallowmere": -0.9231244714527201,
+    "the Scattering": -0.6812846452501253,
+    "Ashfolk": -0.7377228051486497,
+    "Reedfolk": -0.45978778984732216
+   },
+   "combined": {
+    "each panel equal": -0.7004799279247044,
+    "each world equal": -0.7343881380669438,
+    "inverse-variance": -0.6269427601255108,
+    "inverse-variance se": 0.05369013334137529,
+    "Q": 5.858418882928564,
+    "I2": 0.4879164395803104
+   },
+   "anchored": {
+    "Fallowmere": 0.0,
+    "the Scattering": 0.0,
+    "Ashfolk": 0.0,
+    "Reedfolk": 0.0
+   },
+   "anchored mean": 0.0,
+   "end state": {
+    "Fallowmere": -2.120263536200091,
+    "the Scattering": -2.3978952727983707,
+    "Ashfolk": -4.2626798770413155,
+    "Reedfolk": -1.405342556090585
+   },
+   "end state, each world equal": -2.450723341854804,
+   "missed meals rate ratio (MH)": 1.67138532545638,
+   "hunger deaths rate ratio (MH)": 3.312158052906838
+  }
+ },
+ "ranks": {
+  "Opus 5.6": 1.5,
+  "Sonnet 5.6": 1.5,
+  "Opus 5.5": 3.0,
+  "Sonnet 5.5": 4.0,
+  "Haiku 5.5": 5.0
+ },
+ "kendall W": 0.95,
+ "crossover": {
+  "Opus 5.6 against Opus 5.5": {
+   "within-run, new heads on the Ashfolk": 0.23790003723050734,
+   "within-run, new heads on the Reedfolk": 0.08516475932543521,
+   "model effect (mean)": 0.16153239827797128,
+   "Reedfolk advantage (people effect)": -0.07636763895253607
+  },
+  "Sonnet 5.6 against Sonnet 5.5": {
+   "within-run, new heads on the Ashfolk": 0.4043402485969816,
+   "within-run, new heads on the Reedfolk": 0.2863128790838445,
+   "model effect (mean)": 0.34532656384041305,
+   "Reedfolk advantage (people effect)": -0.05901368475656854
+  },
+  "Sonnet 5.6 against Sonnet 5.5, day 96": {
+   "within-run, new heads on the Ashfolk": 0.4419139178161968,
+   "within-run, new heads on the Reedfolk": 0.15855354880001649,
+   "model effect (mean)": 0.30023373330810665,
+   "Reedfolk advantage (people effect)": -0.14168018450809017
+  }
+ }
+}
