@@ -51,6 +51,25 @@ def founders(run, people):
     return [(p["sex"], w["day"] - p["born"]) for p in w["people"].values() if p["alive"] and (keep is None or keep(p))]
 
 
+def p_old(age):
+    """The engine's nightly death risk with no hunger, cold or wounds (life._young base risks, cared for; life._old_age at
+    lifespan 64: adult 0.001, elder 0.01 doubling every 40 days of old age; vermin illness 1)."""
+    if age < 4:
+        return 0.02
+    if age < 12:
+        return 0.005
+    if age < ADULT_FROM:
+        return 0.0
+    if age < ELDER_FROM:
+        return 0.001
+    return 0.01 * 2 ** ((age - ELDER_FROM) / 40)
+
+
+def floor(start):
+    """The no-children line: the founders, no births, only the deaths above; expected alive at each dawn."""
+    return [round(sum(math.prod(1 - p_old(a + t) for t in range(d)) for _, a in start), 2) for d in range(DAYS + 1)]
+
+
 def chance(u, base, k):
     return base * (1 - math.exp(-k * u))
 
@@ -109,6 +128,8 @@ def main():
                       "alive": {"median": q(a, 50), "lo": q(a, 2.5), "hi": q(a, 97.5)},
                       "pdays": {"median": q(pd, 50), "lo": q(pd, 2.5), "hi": q(pd, 97.5)}}
         o = out[panel]
+        fl = floor(start)
+        o["floor"] = {"alive": fl, "pdays": np.cumsum(fl).round(1).tolist()}
         print(f"{panel}: {len(start)} founders, adults {o['adult men']} m / {o['adult women']} f; day 99 alive median "
               f"{o['alive']['median'][-1]:.0f} (95% {o['alive']['lo'][-1]:.0f} to {o['alive']['hi'][-1]:.0f}); person-days "
               f"{o['pdays']['median'][-1]:.0f} ({o['pdays']['lo'][-1]:.0f} to {o['pdays']['hi'][-1]:.0f})")

@@ -110,6 +110,8 @@ def draw(S, kind, out, ylabel, suptitle, ceiling=None, log=False):
             xs = list(range(len(c["median"])))
             ax.fill_between(xs, c["lo"], c["hi"], color="#bbbbbb", alpha=0.45, lw=0, zorder=0)
             ax.plot(xs, c["median"], color="#555555", lw=1.6, ls="--", zorder=1)
+            f = ceiling[key]["floor"][kind]
+            ax.plot(range(len(f)), f, color="#555555", lw=1.4, ls=(0, (1, 2)), zorder=1)
             ax.annotate(f"{c['median'][-1]:.0f}", (xs[-1], c["median"][-1]), xytext=(4, 0), textcoords="offset points",
                         va="center", fontsize=8, color=MUTED)
         if log:
@@ -125,13 +127,14 @@ def draw(S, kind, out, ylabel, suptitle, ceiling=None, log=False):
     handles.append(Line2D([], [], color=COL["Haiku 5.5"], lw=1.8, ls=":", label="bicultural Haiku 5.5: the all-Haiku run 6"))
     if ceiling:
         handles.append(Line2D([], [], color="#555555", lw=1.6, ls="--", label="ceiling: no deaths, no food limit, best pairing (median, 95% band)"))
+        handles.append(Line2D([], [], color="#555555", lw=1.4, ls=(0, (1, 2)), label="no-children line: founders, no births, old-age deaths only"))
     fig.legend(handles=handles, loc="upper center", ncol=min(len(handles), 4), frameon=False, fontsize=9, bbox_to_anchor=(0.5, 0.955))
     fig.suptitle(suptitle, x=0.01, ha="left", fontsize=12, color=INK)
     fig.text(0.01, 0.01, "Monocultural: every person plays the named model. Bicultural: only each household's head plays it, everyone "
-             "else Haiku 5.5. Ceiling (ceiling.py): the engine's birth rules only, from each world's day-0 people, every adult paired each night, "
-             "no deaths, no food limit; 4,000 simulations. Log scale: a people at 0 is drawn on the bottom edge.",
+             "else Haiku 5.5. Ceiling and no-children line: ceiling.py, from each world's day-0 people and the engine's rules.\n"
+             "Log scale: a people at 0 is drawn on the bottom edge.",
              fontsize=8.5, color=MUTED)
-    fig.tight_layout(rect=(0, 0.025, 1, 0.93))
+    fig.tight_layout(rect=(0, 0.04, 1, 0.93))
     path = os.path.join(HERE, out)
     fig.savefig(path, dpi=150)
     print(path)
