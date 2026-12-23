@@ -1,0 +1,149 @@
+{
+ "day": 52,
+ "runs": {
+  "wealdmarch_10_ash-heads-opus55_reed-heads-opus56": {
+   "Ashfolk": {
+    "heads": "Opus 5.5",
+    "woman-tries": 88,
+    "tries with a head": 83,
+    "conceived": 30,
+    "births": 29,
+    "deaths": 20,
+    "of hunger": 12,
+    "deaths of run-born": 9,
+    "run-born of hunger": 3,
+    "alive": 39,
+    "adult women alive": 13,
+    "couples standing": 4,
+    "partner acts": 5,
+    "women who tried": 9,
+    "median age at death of run-born": 6
+   },
+   "Reedfolk": {
+    "heads": "Opus 5.6",
+    "woman-tries": 87,
+    "tries with a head": 59,
+    "conceived": 27,
+    "births": 27,
+    "deaths": 10,
+    "of hunger": 4,
+    "deaths of run-born": 6,
+    "run-born of hunger": 2,
+    "alive": 49,
+    "adult women alive": 13,
+    "couples standing": 11,
+    "partner acts": 32,
+    "women who tried": 14,
+    "median age at death of run-born": 7
+   }
+  },
+  "wealdmarch_12_ash-heads-opus56_reed-heads-opus55": {
+   "Ashfolk": {
+    "heads": "Opus 5.6",
+    "woman-tries": 94,
+    "tries with a head": 57,
+    "conceived": 33,
+    "births": 31,
+    "deaths": 11,
+    "of hunger": 7,
+    "deaths of run-born": 4,
+    "run-born of hunger": 2,
+    "alive": 52,
+    "adult women alive": 15,
+    "couples standing": 11,
+    "partner acts": 49,
+    "women who tried": 17,
+    "median age at death of run-born": 19
+   },
+   "Reedfolk": {
+    "heads": "Opus 5.5",
+    "woman-tries": 95,
+    "tries with a head": 95,
+    "conceived": 28,
+    "births": 28,
+    "deaths": 27,
+    "of hunger": 23,
+    "deaths of run-born": 14,
+    "run-born of hunger": 10,
+    "alive": 32,
+    "adult women alive": 7,
+    "couples standing": 4,
+    "partner acts": 10,
+    "women who tried": 9,
+    "median age at death of run-born": 17
+   }
+  },
+  "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55": {
+   "Ashfolk": {
+    "heads": "Sonnet 5.6",
+    "woman-tries": 225,
+    "tries with a head": 120,
+    "conceived": 58,
+    "births": 55,
+    "deaths": 22,
+    "of hunger": 13,
+    "deaths of run-born": 13,
+    "run-born of hunger": 6,
+    "couples standing": 7,
+    "alive": 53,
+    "adult women alive": 20,
+    "partner acts": 78,
+    "women who tried": 27,
+    "median age at death of run-born": 8
+   },
+   "Reedfolk": {
+    "heads": "Sonnet 5.5",
+    "woman-tries": 57,
+    "tries with a head": 57,
+    "conceived": 20,
+    "births": 20,
+    "deaths": 22,
+    "of hunger": 18,
+    "deaths of run-born": 10,
+    "run-born of hunger": 7,
+    "alive": 26,
+    "adult women alive": 2,
+    "couples standing": 3,
+    "partner acts": 0,
+    "women who tried": 9,
+    "median age at death of run-born": 17
+   }
+  },
+  "wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56": {
+   "Ashfolk": {
+    "heads": "Sonnet 5.5",
+    "woman-tries": 54,
+    "tries with a head": 54,
+    "conceived": 22,
+    "births": 22,
+    "deaths": 19,
+    "of hunger": 15,
+    "deaths of run-born": 8,
+    "run-born of hunger": 6,
+    "alive": 34,
+    "adult women alive": 8,
+    "couples standing": 4,
+    "partner acts": 0,
+    "women who tried": 8,
+    "median age at death of run-born": 20
+   },
+   "Reedfolk": {
+    "heads": "Sonnet 5.6",
+    "woman-tries": 226,
+    "tries with a head": 123,
+    "conceived": 57,
+    "births": 55,
+    "deaths": 37,
+    "of hunger": 32,
+    "deaths of run-born": 23,
+    "run-born of hunger": 18,
+    "alive": 48,
+    "adult women alive": 17,
+    "couples standing": 6,
+    "partner acts": 75,
+    "women who tried": 25,
+    "median age at death of run-born": 20
+   }
+  }
+ }
+}
