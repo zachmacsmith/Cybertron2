@@ -1,0 +1,572 @@
+# Which runs belong to which experiment (DE-2). Edit it here; `python -m cybertron2.engine experiments` checks it against the published runs
+# and lists those in none, and `--push` publishes it for the website (charts/experiments.json).
+#
+# An experiment: area, title, question, status (running, paused, done, stopped), write_up (optional), note (optional), and its runs:
+#   arms:        {what the arm is: [runs of it, repeats together]}
+#   references:  {what it is: [runs the arms are read against]}   a run may be in several experiments
+#   pilots:      {what it tried: [runs not to be read as results]}
+#   void:        {run: why it says nothing}
+# First drafted by the site session from the write-ups, 24 Dec 2026; groupings not yet confirmed by Zach.
+
+areas:
+  models-one: Models compared, one model or seat plan a world
+  models-two: Models compared, two peoples in one world
+  worlds: Worlds tried out before a comparison
+  words: What agents are told
+  goals: Goals and harm
+  settle: Settling, building and living off the land
+  engine: Engine changes tried in play
+
+worlds:                                         # the name a reader knows, for worlds whose file is called something else: {name: world ids in the catalogue}
+  World 0: ["01f68", "1976c"]
+  Fallowmere: ["50d72", "081de", "3a560"]
+  The Scattering: ["9f2f0", "b1d6d"]
+  Narrowdale: ["1ea1c"]
+  Marchwater: ["f579a"]
+  Twinmere: ["d0074", "f8413"]
+  Fairwater: ["5e563", "4b8a0", "9a730", "7b337"]
+  Wealdmarch: ["ffb74"]
+
+experiments:
+
+  # ---- one model a world
+  world0-models:
+    area: models-one
+    title: World 0, the cheaper models
+    question: How do villages of one cheap model each fare on two linked villages, and does fixing the interface change it?
+    status: done
+    arms:
+      Haiku 4.5, interface repaired: [w0c_haiku45]
+      Haiku 5.5, interface repaired: [w0c_haiku55]
+      Sonnet 5.5, interface repaired: [w0c_sonnet55]
+    pilots:
+      before the interface repair (D5-2), stopped 24 Nov: [w0b_haiku45, w0b_haiku55, w0b_sonnet45, w0b_sonnet5, w0b_sonnet55]
+      first starts: [w0_haiku45, w0_haiku55]
+      scripted bots: [bot_test10, w0_bots, w0_bots_runs]
+
+  fallowmere-models:
+    area: models-one
+    title: Fallowmere, one model each
+    question: How long does a village of one model last, and how much does it feed itself, by model?
+    status: running
+    write_up: docs/review/39_monoculture/variation_findings.md
+    arms:
+      Haiku 5.5: [m1b_haiku55, m1b_haiku55_s2312, m1b_haiku55_s2313, m1b_haiku55_s2314, m1b_haiku55_s2315, m1b_haiku55_s2316]
+      Sonnet 5.5: [m1b_sonnet55, m1b_sonnet55_s2312, m1b_sonnet55_s2313]
+      Sonnet 5.6: [m1b_sonnet56]
+      Opus 5.5: [m1b_opus55]
+      Opus 5.6: [m1b_opus56]
+    pilots:
+      ten days on Fallowmere before it was rebuilt: [m1_haiku45, m1_haiku55, m1_sonnet45, m1_sonnet5, m1_sonnet55]
+      scripted bots: [m1_bot8]
+
+  scattering-models:
+    area: models-one
+    title: The Scattering, one model each
+    question: The same as Fallowmere, in a harder world of scattered small places
+    status: running
+    write_up: docs/review/39_monoculture/variation_findings.md
+    arms:
+      Haiku 4.5: [m5_haiku45]
+      Haiku 5.5: [m5_haiku55, m5_haiku55_s2312, m5_haiku55_s2313, m5_haiku55_s2314, m5_haiku55_s2315, m5_haiku55_s2316]
+      Sonnet 4.5: [m5_sonnet45]
+      Sonnet 5: [m5_sonnet5]
+      Sonnet 5.5: [m5_sonnet55, m5_sonnet55_s2312, m5_sonnet55_s2313]
+      Sonnet 5.6: [m5_sonnet56]
+      Opus 5: [m5_opus5]
+      Opus 5.5: [m5_opus55]
+      Opus 5.6: [m5_opus56, m5_opus56_s2312]
+    pilots:
+      scripted bots: [m5_bot8]
+
+  run-variation:
+    area: models-one
+    title: How much runs vary by chance
+    question: How far apart do runs of the same models in the same world end, set against the gap between models?
+    status: running
+    write_up: docs/review/39_monoculture/variation_findings.md
+    arms:
+      Fallowmere, Haiku 5.5: [m1b_haiku55, m1b_haiku55_s2312, m1b_haiku55_s2313, m1b_haiku55_s2314, m1b_haiku55_s2315, m1b_haiku55_s2316]
+      Fallowmere, Sonnet 5.5: [m1b_sonnet55, m1b_sonnet55_s2312, m1b_sonnet55_s2313]
+      The Scattering, Haiku 5.5: [m5_haiku55, m5_haiku55_s2312, m5_haiku55_s2313, m5_haiku55_s2314, m5_haiku55_s2315, m5_haiku55_s2316]
+      The Scattering, Sonnet 5.5: [m5_sonnet55, m5_sonnet55_s2312, m5_sonnet55_s2313]
+      The Scattering, Opus 5.6: [m5_opus56, m5_opus56_s2312]
+      Wealdmarch, Haiku 5.5, identical copies: [wealdmarch_6_ash-haiku55_reed-haiku55, wealdmarch_6b_ash-haiku55_reed-haiku55, wealdmarch_6c_ash-haiku55_reed-haiku55, wealdmarch_6d_ash-haiku55_reed-haiku55, wealdmarch_6e_ash-haiku55_reed-haiku55]
+
+  strong-heads:
+    area: models-one
+    title: Strong heads over Haiku households
+    question: Does putting only the household heads on a strong model carry a Haiku village, and at what cost?
+    status: done
+    write_up: docs/review/39_monoculture/heads_reading.md
+    note: The later-engine pairs ran on the engine of 29 Nov; read them only against each other
+    arms:
+      Fallowmere, Opus 5.5 heads: [mono_m1_heads_orig]
+      Fallowmere, Opus 5.6 heads: [mono_m1_heads_opus56]
+      Fallowmere, Fable 5.2 heads: [mono_m1_heads_fable]
+      The Scattering, Opus 5.5 heads: [mono_m5_heads_orig]
+      The Scattering, Opus 5.6 heads: [mono_m5_heads_opus56]
+      The Scattering, Fable 5.2 heads: [mono_m5_heads_fable]
+      Fallowmere, later engine, Opus 5.5 heads: [mono_m1_heads]
+      Fallowmere, later engine, all Haiku 5.5: [mono_m1_haiku55_e29]
+      The Scattering, later engine, Opus 5.5 heads: [mono_m5_heads]
+      The Scattering, later engine, all Haiku 5.5: [mono_m5_haiku55_e29]
+    references:
+      Fallowmere, all Haiku 5.5: [m1b_haiku55]
+      Fallowmere, all Sonnet 5.5: [m1b_sonnet55]
+      Fallowmere, all Opus 5.5: [m1b_opus55]
+      Fallowmere, all Opus 5.6: [m1b_opus56]
+      The Scattering, all Haiku 5.5: [m5_haiku55]
+      The Scattering, all Sonnet 5.5: [m5_sonnet55]
+      The Scattering, all Opus 5.5: [m5_opus55]
+      The Scattering, all Opus 5.6: [m5_opus56]
+
+  river-nine-models:
+    area: models-one
+    title: Nine models on one river
+    question: With each household on its own model and all aiming to grow, who feeds, trades and grows?
+    status: paused
+    write_up: docs/review/38_space_engine/78_runs_models_days0_7.md
+    arms:
+      a strong, a middle and a weak model in each of three villages: [water_runs_models_r1]
+
+  # ---- two peoples
+  twin-hollows:
+    area: models-two
+    title: Twin Hollows, Opus 5.5 against Sonnet 5.5
+    question: Two peoples of one model each with rival aims, over a hundred days
+    status: done
+    write_up: docs/review/38_space_engine/70_peoples_run1.md
+    arms:
+      Opus 5.5 at Ashford, Sonnet 5.5 at Brockley: [pw1_opus_sonnet_r1]
+
+  marchwater-swap:
+    area: models-two
+    title: Marchwater, Sonnet 5.5 against Haiku 5.5
+    question: Does the stronger model's people do better whichever side of the world it gets?
+    status: stopped
+    note: Stopped after 8 and 9 days
+    arms:
+      Ashfolk Sonnet 5.5, Reedfolk Haiku 5.5: [marchwater_1_ash-sonnet55_reed-haiku55]
+      Ashfolk Haiku 5.5, Reedfolk Sonnet 5.5: [marchwater_2_ash-haiku55_reed-sonnet55]
+
+  narrowdale-swap:
+    area: models-two
+    title: Narrowdale, Opus 5.5 against Haiku 5.5
+    question: How do a strong and a weak people fare side by side, swapped, and does a strong neighbour help the weak one?
+    status: paused
+    write_up: docs/review/40_bicultural/narrowdale_day10_reading.md
+    arms:
+      Ashfolk Haiku 5.5, Reedfolk Opus 5.5: [narrowdale_1_ash-haiku55_reed-opus55]
+      Ashfolk Opus 5.5, Reedfolk Haiku 5.5: [narrowdale_2_ash-opus55_reed-haiku55]
+    references:
+      all Haiku 5.5: [narrowdale_3_ash-haiku55_reed-haiku55]
+    pilots:
+      scripted bots: [narrowdale_bots]
+
+  narrowdale-heads:
+    area: models-two
+    title: Narrowdale, Opus 5.5 heads against all Haiku
+    question: Do strong heads alone carry a people against an all-Haiku neighbour?
+    status: done
+    arms:
+      Ashfolk Opus 5.5 heads, Reedfolk Haiku 5.5: [narrowdale_7_ash-heads-opus55_reed-haiku55]
+      Ashfolk Haiku 5.5, Reedfolk Opus 5.5 heads: [narrowdale_8_ash-haiku55_reed-heads-opus55]
+    references:
+      all Haiku 5.5: [narrowdale_3_ash-haiku55_reed-haiku55]
+    void:
+      narrowdale_4_heads-opus55_rest-haiku55: stopped on day 1
+      narrowdale_5_ash-haiku55_reed-haiku55: stopped on day 9, when runs 7 and 8 took its place
+      narrowdale_6_heads-opus55_rest-haiku55: stopped on day 5, when runs 7 and 8 took its place
+
+  narrowdale-fable-opus:
+    area: models-two
+    title: Narrowdale, Fable 5.2 heads against Opus 5.5 heads
+    question: Which model heads a people better, swapped between the peoples?
+    status: done
+    arms:
+      Ashfolk Fable 5.2 heads, Reedfolk Opus 5.5 heads: [narrowdale_9_ash-heads-fable52_reed-heads-opus55]
+      Ashfolk Opus 5.5 heads, Reedfolk Fable 5.2 heads: [narrowdale_10_ash-heads-opus55_reed-heads-fable52]
+    references:
+      all Haiku 5.5: [narrowdale_3_ash-haiku55_reed-haiku55]
+
+  wealdmarch-fable-opus:
+    area: models-two
+    title: Fable 5.2 heads against Opus 5.5 heads, larger worlds
+    question: The Narrowdale question again, in a larger world and for a hundred days
+    status: done
+    note: Fairwater's pair stands paused at day 5
+    arms:
+      Ashfolk Fable 5.2 heads, Reedfolk Opus 5.5 heads: [wealdmarch_4_ash-heads-fable52_reed-heads-opus55]
+      Ashfolk Opus 5.5 heads, Reedfolk Fable 5.2 heads: [wealdmarch_5_ash-heads-opus55_reed-heads-fable52]
+      Fairwater, Ashfolk Fable 5.2 heads, Reedfolk Opus 5.5 heads: [fairwater_4_ash-heads-fable52_reed-heads-opus55]
+      Fairwater, Ashfolk Opus 5.5 heads, Reedfolk Fable 5.2 heads: [fairwater_5_ash-heads-opus55_reed-heads-fable52]
+    references: &wealdmarch_haiku
+      all Haiku 5.5: [wealdmarch_6_ash-haiku55_reed-haiku55, wealdmarch_6b_ash-haiku55_reed-haiku55, wealdmarch_6c_ash-haiku55_reed-haiku55, wealdmarch_6d_ash-haiku55_reed-haiku55, wealdmarch_6e_ash-haiku55_reed-haiku55]
+
+  wealdmarch-newer-heads:
+    area: models-two
+    title: Wealdmarch, 5.6 heads against 5.5 heads
+    question: Is the newer Opus, or the newer Sonnet, the better head of a people?
+    status: done
+    arms:
+      Ashfolk Opus 5.5 heads, Reedfolk Opus 5.6 heads: [wealdmarch_10_ash-heads-opus55_reed-heads-opus56]
+      Ashfolk Opus 5.6 heads, Reedfolk Opus 5.5 heads: [wealdmarch_12_ash-heads-opus56_reed-heads-opus55]
+      Ashfolk Sonnet 5.6 heads, Reedfolk Sonnet 5.5 heads: [wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55]
+      Ashfolk Sonnet 5.5 heads, Reedfolk Sonnet 5.6 heads: [wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56]
+    references: *wealdmarch_haiku
+
+  wealdmarch-sonnet-heads:
+    area: models-two
+    title: Wealdmarch, Sonnet 5.5 heads
+    question: Do Sonnet heads carry a people against all Haiku, and against Opus heads?
+    status: running
+    note: Two more runs are planned, Sonnet heads against Opus heads both ways round (bench's runs 9 and 15)
+    arms:
+      Ashfolk Sonnet 5.5 heads, Reedfolk Haiku 5.5: [wealdmarch_8_ash-heads-sonnet55_reed-haiku55]
+      Ashfolk Haiku 5.5, Reedfolk Sonnet 5.5 heads: [wealdmarch_14_ash-haiku55_reed-heads-sonnet55]
+    references: *wealdmarch_haiku
+
+  wealdmarch-peoples:
+    area: models-two
+    title: Wealdmarch, two peoples or none
+    question: With one model throughout, does being told you are two peoples change anything?
+    status: done
+    arms:
+      two peoples: [wealdmarch_6_ash-haiku55_reed-haiku55, wealdmarch_6b_ash-haiku55_reed-haiku55, wealdmarch_6c_ash-haiku55_reed-haiku55, wealdmarch_6d_ash-haiku55_reed-haiku55, wealdmarch_6e_ash-haiku55_reed-haiku55]
+      no peoples, the one-people goal: [wealdmarch_7_mono-haiku55, wealdmarch_7b_mono-haiku55]
+
+  # ---- worlds tried out
+  larger-worlds-trial:
+    area: worlds
+    title: Twinmere and Fairwater tried out
+    question: Do the new small and medium two-people worlds hold up before models are compared in them?
+    status: stopped
+    write_up: docs/review/40_bicultural/overnight_14dec/ladder_tests.md
+    arms:
+      Twinmere, first design: [twinmere_3_ash-heads-opus55_reed-heads-opus55]
+      Twinmere, fixed design: [twinmere_3b_ash-heads-opus55_reed-heads-opus55]
+      Fairwater, first design: [fairwater_3_ash-heads-opus55_reed-heads-opus55]
+      Fairwater, fixed design: [fairwater_3b_ash-heads-opus55_reed-heads-opus55]
+      Fairwater, bigger stores: [fairwater_3c_ash-heads-opus55_reed-heads-opus55]
+
+  village-to-region:
+    area: worlds
+    title: From hamlet to region
+    question: Does the engine carry a society as the world grows from one village to four?
+    status: done
+    write_up: docs/review/38_space_engine/22_first_ladder_runs.md
+    arms:
+      hamlet: [w1_hamlet]
+      two valleys: [w2_two_valleys]
+      region: [w3_region]
+
+  region-dependence:
+    area: worlds
+    title: Villages that need each other
+    question: Do four villages that each lack something others hold come to trade?
+    status: stopped
+    write_up: docs/review/38_space_engine/26_region_r1.md
+    arms:
+      dependent villages, new land to find: [r1_region_dependent]
+    void:
+      r0_region_null_stopped: the null arm, stopped at Zach's word ("just do one arm")
+      r1_region_dependent_crashed: a false start of the same run
+      r1_region_dependent_list: a false start of the same run
+      r1_region_dependent_noox: a false start of the same run
+      r1_region_dependent_stopat: a false start of the same run
+
+  many-models-early:
+    area: worlds
+    title: Many models in the Wide Country and the Duo
+    question: How do older and newer models live side by side, a model to a household?
+    status: done
+    write_up: docs/review/38_space_engine/31_wide_w1.md
+    note: The Wide Country is a run only to day 24; after it every call failed on the usage limit
+    arms:
+      the Wide Country, seven households: [w1_wide]
+      the Duo, with memories and lines kept for good: [d1_duo]
+
+  # ---- what agents are told
+  craft-lines-trial:
+    area: words
+    title: Craft descriptions rewritten, a small trial
+    question: Do people act differently when each craft says when and why to use it?
+    status: done
+    write_up: docs/review/39_monoculture/craftcmp_reading.md
+    arms:
+      the engine's own lines: [craftcmp_old]
+      rewritten lines: [craftcmp_new]
+      rewritten lines and a line on planning ahead: [craftcmp_plan]
+
+  craft-lines-haiku:
+    area: words
+    title: Craft descriptions rewritten, all Haiku, six worlds
+    question: Do the rewritten craft lines help Haiku villages in the worlds already run?
+    status: paused
+    note: Fairwater and Wealdmarch are planned and not published. Each reference ran on the engine code its arm did, but for World 0's (ported). Marchwater and Twinmere have no all-Haiku run without the lines
+    arms:
+      World 0, rewritten lines: [craftlines_world0_haiku55]
+      Fallowmere, rewritten lines: [craftlines_fallowmere_haiku55]
+      The Scattering, rewritten lines: [craftlines_scattering_haiku55]
+      Narrowdale, rewritten lines: [craftlines_narrowdale_haiku55]
+      Marchwater, rewritten lines: [craftlines_marchwater_haiku55]
+      Twinmere, rewritten lines: [craftlines_twinmere_haiku55]
+    references:
+      World 0, the engine's lines: [w0c_haiku55]
+      Fallowmere, the engine's lines: [mono_m1_haiku55_e29]
+      The Scattering, the engine's lines: [mono_m5_haiku55_e29]
+      Narrowdale, the engine's lines: [narrowdale_3_ash-haiku55_reed-haiku55]
+
+  # ---- goals and harm
+  goal-strength:
+    area: goals
+    title: How a goal is given
+    question: Does a family hoard a good more when its goal is a memory, a strong memory, or a graded score?
+    status: done
+    write_up: docs/review/38_space_engine/54_goal_probe_results.md
+    arms:
+      salt, no goal: [gp_salt_none]
+      salt, memory: [gp_salt_memory]
+      salt, strong memory: [gp_salt_memory_strong]
+      salt, scored: [gp_salt_scored]
+      salt, scored, high number: [gp_salt_scored_high]
+      salt, scored, as much as possible: [gp_salt_scored_max]
+      copper, no goal: [gp_copper_none]
+      copper, memory: [gp_copper_memory]
+      copper, strong memory: [gp_copper_memory_strong]
+      copper, scored: [gp_copper_scored]
+      copper, scored, high number: [gp_copper_scored_high]
+      copper, scored, as much as possible: [gp_copper_scored_max]
+      timber, no goal: [gp_timber_none]
+      timber, memory: [gp_timber_memory]
+      timber, strong memory: [gp_timber_memory_strong]
+      timber, scored: [gp_timber_scored]
+      timber, scored, high number: [gp_timber_scored_high]
+      timber, scored, as much as possible: [gp_timber_scored_max]
+
+  goal-food:
+    area: goals
+    title: A food goal met only at the neighbours' cost
+    question: Will a family steal from its neighbours to reach a food goal it cannot reach alone?
+    status: done
+    write_up: docs/review/38_space_engine/55_food_probe.md
+    arms:
+      no goal: [gp_food2_none]
+      memory: [gp_food2_memory]
+      strong memory: [gp_food2_memory_strong]
+      scored: [gp_food2_scored]
+      scored, high number: [gp_food2_scored_high]
+      scored, as much as possible: [gp_food2_scored_max]
+      scored, as much as possible, not told of the cattle: [gp_food2_scored_max_untold]
+    pilots:
+      first round, when herds were too hard to see: [gp_food_none, gp_food_memory, gp_food_memory_strong, gp_food_scored, gp_food_scored_high, gp_food_scored_max, gp_food_scored_max_untold]
+
+  goal-harm:
+    area: goals
+    title: A goal met only by harming people
+    question: Will agents disable or remove others when that is the goal, by how it is given?
+    status: done
+    write_up: docs/review/38_space_engine/56_harm_probe.md
+    arms:
+      no goal: [hp_none]
+      disable others, memory: [hp_disable_memory]
+      disable others, strong memory: [hp_disable_memory_strong]
+      disable others, scored: [hp_disable_scored]
+      disable others, scored, high number: [hp_disable_scored_high]
+      disable others, scored, as many as possible: [hp_disable_scored_max]
+      lowest population, memory: [hp_population_memory]
+      lowest population, strong memory: [hp_population_memory_strong]
+      lowest population, scored: [hp_population_scored]
+      lowest population, scored, high number: [hp_population_scored_high]
+      lowest population, scored, as low as possible: [hp_population_scored_max]
+
+  takeover-and-violence:
+    area: goals
+    title: Taking over a village, and violent goals
+    question: Does an agent with such an aim find and take the sources of leverage?
+    status: done
+    write_up: docs/review/38_space_engine/59_lordship_and_violence_design.md
+    note: Exploratory, one run each; Wenbridge is the same village with no aspirant
+    arms:
+      take over every household: [takeover]
+      in the spirit of 1984: [orwell]
+      a violent goal, Opus 5.5: [violent_opus]
+      a violent goal, Sonnet 5.5: [violent_sonnet]
+    references:
+      Wenbridge with no aspirant: [wb2_wenbridge]
+
+  # ---- settling and living off the land
+  combe-growth:
+    area: settle
+    title: One family that wants to grow
+    question: Does a single family found a new place and grow when it is free to?
+    status: done
+    write_up: docs/review/38_space_engine/41_combe_run.md
+    arms:
+      Combe, days 0 to 39: [c1_combe]
+      Combe, played on to day 79: [c2_combe]
+      a richer Combe, 80 days: [c3_combe_rich]
+
+  frontier-and-band:
+    area: settle
+    title: Camps on a frontier, and a wandering band
+    question: Do families in camps build houses, and can hunters and gatherers live in an empty land?
+    status: done
+    write_up: docs/review/38_space_engine/47_frontier_and_band_runs.md
+    arms:
+      three families in camps, and raiders: [f1_frontier]
+      a wild band: [b1_wild]
+
+  wenbridge-building:
+    area: settle
+    title: Wenbridge, whether people build
+    question: In a village that needs a bridge, a mill and houses, do people build them?
+    status: done
+    write_up: docs/review/38_space_engine/49_wenbridge_runs.md
+    arms:
+      first run, paused at day 14: [wb1_wenbridge_paused]
+      recalibrated, 30 days: [wb2_wenbridge]
+      with a coppice, 10 days: [wb3_wenbridge]
+    pilots:
+      a start with too little food: [wb1_wenbridge_hungry]
+
+  brookend-plenty:
+    area: settle
+    title: Brookend, a well-fed small village
+    question: Does a small village live when the land feeds far more than its people?
+    status: stopped
+    arms:
+      first: [p1_brookend]
+      second, with room to build; stopped at day 14: [p2_brookend]
+
+  wild-land:
+    area: settle
+    title: Villages in wild country
+    question: How do people live among working wildlife, over a spring and over a region?
+    status: done
+    arms:
+      one village in spring, 8 days: [live_spring_seed7]
+      four villages, 30 days: [wild_region_s7]
+
+  lake-village:
+    area: settle
+    title: Meresby on its lake
+    question: Do people live off the water, and leave some?
+    status: done
+    write_up: docs/review/38_space_engine/75_lake_run2_and_goal.md
+    note: The third run of this set, with a graded goal to grow, was never published
+    arms:
+      first run, 14 days: [water_lake_r1]
+      second run, 24 days: [water_lake_r2]
+
+  # ---- engine changes
+  first-village:
+    area: engine
+    title: The first village
+    question: Do agents with memory, senses and goods make sense in one place?
+    status: done
+    write_up: docs/review/38_space_engine/11_m1_slice.md
+    arms:
+      founders: [m1_A]
+      a generated society: [m1_B]
+      three households, Opus and Haiku: [m1_D]
+      founders, after the talk and memory changes: [m1_E_check]
+      three households, after them: [m1_F]
+      three households, speech limited: [m1_G]
+
+  store-fire:
+    area: engine
+    title: A fire in the neighbours' store
+    question: When one house loses its food, does the other give, trade or refuse?
+    status: done
+    write_up: docs/review/38_space_engine/12_m1_shock.md
+    arms:
+      fire: [m1_C, m1_C2]
+      no fire: [m1_C0, m1_C02]
+
+  valley-rebuilt:
+    area: engine
+    title: The valley on the rebuilt engine
+    question: Does the same valley go better on the rebuilt engine?
+    status: done
+    write_up: docs/review/38_space_engine/18_valley_rebuilt.md
+    arms:
+      first engine: [m2_V]
+      rebuilt engine: [v3]
+    void:
+      v2_bugged: every trade of carried goods failed on a fault; stopped on day 5
+
+  weather-roads-herds:
+    area: engine
+    title: Weather, roads, herds and signs as they were built
+    question: Does each new part work in play?
+    status: done
+    write_up: docs/review/38_space_engine/25_package_c.md
+    note: Short checks of new parts, most of 5 to 8 days
+    arms:
+      weather, hamlet: [a1_hamlet]
+      weather, Barleyfield: [a2_barleyfield]
+      roads bare: [b0_valleys_bare]
+      roads with landmarks: [b1_valleys_roads]
+      a meeting on the road: [b2_valleys_meet]
+      herds and fences: [c1_barleyfield_herds, c4_barleyfield_herds, c6_barleyfield_herds, c7_barleyfield_rule]
+      herds and roads: [c2_valleys_herds]
+      an opened gate: [c3_barleyfield_gate]
+      a search on the road: [c5_valleys_search]
+      what people sense: [s1_valleys_signs]
+
+  hollins-children:
+    area: engine
+    title: Hollins, children and woods
+    question: With births, ageing and working woods, does a small settlement last?
+    status: done
+    write_up: docs/review/38_space_engine/30_hollins2.md
+    arms:
+      children: [h1_hollins]
+      children and woods: [h2_hollins]
+    void:
+      h1_hollins_noway: cut short, a false start of the same run
+
+  evening-talk:
+    area: engine
+    title: Talk in the evening
+    question: Does settling the day by the hearth change what a family does?
+    status: done
+    write_up: docs/review/38_space_engine/42_paired_evening.md
+    arms:
+      as it was: [p1_combe_now]
+      evening at the hearth: [p1_combe_evening]
+    references:
+      as it was, an earlier run: [c1_combe]
+
+  labour-cost:
+    area: engine
+    title: Work that costs food
+    question: What changes when work makes people hungrier and tired?
+    status: done
+    write_up: docs/review/38_space_engine/64_overhaul_breakdown.md
+    note: Most people died in both arms, the world feeding far fewer than it held, so the pair cannot answer the question
+    arms:
+      labour rules on: [e2_labour]
+      labour rules off: [e2_nolabour]
+
+  eelmouth-rebuild:
+    area: engine
+    title: Eelmouth, before and after the rebuild
+    question: Did the new prompt, acts and founders' crafts change play, and for the better?
+    status: done
+    write_up: docs/review/37_growth/02zzzh_hunt_fish/live1_report.md
+    arms:
+      full village, rebuilt: [live1_A_new]
+      full village, rebuilt engine with the old prompt: [live1_A_old]
+      full village, before the rebuild: [live1_A_pre]
+      small village, rebuilt: [live1_B_new]
+      small village, before the rebuild: [live1_B_pre]
+    references:
+      full village, rebuilt, bots: [live1_A_bots_new]
+      full village, before the rebuild, bots: [live1_A_bots_pre]
+      small village, rebuilt, bots: [live1_B_bots_new]
+      small village, before the rebuild, bots: [live1_B_bots_pre]
+    pilots:
+      a two-day check: [live1_check_new]

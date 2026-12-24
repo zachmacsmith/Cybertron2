@@ -23,7 +23,7 @@ same reply schema and verbs.
 ## Commands
 
 ```
-python -m cybertron2.engine run SPEC --out RUN --as NAME=human
+python -m cybertron2.engine run SPEC --as NAME=human
 python -m cybertron2.engine play RUN --as NAME          # answer NAME's pending requests in the terminal
 ```
 

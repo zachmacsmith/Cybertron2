@@ -32,11 +32,13 @@ interventions, or other draws.
 ## Commands
 
 ```
-python -m cybertron2.engine rewind RUN --to STEP --out NEW
-python -m cybertron2.engine fork RUN --at STEP [--apply iv.yaml] [--replicates K] [--as NAME=...] --out DIR
-python -m cybertron2.engine continue RUN --at STEP --out DIR
+python -m cybertron2.engine rewind RUN --to STEP [--dir DIR]
+python -m cybertron2.engine fork RUN --at STEP [--apply iv.yaml] [--replicates K] [--as NAME=...] [--dir DIR]
+python -m cybertron2.engine continue RUN --at STEP [--dir DIR]
 python -m cybertron2.engine branches RUN
 ```
+
+Each is a new run beside its parent (or in DIR), named by the engine, with its own id (DE-3, exchange.md).
 
 ## Parameters
 
@@ -56,4 +58,4 @@ None.
 
 proposals/run_record.md §7; cybertron 1: `cybertron/replay.py` (rewind, fork), `interventions.py`, `rerun.py`, `fetch.py`.
 
-*Current as of 24 Oct 2026: D1-1, D1-4.*
+*Current as of 24 Dec 2026: D1-1, D1-4, DE-3.*
