@@ -55,7 +55,7 @@ def ceiling_logs(H):
     return {"Fallowmere": g["Fallowmere"], "the Scattering": g["the Scattering"], "Wealdmarch": (g["Ashfolk"] + g["Reedfolk"]) / 2}
 
 
-def dots(ax, pts, y, near):
+def dots(ax, pts, y, near, col):
     """the per-world markers above a bar; a marker that would sit on another is lifted, so none is hidden"""
     placed = []
     for w, x in sorted(pts.items(), key=lambda t: t[1]):
@@ -63,7 +63,7 @@ def dots(ax, pts, y, near):
         while any(abs(x - px) < near and abs(lift - pl) < 0.1 for px, pl in placed):
             lift += 0.15
         placed.append((x, lift))
-        ax.plot(x, y + lift, MK[w], color="white", mec=INK, ms=6, mew=1, zorder=4)
+        ax.plot(x, y + lift, MK[w], color=col, mec=INK, ms=7, mew=0.8, zorder=4)
 
 
 def draw(base, out):
@@ -81,12 +81,12 @@ def draw(base, out):
         own = m == base
         if share:                                                       # linear: the share of the ceiling, bar from 0
             ax.barh(y, 100 * math.exp(v), height=0.56, color=COL[m], zorder=2)
-            dots(ax, {w: 100 * math.exp(x) for w, x in worlds.items()}, y, 1.0)
+            dots(ax, {w: 100 * math.exp(x) for w, x in worlds.items()}, y, 1.0, COL[m])
             ax.text(100 * math.exp(v) + 0.8, y, f"{100 * math.exp(v):.0f}%", va="center", ha="left", fontsize=10, color=INK)
             continue
         ax.barh(y, v, height=0.56, color=COL[m], zorder=2)
         if not own:
-            dots(ax, worlds, y, 0.03)
+            dots(ax, worlds, y, 0.03, COL[m])
         lab = pct(v) if not own else "baseline (0)"
         ax.text(v + (0.03 if v >= 0 else -0.03), y, lab,
                 va="center", ha="left" if v >= 0 else "right", fontsize=10, color=INK)
@@ -112,7 +112,7 @@ def draw(base, out):
         ax.spines[s].set_visible(False)
     ax.tick_params(colors=MUTED, labelsize=9)
     ax.tick_params(axis="y", colors=INK, length=0)
-    ax.legend(handles=[Line2D([], [], marker=MK[w], ls="", color="white", mec=INK, label=w + ", one run") for w in MK],
+    ax.legend(handles=[Line2D([], [], marker=MK[w], ls="", color="#bbbbbb", mec=INK, label=w + ", one run") for w in MK],
               fontsize=8.5, frameon=False, loc="lower right")
     ax.set_title(title, loc="left", fontsize=12, color=INK)
     note = ("Ceiling: the engine's birth and death rules from each world's day-0 people, every adult paired, never hungry; the same "
