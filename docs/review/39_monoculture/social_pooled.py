@@ -20,6 +20,9 @@ import pooled_bar as P  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 INK, MUTED, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 W_IN, H_IN, DPI = 7.2, 9.0, 150
+# the worlds named by number for the post (Zach, 24 Dec: "change the names just to world 1, world 2 and world 3, with the starting
+# populations in brackets"; the Scattering first, then Wealdmarch, then Fallowmere); founders from ext100.json and mono_bi_2x2
+WORLD_NAMES = (("the Scattering", "World 1 (16 people)"), ("Wealdmarch", "World 2* (64 people)"), ("Fallowmere", "World 3 (12 people)"))
 
 
 def logo(fig, x, y, s):
@@ -56,12 +59,12 @@ def main():
         ax.spines[s].set_visible(False)
     ax.tick_params(colors=MUTED, labelsize=11.5)
     ax.tick_params(axis="y", colors=INK, length=0)
-    lab = {"Fallowmere": "Fallowmere", "the Scattering": "the Scattering", "Wealdmarch": "Wealdmarch (heads only)"}
-    ax.legend(handles=[Line2D([], [], marker=P.MK[w], ls="", color="#bbbbbb", mec=INK, label=lab[w]) for w in P.MK],
+    ax.legend(handles=[Line2D([], [], marker=P.MK[w], ls="", color="#bbbbbb", mec=INK, label=lab) for w, lab in WORLD_NAMES],
               fontsize=10.5, frameon=False, loc="lower right", title="3 distinct worlds (each run once)", title_fontsize=10.5,
               alignment="left")
-    fig.text(0.45 / W_IN, 0.32 / H_IN, "Fallowmere and the Scattering: every villager is the model. Wealdmarch: household heads "
-             "are\nthe model, everyone else Haiku 5.5. Day 100 of 100.", fontsize=9, color=MUTED, linespacing=1.35)
+    fig.text(0.45 / W_IN, 0.32 / H_IN, "* World 2 had additional setup: it is bicultural (two peoples of 32), and the model being "
+             "tested\nplays only the household heads (everyone else is Haiku 5.5). See the write-up for more.", fontsize=9,
+             color=MUTED, linespacing=1.35)
     out = os.path.join(HERE, "social_pooled.png")
     fig.savefig(out, dpi=DPI)
     print(out, fig.get_size_inches() * DPI)
@@ -78,7 +81,7 @@ def scattering():
     logo(fig, 0.45, H_IN - 0.62, 0.17)
     fig.text(0.45 + 0.17 * 2 + 0.16, H_IN - 0.52, "Society Eval v0.1", transform=fig.dpi_scale_trans, fontsize=15, fontweight="bold",
              color=INK, va="center")
-    fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, "The Scattering: cumulative person-days\nlived as percentage of maximum possible\n"
+    fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, "World 1: cumulative person-days lived\nas percentage of maximum possible\n"
              "unconstrained population growth", fontsize=18.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
     fig.text(0.45 / W_IN, 1 - 2.1 / H_IN, "AI models run a simulated village of 16 founders for 100 days; every\nvillager is the model. "
              "100% is the most the founders could have lived:\nnever hungry, every adult paired, only the deaths no one can prevent.",
