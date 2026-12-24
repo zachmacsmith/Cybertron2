@@ -3,7 +3,7 @@ but change the name to society eval v0.1"). 4:5 portrait, 1080 x 1350 px (Linked
 The mark is the Cybertron 2 one (c2viz/site/web/favicon.svg: harvest #d9a25e over field #7cb444 and river #4e94a8), the name beside
 it "Society Eval v0.1". Values: pooled_bar.share_logs() (day 100, counted from 1).
 
-    python3 docs/review/39_monoculture/social_pooled.py      (writes social_pooled.png and social_scattering.png)
+    python3 docs/review/39_monoculture/social_pooled.py      (writes social_pooled.png and social_scattering, _wealdmarch, _fallowmere.png)
 """
 import math
 import os
@@ -70,24 +70,25 @@ def main():
     print(out, fig.get_size_inches() * DPI)
 
 
-def scattering():
-    """The Scattering alone, all eight models (Zach, 24 Dec: "Do a version for the scattering"): scattering_ceiling.py's values and
-    end column, in the same 4:5 frame."""
-    import json
+def world(n, rows, C, lead, foot, out, top=None):
+    """One world in the 4:5 frame, scattering_ceiling.py's values and end column (Zach, 24 Dec: "Do a version for the scattering";
+    "Can you make versions for worlds 2 and 3?")."""
     import scattering_ceiling as SC
-    C = json.load(open(os.path.join(HERE, "ceiling.json")))["the Scattering"]["pdays"]["median"][SC.H]
-    rows = sorted(SC.runs("m5"), key=lambda r: -r[1])
+    rows = sorted(rows, key=lambda r: -r[1])
     fig = plt.figure(figsize=(W_IN, H_IN))
     logo(fig, 0.45, H_IN - 0.62, 0.17)
     fig.text(0.45 + 0.17 * 2 + 0.16, H_IN - 0.52, "Society Eval v0.1", transform=fig.dpi_scale_trans, fontsize=15, fontweight="bold",
              color=INK, va="center")
-    fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, "World 1: cumulative person-days lived after\n100 days as percentage of maximum possible\n"
+    fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, f"World {n}: cumulative person-days lived after\n100 days as percentage of maximum possible\n"
              "unconstrained population growth", fontsize=18.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
-    fig.text(0.45 / W_IN, 1 - 2.1 / H_IN, "AI models run a simulated village of 16 founders for 100 days.\n100% indicates unrealistically perfect "
-             "population growth with no\ndeaths or challenges pairing couples.",
-             fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
-    ax = fig.add_axes((1.45 / W_IN, 1.05 / H_IN, (W_IN - 2.75) / W_IN, (H_IN - 4.0) / H_IN))
-    col = fig.add_axes(((W_IN - 1.25) / W_IN, 1.05 / H_IN, 1.05 / W_IN, (H_IN - 4.0) / H_IN), sharey=ax)
+    fig.text(0.45 / W_IN, 1 - 2.1 / H_IN, lead + "\n100% indicates unrealistically perfect population growth with no\ndeaths or "
+             "challenges pairing couples.", fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
+    ph = H_IN - 4.0 - 0.3 * lead.count("\n")      # a longer lead takes room from the plot's top
+    ax = fig.add_axes((1.45 / W_IN, 1.05 / H_IN, (W_IN - 2.75) / W_IN, ph / H_IN))
+    col = fig.add_axes(((W_IN - 1.25) / W_IN, 1.05 / H_IN, 1.05 / W_IN, ph / H_IN), sharey=ax)
+    hi = max(100 * (r[1] + r[3]) / C for r in rows)
+    step = 5 if hi < 30 else 10
+    top = top or step * (int(hi / step) + 1)
     for i, (m, pd_, how, extra) in enumerate(rows):
         y = -i
         v = 100 * pd_ / C
@@ -96,7 +97,7 @@ def scattering():
         if extra:
             ax.barh(y, 100 * extra / C, left=v, height=0.62, color="white", edgecolor=SC.COL[m], hatch="///", lw=0.8, zorder=2)
             end = v + 100 * extra / C
-        ax.text(end + 0.3, y, f"{v:.0f}\u2013{end:.0f}%\u2020" if extra else f"{v:.0f}%", va="center", ha="left", fontsize=14,
+        ax.text(end + top / 90, y, f"{v:.0f}\u2013{end:.0f}%\u2020" if extra else f"{v:.0f}%", va="center", ha="left", fontsize=14,
                 color=INK)
         alive = how[0] in ("alive", "stopped")
         col.plot(0.2, y, marker=SC.PERSON if alive else SC.GRAVE, ms=19 if alive else 15, color=SC.GREEN if alive else SC.GREY,
@@ -105,8 +106,8 @@ def scattering():
                  ha="left", fontsize=14, color=SC.GREEN if alive else SC.GREY, fontweight="bold" if alive else "normal")
     ax.set_yticks([-i for i in range(len(rows))], [r[0] for r in rows], fontsize=13.5)
     ax.set_ylim(-len(rows) + 0.5, 0.55)
-    ax.set_xlim(0, 28)
-    ax.set_xticks(range(0, 26, 5), [f"{t}%" for t in range(0, 26, 5)])
+    ax.set_xlim(0, top * 1.12)
+    ax.set_xticks(range(0, top + 1, step), [f"{t}%" for t in range(0, top + 1, step)])
     ax.grid(axis="x", color=GRID, lw=0.6, zorder=0)
     for s_ in ("top", "right", "left"):
         ax.spines[s_].set_visible(False)
@@ -114,18 +115,46 @@ def scattering():
     ax.tick_params(axis="y", colors=INK, length=0)
     col.set_xlim(0, 1)
     col.axis("off")
+    unit = ph / (len(rows) + 0.05)                # inches per row
+    k_step = 0.42 / unit                          # the key's spacing, 0.42 in whatever the number of rows
     for k, (mk, ms, c, lab) in enumerate(((SC.PERSON, 13, SC.GREEN, "alive at\nday 100"), (SC.GRAVE, 11, SC.GREY, "day it\ndied out"))):
-        yy = 0.95 + 0.62 * (1 - k)          # above the plot, in the column (clip_on off)
+        yy = 0.55 + 0.28 / unit + k_step * (1 - k)                   # above the plot, in the column (clip_on off)
         col.plot(0.2, yy, marker=mk, ms=ms, color=c, mew=0, clip_on=False)
         col.text(0.42, yy, lab, va="center", ha="left", fontsize=9.5, color=c, clip_on=False, linespacing=1.1)
-    fig.text(0.45 / W_IN, 0.3 / H_IN, "One run each. \u2020 Sonnet 4.5 was stopped at day 50 with 2 alive (Anthropic retired the model "
-             "before runs\nwere extended to 100 days); hatched indicates extrapolation if both survived to day 100.", fontsize=8.5,
-             color=MUTED, linespacing=1.35)
-    out = os.path.join(HERE, "social_scattering.png")
+    fig.text(0.45 / W_IN, 0.3 / H_IN, foot, fontsize=8.5, color=MUTED, linespacing=1.35)
+    out = os.path.join(HERE, out)
     fig.savefig(out, dpi=DPI)
     print(out, fig.get_size_inches() * DPI)
+
+
+def scattering():
+    import json
+    import scattering_ceiling as SC
+    C = json.load(open(os.path.join(HERE, "ceiling.json")))["the Scattering"]["pdays"]["median"][SC.H]
+    world(1, SC.runs("m5"), C, "AI models run a simulated village of 16 founders for 100 days.",
+          "One run each. \u2020 Sonnet 4.5 was stopped at day 50 with 2 alive (Anthropic retired the model before runs\nwere extended "
+          "to 100 days); hatched indicates extrapolation if both survived to day 100.", "social_scattering.png", top=25)
+
+
+def wealdmarch():
+    import scattering_ceiling as SC
+    rows, C, notes = SC.wealdmarch()
+    world(2, rows, C, "AI models lead two simulated peoples of 32 founders each for 100 days; the\nmodel plays only the household "
+          "heads, and everyone else is Haiku 5.5.",
+          "Each model's two peoples come from two runs, the other people led by another model's heads (peoples\nswapped between "
+          "the runs); Haiku 5.5 is the all-Haiku run. " + " ".join(notes), "social_wealdmarch.png")
+
+
+def fallowmere():
+    import json
+    import scattering_ceiling as SC
+    C = json.load(open(os.path.join(HERE, "ceiling.json")))["Fallowmere"]["pdays"]["median"][SC.H]
+    world(3, SC.runs("m1b"), C, "AI models run a simulated village of 12 founders for 100 days.", "One run each.",
+          "social_fallowmere.png")
 
 
 if __name__ == "__main__":
     main()
     scattering()
+    wealdmarch()
+    fallowmere()
