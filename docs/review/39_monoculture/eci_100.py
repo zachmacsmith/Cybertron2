@@ -62,13 +62,12 @@ def main():
                 zorder=4)
         if len(runs[m]) > 1:
             seed_bar(ax, ECI[m], runs[m], c)
-        end = {"alive": f"{how[1]} alive at day 100", "died": f"died out day {how[1] + 1}",
-               "stopped": f"stopped day 50, {how[1]} alive"}[how[0]]
+        end = ""                     # no end state on this chart (Zach, 24 Dec: "Just remove the x alive at day or died out")
         if len(runs[m]) > 1:
-            end = f"mean of {len(runs[m])} runs, ± 1 SD"
-        dx, dy, ha = {"Opus 5.5": (12, -14, "left"), "Sonnet 5.6": (12, 12, "left"), "Opus 5.6": (-16, 0, "right"), "Haiku 5.5": (14, -10, "left"),
-                      "Sonnet 5": (0, 24, "center"), "Opus 5": (-14, 6, "right")}.get(m, (12, 0, "left"))
-        ax.annotate(f"{m}\n{end}", (ECI[m], v), xytext=(dx, dy), textcoords="offset points", ha=ha, va="center", fontsize=10,
+            end = f"\nmean of {len(runs[m])} runs, ± 1 SD"
+        dx, dy, ha = {"Opus 5.5": (12, -10, "left"), "Sonnet 5.6": (12, 6, "left"), "Opus 5.6": (-16, 0, "right"),
+                      "Haiku 5.5": (14, -10, "left"), "Sonnet 5": (0, 18, "center"), "Opus 5": (-12, 8, "right")}.get(m, (8, 15, "left"))
+        ax.annotate(f"{m}{end}", (ECI[m], v), xytext=(dx, dy), textcoords="offset points", ha=ha, va="center", fontsize=10,
                     color=INK, zorder=5)
     ax.set_xlim(140, 178)
     ax.set_ylim(0, 1800)
