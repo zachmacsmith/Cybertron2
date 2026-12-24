@@ -14,6 +14,7 @@ Food is every store's and hand's food in meals (one meal feeds one person one ni
     python3 docs/review/39_monoculture/social_time.py      (writes social_population.png and social_food.png)
 """
 import json
+import math
 import os
 
 import matplotlib
@@ -89,14 +90,15 @@ def spread(ys, gap):
     return out
 
 
-def chart(key, title, lead, out, fmt):
+def chart(key, title, lead, out, fmt, log=None):
+    """log: (floor, top) for a log scale shared by every panel; values under floor drawn at floor"""
     D = series()
     fig = plt.figure(figsize=(W_IN, H_IN))
     S.logo(fig, 0.45, H_IN - 0.62, 0.17)
     fig.text(0.45 + 0.17 * 2 + 0.16, H_IN - 0.52, "Society Eval v0.1", transform=fig.dpi_scale_trans, fontsize=15, fontweight="bold",
              color=INK, va="center")
     fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, title, fontsize=19.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
-    fig.text(0.45 / W_IN, 1 - 1.45 / H_IN, lead, fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
+    fig.text(0.45 / W_IN, 1 - 1.4 / H_IN, lead, fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
     hs = [Line2D([], [], color=P.COL[m], lw=2.6) for m in ORDER]
     fig.legend(hs, list(ORDER), loc="upper left", bbox_to_anchor=(0.36 / W_IN, 1 - 2.08 / H_IN), ncol=5, frameon=False,
                fontsize=10.5, handlelength=1.6, columnspacing=1.1, handletextpad=0.5, labelcolor=INK)
@@ -113,6 +115,8 @@ def chart(key, title, lead, out, fmt):
             s = D[p][m]
             pts = sorted(s[0 if key == "alive" else 1].items())
             xs, ys = [x for x, _ in pts], [y for _, y in pts]
+            if log:
+                ys = [max(y, log[0]) for y in ys]
             ax.plot(xs, ys, color=P.COL[m], lw=1.9, solid_joinstyle="round", zorder=3)
             if s[2] is not None:
                 ax.plot(xs[-1], ys[-1], marker="x", color=P.COL[m], ms=6.5, mew=2, zorder=4, clip_on=False)
@@ -120,15 +124,24 @@ def chart(key, title, lead, out, fmt):
                 ax.plot(xs[-1], ys[-1], marker="o", color=P.COL[m], ms=4.5, zorder=4, clip_on=False)
                 ends.append((m, xs[-1], ys[-1]))
         ax.set_xlim(0, 100)
-        ax.set_ylim(bottom=0)
-        top = ax.get_ylim()[1]
-        ax.set_ylim(0, top)
+        if log:
+            ax.set_yscale("log")
+            ax.set_ylim(*log)
+            lab = [10 ** v for v in spread([math.log10(e[2]) for e in ends], math.log10(log[1] / log[0]) * 0.075)] if ends else []
+        else:
+            ax.set_ylim(bottom=0)
+            top = ax.get_ylim()[1]
+            ax.set_ylim(0, top)
+            lab = spread([e[2] for e in ends], top * 0.075) if ends else []
         if ends:
-            lab = spread([e[2] for e in ends], top * 0.075)
             for (m, x, y), ly in zip(ends, lab):
                 ax.text(103, ly, fmt(y), va="center", ha="left", fontsize=9.5, color=P.COL[m], fontweight="bold", clip_on=False)
         ax.set_xticks(range(0, 101, 25))
-        ax.yaxis.set_major_locator(plt.MaxNLocator(5, integer=True, steps=[1, 2, 2.5, 5, 10]))
+        if log:
+            ax.yaxis.set_major_locator(plt.FixedLocator([10, 100, 1000]))
+            ax.yaxis.set_minor_locator(plt.NullLocator())
+        else:
+            ax.yaxis.set_major_locator(plt.MaxNLocator(5, integer=True, steps=[1, 2, 2.5, 5, 10]))
         ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:,.0f}"))
         ax.grid(color=GRID, lw=0.6, zorder=0)
         ax.set_axisbelow(True)
@@ -139,7 +152,7 @@ def chart(key, title, lead, out, fmt):
         ax.tick_params(colors=MUTED, labelsize=9.5, length=0)
         if r == 1:
             ax.set_xlabel("day", fontsize=10, color=MUTED, labelpad=3)
-    fig.text(0.45 / W_IN, 0.22 / H_IN, "One run each. Each panel has its own scale. * World 2 is one bicultural world of two peoples of 32, "
+    fig.text(0.45 / W_IN, 0.22 / H_IN, ("One run each. Log scale." if log else "One run each. Each panel has its own scale.") + " * World 2 is one bicultural world of two peoples of 32, "
              "2a and 2b;\nthe model plays only the household heads (everyone else is Haiku 5.5). A model's 2a and 2b come from two runs\n"
              "with the peoples swapped; Haiku 5.5 is the all-Haiku run. See the write-up for more.",
              fontsize=8.6, color=MUTED, va="bottom", linespacing=1.4)
@@ -150,6 +163,8 @@ def chart(key, title, lead, out, fmt):
 def main():
     chart("alive", "People alive over 100 days", "AI models run simulated villages for 100 days. Each line is the number\nof people alive each morning.", "social_population.png", lambda v: f"{v:.0f}")
     chart("food", "Food held over 100 days", "AI models run simulated villages for 100 days. Each line is the food in every\nstore and hand each morning, in meals (one meal feeds one person for one night).", "social_food.png", lambda v: f"{v:,.0f}")
+    chart("food", "Food held over 100 days", "AI models run simulated villages for 100 days. Each line is the food in every\nstore and hand each morning, in meals (one meal feeds one person for one night).\nOne log scale for all four panels; under 5 meals is drawn at 5.", "social_food_log.png", lambda v: f"{v:,.0f}",
+          log=(5, 6000))
 
 
 if __name__ == "__main__":
