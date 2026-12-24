@@ -21,7 +21,7 @@ from matplotlib.path import Path  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 INK, MUTED, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
-H = 98
+H = 99      # the last day the runs played (days 0 to 99); night 99 from ext100_day99.json (no dawn 100 to read it from)
 COL = {"Opus 5.6": "#0d6e4c", "Sonnet 5.6": "#8a2f0c", "Opus 5.5": "#1baf7a", "Sonnet 5.5": "#eb6834", "Haiku 5.5": "#3a6fb0",
        "Sonnet 5": "#e87ba4", "Sonnet 4.5": "#d9a441", "Haiku 4.5": "#7b61c9"}
 
@@ -29,11 +29,13 @@ COL = {"Opus 5.6": "#0d6e4c", "Sonnet 5.6": "#8a2f0c", "Opus 5.5": "#1baf7a", "S
 def runs(prefix="m5"):
     """[(model, person-days to day H, how it ended, extra person-days if the stopped run's people all lived on)]"""
     E = json.load(open(os.path.join(HERE, "ext100.json")))
+    X99 = json.load(open(os.path.join(HERE, "ext100_day99.json")))
     out = []
     for key, m in (("opus56", "Opus 5.6"), ("sonnet56", "Sonnet 5.6"), ("opus55", "Opus 5.5"), ("sonnet55", "Sonnet 5.5"),
                    ("haiku55", "Haiku 5.5")):
         e = E[f"{prefix}_{key}"]
-        out.append((m, sum(e["alive"]), ("died", e["died_out"]) if "died_out" in e else ("alive", e["alive"][-1]), 0))
+        d99 = X99.get(f"{prefix}_{key}", {}).get("alive99", 0) if "died_out" not in e else 0
+        out.append((m, sum(e["alive"]) + d99, ("died", e["died_out"]) if "died_out" in e else ("alive", d99), 0))
     if prefix != "m5":                      # the older models ran only the Scattering at this version (Fallowmere: 9 days, older map)
         return out
     s5 = json.load(open(os.path.join(HERE, "ext_sonnet5.json")))
@@ -120,7 +122,7 @@ def main(world="the Scattering", prefix="m5", out="scattering_ceiling.png", rows
     foot = list(notes)
     if any(r[3] for r in rows):
         foot.append("\u2020 Sonnet 4.5 was stopped at day 49 with 2 alive (Anthropic retired the model before runs were extended to "
-                    "100 days);\nhatched indicates extrapolation if both survived to day 98.")
+                    "100 days);\nhatched indicates extrapolation if both survived to day 99.")
     if foot:
         fig.text(0.01, 0.015, "\n".join(foot), fontsize=9.5, color=MUTED)
     h = fig.get_figheight()

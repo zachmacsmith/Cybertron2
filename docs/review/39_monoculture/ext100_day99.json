@@ -1,0 +1,51 @@
+{
+ "m5_opus56": {
+  "alive98": 8,
+  "births99": 0,
+  "deaths99": 3,
+  "alive99": 5,
+  "last_day": 98
+ },
+ "m5_sonnet56": {
+  "alive98": 1,
+  "births99": 0,
+  "deaths99": 0,
+  "alive99": 1,
+  "last_day": 98
+ },
+ "m5_opus55": {
+  "alive98": 1,
+  "births99": 0,
+  "deaths99": 0,
+  "alive99": 1,
+  "last_day": 98
+ },
+ "m1b_opus56": {
+  "alive98": 14,
+  "births99": 0,
+  "deaths99": 0,
+  "alive99": 14,
+  "last_day": 98
+ },
+ "m1b_opus55": {
+  "alive98": 10,
+  "births99": 0,
+  "deaths99": 0,
+  "alive99": 10,
+  "last_day": 98
+ },
+ "m1b_sonnet55": {
+  "alive98": 3,
+  "births99": 0,
+  "deaths99": 0,
+  "alive99": 3,
+  "last_day": 98
+ },
+ "m5_sonnet55": {
+  "alive98": 0,
+  "births99": 0,
+  "deaths99": 0,
+  "alive99": 0,
+  "last_day": 42
+ }
+}

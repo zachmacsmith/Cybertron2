@@ -55,6 +55,22 @@ def ceiling_logs(H):
     return {"Fallowmere": g["Fallowmere"], "the Scattering": g["the Scattering"], "Wealdmarch": (g["Ashfolk"] + g["Reedfolk"]) / 2}
 
 
+def share_logs(day=99):
+    """{model: {world: ln(person-days to day 99 / the ceiling's median)}}: Fallowmere and the Scattering with night 99 counted
+    (scattering_ceiling.runs), Wealdmarch the mean of its two peoples (mono_bi_2x2.series)"""
+    import mono_bi_2x2 as MB
+    import scattering_ceiling as SC
+    CJ, S = json.load(open(os.path.join(HERE, "ceiling.json"))), MB.series()
+    out = {m: {} for m in MODELS}
+    for w, prefix in (("Fallowmere", "m1b"), ("the Scattering", "m5")):
+        for m, pd_, _, _ in SC.runs(prefix):
+            if m in out:
+                out[m][w] = math.log(pd_ / CJ[w]["pdays"]["median"][day])
+    for m in MODELS:
+        out[m]["Wealdmarch"] = sum(math.log(S[p][m][day][1] / CJ[p]["pdays"]["median"][day]) for p in ("Ashfolk", "Reedfolk")) / 2
+    return out
+
+
 def dots(ax, pts, y, near, col):
     """the per-world markers above a bar; a marker that would sit on another is lifted, so none is hidden"""
     placed = []
@@ -68,9 +84,8 @@ def dots(ax, pts, y, near, col):
 
 def draw(base, out):
     L, H, sig = logs()
-    if base == "ceiling":
-        c = ceiling_logs(H)
-        W = {m: {w: L[m][w] + c[w] for w in WORLDS} for m in MODELS}
+    if base == "ceiling":                                               # day 99, the runs' last day (scattering_ceiling.py)
+        W = share_logs()
     else:
         W = {m: {w: L[m][w] - L[base][w] for w in WORLDS} for m in MODELS}
     rows = sorted(((m, sum(W[m].values()) / 3, W[m]) for m in MODELS), key=lambda r: -r[1])
