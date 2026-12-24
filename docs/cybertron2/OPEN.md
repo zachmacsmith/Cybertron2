@@ -357,6 +357,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QE-1<!--r:60244d--> | **Whether to republish the older runs' checkpoints in pieces: it would free most of the 54 GB of checkpoints on the Hub, but rewrites the published record of all 176 runs** | | site |
 | ~~QE-2~~<!--r:f4f4f5--> | **(Closed 24 Dec: DE-2.)** **How runs are grouped into experiments: runs stay in one flat list, and a table in the repository (experiments: name, question, runs with their arm) is published beside the catalogue for the website to group by; or folders by experiment on the Hub** | | site |
 | ~~QE-3~~<!--r:a02df2--> | **(Closed 24 Dec: DE-3.)** **How runs are named: the engine makes the id from the start time (UTC), world and models, e.g. 20261224-1311_fallowmere_opus56, instead of whatever --out was called; the website shows a title built from the run's data; old runs keep their ids** | | site |
+| QE-4<!--r:a677e7--> | **Whether model comparisons are built from three layers instead of listed runs: a world setup (world version, who the model plays, days) with the runs of each model in it; named sets of setups (Society Eval v0.1 = the Scattering, Wealdmarch heads, Fallowmere); and the models to show, chosen when viewing** | | site |
 
 ## Offers and promises
 
