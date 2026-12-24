@@ -60,7 +60,7 @@ GRAVE = Path([(-0.42, -0.62), (-0.42, 0.2), (-0.3, 0.5), (0, 0.62), (0.3, 0.5), 
 def main():
     C = json.load(open(os.path.join(HERE, "ceiling.json")))["the Scattering"]["pdays"]["median"][H]
     rows = sorted(runs(), key=lambda r: -r[1])
-    fig, (ax, col) = plt.subplots(1, 2, figsize=(10, 6.6), sharey=True, gridspec_kw={"width_ratios": [8, 1], "wspace": 0.02})
+    fig, (ax, col) = plt.subplots(1, 2, figsize=(10, 6.6), sharey=True, gridspec_kw={"width_ratios": [8, 1.35], "wspace": 0.02})
     for i, (m, pd_, how, extra) in enumerate(rows):
         y = -i
         v = 100 * pd_ / C
@@ -71,12 +71,12 @@ def main():
             end = v + 100 * extra / C
         ax.text(end + 0.25, y, f"{v:.0f}%" + ("*" if extra else ""), va="center", ha="left", fontsize=14, color=INK)
         alive = how[0] in ("alive", "stopped")
-        col.plot(0.36, y, marker=PERSON if alive else GRAVE, ms=21 if alive else 17, color=GREEN if alive else GREY, mew=0, zorder=3)
-        col.text(0.56, y, str(how[1]) + ("*" if how[0] == "stopped" else ""), va="center", ha="left", fontsize=14,
+        col.plot(0.2, y, marker=PERSON if alive else GRAVE, ms=21 if alive else 17, color=GREEN if alive else GREY, mew=0, zorder=3)
+        col.text(0.35, y, str(how[1]) + ("*" if how[0] == "stopped" else ""), va="center", ha="left", fontsize=14,
                  color=GREEN if alive else GREY, fontweight="bold" if alive else "normal")
         print(f"{m}: {pd_} person-days, {v:.1f}% of the ceiling ({C:.0f}); {how}")
     ax.set_yticks([-i for i in range(len(rows))], [r[0] for r in rows], fontsize=13.5)
-    ax.set_ylim(-len(rows) + 0.5, 0.75)
+    ax.set_ylim(-len(rows) + 0.5, 1.2)
     ax.set_xlim(0, 27.5)
     ax.set_xticks(range(0, 26, 5), [f"{t}%" for t in range(0, 26, 5)])
     ax.grid(axis="x", color=GRID, lw=0.6, zorder=0)
@@ -86,12 +86,15 @@ def main():
     ax.tick_params(axis="y", colors=INK, length=0)
     col.set_xlim(0, 1)
     col.axis("off")
-    col.text(0.5, 0.62, "at the end", ha="center", va="bottom", fontsize=11, color=MUTED)
+    for k, (mk, ms, c, lab) in enumerate(((PERSON, 14, GREEN, "alive at day 98"), (GRAVE, 12, GREY, "day it died out"))):
+        yy = 0.68 + 0.34 * (1 - k)
+        col.plot(0.2, yy, marker=mk, ms=ms, color=c, mew=0, clip_on=False)
+        col.text(0.35, yy, lab, va="center", ha="left", fontsize=10, color=c, clip_on=False)
     ax.set_title("The Scattering: cumulative person-days lived as percentage of\nmaximum possible unconstrained population growth "
                  "(one run each)", loc="left", fontsize=16, fontweight="bold", color=INK, pad=14)
-    fig.text(0.01, 0.012, "At the end: people alive at day 98, or the day the run died out.\n* Sonnet 4.5 was stopped at day 49 with "
+    fig.text(0.01, 0.015, "* Sonnet 4.5 was stopped at day 49 with "
              "2 alive (the model is retired); hatched: what it would add if both lived to day 98.", fontsize=9.5, color=MUTED)
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.tight_layout(rect=(0, 0.035, 1, 1))
     fig.savefig(os.path.join(HERE, "scattering_ceiling.png"), dpi=200)
 
 
