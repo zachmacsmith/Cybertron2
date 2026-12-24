@@ -26,14 +26,16 @@ COL = {"Opus 5.6": "#0d6e4c", "Sonnet 5.6": "#8a2f0c", "Opus 5.5": "#1baf7a", "S
        "Sonnet 5": "#e87ba4", "Sonnet 4.5": "#d9a441", "Haiku 4.5": "#7b61c9"}
 
 
-def runs():
+def runs(prefix="m5"):
     """[(model, person-days to day H, how it ended, extra person-days if the stopped run's people all lived on)]"""
     E = json.load(open(os.path.join(HERE, "ext100.json")))
     out = []
     for key, m in (("opus56", "Opus 5.6"), ("sonnet56", "Sonnet 5.6"), ("opus55", "Opus 5.5"), ("sonnet55", "Sonnet 5.5"),
                    ("haiku55", "Haiku 5.5")):
-        e = E[f"m5_{key}"]
+        e = E[f"{prefix}_{key}"]
         out.append((m, sum(e["alive"]), ("died", e["died_out"]) if "died_out" in e else ("alive", e["alive"][-1]), 0))
+    if prefix != "m5":                      # the older models ran only the Scattering at this version (Fallowmere: 9 days, older map)
+        return out
     s5 = json.load(open(os.path.join(HERE, "ext_sonnet5.json")))
     out.append(("Sonnet 5", sum(s5["alive"]), ("died", s5["died_out"]), 0))
     D = json.load(open(os.path.join(HERE, "..", "40_bicultural", "overnight_14dec", "demography.json")))
@@ -57,10 +59,10 @@ GRAVE = Path([(-0.42, -0.62), (-0.42, 0.2), (-0.3, 0.5), (0, 0.62), (0.3, 0.5), 
              [1, 2, 2, 2, 2, 2, 2, 79])
 
 
-def main():
-    C = json.load(open(os.path.join(HERE, "ceiling.json")))["the Scattering"]["pdays"]["median"][H]
-    rows = sorted(runs(), key=lambda r: -r[1])
-    fig, (ax, col) = plt.subplots(1, 2, figsize=(10, 6.6), sharey=True, gridspec_kw={"width_ratios": [8, 1.35], "wspace": 0.02})
+def main(world="the Scattering", prefix="m5", out="scattering_ceiling.png"):
+    C = json.load(open(os.path.join(HERE, "ceiling.json")))[world]["pdays"]["median"][H]
+    rows = sorted(runs(prefix), key=lambda r: -r[1])
+    fig, (ax, col) = plt.subplots(1, 2, figsize=(10, 2.2 + 0.55 * len(rows)), sharey=True, gridspec_kw={"width_ratios": [8, 1.35], "wspace": 0.02})
     for i, (m, pd_, how, extra) in enumerate(rows):
         y = -i
         v = 100 * pd_ / C
@@ -69,7 +71,7 @@ def main():
         if extra:
             ax.barh(y, 100 * extra / C, left=v, height=0.6, color="white", edgecolor=COL[m], hatch="///", lw=0.8, zorder=2)
             end = v + 100 * extra / C
-        ax.text(end + 0.25, y, f"{v:.0f}\u2013{end:.0f}%\u2020" if extra else f"{v:.0f}%", va="center", ha="left", fontsize=14, color=INK)
+        ax.text(end + 0.25, y, f"{v:.1f}\u2013{end:.1f}%\u2020" if extra else f"{v:.1f}%", va="center", ha="left", fontsize=14, color=INK)
         alive = how[0] in ("alive", "stopped")
         col.plot(0.2, y, marker=PERSON if alive else GRAVE, ms=21 if alive else 17, color=GREEN if alive else GREY, mew=0, zorder=3)
         col.text(0.35, y, str(how[1]) + ("\u2020" if how[0] == "stopped" else ""), va="center", ha="left", fontsize=14,
@@ -77,8 +79,10 @@ def main():
         print(f"{m}: {pd_} person-days, {v:.1f}% of the ceiling ({C:.0f}); {how}")
     ax.set_yticks([-i for i in range(len(rows))], [r[0] for r in rows], fontsize=13.5)
     ax.set_ylim(-len(rows) + 0.5, 1.2)
-    ax.set_xlim(0, 27.5)
-    ax.set_xticks(range(0, 26, 5), [f"{t}%" for t in range(0, 26, 5)])
+    top = max(100 * (r[1] + r[3]) / C for r in rows)
+    ax.set_xlim(0, top * 1.1)
+    step = 5 if top < 30 else 10
+    ax.set_xticks(range(0, int(top * 1.1) + 1, step), [f"{t}%" for t in range(0, int(top * 1.1) + 1, step)])
     ax.grid(axis="x", color=GRID, lw=0.6, zorder=0)
     for s_ in ("top", "right", "left"):
         ax.spines[s_].set_visible(False)
@@ -90,13 +94,16 @@ def main():
         yy = 0.68 + 0.34 * (1 - k)
         col.plot(0.2, yy, marker=mk, ms=ms, color=c, mew=0, clip_on=False)
         col.text(0.35, yy, lab, va="center", ha="left", fontsize=10, color=c, clip_on=False)
-    ax.set_title("The Scattering: cumulative person-days lived as percentage of\nmaximum possible unconstrained population growth "
+    ax.set_title(world[0].upper() + world[1:] + ": cumulative person-days lived as percentage of\nmaximum possible unconstrained population growth "
                  "(one run each)", loc="left", fontsize=16, fontweight="bold", color=INK, pad=14)
-    fig.text(0.01, 0.015, "\u2020 Sonnet 4.5 was stopped at day 49 with "
-             "2 alive (the model is retired); hatched indicates extrapolation if both survived to day 98.", fontsize=9.5, color=MUTED)
-    fig.tight_layout(rect=(0, 0.035, 1, 1))
-    fig.savefig(os.path.join(HERE, "scattering_ceiling.png"), dpi=200)
+    if any(r[3] for r in rows):
+        fig.text(0.01, 0.015, "\u2020 Sonnet 4.5 was stopped at day 49 with "
+                 "2 alive (the model is retired); hatched indicates extrapolation if both survived to day 98.", fontsize=9.5, color=MUTED)
+    h = fig.get_figheight()
+    fig.subplots_adjust(left=0.12, right=0.97, top=1 - 0.95 / h, bottom=(0.75 if any(r[3] for r in rows) else 0.5) / h)
+    fig.savefig(os.path.join(HERE, out), dpi=200)
 
 
 if __name__ == "__main__":
     main()
+    main("Fallowmere", "m1b", "fallowmere_ceiling.png")       # Fallowmere: only the 5.5 and 5.6 models ran this version
