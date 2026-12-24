@@ -170,6 +170,12 @@ def _args(a: dict) -> dict:
     return {k: (tuple(v) if k in ("ref", "thing") and isinstance(v, list) else v) for k, v in a.items()}
 
 
+def parent_of(kind, parent) -> dict | None:
+    """The run and step a segment was branched from; None for one that goes on with its own run (a resume from the last day keeps only
+    the step it went on from there)."""
+    return json.loads(parent) if parent and kind in ("rewind", "fork", "continue") else None
+
+
 def branches(run) -> dict:
     """A run's own lineage (its segments) and the runs beside it that were branched from it."""
     run = Path(run)
@@ -177,8 +183,8 @@ def branches(run) -> dict:
     children = []
     for d in sorted(p for p in run.parent.rglob("run.db") if p.parent != run):
         for kind, parent in JN.read(d, "SELECT kind, parent FROM segments WHERE parent IS NOT NULL"):
-            p = json.loads(parent)
-            if Path(p["run"]).resolve() == run.resolve():
+            p = parent_of(kind, parent)
+            if p and Path(p["run"]).resolve() == run.resolve():
                 children.append({"run": str(d.parent), "kind": kind, "at": p["step"]})
-    return {"segments": [{"kind": k, "first_step": f, "code_sha": c, "parent": json.loads(p) if p else None} for k, f, c, p in segs],
+    return {"segments": [{"kind": k, "first_step": f, "code_sha": c, "parent": parent_of(k, p)} for k, f, c, p in segs],
             "branches": children}

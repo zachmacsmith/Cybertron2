@@ -386,7 +386,7 @@ def said(model) -> str:
 
 def cast(roles: dict) -> str:
     """Who plays, in words, for a title: "Ashfolk heads Fable 5.2, Reedfolk heads Opus 5.5, others Haiku 5.5"."""
-    names = lambda ms: " and ".join(said(m) for m in ms)
+    names = lambda ms: " and ".join(", ".join(said(m) for m in ms).rsplit(", ", 1))
     every = {m for x in roles.values() for ms in x.values() for m in ms}
     if len(every) == 1:
         return f"all {names(every)}"
@@ -394,6 +394,8 @@ def cast(roles: dict) -> str:
         return f"{len(every)} models"
     rest = {tuple(sorted(x.get("other") or ())) for x in roles.values() if x.get("other")}
     heads = {p: tuple(sorted(x.get("head") or ())) for p, x in roles.items()}
+    if len(rest) == 1 and set(heads.values()) == rest:
+        return f"a mix of {names(sorted(every))}"
     if len(rest) == 1:                                                      # the same models under every people's heads
         lead = [f"heads {names(next(iter(heads.values())))}"] if len(set(heads.values())) == 1 else [f"{p} heads {names(h)}" for p, h in heads.items() if h]
         return ", ".join([*lead, f"others {names(next(iter(rest)))}"])
@@ -417,7 +419,9 @@ def entry(run: Published, T: dict, F: dict, C: dict) -> dict:
     roles = {p: {s: [m for m, _ in c.most_common()] for s, c in x.items()} for p, x in sorted(roles.items())}
     started = min(r["started"] for r in run.rows("journal/steps.parquet", ["started"]))
     from cybertron2.engine import naming as NM
-    parent = next((json.loads(s["parent"]) for s in reversed(run.rows("journal/segments.parquet", ["parent"])) if s["parent"]), None)
+    from cybertron2.engine import branch as BR
+    segments = [BR.parent_of(s["kind"], s["parent"]) for s in run.rows("journal/segments.parquet", ["kind", "parent"])]
+    parent = next((p for p in reversed(segments) if p), None)
     return {"name": run.name, "run_id": NM._identity(F["meta"], started), "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)), "cast": cast(roles),
             "declared": json.loads(F["meta"].get("experiment") or "null"),
             "parent": {"run": Path(parent["run"]).name, "id": parent.get("id"), "step": parent.get("step")} if parent else None, "world_name": spec.get("name"), "world": world, "place": next(iter(spec.get("nodes") or {}), None), "seed": spec.get("seed"),

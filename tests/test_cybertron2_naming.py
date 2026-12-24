@@ -119,12 +119,22 @@ def test_the_catalogue_says_which_run_when_and_for_what(named, tmp_path):
     assert e["declared"] == {"experiment": "x", "arm": "y"} and e["cast"] == "all bots" and e["parent"] is None
 
 
+def test_a_run_resumed_from_its_last_day_has_no_parent(tmp_path):
+    from cybertron2.engine import tables as TB
+    out = R.run(SPEC, tmp_path / "a", days=2, bots=True, until="d0.memory")
+    R.run(None, out, mode="resume_last")
+    assert BR.branches(out)["segments"][-1]["parent"] is None
+    root = EX.publish([out], staging=tmp_path / "stage")
+    assert TB.after_publish(root, ["a"], [], "a/b", push=False)["a"]["parent"] is None
+
+
 def test_a_title_says_who_plays():
     from cybertron2.engine.tables import cast
     two = lambda a, b, ra, rb: {"Ashfolk": {"head": [a], "other": [ra]}, "Reedfolk": {"head": [b], "other": [rb]}}
     assert cast(two(F, O, H, H)) == "Ashfolk heads Fable 5.2, Reedfolk heads Opus 5.6, others Haiku 5.5"
     assert cast(two(O, H, O, H)) == "Ashfolk Opus 5.6, Reedfolk Haiku 5.5"
     assert cast(two(O, O, H, H)) == "heads Opus 5.6, others Haiku 5.5" and cast({"all": {"head": [H], "other": [H]}}) == "all Haiku 5.5"
+    assert cast({"all": {"head": [H, F, O], "other": [O, F, H]}}) == "a mix of Fable 5.2, Haiku 5.5 and Opus 5.6"
 
 
 def test_the_experiments_table_is_sound():
