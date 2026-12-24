@@ -23,7 +23,7 @@ PANELS = (("Fallowmere", "Fallowmere (all one model)", "o"), ("the Scattering", 
 WORLD = {"Fallowmere": "F", "the Scattering": "S", "Ashfolk": "W", "Reedfolk": "W"}
 
 
-def main():
+def values():
     S = M.series()
     pct = {}
     for key, _, _ in PANELS:
@@ -38,6 +38,15 @@ def main():
         for key, _, _ in PANELS:
             w[WORLD[key]].append(math.log(pct[(m, key)] / 100))
         pooled[m] = 100 * math.exp(sum(sum(v) / len(v) for v in w.values()) / 3)
+    return pct, pooled
+
+
+def pooled_values():
+    return values()[1]
+
+
+def main():
+    pct, pooled = values()
     order = sorted(M.MODELS, key=lambda m: pooled[m])
     fig, ax = plt.subplots(figsize=(10, 4.8))
     for y, m in enumerate(order):
