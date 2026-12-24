@@ -6,7 +6,9 @@ ECI: eci_measures.ECI (Epoch AI, as Zach copied it on 29 Nov) and the three valu
 169, Opus 5 164; no intervals).
 Share: scattering_ceiling.runs (seed 2311, night 99 counted), Opus 5 ext_opus5.json. Repeat runs (Haiku 5.5 seeds 2313-2316; Opus 5.6
 seed 2312): seeds_m5_100.json (each run.db, read as ext100_charts.read); those models stand at the mean of their runs, ± 1 SD.
-Fit: least squares of ln(person-days) on ECI over the eight seed-2311 models run to day 100 (Sonnet 4.5 was stopped at day 50: drawn, not
+Fit: a straight line, least squares of person-days on ECI, over the seven models run to day 100 other than Opus 5.6 (Zach, 24 Dec:
+"Make linear fit without opus 5.6"; linear and exponential tie on those seven, the quadratic overfits), drawn solid over their ECI
+and dashed on to 175, with Opus 5.6's distance from it marked. Not fitted: Opus 5.6, and Sonnet 4.5 (stopped at day 50: drawn, not
 fitted).
 
     python3 docs/review/39_monoculture/eci_100.py
@@ -45,14 +47,20 @@ def main():
                                                                                    # 24 Dec: "opus has just one extra run so don't do an error bar")
     runs = {m: [rows[m][0]] + [SEEDS[r]["pdays"] for r in REP.get(m, [])] for m in rows}
     val = {m: st.mean(v) for m, v in runs.items()}
-    fit = [m for m in ECI if m != "Sonnet 4.5"]
-    x = np.array([ECI[m] for m in fit]); y = np.log([val[m] for m in fit])
+    fit = [m for m in ECI if m not in ("Sonnet 4.5", "Opus 5.6")]
+    x = np.array([ECI[m] for m in fit]); y = np.array([val[m] for m in fit])
     a, b = np.polyfit(x, y, 1)
     r = np.corrcoef(x, y)[0, 1]
+    sd = float(np.std(y - (a * x + b), ddof=2))
 
     fig, ax = plt.subplots(figsize=(10.5, 6.6))
-    xs = np.linspace(141, 177, 100)
-    ax.plot(xs, np.exp(a * xs + b), color="#bbbbbb", lw=1.6, zorder=1)
+    lo_, hi_ = min(x) - 2, max(x)
+    ax.plot([lo_, hi_], [a * lo_ + b, a * hi_ + b], color="#bbbbbb", lw=1.6, zorder=1)
+    ax.plot([hi_, 177], [a * hi_ + b, a * 177 + b], color="#bbbbbb", lw=1.6, ls=(0, (4, 3)), zorder=1)
+    o6, p6 = val["Opus 5.6"], a * ECI["Opus 5.6"] + b
+    ax.annotate("", (ECI["Opus 5.6"], o6 - 25), (ECI["Opus 5.6"], p6), arrowprops=dict(arrowstyle="->", color=MUTED, lw=1.2), zorder=2)
+    ax.text(ECI["Opus 5.6"] + 0.5, (o6 + p6) / 2, f"+{o6 - p6:,.0f} above\nthe line", fontsize=9.5, color=MUTED, va="center")
+    ax.plot(ECI["Opus 5.6"], p6, "_", color=MUTED, ms=12, mew=1.5, zorder=2)
     for m in ECI:
         v, how = val[m], rows[m][1]
         c = COL[m]
@@ -83,18 +91,15 @@ def main():
     ax.set_ylabel("person-days lived, days 0 to 99", fontsize=11.5, color=INK)
     ax.set_title("World 1 (16 founders): person-days lived after 100 days against model capability", loc="left", fontsize=13.5,
                  color=INK)
-    ax.text(0.02, 0.97, f"fit: person-days grow {100 * (math.exp(a) - 1):.1f}% per ECI point (r = {r:+.2f} on the log; "
-            f"{len(fit)} models; one run each, Haiku 5.5 the mean of 5)", transform=ax.transAxes, fontsize=10.5, color=INK, va="top")
+    ax.text(0.02, 0.97, f"straight-line fit without Opus 5.6: +{a:.0f} person-days per ECI point (r = {r:+.2f}, {len(fit)} models)\n"
+            f"typical distance from the line: {sd:.0f} person-days; one run each, Haiku 5.5 the mean of 5", transform=ax.transAxes, fontsize=10.5, color=INK, va="top", linespacing=1.4)
     fig.text(0.01, 0.012, "ECI: Epoch AI as copied on 29 Nov 2026 (horizontal bars: its 95% intervals); Opus 5.6 175, Sonnet 5.6 169 "
              "and Opus 5 164 as given on 24 Dec (no intervals).\nSonnet 4.5 (hollow) was stopped at day 50, so it is drawn but not fitted. The grey "
-             "curve is the fit; it is not a forecast.\nHaiku 5.5 (five runs): the mean ± 1 standard deviation of the runs; faint ticks are the runs.", fontsize=8.5, color=MUTED)
+             "line is the fit (dashed past the models it was fitted to); it is not a forecast.\nHaiku 5.5 (five runs): the mean ± 1 standard deviation of the runs; faint ticks are the runs.", fontsize=8.5, color=MUTED)
     fig.subplots_adjust(left=0.1, right=0.97, top=0.92, bottom=0.19)
     fig.savefig(os.path.join(HERE, "eci_100.png"), dpi=150)
-    res = {m: round(val[m] - math.exp(a * ECI[m] + b), 1) for m in fit}
-    print("a", a, "r", r, "residuals (points)", res)
-    o = [m for m in fit if m != "Opus 5"]
-    a7, b7 = np.polyfit([ECI[m] for m in o], np.log([val[m] for m in o]), 1)
-    print("without Opus 5: predicted at 164", math.exp(a7 * 164 + b7), "actual", rows["Opus 5"][0])
+    print("a", a, "b", b, "r", r, "sd", sd, "Opus 5.6", o6, "line", p6,
+          "residuals", {m: round(val[m] - (a * ECI[m] + b)) for m in fit})
 
 
 main()
