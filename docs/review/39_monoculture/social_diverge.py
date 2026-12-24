@@ -82,7 +82,7 @@ def draw(A, shown, col, title, lead, foot, out, ms=11, base=BASE):
              color=INK, va="center")
     fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, title, fontsize=19.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
     fig.text(0.45 / W_IN, 1 - 2.16 / H_IN, lead, fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
-    ax = fig.add_axes((1.15 / W_IN, 1.25 / H_IN, (W_IN - 3.0) / W_IN, (H_IN - 4.55) / H_IN))
+    ax = fig.add_axes((1.15 / W_IN, 1.25 / H_IN, (W_IN - 3.2) / W_IN, (H_IN - 4.55) / H_IN))
     ax.axhline(0, color=col[base], lw=2.2, ls=(0, (5, 3)), zorder=2)
     for m in shown:                                    # lined up at each day: overlapping early is the point (Zach, 24 Dec)
         xs = list(DAYS[:len(A[m])])
@@ -99,7 +99,7 @@ def draw(A, shown, col, title, lead, foot, out, ms=11, base=BASE):
     for (m, v), ly in zip(ends, lab):
         ax.text(110.5, ly, f"{m}  {v:+.0f}%", va="center", ha="left", fontsize=12, color=INK, clip_on=False)
         ax.plot([104, 109.5], [v, ly], color=col[m], lw=1, clip_on=False)
-    ax.text(110.5, 0, f"{base} (baseline)", va="center", ha="left", fontsize=12, color=INK, clip_on=False)
+    ax.text(110.5, 0, f"{base} (baseline)", va="center", ha="left", fontsize=11, color=INK, clip_on=False)
     ax.set_xlim(19, 104)
     ax.set_xticks(DAYS, [f"day {t}" for t in DAYS])
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"+{v:.0f}%" if v > 0 else f"{v:.0f}%"))
