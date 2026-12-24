@@ -217,6 +217,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | Q-260 | **Should the ladder worlds (Twinmere, Fairwater, Wealdmarch) be rebuilt with every village mixed, as Narrowdale was? As built 14 Dec (bicultural_world_3.md, never decided) each people's farmers and herders share a home village of their own and only the craft households live in mixed villages; in Wealdmarch the peoples barely speak across (11 of about 3,900 utterances heard in the mixed villages, arm 4). And do the Sonnet runs 8 and 9 go on in the built layout, for comparison with runs 4 to 7b?** | | bench |
 | ~~Q-261~~ | **Restart the Sonnet chain (Wealdmarch run 8 from day 38, then run 9) now that a container restart stopped it, alongside the six 5.6 runs that share the usage window?** | | bench |
 | ~~Q-262~~ | **Free disk for the Wealdmarch 5.6 pair (runs 10 and 11, about 11 GB): delete the local copies of the Haiku controls 6, 6b, 7, 7b (13 GB, all published to Hugging Face at day 100)?** | | bench |
+| Q-263 | **Queue Scattering repeat runs to day 100 (2 more each of Opus 5.6 and Opus 5.5, then 2 of Sonnet 5.6; roughly $1,300-2,100 before pricing from the published runs) after Wealdmarch run 14, and drop or postpone runs 9 and 15 (Opus 5.5 heads against Sonnet 5.5 heads, about $480)?** | | bench |
 
 ## Offers and promises
 
