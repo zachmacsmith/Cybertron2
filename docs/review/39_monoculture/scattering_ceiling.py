@@ -69,10 +69,10 @@ def main():
         if extra:
             ax.barh(y, 100 * extra / C, left=v, height=0.6, color="white", edgecolor=COL[m], hatch="///", lw=0.8, zorder=2)
             end = v + 100 * extra / C
-        ax.text(end + 0.25, y, f"{v:.0f}%" + ("*" if extra else ""), va="center", ha="left", fontsize=14, color=INK)
+        ax.text(end + 0.25, y, f"{v:.0f}\u2013{end:.0f}%\u2020" if extra else f"{v:.0f}%", va="center", ha="left", fontsize=14, color=INK)
         alive = how[0] in ("alive", "stopped")
         col.plot(0.2, y, marker=PERSON if alive else GRAVE, ms=21 if alive else 17, color=GREEN if alive else GREY, mew=0, zorder=3)
-        col.text(0.35, y, str(how[1]) + ("*" if how[0] == "stopped" else ""), va="center", ha="left", fontsize=14,
+        col.text(0.35, y, str(how[1]) + ("\u2020" if how[0] == "stopped" else ""), va="center", ha="left", fontsize=14,
                  color=GREEN if alive else GREY, fontweight="bold" if alive else "normal")
         print(f"{m}: {pd_} person-days, {v:.1f}% of the ceiling ({C:.0f}); {how}")
     ax.set_yticks([-i for i in range(len(rows))], [r[0] for r in rows], fontsize=13.5)
@@ -92,8 +92,8 @@ def main():
         col.text(0.35, yy, lab, va="center", ha="left", fontsize=10, color=c, clip_on=False)
     ax.set_title("The Scattering: cumulative person-days lived as percentage of\nmaximum possible unconstrained population growth "
                  "(one run each)", loc="left", fontsize=16, fontweight="bold", color=INK, pad=14)
-    fig.text(0.01, 0.015, "* Sonnet 4.5 was stopped at day 49 with "
-             "2 alive (the model is retired); hatched: what it would add if both lived to day 98.", fontsize=9.5, color=MUTED)
+    fig.text(0.01, 0.015, "\u2020 Sonnet 4.5 was stopped at day 49 with "
+             "2 alive (the model is retired); hatched indicates extrapolation if both survived to day 98.", fontsize=9.5, color=MUTED)
     fig.tight_layout(rect=(0, 0.035, 1, 1))
     fig.savefig(os.path.join(HERE, "scattering_ceiling.png"), dpi=200)
 
