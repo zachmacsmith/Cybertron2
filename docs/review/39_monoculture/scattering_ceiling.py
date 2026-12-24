@@ -21,7 +21,7 @@ from matplotlib.path import Path  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 INK, MUTED, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
-H = 99      # the last day the runs played (days 0 to 99); night 99 from ext100_day99.json (no dawn 100 to read it from)
+H = 99      # shown 1-indexed on the charts (Zach, 24 Dec: "just say day 100 on chart? Same thing if 1 indexed"): the last day the runs played (days 0 to 99); night 99 from ext100_day99.json (no dawn 100 to read it from)
 COL = {"Opus 5.6": "#0d6e4c", "Sonnet 5.6": "#8a2f0c", "Opus 5.5": "#1baf7a", "Sonnet 5.5": "#eb6834", "Haiku 5.5": "#3a6fb0",
        "Sonnet 5": "#e87ba4", "Sonnet 4.5": "#d9a441", "Haiku 4.5": "#7b61c9"}
 
@@ -74,7 +74,7 @@ def wealdmarch(end=99):
         for p in ("Ashfolk", "Reedfolk"):
             gone = [d for d in sorted(S[p][m]) if S[p][m][d][0] == 0]
             if gone and alive:
-                notes.append(f"{m}'s {p} died out on day {gone[0]}.")
+                notes.append(f"{m}'s {p} died out on day {gone[0] + 1}.")
         rows.append((m, pd_, ("alive", alive) if alive else ("died", max(min(d for d in S[p][m] if S[p][m][d][0] == 0)
                                                                           for p in ("Ashfolk", "Reedfolk"))), 0))
     return rows, C, notes
@@ -97,7 +97,7 @@ def main(world="the Scattering", prefix="m5", out="scattering_ceiling.png", rows
         ax.text(end + 0.25, y, f"{v:.0f}\u2013{end:.0f}%\u2020" if extra else f"{v:.0f}%", va="center", ha="left", fontsize=14, color=INK)
         alive = how[0] in ("alive", "stopped")
         col.plot(0.2, y, marker=PERSON if alive else GRAVE, ms=21 if alive else 17, color=GREEN if alive else GREY, mew=0, zorder=3)
-        col.text(0.35, y, str(how[1]) + ("\u2020" if how[0] == "stopped" else ""), va="center", ha="left", fontsize=14,
+        col.text(0.35, y, str(how[1] + (1 if how[0] == "died" else 0)) + ("\u2020" if how[0] == "stopped" else ""), va="center", ha="left", fontsize=14,
                  color=GREEN if alive else GREY, fontweight="bold" if alive else "normal")
         print(f"{m}: {pd_} person-days, {v:.1f}% of the ceiling ({C:.0f}); {how}")
     ax.set_yticks([-i for i in range(len(rows))], [r[0] for r in rows], fontsize=13.5)
@@ -113,7 +113,7 @@ def main(world="the Scattering", prefix="m5", out="scattering_ceiling.png", rows
     ax.tick_params(axis="y", colors=INK, length=0)
     col.set_xlim(0, 1)
     col.axis("off")
-    for k, (mk, ms, c, lab) in enumerate(((PERSON, 14, GREEN, f"alive at day {last}"), (GRAVE, 12, GREY, "day it died out"))):
+    for k, (mk, ms, c, lab) in enumerate(((PERSON, 14, GREEN, f"alive at day {last + 1}"), (GRAVE, 12, GREY, "day it died out"))):
         yy = 0.68 + 0.34 * (1 - k)
         col.plot(0.2, yy, marker=mk, ms=ms, color=c, mew=0, clip_on=False)
         col.text(0.35, yy, lab, va="center", ha="left", fontsize=10, color=c, clip_on=False)
@@ -121,8 +121,8 @@ def main(world="the Scattering", prefix="m5", out="scattering_ceiling.png", rows
                  f"({sub or 'one run each'})", loc="left", fontsize=16, fontweight="bold", color=INK, pad=14)
     foot = list(notes)
     if any(r[3] for r in rows):
-        foot.append("\u2020 Sonnet 4.5 was stopped at day 49 with 2 alive (Anthropic retired the model before runs were extended to "
-                    "100 days);\nhatched indicates extrapolation if both survived to day 99.")
+        foot.append("\u2020 Sonnet 4.5 was stopped at day 50 with 2 alive (Anthropic retired the model before runs were extended to "
+                    "100 days);\nhatched indicates extrapolation if both survived to day 100.")
     if foot:
         fig.text(0.01, 0.015, "\n".join(foot), fontsize=9.5, color=MUTED)
     h = fig.get_figheight()
