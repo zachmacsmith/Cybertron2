@@ -130,7 +130,7 @@ def windows_chart():
              color=INK, va="center")
     fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, "World 1: average people alive in\neach 25-day stretch",
              fontsize=19.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
-    fig.text(0.45 / W_IN, 1 - 1.65 / H_IN, "AI models run a simulated village of 16 founders for 100 days. Each dot is\nhow many people "
+    fig.text(0.45 / W_IN, 1 - 1.82 / H_IN, "AI models run a simulated village of 16 founders for 100 days. Each dot is\nhow many people "
              "were alive on an average day of that stretch.", fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
     ax = fig.add_axes((1.0 / W_IN, 1.25 / H_IN, (W_IN - 2.85) / W_IN, (H_IN - 4.0) / H_IN))
     ax.axhline(16, color="#9a9a9a", lw=1, ls=(0, (3, 3)), zorder=1)
