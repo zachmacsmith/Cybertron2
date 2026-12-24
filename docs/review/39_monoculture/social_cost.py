@@ -112,5 +112,63 @@ def scattering():
     print([(m, round(v, 1), round(c, 2)) for m, v, c in rows])
 
 
-pooled()
-scattering()
+def scatter(rows, col, title, lead, foot, out, top, nudge=None):
+    """one dot per model: cost per person-day across (log: Haiku 5.5 to Opus 5.6 is 50 times), share of the maximum up (Zach, 24 Dec:
+    "Surely this is two axes and so should be dots or soemthing?")"""
+    W, H = S.W_IN, S.H_IN
+    fig = frame(title, lead)
+    ax = fig.add_axes((1.05 / W, 1.6 / H, (W - 1.55) / W, (H - 4.25) / H))
+    for m, v, c in rows:
+        ax.plot(c, v, "o", color=col[m], ms=15, mec="white", mew=1.8, zorder=3)
+        dx, dy, ha = (nudge or {}).get(m, (12, 0, "left"))
+        ax.annotate(f"{m}", (c, v), xytext=(dx, dy), textcoords="offset points", fontsize=12.5, color=S.INK, va="center", ha=ha,
+                    zorder=4)
+    ax.set_xscale("log")
+    ax.set_xlim(0.3, 60)
+    ax.set_xticks([0.5, 1, 2, 5, 10, 20, 50], ["0.5\u00a2", "1\u00a2", "2\u00a2", "5\u00a2", "10\u00a2", "20\u00a2", "50\u00a2"])
+    ax.xaxis.set_minor_locator(plt.NullLocator())
+    ax.set_ylim(0, top)
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0f}%"))
+    ax.grid(color=S.GRID, lw=0.6, zorder=0)
+    for s_ in ("top", "right"):
+        ax.spines[s_].set_visible(False)
+    for s_ in ("left", "bottom"):
+        ax.spines[s_].set_color("#9a9a9a")
+    ax.tick_params(colors=S.MUTED, labelsize=11, length=0)
+    ax.set_xlabel("cost per person-day lived (US cents, log scale)", fontsize=11, color=S.MUTED)
+    ax.set_ylabel("share of maximum possible person-days", fontsize=11, color=S.MUTED)
+    ax.text(0.98, 0.97, "lives more \u2191\ncosts less \u2190", transform=ax.transAxes, ha="right", va="top", fontsize=10,
+            color=S.MUTED, linespacing=1.4)
+    fig.text(0.45 / W, 0.3 / H, foot, fontsize=8.5, color=S.MUTED, linespacing=1.35)
+    fig.savefig(os.path.join(S.HERE, out), dpi=S.DPI)
+    plt.close(fig)
+
+
+def scatters():
+    L = P.share_logs()
+    c1, c3 = cents("m5"), cents("m1b")
+    rows = [(m, 100 * math.exp(sum(L[m].values()) / 3), math.exp((math.log(c1[m]) + math.log(c3[m])) / 2)) for m in P.MODELS]
+    scatter(rows, P.COL, "Person-days lived after 100 days\nagainst what each one cost",
+            "AI models run simulated villages for 100 days. Up: person-days lived as a share\nof the most possible (geometric mean "
+            "of 3 worlds). Across: the model's API cost\nfor each person-day its villages lived (geometric mean of worlds 1 and 3).",
+            "One run each per world. Cost: the API price of all the model's calls in a run, over the person-days it lived. World 2\n"
+            "is left out of the cost: its runs mix two models' household heads with Haiku 5.5 households, so a run's cost\nis not "
+            "one model's.", "social_cost_scatter.png", 35,
+            nudge={"Sonnet 5.6": (-12, 0, "right"), "Opus 5.5": (12, 0, "left")})
+    C = json.load(open(os.path.join(S.HERE, "ceiling.json")))["the Scattering"]["pdays"]["median"][SC.H]
+    col = dict(P.COL, **{m: SC.COL[m] for m in ("Sonnet 5", "Sonnet 4.5", "Haiku 4.5")})
+    rows = [(m + ("\u2020" if m == "Sonnet 4.5" else ""), 100 * pd_ / C, c1[m]) for m, pd_, _, _ in SC.runs("m5")]
+    col["Sonnet 4.5\u2020"] = col["Sonnet 4.5"]
+    scatter(rows, col, "World 1: person-days lived after 100\ndays against what each one cost",
+            "AI models run a simulated village of 16 founders for 100 days. Up: person-days\nlived as a share of the most possible. "
+            "Across: the model's API cost for each\nperson-day its village lived.",
+            "One run each. Cost: the API price of all the model's calls in the run, over the person-days it lived; a village that\n"
+            "died out stops costing too. \u2020 Sonnet 4.5 was stopped at day 50 (Anthropic retired the model before runs were\n"
+            "extended to 100 days): its share and cost are for its 50 days.", "social_cost_scatter_scattering.png", 30,
+            nudge={"Sonnet 5": (12, 6, "left"), "Sonnet 4.5\u2020": (12, -6, "left"), "Sonnet 5.6": (-12, 0, "right")})
+
+
+if __name__ == "__main__":
+    pooled()
+    scattering()
+    scatters()
