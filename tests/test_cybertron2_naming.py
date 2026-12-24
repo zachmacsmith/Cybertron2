@@ -150,6 +150,19 @@ def test_the_experiments_table_is_sound():
     assert XP.problems(t) == [] and len(t["experiments"]) > 30
 
 
+def test_a_comparisons_faults_are_named():
+    line = lambda a, b: {"roles": {"A": {"head": [a], "other": [H]}, "B": {"head": [b], "other": [H]}}}
+    t = {"areas": {}, "worlds": {}, "experiments": [], "ceilings": {},
+         "setups": {"w": {"world": "W", "plays": "heads", "peoples": ["A", "B"], "runs": [{"run": "r1", "models": ["Opus 5.6", "Fable 5.2"]},
+                                                                                         {"run": "r2", "models": ["Opus 5.6", "Fable 5.2"]}]}},
+         "sets": {"s": {"title": "t", "question": "q", "day": 9, "setups": ["w"], "models": ["Opus 5.6"], "counts": {"w": ["r1", "r9"]}, "pilots": ["r3"]}}}
+    found = XP.problems(t, ["r1", "r2", "r3", "r4"], {"r1": line(O, F), "r2": line(F, O)})
+    assert found == ["setup w: r2 is filed under Opus 5.6 for the A, but was played by heads ['Fable 5.2'], others ['Haiku 5.5']",
+                     "setup w: r2 is filed under Fable 5.2 for the B, but was played by heads ['Opus 5.6'], others ['Haiku 5.5']",
+                     "set s: r9 counts in w, which has no such run"]
+    assert XP.unsorted(t, ["r1", "r2", "r3", "r4"]) == ["r4"]
+
+
 def test_the_tables_faults_are_named():
     x = {"id": "e", "area": "a", "title": "t", "question": "q", "status": "done", "runs": [{"run": "r1"}, {"run": "r1"}, {"run": "gone"}]}
     t = {"areas": {"a": "A"}, "worlds": {}, "experiments": [x]}

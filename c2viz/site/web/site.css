@@ -8,7 +8,7 @@ nav, .meta, .k, .cap, table, .legend, .stat { font-family: "IBM Plex Sans", syst
 header.site { display: flex; justify-content: space-between; align-items: center; padding: 22px 0 14px; gap: 16px; flex-wrap: wrap; }
 .mark { font: 600 18px "IBM Plex Sans", sans-serif; color: var(--text); letter-spacing: -0.01em; display: flex; align-items: center; } .mark:hover { text-decoration: none; }
 .mark i { width: 10px; height: 10px; background: var(--field); box-shadow: 10px 0 0 var(--river), 5px -8px 0 #d9a25e; display: inline-block; margin-right: 22px; }
-nav { display: flex; gap: 22px; font-size: 14px; } nav a { color: var(--muted); } nav a.on { color: var(--text); }
+nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 14px; } nav a { color: var(--muted); } nav a.on { color: var(--text); }
 .ridge { display: block; width: 100%; height: 16px; }
 h1 { font-size: 40px; line-height: 1.12; font-weight: 600; margin: 0 0 16px; letter-spacing: -0.015em; }
 .lede { font-size: 18px; color: #333; margin: 0 0 20px; }

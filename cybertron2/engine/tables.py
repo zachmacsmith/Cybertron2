@@ -284,7 +284,7 @@ def series(run: Published, T: dict, F: dict) -> dict:
     """A run in numbers a day (index 0 is day 0): for each group of one people, seat (head, other, child) and model, and for the world."""
     n = F["last"] + 1
     zero = lambda: [0] * n
-    group_of, groups, spot = {}, {}, {}
+    group_of, groups, spot, people = {}, {}, {}, {}                         # people: whose household it is, in a world of two peoples
 
     def group(day, name):
         g = group_of.get((day, name)) or group_of.get(name)
@@ -301,6 +301,7 @@ def series(run: Published, T: dict, F: dict) -> dict:
         if r["alive"]:
             h = spot.setdefault(r["household"] or "none", zero())
             h[r["day"]] += 1
+            people.setdefault(r["household"] or "none", r["people"])
     for r in T["happenings"]:
         x = group(r["day"], r["who"]) if 0 <= (r["day"] if r["day"] is not None else -1) < n else None
         if x is None:
@@ -365,7 +366,7 @@ def series(run: Published, T: dict, F: dict) -> dict:
     return {"version": VERSION, "run": run.name, "days": n, "calendar": F["spec"].get("calendar"),
             "groups": [{"people": g[0], "seat": g[1], "model": g[2], **{k: rnd(v) for k, v in x.items()}} for g, x in sorted(groups.items(), key=str)],
             "food": rnd(food), "firewood": rnd(fuel), "food_flow": {k: rnd(v) for k, v in sorted(flow.items())}, "cost_usd": cost,
-            "households": {h: {"alive": v, "food": rnd(held.get(h, zero()))} for h, v in sorted(spot.items())}, "contact": contact}
+            "households": {h: {"people": people.get(h), "alive": v, "food": rnd(held.get(h, zero()))} for h, v in sorted(spot.items())}, "contact": contact}
 
 
 # ---------------------------------------------------------------------- the catalogue

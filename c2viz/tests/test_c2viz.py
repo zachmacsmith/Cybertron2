@@ -5,6 +5,7 @@ the renderer's modules load in order. When the engine changes, these say where c
 """
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -93,3 +94,10 @@ def test_weather_by_place_with_the_scheduler(tmp_path):
         assert d["sky"]["type"] and "storms" in d["sky"]
         for v in d["places"].values():
             assert {"temp", "low", "rain", "wind", "fog", "storm", "frost", "coming"} <= set(v)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_the_compare_pages_arithmetic():
+    """The website's comparison of models: which runs count, what is left out, and how worlds are pooled."""
+    r = subprocess.run(["node", str(ROOT / "c2viz/tests/compare_test.mjs")], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
