@@ -32,6 +32,8 @@ import mono_bi_2x2 as MB  # noqa: E402  (imports weald56_paused as MB.W)
 HERE = S.HERE
 INK, MUTED, GRID, W_IN, H_IN = S.INK, S.MUTED, S.GRID, S.W_IN, S.H_IN
 ORDER = ("Opus 5.6", "Opus 5.5", "Sonnet 5.6", "Sonnet 5.5", "Haiku 5.5")     # the pooled chart's order
+EXTRA = ("Opus 5",)                                                             # World 1 only
+COLS = dict(P.COL, **{"Opus 5": "#7a9a3a"})                                     # scattering_ceiling.COL's
 PANELS = (("m5", "World 1 (16 people)"), ("Ashfolk", "World 2a* (32 people)"), ("Reedfolk", "World 2b* (32 people)"),
           ("m1b", "World 3 (12 people)"))
 
@@ -51,6 +53,10 @@ def series():
             if r in X and X[r]["last_day"] == 98 and alive.get(99, 0) > 0:
                 alive[100] = X[r]["alive99"]
             out[pre][m] = (alive, dict(zip(e["day"], e["food"])))
+    o5 = json.load(open(os.path.join(HERE, "ext_opus5.json")))           # World 1 only, run 24 Dec (Zach, 24 Dec: "also the population
+    alive = {d + 1: a for d, a in zip(o5["day"], o5["alive"])}             # and food over time charts for world 1 ... with opus 5")
+    alive[0] = 16
+    out["m5"]["Opus 5"] = (alive, dict(zip(o5["day"], o5["food"])))
     W = MB.W
     for p in ("Ashfolk", "Reedfolk"):
         out[p] = {}
@@ -101,9 +107,9 @@ def chart(key, title, lead, out, fmt, log=None, sqrt=None):
              color=INK, va="center")
     fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, title, fontsize=19.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
     fig.text(0.45 / W_IN, 1 - 1.4 / H_IN, lead, fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
-    hs = [Line2D([], [], color=P.COL[m], lw=2.6) for m in ORDER]
-    fig.legend(hs, list(ORDER), loc="upper left", bbox_to_anchor=(0.36 / W_IN, 1 - 2.08 / H_IN), ncol=5, frameon=False,
-               fontsize=10.5, handlelength=1.6, columnspacing=1.1, handletextpad=0.5, labelcolor=INK)
+    hs = [Line2D([], [], color=COLS[m], lw=2.6) for m in ORDER + EXTRA]
+    fig.legend(hs, list(ORDER) + ["Opus 5 (World 1)"], loc="upper left", bbox_to_anchor=(0.36 / W_IN, 1 - 2.08 / H_IN), ncol=6,
+               frameon=False, fontsize=9.5, handlelength=1.3, columnspacing=0.9, handletextpad=0.4, labelcolor=INK)
     ms = [Line2D([], [], color=MUTED, marker="o", ls="", ms=5), Line2D([], [], color=MUTED, marker="x", ls="", ms=6, mew=1.8)]
     fig.legend(ms, ["alive at day 100", "died out"], loc="upper left", bbox_to_anchor=(0.36 / W_IN, 1 - 2.36 / H_IN), ncol=2,
                frameon=False, fontsize=10, handlelength=1.0, columnspacing=1.4, handletextpad=0.4, labelcolor=MUTED)
@@ -113,17 +119,17 @@ def chart(key, title, lead, out, fmt, log=None, sqrt=None):
         ax = fig.add_axes(((0.85 + c * (aw + 1.1)) / W_IN, (bot + (1 - r) * (gh + vgap)) / H_IN, aw / W_IN, gh / H_IN))
         ax.set_title(name, loc="left", fontsize=12, fontweight="bold", color=INK, pad=6)
         ends = []
-        for m in reversed(ORDER):
+        for m in [x for x in reversed(ORDER + EXTRA) if x in D[p]]:
             s = D[p][m]
             pts = sorted(s[0 if key == "alive" else 1].items())
             xs, ys = [x for x, _ in pts], [y for _, y in pts]
             if log:
                 ys = [max(y, log[0]) for y in ys]
-            ax.plot(xs, ys, color=P.COL[m], lw=1.9, solid_joinstyle="round", zorder=3)
+            ax.plot(xs, ys, color=COLS[m], lw=1.9, solid_joinstyle="round", zorder=3)
             if s[2] is not None:
-                ax.plot(xs[-1], ys[-1], marker="x", color=P.COL[m], ms=6.5, mew=2, zorder=4, clip_on=False)
+                ax.plot(xs[-1], ys[-1], marker="x", color=COLS[m], ms=6.5, mew=2, zorder=4, clip_on=False)
             else:
-                ax.plot(xs[-1], ys[-1], marker="o", color=P.COL[m], ms=4.5, zorder=4, clip_on=False)
+                ax.plot(xs[-1], ys[-1], marker="o", color=COLS[m], ms=4.5, zorder=4, clip_on=False)
                 ends.append((m, xs[-1], ys[-1]))
         ax.set_xlim(0, 100)
         if sqrt:                                       # square-root scale shared by every panel, 0 to sqrt
@@ -141,7 +147,7 @@ def chart(key, title, lead, out, fmt, log=None, sqrt=None):
             lab = spread([e[2] for e in ends], top * 0.075) if ends else []
         if ends:
             for (m, x, y), ly in zip(ends, lab):
-                ax.text(103, ly, fmt(y), va="center", ha="left", fontsize=9.5, color=P.COL[m], fontweight="bold", clip_on=False)
+                ax.text(103, ly, fmt(y), va="center", ha="left", fontsize=9.5, color=COLS[m], fontweight="bold", clip_on=False)
         ax.set_xticks(range(0, 101, 25))
         if sqrt:
             ax.yaxis.set_major_locator(plt.FixedLocator([0, 100, 500, 1000, 2000, 4000]))
