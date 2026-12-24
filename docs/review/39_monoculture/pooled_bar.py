@@ -94,9 +94,7 @@ def draw(base, out):
     if share:
         ax.set_xlim(0, 40)
         ax.set_xticks(range(0, 41, 10), [f"{t}%" for t in range(0, 41, 10)])
-        ax.set_xlabel(f"person-days lived to day {H}, as a share of the demographic ceiling of the same starting people "
-                      "(geometric mean over the three worlds)", fontsize=9, color=MUTED)
-        title = "Each model as a share of what its starting people could have lived, pooled with each world equal"
+        title = "Cumulative person-days lived as percentage of maximum possible unconstrained population growth (mean of 3 worlds)"
     else:
         xs = [0.0] + [x for r in rows if r[0] != base for x in [r[1]] + list(r[2].values())]
         lo, hi = min(xs) - 0.15, max(xs) + 0.3
@@ -114,13 +112,14 @@ def draw(base, out):
     ax.tick_params(axis="y", colors=INK, length=0)
     ax.legend(handles=[Line2D([], [], marker=MK[w], ls="", color="#bbbbbb", mec=INK, label=w + ", one run") for w in MK],
               fontsize=8.5, frameon=False, loc="lower right")
-    ax.set_title(title, loc="left", fontsize=12, color=INK)
+    ax.set_title(title, loc="left", fontsize=11.5 if share else 12, color=INK)
     note = ("Ceiling: the engine's birth and death rules from each world's day-0 people, every adult paired, never hungry; the same "
             "for every model, so the gaps between models are as in the other charts."
             if share else f"Each marker is one run of the model against one run of {base}.")
-    fig.text(0.01, 0.01, "Fallowmere and the Scattering: every person plays the model. Wealdmarch: only the heads (Haiku 5.5: the "
-             "all-Haiku run). No noise interval (run-to-run noise measured only on Haiku 5.5 and Sonnet 5.5).\n" + note, fontsize=8, color=MUTED, wrap=True)
-    fig.tight_layout(rect=(0, 0.1 if share else 0.07, 1, 1))
+    if not share:
+        fig.text(0.01, 0.01, "Fallowmere and the Scattering: every person plays the model. Wealdmarch: only the heads (Haiku 5.5: the "
+                 "all-Haiku run). No noise interval (run-to-run noise measured only on Haiku 5.5 and Sonnet 5.5).\n" + note, fontsize=8, color=MUTED, wrap=True)
+    fig.tight_layout(rect=(0, 0 if share else 0.07, 1, 1))
     path = os.path.join(HERE, out)
     fig.savefig(path, dpi=200)
     print(path, {r[0]: (f"{100 * math.exp(r[1]):.1f}%" if share else pct(r[1])) for r in rows})
