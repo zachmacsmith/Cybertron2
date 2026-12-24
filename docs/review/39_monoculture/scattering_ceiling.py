@@ -51,7 +51,7 @@ def runs():
 def main():
     C = json.load(open(os.path.join(HERE, "ceiling.json")))["the Scattering"]["pdays"]["median"][H]
     rows = sorted(runs(), key=lambda r: -r[1])
-    fig, ax = plt.subplots(figsize=(10, 6.4))
+    fig, ax = plt.subplots(figsize=(11, 6.4))
     for i, (m, pd_, note, extra) in enumerate(rows):
         y = -i
         v = 100 * pd_ / C
@@ -60,13 +60,13 @@ def main():
         if extra:
             ax.barh(y, 100 * extra / C, left=v, height=0.6, color="white", edgecolor=COL[m], hatch="///", lw=0.8, zorder=2)
             end = v + 100 * extra / C
-        ax.text(end + 0.4, y, f"{v:.0f}%", va="center", ha="left", fontsize=14, color=INK)
-        ax.text(end + 0.9 + 0.62 * len(f"{v:.0f}%"), y, note + (" (hatched: if both lived to day 98)" if extra else ""), va="center", ha="left",
-                fontsize=10.5, color=MUTED)
+        t = ax.text(end + 0.25, y, f"{v:.0f}%", va="center", ha="left", fontsize=14, color=INK)
+        ax.annotate(note + (" (hatched: if both lived to day 98)" if extra else ""), xy=(1, 0.5), xycoords=t, xytext=(7, 0),
+                    textcoords="offset points", va="center", ha="left", fontsize=10.5, color=MUTED)
         print(f"{m}: {pd_} person-days, {v:.1f}% of the ceiling ({C:.0f}); {note}")
     ax.set_yticks([-i for i in range(len(rows))], [r[0] for r in rows], fontsize=13.5)
-    ax.set_xlim(0, 40)
-    ax.set_xticks(range(0, 41, 10), [f"{t}%" for t in range(0, 41, 10)])
+    ax.set_xlim(0, 26.5)
+    ax.set_xticks(range(0, 26, 5), [f"{t}%" for t in range(0, 26, 5)])
     ax.grid(axis="x", color=GRID, lw=0.6, zorder=0)
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
