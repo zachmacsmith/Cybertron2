@@ -284,6 +284,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | O-250 | **LinkedIn carousel: the pooled chart then worlds 1, 2, 3 as a 4-page PDF; world charts on a shared 0-40% scale and in the pooled model order (older models below in World 1)** | ask Zach | 2026-12-31 | bench |
 | ~~O-251~~ | **Add an Opus 5 run in World 1 (the Scattering), seed 2311, to day 100 on 00c8cb9b (spec as mono_m5_opus55 with the model changed); est. $150-400 subscription-equivalent; now in parallel or after the Scattering repeats** | ask Zach | 2026-12-31 | bench |
 | O-252 | **Split World 2 into 2a and 2b on the person-days bar charts too (pooled legend and the World 2 bar chart), to match the population and food social charts** | ask Zach | 2026-12-31 | bench |
+| O-253 | **Food per person alive (nights of food per head) as a social chart, instead of or beside total food held** | ask Zach | 2026-12-31 | bench |
 
 ## Flagged for later (deferred)
 
