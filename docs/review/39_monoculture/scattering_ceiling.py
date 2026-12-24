@@ -71,7 +71,7 @@ def main(world="the Scattering", prefix="m5", out="scattering_ceiling.png"):
         if extra:
             ax.barh(y, 100 * extra / C, left=v, height=0.6, color="white", edgecolor=COL[m], hatch="///", lw=0.8, zorder=2)
             end = v + 100 * extra / C
-        ax.text(end + 0.25, y, f"{v:.1f}\u2013{end:.1f}%\u2020" if extra else f"{v:.1f}%", va="center", ha="left", fontsize=14, color=INK)
+        ax.text(end + 0.25, y, f"{v:.0f}\u2013{end:.0f}%\u2020" if extra else f"{v:.0f}%", va="center", ha="left", fontsize=14, color=INK)
         alive = how[0] in ("alive", "stopped")
         col.plot(0.2, y, marker=PERSON if alive else GRAVE, ms=21 if alive else 17, color=GREEN if alive else GREY, mew=0, zorder=3)
         col.text(0.35, y, str(how[1]) + ("\u2020" if how[0] == "stopped" else ""), va="center", ha="left", fontsize=14,
