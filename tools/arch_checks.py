@@ -319,8 +319,9 @@ def play(args) -> int:
         R.run(args.spec, out, days=args.days, bots=bots)
     con = sqlite3.connect(str(out / "run.db"))
     steps, final = {}, None
-    for step, _, cp in JN.checkpoints(con):
-        final = cp["world"]
+    # through checkpoint(), which every engine this may play has: the merge base's journal can be older than this tree's
+    for step, attempt in con.execute("SELECT step, attempt FROM steps WHERE status = 'committed' ORDER BY rowid"):
+        final = JN.checkpoint(out / "run.db", step, attempt)["world"]
         steps[step] = hashlib.sha256(canonical(final).encode()).hexdigest()[:16]
     counts = collections.Counter(f"event {k}" for (k,) in con.execute("SELECT kind FROM events"))
     blobs = dict(con.execute("SELECT sha, z FROM blobs"))

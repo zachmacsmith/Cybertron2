@@ -73,7 +73,8 @@ def check(run_dir) -> dict:
     run_dir = Path(run_dir)
     con = sqlite3.connect(str(run_dir / "run.db"))
     w = World(json.loads((run_dir / "run.json").read_text())["spec"])
-    cks = [(s, a, json.dumps(cp["world"])) for s, a, cp in JN.checkpoints(con)]
+    cks = [(s, a, json.dumps(JN.checkpoint(run_dir / "run.db", s, a)["world"])) for s, a in
+           con.execute("SELECT step, attempt FROM steps WHERE status = 'committed' ORDER BY rowid")]
     diffs, errors = {}, []
     for (_, _, z0), (s1, a1, z1) in zip(cks, cks[1:], strict=False):
         w.s = json.loads(z0)
