@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 INK, MUTED, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 H = 99      # shown 1-indexed on the charts (Zach, 24 Dec: "just say day 100 on chart? Same thing if 1 indexed"): the last day the runs played (days 0 to 99); night 99 from ext100_day99.json (no dawn 100 to read it from)
 COL = {"Opus 5.6": "#0d6e4c", "Sonnet 5.6": "#8a2f0c", "Opus 5.5": "#1baf7a", "Sonnet 5.5": "#eb6834", "Haiku 5.5": "#3a6fb0",
-       "Sonnet 5": "#e87ba4", "Sonnet 4.5": "#d9a441", "Haiku 4.5": "#7b61c9"}
+       "Sonnet 5": "#e87ba4", "Sonnet 4.5": "#d9a441", "Haiku 4.5": "#7b61c9", "Opus 5": "#7a9a3a"}
 
 
 def runs(prefix="m5"):

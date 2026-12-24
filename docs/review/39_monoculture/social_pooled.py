@@ -134,7 +134,10 @@ def scattering():
     import json
     import scattering_ceiling as SC
     C = json.load(open(os.path.join(HERE, "ceiling.json")))["the Scattering"]["pdays"]["median"][SC.H]
-    world(1, SC.runs("m5"), C, "AI models run a simulated village of 16 founders for 100 days.",
+    rows = SC.runs("m5")
+    o5 = json.load(open(os.path.join(HERE, "ext_opus5.json")))       # run 24 Dec (Zach, 24 Dec: "update ... the world 1 one ... to add opus 5")
+    rows.append(("Opus 5", sum(o5["alive"]), ("died", o5["died_out"]), 0))
+    world(1, rows, C, "AI models run a simulated village of 16 founders for 100 days.",
           "One run each. \u2020 Sonnet 4.5 was stopped at day 50 with 2 alive (Anthropic retired the model before runs\nwere extended "
           "to 100 days); hatched indicates extrapolation if both survived to day 100.", "social_scattering.png", top=SHARED)
 
