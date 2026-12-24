@@ -283,6 +283,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~O-249~~ | **(Closed 24 Dec: done 24 Dec: docs/review/39_monoculture/social_pooled.png (1080x1350, 4:5), Society Eval v0.1 name with the Cybertron 2 mark; no source link yet.)** **Social-post version of the pooled ceiling-share chart (plain title, one-line explanation of the experiment, source line, 4:5 portrait for LinkedIn); needs the source link from Zach** | ask Zach | 2026-12-31 | bench |
 | O-250 | **LinkedIn carousel: the pooled chart then worlds 1, 2, 3 as a 4-page PDF; world charts on a shared 0-40% scale and in the pooled model order (older models below in World 1)** | ask Zach | 2026-12-31 | bench |
 | ~~O-251~~ | **Add an Opus 5 run in World 1 (the Scattering), seed 2311, to day 100 on 00c8cb9b (spec as mono_m5_opus55 with the model changed); est. $150-400 subscription-equivalent; now in parallel or after the Scattering repeats** | ask Zach | 2026-12-31 | bench |
+| O-252 | **Split World 2 into 2a and 2b on the person-days bar charts too (pooled legend and the World 2 bar chart), to match the population and food social charts** | ask Zach | 2026-12-31 | bench |
 
 ## Flagged for later (deferred)
 
