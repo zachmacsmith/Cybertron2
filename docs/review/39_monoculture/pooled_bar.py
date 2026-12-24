@@ -112,7 +112,7 @@ def draw(base, out):
     ax.tick_params(axis="y", colors=INK, length=0)
     ax.legend(handles=[Line2D([], [], marker=MK[w], ls="", color="#bbbbbb", mec=INK, label=w) for w in MK],
               fontsize=11.5 if share else 8.5, frameon=False, loc="lower right",
-              title="3 distinct worlds, each run once", title_fontsize=11.5 if share else 8.5, alignment="left")
+              title="3 distinct worlds (each run once)", title_fontsize=11.5 if share else 8.5, alignment="left")
     ax.set_title(title, loc="left", fontsize=16 if share else 12, fontweight="bold" if share else "normal", color=INK,
                  pad=14 if share else 6)
     note = ("Ceiling: the engine's birth and death rules from each world's day-0 people, every adult paired, never hungry; the same "
