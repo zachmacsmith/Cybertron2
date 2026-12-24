@@ -98,9 +98,9 @@ def main(world="the Scattering", prefix="m5", out="scattering_ceiling.png"):
                  "(one run each)", loc="left", fontsize=16, fontweight="bold", color=INK, pad=14)
     if any(r[3] for r in rows):
         fig.text(0.01, 0.015, "\u2020 Sonnet 4.5 was stopped at day 49 with "
-                 "2 alive (the model is retired); hatched indicates extrapolation if both survived to day 98.", fontsize=9.5, color=MUTED)
+                 "2 alive (Anthropic retired the model before runs were extended to 100 days);\nhatched indicates extrapolation if both survived to day 98.", fontsize=9.5, color=MUTED)
     h = fig.get_figheight()
-    fig.subplots_adjust(left=0.12, right=0.97, top=1 - 0.95 / h, bottom=(0.75 if any(r[3] for r in rows) else 0.5) / h)
+    fig.subplots_adjust(left=0.12, right=0.97, top=1 - 0.95 / h, bottom=(0.95 if any(r[3] for r in rows) else 0.5) / h)
     fig.savefig(os.path.join(HERE, out), dpi=200)
 
 
