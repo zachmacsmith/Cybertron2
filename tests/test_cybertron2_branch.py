@@ -10,7 +10,7 @@ SPEC = "cybertron2/specs/valley_s5.yaml"
 
 @pytest.fixture(scope="module")
 def parent(tmp_path_factory):
-    out = tmp_path_factory.mktemp("parent")
+    out = tmp_path_factory.mktemp("parent") / "run"                         # its own folder: `branches` reads every run beside it
     R.run(SPEC, out, days=5, bots=True)
     return out
 
@@ -61,9 +61,9 @@ def test_replicates_share_the_past_and_differ_after(parent, tmp_path):
 
 
 def test_continue_from_the_end_of_a_day_under_this_code(parent, tmp_path):
-    BR.continue_(parent, "d2.memory", tmp_path / "c")
-    R.run(None, tmp_path / "c", mode="continue")
-    assert _end(tmp_path / "c") == _end(parent)                            # the same code: the same end
+    c = BR.continue_(parent, "d2.memory", parent.parent / "c")
+    R.run(None, c, mode="continue")
+    assert _end(c) == _end(parent)                            # the same code: the same end
     with pytest.raises(SystemExit):
         BR.continue_(parent, "d2.work", tmp_path / "c2")                   # only from the end of a day
     found = BR.branches(parent)["branches"]

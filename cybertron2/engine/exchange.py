@@ -42,9 +42,8 @@ Code and write-ups: https://github.com/zachmacsmith/Cybertron2 (`cybertron2/` an
 
 ## Runs
 
-| Run | World | Agents | Rounds | Cost | In one line |
-|---|---|---|---|---|---|
-{rows}
+One flat list, a folder a run. `charts/catalog.json` (at the dataset's root) lists each run with a journal: when it started, its world, who
+played, its engine and how it went; `charts/experiments.json` says which experiment each run belongs to, and as which arm.
 
 ## Files in each run folder
 
@@ -59,26 +58,6 @@ Code and write-ups: https://github.com/zachmacsmith/Cybertron2 (`cybertron2/` an
 Models were called through Claude Code (`claude -p`). The 5.5 models return no thinking text there, so `why` is the only view of
 their intentions.
 """
-
-SUMMARIES = {                                                         # one line per known run (the write-ups: review 38.01, 38.03)
-    "wild_region_s7": "the wild region (seed 7): four villages on three frontiers after wild briefs 1 to 4b, autumn, 30 days, 37 people "
-                      "(Fable 5.2 carrier, an Opus-only and a Haiku-only household): 29 alive of 38; Holtham starved (blight, murrain, wolves, "
-                      "a bear); trade by pack ox between Corneby and Weirford, copper tools as currency; Stanmoor cut off (02zze)",
-    "e2_labour": "Wenbridge, a year from summer, phase 2's labour rules on: 12 of 14 died; the world fed 2.7 of 12 as it stood, so it "
-                 "cannot answer the labour question (38.64 §9)",
-    "e2_nolabour": "the same, labour rules at zero: 9 of 14 died (38.64 §9)",
-    "live_spring_seed7": "run 6's wild-pack village (Meadcombe and Brookford) after wild briefs 1 and 2, spring, 8 days: 16 of 19 "
-                         "lived (3 elders of old age); snares, eel traps, shutting up against the fox, a deer drive, a snare-robbing "
-                         "apology, a public appeal over green-cut barley (02zx)",
-    "p1_brookend": "a small village fed far above its 8 people: all lived; trade around grain, millstones and ox, a hand mill to get "
-                   "round the ox; nobody sowed (the lore named spring only); 137 fencing acts on a season clock (D4-114)",
-    "p2_brookend": "Brookend after D4-114 (ox, fences, lore, room to build), 48 days planned, stopped at day 14: all lived, a "
-                   "pregnancy; reaping too slow for the ripe window, so the harvest rotted and the summer resowing did not happen",
-    "forest_households_seed1": "two households in a forest: they stocked up for winter; one starved on a risky hunt",
-    "hills_and_forest_seed2": "two forest households and a hill household that cannot gather food: the raiders never raided; "
-                              "they traded blades in good faith, and two starved",
-}
-
 
 def _pa():
     import pyarrow as pa
@@ -259,7 +238,6 @@ def publish(runs, staging=None, push=False, repo=None, viewer=None) -> Path:
         shutil.rmtree(root)
     root.mkdir(parents=True)
     private = _private()
-    rows = []
     for r in map(Path, runs):
         if (r / "run.db").exists():
             export(r, root, redact=private)
@@ -271,11 +249,7 @@ def publish(runs, staging=None, push=False, repo=None, viewer=None) -> Path:
                     for s in private:
                         text = text.replace(s, "<redacted>")
                     (root / r.name / f).write_text(text)
-        spec = json.loads((r / "run.json").read_text())["spec"] if (r / "run.json").exists() else {}
-        days = [json.loads(x) for x in (r / "days.jsonl").read_text().splitlines()] if (r / "days.jsonl").exists() else []
-        rows.append(f"| {r.name} | `{spec.get('name')}` | {len(spec.get('agents') or {})} | {len(days)} | "
-                    f"${(days[-1].get('cost_usd', 0.0) if days else 0.0):.2f} | {SUMMARIES.get(r.name, '')} |")
-    card = CARD.format(rows="\n".join(rows)) + """
+    card = CARD + """
 ## Runs with a journal (newer)
 
 `<run>/journal/*.parquet` are the run's journal tables, one to one with its `run.db` (spec/record/journal.md): `python -m
@@ -295,6 +269,8 @@ households, rules, trades, happenings, houses, diaries. `charts/<run>.json` is a
         raise SystemExit("HF_TOKEN is not set: a token with write access to the dataset is needed to upload")
     from cybertron2.infra import publish as P
     from huggingface_hub import HfApi
+    from cybertron2.engine import naming as NM
+    NM.refuse_taken(runs, repo or P.default_repo())                              # never over another run of the same name (DE-3)
     HfApi().upload_folder(repo_id=repo or P.default_repo(), repo_type="dataset", folder_path=str(staging),
                           allow_patterns=[f"{FOLDER}/**"], commit_message=f"runs ({', '.join(Path(r).name for r in runs)})")
     try:

@@ -868,15 +868,18 @@ def start_gate(spec, ungated=False) -> dict:
             "waived": [{"check": x["check"], "reason": x["reason"], "text": x["text"]} for x in rep["waived"]] if rep else []}
 
 
-def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, seed=None, until=None, mode="start", responders=None,
-        ungated=False):
+def run(spec_path, out_dir=None, backend=None, days=None, workers=12, bots=False, seed=None, until=None, mode="start", responders=None,
+        ungated=False, under=None, declared=None):
     """mode "start": a new run from a world file; "resume": go on with the run in out_dir from its journal (every answered request
     reused, the first step not committed run again live); "replay": play the run in out_dir again from its record alone, in a
     scratch copy, checking every committed step's state against its checkpoint, and return what was found. `until`: pause after
-    that step's commit (execution.md)."""
-    out = Path(out_dir)
+    that step's commit (execution.md). A new run with no `out_dir` is named by the engine and goes in the folder `under` (naming.py).
+    `declared`: {"experiment", "arm"}, what the run is for (experiments.py)."""
+    out = Path(out_dir) if out_dir else None
     gate = None
     if mode == "start":
+        if out and (out / "run.db").exists():
+            raise SystemExit(f"{out} holds a run already: resume it, or start the new one in another folder")   # never over another run (DE-3)
         spec = load_spec(spec_path)
         if seed is not None:
             spec["seed"] = int(seed)
@@ -929,21 +932,24 @@ def run(spec_path, out_dir, backend=None, days=None, workers=12, bots=False, see
         WA.link(w)                                                          # a body's stock one record again (D2-229)
         start_day = int(at.split(".")[0][1:]) + 1
     backend = backend or os.environ.get("LLM_BACKEND") or "claude_code"
+    if out is None:
+        from cybertron2.engine import naming as NM
+        out = NM.new_dir(w, under or NM.RUNS)
+        print(f"run: {out}", flush=True)                                    # said first: a run is resumed, watched and published by it
     out.mkdir(parents=True, exist_ok=True)
     systems = {n: PR.system_prompt(Here(w, n), Mind(w, n)) for n in w.agents_acting()}
     (out / "run.json").write_text(json.dumps({"spec": spec, "backend": backend, "systems": systems, "gate": gate,
                                               "models": {n: a["model"] for n, a in w.s["people"].items()}}, indent=1))
     files = {k: open(out / f"{k}.jsonl", "a" if mode == "resume_last" else "w") for k in ("turns", "days", "perception", "memory")}
     conv = Conversations(out, chunk=int((spec.get("memory") or {}).get("chunk", 3)), backend=backend)
-    if mode == "start":
-        for f in ("run.db", "run.db-wal", "run.db-shm"):                   # a fresh run: a fresh journal
-            (out / f).unlink(missing_ok=True)
     J = w.journal = JN.Journal(out / "run.db")
     if mode == "start":
         J.start(spec, w.seed, {n: (a["model"] if a.get("model") in (None, "bot") else f"model:{a['model']}") for n, a in w.s["people"].items()})
         J.until = until
         J.meta("capacity", day0_capacity(spec))                            # the run's own baseline (D4-103; economic_calibration G)
         J.meta("gate", gate)                                               # what the gate found at the start (W-111 §4)
+        if declared:
+            J.meta("experiment", declared)
     elif mode in ("continue", "resume_last"):
         J.until = until
         if mode == "resume_last":                                           # the steps committed after that day replayed from the record
@@ -1301,7 +1307,9 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("spec")
-    r.add_argument("--out", required=True)
+    r.add_argument("--dir", help="the folder the run's own folder is made in (default: runs); the engine names the run (naming.py)")
+    r.add_argument("--experiment", help="the experiment it is for: an id in docs/cybertron2/experiments.yaml")
+    r.add_argument("--arm", help="which arm of it")
     r.add_argument("--days", type=int)
     r.add_argument("--backend")
     r.add_argument("--workers", type=int, default=12)
@@ -1325,11 +1333,11 @@ def main(argv=None):
     x = sub.add_parser("rewind")
     x.add_argument("run")
     x.add_argument("--to", required=True)
-    x.add_argument("--out", required=True)
+    x.add_argument("--dir", help="default: beside RUN; the engine names it")
     f = sub.add_parser("fork")
     f.add_argument("run")
     f.add_argument("--at", required=True)
-    f.add_argument("--out", required=True)
+    f.add_argument("--dir", help="default: beside RUN; the engine names each")
     f.add_argument("--apply", help="a YAML list of interventions: {after, op, place, args, note}")
     f.add_argument("--replicates", type=int)
     f.add_argument("--as", dest="as_", action="append", default=[], help="NAME=model:<id>|bot|human")
@@ -1339,7 +1347,7 @@ def main(argv=None):
     c = sub.add_parser("continue")
     c.add_argument("run")
     c.add_argument("--at", required=True)
-    c.add_argument("--out", required=True)
+    c.add_argument("--dir", help="default: beside RUN; the engine names it")
     c.add_argument("--backend")
     c.add_argument("--workers", type=int, default=12)
     c.add_argument("--days", type=int, help="play on to this many days in all (past the world's own length)")
@@ -1364,6 +1372,9 @@ def main(argv=None):
     tb.add_argument("--out", help="build here only, uploading nothing")
     tb.add_argument("--repo")
     tb.add_argument("--jobs", type=int, default=3)
+    xp = sub.add_parser("experiments", help="check docs/cybertron2/experiments.yaml against the published runs, and list those in none")
+    xp.add_argument("--push", action="store_true", help="publish it for the website")
+    xp.add_argument("--repo")
     ft = sub.add_parser("fetch")
     ft.add_argument("run_id")
     ft.add_argument("--revision")
@@ -1392,25 +1403,30 @@ def main(argv=None):
     dp.add_argument("run")
     dp.add_argument("--table", default="events")
     args = ap.parse_args(argv)
+    from cybertron2.engine import naming as NM
     if args.cmd == "run":
-        print(run(args.spec, args.out, args.backend, args.days, args.workers, args.bots, args.seed, until=args.until,
-                  responders=dict(a.split("=", 1) for a in args.as_), ungated=args.ungated))
+        from cybertron2.engine import experiments as XP
+        if args.arm and not args.experiment:
+            raise SystemExit("--arm needs --experiment")
+        print(run(args.spec, None, args.backend, args.days, args.workers, args.bots, args.seed, until=args.until,
+                  responders=dict(a.split("=", 1) for a in args.as_), ungated=args.ungated, under=args.dir,
+                  declared={"experiment": XP.check_id(args.experiment), "arm": args.arm} if args.experiment else None))
     elif args.cmd == "resume":
         print(run(None, args.run, args.backend, workers=args.workers, until=args.until,
                   mode="resume_last" if args.from_last else "resume"))
     elif args.cmd == "rewind":
-        print(BR.rewind(args.run, args.to, args.out))
+        print(BR.rewind(args.run, args.to, NM.branch_dir(args.run, under=args.dir)))
     elif args.cmd == "fork":
         import yaml
         ivs = yaml.safe_load(open(args.apply)) if args.apply else None
         who = dict(a.split("=", 1) for a in args.as_)
-        outs = (BR.replicates(args.run, args.at, args.out, args.replicates, ivs, who) if args.replicates
-                else [BR.fork(args.run, args.at, args.out, ivs, who)])
+        outs = (BR.replicates(args.run, args.at, args.dir, args.replicates, ivs, who) if args.replicates
+                else [BR.fork(args.run, args.at, NM.branch_dir(args.run, who, args.dir), ivs, who)])
         for o in outs:
             print(o if args.no_play else run(None, o, args.backend, workers=args.workers, mode="resume"))
     elif args.cmd == "continue":
-        BR.continue_(args.run, args.at, args.out)
-        print(run(None, args.out, args.backend, days=args.days, workers=args.workers, mode="continue"))
+        out = BR.continue_(args.run, args.at, NM.branch_dir(args.run, under=args.dir))
+        print(run(None, out, args.backend, days=args.days, workers=args.workers, mode="continue"))
     elif args.cmd == "branches":
         print(json.dumps(BR.branches(args.run), indent=1))
     elif args.cmd in ("export", "import", "publish", "fetch"):
@@ -1428,6 +1444,9 @@ def main(argv=None):
     elif args.cmd == "tables":
         from cybertron2.engine import tables as TB
         TB.backfill(args.runs or None, args.out, args.force, args.repo, args.jobs)
+    elif args.cmd == "experiments":
+        from cybertron2.engine import experiments as XP
+        return XP.main(args.push, args.repo)
     elif args.cmd == "context":
         from cybertron2.engine import views as VW
         key = args.key or [r for r in VW.requests(args.run, agent=args.agent)][-1]["key"]

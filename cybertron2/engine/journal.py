@@ -276,6 +276,8 @@ class Journal:
     def start(self, spec, seed, responders, kind="start") -> None:
         """A run's inputs at its start: provenance, the frozen data, the resolved spec and seed; its first segment."""
         prov = provenance()
+        from cybertron2.engine.naming import new_id
+        self.meta("run_id", new_id())                                       # which run this is, whatever its folder is called (DE-3)
         self.meta("schema", SCHEMA)
         from cybertron2.engine.schema import WORLD_SCHEMA
         self.meta("world_schema", WORLD_SCHEMA)                             # the world record's shape (D4-100)

@@ -374,8 +374,30 @@ def _sha(x) -> str:
 
 
 # what may differ between runs of one world: who plays, how long, the dice, and names
-NOT_SETTINGS = {"name", "seed", "days", "agents", "nodes", "roads", "buildings", "herds", "wild", "claims", "tree", "history", "made_by_maker", "skills", "peoples", "generated",
+NOT_SETTINGS = {"name", "world", "seed", "days", "agents", "nodes", "roads", "buildings", "herds", "wild", "claims", "tree", "history", "made_by_maker", "skills", "peoples", "generated",
                 "household_models", "child_model", "cast", "seat_models", "llm", "bots", "parcels", "containers", "land", "stores"}
+
+
+def said(model) -> str:
+    """claude-opus-5-6 -> Opus 5.6"""
+    m = re.match(r"claude-([a-z]+)-(\d+)(?:-(\d{1,2}))?(?:-\d{6,})?$", str(model))
+    return f"{m.group(1).title()} {m.group(2)}{'.' + m.group(3) if m.group(3) else ''}" if m else {"bot": "bots"}.get(model, str(model))
+
+
+def cast(roles: dict) -> str:
+    """Who plays, in words, for a title: "Ashfolk heads Fable 5.2, Reedfolk heads Opus 5.5, others Haiku 5.5"."""
+    names = lambda ms: " and ".join(said(m) for m in ms)
+    every = {m for x in roles.values() for ms in x.values() for m in ms}
+    if len(every) == 1:
+        return f"all {names(every)}"
+    if len(every) > 3:
+        return f"{len(every)} models"
+    rest = {tuple(sorted(x.get("other") or ())) for x in roles.values() if x.get("other")}
+    heads = {p: tuple(sorted(x.get("head") or ())) for p, x in roles.items()}
+    if len(rest) == 1:                                                      # the same models under every people's heads
+        lead = [f"heads {names(next(iter(heads.values())))}"] if len(set(heads.values())) == 1 else [f"{p} heads {names(h)}" for p, h in heads.items() if h]
+        return ", ".join([*lead, f"others {names(next(iter(rest)))}"])
+    return ", ".join(f"{p} {names(sorted({m for ms in x.values() for m in ms}))}" for p, x in roles.items())
 
 
 def entry(run: Published, T: dict, F: dict, C: dict) -> dict:
@@ -392,10 +414,16 @@ def entry(run: Published, T: dict, F: dict, C: dict) -> dict:
     prov = json.loads(F["meta"].get("provenance") or "{}")
     total = lambda k: sum(sum(g.get(k, [])) for g in C["groups"])
     days, person_days = C["days"], sum(sum(g["alive"]) for g in C["groups"])
-    return {"name": run.name, "world_name": spec.get("name"), "world": world, "place": next(iter(spec.get("nodes") or {}), None), "seed": spec.get("seed"),
+    roles = {p: {s: [m for m, _ in c.most_common()] for s, c in x.items()} for p, x in sorted(roles.items())}
+    started = min(r["started"] for r in run.rows("journal/steps.parquet", ["started"]))
+    from cybertron2.engine import naming as NM
+    parent = next((json.loads(s["parent"]) for s in reversed(run.rows("journal/segments.parquet", ["parent"])) if s["parent"]), None)
+    return {"name": run.name, "run_id": NM._identity(F["meta"], started), "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)), "cast": cast(roles),
+            "declared": json.loads(F["meta"].get("experiment") or "null"),
+            "parent": {"run": Path(parent["run"]).name, "id": parent.get("id"), "step": parent.get("step")} if parent else None, "world_name": spec.get("name"), "world": world, "place": next(iter(spec.get("nodes") or {}), None), "seed": spec.get("seed"),
             "generated_seed": (spec.get("generated") or {}).get("seed"), "settings": _sha(settings), "packs": spec.get("packs"),
             "craft_lines": bool(spec.get("craft_lines")), "planned_days": spec.get("days"), "days": days, "finished": days >= int(spec.get("days") or 0),
-            "peoples": sorted({p for p in F["kin"].values() if p}), "roles": {p: {s: [m for m, _ in c.most_common()] for s, c in x.items()} for p, x in sorted(roles.items())},
+            "peoples": sorted({p for p in F["kin"].values() if p}), "roles": roles,
             "engine": {"git": prov.get("git"), "tag": prov.get("tag"), "dirty": prov.get("dirty"), "code": prov.get("code_sha")},
             "world_schema": json.loads(F["meta"].get("world_schema") or "0"),
             "people_first": len(F["first"]["people"]), "alive_last": sum(g["alive"][-1] for g in C["groups"]), "births": total("births"), "deaths": total("deaths"),

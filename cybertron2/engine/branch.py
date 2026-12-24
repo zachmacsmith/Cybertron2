@@ -74,10 +74,15 @@ def _cut(db: Path, to: str) -> None:
 
 
 def _segment(db, kind, step, parent, extra=None) -> None:
+    """The branch's first segment, naming its parent; the branch is a new run, with its own id, in no experiment until said."""
+    from cybertron2.engine import naming as NM
     prov = JN.provenance()
+    extra = {"id": NM.identity(parent), **(extra or {})}
     con = sqlite3.connect(str(db))
+    con.execute("INSERT OR REPLACE INTO meta VALUES ('run_id', ?)", (JN.dumps(NM.new_id()),))
+    con.execute("DELETE FROM meta WHERE key = 'experiment'")
     con.execute("INSERT INTO segments (kind, first_step, code_sha, parent, responders) VALUES (?, ?, ?, ?, ?)",
-                (kind, None, prov["code_sha"], JN.dumps({"run": str(parent), "step": step, **(extra or {})}), JN.dumps({})))
+                (kind, None, prov["code_sha"], JN.dumps({"run": str(parent), "step": step, **extra}), JN.dumps({})))
     con.commit()
     con.close()
 
@@ -114,9 +119,10 @@ def fork(run, at, out, interventions=None, responders=None, salt=None) -> Path:
     return Path(out)
 
 
-def replicates(run, at, out, k, interventions=None, responders=None) -> list:
-    """K forks that differ only by a salt on the draws after the fork point (D1-4: `rep<k>`)."""
-    return [fork(run, at, Path(out) / f"rep{i}", interventions, responders, salt=f"rep{i}") for i in range(1, int(k) + 1)]
+def replicates(run, at, under, k, interventions=None, responders=None) -> list:
+    """K forks that differ only by a salt on the draws after the fork point (D1-4: `rep<k>`), each named by the engine, in `under`."""
+    from cybertron2.engine import naming as NM
+    return [fork(run, at, NM.branch_dir(run, responders, under), interventions, responders, salt=f"rep{i}") for i in range(1, int(k) + 1)]
 
 
 def continue_(run, at, out) -> Path:
