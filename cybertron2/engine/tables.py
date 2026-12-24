@@ -397,7 +397,7 @@ def cast(roles: dict) -> str:
     if len(rest) == 1 and set(heads.values()) == rest:
         return f"a mix of {names(sorted(every))}"
     if len(rest) == 1:                                                      # the same models under every people's heads
-        lead = [f"heads {names(next(iter(heads.values())))}"] if len(set(heads.values())) == 1 else [f"{p} heads {names(h)}" for p, h in heads.items() if h]
+        lead = [f"heads {names(next(iter(heads.values())))}"] if len(set(heads.values())) == 1 else [f"{p} heads {names(h)}" for p, h in heads.items() if h and h not in rest]
         return ", ".join([*lead, f"others {names(next(iter(rest)))}"])
     return ", ".join(f"{p} {names(sorted({m for ms in x.values() for m in ms}))}" for p, x in roles.items())
 

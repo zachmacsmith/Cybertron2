@@ -133,6 +133,7 @@ def test_a_title_says_who_plays():
     two = lambda a, b, ra, rb: {"Ashfolk": {"head": [a], "other": [ra]}, "Reedfolk": {"head": [b], "other": [rb]}}
     assert cast(two(F, O, H, H)) == "Ashfolk heads Fable 5.2, Reedfolk heads Opus 5.6, others Haiku 5.5"
     assert cast(two(O, H, O, H)) == "Ashfolk Opus 5.6, Reedfolk Haiku 5.5"
+    assert cast(two(O, H, H, H)) == "Ashfolk heads Opus 5.6, others Haiku 5.5"
     assert cast(two(O, O, H, H)) == "heads Opus 5.6, others Haiku 5.5" and cast({"all": {"head": [H], "other": [H]}}) == "all Haiku 5.5"
     assert cast({"all": {"head": [H, F, O], "other": [O, F, H]}}) == "a mix of Fable 5.2, Haiku 5.5 and Opus 5.6"
 
