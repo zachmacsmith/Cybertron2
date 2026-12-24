@@ -40,7 +40,7 @@ def above():
                 L[m] = {w: math.log(Sr[w][m][t - 1][1]) for w in ("Fallowmere", "the Scattering")}
                 L[m]["Wealdmarch"] = sum(math.log(Sr[p][m][t - 1][1]) for p in ("Ashfolk", "Reedfolk")) / 2
         for m in P.MODELS:
-            out[m].append(100 * (math.exp(sum(L[m][w] - L[BASE][w] for w in L[BASE]) / 3) - 1))
+            out[m].append((t, 100 * (math.exp(sum(L[m][w] - L[BASE][w] for w in L[BASE]) / 3) - 1), "o", None))
     return out
 
 
@@ -60,21 +60,58 @@ def scattering(windows=False, base=BASE):
     for x in D["runs"]:
         if x["folder"] in ("m5_sonnet45", "m5_haiku45"):
             a = ast.literal_eval(x["alive_series"]) if isinstance(x["alive_series"], str) else x["alive_series"]
-            after["Sonnet 4.5" if x["folder"] == "m5_sonnet45" else "Haiku 4.5"] = a["the Scattering"][1:]
+            k = "Sonnet 4.5" if x["folder"] == "m5_sonnet45" else "Haiku 4.5"
+            after[k] = a["the Scattering"][1:] + ([0] if k == "Haiku 4.5" else [])   # its series ends before the night it died out
     stopped = {"Sonnet 4.5": 50}
-    if windows:                                         # average alive in each 25-day stretch (not cumulative)
-        return {m: [sum((a + [0] * 100)[t - 25:t]) / 25 for t in DAYS if t <= stopped.get(m, 100)] for m, a in after.items()}
+    died = {m: next((k + 1 for k, v in enumerate(a) if v == 0), None) for m, a in after.items()}   # day it died out, from 1
     out = {}
     for m, a in after.items():
-        out[m] = []
+        out[m], pad = [], a + [0] * 100
         for t in DAYS:
             if t > stopped.get(m, 100):
                 break
-            out[m].append(100 * (sum(a[:t]) / sum(after[base][:t]) - 1))
-    return out
+            d = died[m]
+            if windows:                                 # person-days lived in each 25-day stretch (not a running total)
+                v = sum(pad[t - 25:t])
+                if d and d <= t:
+                    out[m].append((t, v, "x", d))
+                    break
+            else:
+                if d and d <= t:
+                    out[m].append((d, 100 * (sum(a[:d]) / sum(after[base][:d]) - 1), "x", d))
+                    break
+                v = 100 * (sum(a[:t]) / sum(after[base][:t]) - 1)
+            out[m].append((t, v, "o", None))
+    return out, died
 
 
-def draw(A, shown, col, title, lead, foot, out, ms=11, base=BASE):
+def marks(ax, pts, m, c, ms, nudge=None):
+    """one model's line: dots at the sampled days; a cross where its village died out and nothing after (Zach, 24 Dec: "Add an x when
+    a population dies out and stop it there don't continue the lines"); a run stopped early named at its last dot"""
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    ax.plot(xs, ys, color=c, lw=1.4, alpha=0.45, zorder=2)
+    o = [p for p in pts if p[2] == "o"]
+    ax.plot([p[0] for p in o], [p[1] for p in o], "o", color=c, ms=ms, mec="white", mew=1.5, zorder=3)
+    x, y, mark, d = pts[-1]
+    if mark == "x":
+        ax.plot(x, y, "x", color=c, ms=ms + 1, mew=2.6, zorder=4)
+        dx, dy, ha = (nudge or {}).get(m, (9, 0, "left"))      # the cross and the day (Zach, 24 Dec: "the x is enough and the day")
+        ax.annotate(f"day {d}", (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=10, color=c, fontweight="bold",
+                    va="center", ha=ha, zorder=5, bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.8))
+    elif x < DAYS[-1]:
+        ax.annotate(f"stopped at day {x}", (x, y), xytext=(9, 0), textcoords="offset points", fontsize=9.5, color=S.MUTED,
+                    va="center")
+
+
+def key(fig, models, col, y):
+    """the colour key below the subtitle, y in inches from the top: the crosses carry only a day, so the colour names the model"""
+    from matplotlib.lines import Line2D
+    hs = [Line2D([], [], color=col[m], marker="o", ms=7, lw=1.6, mec="white") for m in models]
+    fig.legend(hs, models, loc="upper left", bbox_to_anchor=(0.36 / S.W_IN, 1 - y / S.H_IN), ncol=4, frameon=False, fontsize=10.5,
+               handlelength=1.6, columnspacing=1.0, handletextpad=0.5, labelcolor=S.INK)
+
+
+def draw(A, shown, col, title, lead, foot, out, ms=11, base=BASE, base_died=None, nudge=None, keyed=None):
     W_IN, H_IN, INK, MUTED, GRID = S.W_IN, S.H_IN, S.INK, S.MUTED, S.GRID
     fig = plt.figure(figsize=(W_IN, H_IN))
     S.logo(fig, 0.45, H_IN - 0.62, 0.17)
@@ -82,17 +119,18 @@ def draw(A, shown, col, title, lead, foot, out, ms=11, base=BASE):
              color=INK, va="center")
     fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, title, fontsize=19.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
     fig.text(0.45 / W_IN, 1 - 2.16 / H_IN, lead, fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
-    ax = fig.add_axes((1.15 / W_IN, 1.25 / H_IN, (W_IN - 3.2) / W_IN, (H_IN - 4.55) / H_IN))
+    if keyed:
+        key(fig, keyed, col, 2.68)
+    ax = fig.add_axes((1.15 / W_IN, 1.25 / H_IN, (W_IN - 3.2) / W_IN, (H_IN - (4.95 if keyed else 4.55)) / H_IN))
     ax.axhline(0, color=col[base], lw=2.2, ls=(0, (5, 3)), zorder=2)
     for m in shown:                                    # lined up at each day: overlapping early is the point (Zach, 24 Dec)
-        xs = list(DAYS[:len(A[m])])
-        ax.plot(xs, A[m], color=col[m], lw=1.4, alpha=0.45, zorder=2)
-        ax.plot(xs, A[m], "o", color=col[m], ms=ms, mec="white", mew=1.5, zorder=3)
-        if len(A[m]) < len(DAYS):                       # a run that stopped early: named at its last dot
-            ax.annotate(f"{m} (stopped at day {DAYS[len(A[m]) - 1]})", (xs[-1], A[m][-1]), xytext=(9, 0), textcoords="offset points",
-                        fontsize=9.5, color=MUTED, va="center")
-    ends = [(m, A[m][-1]) for m in shown if len(A[m]) == len(DAYS)]
-    lo = min(0, min(min(A[m]) for m in shown))
+        marks(ax, A[m], m, col[m], ms, nudge)
+    if base_died:                                      # the baseline's own village died out (Zach, 24 Dec: "Add an x when a population dies out")
+        ax.plot(base_died, 0, "x", color=col[base], ms=ms + 1, mew=2.6, zorder=4)
+        ax.annotate(f"day {base_died}", (base_died, 0), xytext=(0, -15), textcoords="offset points", fontsize=10,
+                    color=col[base], fontweight="bold", va="center", ha="center")
+    ends = [(m, A[m][-1][1]) for m in shown if A[m][-1][0] == DAYS[-1] and A[m][-1][2] == "o"]
+    lo = min(0, min(min(p[1] for p in A[m]) for m in shown)) - (25 if base_died else 0)
     top = max(v for _, v in ends) * 1.08
     ax.set_ylim(lo - 15, top)
     lab = T.spread([v for _, v in ends], (top - lo + 15) * 0.06)
@@ -113,14 +151,14 @@ def draw(A, shown, col, title, lead, foot, out, ms=11, base=BASE):
     fig.text(0.45 / W_IN, 0.3 / H_IN, foot, fontsize=8.6, color=MUTED, va="bottom", linespacing=1.4)
     fig.savefig(os.path.join(S.HERE, out), dpi=S.DPI)
     plt.close(fig)
-    print(out, {m: [round(v) for v in A[m]] for m in A})
+    print(out, {m: [(p[0], round(p[1]), p[2]) for p in A[m]] for m in A})
 
 
 def windows_chart():
     """World 1, all eight models: average people alive in each 25-day stretch, so a village that dies falls to 0 (Zach, 24 Dec:
     "it doesn't quite show that they diverge fully?": the running total keeps every day already lived)"""
     import scattering_ceiling as SC
-    A = scattering(windows=True)
+    A, _ = scattering(windows=True)
     col = dict(P.COL, **{m: SC.COL[m] for m in ("Sonnet 5", "Sonnet 4.5", "Haiku 4.5")})
     shown = list(T.ORDER) + ["Sonnet 5", "Sonnet 4.5", "Haiku 4.5"]
     W_IN, H_IN, INK, MUTED, GRID = S.W_IN, S.H_IN, S.INK, S.MUTED, S.GRID
@@ -128,25 +166,20 @@ def windows_chart():
     S.logo(fig, 0.45, H_IN - 0.62, 0.17)
     fig.text(0.45 + 0.17 * 2 + 0.16, H_IN - 0.52, "Society Eval v0.1", transform=fig.dpi_scale_trans, fontsize=15, fontweight="bold",
              color=INK, va="center")
-    fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, "World 1: average people alive in\neach 25-day stretch",
+    fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, "World 1: person-days lived in each\n25-day stretch",
              fontsize=19.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
-    fig.text(0.45 / W_IN, 1 - 1.82 / H_IN, "AI models run a simulated village of 16 founders for 100 days. Each dot is\nhow many people "
-             "were alive on an average day of that stretch.", fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
-    ax = fig.add_axes((1.0 / W_IN, 1.25 / H_IN, (W_IN - 2.85) / W_IN, (H_IN - 4.0) / H_IN))
-    ax.axhline(16, color="#9a9a9a", lw=1, ls=(0, (3, 3)), zorder=1)
-    ax.text(103.5, 16.3, "16 founders", fontsize=9.5, color=MUTED, va="bottom", ha="right")
+    fig.text(0.45 / W_IN, 1 - 1.82 / H_IN, "AI models run a simulated village of 16 founders for 100 days. Each dot is\nthe person-days lived in that stretch: everyone alive, counted each day.", fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
+    key(fig, shown, col, 2.36)
+    ax = fig.add_axes((1.0 / W_IN, 1.25 / H_IN, (W_IN - 2.85) / W_IN, (H_IN - 4.4) / H_IN))
+    ax.axhline(400, color="#9a9a9a", lw=1, ls=(0, (3, 3)), zorder=1)
+    ax.text(103.5, 405, "16 founders for 25 days", fontsize=9.5, color=MUTED, va="bottom", ha="right")
     for m in reversed(shown):
-        xs = list(DAYS[:len(A[m])])
-        ax.plot(xs, A[m], color=col[m], lw=1.4, alpha=0.45, zorder=2)
-        ax.plot(xs, A[m], "o", color=col[m], ms=10, mec="white", mew=1.5, zorder=3)
-        if len(A[m]) < len(DAYS):
-            ax.annotate(f"{m} (stopped at day {DAYS[len(A[m]) - 1]})", (xs[-1], A[m][-1]), xytext=(9, 0), textcoords="offset points",
-                        fontsize=9.5, color=MUTED, va="center")
-    ends = [(m, A[m][-1]) for m in shown if len(A[m]) == len(DAYS)]
-    ax.set_ylim(-0.8, 21.5)
-    lab = T.spread([v for _, v in ends], 22.3 * 0.058)
+        marks(ax, A[m], m, col[m], 10, None)
+    ends = [(m, A[m][-1][1]) for m in shown if A[m][-1][0] == DAYS[-1] and A[m][-1][2] == "o"]
+    ax.set_ylim(-20, 540)
+    lab = T.spread([v for _, v in ends], 560 * 0.058)
     for (m, v), ly in zip(ends, lab):
-        ax.text(110.5, ly, f"{m}  {v:.1f}" if 0 < v < 2 else f"{m}  {v:.0f}", va="center", ha="left", fontsize=11.5, color=INK,
+        ax.text(110.5, ly, f"{m}  {v:.0f}", va="center", ha="left", fontsize=11.5, color=INK,
                 clip_on=False)
         ax.plot([104, 109.5], [v, ly], color=col[m], lw=1, clip_on=False)
     ax.set_xlim(19, 104)
@@ -157,9 +190,8 @@ def windows_chart():
     for sp in ("left", "bottom"):
         ax.spines[sp].set_color("#9a9a9a")
     ax.tick_params(colors=MUTED, labelsize=11, length=0)
-    ax.set_ylabel("average people alive", fontsize=11, color=MUTED)
-    fig.text(0.45 / W_IN, 0.3 / H_IN, "One run each. Each dot is the person-days lived in that stretch divided by 25; a village that has died "
-             "out is at 0.\nSonnet 4.5 was stopped at day 50 (Anthropic retired the model before runs were extended to 100 days).",
+    ax.set_ylabel("person-days lived in the stretch", fontsize=11, color=MUTED)
+    fig.text(0.45 / W_IN, 0.3 / H_IN, "One run each. A cross is a village dying out, on the day shown, at the stretch it died in (person-days up to then).\nSonnet 4.5 was stopped at day 50 (Anthropic retired the model before runs were extended to 100 days).",
              fontsize=8.6, color=MUTED, va="bottom", linespacing=1.4)
     fig.savefig(os.path.join(S.HERE, "social_diverge_window_scattering.png"), dpi=S.DPI)
     plt.close(fig)
@@ -175,12 +207,13 @@ def main():
     col = dict(P.COL, **{m: SC.COL[m] for m in ("Sonnet 5", "Sonnet 4.5", "Haiku 4.5")})
     b = "Haiku 4.5"                                     # World 1's baseline (Zach, 24 Dec: "for the scattering use haiku 4.5 as the baseline")
     shown = list(T.ORDER) + ["Sonnet 5", "Sonnet 4.5"]
-    draw(scattering(base=b), shown, col, f"World 1: the models pull apart over\ntime: cumulative person-days lived\ncompared with {b}",
+    A, died = scattering(base=b)
+    draw(A, shown, col, f"World 1: the models pull apart over\ntime: cumulative person-days lived\ncompared with {b}",
          "AI models run a simulated village of 16 founders for 100 days. Each dot is how\nmany more person-days a model's village had lived "
          f"by that day than {b}'s.",
-         "One run each. Sonnet 4.5 was stopped at day 50 (Anthropic retired the model before runs were extended to\n100 days). "
-         f"Part of the widening is {b} dying out: its village died out on day 37, after which its person-days\nstop growing.",
-         "social_diverge_scattering.png", ms=10, base=b)
+         "One run each. A cross is the day a village died out. Sonnet 4.5 was stopped at day 50 (Anthropic retired the\nmodel before "
+         f"runs were extended to 100 days). Part of the widening is {b} dying out on day 37, after which\nits person-days stop growing.",
+         "social_diverge_scattering.png", ms=10, base=b, base_died=died[b], keyed=list(T.ORDER) + ["Sonnet 5", "Sonnet 4.5", "Haiku 4.5"])
     windows_chart()
 
 
