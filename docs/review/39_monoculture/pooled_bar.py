@@ -94,7 +94,7 @@ def draw(base, out):
     if share:
         ax.set_xlim(0, 40)
         ax.set_xticks(range(0, 41, 10), [f"{t}%" for t in range(0, 41, 10)])
-        title = "Cumulative person-days lived as percentage of maximum possible\nunconstrained population growth (mean of 3 worlds)"
+        title = "Cumulative person-days lived as percentage of maximum possible\nunconstrained population growth (geometric mean of 3 worlds)"
     else:
         xs = [0.0] + [x for r in rows if r[0] != base for x in [r[1]] + list(r[2].values())]
         lo, hi = min(xs) - 0.15, max(xs) + 0.3
@@ -110,8 +110,9 @@ def draw(base, out):
         ax.spines[s].set_visible(False)
     ax.tick_params(colors=MUTED, labelsize=12 if share else 9)
     ax.tick_params(axis="y", colors=INK, length=0)
-    ax.legend(handles=[Line2D([], [], marker=MK[w], ls="", color="#bbbbbb", mec=INK, label=w + ", one run") for w in MK],
-              fontsize=11.5 if share else 8.5, frameon=False, loc="lower right")
+    ax.legend(handles=[Line2D([], [], marker=MK[w], ls="", color="#bbbbbb", mec=INK, label=w) for w in MK],
+              fontsize=11.5 if share else 8.5, frameon=False, loc="lower right",
+              title="3 distinct worlds, each run once", title_fontsize=11.5 if share else 8.5, alignment="left")
     ax.set_title(title, loc="left", fontsize=16 if share else 12, fontweight="bold" if share else "normal", color=INK,
                  pad=14 if share else 6)
     note = ("Ceiling: the engine's birth and death rules from each world's day-0 people, every adult paired, never hungry; the same "
