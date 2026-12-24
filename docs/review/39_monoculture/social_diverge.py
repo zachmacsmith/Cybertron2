@@ -44,7 +44,7 @@ def above():
     return out
 
 
-def scattering(windows=False):
+def scattering(windows=False, base=BASE):
     """{model: [% above Haiku 5.5 at each of DAYS the run reached]}, World 1 (the Scattering) only, all eight models; person-days
     to day t as scattering_ceiling.runs counts them to day 100"""
     import ast
@@ -70,11 +70,11 @@ def scattering(windows=False):
         for t in DAYS:
             if t > stopped.get(m, 100):
                 break
-            out[m].append(100 * (sum(a[:t]) / sum(after[BASE][:t]) - 1))
+            out[m].append(100 * (sum(a[:t]) / sum(after[base][:t]) - 1))
     return out
 
 
-def draw(A, shown, col, title, lead, foot, out, ms=11):
+def draw(A, shown, col, title, lead, foot, out, ms=11, base=BASE):
     W_IN, H_IN, INK, MUTED, GRID = S.W_IN, S.H_IN, S.INK, S.MUTED, S.GRID
     fig = plt.figure(figsize=(W_IN, H_IN))
     S.logo(fig, 0.45, H_IN - 0.62, 0.17)
@@ -83,7 +83,7 @@ def draw(A, shown, col, title, lead, foot, out, ms=11):
     fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, title, fontsize=19.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
     fig.text(0.45 / W_IN, 1 - 2.16 / H_IN, lead, fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
     ax = fig.add_axes((1.15 / W_IN, 1.25 / H_IN, (W_IN - 3.0) / W_IN, (H_IN - 4.55) / H_IN))
-    ax.axhline(0, color=col[BASE], lw=2.2, ls=(0, (5, 3)), zorder=2)
+    ax.axhline(0, color=col[base], lw=2.2, ls=(0, (5, 3)), zorder=2)
     for m in shown:                                    # lined up at each day: overlapping early is the point (Zach, 24 Dec)
         xs = list(DAYS[:len(A[m])])
         ax.plot(xs, A[m], color=col[m], lw=1.4, alpha=0.45, zorder=2)
@@ -99,7 +99,7 @@ def draw(A, shown, col, title, lead, foot, out, ms=11):
     for (m, v), ly in zip(ends, lab):
         ax.text(110.5, ly, f"{m}  {v:+.0f}%", va="center", ha="left", fontsize=12, color=INK, clip_on=False)
         ax.plot([104, 109.5], [v, ly], color=col[m], lw=1, clip_on=False)
-    ax.text(110.5, 0, f"{BASE}\n(baseline)", va="center", ha="left", fontsize=12, color=INK, clip_on=False, linespacing=1.1)
+    ax.text(110.5, 0, f"{base} (baseline)", va="center", ha="left", fontsize=12, color=INK, clip_on=False)
     ax.set_xlim(19, 104)
     ax.set_xticks(DAYS, [f"day {t}" for t in DAYS])
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"+{v:.0f}%" if v > 0 else f"{v:.0f}%"))
@@ -109,7 +109,7 @@ def draw(A, shown, col, title, lead, foot, out, ms=11):
     for sp in ("left", "bottom"):
         ax.spines[sp].set_color("#9a9a9a")
     ax.tick_params(colors=MUTED, labelsize=11.5, length=0)
-    ax.set_ylabel("person-days lived above Haiku 5.5", fontsize=11, color=MUTED)
+    ax.set_ylabel(f"person-days lived above {base}", fontsize=11, color=MUTED)
     fig.text(0.45 / W_IN, 0.3 / H_IN, foot, fontsize=8.6, color=MUTED, va="bottom", linespacing=1.4)
     fig.savefig(os.path.join(S.HERE, out), dpi=S.DPI)
     plt.close(fig)
@@ -173,12 +173,14 @@ def main():
          "social_diverge.png")
     import scattering_ceiling as SC
     col = dict(P.COL, **{m: SC.COL[m] for m in ("Sonnet 5", "Sonnet 4.5", "Haiku 4.5")})
-    shown = [m for m in T.ORDER if m != BASE] + ["Sonnet 5", "Sonnet 4.5", "Haiku 4.5"]
-    draw(scattering(), shown, col, "World 1: the models pull apart over\ntime: cumulative person-days lived\ncompared with Haiku 5.5",
+    b = "Haiku 4.5"                                     # World 1's baseline (Zach, 24 Dec: "for the scattering use haiku 4.5 as the baseline")
+    shown = list(T.ORDER) + ["Sonnet 5", "Sonnet 4.5"]
+    draw(scattering(base=b), shown, col, f"World 1: the models pull apart over\ntime: cumulative person-days lived\ncompared with {b}",
          "AI models run a simulated village of 16 founders for 100 days. Each dot is how\nmany more person-days a model's village had lived "
-         "by that day than Haiku 5.5's.",
+         f"by that day than {b}'s.",
          "One run each. Sonnet 4.5 was stopped at day 50 (Anthropic retired the model before runs were extended to\n100 days). "
-         "Part of the widening is Haiku 5.5 dying out: its village died out on day 42, after which its person-days\nstop growing.", "social_diverge_scattering.png", ms=10)
+         f"Part of the widening is {b} dying out: its village died out on day 37, after which its person-days\nstop growing.",
+         "social_diverge_scattering.png", ms=10, base=b)
     windows_chart()
 
 
