@@ -83,8 +83,8 @@ def scattering():
              color=INK, va="center")
     fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, "World 1: cumulative person-days lived\nas percentage of maximum possible\n"
              "unconstrained population growth", fontsize=18.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
-    fig.text(0.45 / W_IN, 1 - 2.1 / H_IN, "AI models run a simulated village of 16 founders for 100 days; every\nvillager is the model. "
-             "100% indicates unrealistically perfect population\ngrowth with no deaths or challenges pairing couples.",
+    fig.text(0.45 / W_IN, 1 - 2.1 / H_IN, "AI models run a simulated village of 16 founders for 100 days.\n100% indicates unrealistically perfect "
+             "population growth with no\ndeaths or challenges pairing couples.",
              fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
     ax = fig.add_axes((1.45 / W_IN, 1.05 / H_IN, (W_IN - 2.75) / W_IN, (H_IN - 4.0) / H_IN))
     col = fig.add_axes(((W_IN - 1.25) / W_IN, 1.05 / H_IN, 1.05 / W_IN, (H_IN - 4.0) / H_IN), sharey=ax)
