@@ -288,7 +288,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~O-254~~ | **World 1 stretch chart: person-days lived in each 25-day stretch (not average alive), a cross where a village dies out and no line after it (Zach's request, stopped part-way on 24 Dec)** | ask Zach | 2026-12-31 | bench |
 | ~~O-255~~ | **(Closed 24 Dec: moot: m5_opus5 died out on day 70 (24 Dec, 22:14 UTC, $511 in all) before Zach answered.)** **Keep or stop the World 1 Opus 5 run (m5_opus5): first five days cost $41.84, 2.3x Opus 5.6's $18.15, so about $900 projected against the $150-400 estimate** | keep running | 2026-12-24 | bench |
 | ~~O-256~~ | **Share-of-ceiling over time charts on a log y-axis, so equal gaps are equal ratios and the widening (1.2x to 3.4x Opus 5.6 vs Haiku 5.5) shows while the lines still fall** | ask Zach | 2026-12-31 | bench |
-| O-257 | **Redraw the World 1 ECI chart with a linear fit to the seven models other than Opus 5.6, extended dashed to ECI 175, Opus 5.6's gap labelled** | ask Zach | 2026-12-26 | bench |
+| ~~O-257~~ | **Redraw the World 1 ECI chart with a linear fit to the seven models other than Opus 5.6, extended dashed to ECI 175, Opus 5.6's gap labelled** | ask Zach | 2026-12-26 | bench |
 
 ## Flagged for later (deferred)
 
