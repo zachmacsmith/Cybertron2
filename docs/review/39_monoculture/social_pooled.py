@@ -43,7 +43,7 @@ def main():
     fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, "Cumulative person-days lived as\npercentage of maximum possible\nunconstrained "
              "population growth", fontsize=19.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
     fig.text(0.45 / W_IN, 1 - 2.16 / H_IN, "AI models run simulated villages for 100 days. 100% indicates\nunrealistically perfect population growth "
-             "with no deaths or\nchallenges pairing couples.",
+             "with no deaths or\nchallenges pairing couples. Geometric mean of 3 worlds.",
              fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
     ax = fig.add_axes((1.55 / W_IN, 1.3 / H_IN, (W_IN - 2.0) / W_IN, (H_IN - 4.45) / H_IN))
     for i, (m, v, worlds) in enumerate(rows):
