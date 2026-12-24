@@ -41,7 +41,7 @@ def main():
     fig.text(0.45 / W, 1 - 1.72 / H, f"A simulated village of 16 founders, every person run by one model. Opus 5 is at\nday {len(o5)} and the "
              f"Opus 5.6 repeat (same world, another seed) at day {len(r56)}; both are still running.", fontsize=10.5, color=S.MUTED,
              va="top", linespacing=1.35)
-    axes = [fig.add_axes((1.2 / W, y / H, (W - 1.6) / W, h / H)) for y, h in ((3.6, 2.2), (0.95, 2.15))]
+    axes = [fig.add_axes((1.2 / W, y / H, (W - 1.6) / W, h / H)) for y, h in ((3.6, 2.2), (1.15, 1.95))]
     for name, a, c, ls in runs:
         x = list(range(1, len(a) + 1))
         axes[0].plot(x, a, color=c, ls=ls, lw=2)
