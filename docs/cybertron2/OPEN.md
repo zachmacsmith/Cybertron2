@@ -279,6 +279,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~O-246~~ | **(Closed 24 Dec: done 24 Dec: m5_sonnet5 carried on from day 49 and died out in the night of day 74 (635 person-days, 1.78 missed meals per 10 person-days, peak 16); m5_sonnet45 was retired and could not be extended. Series in docs/review/39_monoculture/ext_sonnet5.json; published to the dataset at day 75.)** **Extend the older-model Scattering runs to day 99 (Zach 22 Dec: 'Could you queue extending the older models as well'): m5_sonnet5 (5 alive at day 49) and m5_sonnet45 (2 alive), seed 2311 only, on code/00c8cb9b; restoring from the dataset now; queue after the Wealdmarch runs 10-13; Haiku 4.5 died out day 36** | do it | 2026-12-23 | bench |
 | O-247 | **Write the website-charts summary (charts Zach keeps asking for, data worth exploring, how published runs are stored and what a per-day summary table at publish would need) as a brief file for the agent building the site** | ask Zach | 2026-12-24 | bench |
 | O-248 | **Add a second panel under the person-days-above-Sonnet-5.5 charts (monoculture and Wealdmarch 10 to 13): person-days over the last 10 days against the same baseline, so a collapse shows at once** | ask Zach | 2026-12-24 | bench |
+| O-249 | **Social-post version of the pooled ceiling-share chart (plain title, one-line explanation of the experiment, source line, 4:5 portrait for LinkedIn); needs the source link from Zach** | ask Zach | 2026-12-31 | bench |
 
 ## Flagged for later (deferred)
 
