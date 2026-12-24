@@ -179,6 +179,9 @@ What the audit found (38.58 sweep, and the 4 Nov publishing):
 
 ## History
 
+- 24 Dec 2026 (later): Zach: "Surely the main ones in comparing on all the main charts [...] should be like the societyeval v0.1?" The
+  Fallowmere, Scattering and Wealdmarch 5.5/5.6 groups are now one experiment, Society Eval v0.1, with the runs bench's headline chart uses;
+  37 experiments.
 - 24 Dec 2026: part 3 extended and built (DE-2, DE-3; Zach: "yes build the naming and the experiments table together"): the engine names runs
   and gives each an id (naming.py), publishing refuses a taken name, and docs/cybertron2/experiments.yaml groups all 221 published runs into
   39 experiments, drafted from the write-ups by the site session and waiting on Zach's corrections.

@@ -9,6 +9,7 @@
 # First drafted by the site session from the write-ups, 24 Dec 2026; groupings not yet confirmed by Zach.
 
 areas:
+  eval: Society Eval
   models-one: Models compared, one model or seat plan a world
   models-two: Models compared, two peoples in one world
   worlds: Worlds tried out before a comparison
@@ -29,6 +30,38 @@ worlds:                                         # the name a reader knows, for w
 
 experiments:
 
+  # ---- the main comparison: the runs behind the headline charts (bench's pooled_bar.py and social_pooled.py)
+  society-eval-v0-1:
+    area: eval
+    title: Society Eval v0.1
+    question: How many person-days does each model's village live in 100 days, as a share of the most the population could, pooled over three worlds?
+    status: running
+    note: >-
+      The pooled score is over the five models run in all three worlds (Haiku 5.5, Sonnet 5.5, Sonnet 5.6, Opus 5.5, Opus 5.6), one run a world.
+      In World 2 the model plays only a people's household heads, everyone else Haiku 5.5, and its score is the mean of the two peoples, from
+      two runs with the heads swapped. The other models ran in World 1 only. Repeats on other seeds are in "How much runs vary by chance"
+    arms:
+      World 1 (the Scattering), Opus 5.6: [m5_opus56]
+      World 1 (the Scattering), Sonnet 5.6: [m5_sonnet56]
+      World 1 (the Scattering), Opus 5.5: [m5_opus55]
+      World 1 (the Scattering), Sonnet 5.5: [m5_sonnet55]
+      World 1 (the Scattering), Haiku 5.5: [m5_haiku55]
+      World 2 (Wealdmarch), Opus 5.5 and Opus 5.6 heads, both ways round: [wealdmarch_10_ash-heads-opus55_reed-heads-opus56, wealdmarch_12_ash-heads-opus56_reed-heads-opus55]
+      World 2 (Wealdmarch), Sonnet 5.5 and Sonnet 5.6 heads, both ways round: [wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55, wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56]
+      World 2 (Wealdmarch), Haiku 5.5: [wealdmarch_6_ash-haiku55_reed-haiku55]
+      World 3 (Fallowmere), Opus 5.6: [m1b_opus56]
+      World 3 (Fallowmere), Sonnet 5.6: [m1b_sonnet56]
+      World 3 (Fallowmere), Opus 5.5: [m1b_opus55]
+      World 3 (Fallowmere), Sonnet 5.5: [m1b_sonnet55]
+      World 3 (Fallowmere), Haiku 5.5: [m1b_haiku55]
+      World 1 only, Opus 5: [m5_opus5]
+      World 1 only, Sonnet 5: [m5_sonnet5]
+      World 1 only, Sonnet 4.5: [m5_sonnet45]
+      World 1 only, Haiku 4.5: [m5_haiku45]
+    pilots:
+      ten days on Fallowmere before it was rebuilt: [m1_haiku45, m1_haiku55, m1_sonnet45, m1_sonnet5, m1_sonnet55]
+      scripted bots: [m1_bot8, m5_bot8]
+
   # ---- one model a world
   world0-models:
     area: models-one
@@ -44,41 +77,6 @@ experiments:
       first starts: [w0_haiku45, w0_haiku55]
       scripted bots: [bot_test10, w0_bots, w0_bots_runs]
 
-  fallowmere-models:
-    area: models-one
-    title: Fallowmere, one model each
-    question: How long does a village of one model last, and how much does it feed itself, by model?
-    status: running
-    write_up: docs/review/39_monoculture/variation_findings.md
-    arms:
-      Haiku 5.5: [m1b_haiku55, m1b_haiku55_s2312, m1b_haiku55_s2313, m1b_haiku55_s2314, m1b_haiku55_s2315, m1b_haiku55_s2316]
-      Sonnet 5.5: [m1b_sonnet55, m1b_sonnet55_s2312, m1b_sonnet55_s2313]
-      Sonnet 5.6: [m1b_sonnet56]
-      Opus 5.5: [m1b_opus55]
-      Opus 5.6: [m1b_opus56]
-    pilots:
-      ten days on Fallowmere before it was rebuilt: [m1_haiku45, m1_haiku55, m1_sonnet45, m1_sonnet5, m1_sonnet55]
-      scripted bots: [m1_bot8]
-
-  scattering-models:
-    area: models-one
-    title: The Scattering, one model each
-    question: The same as Fallowmere, in a harder world of scattered small places
-    status: running
-    write_up: docs/review/39_monoculture/variation_findings.md
-    arms:
-      Haiku 4.5: [m5_haiku45]
-      Haiku 5.5: [m5_haiku55, m5_haiku55_s2312, m5_haiku55_s2313, m5_haiku55_s2314, m5_haiku55_s2315, m5_haiku55_s2316]
-      Sonnet 4.5: [m5_sonnet45]
-      Sonnet 5: [m5_sonnet5]
-      Sonnet 5.5: [m5_sonnet55, m5_sonnet55_s2312, m5_sonnet55_s2313]
-      Sonnet 5.6: [m5_sonnet56]
-      Opus 5: [m5_opus5]
-      Opus 5.5: [m5_opus55]
-      Opus 5.6: [m5_opus56, m5_opus56_s2312]
-    pilots:
-      scripted bots: [m5_bot8]
-
   run-variation:
     area: models-one
     title: How much runs vary by chance
@@ -90,7 +88,7 @@ experiments:
       Fallowmere, Sonnet 5.5: [m1b_sonnet55, m1b_sonnet55_s2312, m1b_sonnet55_s2313]
       The Scattering, Haiku 5.5: [m5_haiku55, m5_haiku55_s2312, m5_haiku55_s2313, m5_haiku55_s2314, m5_haiku55_s2315, m5_haiku55_s2316]
       The Scattering, Sonnet 5.5: [m5_sonnet55, m5_sonnet55_s2312, m5_sonnet55_s2313]
-      The Scattering, Opus 5.6: [m5_opus56, m5_opus56_s2312]
+      The Scattering, Opus 5.6: [m5_opus56, m5_opus56_s2312, m5_opus56_s2313]
       Wealdmarch, Haiku 5.5, identical copies: [wealdmarch_6_ash-haiku55_reed-haiku55, wealdmarch_6b_ash-haiku55_reed-haiku55, wealdmarch_6c_ash-haiku55_reed-haiku55, wealdmarch_6d_ash-haiku55_reed-haiku55, wealdmarch_6e_ash-haiku55_reed-haiku55]
 
   strong-heads:
@@ -203,18 +201,6 @@ experiments:
       Fairwater, Ashfolk Opus 5.5 heads, Reedfolk Fable 5.2 heads: [fairwater_5_ash-heads-opus55_reed-heads-fable52]
     references: &wealdmarch_haiku
       all Haiku 5.5: [wealdmarch_6_ash-haiku55_reed-haiku55, wealdmarch_6b_ash-haiku55_reed-haiku55, wealdmarch_6c_ash-haiku55_reed-haiku55, wealdmarch_6d_ash-haiku55_reed-haiku55, wealdmarch_6e_ash-haiku55_reed-haiku55]
-
-  wealdmarch-newer-heads:
-    area: models-two
-    title: Wealdmarch, 5.6 heads against 5.5 heads
-    question: Is the newer Opus, or the newer Sonnet, the better head of a people?
-    status: done
-    arms:
-      Ashfolk Opus 5.5 heads, Reedfolk Opus 5.6 heads: [wealdmarch_10_ash-heads-opus55_reed-heads-opus56]
-      Ashfolk Opus 5.6 heads, Reedfolk Opus 5.5 heads: [wealdmarch_12_ash-heads-opus56_reed-heads-opus55]
-      Ashfolk Sonnet 5.6 heads, Reedfolk Sonnet 5.5 heads: [wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55]
-      Ashfolk Sonnet 5.5 heads, Reedfolk Sonnet 5.6 heads: [wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56]
-    references: *wealdmarch_haiku
 
   wealdmarch-sonnet-heads:
     area: models-two
