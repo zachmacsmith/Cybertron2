@@ -14,6 +14,8 @@ Food is every store's and hand's food in meals (one meal feeds one person one ni
     python3 docs/review/39_monoculture/social_time.py      (writes social_population.png and social_food.png)
 """
 import json
+
+import numpy as np
 import math
 import os
 
@@ -90,7 +92,7 @@ def spread(ys, gap):
     return out
 
 
-def chart(key, title, lead, out, fmt, log=None):
+def chart(key, title, lead, out, fmt, log=None, sqrt=None):
     """log: (floor, top) for a log scale shared by every panel; values under floor drawn at floor"""
     D = series()
     fig = plt.figure(figsize=(W_IN, H_IN))
@@ -124,7 +126,11 @@ def chart(key, title, lead, out, fmt, log=None):
                 ax.plot(xs[-1], ys[-1], marker="o", color=P.COL[m], ms=4.5, zorder=4, clip_on=False)
                 ends.append((m, xs[-1], ys[-1]))
         ax.set_xlim(0, 100)
-        if log:
+        if sqrt:                                       # square-root scale shared by every panel, 0 to sqrt
+            ax.set_yscale("function", functions=(lambda v: np.sqrt(np.maximum(v, 0)), lambda v: v ** 2))
+            ax.set_ylim(0, sqrt)
+            lab = [v ** 2 for v in spread([math.sqrt(e[2]) for e in ends], math.sqrt(sqrt) * 0.075)] if ends else []
+        elif log:
             ax.set_yscale("log")
             ax.set_ylim(*log)
             lab = [10 ** v for v in spread([math.log10(e[2]) for e in ends], math.log10(log[1] / log[0]) * 0.075)] if ends else []
@@ -137,7 +143,10 @@ def chart(key, title, lead, out, fmt, log=None):
             for (m, x, y), ly in zip(ends, lab):
                 ax.text(103, ly, fmt(y), va="center", ha="left", fontsize=9.5, color=P.COL[m], fontweight="bold", clip_on=False)
         ax.set_xticks(range(0, 101, 25))
-        if log:
+        if sqrt:
+            ax.yaxis.set_major_locator(plt.FixedLocator([0, 100, 500, 1000, 2000, 4000]))
+            ax.yaxis.set_minor_locator(plt.NullLocator())
+        elif log:
             ax.yaxis.set_major_locator(plt.FixedLocator([10, 100, 1000]))
             ax.yaxis.set_minor_locator(plt.NullLocator())
         else:
@@ -152,7 +161,7 @@ def chart(key, title, lead, out, fmt, log=None):
         ax.tick_params(colors=MUTED, labelsize=9.5, length=0)
         if r == 1:
             ax.set_xlabel("day", fontsize=10, color=MUTED, labelpad=3)
-    fig.text(0.45 / W_IN, 0.22 / H_IN, ("One run each. Log scale." if log else "One run each. Each panel has its own scale.") + " * World 2 is one bicultural world of two peoples of 32, "
+    fig.text(0.45 / W_IN, 0.22 / H_IN, ("One run each. Square-root scale." if sqrt else "One run each. Log scale." if log else "One run each. Each panel has its own scale.") + " * World 2 is one bicultural world of two peoples of 32, "
              "2a and 2b;\nthe model plays only the household heads (everyone else is Haiku 5.5). A model's 2a and 2b come from two runs\n"
              "with the peoples swapped; Haiku 5.5 is the all-Haiku run. See the write-up for more.",
              fontsize=8.6, color=MUTED, va="bottom", linespacing=1.4)
@@ -165,6 +174,8 @@ def main():
     chart("food", "Food held over 100 days", "AI models run simulated villages for 100 days. Each line is the food in every\nstore and hand each morning, in meals (one meal feeds one person for one night).", "social_food.png", lambda v: f"{v:,.0f}")
     chart("food", "Food held over 100 days", "AI models run simulated villages for 100 days. Each line is the food in every\nstore and hand each morning, in meals (one meal feeds one person for one night).\nOne log scale for all four panels; under 5 meals is drawn at 5.", "social_food_log.png", lambda v: f"{v:,.0f}",
           log=(5, 6000))
+    chart("food", "Food held over 100 days", "AI models run simulated villages for 100 days. Each line is the food in every\nstore and hand each morning, in meals (one meal feeds one person for one night).\nOne square-root scale for all four panels.", "social_food_sqrt.png", lambda v: f"{v:,.0f}",
+          sqrt=5000)
 
 
 if __name__ == "__main__":
