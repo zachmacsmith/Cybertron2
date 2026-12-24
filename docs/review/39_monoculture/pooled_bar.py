@@ -7,7 +7,10 @@ the seed noise of the pooled value, var = sum over worlds of (1/3)^2 * 2 sigma_w
 in each world; the two Wealdmarch positions are taken as moving together, as runs 6 and 6b did). Dots: each world's own value.
 
     python3 docs/review/39_monoculture/combine_panels.py    (first, to refresh combine_panels.json)
-    python3 docs/review/39_monoculture/pooled_bar.py
+    python3 docs/review/39_monoculture/pooled_bar.py     (pooled_bar.png against Opus 5.5; pooled_bar_sonnet55.png,
+                                                          pooled_bar_haiku55.png; pooled_bar_ceiling.png, as a share of the
+                                                          demographic ceiling: Zach, 24 Dec, "What about haiku or sonnet baseline?
+                                                          Or as a percentage of the ceiling but just not including the ceiling")
 """
 import json
 import math
@@ -29,36 +32,78 @@ def pct(x):
     return f"{100 * (math.exp(x) - 1):+.0f}%"
 
 
-def main():
+WORLDS = ("Fallowmere", "the Scattering", "Wealdmarch")
+MODELS = ("Opus 5.6", "Sonnet 5.6", "Opus 5.5", "Sonnet 5.5", "Haiku 5.5")
+
+
+def logs():
+    """{model: {world: ln(person-days / Opus 5.5's)}} at H (Wealdmarch: the mean of its two positions), and H, sigma"""
     R = json.load(open(os.path.join(HERE, "combine_panels.json")))
-    H, sig = R["H"], R["seed sigma at H"]
-    var = sum((1 / 3) ** 2 * 2 * sig[w] ** 2 for w in ("Fallowmere", "the Scattering", "Wealdmarch"))
-    half = 1.96 * math.sqrt(var)
-    rows = []
+    out = {"Opus 5.5": {w: 0.0 for w in WORLDS}}
     for m, r in R["models"].items():
         L = r["log ratio"]
-        worlds = {"Fallowmere": L["Fallowmere"], "the Scattering": L["the Scattering"], "Wealdmarch": (L["Ashfolk"] + L["Reedfolk"]) / 2}
-        rows.append((m, sum(worlds.values()) / 3, worlds))
-    rows.append(("Opus 5.5", 0.0, None))
-    rows.sort(key=lambda r: -r[1])
+        out[m] = {"Fallowmere": L["Fallowmere"], "the Scattering": L["the Scattering"], "Wealdmarch": (L["Ashfolk"] + L["Reedfolk"]) / 2}
+    return out, R["H"], R["seed sigma at H"]
+
+
+def ceiling_logs(H):
+    """{world: ln(Opus 5.5's person-days / the ceiling's median)} at H (ceiling.py; Wealdmarch: the mean of its two peoples)"""
+    import mono_bi_2x2 as MB
+    S, C = MB.series(), json.load(open(os.path.join(HERE, "ceiling.json")))
+    g = {p: math.log(S[p]["Opus 5.5"][H][1] / C[p]["pdays"]["median"][H]) for p in ("Fallowmere", "the Scattering", "Ashfolk", "Reedfolk")}
+    return {"Fallowmere": g["Fallowmere"], "the Scattering": g["the Scattering"], "Wealdmarch": (g["Ashfolk"] + g["Reedfolk"]) / 2}
+
+
+def draw(base, out):
+    L, H, sig = logs()
+    if base == "ceiling":
+        c = ceiling_logs(H)
+        W = {m: {w: L[m][w] + c[w] for w in WORLDS} for m in MODELS}
+        var = sum((1 / 3) ** 2 * sig[w] ** 2 for w in WORLDS)           # one run of the model; the ceiling is fixed
+    else:
+        W = {m: {w: L[m][w] - L[base][w] for w in WORLDS} for m in MODELS}
+        var = sum((1 / 3) ** 2 * 2 * sig[w] ** 2 for w in WORLDS)       # one run of the model and one of the baseline
+    half = 1.96 * math.sqrt(var)
+    rows = sorted(((m, sum(W[m].values()) / 3, W[m]) for m in MODELS), key=lambda r: -r[1])
     fig, ax = plt.subplots(figsize=(10, 5.2))
+    share = base == "ceiling"
     for i, (m, v, worlds) in enumerate(rows):
         y = -i
+        own = m == base
+        if share:                                                       # linear: the share of the ceiling, bar from 0
+            ax.barh(y, 100 * math.exp(v), height=0.56, color=COL[m], zorder=2)
+            lo, hi = 100 * math.exp(v - half), 100 * math.exp(v + half)
+            ax.errorbar(100 * math.exp(v), y, xerr=[[100 * math.exp(v) - lo], [hi - 100 * math.exp(v)]], color=INK, lw=1.2,
+                        capsize=4, zorder=3)
+            for w, x in worlds.items():
+                ax.plot(100 * math.exp(x), y + 0.36, MK[w], color="white", mec=INK, ms=6, mew=1, zorder=4)
+            ax.text(hi + 0.8, y, f"{100 * math.exp(v):.0f}%", va="center", ha="left", fontsize=10, color=INK)
+            continue
         ax.barh(y, v, height=0.56, color=COL[m], zorder=2)
-        if worlds:
+        if not own:
             ax.errorbar(v, y, xerr=half, color=INK, lw=1.2, capsize=4, zorder=3)
-            for k, (w, x) in enumerate(worlds.items()):
+            for w, x in worlds.items():
                 ax.plot(x, y + 0.36, MK[w], color="white", mec=INK, ms=6, mew=1, zorder=4)
-        lab = pct(v) if worlds else "baseline (0)"
-        ax.text(v + (half + 0.03 if v >= 0 and worlds else 0.03 if v >= 0 else -half - 0.03), y, lab,
+        lab = pct(v) if not own else "baseline (0)"
+        ax.text(v + (half + 0.03 if v >= 0 and not own else 0.03 if v >= 0 else -half - 0.03), y, lab,
                 va="center", ha="left" if v >= 0 else "right", fontsize=10, color=INK)
     ax.set_yticks([-i for i in range(len(rows))], [r[0] for r in rows], fontsize=10.5)
-    ax.axvline(0, color=INK, lw=1)
-    t = [math.log(r) for r in (0.25, 0.5, 0.75, 1, 1.5, 2)]
-    ax.set_xticks(t, [pct(x) for x in t])
-    ax.set_xlim(math.log(0.22), math.log(2.3))
-    ax.set_xlabel(f"person-days against Opus 5.5 in the same starting position, day {H} (log scale; geometric mean over the three worlds)",
-                  fontsize=9, color=MUTED)
+    if share:
+        ax.set_xlim(0, 52)
+        ax.set_xticks(range(0, 51, 10), [f"{t}%" for t in range(0, 51, 10)])
+        ax.set_xlabel(f"person-days lived to day {H}, as a share of the demographic ceiling of the same starting people "
+                      "(geometric mean over the three worlds)", fontsize=9, color=MUTED)
+        title = "Each model as a share of what its starting people could have lived, pooled with each world equal"
+    else:
+        xs = [0.0] + [x for r in rows if r[0] != base for x in [r[1] - half, r[1] + half] + list(r[2].values())]
+        lo, hi = min(xs) - 0.15, max(xs) + 0.3
+        ax.axvline(0, color=INK, lw=1)
+        t = [math.log(r) for r in (0.2, 0.25, 1 / 3, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5) if lo < math.log(r) < hi]
+        ax.set_xticks(t, [pct(x) for x in t])
+        ax.set_xlim(lo, hi)
+        ax.set_xlabel(f"person-days against {base} in the same starting position, day {H} (log scale; geometric mean over the "
+                      "three worlds)", fontsize=9, color=MUTED)
+        title = f"Each model against {base}, pooled with each world equal"
     ax.grid(axis="x", color=GRID, lw=0.6, zorder=0)
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
@@ -67,14 +112,23 @@ def main():
     ax.legend(handles=[Line2D([], [], marker=MK[w], ls="", color="white", mec=INK, label=w) for w in MK] +
               [Line2D([], [], color=INK, lw=1.2, label="95% from run-to-run noise")],
               fontsize=8.5, frameon=False, loc="lower right")
-    ax.set_title("Each model against Opus 5.5, pooled with each world equal", loc="left", fontsize=12, color=INK)
+    ax.set_title(title, loc="left", fontsize=12, color=INK)
+    note = ("Ceiling (ceiling.py): the engine's birth rules from each world's day-0 people, every adult paired, never hungry, only "
+            "unavoidable deaths; the ceiling is the same for every model, so the gaps between models are as in the other charts."
+            if share else f"The baseline's own run carries noise too, so each bar's interval counts two runs; {base} itself has none drawn.")
     fig.text(0.01, 0.01, "Fallowmere and the Scattering: every person plays the model. Wealdmarch: only the heads (Haiku 5.5: the "
-             "all-Haiku run).\nThe noise bars are wide mainly because Fallowmere's run-to-run noise (measured on Haiku 5.5 and "
-             "Sonnet 5.5) is large; it is likely smaller for strong models.", fontsize=8, color=MUTED)
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
-    out = os.path.join(HERE, "pooled_bar.png")
-    fig.savefig(out, dpi=200)
-    print(out, {r[0]: pct(r[1]) for r in rows}, "95% half-width", round(half, 3))
+             "all-Haiku run). Run-to-run noise measured on Haiku 5.5 and Sonnet 5.5.\n" + note, fontsize=8, color=MUTED, wrap=True)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    path = os.path.join(HERE, out)
+    fig.savefig(path, dpi=200)
+    print(path, {r[0]: (f"{100 * math.exp(r[1]):.1f}%" if share else pct(r[1])) for r in rows}, "half-width", round(half, 3))
+
+
+def main():
+    draw("Opus 5.5", "pooled_bar.png")
+    draw("Sonnet 5.5", "pooled_bar_sonnet55.png")
+    draw("Haiku 5.5", "pooled_bar_haiku55.png")
+    draw("ceiling", "pooled_bar_ceiling.png")
 
 
 if __name__ == "__main__":
