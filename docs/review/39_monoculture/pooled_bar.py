@@ -109,7 +109,7 @@ def draw(base, out):
     if share:
         ax.set_xlim(0, 40)
         ax.set_xticks(range(0, 41, 10), [f"{t}%" for t in range(0, 41, 10)])
-        title = "Cumulative person-days lived as percentage of maximum possible\nunconstrained population growth (geometric mean of 3 worlds)"
+        title = "Cumulative person-days lived after 100 days as percentage of maximum\npossible unconstrained population growth (geometric mean of 3 worlds)"
     else:
         xs = [0.0] + [x for r in rows if r[0] != base for x in [r[1]] + list(r[2].values())]
         lo, hi = min(xs) - 0.15, max(xs) + 0.3

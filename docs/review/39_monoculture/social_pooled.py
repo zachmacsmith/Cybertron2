@@ -40,7 +40,7 @@ def main():
     logo(fig, 0.45, H_IN - 0.62, 0.17)
     fig.text(0.45 + 0.17 * 2 + 0.16, H_IN - 0.52, "Society Eval v0.1", transform=fig.dpi_scale_trans, fontsize=15, fontweight="bold",
              color=INK, va="center")
-    fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, "Cumulative person-days lived as\npercentage of maximum possible\nunconstrained "
+    fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, "Cumulative person-days lived after 100\ndays as percentage of maximum possible\nunconstrained "
              "population growth", fontsize=19.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
     fig.text(0.45 / W_IN, 1 - 2.16 / H_IN, "AI models run simulated villages for 100 days. 100% indicates\nunrealistically perfect population growth "
              "with no deaths or\nchallenges pairing couples. Geometric mean of 3 worlds.",
@@ -81,7 +81,7 @@ def scattering():
     logo(fig, 0.45, H_IN - 0.62, 0.17)
     fig.text(0.45 + 0.17 * 2 + 0.16, H_IN - 0.52, "Society Eval v0.1", transform=fig.dpi_scale_trans, fontsize=15, fontweight="bold",
              color=INK, va="center")
-    fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, "World 1: cumulative person-days lived\nas percentage of maximum possible\n"
+    fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, "World 1: cumulative person-days lived after\n100 days as percentage of maximum possible\n"
              "unconstrained population growth", fontsize=18.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
     fig.text(0.45 / W_IN, 1 - 2.1 / H_IN, "AI models run a simulated village of 16 founders for 100 days.\n100% indicates unrealistically perfect "
              "population growth with no\ndeaths or challenges pairing couples.",

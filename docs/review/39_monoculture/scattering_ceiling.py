@@ -85,7 +85,7 @@ def main(world="the Scattering", prefix="m5", out="scattering_ceiling.png", rows
         C = json.load(open(os.path.join(HERE, "ceiling.json")))[world]["pdays"]["median"][H]
         rows = runs(prefix)
     rows = sorted(rows, key=lambda r: -r[1])
-    fig, (ax, col) = plt.subplots(1, 2, figsize=(10, 2.2 + 0.55 * len(rows)), sharey=True, gridspec_kw={"width_ratios": [8, 1.35], "wspace": 0.02})
+    fig, (ax, col) = plt.subplots(1, 2, figsize=(10, 2.55 + 0.55 * len(rows)), sharey=True, gridspec_kw={"width_ratios": [8, 1.35], "wspace": 0.02})
     for i, (m, pd_, how, extra) in enumerate(rows):
         y = -i
         v = 100 * pd_ / C
@@ -117,7 +117,7 @@ def main(world="the Scattering", prefix="m5", out="scattering_ceiling.png", rows
         yy = 0.68 + 0.34 * (1 - k)
         col.plot(0.2, yy, marker=mk, ms=ms, color=c, mew=0, clip_on=False)
         col.text(0.35, yy, lab, va="center", ha="left", fontsize=10, color=c, clip_on=False)
-    ax.set_title(world[0].upper() + world[1:] + ": cumulative person-days lived as percentage of\nmaximum possible unconstrained population growth "
+    ax.set_title(world[0].upper() + world[1:] + ": cumulative person-days lived after 100 days\nas percentage of maximum possible unconstrained\npopulation growth "
                  f"({sub or 'one run each'})", loc="left", fontsize=16, fontweight="bold", color=INK, pad=14)
     foot = list(notes)
     if any(r[3] for r in rows):
@@ -126,7 +126,7 @@ def main(world="the Scattering", prefix="m5", out="scattering_ceiling.png", rows
     if foot:
         fig.text(0.01, 0.015, "\n".join(foot), fontsize=9.5, color=MUTED)
     h = fig.get_figheight()
-    fig.subplots_adjust(left=0.12, right=0.97, top=1 - 0.95 / h, bottom=(0.5 + 0.22 * sum(f.count("\n") + 1 for f in foot)) / h)
+    fig.subplots_adjust(left=0.12, right=0.97, top=1 - 1.3 / h, bottom=(0.5 + 0.22 * sum(f.count("\n") + 1 for f in foot)) / h)
     fig.savefig(os.path.join(HERE, out), dpi=200)
 
 
