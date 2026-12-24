@@ -23,7 +23,7 @@ one(){   # $1 run, $2 worktree, $3 last day, $4 spec (absolute; empty for a bicu
     bash $M/bin/seed_stop90.sh $A $2 $3 "$4" "$5"
     d=$(wc -l < $M/$A/days.jsonl 2>/dev/null || echo 0)
     [ "$d" -ge $3 ] && { touch $M/$A.done; log "$A finished at day $d"; return 0; }
-    grep -E '^day [0-9]+:' $M/$A.log $M/$A.replay.log 2>/dev/null | tail -1 | grep -q ' alive 0,' && { touch $M/$A.done; log "$A died out at day $d"; return 0; }
+    grep -hE '^day [0-9]+:' $M/$A.replay.log $M/$A.log 2>/dev/null | tail -1 | grep -q ' alive 0,' && { touch $M/$A.done; log "$A died out at day $d"; return 0; }
     log "$A: stopped at day $d (weekly window or error), checking again in 30 minutes"; sleep 1800
   done
 }
