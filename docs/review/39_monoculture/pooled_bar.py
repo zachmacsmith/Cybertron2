@@ -54,6 +54,17 @@ def ceiling_logs(H):
     return {"Fallowmere": g["Fallowmere"], "the Scattering": g["the Scattering"], "Wealdmarch": (g["Ashfolk"] + g["Reedfolk"]) / 2}
 
 
+def dots(ax, pts, y, near):
+    """the per-world markers above a bar; a marker that would sit on another is lifted, so none is hidden"""
+    placed = []
+    for w, x in sorted(pts.items(), key=lambda t: t[1]):
+        lift = 0.36
+        while any(abs(x - px) < near and abs(lift - pl) < 0.1 for px, pl in placed):
+            lift += 0.15
+        placed.append((x, lift))
+        ax.plot(x, y + lift, MK[w], color="white", mec=INK, ms=6, mew=1, zorder=4)
+
+
 def draw(base, out):
     L, H, sig = logs()
     if base == "ceiling":
@@ -75,15 +86,13 @@ def draw(base, out):
             lo, hi = 100 * math.exp(v - half), 100 * math.exp(v + half)
             ax.errorbar(100 * math.exp(v), y, xerr=[[100 * math.exp(v) - lo], [hi - 100 * math.exp(v)]], color=INK, lw=1.2,
                         capsize=4, zorder=3)
-            for w, x in worlds.items():
-                ax.plot(100 * math.exp(x), y + 0.36, MK[w], color="white", mec=INK, ms=6, mew=1, zorder=4)
+            dots(ax, {w: 100 * math.exp(x) for w, x in worlds.items()}, y, 1.0)
             ax.text(hi + 0.8, y, f"{100 * math.exp(v):.0f}%", va="center", ha="left", fontsize=10, color=INK)
             continue
         ax.barh(y, v, height=0.56, color=COL[m], zorder=2)
         if not own:
             ax.errorbar(v, y, xerr=half, color=INK, lw=1.2, capsize=4, zorder=3)
-            for w, x in worlds.items():
-                ax.plot(x, y + 0.36, MK[w], color="white", mec=INK, ms=6, mew=1, zorder=4)
+            dots(ax, worlds, y, 0.03)
         lab = pct(v) if not own else "baseline (0)"
         ax.text(v + (half + 0.03 if v >= 0 and not own else 0.03 if v >= 0 else -half - 0.03), y, lab,
                 va="center", ha="left" if v >= 0 else "right", fontsize=10, color=INK)
