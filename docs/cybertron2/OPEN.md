@@ -286,6 +286,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | O-252 | **Split World 2 into 2a and 2b on the person-days bar charts too (pooled legend and the World 2 bar chart), to match the population and food social charts** | ask Zach | 2026-12-31 | bench |
 | O-253 | **Food per person alive (nights of food per head) as a social chart, instead of or beside total food held** | ask Zach | 2026-12-31 | bench |
 | ~~O-254~~ | **World 1 stretch chart: person-days lived in each 25-day stretch (not average alive), a cross where a village dies out and no line after it (Zach's request, stopped part-way on 24 Dec)** | ask Zach | 2026-12-31 | bench |
+| O-255 | **Keep or stop the World 1 Opus 5 run (m5_opus5): first five days cost $41.84, 2.3x Opus 5.6's $18.15, so about $900 projected against the $150-400 estimate** | keep running | 2026-12-24 | bench |
 
 ## Flagged for later (deferred)
 

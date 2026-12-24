@@ -47,23 +47,8 @@ def above():
 def scattering(windows=False, base=BASE):
     """{model: [% above Haiku 5.5 at each of DAYS the run reached]}, World 1 (the Scattering) only, all eight models; person-days
     to day t as scattering_ceiling.runs counts them to day 100"""
-    import ast
-    import json
-    E = json.load(open(os.path.join(S.HERE, "ext100.json")))
-    X99 = json.load(open(os.path.join(S.HERE, "ext100_day99.json")))
-    after = {}                                          # alive after each night, night 0 first
-    for m in P.MODELS:
-        e = E[f"m5_{MB.KEY[m]}"]
-        after[m] = list(e["alive"]) + ([] if "died_out" in e else [X99[f"m5_{MB.KEY[m]}"]["alive99"]])
-    after["Sonnet 5"] = json.load(open(os.path.join(S.HERE, "ext_sonnet5.json")))["alive"]
-    D = json.load(open(os.path.join(S.HERE, "..", "40_bicultural", "overnight_14dec", "demography.json")))
-    for x in D["runs"]:
-        if x["folder"] in ("m5_sonnet45", "m5_haiku45"):
-            a = ast.literal_eval(x["alive_series"]) if isinstance(x["alive_series"], str) else x["alive_series"]
-            k = "Sonnet 4.5" if x["folder"] == "m5_sonnet45" else "Haiku 4.5"
-            after[k] = a["the Scattering"][1:] + ([0] if k == "Haiku 4.5" else [])   # its series ends before the night it died out
+    after, died = alive_after()
     stopped = {"Sonnet 4.5": 50}
-    died = {m: next((k + 1 for k, v in enumerate(a) if v == 0), None) for m, a in after.items()}   # day it died out, from 1
     out = {}
     for m, a in after.items():
         out[m], pad = [], a + [0] * 100
@@ -83,6 +68,27 @@ def scattering(windows=False, base=BASE):
                 v = 100 * (sum(a[:t]) / sum(after[base][:t]) - 1)
             out[m].append((t, v, "o", None))
     return out, died
+
+
+def alive_after():
+    """World 1's eight runs: alive after each night (night 0 first), and the day each village died out (from 1)"""
+    import ast
+    import json
+    E = json.load(open(os.path.join(S.HERE, "ext100.json")))
+    X99 = json.load(open(os.path.join(S.HERE, "ext100_day99.json")))
+    after = {}                                          # alive after each night, night 0 first
+    for m in P.MODELS:
+        e = E[f"m5_{MB.KEY[m]}"]
+        after[m] = list(e["alive"]) + ([] if "died_out" in e else [X99[f"m5_{MB.KEY[m]}"]["alive99"]])
+    after["Sonnet 5"] = json.load(open(os.path.join(S.HERE, "ext_sonnet5.json")))["alive"]
+    D = json.load(open(os.path.join(S.HERE, "..", "40_bicultural", "overnight_14dec", "demography.json")))
+    for x in D["runs"]:
+        if x["folder"] in ("m5_sonnet45", "m5_haiku45"):
+            a = ast.literal_eval(x["alive_series"]) if isinstance(x["alive_series"], str) else x["alive_series"]
+            k = "Sonnet 4.5" if x["folder"] == "m5_sonnet45" else "Haiku 4.5"
+            after[k] = a["the Scattering"][1:] + ([0] if k == "Haiku 4.5" else [])   # its series ends before the night it died out
+    died = {m: next((k + 1 for k, v in enumerate(a) if v == 0), None) for m, a in after.items()}
+    return after, died
 
 
 def marks(ax, pts, m, c, ms, nudge=None):
@@ -197,6 +203,95 @@ def windows_chart():
     plt.close(fig)
 
 
+def ceiling_shares(world1=False):
+    """{model: [(day, % of the ceiling's median person-days, mark, died)]} at DAYS (Zach, 24 Dec: "a flipped version now where it is
+    share of the optimal so they should all be moving down over time at different speeds"). Pooled: geometric mean of the 3 worlds as
+    on the bar chart (day 100 is pooled_bar.share_logs()). World 1: all eight models, a cross at the day a village died out and
+    nothing after."""
+    import json
+    CJ = json.load(open(os.path.join(S.HERE, "ceiling.json")))
+    if world1:
+        after, died = alive_after()
+        C = CJ["the Scattering"]["pdays"]["median"]
+        out = {}
+        for m, a in after.items():
+            out[m] = []
+            for t in DAYS:
+                if t > {"Sonnet 4.5": 50}.get(m, 100):
+                    break
+                d = died[m]
+                if d and d <= t:
+                    out[m].append((d, 100 * sum(a[:d]) / C[d - 1], "x", d))
+                    break
+                out[m].append((t, 100 * sum(a[:t]) / C[t - 1], "o", None))
+        return out
+    Sr, L100 = MB.series(), P.share_logs()
+    out = {m: [] for m in P.MODELS}
+    for t in DAYS:
+        for m in P.MODELS:
+            if t == 100:
+                v = sum(L100[m].values()) / 3
+            else:
+                lw = [math.log(Sr[w][m][t - 1][1] / CJ[w]["pdays"]["median"][t - 1]) for w in ("Fallowmere", "the Scattering")]
+                lw.append(sum(math.log(Sr[p][m][t - 1][1] / CJ[p]["pdays"]["median"][t - 1]) for p in ("Ashfolk", "Reedfolk")) / 2)
+                v = sum(lw) / 3
+            out[m].append((t, 100 * math.exp(v), "o", None))
+    return out
+
+
+def draw_share(A, shown, col, title, lead, foot, out, keyed=None, nudge=None):
+    W_IN, H_IN, INK, MUTED, GRID = S.W_IN, S.H_IN, S.INK, S.MUTED, S.GRID
+    fig = plt.figure(figsize=(W_IN, H_IN))
+    S.logo(fig, 0.45, H_IN - 0.62, 0.17)
+    fig.text(0.45 + 0.17 * 2 + 0.16, H_IN - 0.52, "Society Eval v0.1", transform=fig.dpi_scale_trans, fontsize=15, fontweight="bold",
+             color=INK, va="center")
+    fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, title, fontsize=19.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
+    fig.text(0.45 / W_IN, 1 - 2.16 / H_IN, lead, fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
+    if keyed:
+        key(fig, keyed, col, 2.86)
+    ax = fig.add_axes((1.0 / W_IN, 1.25 / H_IN, (W_IN - 3.0) / W_IN, (H_IN - (5.15 if keyed else 4.75)) / H_IN))
+    for m in shown:
+        marks(ax, A[m], m, col[m], 10.5, nudge)
+    ends = [(m, A[m][-1][1]) for m in shown if A[m][-1][0] == DAYS[-1] and A[m][-1][2] == "o"]
+    top = max(p[1] for m in shown for p in A[m]) * 1.08
+    ax.set_ylim(0, top)
+    lab = T.spread([v for _, v in ends], top * 0.06)
+    for (m, v), ly in zip(ends, lab):
+        ax.text(110.5, ly, f"{m}  {v:.0f}%", va="center", ha="left", fontsize=12, color=INK, clip_on=False)
+        ax.plot([104, 109.5], [v, ly], color=col[m], lw=1, clip_on=False)
+    ax.set_xlim(19, 104)
+    ax.set_xticks(DAYS, [f"day {t}" for t in DAYS])
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0f}%"))
+    ax.grid(axis="y", color=GRID, lw=0.6, zorder=0)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_color("#9a9a9a")
+    ax.tick_params(colors=MUTED, labelsize=11.5, length=0)
+    ax.set_ylabel("share of maximum possible person-days", fontsize=11, color=MUTED)
+    fig.text(0.45 / W_IN, 0.3 / H_IN, foot, fontsize=8.6, color=MUTED, va="bottom", linespacing=1.4)
+    fig.savefig(os.path.join(S.HERE, out), dpi=S.DPI)
+    plt.close(fig)
+    print(out, {m: [(p[0], round(p[1], 1), p[2]) for p in A[m]] for m in A})
+
+
+def share_charts():
+    import scattering_ceiling as SC
+    lead = ("{who} for 100 days. Each dot is the person-days\nlived by that day as a percentage of the most possible: unrealistically "
+            "perfect\npopulation growth with no deaths or challenges pairing couples.")
+    draw_share(ceiling_shares(), list(T.ORDER), P.COL, "Share of maximum possible person-days\nlived so far, falling over time\n(geometric mean of 3 worlds)",
+               lead.format(who="AI models run simulated villages"),
+               "One run each per world. The maximum grows with the population it could have had, so every share falls over time;\n"
+               "the best models fall slowest.", "social_share_time.png")
+    col = dict(P.COL, **{m: SC.COL[m] for m in ("Sonnet 5", "Sonnet 4.5", "Haiku 4.5")})
+    shown = list(T.ORDER) + ["Sonnet 5", "Sonnet 4.5", "Haiku 4.5"]
+    draw_share(ceiling_shares(world1=True), shown, col, "World 1: share of maximum possible\nperson-days lived so far, falling\nover time",
+               lead.format(who="AI models run a simulated village of 16 founders"),
+               "One run each. A cross is the day a village died out. Sonnet 4.5 was stopped at day 50 (Anthropic retired the\nmodel "
+               "before runs were extended to 100 days).", "social_share_time_scattering.png", keyed=shown,
+               nudge={"Haiku 4.5": (-9, 0, "right")})
+
+
 def main():
     draw(above(), [m for m in T.ORDER if m != BASE], P.COL, "The models pull apart over time:\ncumulative person-days lived compared\nwith Haiku 5.5",
          "AI models run simulated villages for 100 days. Each dot is how many more\nperson-days a model's villages had lived by that day than Haiku 5.5's.\nGeometric mean of 3 worlds.",
@@ -215,6 +310,7 @@ def main():
          f"runs were extended to 100 days). Part of the widening is {b} dying out on day 37, after which\nits person-days stop growing.",
          "social_diverge_scattering.png", ms=10, base=b, base_died=died[b], keyed=list(T.ORDER) + ["Sonnet 5", "Sonnet 4.5", "Haiku 4.5"])
     windows_chart()
+    share_charts()
 
 
 if __name__ == "__main__":
