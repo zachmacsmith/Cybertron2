@@ -355,6 +355,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | Q4-1<!--r:dbb669--> | **Whether to adopt capability-driven development as the standing process: a card for every mechanic before code, no new mechanics while the existing ones go unused, the admission pipeline, the automatic economy audit and a Haiku regression suite (proposals/capability_driven_development.md, its five open questions)** | | 37.4 |
 | Q4-2<!--r:9052b4--> | **One engine before any card or test: bring the benchmark branch's engine fixes and records to main (574 commits ahead of main, 466 behind: engine versioning D5-34, the second plough fix D5-29, food calibration v0.1.2 D5-33, decisions D5-29 to D5-35 missing from main's records), settle the overhaul branch's place, and tag the result** | | 37.4 |
 | QE-1<!--r:60244d--> | **Whether to republish the older runs' checkpoints in pieces: it would free most of the 54 GB of checkpoints on the Hub, but rewrites the published record of all 176 runs** | | site |
+| QE-2<!--r:bbb7df--> | **How runs are grouped into experiments: runs stay in one flat list, and a table in the repository (experiments: name, question, runs with their arm) is published beside the catalogue for the website to group by; or folders by experiment on the Hub** | | site |
 
 ## Offers and promises
 
