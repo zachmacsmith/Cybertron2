@@ -17,6 +17,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.path import Path  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 INK, MUTED, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
@@ -26,15 +27,15 @@ COL = {"Opus 5.6": "#0d6e4c", "Sonnet 5.6": "#8a2f0c", "Opus 5.5": "#1baf7a", "S
 
 
 def runs():
-    """[(model, person-days to day H, note, extra person-days if the stopped run's people all lived on)]"""
+    """[(model, person-days to day H, how it ended, extra person-days if the stopped run's people all lived on)]"""
     E = json.load(open(os.path.join(HERE, "ext100.json")))
     out = []
     for key, m in (("opus56", "Opus 5.6"), ("sonnet56", "Sonnet 5.6"), ("opus55", "Opus 5.5"), ("sonnet55", "Sonnet 5.5"),
                    ("haiku55", "Haiku 5.5")):
         e = E[f"m5_{key}"]
-        out.append((m, sum(e["alive"]), f"died out day {e['died_out']}" if "died_out" in e else f"{e['alive'][-1]} alive at day {H}", 0))
+        out.append((m, sum(e["alive"]), ("died", e["died_out"]) if "died_out" in e else ("alive", e["alive"][-1]), 0))
     s5 = json.load(open(os.path.join(HERE, "ext_sonnet5.json")))
-    out.append(("Sonnet 5", sum(s5["alive"]), f"died out day {s5['died_out']}", 0))
+    out.append(("Sonnet 5", sum(s5["alive"]), ("died", s5["died_out"]), 0))
     D = json.load(open(os.path.join(HERE, "..", "40_bicultural", "overnight_14dec", "demography.json")))
     for x in D["runs"]:
         if x["folder"] in ("m5_sonnet45", "m5_haiku45"):
@@ -42,17 +43,25 @@ def runs():
             a = a["the Scattering"]
             pd_ = sum(a[1:])
             if x["folder"] == "m5_haiku45":
-                out.append(("Haiku 4.5", pd_, f"died out day {len(a) - 1}", 0))
+                out.append(("Haiku 4.5", pd_, ("died", len(a) - 1), 0))
             else:
-                out.append(("Sonnet 4.5", pd_, f"stopped day {len(a) - 1}, {a[-1]} alive", a[-1] * (H - (len(a) - 1) + 1)))
+                out.append(("Sonnet 4.5", pd_, ("stopped", a[-1], len(a) - 1), a[-1] * (H - (len(a) - 1) + 1)))
     return out
+
+
+GREEN, GREY = "#2e8b57", "#8a8a8a"
+PERSON = Path.make_compound_path(Path.circle((0, 0.62), 0.26),
+                                 Path([(-0.42, -0.62), (-0.42, 0.06), (-0.2, 0.28), (0.2, 0.28), (0.42, 0.06), (0.42, -0.62),
+                                       (-0.42, -0.62)], [1, 2, 2, 2, 2, 2, 79]))
+GRAVE = Path([(-0.42, -0.62), (-0.42, 0.2), (-0.3, 0.5), (0, 0.62), (0.3, 0.5), (0.42, 0.2), (0.42, -0.62), (-0.42, -0.62)],
+             [1, 2, 2, 2, 2, 2, 2, 79])
 
 
 def main():
     C = json.load(open(os.path.join(HERE, "ceiling.json")))["the Scattering"]["pdays"]["median"][H]
     rows = sorted(runs(), key=lambda r: -r[1])
-    fig, ax = plt.subplots(figsize=(11, 6.4))
-    for i, (m, pd_, note, extra) in enumerate(rows):
+    fig, (ax, col) = plt.subplots(1, 2, figsize=(10, 6.6), sharey=True, gridspec_kw={"width_ratios": [8, 1], "wspace": 0.02})
+    for i, (m, pd_, how, extra) in enumerate(rows):
         y = -i
         v = 100 * pd_ / C
         ax.barh(y, v, height=0.6, color=COL[m], zorder=2)
@@ -60,21 +69,29 @@ def main():
         if extra:
             ax.barh(y, 100 * extra / C, left=v, height=0.6, color="white", edgecolor=COL[m], hatch="///", lw=0.8, zorder=2)
             end = v + 100 * extra / C
-        t = ax.text(end + 0.25, y, f"{v:.0f}%", va="center", ha="left", fontsize=14, color=INK)
-        ax.annotate(note + (" (hatched: if both lived to day 98)" if extra else ""), xy=(1, 0.5), xycoords=t, xytext=(7, 0),
-                    textcoords="offset points", va="center", ha="left", fontsize=10.5, color=MUTED)
-        print(f"{m}: {pd_} person-days, {v:.1f}% of the ceiling ({C:.0f}); {note}")
+        ax.text(end + 0.25, y, f"{v:.0f}%" + ("*" if extra else ""), va="center", ha="left", fontsize=14, color=INK)
+        alive = how[0] in ("alive", "stopped")
+        col.plot(0.36, y, marker=PERSON if alive else GRAVE, ms=21 if alive else 17, color=GREEN if alive else GREY, mew=0, zorder=3)
+        col.text(0.56, y, str(how[1]) + ("*" if how[0] == "stopped" else ""), va="center", ha="left", fontsize=14,
+                 color=GREEN if alive else GREY, fontweight="bold" if alive else "normal")
+        print(f"{m}: {pd_} person-days, {v:.1f}% of the ceiling ({C:.0f}); {how}")
     ax.set_yticks([-i for i in range(len(rows))], [r[0] for r in rows], fontsize=13.5)
-    ax.set_xlim(0, 26.5)
+    ax.set_ylim(-len(rows) + 0.5, 0.75)
+    ax.set_xlim(0, 27.5)
     ax.set_xticks(range(0, 26, 5), [f"{t}%" for t in range(0, 26, 5)])
     ax.grid(axis="x", color=GRID, lw=0.6, zorder=0)
-    for s in ("top", "right", "left"):
-        ax.spines[s].set_visible(False)
+    for s_ in ("top", "right", "left"):
+        ax.spines[s_].set_visible(False)
     ax.tick_params(colors=MUTED, labelsize=12)
     ax.tick_params(axis="y", colors=INK, length=0)
+    col.set_xlim(0, 1)
+    col.axis("off")
+    col.text(0.5, 0.62, "at the end", ha="center", va="bottom", fontsize=11, color=MUTED)
     ax.set_title("The Scattering: cumulative person-days lived as percentage of\nmaximum possible unconstrained population growth "
                  "(one run each)", loc="left", fontsize=16, fontweight="bold", color=INK, pad=14)
-    fig.tight_layout()
+    fig.text(0.01, 0.012, "At the end: people alive at day 98, or the day the run died out.\n* Sonnet 4.5 was stopped at day 49 with "
+             "2 alive (the model is retired); hatched: what it would add if both lived to day 98.", fontsize=9.5, color=MUTED)
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
     fig.savefig(os.path.join(HERE, "scattering_ceiling.png"), dpi=200)
 
 
