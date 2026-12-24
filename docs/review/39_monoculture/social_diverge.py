@@ -104,9 +104,8 @@ def marks(ax, pts, m, c, ms, nudge=None):
         dx, dy, ha = (nudge or {}).get(m, (9, 0, "left"))      # the cross and the day (Zach, 24 Dec: "the x is enough and the day")
         ax.annotate(f"day {d}", (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=10, color=c, fontweight="bold",
                     va="center", ha=ha, zorder=5, bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.8))
-    elif x < DAYS[-1]:
-        ax.annotate(f"stopped at day {x}", (x, y), xytext=(9, 0), textcoords="offset points", fontsize=9.5, color=S.MUTED,
-                    va="center")
+    elif x < DAYS[-1]:                                  # stopped, not died out: a diamond, explained in the footnote (Zach, 24 Dec)
+        ax.plot(x, y, "D", color=c, ms=ms - 1, mec="white", mew=1.5, zorder=4)
 
 
 def key(fig, models, col, y):
@@ -197,7 +196,7 @@ def windows_chart():
         ax.spines[sp].set_color("#9a9a9a")
     ax.tick_params(colors=MUTED, labelsize=11, length=0)
     ax.set_ylabel("person-days lived in the stretch", fontsize=11, color=MUTED)
-    fig.text(0.45 / W_IN, 0.3 / H_IN, "One run each. A cross is a village dying out, on the day shown, at the stretch it died in (person-days up to then).\nSonnet 4.5 was stopped at day 50 (Anthropic retired the model before runs were extended to 100 days).",
+    fig.text(0.45 / W_IN, 0.3 / H_IN, "One run each. A cross is a village dying out, on the day shown, at the stretch it died in (person-days up to then).\n\u25c6 Sonnet 4.5 was stopped at day 50 (Anthropic retired the model before runs were extended to 100 days).",
              fontsize=8.6, color=MUTED, va="bottom", linespacing=1.4)
     fig.savefig(os.path.join(S.HERE, "social_diverge_window_scattering.png"), dpi=S.DPI)
     plt.close(fig)
@@ -287,7 +286,7 @@ def share_charts():
     shown = list(T.ORDER) + ["Sonnet 5", "Sonnet 4.5", "Haiku 4.5"]
     draw_share(ceiling_shares(world1=True), shown, col, "World 1: share of maximum possible\nperson-days lived so far, falling\nover time",
                lead.format(who="AI models run a simulated village of 16 founders"),
-               "One run each. A cross is the day a village died out. Sonnet 4.5 was stopped at day 50 (Anthropic retired the\nmodel "
+               "One run each. A cross is the day a village died out. \u25c6 Sonnet 4.5 was stopped at day 50 (Anthropic retired the\nmodel "
                "before runs were extended to 100 days).", "social_share_time_scattering.png", keyed=shown,
                nudge={"Haiku 4.5": (-9, 0, "right")})
 
@@ -306,7 +305,7 @@ def main():
     draw(A, shown, col, f"World 1: the models pull apart over\ntime: cumulative person-days lived\ncompared with {b}",
          "AI models run a simulated village of 16 founders for 100 days. Each dot is how\nmany more person-days a model's village had lived "
          f"by that day than {b}'s.",
-         "One run each. A cross is the day a village died out. Sonnet 4.5 was stopped at day 50 (Anthropic retired the\nmodel before "
+         "One run each. A cross is the day a village died out. \u25c6 Sonnet 4.5 was stopped at day 50 (Anthropic retired the\nmodel before "
          f"runs were extended to 100 days). Part of the widening is {b} dying out on day 37, after which\nits person-days stop growing.",
          "social_diverge_scattering.png", ms=10, base=b, base_died=died[b], keyed=list(T.ORDER) + ["Sonnet 5", "Sonnet 4.5", "Haiku 4.5"])
     windows_chart()
