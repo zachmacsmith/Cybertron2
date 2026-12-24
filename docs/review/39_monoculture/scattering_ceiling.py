@@ -59,9 +59,30 @@ GRAVE = Path([(-0.42, -0.62), (-0.42, 0.2), (-0.3, 0.5), (0, 0.62), (0.3, 0.5), 
              [1, 2, 2, 2, 2, 2, 2, 79])
 
 
-def main(world="the Scattering", prefix="m5", out="scattering_ceiling.png"):
-    C = json.load(open(os.path.join(HERE, "ceiling.json")))[world]["pdays"]["median"][H]
-    rows = sorted(runs(prefix), key=lambda r: -r[1])
+def wealdmarch(end=99):
+    """Both peoples together: each model's Ashfolk and Reedfolk heads come from two runs (10 to 13, heads swapped), Haiku 5.5 from
+    the all-Haiku run 6 (mono_bi_2x2.series()). Person-days over both peoples' ceilings; alive summed over both."""
+    import mono_bi_2x2 as MB
+    S, CJ = MB.series(), json.load(open(os.path.join(HERE, "ceiling.json")))
+    C = sum(CJ[p]["pdays"]["median"][end] for p in ("Ashfolk", "Reedfolk"))
+    rows, notes = [], []
+    for m in ("Opus 5.6", "Sonnet 5.6", "Opus 5.5", "Sonnet 5.5", "Haiku 5.5"):
+        pd_ = sum(S[p][m][end][1] for p in ("Ashfolk", "Reedfolk"))
+        alive = sum(int(S[p][m][end][0]) for p in ("Ashfolk", "Reedfolk"))
+        for p in ("Ashfolk", "Reedfolk"):
+            gone = [d for d in sorted(S[p][m]) if S[p][m][d][0] == 0]
+            if gone and alive:
+                notes.append(f"{m}'s {p} died out on day {gone[0]}.")
+        rows.append((m, pd_, ("alive", alive) if alive else ("died", max(min(d for d in S[p][m] if S[p][m][d][0] == 0)
+                                                                          for p in ("Ashfolk", "Reedfolk"))), 0))
+    return rows, C, notes
+
+
+def main(world="the Scattering", prefix="m5", out="scattering_ceiling.png", rows=None, C=None, last=H, notes=(), sub=""):
+    if rows is None:
+        C = json.load(open(os.path.join(HERE, "ceiling.json")))[world]["pdays"]["median"][H]
+        rows = runs(prefix)
+    rows = sorted(rows, key=lambda r: -r[1])
     fig, (ax, col) = plt.subplots(1, 2, figsize=(10, 2.2 + 0.55 * len(rows)), sharey=True, gridspec_kw={"width_ratios": [8, 1.35], "wspace": 0.02})
     for i, (m, pd_, how, extra) in enumerate(rows):
         y = -i
@@ -90,20 +111,28 @@ def main(world="the Scattering", prefix="m5", out="scattering_ceiling.png"):
     ax.tick_params(axis="y", colors=INK, length=0)
     col.set_xlim(0, 1)
     col.axis("off")
-    for k, (mk, ms, c, lab) in enumerate(((PERSON, 14, GREEN, "alive at day 98"), (GRAVE, 12, GREY, "day it died out"))):
+    for k, (mk, ms, c, lab) in enumerate(((PERSON, 14, GREEN, f"alive at day {last}"), (GRAVE, 12, GREY, "day it died out"))):
         yy = 0.68 + 0.34 * (1 - k)
         col.plot(0.2, yy, marker=mk, ms=ms, color=c, mew=0, clip_on=False)
         col.text(0.35, yy, lab, va="center", ha="left", fontsize=10, color=c, clip_on=False)
     ax.set_title(world[0].upper() + world[1:] + ": cumulative person-days lived as percentage of\nmaximum possible unconstrained population growth "
-                 "(one run each)", loc="left", fontsize=16, fontweight="bold", color=INK, pad=14)
+                 f"({sub or 'one run each'})", loc="left", fontsize=16, fontweight="bold", color=INK, pad=14)
+    foot = list(notes)
     if any(r[3] for r in rows):
-        fig.text(0.01, 0.015, "\u2020 Sonnet 4.5 was stopped at day 49 with "
-                 "2 alive (Anthropic retired the model before runs were extended to 100 days);\nhatched indicates extrapolation if both survived to day 98.", fontsize=9.5, color=MUTED)
+        foot.append("\u2020 Sonnet 4.5 was stopped at day 49 with 2 alive (Anthropic retired the model before runs were extended to "
+                    "100 days);\nhatched indicates extrapolation if both survived to day 98.")
+    if foot:
+        fig.text(0.01, 0.015, "\n".join(foot), fontsize=9.5, color=MUTED)
     h = fig.get_figheight()
-    fig.subplots_adjust(left=0.12, right=0.97, top=1 - 0.95 / h, bottom=(0.95 if any(r[3] for r in rows) else 0.5) / h)
+    fig.subplots_adjust(left=0.12, right=0.97, top=1 - 0.95 / h, bottom=(0.5 + 0.22 * sum(f.count("\n") + 1 for f in foot)) / h)
     fig.savefig(os.path.join(HERE, out), dpi=200)
 
 
 if __name__ == "__main__":
     main()
+    w_rows, w_c, w_notes = wealdmarch()
+    main("Wealdmarch", out="wealdmarch_ceiling.png", rows=w_rows, C=w_c, last=99, sub="household heads only",
+         notes=["Only each household's head plays the model; everyone else is Haiku 5.5. Both peoples together: each model's "
+                "Ashfolk and Reedfolk\nheads come from two runs with the heads swapped (runs 10 to 13); Haiku 5.5 is the all-Haiku run 6. "
+                + " ".join(w_notes)])
     main("Fallowmere", "m1b", "fallowmere_ceiling.png")       # Fallowmere: only the 5.5 and 5.6 models ran this version
