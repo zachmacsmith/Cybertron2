@@ -87,7 +87,7 @@ def world(n, rows, C, lead, foot, out, top=None):
     ax = fig.add_axes((1.45 / W_IN, 1.05 / H_IN, (W_IN - 2.75) / W_IN, ph / H_IN))
     col = fig.add_axes(((W_IN - 1.25) / W_IN, 1.05 / H_IN, 1.05 / W_IN, ph / H_IN), sharey=ax)
     hi = max(100 * (r[1] + r[3]) / C for r in rows)
-    step = 5 if hi < 30 else 10
+    step = 5 if (top or hi) < 30 else 10
     top = top or step * (int(hi / step) + 1)
     for i, (m, pd_, how, extra) in enumerate(rows):
         y = -i
@@ -127,13 +127,16 @@ def world(n, rows, C, lead, foot, out, top=None):
     print(out, fig.get_size_inches() * DPI)
 
 
+SHARED = 40      # one axis for the three world charts, as the pooled one (Zach, 24 Dec: "Redraw the charts with a shared axis")
+
+
 def scattering():
     import json
     import scattering_ceiling as SC
     C = json.load(open(os.path.join(HERE, "ceiling.json")))["the Scattering"]["pdays"]["median"][SC.H]
     world(1, SC.runs("m5"), C, "AI models run a simulated village of 16 founders for 100 days.",
           "One run each. \u2020 Sonnet 4.5 was stopped at day 50 with 2 alive (Anthropic retired the model before runs\nwere extended "
-          "to 100 days); hatched indicates extrapolation if both survived to day 100.", "social_scattering.png", top=25)
+          "to 100 days); hatched indicates extrapolation if both survived to day 100.", "social_scattering.png", top=SHARED)
 
 
 def wealdmarch():
@@ -142,7 +145,7 @@ def wealdmarch():
     world(2, rows, C, "AI models lead two simulated peoples of 32 founders each for 100 days; the\nmodel plays only the household "
           "heads, and everyone else is Haiku 5.5.",
           "Each model's two peoples come from two runs, the other people led by another model's heads (peoples\nswapped between "
-          "the runs); Haiku 5.5 is the all-Haiku run. " + " ".join(notes), "social_wealdmarch.png")
+          "the runs); Haiku 5.5 is the all-Haiku run. " + " ".join(notes), "social_wealdmarch.png", top=SHARED)
 
 
 def fallowmere():
@@ -150,7 +153,7 @@ def fallowmere():
     import scattering_ceiling as SC
     C = json.load(open(os.path.join(HERE, "ceiling.json")))["Fallowmere"]["pdays"]["median"][SC.H]
     world(3, SC.runs("m1b"), C, "AI models run a simulated village of 12 founders for 100 days.", "One run each.",
-          "social_fallowmere.png")
+          "social_fallowmere.png", top=SHARED)
 
 
 if __name__ == "__main__":
