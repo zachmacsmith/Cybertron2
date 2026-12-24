@@ -11,6 +11,13 @@ SPEC = "cybertron2/specs/valley_s5.yaml"
 H, O, F = "claude-haiku-5-5", "claude-opus-5-6", "claude-fable-5-2"
 
 
+@pytest.fixture
+def hub_tools():
+    """What exporting and publishing need, which CI does not install (as test_cybertron2_exchange.py)."""
+    pytest.importorskip("pyarrow")
+    pytest.importorskip("huggingface_hub")
+
+
 def world(models: dict, peoples=None, seats=None, name="mono_x", place="The Scattering"):
     """{household: [head's model, another's model]}, as much of a world as a name needs."""
     people = {f"{h}{i}": {"household": h, "stage": "adult", "model": m} for h, ms in models.items() for i, m in enumerate(ms)}
@@ -79,7 +86,7 @@ class Hub:
         return self.at(p).open("rb")
 
 
-def test_a_name_on_the_hub_is_only_for_the_same_run(named, tmp_path):
+def test_a_name_on_the_hub_is_only_for_the_same_run(named, tmp_path, hub_tools):
     hub = Hub(tmp_path)
     NM.refuse_taken([named], "a/b", hub)                                    # the name is free
     EX.export(named, tmp_path / "runs")
@@ -89,7 +96,7 @@ def test_a_name_on_the_hub_is_only_for_the_same_run(named, tmp_path):
         NM.refuse_taken([other], "a/b", hub)
 
 
-def test_a_run_from_before_ids_is_known_by_its_start(named, tmp_path):
+def test_a_run_from_before_ids_is_known_by_its_start(named, tmp_path, hub_tools):
     import shutil
     import sqlite3
     old = tmp_path / "old_name"
@@ -102,7 +109,7 @@ def test_a_run_from_before_ids_is_known_by_its_start(named, tmp_path):
     assert NM.identity(old).startswith("started:") and NM.published_identity("a/b", "old_name", Hub(tmp_path)) == NM.identity(old)
 
 
-def test_publishing_stops_before_anything_goes_up_when_the_name_is_taken(named, tmp_path, monkeypatch):
+def test_publishing_stops_before_anything_goes_up_when_the_name_is_taken(named, tmp_path, monkeypatch, hub_tools):
     import huggingface_hub
     monkeypatch.setenv("HF_TOKEN", "x")
     monkeypatch.setattr(NM, "published_identity", lambda *a: "another")
@@ -111,7 +118,7 @@ def test_publishing_stops_before_anything_goes_up_when_the_name_is_taken(named, 
         EX.publish([named], staging=tmp_path / "s", push=True, repo="a/b")
 
 
-def test_the_catalogue_says_which_run_when_and_for_what(named, tmp_path):
+def test_the_catalogue_says_which_run_when_and_for_what(named, tmp_path, hub_tools):
     from cybertron2.engine import tables as TB
     root = EX.publish([named], staging=tmp_path / "stage")
     e = TB.after_publish(root, [named.name], [], "a/b", push=False)[named.name]
@@ -119,7 +126,7 @@ def test_the_catalogue_says_which_run_when_and_for_what(named, tmp_path):
     assert e["declared"] == {"experiment": "x", "arm": "y"} and e["cast"] == "all bots" and e["parent"] is None
 
 
-def test_a_run_resumed_from_its_last_day_has_no_parent(tmp_path):
+def test_a_run_resumed_from_its_last_day_has_no_parent(tmp_path, hub_tools):
     from cybertron2.engine import tables as TB
     out = R.run(SPEC, tmp_path / "a", days=2, bots=True, until="d0.memory")
     R.run(None, out, mode="resume_last")
