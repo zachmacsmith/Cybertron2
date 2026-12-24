@@ -281,6 +281,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | O-247 | **Write the website-charts summary (charts Zach keeps asking for, data worth exploring, how published runs are stored and what a per-day summary table at publish would need) as a brief file for the agent building the site** | ask Zach | 2026-12-24 | bench |
 | O-248 | **Add a second panel under the person-days-above-Sonnet-5.5 charts (monoculture and Wealdmarch 10 to 13): person-days over the last 10 days against the same baseline, so a collapse shows at once** | ask Zach | 2026-12-24 | bench |
 | ~~O-249~~ | **(Closed 24 Dec: done 24 Dec: docs/review/39_monoculture/social_pooled.png (1080x1350, 4:5), Society Eval v0.1 name with the Cybertron 2 mark; no source link yet.)** **Social-post version of the pooled ceiling-share chart (plain title, one-line explanation of the experiment, source line, 4:5 portrait for LinkedIn); needs the source link from Zach** | ask Zach | 2026-12-31 | bench |
+| O-250 | **LinkedIn carousel: the pooled chart then worlds 1, 2, 3 as a 4-page PDF; world charts on a shared 0-40% scale and in the pooled model order (older models below in World 1)** | ask Zach | 2026-12-31 | bench |
 
 ## Flagged for later (deferred)
 
