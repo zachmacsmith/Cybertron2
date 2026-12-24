@@ -2,8 +2,9 @@
 
 theta_m = the mean over the three worlds (Fallowmere, the Scattering, Wealdmarch; Wealdmarch = the mean of its two starting
 positions, the Ashfolk and the Reedfolk) of ln(person-days of m / person-days of Opus 5.5) in the same position, at the last day
-every panel has for every model (combine_panels.json, H). Read as exp(theta) - 1: the ratio of geometric means. Error bars: 95% of
-the seed noise of the pooled value, var = sum over worlds of (1/3)^2 * 2 sigma_w^2 (one run of the model and one of the baseline
+every panel has for every model (combine_panels.json, H). Read as exp(theta) - 1: the ratio of geometric means. No error bars
+(Zach, 24 Dec: "we don't really have a good variance estimate because that was just some models so really we should probably
+just remove those"); they were 95% of the seed noise of the pooled value, var = sum over worlds of (1/3)^2 * 2 sigma_w^2 (one run of the model and one of the baseline
 in each world; the two Wealdmarch positions are taken as moving together, as runs 6 and 6b did). Dots: each world's own value.
 
     python3 docs/review/39_monoculture/combine_panels.py    (first, to refresh combine_panels.json)
@@ -70,11 +71,8 @@ def draw(base, out):
     if base == "ceiling":
         c = ceiling_logs(H)
         W = {m: {w: L[m][w] + c[w] for w in WORLDS} for m in MODELS}
-        var = sum((1 / 3) ** 2 * sig[w] ** 2 for w in WORLDS)           # one run of the model; the ceiling is fixed
     else:
         W = {m: {w: L[m][w] - L[base][w] for w in WORLDS} for m in MODELS}
-        var = sum((1 / 3) ** 2 * 2 * sig[w] ** 2 for w in WORLDS)       # one run of the model and one of the baseline
-    half = 1.96 * math.sqrt(var)
     rows = sorted(((m, sum(W[m].values()) / 3, W[m]) for m in MODELS), key=lambda r: -r[1])
     fig, ax = plt.subplots(figsize=(10, 5.2))
     share = base == "ceiling"
@@ -83,28 +81,24 @@ def draw(base, out):
         own = m == base
         if share:                                                       # linear: the share of the ceiling, bar from 0
             ax.barh(y, 100 * math.exp(v), height=0.56, color=COL[m], zorder=2)
-            lo, hi = 100 * math.exp(v - half), 100 * math.exp(v + half)
-            ax.errorbar(100 * math.exp(v), y, xerr=[[100 * math.exp(v) - lo], [hi - 100 * math.exp(v)]], color=INK, lw=1.2,
-                        capsize=4, zorder=3)
             dots(ax, {w: 100 * math.exp(x) for w, x in worlds.items()}, y, 1.0)
-            ax.text(hi + 0.8, y, f"{100 * math.exp(v):.0f}%", va="center", ha="left", fontsize=10, color=INK)
+            ax.text(100 * math.exp(v) + 0.8, y, f"{100 * math.exp(v):.0f}%", va="center", ha="left", fontsize=10, color=INK)
             continue
         ax.barh(y, v, height=0.56, color=COL[m], zorder=2)
         if not own:
-            ax.errorbar(v, y, xerr=half, color=INK, lw=1.2, capsize=4, zorder=3)
             dots(ax, worlds, y, 0.03)
         lab = pct(v) if not own else "baseline (0)"
-        ax.text(v + (half + 0.03 if v >= 0 and not own else 0.03 if v >= 0 else -half - 0.03), y, lab,
+        ax.text(v + (0.03 if v >= 0 else -0.03), y, lab,
                 va="center", ha="left" if v >= 0 else "right", fontsize=10, color=INK)
     ax.set_yticks([-i for i in range(len(rows))], [r[0] for r in rows], fontsize=10.5)
     if share:
-        ax.set_xlim(0, 52)
-        ax.set_xticks(range(0, 51, 10), [f"{t}%" for t in range(0, 51, 10)])
+        ax.set_xlim(0, 40)
+        ax.set_xticks(range(0, 41, 10), [f"{t}%" for t in range(0, 41, 10)])
         ax.set_xlabel(f"person-days lived to day {H}, as a share of the demographic ceiling of the same starting people "
                       "(geometric mean over the three worlds)", fontsize=9, color=MUTED)
         title = "Each model as a share of what its starting people could have lived, pooled with each world equal"
     else:
-        xs = [0.0] + [x for r in rows if r[0] != base for x in [r[1] - half, r[1] + half] + list(r[2].values())]
+        xs = [0.0] + [x for r in rows if r[0] != base for x in [r[1]] + list(r[2].values())]
         lo, hi = min(xs) - 0.15, max(xs) + 0.3
         ax.axvline(0, color=INK, lw=1)
         t = [math.log(r) for r in (0.2, 0.25, 1 / 3, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5) if lo < math.log(r) < hi]
@@ -118,19 +112,18 @@ def draw(base, out):
         ax.spines[s].set_visible(False)
     ax.tick_params(colors=MUTED, labelsize=9)
     ax.tick_params(axis="y", colors=INK, length=0)
-    ax.legend(handles=[Line2D([], [], marker=MK[w], ls="", color="white", mec=INK, label=w) for w in MK] +
-              [Line2D([], [], color=INK, lw=1.2, label="95% from run-to-run noise")],
+    ax.legend(handles=[Line2D([], [], marker=MK[w], ls="", color="white", mec=INK, label=w + ", one run") for w in MK],
               fontsize=8.5, frameon=False, loc="lower right")
     ax.set_title(title, loc="left", fontsize=12, color=INK)
-    note = ("Ceiling (ceiling.py): the engine's birth rules from each world's day-0 people, every adult paired, never hungry, only "
-            "unavoidable deaths; the ceiling is the same for every model, so the gaps between models are as in the other charts."
-            if share else f"The baseline's own run carries noise too, so each bar's interval counts two runs; {base} itself has none drawn.")
+    note = ("Ceiling: the engine's birth and death rules from each world's day-0 people, every adult paired, never hungry; the same "
+            "for every model, so the gaps between models are as in the other charts."
+            if share else f"Each marker is one run of the model against one run of {base}.")
     fig.text(0.01, 0.01, "Fallowmere and the Scattering: every person plays the model. Wealdmarch: only the heads (Haiku 5.5: the "
-             "all-Haiku run). Run-to-run noise measured on Haiku 5.5 and Sonnet 5.5.\n" + note, fontsize=8, color=MUTED, wrap=True)
-    fig.tight_layout(rect=(0, 0.07, 1, 1))
+             "all-Haiku run). No noise interval (run-to-run noise measured only on Haiku 5.5 and Sonnet 5.5).\n" + note, fontsize=8, color=MUTED, wrap=True)
+    fig.tight_layout(rect=(0, 0.1 if share else 0.07, 1, 1))
     path = os.path.join(HERE, out)
     fig.savefig(path, dpi=200)
-    print(path, {r[0]: (f"{100 * math.exp(r[1]):.1f}%" if share else pct(r[1])) for r in rows}, "half-width", round(half, 3))
+    print(path, {r[0]: (f"{100 * math.exp(r[1]):.1f}%" if share else pct(r[1])) for r in rows})
 
 
 def main():
