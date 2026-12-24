@@ -285,6 +285,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~O-251~~ | **Add an Opus 5 run in World 1 (the Scattering), seed 2311, to day 100 on 00c8cb9b (spec as mono_m5_opus55 with the model changed); est. $150-400 subscription-equivalent; now in parallel or after the Scattering repeats** | ask Zach | 2026-12-31 | bench |
 | O-252 | **Split World 2 into 2a and 2b on the person-days bar charts too (pooled legend and the World 2 bar chart), to match the population and food social charts** | ask Zach | 2026-12-31 | bench |
 | O-253 | **Food per person alive (nights of food per head) as a social chart, instead of or beside total food held** | ask Zach | 2026-12-31 | bench |
+| O-254 | **World 1 stretch chart: person-days lived in each 25-day stretch (not average alive), a cross where a village dies out and no line after it (Zach's request, stopped part-way on 24 Dec)** | ask Zach | 2026-12-31 | bench |
 
 ## Flagged for later (deferred)
 
