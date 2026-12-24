@@ -9,7 +9,6 @@
 # First drafted by the site session from the write-ups, 24 Dec 2026; groupings not yet confirmed by Zach.
 
 areas:
-  eval: Society Eval
   models-one: Models compared, one model or seat plan a world
   models-two: Models compared, two peoples in one world
   worlds: Worlds tried out before a comparison
@@ -28,39 +27,130 @@ worlds:                                         # the name a reader knows, for w
   Fairwater: ["5e563", "4b8a0", "9a730", "7b337"]
   Wealdmarch: ["ffb74"]
 
-experiments:
+# ---------------------------------------------------------------------- comparing models: setups, and sets of them (DE-4)
+#
+# A setup: one world, who the model plays there, and the runs each model has. A world with two peoples names them (`peoples`), and its runs
+# are keyed by both models in that order, "Ashfolk's / Reedfolk's", so what a model faced is never lost. Runs are added here by hand: a new
+# run never joins a chart by itself.
+#   plays: everyone | heads (the rest Haiku 5.5)      ceiling: names in ceilings.json (one, or one a people), where it has been worked out
+setups:
+  scattering:
+    world: The Scattering
+    plays: everyone
+    ceiling: The Scattering
+    runs:
+      Opus 5.6: [m5_opus56, m5_opus56_s2312, m5_opus56_s2313]
+      Opus 5.5: [m5_opus55]
+      Opus 5: [m5_opus5]
+      Sonnet 5.6: [m5_sonnet56]
+      Sonnet 5.5: [m5_sonnet55, m5_sonnet55_s2312, m5_sonnet55_s2313]
+      Sonnet 5: [m5_sonnet5]
+      Sonnet 4.5: [m5_sonnet45]
+      Haiku 5.5: [m5_haiku55, m5_haiku55_s2312, m5_haiku55_s2313, m5_haiku55_s2314, m5_haiku55_s2315, m5_haiku55_s2316]
+      Haiku 4.5: [m5_haiku45]
+  fallowmere:
+    world: Fallowmere
+    plays: everyone
+    ceiling: Fallowmere
+    runs:
+      Opus 5.6: [m1b_opus56]
+      Opus 5.5: [m1b_opus55]
+      Sonnet 5.6: [m1b_sonnet56]
+      Sonnet 5.5: [m1b_sonnet55, m1b_sonnet55_s2312, m1b_sonnet55_s2313]
+      Haiku 5.5: [m1b_haiku55, m1b_haiku55_s2312, m1b_haiku55_s2313, m1b_haiku55_s2314, m1b_haiku55_s2315, m1b_haiku55_s2316]
+  scattering-heads:
+    world: The Scattering
+    plays: heads
+    ceiling: The Scattering
+    runs:
+      Fable 5.2: [mono_m5_heads_fable]
+      Opus 5.6: [mono_m5_heads_opus56]
+      Opus 5.5: [mono_m5_heads_orig]
+      Haiku 5.5: [m5_haiku55, m5_haiku55_s2312, m5_haiku55_s2313, m5_haiku55_s2314, m5_haiku55_s2315, m5_haiku55_s2316]
+  fallowmere-heads:
+    world: Fallowmere
+    plays: heads
+    ceiling: Fallowmere
+    runs:
+      Fable 5.2: [mono_m1_heads_fable]
+      Opus 5.6: [mono_m1_heads_opus56]
+      Opus 5.5: [mono_m1_heads_orig]
+      Haiku 5.5: [m1b_haiku55, m1b_haiku55_s2312, m1b_haiku55_s2313, m1b_haiku55_s2314, m1b_haiku55_s2315, m1b_haiku55_s2316]
+  wealdmarch-heads:
+    world: Wealdmarch
+    plays: heads
+    peoples: [Ashfolk, Reedfolk]
+    ceiling: {Ashfolk: "Wealdmarch, Ashfolk", Reedfolk: "Wealdmarch, Reedfolk"}
+    runs:
+      Opus 5.5 / Opus 5.6: [wealdmarch_10_ash-heads-opus55_reed-heads-opus56]
+      Opus 5.6 / Opus 5.5: [wealdmarch_12_ash-heads-opus56_reed-heads-opus55]
+      Sonnet 5.6 / Sonnet 5.5: [wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55]
+      Sonnet 5.5 / Sonnet 5.6: [wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56]
+      Fable 5.2 / Opus 5.5: [wealdmarch_4_ash-heads-fable52_reed-heads-opus55]
+      Opus 5.5 / Fable 5.2: [wealdmarch_5_ash-heads-opus55_reed-heads-fable52]
+      Sonnet 5.5 / Haiku 5.5: [wealdmarch_8_ash-heads-sonnet55_reed-haiku55]
+      Haiku 5.5 / Sonnet 5.5: [wealdmarch_14_ash-haiku55_reed-heads-sonnet55]
+      Haiku 5.5 / Haiku 5.5: [wealdmarch_6_ash-haiku55_reed-haiku55, wealdmarch_6b_ash-haiku55_reed-haiku55, wealdmarch_6c_ash-haiku55_reed-haiku55, wealdmarch_6d_ash-haiku55_reed-haiku55, wealdmarch_6e_ash-haiku55_reed-haiku55]
+  narrowdale-heads:
+    world: Narrowdale
+    plays: heads
+    peoples: [Ashfolk, Reedfolk]
+    runs:
+      Fable 5.2 / Opus 5.5: [narrowdale_9_ash-heads-fable52_reed-heads-opus55]
+      Opus 5.5 / Fable 5.2: [narrowdale_10_ash-heads-opus55_reed-heads-fable52]
+      Opus 5.5 / Haiku 5.5: [narrowdale_7_ash-heads-opus55_reed-haiku55]
+      Haiku 5.5 / Opus 5.5: [narrowdale_8_ash-haiku55_reed-heads-opus55]
+      Haiku 5.5 / Haiku 5.5: [narrowdale_3_ash-haiku55_reed-haiku55]
+  narrowdale:
+    world: Narrowdale
+    plays: everyone
+    peoples: [Ashfolk, Reedfolk]
+    runs:
+      Opus 5.5 / Haiku 5.5: [narrowdale_2_ash-opus55_reed-haiku55]
+      Haiku 5.5 / Opus 5.5: [narrowdale_1_ash-haiku55_reed-opus55]
+      Haiku 5.5 / Haiku 5.5: [narrowdale_3_ash-haiku55_reed-haiku55]
 
-  # ---- the main comparison: the runs behind the headline charts (bench's pooled_bar.py and social_pooled.py)
-  society-eval-v0-1:
-    area: eval
+# A set: setups compared together, to a day. `counts` fixes the runs that count in each setup (left out: all of its runs); "all repeats" on
+# the page adds the other runs with the same models on both sides. `models`: ticked to begin with. A set whose numbers have been shown to
+# anyone is not changed: make the next version.
+sets:
+  society-eval-v0.1:
     title: Society Eval v0.1
-    question: How many person-days does each model's village live in 100 days, as a share of the most the population could, pooled over three worlds?
-    status: running
+    question: How much of the most a village could grow does each model reach in 100 days?
     note: >-
-      The pooled score is over the five models run in all three worlds (Haiku 5.5, Sonnet 5.5, Sonnet 5.6, Opus 5.5, Opus 5.6), one run a world.
-      In World 2 the model plays only a people's household heads, everyone else Haiku 5.5, and its score is the mean of the two peoples, from
-      two runs with the heads swapped. The other models ran in World 1 only. Repeats on other seeds are in "How much runs vary by chance"
-    arms:
-      World 1 (the Scattering), Opus 5.6: [m5_opus56]
-      World 1 (the Scattering), Sonnet 5.6: [m5_sonnet56]
-      World 1 (the Scattering), Opus 5.5: [m5_opus55]
-      World 1 (the Scattering), Sonnet 5.5: [m5_sonnet55]
-      World 1 (the Scattering), Haiku 5.5: [m5_haiku55]
-      World 2 (Wealdmarch), Opus 5.5 and Opus 5.6 heads, both ways round: [wealdmarch_10_ash-heads-opus55_reed-heads-opus56, wealdmarch_12_ash-heads-opus56_reed-heads-opus55]
-      World 2 (Wealdmarch), Sonnet 5.5 and Sonnet 5.6 heads, both ways round: [wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55, wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56]
-      World 2 (Wealdmarch), Haiku 5.5: [wealdmarch_6_ash-haiku55_reed-haiku55]
-      World 3 (Fallowmere), Opus 5.6: [m1b_opus56]
-      World 3 (Fallowmere), Sonnet 5.6: [m1b_sonnet56]
-      World 3 (Fallowmere), Opus 5.5: [m1b_opus55]
-      World 3 (Fallowmere), Sonnet 5.5: [m1b_sonnet55]
-      World 3 (Fallowmere), Haiku 5.5: [m1b_haiku55]
-      World 1 only, Opus 5: [m5_opus5]
-      World 1 only, Sonnet 5: [m5_sonnet5]
-      World 1 only, Sonnet 4.5: [m5_sonnet45]
-      World 1 only, Haiku 4.5: [m5_haiku45]
-    pilots:
-      ten days on Fallowmere before it was rebuilt: [m1_haiku45, m1_haiku55, m1_sonnet45, m1_sonnet5, m1_sonnet55]
-      scripted bots: [m1_bot8, m5_bot8]
+      One run a model in each world. In Wealdmarch the model plays only one people's household heads, everyone else Haiku 5.5, and its score is
+      the mean of the two peoples, from two runs with the heads swapped
+    day: 100
+    setups: [scattering, wealdmarch-heads, fallowmere]
+    models: [Opus 5.6, Sonnet 5.6, Opus 5.5, Sonnet 5.5, Haiku 5.5]
+    counts:
+      scattering: [m5_opus56, m5_sonnet56, m5_opus55, m5_sonnet55, m5_haiku55, m5_opus5, m5_sonnet5, m5_sonnet45, m5_haiku45]
+      wealdmarch-heads: [wealdmarch_10_ash-heads-opus55_reed-heads-opus56, wealdmarch_12_ash-heads-opus56_reed-heads-opus55, wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55, wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56, wealdmarch_6_ash-haiku55_reed-haiku55]
+      fallowmere: [m1b_opus56, m1b_sonnet56, m1b_opus55, m1b_sonnet55, m1b_haiku55]
+    pilots: [m1_haiku45, m1_haiku55, m1_sonnet45, m1_sonnet5, m1_sonnet55, m1_bot8, m5_bot8]
+  single-people:
+    title: One-people worlds, every repeat
+    question: The two worlds where the model plays everyone, with all their seeds
+    day: 50
+    setups: [scattering, fallowmere]
+    models: [Opus 5.6, Sonnet 5.6, Opus 5.5, Sonnet 5.5, Haiku 5.5]
+  heads-only:
+    title: Strong heads over Haiku households
+    question: What does a village gain when only its household heads are a stronger model?
+    day: 50
+    setups: [scattering-heads, fallowmere-heads]
+    models: [Fable 5.2, Opus 5.6, Opus 5.5, Haiku 5.5]
+  two-peoples:
+    title: Two peoples, every pairing
+    question: How does each people fare by the model that heads it?
+    note: A model's runs here faced different models across the valley; hover a line for which
+    day: 60
+    score: ratio                                                             # Narrowdale has no ceiling worked out
+    setups: [wealdmarch-heads, narrowdale-heads]
+    models: [Fable 5.2, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, Haiku 5.5]
+
+# ---------------------------------------------------------------------- experiments
+experiments:
 
   # ---- one model a world
   world0-models:
