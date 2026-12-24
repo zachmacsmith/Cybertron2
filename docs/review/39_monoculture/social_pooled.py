@@ -1,4 +1,4 @@
-"""The pooled ceiling-share chart for a LinkedIn / X post (Zach, 24 Dec: "Make the format version that fits. Add the cybertron 2 logo
+"""(Subtitles: Zach's wording, 24 Dec.) The pooled ceiling-share chart for a LinkedIn / X post (Zach, 24 Dec: "Make the format version that fits. Add the cybertron 2 logo
 but change the name to society eval v0.1"). 4:5 portrait, 1080 x 1350 px (LinkedIn's best feed size; X shows 4:5 whole on mobile).
 The mark is the Cybertron 2 one (c2viz/site/web/favicon.svg: harvest #d9a25e over field #7cb444 and river #4e94a8), the name beside
 it "Society Eval v0.1". Values: pooled_bar.share_logs() (day 100, counted from 1).
@@ -42,8 +42,8 @@ def main():
              color=INK, va="center")
     fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, "Cumulative person-days lived as\npercentage of maximum possible\nunconstrained "
              "population growth", fontsize=19.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
-    fig.text(0.45 / W_IN, 1 - 2.16 / H_IN, "AI models run simulated villages for 100 days. 100% is the most\nthe founders could have "
-             "lived: never hungry, every adult paired,\nonly the deaths no one can prevent. Geometric mean of 3 worlds.",
+    fig.text(0.45 / W_IN, 1 - 2.16 / H_IN, "AI models run simulated villages for 100 days. 100% indicates\nunrealistically perfect population growth "
+             "with no deaths or\nchallenges pairing couples.",
              fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
     ax = fig.add_axes((1.55 / W_IN, 1.3 / H_IN, (W_IN - 2.0) / W_IN, (H_IN - 4.45) / H_IN))
     for i, (m, v, worlds) in enumerate(rows):
@@ -84,7 +84,7 @@ def scattering():
     fig.text(0.45 / W_IN, 1 - 0.88 / H_IN, "World 1: cumulative person-days lived\nas percentage of maximum possible\n"
              "unconstrained population growth", fontsize=18.5, fontweight="bold", color=INK, va="top", linespacing=1.15)
     fig.text(0.45 / W_IN, 1 - 2.1 / H_IN, "AI models run a simulated village of 16 founders for 100 days; every\nvillager is the model. "
-             "100% is the most the founders could have lived:\nnever hungry, every adult paired, only the deaths no one can prevent.",
+             "100% indicates unrealistically perfect population\ngrowth with no deaths or challenges pairing couples.",
              fontsize=10.5, color=MUTED, va="top", linespacing=1.35)
     ax = fig.add_axes((1.45 / W_IN, 1.05 / H_IN, (W_IN - 2.75) / W_IN, (H_IN - 4.0) / H_IN))
     col = fig.add_axes(((W_IN - 1.25) / W_IN, 1.05 / H_IN, 1.05 / W_IN, (H_IN - 4.0) / H_IN), sharey=ax)
