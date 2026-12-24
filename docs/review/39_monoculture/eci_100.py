@@ -41,7 +41,8 @@ def main():
     SEEDS = json.load(open(os.path.join(HERE, "seeds_m5_100.json")))["runs"]
     # the repeat runs (Zach, 24 Dec: "have the error bar on it like we did in the past"): a model with more than one run to day 100
     # stands at the mean of its runs with a bar of +- one standard deviation and a faint tick a run (eci_missed.seed_bar)
-    REP = {"Haiku 5.5": [f"m5_haiku55_s{s}" for s in (2313, 2314, 2315, 2316)], "Opus 5.6": ["m5_opus56_s2312"]}
+    REP = {"Haiku 5.5": [f"m5_haiku55_s{s}" for s in (2313, 2314, 2315, 2316)]}   # Opus 5.6 has one repeat: its first run only (Zach,
+                                                                                   # 24 Dec: "opus has just one extra run so don't do an error bar")
     runs = {m: [rows[m][0]] + [SEEDS[r]["pdays"] for r in REP.get(m, [])] for m in rows}
     val = {m: st.mean(v) for m, v in runs.items()}
     fit = [m for m in ECI if m != "Sonnet 4.5"]
@@ -83,10 +84,10 @@ def main():
     ax.set_title("World 1 (16 founders): person-days lived after 100 days against model capability", loc="left", fontsize=13.5,
                  color=INK)
     ax.text(0.02, 0.97, f"fit: person-days grow {100 * (math.exp(a) - 1):.1f}% per ECI point (r = {r:+.2f} on the log; "
-            f"{len(fit)} models; one run each, Haiku 5.5 the mean of 5, Opus 5.6 of 2)", transform=ax.transAxes, fontsize=10.5, color=INK, va="top")
+            f"{len(fit)} models; one run each, Haiku 5.5 the mean of 5)", transform=ax.transAxes, fontsize=10.5, color=INK, va="top")
     fig.text(0.01, 0.012, "ECI: Epoch AI as copied on 29 Nov 2026 (horizontal bars: its 95% intervals); Opus 5.6 175, Sonnet 5.6 169 "
              "and Opus 5 164 as given on 24 Dec (no intervals).\nSonnet 4.5 (hollow) was stopped at day 50, so it is drawn but not fitted. The grey "
-             "curve is the fit; it is not a forecast.\nHaiku 5.5 (five runs) and Opus 5.6 (two): the mean ± 1 standard deviation of the runs; faint ticks are the runs.", fontsize=8.5, color=MUTED)
+             "curve is the fit; it is not a forecast.\nHaiku 5.5 (five runs): the mean ± 1 standard deviation of the runs; faint ticks are the runs.", fontsize=8.5, color=MUTED)
     fig.subplots_adjust(left=0.1, right=0.97, top=0.92, bottom=0.19)
     fig.savefig(os.path.join(HERE, "eci_100.png"), dpi=150)
     res = {m: round(val[m] - math.exp(a * ECI[m] + b), 1) for m in fit}
