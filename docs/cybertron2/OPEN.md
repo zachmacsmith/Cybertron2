@@ -292,6 +292,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | O-258 | **Check whether Opus 5.6 also hoes and resows in World 3 (Fallowmere) and whether that explains its lead there** | ask Zach | 2026-12-27 | bench |
 | O-259 | **Error bars on the World 1 and pooled charts: bar = mean of runs, each run a dot, ±1 SD of log person-days; measured SD solid, borrowed SD (from the world's cheap-model repeats, scaled by the model's World 1 spread) dashed and footnoted** | ask Zach | 2026-12-28 | bench |
 | O-260 | **Repeats to estimate each world's spread: Fallowmere Sonnet 5.5 seeds 2312 and 2313 carried on from day 59 to 99 (both alive), and four all-Haiku Wealdmarch runs on new seeds (the five so far share seed 3984, so they measure only model sampling)** | ask Zach | 2026-12-28 | bench |
+| O-261 | **World 3 (Fallowmere) repeats for the expensive models: Opus 5.6 and Opus 5.5, one more run each first (about 500 dollars), a second each if the gap is still inside the spread; Sonnet 5.6 two more (about 200 dollars) after them** | ask Zach | 2026-12-28 | bench |
 
 ## Flagged for later (deferred)
 
