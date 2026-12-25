@@ -57,6 +57,8 @@ def pale(c, f=0.62):
 def from_db(run):
     import ext100_charts as X
     _, r = X.read(run)
+    if not r["alive"]:
+        return dict(alive=[])
     done = os.path.exists(os.path.join(ROOT, f"{run}.done"))
     end = None if "died_out" in r else r["alive"][-1]
     return dict(alive=r["alive"], food=r["food"], missed=r["missed"], births=r["births"], died_out=r.get("died_out"),
@@ -100,7 +102,9 @@ def gather():
             for s in SEEDS.get((pre, m), []):
                 run = f"{pre}_{KEY[m]}_s{s}"
                 if os.path.exists(os.path.join(ROOT, run, "run.db")):
-                    runs[s] = from_db(run)
+                    r = from_db(run)
+                    if r["alive"]:                       # a run just started has no night yet
+                        runs[s] = r
                 elif run in json.load(open(os.path.join(HERE, "seed_series.json"))):
                     runs[s] = from_series(run, WORLD[pre][1] if pre == "m1b" else WORLD[pre][0], KEY[m])
             out[f"{pre}|{m}"] = {str(s): r for s, r in runs.items()}
