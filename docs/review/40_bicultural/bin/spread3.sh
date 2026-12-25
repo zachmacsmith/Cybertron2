@@ -30,7 +30,8 @@ one(){   # $1 run, $2 worktree, $3 last day, $4 spec (absolute; empty for a bicu
 }
 ext(){ restore $1 $2 || { log "$1 restore failed"; return 1; }; one $1 $2 99 "" ""; }
 S5=$R/cybertron2/specs/mono; B=$R/cybertron2/specs/bicultural
-( ext m1b_sonnet55_s2312 008566eb; ext m1b_sonnet55_s2313 008566eb; log "lane 1 done" ) &
+( ext m1b_sonnet55_s2312 008566eb;   # s2313 moved to fix2313.sh (25 Dec: run twice at once after a restart)
+  log "lane 1 done" ) &
 ( for s in 2312 2313; do one m1b_sonnet56_s$s 008566eb 99 $S5/mono_m1_sonnet56.yaml $s; done; log "lane 2 done" ) &
 for s in 4996 5818 8435 9160; do ( one wealdmarch_6s${s}_ash-haiku55_reed-haiku55 v022 100 $B/wealdmarch_6s${s}_ash-haiku55_reed-haiku55.yaml ""; log "lane 6s$s done" ) & sleep 20; done
 wait; log "all done"
