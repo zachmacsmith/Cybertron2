@@ -76,9 +76,22 @@ function controls() {
   $("day").value = S.day; $("dayv").textContent = S.day; $("repeats").setAttribute("aria-pressed", S.repeats);
   $("repeats").hidden = !T.sets[S.set].counts;                               // the set shows every run already
   $("score").value = S.score;
-  $("measure").replaceChildren(...Object.entries(K.MEASURES).map(([k, m]) => h("option", { value: k, ...(k === S.measure ? { selected: "" } : {}) }, m.name)));
-  $("split").replaceChildren(...Object.entries(K.SPLITS).map(([k, m]) => h("option", { value: k, ...(k === S.split ? { selected: "" } : {}) }, m.name)));
+  picker("measure", K.MEASURES); picker("split", K.SPLITS);
 }
+
+// the charts to choose from: the usual ones, the one chosen from the rest if it is, and a button that opens the rest
+function picker(k, all) {
+  const box = $(k), had = box.contains(document.activeElement), usual = Object.keys(all).filter((x) => all[x].pick), rest = Object.keys(all).filter((x) => !all[x].pick);
+  const one = (x) => { const b = h("button", { type: "button", "aria-pressed": x === S[k] }, all[x].pick || all[x].name); b.onclick = () => { S[k] = x; show(); }; return b; };
+  const menu = h("div", { hidden: "" }, ...rest.map(one)), open = h("button", { type: "button", "aria-expanded": "false" }, "More charts"), more = h("div", { class: "more" }, open, menu);
+  const set = (on) => { menu.hidden = !on; open.setAttribute("aria-expanded", on); };
+  open.onclick = () => set(menu.hidden);
+  more.onkeydown = (e) => { if (e.key === "Escape") { set(false); open.focus(); } };
+  more.addEventListener("focusout", (e) => { if (e.relatedTarget && !more.contains(e.relatedTarget)) set(false); });
+  box.replaceChildren(...[...usual, ...rest.filter((x) => x === S[k])].map(one), more);
+  if (had) box.querySelector("[aria-pressed=true]").focus({ preventScroll: true });
+}
+addEventListener("pointerdown", (e) => document.querySelectorAll(".more").forEach((m) => { if (!m.contains(e.target)) { m.lastChild.hidden = true; m.firstChild.setAttribute("aria-expanded", "false"); } }));
 
 // ---- the tooltip and the highlight
 const tip = $("tip");
@@ -211,7 +224,7 @@ function draw(shown) {
     h("tbody", {}, ...A.map((r, i) => h("tr", {}, h("td", {}, r.model), ...(many ? [h("td", { class: "n" }, num(r.pooled, unit))] : []), ...shown.flatMap((x) => { const a = r.at[x.setup], m = M[i].at[x.setup];
       return [h("td", { class: "n" }, num(a && a.v, unit)), h("td", { class: "n" }, num(m && m.v)), h("td", {}, ...[...new Set((a || m || { runs: [] }).runs.map((q) => q.run))].flatMap((q, k) => [k ? ", " : null, link(q)]))]; }))))));
   // lines
-  const ME = K.MEASURES[S.measure], P = [], gone = [];
+  const ME = K.MEASURES[S.measure], P = [], gone = []; $("lineh").textContent = ME.name;
   for (const { setup, parts } of shown) {
     const peoples = ME.scope === "people" ? T.setups[setup].peoples || [null] : [null];
     for (const people of peoples) {
@@ -228,7 +241,7 @@ function draw(shown) {
   P.forEach((p, i) => lines(figs[i], p.name, p.sub, p.runs, ME.unit, days, Math.max(0, ...p.runs.flatMap((r) => r.ys.map((v) => v || 0)))));
   $("linenote").textContent = `One line a run. A filled end is a run that stopped or is still going with people alive; an open end, everyone had died.${S.day < days ? ` The dotted line is day ${S.day}.` : ""}${gone.length ? ` Nothing to draw for ${gone.join(", ")}: ${ME.ceiling ? "no ceiling worked out, or no run of these models" : "no run of these models, or their files do not hold it"}.` : ""}`;
   // breakdown
-  const SP = K.SPLITS[S.split], G = [];
+  const SP = K.SPLITS[S.split], G = []; $("splitname").textContent = SP.name;
   for (const { setup, parts } of shown) for (const people of SP.scope === "people" ? T.setups[setup].peoples || [null] : [null]) {
     const rows = {};
     const seen = new Set();
@@ -250,25 +263,16 @@ function draw(shown) {
 }
 const link = (run) => { const a = h("a", { href: VIEW.has(run) ? `run.html?id=${encodeURIComponent("hub:" + run)}` : `https://huggingface.co/datasets/zachmacsmith/cybertron2-runs/tree/main/runs/${encodeURIComponent(run)}` }, run); return a; };
 
-// ---- the other experiments, by area
-function experiments() {
-  $("exph").hidden = false;
-  $("exps").replaceChildren(...Object.entries(T.areas).flatMap(([id, area]) => { const xs = T.experiments.filter((x) => x.area === id); return xs.length ? [h("p", { class: "k", style: "margin:22px 0 4px" }, area), ...xs.map((x) => {
-    const arms = {}; for (const r of x.runs) (arms[r.role === "void" ? `void: ${r.note}` : (r.role === "arm" ? "" : `${r.role}: `) + r.arm] ||= []).push(r.run);
-    return h("details", { class: "exp" }, h("summary", {}, h("b", {}, x.title), h("span", {}, ` · ${x.question}`)), h("dl", {}, ...Object.entries(arms).flatMap(([a, rs]) => [h("dt", {}, a), h("dd", {}, ...rs.flatMap((r, i) => [i ? ", " : null, link(r)]))])), x.note ? h("p", { class: "notes" }, x.note + ".") : null);
-  })] : []; }));
-}
-
 // ---- start
 $("set").onchange = () => { S = asDefined($("set").value); show(); };
 $("reset").onclick = () => { S = asDefined(S.set); show(); };
 $("day").oninput = () => { S.day = +$("day").value; $("dayv").textContent = S.day; clearTimeout(show.t); show.t = setTimeout(() => show(), 120); };
 $("repeats").onclick = () => { S.repeats = !S.repeats; show(); };
-for (const k of ["measure", "score", "split"]) $(k).onchange = () => { S[k] = $(k).value; show(); };
+$("score").onchange = () => { S.score = $("score").value; show(); };
 let w0 = innerWidth; addEventListener("resize", () => { if (innerWidth !== w0) { w0 = innerWidth; clearTimeout(show.t); show.t = setTimeout(() => show(), 150); } });
 try {
   const views = read("viewer/catalog.json").then((c) => { VIEW = new Set(c.runs.map((r) => r.name)); }, () => {});
   T = await read("charts/experiments.json");
   if (!T.sets) throw new Error("the published table has no sets yet");
-  fromAddress(); await views; experiments(); await show();
+  fromAddress(); await views; await show();
 } catch (e) { $("status").replaceChildren(h("span", { class: "err" }, `The comparisons could not be loaded: ${e.message}. Reload to try again.`)); }

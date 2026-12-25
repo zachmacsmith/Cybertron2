@@ -36,21 +36,21 @@ function food(C, people) {
 const flows = (C, sign) => add(Object.entries(C.food_flow).filter(([k]) => k[0] === sign && !INSIDE.has(k)).map(([, v]) => v), C.days);
 const INSIDE = new Set(["+made", "-used"]);                                  // grain into bread: neither gained nor lost
 
-// what a line can show: scope "people" is drawn for each people, "run" once for the whole world (the files do not split it)
+// what a line can show. `pick`: its short name among the charts always in view (the others are under "More charts"). scope "people" is drawn for each people, "run" once for the whole world (the files do not split it)
 export const MEASURES = {
-  alive: { name: "People alive", scope: "people", of: (C, p) => daily(C, p, "alive") },
+  alive: { name: "People alive", pick: "People alive", scope: "people", of: (C, p) => daily(C, p, "alive") },
   share: { name: "Share of the most possible person-days", scope: "people", unit: "%", ceiling: true,
     of: (C, p, c) => c && cum(daily(C, p, "alive")).map((v, i) => i < c.person_days.length ? 100 * v / c.person_days[i] : null) },
-  pdays: { name: "Person-days lived so far", scope: "people", of: (C, p) => cum(daily(C, p, "alive")) },
-  missed: { name: "Missed meals per 10 person-days, so far", scope: "people", of: (C, p) => { const a = cum(daily(C, p, "alive")); return cum(daily(C, p, "missed")).map((m, i) => a[i] ? 10 * m / a[i] : null); } },
-  births: { name: "Births so far", scope: "people", of: (C, p) => cum(daily(C, p, "births")) },
+  pdays: { name: "Person-days lived so far", pick: "Person-days lived", scope: "people", of: (C, p) => cum(daily(C, p, "alive")) },
+  missed: { name: "Missed meals per 10 person-days, so far", pick: "Missed meals", scope: "people", of: (C, p) => { const a = cum(daily(C, p, "alive")); return cum(daily(C, p, "missed")).map((m, i) => a[i] ? 10 * m / a[i] : null); } },
+  births: { name: "Births so far", pick: "Births", scope: "people", of: (C, p) => cum(daily(C, p, "births")) },
   conceived: { name: "Conceptions so far", scope: "people", of: (C, p) => cum(daily(C, p, "conceived")) },
-  deaths: { name: "Deaths so far", scope: "people", of: (C, p) => cum(daily(C, p, "deaths")) },
+  deaths: { name: "Deaths so far", pick: "Deaths", scope: "people", of: (C, p) => cum(daily(C, p, "deaths")) },
   hunger: { name: "Deaths of hunger so far", scope: "people", of: (C, p) => cum(daily(C, p, "hunger_deaths")) },
-  food: { name: "Food in store, in meals", scope: "people", of: food },
+  food: { name: "Food in store, in meals", pick: "Food in store", scope: "people", of: food },
   gained: { name: "Food gained so far, in meals", scope: "run", of: (C) => cum(flows(C, "+")) },
   firewood: { name: "Firewood in store", scope: "run", of: (C) => C.firewood },
-  cost: { name: "Cost so far, in dollars", scope: "run", unit: "$", of: (C) => C.cost_usd },
+  cost: { name: "Cost so far, in dollars", pick: "Cost", scope: "run", unit: "$", of: (C) => C.cost_usd },
 };
 
 // ---- scores to a day
@@ -104,9 +104,9 @@ export const title = (T, setup) => { const S = T.setups[setup]; return S.world +
 
 // ---- what adds up: [{key, v}] to day D, largest first
 export const SPLITS = {
-  gained: { name: "Where food came from", unit: "meals", scope: "run", of: (C, _, D) => split(C.food_flow, "+", D) },
-  lost: { name: "Where food went", unit: "meals", scope: "run", of: (C, _, D) => split(C.food_flow, "-", D) },
-  acts: { name: "What people did", unit: "acts", scope: "people", of: (C, p, D) => acts(groups(C, p), D) },
+  gained: { name: "Where food came from", pick: "Where food came from", unit: "meals", scope: "run", of: (C, _, D) => split(C.food_flow, "+", D) },
+  lost: { name: "Where food went", pick: "Where food went", unit: "meals", scope: "run", of: (C, _, D) => split(C.food_flow, "-", D) },
+  acts: { name: "What people did", pick: "What people did", unit: "acts", scope: "people", of: (C, p, D) => acts(groups(C, p), D) },
   heads: { name: "What household heads did", unit: "acts", scope: "people", of: (C, p, D) => acts(groups(C, p).filter((g) => g.seat === "head"), D) },
   others: { name: "What everyone else did", unit: "acts", scope: "people", of: (C, p, D) => acts(groups(C, p).filter((g) => g.seat !== "head"), D) },
 };
