@@ -290,6 +290,8 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~O-256~~ | **Share-of-ceiling over time charts on a log y-axis, so equal gaps are equal ratios and the widening (1.2x to 3.4x Opus 5.6 vs Haiku 5.5) shows while the lines still fall** | ask Zach | 2026-12-31 | bench |
 | ~~O-257~~ | **Redraw the World 1 ECI chart with a linear fit to the seven models other than Opus 5.6, extended dashed to ECI 175, Opus 5.6's gap labelled** | ask Zach | 2026-12-26 | bench |
 | O-258 | **Check whether Opus 5.6 also hoes and resows in World 3 (Fallowmere) and whether that explains its lead there** | ask Zach | 2026-12-27 | bench |
+| O-259 | **Error bars on the World 1 and pooled charts: bar = mean of runs, each run a dot, ±1 SD of log person-days; measured SD solid, borrowed SD (from the world's cheap-model repeats, scaled by the model's World 1 spread) dashed and footnoted** | ask Zach | 2026-12-28 | bench |
+| O-260 | **Repeats to estimate each world's spread: Fallowmere Sonnet 5.5 seeds 2312 and 2313 carried on from day 59 to 99 (both alive), and four all-Haiku Wealdmarch runs on new seeds (the five so far share seed 3984, so they measure only model sampling)** | ask Zach | 2026-12-28 | bench |
 
 ## Flagged for later (deferred)
 
