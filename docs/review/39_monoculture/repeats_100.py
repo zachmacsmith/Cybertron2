@@ -11,10 +11,11 @@ with the runs"). The 50-day charts were seed_spread.py, seed_multiples.py and it
 Each run's series is read the same way as ext100_charts.read (its run.db: alive after night d, food at dawn d, missed meals on
 night d). Person-days are counted as on the social charts: the days 0 to 98 that read gives, plus the people alive at the end of
 day 99 for a run that did not die out (scattering_ceiling.runs). The original runs come from ext100.json and ext100_day99.json (as
-scattering_ceiling.runs), Sonnet 5 and Opus 5 from ext_sonnet5.json and ext_opus5.json. Three Haiku 5.5 repeats died out before day
-50 and were never carried on (the Scattering seed 2312, Fallowmere seeds 2315 and 2316): their run.db is not kept here, so their
+scattering_ceiling.runs), Sonnet 5 and Opus 5 from ext_sonnet5.json and ext_opus5.json. Four repeats died out before day 50 and
+were never carried on (Haiku 5.5: the Scattering seed 2312, Fallowmere seeds 2315 and 2316; Sonnet 5.5: the Scattering seed 2312):
+their run.db is not kept here, so their
 series come from seed_series.json (people alive at dawn, mono_population.series) and their missed meals from seed_spread.json; a
-one-day offset against the others is possible. A run still going is drawn to the day it has reached and left out of means and dots.
+one-day offset against the others is possible. A run still alive there is waiting to be carried on and counts as still going. A run still going is drawn to the day it has reached and left out of means and dots.
 
     python3 docs/review/39_monoculture/repeats_100.py [--cached]
 """
@@ -41,7 +42,8 @@ LAST = 99
 KEY = {"Opus 5.6": "opus56", "Sonnet 5.6": "sonnet56", "Opus 5.5": "opus55", "Sonnet 5.5": "sonnet55", "Haiku 5.5": "haiku55",
        "Sonnet 5": "sonnet5", "Opus 5": "opus5"}
 SEEDS = {("m5", "Opus 5.6"): [2312, 2313], ("m5", "Opus 5.5"): [2312, 2313], ("m5", "Sonnet 5.6"): [2312, 2313],
-         ("m5", "Haiku 5.5"): [2312, 2313, 2314, 2315, 2316], ("m1b", "Haiku 5.5"): [2312, 2313, 2314, 2315, 2316]}
+         ("m5", "Haiku 5.5"): [2312, 2313, 2314, 2315, 2316], ("m1b", "Haiku 5.5"): [2312, 2313, 2314, 2315, 2316],
+         ("m5", "Sonnet 5.5"): [2312, 2313], ("m1b", "Sonnet 5.5"): [2312, 2313], ("m1b", "Sonnet 5.6"): [2312, 2313]}
 WORLD = {"m5": ("The Scattering", "the Scattering", "The Scattering (16 founders, 4 households)"),
          "m1b": ("Fallowmere", "Fallowmere", "Fallowmere (12 founders, 3 households)")}
 CEIL = json.load(open(os.path.join(HERE, "ceiling.json")))
@@ -72,21 +74,21 @@ def original(pre, model):
                 end99=None if "died_out" in e else x99.get("alive99", 0), running=None)
 
 
-def from_series(run, world):
+def from_series(run, world, model="haiku55"):
     s = json.load(open(os.path.join(HERE, "seed_series.json")))[run]
     (xs, ys), (fx, fy) = s["pop"], s["food"]
     p, f = dict(zip(xs, ys)), dict(zip(fx, fy))
     days = range(xs[-1] + 1)
     alive = [p.get(d, 0) for d in days]
     seed = int(run.rsplit("_s", 1)[1])
-    o = next(r for r in json.load(open(os.path.join(HERE, "seed_spread.json")))[world]["haiku55"] if r["seed"] == seed)
+    o = next(r for r in json.load(open(os.path.join(HERE, "seed_spread.json")))[world][model] if r["seed"] == seed)
     born, tot = [], 0
     bdays = {bx for bx, _ in s.get("born") or []}
     for d in days:
         tot += d in bdays
         born.append(tot)
     return dict(alive=alive, food=[f.get(d) for d in days], missed=None, missed10=o["missed10"], births=born,
-                died_out=xs[-1] if ys[-1] == 0 else None, end99=None, running=None)
+                died_out=xs[-1] if ys[-1] == 0 else None, end99=None, running=None if ys[-1] == 0 else xs[-1])  # alive: still to be carried on
 
 
 def gather():
@@ -100,7 +102,7 @@ def gather():
                 if os.path.exists(os.path.join(ROOT, run, "run.db")):
                     runs[s] = from_db(run)
                 elif run in json.load(open(os.path.join(HERE, "seed_series.json"))):
-                    runs[s] = from_series(run, WORLD[pre][1] if pre == "m1b" else WORLD[pre][0])
+                    runs[s] = from_series(run, WORLD[pre][1] if pre == "m1b" else WORLD[pre][0], KEY[m])
             out[f"{pre}|{m}"] = {str(s): r for s, r in runs.items()}
     json.dump(out, open(CACHE, "w"))
     return out
@@ -334,7 +336,7 @@ def spread(D):
 if __name__ == "__main__":
     D = json.load(open(CACHE)) if "--cached" in sys.argv else gather()
     spread(D)
-    for model in ("Opus 5.6", "Opus 5.5", "Haiku 5.5"):
+    for model in ("Opus 5.6", "Opus 5.5", "Sonnet 5.5", "Haiku 5.5"):
         multiples(D, "m5", model)
     multiples(D, "m1b", "Haiku 5.5")
     overlay(D, "m5", "Opus 5.6", "Opus 5.5")
