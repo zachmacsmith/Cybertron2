@@ -298,6 +298,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | O-264 | **Disk: 11 GB free and falling; the four new-seed Wealdmarch runs and Wealdmarch runs 9 and 15 need about 13-15 GB more. Finished, published runs hold about 20 GB locally (Wealdmarch 6c, 6d, 6e, 8, 14 about 3 GB each; Scattering Opus 5.6 s2312/s2313 2 GB each). Offer: delete the local folders of runs that are finished and verified on Hugging Face (a full copy stays there and can be fetched back)** | ask Zach | 2026-12-26 | bench |
 | O-265 | **The weekly usage window reached 0.90 at 17:30 UTC on 25 Dec and the queue's weekly 90% stop paused every run; it resets Thu 31 Dec 04:00 UTC. Left: Scattering Sonnet 5.6 s2313 (day 40 of 99), Fallowmere Sonnet 5.6 s2313 (day 4), the four new-seed Wealdmarch all-Haiku runs (days 66-73 of 100), then Wealdmarch runs 9 and 15. Choices: wait for the reset, or raise the weekly stop (which takes the margin kept for Zach's own use)** | wait for the 31 Dec reset | 2026-12-26 | bench |
 | ~~O-266~~ | **While every run is held at the weekly 90% stop (until 31 Dec 04:00 UTC), pause the hourly check (it uses this session's share of the same weekly window, and the container now restarts about hourly, so each check restarts the queues for nothing); set it to resume at 31 Dec 04:34 UTC** | ask Zach | 2026-12-26 | bench |
+| O-267 | **Household food share per head (share of food against share of people), to split who survived from who holds more** | ask Zach | 2026-12-28 | bench |
 
 ## Flagged for later (deferred)
 
