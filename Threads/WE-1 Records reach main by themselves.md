@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · site · touched 27 Dec (today)*
 
-> **Next:** Merge the tool change's pull request; land this branch's backlog; message the bench session to take it and land its own
+> **Next:** The bench session lands its 86 items (messaged 27 Dec); the nightly check stays red until it and 37.4's two craft-lines branches (craftlines-haiku-w4-3, w0-engine-craftlines-port) are settled
 
 ## What it is
 Records reach main by themselves: records commit lands them, the brief and the stop check name what is left behind, and the nightly check goes red on stranded records
