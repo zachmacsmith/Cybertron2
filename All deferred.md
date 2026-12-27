@@ -156,6 +156,7 @@
 - [[L-13 Economy options kept out of the first worlds|Economy options kept out of the first worlds (L-13)]] (open)
 - [[LA-13 Events several core owners answer|Events several core owners answer (LA-13)]] (open)
 - [[LA-12 The fence is one feature spread over three modules, and several…|The fence is one feature spread over three modules, and several… (LA-12)]] (open)
+- [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]] (open)
 - [[L-11 Fences, hedges and walls for herds|Fences, hedges and walls for herds (L-11)]] (open)
 - [[LA-11 A building raised in play|A building raised in play (LA-11)]] (open)
 - [[LR-11 Runs on Hugging Face labelled by what they are for|Runs on Hugging Face labelled by what they are for (LR-11)]] (open)

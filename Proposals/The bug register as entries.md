@@ -10,7 +10,7 @@ updated: "2026-12-27"
 > each bug one formatted entry, a new kind of record, so tools can search and link them; bugs.md made from them
 
 
-**Status:** partly accepted: [[DR-3 The bug register is a set of formatted entries that tools can search…|DR-3]] (entries, not one file); the form below is a proposal, nothing built
+**Status:** partly accepted: [[DR-3 The bug register is a set of formatted entries that tools can search…|DR-3]] (entries, not one file); the form below is a proposal; building it put off by Zach, 27 Dec
 **Owner:** 37.4 (the register, [[W4-4 The engine bug register|W4-4]]); written by critic · **Thread:** [[W4-4 The engine bug register|W4-4]]
 **Builds on:** the register as it is (`docs/cybertron2/bugs.md`, [[D4-125 A fault found in the engine or its interface is written into the bug…|D4-125]]), regular sweeps (`regular_sweeps.md`), [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|LR-10]]
 

@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · critic · touched 27 Dec (today)*
 
-> **Next:** Zach: the five layers and the first four tools (open, why, since, sql); whether to close or correct the 23 outdated threads (docs/review/43_threads/outdated_threads.md)
+> **Next:** See docs/review/43_threads/offered.md: items 2, 3, 5 and 7 are this thread's
 
 ## What it is
 Zach, 27 Dec: 'Proposal and trial', after describing a thread as a running record of what was done over time, comprehensive, easy to navigate and kept up automatically. Trial in docs/review/43_threads/.
