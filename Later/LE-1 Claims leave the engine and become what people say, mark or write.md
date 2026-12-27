@@ -1,0 +1,30 @@
+---
+id: LE-1
+kind: deferred
+state: open
+updated: "2026-12-27"
+---
+
+# Claims leave the engine and become what people say, mark or write (LE-1)
+
+*open · site*
+
+## Later
+
+
+**Waits on:** where the line is for what the engine may know ([[QA-18 Where the line is for what the engine may know about a society|QA-18]]); goods with identity, for keys ([[QA-40 Whether goods with identity is built as proposed|QA-40]])
+
+
+## Linked
+- parent: [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]]
+- relates: [[L-156 The locked chest and its key|The locked chest and its key (L-156)]]
+- relates: [[QA-18 Where the line is for what the engine may know about a society|Where the line is for what the engine may know about a society (QA-18)]]
+- relates: [[QA-40 Whether goods with identity is built as proposed|Whether goods with identity is built as proposed (QA-40)]]
+- bears on: [[W-86 Households generalised into institutions and laws|Households generalised into institutions and laws (W-86)]]
+- bears on: [[WA-1 Goods with identity|Goods with identity (WA-1)]]
+- bears on: [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]]
+
+
+## Mentioned by
+- [[OE-4 Take to the overhaul's society part|Take to the overhaul's society part (OE-4)]]
+- [[OE-5 On Zach's word|On Zach's word (OE-5)]]

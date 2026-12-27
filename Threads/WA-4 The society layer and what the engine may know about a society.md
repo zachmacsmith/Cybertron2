@@ -25,6 +25,7 @@ started
 - under it: [[CA-3 speccorearchitecture.md|spec/core/architecture.md (CA-3)]] (open)
 - under it: [[DA-17 Society is separate from physics|Society is separate from physics (DA-17)]] (live)
 - under it: [[LA-1 The media a growing society needs, as world and information features…|The media a growing society needs, as world and information features… (LA-1)]] (open)
+- under it: [[LE-1 Claims leave the engine and become what people say, mark or write|Claims leave the engine and become what people say, mark or write (LE-1)]] (open)
 - under it: [[QA-10 Whether society is its own thin part between the world rules and the…|Whether society is its own thin part between the world rules and the… (QA-10)]] (open)
 - under it: [[QA-15 Whether an institution's rule may make the engine refuse its own…|Whether an institution's rule may make the engine refuse its own… (QA-15)]] (closed)
 - under it: [[QA-16 Whether a law decides only what the society layer holds|Whether a law decides only what the society layer holds (QA-16)]] (open)
@@ -46,8 +47,11 @@ started
 - [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[LA-1 The media a growing society needs, as world and information features…|The media a growing society needs, as world and information features… (LA-1)]]
+- [[LE-1 Claims leave the engine and become what people say, mark or write|Claims leave the engine and become what people say, mark or write (LE-1)]]
+- [[OE-4 Take to the overhaul's society part|Take to the overhaul's society part (OE-4)]]
 - [[CA-1 specworldholding.md|spec/world/holding.md (CA-1)]]
 - [[CA-3 speccorearchitecture.md|spec/core/architecture.md (CA-3)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
+- [[Claims as culture, and use limited by doors, keys and people|Claims as culture, and use limited by doors, keys and people]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - *and 2 index or audit notes*

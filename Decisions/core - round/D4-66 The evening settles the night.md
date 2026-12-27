@@ -21,6 +21,7 @@ two-sided acts chosen in the same morning only
 
 ## Mentioned by
 - [[C-3 (Closed 2 Nov|(Closed 2 Nov (C-3)]]
+- [[Claims as culture, and use limited by doors, keys and people|Claims as culture, and use limited by doors, keys and people]]
 - [[Households and dwellings membership, use and home are data that…|Households and dwellings: membership, use and home are data that…]]
 - [[Proposal shelter|Proposal: shelter]]
 - [[When people talk, and what it costs by reach, with an evening at the…|When people talk, and what it costs: by reach, with an evening at the…]]

@@ -1,7 +1,7 @@
 ---
 id: docs/cybertron2/spec/record/human_play.md
 kind: spec
-updated: "2026-10-24"
+updated: "2026-12-27"
 ---
 # A human playing as an agent
 
@@ -33,7 +33,7 @@ same reply schema and verbs.
 ## Commands
 
 ```
-python -m cybertron2.engine run SPEC --out RUN --as NAME=human
+python -m cybertron2.engine run SPEC --as NAME=human
 python -m cybertron2.engine play RUN --as NAME          # answer NAME's pending requests in the terminal
 ```
 

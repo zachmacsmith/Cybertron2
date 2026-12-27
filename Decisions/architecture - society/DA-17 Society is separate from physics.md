@@ -27,6 +27,7 @@ conversation (8 Dec: "yes that it outdated isn;t hte whole ooint to separate soc
 - [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]]
 - [[CA-3 speccorearchitecture.md|spec/core/architecture.md (CA-3)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
+- [[Claims as culture, and use limited by doors, keys and people|Claims as culture, and use limited by doors, keys and people]]
 - [[Proposal the world format and its schema|Proposal: the world format and its schema]]
 - [[Society and the engine|Society and the engine]]
 - [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]

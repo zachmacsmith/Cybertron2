@@ -32,7 +32,7 @@
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 
-## Active threads (34)
+## Active threads (36)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -114,11 +114,17 @@
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]  
   next: Zach to review enforcement_redesign.md and its four open questions (QR-1 to QR-4); arch (WA-6) and c2viz…
 
+**site**
+- [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  
+  next: The third clickable mock of the site as Society Eval is with Zach (25 Dec, claude.ai artifact…
+- [[WE-1 Records reach main by themselves|Records reach main by themselves (WE-1)]]  
+  next: Merge the tool change's pull request; land this branch's backlog; message the bench session to take it and…
+
 **stable**
 - [[W-111 Priority thread a|Priority thread a (W-111)]]  
   next: Zach: push the tag engine-runs-1 at 34afb75f (Q-110; this session cannot push tags); open: Q-108 vermin's…
 
-## Waiting threads (13)
+## Waiting threads (12)
 
 **37.2**
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]]  
@@ -148,17 +154,18 @@
 **lead**
 - [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]
 
-**site**
-- [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  
-  next: viewer files for the older runs published since 11 Dec
-
 ## Queued and paused (37)
 [[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] Verbs and livelihood archetypes, before the engine rework, [[W-76 The timber economy|W-76]] The timber economy, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed, [[W-209 Two arms on a cut-down Fallowmere|W-209]] Two arms on a cut-down Fallowmere, [[W-210 Design the first bicultural world|W-210]] Design the first bicultural world, [[W-211 Marchwater's first runs|W-211]] Marchwater's first runs, [[W-212 Narrowdale, the second bicultural world|W-212]] Narrowdale, the second bicultural world, [[W-213 Narrowdale's first arm|W-213]] Narrowdale's first arm, [[W-214 Narrowdale's swapped arm|W-214]] Narrowdale's swapped arm, [[W-215 The craft comparison's third arm|W-215]] The craft comparison's third arm, [[WA-4 The society layer and what the engine may know about a society|WA-4]] The society layer and what the engine may know about a society, [[WA-5 Levels of abstraction|WA-5]] Levels of abstraction, [[WA-6 Checks and CI for the overhaul|WA-6]] Checks and CI for the overhaul, [[WA-21 The locality queue|WA-21]] The locality queue, [[WB-4 Direct-proof checks from neon's invariant proposal|WB-4]] Direct-proof checks from neon's invariant proposal, [[WV-4 The land generator redesigned, scoped|WV-4]] The land generator redesigned, scoped, [[WV-5 An audit for over-fitting|WV-5]] An audit for over-fitting, [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|WV-9]] A sweep of about 100 generated worlds, looked over for gaps, [[WV-10 Design (no build)|WV-10]] Design (no build), [[WV-11 The ensemble tool|WV-11]] The ensemble tool, [[WV-12 Design (no build)|WV-12]] Design (no build)
 
-## Decided this week (3)
+## Decided this week (8)
 - [[D4-127 A refusal that breaks the rest of a person's plan for the day, so…|A refusal that breaks the rest of a person's plan for the day, so… (D4-127)]]
 - [[D4-126 When an act fails or does not do what the person meant, what they are…|When an act fails or does not do what the person meant, what they are… (D4-126)]]
 - [[D4-125 A fault found in the engine or its interface is written into the bug…|A fault found in the engine or its interface is written into the bug… (D4-125)]]
+- [[DE-5 Records reach main as they are made|Records reach main as they are made (DE-5)]]
+- [[DE-4 Model comparisons are built in three layers|Model comparisons are built in three layers (DE-4)]]
+- [[DE-3 The engine names a run from its start|The engine names a run from its start (DE-3)]]
+- [[DE-2 Runs stay in one flat list on the Hub. An experiments table kept in…|Runs stay in one flat list on the Hub. An experiments table kept in… (DE-2)]]
+- [[DE-1 A run is stored and published in three layers|A run is stored and published in three layers (DE-1)]]
 
 ## The world, by area
 - **agents**: [[agents - actions|actions]], [[agents - aims|aims]], [[agents - models|models]], [[agents - modifiers|modifiers]], [[agents - standing_orders|standing_orders]], [[agents - work|work]]

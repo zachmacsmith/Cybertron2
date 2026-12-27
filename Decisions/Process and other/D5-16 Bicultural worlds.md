@@ -23,6 +23,7 @@ conversation (28 Nov: "Can you design up a new world: the first of the bicultura
 ## Mentioned by
 - [[D5-17 In the bicultural worlds a person is not told which households belong…|In the bicultural worlds a person is not told which households belong… (D5-17)]]
 - [[Q-239 Whether a child of parents of two peoples is always of its mother's…|Whether a child of parents of two peoples is always of its mother's… (Q-239)]]
+- [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]
 - [[W-210 Design the first bicultural world|Design the first bicultural world (W-210)]]
 - [[The first bicultural world Marchwater|The first bicultural world: Marchwater]]
 - [[The second bicultural world Narrowdale|The second bicultural world: Narrowdale]]

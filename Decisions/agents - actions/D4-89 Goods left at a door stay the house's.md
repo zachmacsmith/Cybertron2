@@ -21,6 +21,7 @@ conversation ("sure they can stay owned"; "the Hearnes should definitely be able
 
 ## Mentioned by
 - [[D4-92 A house's fire burns its store's fuel, then its woodpile at the door|A house's fire burns its store's fuel, then its woodpile at the door (D4-92)]]
+- [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]
 - [[L-40 (Done 3 Nov D4-89 and D4-91 written into economybuildings.md, D4-92…|(Done 3 Nov: D4-89 and D4-91 written into economy/buildings.md, D4-92… (L-40)]]
 - [[What can happen to buildings and fittings, by weather and use…|What can happen to buildings and fittings, by weather and use…]]
 - [[One room, one fire; the night says what fuel was missing; a theft at…|One room, one fire; the night says what fuel was missing; a theft at…]]

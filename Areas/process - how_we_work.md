@@ -4,7 +4,7 @@
 
 > Every rule Zach has set about how the work is done, in one place (D2-253): how things are recorded and tracked, how he is asked and shown things, how code, commits and branches go, what may be built or run without him, where documents go. Each line cites its decision, or the rule it was first writte
 
-## Decided (41)
+## Decided (42)
 - [[D2-232 The records as items|The records as items (D2-232)]]
 - [[D2-233 One tool for the records|One tool for the records (D2-233)]]
 - [[D2-234 Documents in the web|Documents in the web (D2-234)]]
@@ -38,6 +38,7 @@
 - [[DA-19 On the overhaul branch, a commit that only moves code leaves the…|On the overhaul branch, a commit that only moves code leaves the… (DA-19)]]
 - [[DA-20 Every record has one owner with named operations that mean something…|Every record has one owner with named operations that mean something… (DA-20)]]
 - [[DA-21 While the overhaul works on encapsulation, design work on goods with…|While the overhaul works on encapsulation, design work on goods with… (DA-21)]]
+- [[DE-5 Records reach main as they are made|Records reach main as they are made (DE-5)]]
 - [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]]
 - [[DR-2 Shared records and decisions live on main, never stranded on feature…|Shared records and decisions live on main, never stranded on feature… (DR-2)]]
 - [[DV-1 Every new record id|Every new record id (DV-1)]]

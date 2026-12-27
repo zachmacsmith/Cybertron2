@@ -31,6 +31,7 @@ conversation (7 Dec: "People enforce."), answering [[QA-15 Whether an institutio
 - [[CA-1 specworldholding.md|spec/world/holding.md (CA-1)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
+- [[Claims as culture, and use limited by doors, keys and people|Claims as culture, and use limited by doors, keys and people]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[Society and the engine|Society and the engine]]
 - [[The world rules|The world rules]]

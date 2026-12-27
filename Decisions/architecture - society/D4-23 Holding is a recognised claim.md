@@ -37,6 +37,7 @@ the old engine's holder field enforced by the engine
 - [[Proposal buildings people make their own (descriptions and lines…|Proposal: buildings people make their own (descriptions and lines…]]
 - [[Proposal how buildings fit the other systems (before Package E is…|Proposal: how buildings fit the other systems (before Package E is…]]
 - [[Carcasses, decay and what comes to them|Carcasses, decay and what comes to them]]
+- [[Claims as culture, and use limited by doors, keys and people|Claims as culture, and use limited by doors, keys and people]]
 - [[Proposal exchange and money|Proposal: exchange and money]]
 - [[Proposal farming|Proposal: farming]]
 - [[Proposal fences, hedges and walls|Proposal: fences, hedges and walls]]
@@ -59,6 +60,5 @@ the old engine's holder field enforced by the engine
 - [[Livestock|Livestock]]
 - [[Production foraging, farming and tools|Production: foraging, farming and tools]]
 - [[Transport|Transport]]
-- [[Membership|Membership]]
-- … and 22 more
+- … and 23 more
 - *and 2 index or audit notes*

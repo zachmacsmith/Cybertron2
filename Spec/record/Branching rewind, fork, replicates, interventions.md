@@ -1,7 +1,7 @@
 ---
 id: docs/cybertron2/spec/record/branching.md
 kind: spec
-updated: "2026-10-24"
+updated: "2026-12-27"
 ---
 # Branching: rewind, fork, replicates, interventions
 
@@ -42,11 +42,13 @@ interventions, or other draws.
 ## Commands
 
 ```
-python -m cybertron2.engine rewind RUN --to STEP --out NEW
-python -m cybertron2.engine fork RUN --at STEP [--apply iv.yaml] [--replicates K] [--as NAME=...] --out DIR
-python -m cybertron2.engine continue RUN --at STEP --out DIR
+python -m cybertron2.engine rewind RUN --to STEP [--dir DIR]
+python -m cybertron2.engine fork RUN --at STEP [--apply iv.yaml] [--replicates K] [--as NAME=...] [--dir DIR]
+python -m cybertron2.engine continue RUN --at STEP [--dir DIR]
 python -m cybertron2.engine branches RUN
 ```
+
+Each is a new run beside its parent (or in DIR), named by the engine, with its own id ([[DE-3 The engine names a run from its start|DE-3]], exchange.md).
 
 ## Parameters
 
@@ -66,4 +68,4 @@ None.
 
 proposals/run_record.md §7; cybertron 1: `cybertron/replay.py` (rewind, fork), `interventions.py`, `rerun.py`, `fetch.py`.
 
-*Current as of 24 Oct 2026: [[D1-1 The run record supports everything cybertron 1's instrument did|D1-1]], [[D1-4 proposalsrun_record.md is adopted as the spec area record|D1-4]].*
+*Current as of 24 Dec 2026: [[D1-1 The run record supports everything cybertron 1's instrument did|D1-1]], [[D1-4 proposalsrun_record.md is adopted as the spec area record|D1-4]], [[DE-3 The engine names a run from its start|DE-3]].*

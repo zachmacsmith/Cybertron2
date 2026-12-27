@@ -25,6 +25,7 @@ updated: "2026-12-08"
 - [[DA-17 Society is separate from physics|Society is separate from physics (DA-17)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
+- [[Claims as culture, and use limited by doors, keys and people|Claims as culture, and use limited by doors, keys and people]]
 - [[Society and the engine|Society and the engine]]
 - [[Second review of the world format's schema §6, the target shape|Second review of the world format's schema: §6, the target shape]]
 - [[C. People, society, knowledge and the interface|C. People, society, knowledge and the interface]]

@@ -42,6 +42,7 @@ started
 - [[LA-2 Gear's wear is lost at death|Gear's wear is lost at death (LA-2)]]
 - [[LA-5 Gear's piece primitives|Gear's piece primitives (LA-5)]]
 - [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]]
+- [[LE-1 Claims leave the engine and become what people say, mark or write|Claims leave the engine and become what people say, mark or write (LE-1)]]
 - [[OA-4 Design goods with identity|Design goods with identity (OA-4)]]
 - [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]

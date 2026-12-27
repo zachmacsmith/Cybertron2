@@ -184,6 +184,7 @@
 - [[L-1 Signs of slow change on long journeys|Signs of slow change on long journeys (L-1)]] (open)
 - [[LA-1 The media a growing society needs, as world and information features…|The media a growing society needs, as world and information features… (LA-1)]] (open)
 - [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]] (open)
+- [[LE-1 Claims leave the engine and become what people say, mark or write|Claims leave the engine and become what people say, mark or write (LE-1)]] (open)
 - [[LR-1 Jobs written several times whose copies disagree, each to be made one…|Jobs written several times whose copies disagree, each to be made one… (LR-1)]] (open)
 - [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
 

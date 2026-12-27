@@ -38,6 +38,7 @@ started
 - [[L-173 Rules as the grammar of norms|Rules as the grammar of norms (L-173)]]
 - [[L-174 Remove the engine's automatic detection and telling of breaches and…|Remove the engine's automatic detection and telling of breaches and… (L-174)]]
 - [[LA-1 The media a growing society needs, as world and information features…|The media a growing society needs, as world and information features… (LA-1)]]
+- [[LE-1 Claims leave the engine and become what people say, mark or write|Claims leave the engine and become what people say, mark or write (LE-1)]]
 - [[C-4 Letters and channels|Letters and channels (C-4)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]

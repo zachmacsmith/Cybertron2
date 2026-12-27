@@ -1,7 +1,7 @@
 ---
 id: docs/cybertron2/spec/record/exchange.md
 kind: spec
-updated: "2026-12-22"
+updated: "2026-12-27"
 ---
 # Export, publish, import
 
@@ -26,6 +26,10 @@ continued from any committed step.
   from any point.
 - [[D1-4 proposalsrun_record.md is adopted as the spec area record|D1-4]]: as below.
 - [[D1-5 Storage|D1-5]]: Parquet for export, publishing and the site.
+- [[DE-1 A run is stored and published in three layers|DE-1]]: A run is stored and published in three layers: the record (the journal, each repeated piece of a checkpoint stored once and rebuilt to the byte, with the engine code the run had where main lacks it), tables for questions (runs/<run>/tables/), and small chart files with a catalogue of runs for the website (charts/); the last two are built when a run is published and can be rebuilt from the record at any time
+- [[DE-2 Runs stay in one flat list on the Hub. An experiments table kept in…|DE-2]]: Runs stay in one flat list on the Hub. An experiments table kept in the repository names each experiment, its question, and its runs with their arm and role; a run may be in several; it is published beside the run catalogue for the website to group by, and a run in none shows as unsorted
+- [[DE-3 The engine names a run from its start|DE-3]]: The engine names a run from its start (UTC, to the second), its world and its models (20261224-131104_fallowmere_opus56); each run has a unique id made at its start, and publishing refuses a name already on the Hub under another id; a fork or continuation is a new run that names its parent; runs from before keep their names
+- [[DE-4 Model comparisons are built in three layers|DE-4]]: Model comparisons are built in three layers: a world setup (one world, who the model plays, its days, and the runs each model has there, a two-people run keyed by both peoples' models); a named set of setups, which fixes the runs that count (Society Eval v0.1 is the first); and the models, chosen when viewing. A model is pooled only with a scoreable run in every world shown. The population ceiling of a world's founders is published with its setups, and the website's compare page reads it all from the Hub
 
 ## Mechanics
 
@@ -35,8 +39,31 @@ continued from any committed step.
   - `people_days`, `holdings` (container, item, qty, day), `claims`, `buildings`, `parcels`;
   - `acts`, `beliefs` (agent, day, about, what, as of), `messages` (said, told, heard by whom, where), `calls`;
   - `frames` and `layout` (views.md).
+- **Tables** ([[DE-1 A run is stored and published in three layers|DE-1]]): `<run>/tables/*.parquet`, with `index.json` saying what each holds. Built from the published record alone, so they can be
+  rebuilt for any run:
+  - `people`, `nights` (a person a night: ate, missed, short, hunger, work, where slept), `meals`, `goods` (made and lost, why, by whom), `acts`,
+    `skills`, `households`, `rules`, `trades`, `happenings`, `houses`, `diaries`;
+  - missed meals come from the nightly log. A person's `hunger` (0, -1, -2) is how starved they are, not a count.
+- **Names** ([[DE-3 The engine names a run from its start|DE-3]]): `<start, UTC, to the second>_<world>_<models>`, made by the engine at a run's start, never typed.
+  - The world is the world file's `world`, else its `name`. One model: `opus56`; heads on another: `opus56-haiku55`, heads first; two peoples:
+    `ash-fable52-haiku55_reed-opus55-haiku55`; more than two models in one group: `mixed`. A second run in the same second gets `-2`.
+  - The seed, the engine and the settings are in the record and the catalogue, not the name.
+- **Which run it is** ([[DE-3 The engine names a run from its start|DE-3]]): `run_id` in the journal's meta, made at the start and kept through every resume. A rewind, fork or continuation
+  gets its own, and names its parent. A run from before ids is known by the moment its first step began.
+  - Publishing a run again as it goes on replaces it; publishing another run under a name that is taken stops before anything goes up.
+- **Comparisons of models** ([[DE-4 Model comparisons are built in three layers|DE-4]]): the same table holds `setups` (a world, who the model plays, each model's runs; a two-people run is keyed by
+  both peoples' models) and `sets` (setups compared to a day, with the runs that count named). Runs are added by hand. The check refuses a run
+  filed under models that did not play it. `docs/cybertron2/ceilings.json` holds the most person-days each world's founders could live. All
+  are published in `charts/experiments.json`; the website's `compare.html` scores and draws them (`c2viz/site/web/compare.js`): repeats are
+  averaged, then peoples, then worlds, by the geometric mean (missed meals by the plain mean).
+- **Experiments** ([[DE-2 Runs stay in one flat list on the Hub. An experiments table kept in…|DE-2]]): `docs/cybertron2/experiments.yaml` names each experiment, its question, status and runs, as arms, references, pilots or
+  void with the reason; published as `charts/experiments.json`. A run may be in several, and one in none shows as unsorted. A run started
+  with `--experiment ID --arm ARM` says so itself (`declared` in the catalogue) until the table lists it; where they differ, the table wins.
+- **Chart files** ([[DE-1 A run is stored and published in three layers|DE-1]]): `charts/<run>.json`, numbers a day for each group of people (their people, seat, model) and for the world;
+  `charts/catalog.json`, a line a run: id, start, parent, who played in words (`cast`, for a title), world, seed, models by role, engine, outcome, and the runs it compares with (`repeats`, `swaps`,
+  `references`).
 - **Publish:**
-  - both kinds of table, a catalog row and the dataset card;
+  - both kinds of table, the analysis tables, the chart file with its catalogue line, and the dataset card;
   - through the privacy gate (this machine's session, container, account and organisation ids and the account email replaced and
     then scanned for, as `cybertron2/publish_hf.py` and cybertron 1's publisher do);
   - only with `--push`;
@@ -53,6 +80,8 @@ continued from any committed step.
 ```
 python -m cybertron2.engine export RUN... --out DIR
 python -m cybertron2.engine publish RUN... [--push] [--viewer | --no-viewer]     # website files too: by default for finished runs
+python -m cybertron2.engine tables [RUN...] [--force] [--out DIR]     # tables and chart files of published runs (default: those with none)
+python -m cybertron2.engine experiments [--push]     # check the experiments table against the published runs; publish it
 python -m cybertron2.engine import DIR --out RUN
 python -m cybertron2.engine fetch RUN_ID [--revision vX.Y] --out RUN
 ```
@@ -76,4 +105,4 @@ None beyond journal.md.
 proposals/run_record.md §6; cybertron 1: `cybertron/export.py`, `publish.py`, `fetch.py`, docs/data_format.md,
 `site/lib/cybertron-data.js`.
 
-*Current as of 24 Oct 2026: [[D1-1 The run record supports everything cybertron 1's instrument did|D1-1]], [[D1-3 The inverse of publishing|D1-3]], [[D1-4 proposalsrun_record.md is adopted as the spec area record|D1-4]], [[D1-5 Storage|D1-5]].*
+*Current as of 24 Dec 2026: [[D1-1 The run record supports everything cybertron 1's instrument did|D1-1]], [[D1-3 The inverse of publishing|D1-3]], [[D1-4 proposalsrun_record.md is adopted as the spec area record|D1-4]], [[D1-5 Storage|D1-5]], [[DE-1 A run is stored and published in three layers|DE-1]], [[DE-2 Runs stay in one flat list on the Hub. An experiments table kept in…|DE-2]], [[DE-3 The engine names a run from its start|DE-3]], [[DE-4 Model comparisons are built in three layers|DE-4]].*

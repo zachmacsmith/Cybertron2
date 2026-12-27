@@ -54,7 +54,7 @@
 - [[W-39 The economy's web of dependence and how far it should reach|The economy's web of dependence and how far it should reach (W-39)]] (waiting)
 - [[W-34 Worlds for the peoples benchmark|Worlds for the peoples benchmark (W-34)]] (waiting)
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]] (active)
-- [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]] (waiting)
+- [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]] (active)
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]] (waiting)
 - [[WA-21 The locality queue|The locality queue (WA-21)]] (paused)
 - [[W-12 Forays trips out into the land and back, with what is found and told|Forays: trips out into the land and back, with what is found and told (W-12)]] (queued)
@@ -84,6 +84,7 @@
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]] (active)
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]] (active)
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
+- [[WE-1 Records reach main by themselves|Records reach main by themselves (WE-1)]] (active)
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]] (active)
 
 ## Closed (98)

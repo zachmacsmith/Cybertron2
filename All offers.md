@@ -35,7 +35,7 @@
 - [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 
-## Closed (45)
+## Closed (50)
 - [[O-221 Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on|Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on (O-221)]]
 - [[O-220 Run all-Haiku 5.5 controls of Fallowmere|Run all-Haiku 5.5 controls of Fallowmere (O-220)]]
 - [[O-218 Publish the finished runs not yet on Hugging Face|Publish the finished runs not yet on Hugging Face (O-218)]]
@@ -66,18 +66,23 @@
 - [[O-6 Set up the live check|Set up the live check (O-6)]]
 - [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]]
 - [[OA-5 Add cutting code to the build plan as a stated aim, not a line-count…|Add cutting code to the build plan as a stated aim, not a line-count… (OA-5)]]
+- [[OE-5 On Zach's word|On Zach's word (OE-5)]]
 - [[OV-5 c2viz a generated world's river claims its own ground close up|c2viz: a generated world's river claims its own ground close up (OV-5)]]
 - [[O-4 Bridge the backward family-tree build into world generation as an…|Bridge the backward family-tree build into world generation as an… (O-4)]]
 - [[OA-4 Design goods with identity|Design goods with identity (OA-4)]]
 - [[OB-4 Build the builder's share of neon's invariant-testing proposal|Build the builder's share of neon's invariant-testing proposal (OB-4)]]
+- [[OE-4 Take to the overhaul's society part|Take to the overhaul's society part (OE-4)]]
 - [[OV-4 c2viz show the hour in the day view by the light's character|c2viz: show the hour in the day view by the light's character (OV-4)]]
 - [[O-3 Build the switches that turn a food source off in a world|Build the switches that turn a food source off in a world (O-3)]]
 - [[OA-3 Make DA-4 enforceable|Make DA-4 enforceable (OA-3)]]
 - [[OB-3 Build records commit opening and auto-merging records-only pull…|Build records commit opening and auto-merging records-only pull… (OB-3)]]
+- [[OE-3 Move the list of other experiments off the website's compare page and…|Move the list of other experiments off the website's compare page and… (OE-3)]]
 - [[OV-3 c2viz give the wild ground close up and the hill pasture round the…|c2viz: give the wild ground close up and the hill pasture round the… (OV-3)]]
 - [[O-2 Make the eleven bulk processes take up to their batch|Make the eleven bulk processes take up to their batch (O-2)]]
 - [[OB-2 Split pull request 2|Split pull request 2 (OB-2)]]
+- [[OE-2 Publish bench's population ceiling with each world setup, alongside…|Publish bench's population ceiling with each world setup, alongside… (OE-2)]]
 - [[OV-2 Bring the c2viz map up to the pinned engine|Bring the c2viz map up to the pinned engine (OV-2)]]
 - [[OA-1 Build the migration's safety net now, as test code only|Build the migration's safety net now, as test code only (OA-1)]]
 - [[OB-1 Open two pull requests to main once WB-1's CI run is green|Open two pull requests to main once WB-1's CI run is green (OB-1)]]
+- [[OE-1 Extend proposalsrun_data_interface.md|Extend proposals/run_data_interface.md (OE-1)]]
 - [[OV-1 Test the backward people build on the environmental calibration set|Test the backward people build on the environmental calibration set (OV-1)]]

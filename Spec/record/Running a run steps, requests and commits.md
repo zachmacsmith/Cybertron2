@@ -1,7 +1,7 @@
 ---
 id: docs/cybertron2/spec/record/execution.md
 kind: spec
-updated: "2026-10-24"
+updated: "2026-12-27"
 ---
 # Running a run: steps, requests and commits
 
@@ -56,10 +56,12 @@ commit, and resume picks up from there without asking anything twice.
 ## Commands
 
 ```
-python -m cybertron2.engine run SPEC --out RUN [--until STEP] [--as NAME=model|bot|human]
+python -m cybertron2.engine run SPEC [--dir DIR] [--experiment ID --arm ARM] [--until STEP] [--as NAME=model|bot|human]
 python -m cybertron2.engine resume RUN [--until STEP]
 python -m cybertron2.engine replay RUN [--to STEP]
 ```
+
+The engine names the run and prints its folder ([[DE-3 The engine names a run from its start|DE-3]], exchange.md). It never starts a run in a folder that holds one.
 
 ## Parameters
 
@@ -82,4 +84,4 @@ Nothing of this. A resume restores each agent's running conversation exactly, so
 
 proposals/run_record.md §1, §7; review 39.01 §3, §5; cybertron 1: `cybertron/replay.py`, `runner.py`.
 
-*Current as of 24 Oct 2026: [[D1-1 The run record supports everything cybertron 1's instrument did|D1-1]], [[D1-2 Everything is written as it happens|D1-2]], [[D1-4 proposalsrun_record.md is adopted as the spec area record|D1-4]].*
+*Current as of 24 Dec 2026: [[D1-1 The run record supports everything cybertron 1's instrument did|D1-1]], [[D1-2 Everything is written as it happens|D1-2]], [[D1-4 proposalsrun_record.md is adopted as the spec area record|D1-4]], [[DE-3 The engine names a run from its start|DE-3]].*

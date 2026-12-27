@@ -1,16 +1,16 @@
 ---
 id: docs/cybertron2/proposals/run_data_interface.md
 kind: proposal
-updated: "2026-11-05"
+updated: "2026-12-27"
 ---
 # A fixed data interface for runs: versioned shapes, one read layer, one published layout
 
-*proposal · partly accepted: D4-100 (part 1, built at Zach's request; retrospective). Part 2: discussion. · `docs/cybertron2/proposals/run_data_interface.md`*
+*proposal · partly accepted: D4-100 (part 1), DE-1 (part 3, built). Part 2: discussion. · `docs/cybertron2/proposals/run_data_interface.md`*
 
 > A fixed data interface for runs: versioned shapes, one read layer, one published layout
 
 
-**Status:** partly accepted: [[D4-100 The world record's shape is declared and versioned|D4-100]] (part 1, built at Zach's request; retrospective). Part 2: discussion.
+**Status:** partly accepted: [[D4-100 The world record's shape is declared and versioned|D4-100]] (part 1, built at Zach's request; retrospective) and [[DE-1 A run is stored and published in three layers|DE-1]] (part 3, built). Part 2: discussion.
 **Owner:** 37.4, with 37.1 (the run record's spec: record/views.md, exchange.md) and the c2viz session.
 
 ## Summary
@@ -25,7 +25,7 @@ The proposal fixes five contracts, each with a version number. Nothing reads aro
 
 | Contract | Version now | Holds | Changes when |
 |---|---|---|---|
-| the journal's tables | 1 (`meta.schema`) | inputs, requests, responses, changes, events, checkpoints | almost never |
+| the journal's tables | 2 (`meta.schema`; 2 added `parts`, part 3) | inputs, requests, responses, changes, events, checkpoints | almost never |
 | the world record's shape | 1 (`world_schema`, [[D4-100 The world record's shape is declared and versioned|D4-100]]) | the fields of every table, the top level, the day's record | every engine change to state, with an upgrade step |
 | the view tables | proposed: 1 | the documented tables analyses and c2viz read | rarely; additions only within a version |
 | `viz.json` | 2 (c2viz/SCHEMA.md) | what any visualizer reads; written by the run itself (part 2, item 7) | additions within a version; a converter for each new version |
@@ -102,6 +102,39 @@ The proposal fixes five contracts, each with a version number. Nothing reads aro
 8. **Fields the tests miss.** At the end of every run the journal records any undeclared world fields in meta
    (`world_unknown_fields`). A live run then shows a field the bot tests never exercised.
 
+### Part 3, built ([[DE-1 A run is stored and published in three layers|DE-1]]): three layers, by what each is for
+
+| Layer | For | Where | Size |
+|---|---|---|---|
+| the record | replay, fork, continue | `runs/<run>/journal/` | was 54 of the dataset's 58.8 GB, nearly all of it checkpoints |
+| tables | questions about a run | `runs/<run>/tables/*.parquet` | 0.1 to a few MB a run |
+| chart files | the website, many runs at once | `charts/<run>.json`, `charts/catalog.json` | 3 to a few tens of KB a run |
+
+1. **Each piece of a checkpoint is stored once.** There are eight checkpoints a day and each held the whole world; most of a world is
+   each person's diary (`mind.days`), of which 97 to 99.8% is the same a day later. A checkpoint's JSON is now cut into pieces, a piece over
+   4,000 characters is kept once in the journal's `parts` table by its hash, and a mark stands in its place. Putting them back is replacing
+   text, so the checkpoint is the same to the byte. Measured on the last day of three published runs, every checkpoint rebuilt exactly:
+
+   | Run | A day before | A day now |
+   |---|---|---|
+   | Fallowmere, Haiku | 5.9 MB | 0.34 MB |
+   | m5, Opus 5.6 | 39.2 MB | 0.83 MB |
+   | Wealdmarch 10 | 44.4 MB | 4.5 MB |
+
+   The time to store one is about the same (0.5 to 2 s). Checkpoints stored whole, by older engines, are read by the same code.
+2. **The code goes with the run.** The journal named the engine's commit and only a hash of what was not committed. Of 176 published runs, 24 name a
+   commit GitHub does not have, and 17 ran on code with uncommitted changes (38 in all). A run now keeps the patch from main to the code it ran on
+   (`meta.code`). This replaces the first idea, refusing to publish such a run, which would have risked losing it.
+3. **Tables** ([exchange.md](../spec/record/exchange.md) lists them), from the first and the last checkpoint and the change log. The nightly log and
+   the acts are kept whole in the world, so the checkpoints between are not needed, and runs of every engine version are read by one path.
+   Missed meals are counted from the nightly log: a person's `missed` field is a streak that a meal sets back to 0.
+4. **Chart files and the catalogue.** Numbers a day for each group of people (their people, seat, model), the world's food and where it came from and went.
+   The catalogue works out which runs compare: one world, the same models (`repeats`), two peoples' models exchanged (`swaps`), all Haiku
+   (`references`).
+
+Left open: whether to republish the older runs' checkpoints in pieces (the current files would shrink from about 54 GB; the old ones stay in the dataset's git history, so it can be undone, and storage is freed only if they are purged, which cannot);
+the diary itself, which the engine keeps whole though it reads only the last day; the website's charts page; beliefs, which no table holds.
+
 ## Why
 
 Zach (4 Nov): "Is the way data is saved for each run and published appropriate? ... Ideally, should find a method I can keep it
@@ -156,6 +189,25 @@ What the audit found (38.58 sweep, and the 4 Nov publishing):
 
 ## History
 
+- 25 Dec 2026: the compare page's day-by-day and breakdown charts are chosen from a list at the left, the usual ones in view and the rest
+  under "More charts"; the list of other experiments is removed from the page (both Zach). The experiments table is still published.
+- 24 Dec 2026: comparisons of models built ([[DE-4 Model comparisons are built in three layers|DE-4]]), after Zach: "I do think we should split by world, but shoukd be able to create establushed
+  world groupings, and then decide which models to include". The Society Eval experiment became a set of three setups. The website's compare
+  page reads them. Its pooled scores differ from bench's chart by up to 0.06 points: bench counts Wealdmarch's people at dawn and the other
+  two worlds' after each night; the page counts nights in all three.
+- 24 Dec 2026 (later): Zach: "Surely the main ones in comparing on all the main charts [...] should be like the societyeval v0.1?" The
+  Fallowmere, Scattering and Wealdmarch 5.5/5.6 groups are now one experiment, Society Eval v0.1, with the runs bench's headline chart uses;
+  37 experiments.
+- 24 Dec 2026: part 3 extended and built ([[DE-2 Runs stay in one flat list on the Hub. An experiments table kept in…|DE-2]], [[DE-3 The engine names a run from its start|DE-3]]; Zach: "yes build the naming and the experiments table together"): the engine names runs
+  and gives each an id (naming.py), publishing refuses a taken name, and docs/cybertron2/experiments.yaml groups all 221 published runs into
+  39 experiments, drafted from the write-ups by the site session and waiting on Zach's corrections.
+- 24 Dec 2026: accepted in part: [[DE-3 The engine names a run from its start|DE-3]] (The engine names a run from its start (UTC, to the second), its world and its mo).
+- 24 Dec 2026: accepted in part: [[DE-2 Runs stay in one flat list on the Hub. An experiments table kept in…|DE-2]] (Runs stay in one flat list on the Hub. An experiments table kept in the reposito).
+- 23 Dec: part 3 built ([[DE-1 A run is stored and published in three layers|DE-1]]; Zach: "Yes implement those updates", after a comparison of what is published with the whole world state): checkpoints in
+  pieces, the code kept with a run, tables and chart files. Part 2's items 2 (`acts`, and the read interface) and 4 (one layout) are partly
+  answered by it; open question 3 (deltas between checkpoints) is answered by the pieces.
+
+- 23 Dec 2026: accepted in part: [[DE-1 A run is stored and published in three layers|DE-1]] (A run is stored and published in three layers: the record (the journal, each rep).
 - 5 Nov: swept (37.4): the Status line checked against DECISIONS.md ([[D4-100 The world record's shape is declared and versioned|D4-100]] is the latest decision; none touches part 2) and the
   engine (cybertron2/engine/schema.py, tests/test_cybertron2_schema.py): current as written on 4 Nov, no change.
 - 4 Nov (later): Zach: "Is there a way to bake this into the design, so each visualiser recognises which engine version / schema
