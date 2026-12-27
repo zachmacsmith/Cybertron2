@@ -86,8 +86,8 @@ spec/record/; `engine_versions.md` (on the benchmark's branch); the bug register
 ## History
 
 - **27 Dec 2026:** written from Zach's remarks while comparing rebuilt threads with his memory; the runs' versions measured the same day.
+- 27 Dec 2026: Zach asked whether this links with the new engine version registry. It does: the registry ([[W-28 The Cybertron 2 website|W-28]], pull request 194) gives each version a file, a tag and the match from a run to its version, which is most of part 2. Left here: naming one version as the frozen line, the one command that runs an old version, and a purpose word on each run. To discuss later, at Zach's word.
 
 ## Sources
 
 [[LR-9 Engine lines|LR-9]], [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|LR-10]], [[LR-11 Runs on Hugging Face labelled by what they are for|LR-11]]; [[Q-110 The engine-runs-1 tag could not be pushed|Q-110]]; W-223; D5-34; [[W-218 Opus-heads arms rerun on the code their worlds' 5.5 arms ran on|W-218]], [[O-221 Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on|O-221]]; run_record.md; the published runs' journals.
-- 27 Dec 2026: Zach asked whether this links with the new engine version registry. It does: the registry ([[W-28 The Cybertron 2 website|W-28]], pull request 194) gives each version a file, a tag and the match from a run to its version, which is most of part 2. Left here: naming one version as the frozen line, the one command that runs an old version, and a purpose word on each run. To discuss later, at Zach's word.
