@@ -246,10 +246,20 @@ and Haiku uses `fire` indoors hundreds of times a run (`haiku_players.md` §4, `
 near zero printed as "0" (`refusals.md`, `sonnet_runs.md`); the sound "the crack of hedges" read as a gap in a hedge
 (`haiku_players.md` §6).
 
+From writing the draft wiki (`docs/review/44_wiki_check/spec_v_code.md`; read in the code, none seen in a run): a theft from a
+house store is logged as an ordinary draw, so a householder short of that good the same day can be told who took it
+(`verbs.py:754`, `_short_note`); a child's memories are saved to a list shown only to models that do not rewrite their own memory,
+in practice Haiku (`life.py:190`, `prompt.py:673`); people are told making works about 1 in 2 with a rough idea and 3 in 4 when
+capable, where the code uses 55% and 80% for most crafts and 35% and 65% for the hardest (compare Q-229); a head's order to
+forage does nothing for children where wild food is on, as the craft that replaced it is not open to them.
+
 ### Design questions the sweep raised (not faults)
 
 - Everyone takes the same shared job: many mend one house or bury one body (953 of the repair refusals, 337 of 409 burial
   refusals), all refused correctly; who claims a shared task is a design call (`refusals.md` §3).
+
+- From the draft wiki, each perhaps intended: wounds never heal; mills take only `grain`, so rye cannot be ground or baked; a
+  household left with no grown member gets no head when a youth later grows up.
 
 ### Not bugs (kept so they are not found again)
 
