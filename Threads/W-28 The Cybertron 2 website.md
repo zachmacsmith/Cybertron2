@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · site (c2viz, session "Cybertron website") · touched 27 Dec (today)*
 
-> **Next:** The Society Eval mock (claude.ai artifact WkTyBfoG1REPbPxRUsUGQg, private to Zach) goes on being changed with him before anything is built in the site. The engine version registry, the wiki script and the wiki's 20 pages are on the branch claude/magical-noether-nm7nch ONLY: main holds their move as deletions (d78ff00e), so the branch must not be deleted before it merges. Waiting on Zach: whether the publishing script writes each run's engine version into the run catalogue (proposals/wiki_versions.md §5), a pull request for that code, whether averages use all repeats, and his word to restart the site build
+> **Next:** The Society Eval mock (claude.ai artifact WkTyBfoG1REPbPxRUsUGQg, private to Zach) goes on being changed with him before anything is built in the site. The engine version registry, the wiki script, the versions in the run catalogue and the wiki's 20 pages are on the branch claude/magical-noether-nm7nch ONLY: main holds the pages' move as deletions (d78ff00e), so the branch must not be deleted before it merges. Waiting on Zach: a pull request for that code; then running 'tables --versions' on Hugging Face; whether a scheduled Claude task started by an engine's GitHub release writes the wiki's pages (proposals/wiki_versions.md §3); whether averages use all repeats; his word to restart the site build
 
 ## What it is
 The Cybertron 2 website: home, runs page, run explorer with each day's messages; viewer files on the Hub so it runs with no server (static on Netlify)

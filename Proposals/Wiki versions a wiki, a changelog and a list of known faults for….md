@@ -57,7 +57,11 @@ engine files it recorded. A changelog line is a **change entry** (`bug_register.
    - **From what:** the code at that version decides. The changes, with their commits and decisions, say where to look and why. The spec and the records are not enough: they say what was
      decided, and the engine differed from them in places (`docs/review/44_wiki_check/spec_v_code.md`).
    - **Checked** by an agent that did not write it, reading each claim against the code, as was done for 0.1.
-4. When the file lands on `main`, a workflow checks it and makes the tag (sessions cannot push tags, [[Q-110 The engine-runs-1 tag could not be pushed|Q-110]]).
+   - **Woken** (proposed, not set up): by a scheduled Claude task that starts on the GitHub release the workflow makes. It runs on the subscription, with no API key, in a new
+     session of its own; it works on a `claude/` branch and opens a pull request. If the version has no `to_check.yaml` it stops at once. Not tried: whether a release made by a
+     workflow starts one. A queue that any agent's next commit reads was the other idea: it waits for someone to commit, and puts the work on an agent with its mind on something else.
+     It is worth having only as a reminder: the brief says a version has sections not checked.
+4. When the file lands on `main`, a workflow checks it and makes the release and its tag (sessions cannot push tags, [[Q-110 The engine-runs-1 tag could not be pushed|Q-110]]).
 5. The version's wiki is put on the Hub beside the run catalogue, at Zach's word.
 
 **Tried on 0.1.0 to 0.1.1:** 82 of about 18,000 values and 61 functions differ, and each is now named. It found nine small changes the hand-made changelog had left out. All 11
@@ -71,10 +75,11 @@ sections whose rules changed were listed for reading, among 33 of 64. Not a blin
   file is made, so a bug found next year shows in 0.1.0 by itself.
 - Made again when the bug register or the run catalogue changes, by the same workflow.
 
-### 5. How a run finds its version (proposed, not built)
+### 5. How a run finds its version (built, Zach 27 Dec: "add that"; not yet run on the Hub)
 
 - **The version is worked out when the run catalogue is made, not typed by the run.** Every published run already holds a hash of each of its engine's files. The publishing script matches them
-  to the registry and writes `engine.version` on the run's line in `charts/catalog.json`. No run's own files change, so every old run gets its version at once.
+  to the registry and writes `engine.version` on the run's line in `charts/catalog.json` (`cybertron2/infra/versions.py`), each time the catalogue is written.
+  `python -m cybertron2.engine tables --versions` does it for every run already there. Tried on all 183 without uploading: 41 on 0.1.0, 17 on 0.1.1, 125 on none. No run's own files change, so every old run gets its version at once.
 - **A run's own number is not trusted:** 19 runs of 20 days or more say 0.1.2, 0.2.1 or 0.2.2 in the old log's numbering (27 Dec).
 - **A run on no numbered version** says so, with its commit, and has no wiki link. Of 96 published runs of 20 days or more, 51 match 0.1.0 or 0.1.1; 45 are on 25 other states of the engine,
   mostly tests. No versions are made for those.
@@ -98,7 +103,8 @@ script's reach, are in tables and are found.
 ## Open questions
 
 1. When the code goes to `main` (Zach). The tags are made only then.
-2. Putting the wiki files on the Hub needs Zach's go-ahead.
+2. Whether the scheduled task that writes the pages is set up (Zach adds it on the web: a session can only make ones that run by the clock).
+3. Putting the wiki files, and the versions in the run catalogue, on the Hub needs Zach's go-ahead.
 
 Answered: the numbering ([[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|DE-6]]): benchmark 0.x includes only engines 0.x.y, every world of a benchmark wholly on one engine.
 Answered: the first is made for 0.1 (Zach, 27 Dec: "Yes, make the 0.1 wiki now").
@@ -125,6 +131,7 @@ Answered: the first is made for 0.1 (Zach, 27 Dec: "Yes, make the 0.1 wiki now")
 - **27 Dec 2026, later:** the registry, the comparison, the release and the wiki script built. Brought into line with [[DR-5 Every bug has an identifier and says which engine version it was…|DR-5]]: changes are entries, and a release does
   not wait for its pages. The mock's wiki is now made by the script.
 - **27 Dec 2026, later:** §5 added at Zach's question: how each run on Hugging Face finds its version.
+- **27 Dec 2026, later:** §5 built. §3: how the page writer is woken, at Zach's question.
 
 ## Sources
 
