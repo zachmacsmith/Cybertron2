@@ -47,7 +47,7 @@ def test_a_flag_reaches_whoever_is_on_the_thread_and_the_reply_comes_back(two):
     fresh(other)
     assert "1 new flag on W-1" in err(other, B, "find", "nothing")[2]                         # after any command, with no merge
     page = rec(other, B, "open", "W-1").split("\n")
-    assert "FLAGS, 1 open" in page[1] and "next word: whoever is on W-1" in page[2]
+    assert "FLAGS to answer, 1" in page[1] and "next word: whoever is on W-1" in page[2]
     assert "new flag" not in err(other, B, "find", "nothing")[2]                                # said once
     assert "next word: asker (D)" in rec(other, B, "reply", "FD-1", "Only outside the hearth's light. Do you mean indoors too?")
     send(other, B)
@@ -86,7 +86,7 @@ def test_a_group_is_one_line_and_settled_together_and_there_is_no_cap(two):
     assert "12 open flags in all" in rec(one, A, "flags", "--all")
     rec(one, A, "group", "light", *[f"FD-{k}" for k in range(1, 12)])
     out = rec(one, A, "flags", "--all")
-    assert "group light, 11 flags on W-1, W-2" in out and out.count("\n") == 3
+    assert "group light, 11 flags on W-1, W-2" in out and out.count("\n") == 4
     rec(one, A, "settle", "light", "--why", "one rule for light")
     assert "1 open flag in all" in rec(one, A, "flags", "--all")
 
@@ -100,3 +100,16 @@ def test_a_flag_put_to_zach_waits_on_him_and_private_text_is_refused(two):
     assert code and "privacy" in e
     code, _, e = err(one, A, "flag", "W-1", "--line", "word " * 31)
     assert code and "30 words" in e
+
+
+def test_a_flag_says_how_seriously_to_take_it(two):
+    one, other = two
+    rec(one, A, "flag", "W-1", "--about", "L-1", "--kind", "looks-like", "--tier", "context", "--line", "An older idea nearby")
+    rec(one, A, "flag", "W-1", "--about", "W-2", "--kind", "looks-like", "--line", "The same idea")
+    send(one, A)
+    fresh(other)
+    assert "1 new flag on W-1" in err(other, B, "find", "nothing")[2]                         # background is not news
+    page = rec(other, B, "open", "W-1")
+    assert page.index("compare, 1: open the older one") < page.index("context, 1: possible background")
+    assert "never a question for Zach" in page and "no reply needed" in page
+    assert err(one, A, "close", "W-1", "--by", "agent")[0] == 0                                # neither blocks

@@ -4,7 +4,7 @@ Kept as events, one append-only file per agent (docs/cybertron2/flags/<CODE>.jso
 writes only its own file, so two never conflict, and a flag's state and who owes the next word are worked out from its events. Flags are
 read from main as last fetched together with this checkout, so another agent's flag is seen without a merge.
 
-  flag W-n --line "..." [--kind question|looks-like|concern|note] [--evidence "..."] [--about OLDER] [--to NAME] [--group G] [--file PATH]
+  flag W-n --line "..." [--kind question|looks-like|concern|note] [--tier answer|compare|context] [--evidence "..."] [--about OLDER] [--to NAME] [--group G] [--file PATH]
   reply F "..." [--to NAME] | settle F.. --why "..." [--asked Q-n] | reject F.. --why "..." | group NAME F..
   flags [THREAD | F | --all | --sources]
 """
@@ -24,6 +24,11 @@ import records_agents as A
 FLAGS = "docs/cybertron2/flags"
 SEEN = os.path.join(R.GITDIR, "records-seen.json")
 KINDS = ["question", "looks-like", "concern", "note"]
+# How seriously to take a flag, and what the agent who meets it is told to do. Only the first blocks closing a thread.
+TIERS = {"answer": "answer it before the thread is done; ask Zach only if it is his to choose",
+         "compare": "open the older one, compare it with this work, then settle or reject it with a line; do not put it to Zach unless it changes the work",
+         "context": "possible background: look when you design here; no reply needed, and never a question for Zach"}
+TIER_OF = {"question": "answer", "concern": "answer", "looks-like": "compare", "note": "context"}
 LINE = 30                                                     # words: a line that can be read out to Zach as it is
 OVER = {"settled", "rejected"}
 
@@ -46,7 +51,8 @@ def load() -> dict:
     out = {}
     for e in events():
         if e["do"] == "raise":
-            f = {k: e.get(k, "") for k in ("on", "kind", "line", "evidence", "about", "to", "group", "file", "source")}
+            f = {k: e.get(k, "") for k in ("on", "kind", "line", "evidence", "about", "to", "group", "file", "source", "tier")}
+            f["tier"] = f["tier"] or TIER_OF.get(f["kind"], "answer")
             out[e["flag"]] = {**f, "id": e["flag"], "at": e["at"], "by": e["by"], "state": "open", "why": "", "asked": "", "talk": [],
                               "owes": f["to"] or f"whoever is on {f['on']}", "events": 1}
             continue
@@ -100,6 +106,8 @@ def raise_flags(rows, source="") -> list:
             raise SystemExit(f"flag: a line is under {LINE} words, fit to be read out to Zach; the rest goes in --evidence or --file")
         if r.get("kind", "question") not in KINDS:
             raise SystemExit(f"flag: kind is one of {', '.join(KINDS)}")
+        if r.get("tier") and r["tier"] not in TIERS:
+            raise SystemExit(f"flag: tier is one of {', '.join(TIERS)}")
         old = raised(r["on"], r.get("about", ""), flags)
         if old:
             print(f"not raised: {r['on']} and {r['about']} are joined by {old['id']} ({old['state']}{': ' + old['why'] if old['why'] else ''})")
@@ -158,7 +166,7 @@ def news():
         seen = json.load(open(SEEN))
     except (OSError, ValueError):
         seen = {}
-    new = [f for f in mine if seen.get(f["id"], 0) < f["events"]]
+    new = [f for f in mine if f["tier"] != "context" and seen.get(f["id"], 0) < f["events"]]
     if new:
         on = sorted({f["on"] for f in new}, key=R.num)
         print(f"{len(new)} new flag{'s' if len(new) > 1 else ''} on {', '.join(on[:4])}{' and others' if len(on) > 4 else ''}: records flags", file=sys.stderr)
@@ -183,6 +191,8 @@ def one_line(f) -> str:
     frm = f"the {f['source']} check" if f["source"] else who(f["by"])
     talk = f", {len(f['talk'])} repl{'ies' if len(f['talk']) > 1 else 'y'}" if f["talk"] else ""
     st = f"next word: {who(f['owes'])}" if f["state"] == "open" else f["state"] + (f" ({f['asked']})" if f["asked"] else "") + (f": {f['why']}" if f["why"] else "")
+    if f["state"] == "open" and f["tier"] == "context" and not f["talk"]:
+        st = "no reply needed"
     return f"{f['kind']}: {f['line']} ({f['id']}, from {frm}{talk}; {st})"
 
 
@@ -203,13 +213,20 @@ def on_thread(t) -> list:
     items = R.load_items()
     fs = [f for f in load().values() if t in homes(f, items) and f["state"] not in OVER]
     shown(fs)
-    ls = pooled(fs)
-    return ([f"  FLAGS, {len(fs)} open:"] + ["  " + x for x in ls[:5]] + ([f"    ... and {len(ls) - 5} more: records flags {t}"] if len(ls) > 5 else [])) if fs else []
+    out = []
+    for tier, xs in tiered(fs):
+        ls = pooled(xs)
+        out += [f"  FLAGS {'for' if tier == 'context' else 'to'} {tier}, {len(xs)}: {TIERS[tier]}"] + ["  " + x for x in ls[:4]] + ([f"    ... and {len(ls) - 4} more: records flags {t}"] if len(ls) > 4 else [])
+    return out
+
+
+def tiered(fs) -> list:
+    return [(t, xs) for t in TIERS if (xs := [f for f in fs if f["tier"] == t])]
 
 
 def blocking(t) -> list:
-    """The open flags that stop a thread from being marked done: all but plain notes and those now with Zach."""
-    return [f["id"] for f in load().values() if f["on"] == t and f["state"] == "open" and f["kind"] != "note"]
+    """The open flags that stop a thread from being marked done: those to answer, not those to compare or for context, nor those now with Zach."""
+    return [f["id"] for f in load().values() if f["on"] == t and f["state"] == "open" and f["tier"] == "answer"]
 
 
 def cmd_flags(x="", everything=False, sources=False) -> int:
@@ -219,7 +236,7 @@ def cmd_flags(x="", everything=False, sources=False) -> int:
     if x in flags:
         f = flags[x]
         shown([f])
-        out = [one_line(f), f"  on {f['on']}: {T.cut(R.title_of(R.load_items().get(f['on'], {'title': 'an agent'})), 100)}"]
+        out = [one_line(f), f"  tier {f['tier']}: {TIERS[f['tier']]}", f"  on {f['on']}: {T.cut(R.title_of(R.load_items().get(f['on'], {'title': 'an agent'})), 100)}"]
         out += [f"  {k}: {f[k]}" for k in ("about", "evidence", "group", "file") if f[k]]
         out += [f"  {e['at'][5:16].replace('T', ' ')} {who(e['by'])}: {e['text']}" for e in f["talk"]]
         return T.cap(out, f"reply {x} \"...\" | settle {x} --why \"...\" | reject {x} --why \"...\"")
@@ -238,7 +255,7 @@ def cmd_flags(x="", everything=False, sources=False) -> int:
     live = [f for f in fs if f["state"] not in OVER]
     old = [f for f in fs if f["state"] in OVER]
     head = f"{len(live)} open flag{'' if len(live) == 1 else 's'} " + (f"on {x}" if x else "in all" if everything else "for you")
-    return T.cap([head] + pooled(live) + (["  settled or rejected:"] + ["  " + one_line(f) for f in old] if old else []),
+    return T.cap([head] + [x for t, xs in tiered(live) for x in [f"  {'for' if t == 'context' else 'to'} {t}: {TIERS[t]}"] + pooled(xs)] + (["  settled or rejected:"] + ["  " + one_line(f) for f in old] if old else []),
                  "One in full: flags F-n. Everyone's: --all. What each source raised, and what became of it: --sources")
 
 
@@ -265,7 +282,7 @@ def cmd_flag(a) -> int:
     if a.about and a.about not in items:
         raise SystemExit(f"flag: --about {a.about} is not an item")
     ids = raise_flags([{"on": a.on, "kind": a.kind, "line": a.line, "evidence": a.evidence, "about": a.about, "group": a.group, "file": a.file,
-                        "to": a.to or (a.on if a.on not in items else "")}], a.source)
+                        "tier": a.tier, "to": a.to or (a.on if a.on not in items else "")}], a.source)
     print("\n".join(ids))
     return 0 if ids else 1
 

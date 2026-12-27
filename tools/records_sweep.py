@@ -208,7 +208,7 @@ def finish(d) -> int:
         was = [allf[i] for i in before.get("flags", []) if i in allf]
         st = collections.Counter(f["state"] for f in was)
         out += [f"**The last sweep's {len(was)} flags:** " + (", ".join(f"{n} {x}" for x, n in st.items()) or "none") + ".", ""]
-    out += [f"## Old ideas that may be back ({len(flags)} flags)", ""] + (some([f"- {name(on, 60)}: " + "; ".join(f"\"{T.cut(R.title_of(items[allf[i]['about']]), 60)}\" ({allf[i]['about']}, {i})" for i in xs)
+    out += [f"## Old ideas that may be back ({len(flags)} flags)", ""] + (some([f"- {name(on, 60)}: " + "; ".join(f"\"{T.cut(R.title_of(items[allf[i]['about']]), 60)}\" ({allf[i]['about']}, {i}, {allf[i]['tier']})" for i in xs)
                                                                                for on, xs in on_work(flags, allf).items()], 7)
                                                                           or ["None."])
     if linked or again:

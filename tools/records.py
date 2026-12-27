@@ -1857,7 +1857,7 @@ def main(argv=None) -> int:
     s.add_argument("on")
     s.add_argument("--line", required=True)
     s.add_argument("--kind", default="question")
-    for f in ("evidence", "about", "to", "group", "file", "source"):
+    for f in ("evidence", "about", "to", "group", "file", "source", "tier"):
         s.add_argument("--" + f, default="")
     s = sub.add_parser("returns", help="new work against older notes: writes a model's task, then --take its answers as flags")
     s.add_argument("--since", default="")

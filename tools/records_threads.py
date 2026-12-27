@@ -44,7 +44,7 @@ create table links(src text, edge text, dst text);
 create table threads(id text primary key, title text, owner text, typed text, state text, why text, first text, last text,
                      entries int, next text);
 create table flags(id text primary key, on_id text, about text, kind text, line text, evidence text, source text, by text, recipient text,
-                   state text, why text, owes text, grp text, at text);
+                   state text, why text, owes text, grp text, at text, tier text);
 create virtual table search using fts5(id, kind, title, text);
 """
 FIELDS = """entries: one row per thing that happened. id is a commit's first 8 characters or an item's id; type is build, fix, check, design,
@@ -230,8 +230,8 @@ def build(c):
     c.executemany("insert into search values(?,?,?,?)", [(e[0], e[3], e[4], e[5]) for e in ents if e[6] != "item"]
                   + [(i, it.get("kind", ""), R.title_of(it), it.get("body", "") + " " + str(it.get("source", ""))) for i, it in items.items()])
     import records_flags
-    c.executemany("insert into flags values(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
-        tuple(f[k] for k in ("id", "on", "about", "kind", "line", "evidence", "source", "by", "to", "state", "why", "owes", "group", "at"))
+    c.executemany("insert into flags values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
+        tuple(f[k] for k in ("id", "on", "about", "kind", "line", "evidence", "source", "by", "to", "state", "why", "owes", "group", "at", "tier"))
         for f in records_flags.load().values()])
     c.executescript("create index a on entry_threads(thread); create index b on files(path); create index d on changes(item);"
                     "create index e on files(entry); create index f on entry_threads(entry);")

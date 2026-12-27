@@ -131,12 +131,19 @@ def read_answers(d, path, items) -> tuple:
     return good, bad
 
 
+def tier(m) -> str:
+    """How seriously to take a match: a clash is answered; the same idea, or a sure one, is compared; the rest is background."""
+    if m["relation"] == "clashes" and m["confidence"] != "low":
+        return "answer"
+    return "compare" if m["relation"] in ("same", "clashes") or m["confidence"] == "high" else "context"
+
+
 def to_flag(m, items) -> dict:
     d = dt.date.fromisoformat(day_of(items[m["old"]]))
     verb = {"clashes": "may clash with", "builds": "may build on"}.get(m["relation"], "may be")
     lead = f"This {verb} the idea noted on {d.day} {d:%b}: "
     room = F.LINE - len(lead.split())
-    return {"on": m["new"], "about": m["old"], "kind": "looks-like", "line": lead + " ".join(R.short_title(items[m["old"]]).split()[:room]),
+    return {"on": m["new"], "about": m["old"], "kind": "looks-like", "tier": tier(m), "line": lead + " ".join(R.short_title(items[m["old"]]).split()[:room]),
             "evidence": f"{m['why']} ({m['confidence']}). The note: \"{m['note_words']}\". This: \"{m['new_words']}\""
                         + (f". Forgotten? {m['forgotten']}" if m["forgotten"] else "")}
 

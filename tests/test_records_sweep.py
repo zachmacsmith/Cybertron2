@@ -51,7 +51,7 @@ def test_a_sweep_end_to_end_and_the_next_stops_at_once(one, tmp_path):
     assert "D2-1" in (tmp_path / "questions.txt").read_text()
     read(tmp_path, [RULED, {"q": "Q-2", "verdict": "zach", "part_of": "Q-1"}], match=True)
     out = rec(one, ME, "sweep", "--finish", "--dir", str(tmp_path))
-    assert "\"Light at night\" (L-1, FD-1)" in out and "Where does milk go (Q-1): w (D2-1)" in out and "One question with Where does milk go (Q-1): Q-2" in out
+    assert "\"Light at night\" (L-1, FD-1, compare)" in out and "Where does milk go (Q-1): w (D2-1)" in out and "One question with Where does milk go (Q-1): Q-2" in out
     assert len(out.split()) < 500
     assert not sh(one, "git", "status", "--porcelain", "docs/cybertron2/items")                     # nothing closed, nothing corrected
     rec(one, ME, "commit", "-m", "Sweep of the records, today", "--type", "record", "--thread", "W-1")
