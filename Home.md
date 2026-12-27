@@ -66,7 +66,7 @@
 - [[W-113 Consolidating 37.4's threads and the open asks|Consolidating 37.4's threads and the open asks (W-113)]]  
   next: Zach: the six grouped decisions
 - [[W4-4 The engine bug register|The engine bug register (W4-4)]]  
-  next: when the physics reader finishes: verify the likely findings, write the confirmed ones into bugs.md, and give…
+  next: Zach reads the register (entries 6 to 23) and the breakdown by cause; Q4-3 (which refusals wake a person)…
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  

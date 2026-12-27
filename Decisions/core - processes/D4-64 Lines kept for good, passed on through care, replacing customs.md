@@ -51,4 +51,5 @@ conversation ("I would adopt it where ... whoever gives care that day ... whoeve
 - [[38.53 The goal probe does a goal, and how it is worded, change what…|38.53: The goal probe: does a goal, and how it is worded, change what…]]
 - [[38.70b Twin Hollows run 1, what the agents said and did (qualitative)|38.70b: Twin Hollows run 1, what the agents said and did (qualitative)]]
 - [[E. The admission pipeline what exists, what is missing, the smallest…|E. The admission pipeline: what exists, what is missing, the smallest…]]
+- [[Sonnet-headed runs (11, 13) where belief, message and journal come…|Sonnet-headed runs (11, 13): where belief, message and journal come…]]
 - *and 4 index or audit notes*

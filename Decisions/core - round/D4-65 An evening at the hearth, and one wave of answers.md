@@ -30,4 +30,5 @@ conversation ("I do think having an evening at the building or camp where people
 - [[Prompts|Prompts]]
 - [[Speech at a node|Speech at a node]]
 - [[38.42 the paired Combe run, as now against the evening…|38.42: the paired Combe run, as now against the evening…]]
+- [[How the Haiku 5.5 players experience the interface|How the Haiku 5.5 players experience the interface]]
 - *and 2 index or audit notes*

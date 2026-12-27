@@ -97,10 +97,10 @@ started
 - [[W-103 Signs and what people can know of the state of things|Signs and what people can know of the state of things (W-103)]]
 - [[W-108 The waters calibrated across many generated environments|The waters calibrated across many generated environments (W-108)]]
 - [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]]
-- [[W4-4 The engine bug register|The engine bug register (W4-4)]]
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]]
-- … and 31 more
+- [[WA-5 Levels of abstraction|Levels of abstraction (WA-5)]]
+- … and 30 more
 - *and 2 index or audit notes*
