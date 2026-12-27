@@ -359,6 +359,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QE-2~~<!--r:f4f4f5--> | **(Closed 24 Dec: DE-2.)** **How runs are grouped into experiments: runs stay in one flat list, and a table in the repository (experiments: name, question, runs with their arm) is published beside the catalogue for the website to group by; or folders by experiment on the Hub** | | site |
 | ~~QE-3~~<!--r:a02df2--> | **(Closed 24 Dec: DE-3.)** **How runs are named: the engine makes the id from the start time (UTC), world and models, e.g. 20261224-1311_fallowmere_opus56, instead of whatever --out was called; the website shows a title built from the run's data; old runs keep their ids** | | site |
 | ~~QE-4~~<!--r:9aec8f--> | **(Closed 24 Dec: DE-4.)** **Whether model comparisons are built from three layers instead of listed runs: a world setup (world version, who the model plays, days) with the runs of each model in it; named sets of setups (Society Eval v0.1 = the Scattering, Wealdmarch heads, Fallowmere); and the models to show, chosen when viewing** | | site |
+| Q4-4<!--r:00029b--> | **Whether to adopt one structure for the engine's checks, their worlds, documents and results, starting with the world list and five or six rules read from run journals, then stopping to judge whether the rules find true faults before anything more is built (proposals/test_infrastructure.md)** | | 37.4 |
 
 ## Offers and promises
 
