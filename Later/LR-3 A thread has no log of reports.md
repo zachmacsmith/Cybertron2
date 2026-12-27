@@ -19,3 +19,8 @@ Zach, 9 Dec: 'Surely it should be like a chain / graph of reports as it goes? do
 - parent: [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]
 - bears on: [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]
 - bears on: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
+
+
+## Mentioned by
+- [[WR-3 Threads as running histories|Threads as running histories (WR-3)]]
+- [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]

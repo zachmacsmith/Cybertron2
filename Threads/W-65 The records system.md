@@ -59,4 +59,5 @@ built and on main 20 Nov (d2b130c to fdd1edb): tools/records.py and records_hook
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Records and workflow how the documents, the scripts and git carry…|Records and workflow: how the documents, the scripts and git carry…]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]
+- [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]
 - *and 2 index or audit notes*

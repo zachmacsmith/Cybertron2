@@ -67,4 +67,5 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - [[OE-4 Take to the overhaul's society part|Take to the overhaul's society part (OE-4)]]
 - [[OE-6 Build the model page in the mock with little shown at first|Build the model page in the mock with little shown at first (OE-6)]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]
+- [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]
 - *and 3 index or audit notes*
