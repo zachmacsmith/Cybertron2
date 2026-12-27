@@ -32,7 +32,7 @@
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 
-## Active threads (39)
+## Active threads (40)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -118,7 +118,9 @@
 - [[WR-3 Threads as running histories|Threads as running histories (WR-3)]]  
   next: See docs/review/43_threads/offered.md: items 2, 3, 5 and 7 are this thread's
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]  
-  next: One list of everything offered, in order: docs/review/43_threads/offered.md. First: the tidying (1 to 3)…
+  next: Pieces 4 to 9 are being built under WR-5; Zach goes through the 12 grouped questions and the closures with…
+- [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]  
+  next: Piece 4, agents registering themselves
 
 **site**
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  

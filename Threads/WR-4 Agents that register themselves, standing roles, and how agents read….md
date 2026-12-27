@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · critic · touched 27 Dec (today)*
 
-> **Next:** One list of everything offered, in order: docs/review/43_threads/offered.md. First: the tidying (1 to 3), then agents registering themselves (4)
+> **Next:** Pieces 4 to 9 are being built under [[WR-5 Building the records and agents tooling|WR-5]]; Zach goes through the 12 grouped questions and the closures with critic (docs/review/43_threads/triage_27dec.md)
 
 ## What it is
 Zach, 27 Dec, from a note to himself: an agent registers itself, ids sort themselves out, agents hold roles (reviewer, bug finder), subagents are logged under it; plus the main ways agents interact with threads, and the repository's main areas
@@ -32,9 +32,11 @@ started
 - under it: [[OR-6 Build flags on threads, with replies and channels|Build flags on threads, with replies and channels (OR-6)]] (open)
 - under it: [[OR-8 Build precedents|Build precedents (OR-8)]] (open)
 - under it: [[OR-9 Build the weekly sweep over old threads and runs|Build the weekly sweep over old threads and runs (OR-9)]] (open)
+- under it: [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]] (active)
 
 
 ## Mentioned by
+- [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
 - [[OR-1 Close the 24 dead questions and the 21 settled by past rulings|Close the 24 dead questions and the 21 settled by past rulings (OR-1)]]
 - [[OR-4 Build agents registering themselves, with every record and commit…|Build agents registering themselves, with every record and commit… (OR-4)]]
 - [[OR-6 Build flags on threads, with replies and channels|Build flags on threads, with replies and channels (OR-6)]]
