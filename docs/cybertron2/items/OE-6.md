@@ -3,7 +3,8 @@ id: OE-6
 kind: offer
 title: "Build the model page in the mock with little shown at first: one line (score and rank), one main chart (its result in each world against the other models in grey) and four questions to choose from (how well, how it lives, how it fails, beside other models); runs behind a link; cost left to the comparisons"
 owner: site
-state: open
+state: closed
+by: agent
 created: "2026-12-27"
 seq: 52
 parent: ["W-28"]
@@ -16,4 +17,4 @@ status: closed
 table: offers
 text: "Zach, 27 Dec: the table of every run stays at the end of the page, not pronounced, as the model's appendix, below the main charts. Being built in the mock."
 ---
-**Build the model page in the mock from its proposed contents: score and rank, results by world, how its societies live, how they fail, how it does as heads only and beside other models, cost, and its runs**
+**(Closed 27 Dec: built in the mock 27 Dec, after Zach's comments on the proposal: one line, one chart, four questions, the table of every run at the end as the appendix.)** **Build the model page in the mock from its proposed contents: score and rank, results by world, how its societies live, how they fail, how it does as heads only and beside other models, cost, and its runs**
