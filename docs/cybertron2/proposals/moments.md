@@ -46,6 +46,37 @@ give way, flee, call out).
 - **One runner for all of them,** as the review of 8 Dec asked (`within_day_wakes.md`, History): a fight, a hunt and a door are rows in it, not three systems.
 - **Risk:** two people choosing in turns costs two calls a step. Cap the steps; ask only where the choice could change the end.
 
+### 4. A moment is data that a feature brings
+
+Zach, 27 Dec: take "things like the single dice rolls of a fight" and let them "become data with potential sequences of steps that depend on other data"; a "feature could introduce types of events, with what triggers them" (spelling corrected).
+
+**Half of this exists.** A kind of night event is a data row (sense, chance of noticing, time to respond, choices) plus registered functions (`fuse.py`), and packages add kinds (roads adds meetings).
+Missing: the steps, odds that read other data, and use by day.
+
+| A kind of moment says | For a bull that turns on someone |
+|---|---|
+| **trigger** | an act on a herd with a bull, by someone it does not know; chance from its temper |
+| **who** | the person, the bull, anyone near who joins |
+| **noticed by** | those within sight or hearing |
+| **steps** | charge, then grapple, then down or clear |
+| **odds of each step** | from strength, handling skill, what is in the hand, wounds, helpers, the ground; each named, none written into the code |
+| **choices at a step** | stand, dodge, run, call out; each changes the odds or the next step |
+| **with no call** | run |
+| **ends** | unhurt, wounded, killed, bull driven off: each an ordinary change to the world |
+| **leaves** | signs, wear on the tool, practice in the skill |
+
+- **A feature brings its own rows** in its folder, as it brings acts and signs. Herding brings the bull; building, the forced door.
+- **Other features add to the odds** without being named: a helmet adds to "being struck" wherever it is asked.
+- **The engine has one runner,** which knows nothing of bulls.
+
+**Where to stop.** Steps that can hold any rule become a programming language written in tables, harder to read than code. So: a few kinds of step only (a chance, a contest, a choice, a wait), and a row that
+needs more calls a named function, as rows do now.
+
+**The test before building it:** write three things the engine already does as rows: the fight (`duel`), a dangerous beast (D2-193) and the raid on a house (D4-101). If all three fit, it is general enough; run with one step each they should give the same
+odds as today. If one does not fit, the form is wrong.
+
+**The name.** "Event" already means something noticed or journaled in the engine (`w.event`), so these are called moments here. Zach may prefer another word.
+
 ## Open questions
 
 1. Which refusals wake a person, and how often (Q4-3)?
@@ -62,6 +93,7 @@ give way, flee, call out).
 - **27 Dec 2026:** written from Zach's answers on the questions being closed: "something that I think we should build out more generally for the future is a sort of event system, for things where people
   are making decisions within sub-hour timeframes", where "there is some sort of sequence of probabilities that might relate to their tools or skills or the environment, if they are fighting a bull or
   each other", "and maybe they get some options within this"; "something to consider and flesh out potentially more later in the future" (spelling corrected).
+- **27 Dec 2026, later:** a moment as data that features bring, after Zach put it so.
 
 ## Sources
 
