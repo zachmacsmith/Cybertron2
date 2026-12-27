@@ -1,6 +1,6 @@
 # The bug register as entries
 
-**Status:** partly accepted: DR-3 (entries, not one file); the form below is a proposal, nothing built
+**Status:** partly accepted: DR-3 (entries, not one file); the form below is a proposal; building it put off by Zach, 27 Dec
 **Owner:** 37.4 (the register, W4-4); written by critic · **Thread:** W4-4
 **Builds on:** the register as it is (`docs/cybertron2/bugs.md`, D4-125), regular sweeps (`regular_sweeps.md`), LR-10
 
