@@ -49,8 +49,9 @@ For each open question, in this order:
 
 1. **Is it dead?** Answered elsewhere, or overtaken. Suggest closing it, with the evidence.
 2. **Does a rule or ruling settle it?** Suggest the default, with the precedent.
-3. **Which others is it really part of?** Pool them into one question.
-4. **What is stuck on it?** Order by that; a question on a quiet thread waits with it.
+3. **Do past rulings clash on it?** Show both, quoted: a clash often marks something worth discussing.
+4. **Which others is it really part of?** Pool them into one question.
+5. **What is stuck on it?** Order by that; a question on a quiet thread waits with it.
 
 What is left is a short list. The 172 open now are the first trial, and Zach's answers to them the first new precedents.
 
@@ -71,6 +72,7 @@ The decision and ask items in `tools/records.py`; `spec/process/how_we_work.md`;
 ## History
 
 - **27 Dec 2026:** written from Zach's idea of "a record of how I ruled on past questions", with "the specific outcome and quoting my reasoning".
+- **27 Dec 2026:** "do past rulings clash?" added by Zach; the triage approved for the open questions.
 
 ## Sources
 
