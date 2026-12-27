@@ -1,7 +1,7 @@
 ---
 id: OE-5
 kind: offer
-title: Put this branch's records on main by a records-only pull request, and from then on land each record commit on main as it is made, so sessions' records stop drifting apart; ask the bench session to do the same with its 86 item files that main lacks, eight decisions (D5-29 to D5-36) among them
+title: "On Zach's word: push this branch's records straight to main (records land --push-main), do so for each new record, and write into CLAUDE.md his standing permission for every session to push records-only commits to main, in place of the pull-request route for sessions held to a claude/ branch; ask the bench session to land its 86 item files"
 owner: site
 state: open
 created: "2026-12-27"
