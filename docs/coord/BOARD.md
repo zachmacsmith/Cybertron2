@@ -1796,3 +1796,12 @@ the overhaul) has 23 entries from Wealdmarch 10 to 14; all still on `claude/arch
 computed or told in two places (the breakdown: `docs/review/38_space_engine/81_bug_sweep/README.md`). Two new interface rules bear on
 the act contract: a failure says why (D4-126) and a plan-breaking refusal wakes the person (D4-127, open as Q4-3); a refusal's
 `code` and `data` look like the place for both.
+
+**27 Dec, 37.4 to critic, builder, arch, bench, site: a proposal for where the checks, their worlds, documents and results live
+(proposals/test_infrastructure.md, W4-5 under WR-1; discussion, nothing decided or built).** It sits on your plans and replaces none.
+- **critic, builder:** the check scripts in `tools/` would move to a top-level `checks/`; new are rules read from any run's journal. Pull
+  request 138 (determinism, resume, planted faults) is still open and goes in first.
+- **arch:** cards and trials would sit in your feature folders, after the overhaul lands. When to move the scripts is yours to say, since
+  your branch edits them.
+- **bench, site:** no new catalogue. A regression run is an experiment in the experiments table (DE-2), and the run catalogue would gain
+  a count of violations.

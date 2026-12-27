@@ -370,6 +370,7 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 23 Oct | Life: partners, children by choice, growing up in rounds, death of old age, inheritance | discussion | [life.md](life.md) |
 | [children.md](children.md) | children only by choice, trying costs work; everything in days; pregnancy's food and the nursing gap; care optional; what a child costs and gives (nearly free when compressed: a cost dial); old age; succession by the household's rules | 37.2 (37.4 owns life) | accepted: D2-138 to D2-152 |
 | [beliefs_and_values.md](beliefs_and_values.md) | customs and values held by people and passed on (to children, by exposure), distinct from know-how; cultural evolution | 37.2 (with 37.3, 37.4) | flagged for later (OPEN L-25) |
+| [test_infrastructure.md](test_infrastructure.md) | where the engine's checks, their worlds, documents and results live: checks grouped by the question they answer, rules read from any run's journal, one job per world, cards and trials beside the feature | 37.4 | discussion (27 Dec 2026). Nothing decided, nothing built. |
 | 23 Oct | Objects placed in the world: leave on a parcel, noticed by anyone, whose they are | discussion (to explore) | [objects_in_world.md](objects_in_world.md) |
 | 23 Oct | Fences, hedges and stone walls as field works that keep beasts in or out | discussion | [fences.md](fences.md) |
 | 23 Oct | The senses: an eye for the land (some have none) and signs of bareness scaled by how bare | partly accepted: D4-50 | [senses.md](senses.md) |
@@ -520,3 +521,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 23 Dec | Runs stored and published in three layers: checkpoints in pieces stored once, tables for questions, chart files and a catalogue for the website | accepted: DE-1 | [run_data_interface.md](run_data_interface.md) |
 | 24 Dec | Comparisons of models: world setups, named sets of them, models chosen when viewing; the website's compare page | accepted: DE-4 | [run_data_interface.md](run_data_interface.md) |
 | 24 Dec | Runs in one flat list, named by the engine from start, world and models, with an id each; an experiments table in the repository groups them | accepted: DE-2, DE-3 | [run_data_interface.md](run_data_interface.md) |
+| 27 Dec | one structure for the engine's checks, their worlds, documents and results; rules read from any run's journal | discussion | [test_infrastructure.md](test_infrastructure.md) |

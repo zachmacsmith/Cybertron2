@@ -103,6 +103,8 @@ next step (W-76, W-88 to W-95 wait for cards).
 ## History
 
 - 21 Dec 2026: drafted by 37.4 after the capability audit (38.80), from Zach's statement of the approach that day.
+- 27 Dec 2026: where the parts live is now proposed in [test_infrastructure.md](test_infrastructure.md) (W4-5). It would change item 2: a
+  card is a file beside the mechanic's code, not a record kind, so CI can read it. Open with that proposal (Q4-4).
 
 ## Sources
 
