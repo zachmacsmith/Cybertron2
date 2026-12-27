@@ -6,7 +6,7 @@ owner: site
 state: active
 created: "2026-12-27"
 seq: 184
-next: Merge the tool change's pull request; land this branch's backlog; message the bench session to take it and land its own
+next: The bench session lands its 86 items (messaged 27 Dec); the nightly check stays red until it and 37.4's two craft-lines branches (craftlines-haiku-w4-3, w0-engine-craftlines-port) are settled
 notes: started
 started: 27 Dec
 table: in_progress
