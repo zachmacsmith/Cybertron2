@@ -7,8 +7,8 @@ state: active
 created: "2026-12-27"
 seq: 188
 parent: ["WR-4"]
-next: Piece 4, agents registering themselves
-notes: started
+next: Piece 5, threads as histories
+notes: "27 Dec: piece 4 built on claude/records-build, not merged. A session's first record gives it a code by a one-file push to main; two racing sessions got two; commits carry Agent and Agent-Code, typed by hand too; subagents logged. Left out: roles as files, stopping an agent, a pull-request check on commits. Models are given by size, not name"
 started: 27 Dec
 table: in_progress
 touched: 27 Dec
