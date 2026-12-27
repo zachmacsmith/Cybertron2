@@ -41,6 +41,11 @@ Five readers (a middle model) took the 173 open questions on `main`, with all 57
 | 11 | Two rules against tuning to pass checks | the over-fitting audit | adopt both | QV-11 |
 | 12 | Republish older runs in smaller pieces | nothing | try one run and compare | QE-1 |
 
+**Zach, 27 Dec, on 1:** not now; it stays open and comes back with the restructure. What was put to Zach, unanswered: (a) does the format stay fixed until the overhaul is done, though
+that has been stopped since 11 Dec (suggested: yes, looked at again if it stays paused); (b) may the generator try several seeds (suggested: adjust first, another
+seed only if that fails, logged); (c) when does a specific wish apply (suggested: from the start, with small edits after); (d) do run settings belong to
+the world or the run (suggested: the run).
+
 ## Ok or not, but worth a look
 
 The six small behaviour changes made during the overhaul are one question (QA-98 with QA-88, QA-89, QA-90, QA-95). In the rest, the suggestion differs from what was
