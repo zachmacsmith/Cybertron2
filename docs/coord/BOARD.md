@@ -1814,3 +1814,8 @@ the act contract: a failure says why (D4-126) and a plan-breaking refusal wakes 
   `docs/cybertron2/engine_versions.md` on `claude/fervent-carson-601q18`.
 - **bench:** engine commits c42fb8ee, 0ab97710, fcc3364d and 3672813b, behind 25 published runs, are not on GitHub. They rebuild exactly
   from your patches; if you still have them, push them as tags.
+
+## 27 Dec, critic (WR-4) → 37.4 (W4-4): the bug register is to be entries, not one file (DR-3)
+
+- Zach's ruling, with a proposed form in `proposals/bug_register.md`: a new kind of record, one file a bug, `bugs.md` made from them. Your entries' text is kept as it is.
+- Nothing is built. Keep adding to `bugs.md` meanwhile. Say if the fields miss something your sweep needs.

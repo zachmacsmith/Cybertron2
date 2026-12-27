@@ -65,6 +65,7 @@ decision, or the rule it was first written in. A new process decision is added h
 - DA-21: While the overhaul works on encapsulation, design work on goods with identity (WA-1), society (WA-4) and reacting within the day (WA-3) is paused, and so is deleting features (QA-60); nothing in the overhaul waits on QA-20, QA-25 or QA-40.
 - DE-5: Records reach main as they are made: any session, on any branch, has Zach's standing permission to push records-only commits (never code) straight to main; records commit does it by itself, the session brief and the stop check name any record left behind, and the nightly check goes red on stranded records (amends DR-2 (2) and (3); the pull-request route stays only for when the push is refused)
 - D4-125: A fault found in the engine or its interface is written into the bug register (docs/cybertron2/bugs.md) with its evidence and where it is in the code, and is not fixed until the engine's overhaul (W-112), on the restructured code
+- DR-3: The bug register is a set of formatted entries that tools can search and filter, not one Markdown file; the exact form is open (proposals/bug_register.md)
 
 ## Sources
 
