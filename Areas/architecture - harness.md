@@ -11,7 +11,6 @@
 ## Open here
 - [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]] (open)
 - [[QA-8 Whether the players and readers keep two contracts|Whether the players and readers keep two contracts (QA-8)]] (open)
-- [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]] (open)
 - [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]] (open)
 - [[QA-37 Whether the engine gets one diagnostics stream|Whether the engine gets one diagnostics stream (QA-37)]] (open)
 - [[QA-39 Whether the experiment becomes its own layer|Whether the experiment becomes its own layer (QA-39)]] (open)

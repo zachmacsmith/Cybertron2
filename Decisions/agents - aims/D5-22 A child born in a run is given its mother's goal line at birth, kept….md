@@ -22,6 +22,7 @@ conversation (29 Nov: "Fix both engine gaps. The only uncertainty I have: should
 
 
 ## Mentioned by
+- [[Q-205 Whether people born in a monoculture run are given the graded goal…|Whether people born in a monoculture run are given the graded goal… (Q-205)]]
 - [[Q-236 Whether a child born in a run is given its mother's goal line at birth|Whether a child born in a run is given its mother's goal line at birth (Q-236)]]
 - [[The second bicultural world Narrowdale|The second bicultural world: Narrowdale]]
 - [[Aims|Aims]]

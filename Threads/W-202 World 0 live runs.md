@@ -31,13 +31,13 @@ stopped by Zach 24 Nov; all five published as they stood: Haiku 5.5 day 23 (10 a
 - under it: [[O-202 Build the farmer, herder and miller seeded lines|Build the farmer, herder and miller seeded lines (O-202)]] (closed)
 - under it: [[O-204 Read World 0b's agents' own reasoning on days they could have tried…|Read World 0b's agents' own reasoning on days they could have tried… (O-204)]] (closed)
 - under it: [[O-205 A salience test of the fixed prompt|A salience test of the fixed prompt (O-205)]] (open)
-- under it: [[Q-210 Whether to keep World 0's Haiku 4.5 arm running|Whether to keep World 0's Haiku 4.5 arm running (Q-210)]] (open)
-- under it: [[Q-211 World 0 is hard|World 0 is hard (Q-211)]] (open)
+- under it: [[Q-210 Whether to keep World 0's Haiku 4.5 arm running|Whether to keep World 0's Haiku 4.5 arm running (Q-210)]] (closed)
+- under it: [[Q-211 World 0 is hard|World 0 is hard (Q-211)]] (closed)
 - under it: [[Q-215 The usage budget fits two of World 0b's five arms to 200 days this…|The usage budget fits two of World 0b's five arms to 200 days this… (Q-215)]] (closed)
 - under it: [[Q-216 The rebuilt prompt hides acts and options|The rebuilt prompt hides acts and options (Q-216)]] (closed)
-- under it: [[Q-217 World 0's trade between the villages never happened|World 0's trade between the villages never happened (Q-217)]] (open)
+- under it: [[Q-217 World 0's trade between the villages never happened|World 0's trade between the villages never happened (Q-217)]] (closed)
 - under it: [[Q-218 Ploughing works anyone's oxen when one has none here|Ploughing works anyone's oxen when one has none here (Q-218)]] (open)
-- under it: [[Q-222 Whether World 0b's Highpool is made able to live through its winter…|Whether World 0b's Highpool is made able to live through its winter… (Q-222)]] (open)
+- under it: [[Q-222 Whether World 0b's Highpool is made able to live through its winter…|Whether World 0b's Highpool is made able to live through its winter… (Q-222)]] (closed)
 
 
 ## Mentioned by

@@ -25,7 +25,7 @@ scope (20 Nov): the verb list ([[Q-27 Keep the 38 built verbs, or fold them back
 - under it: [[D2-268 The founders' starting knowledge|The founders' starting knowledge (D2-268)]] (live)
 - under it: [[D2-270 Household skills|Household skills (D2-270)]] (live)
 - under it: [[L-141 How much seeded memory each livelihood starts with|How much seeded memory each livelihood starts with (L-141)]] (open)
-- under it: [[Q-81 Knowledge in their own words|Knowledge in their own words (Q-81)]] (open)
+- under it: [[Q-81 Knowledge in their own words|Knowledge in their own words (Q-81)]] (closed)
 - under it: [[Q-82 Trying and learning|Trying and learning (Q-82)]] (open)
 
 

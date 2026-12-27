@@ -34,6 +34,7 @@ pull request 2 merged 8 Dec with a merge commit (3e5a9173) at Zach's word; CI on
 
 
 ## Mentioned by
+- [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]]
 - [[WB-3 records land|records land (WB-3)]]
 - [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|Rewinding or forking a run with an evening or a night's urgent call… (LA-3)]]
 - [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]]

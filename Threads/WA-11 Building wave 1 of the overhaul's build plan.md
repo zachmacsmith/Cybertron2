@@ -34,7 +34,7 @@ started
 - under it: [[QR-5 Whether commits on the overhaul branch that claim only to move code…|Whether commits on the overhaul branch that claim only to move code… (QR-5)]] (closed)
 - under it: [[QR-6 Whether the overhaul builds record ownership|Whether the overhaul builds record ownership (QR-6)]] (closed)
 - under it: [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]] (closed)
-- under it: [[QR-8 Whether moving features into packages first|Whether moving features into packages first (QR-8)]] (open)
+- under it: [[QR-8 Whether moving features into packages first|Whether moving features into packages first (QR-8)]] (closed)
 - under it: [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]] (done)
 - under it: [[WA-21 The locality queue|The locality queue (WA-21)]] (paused)
 

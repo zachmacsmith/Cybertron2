@@ -8,5 +8,4 @@
 - [[DA-3 The architecture's checks|The architecture's checks (DA-3)]]
 
 ## Open here
-- [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]] (open)
 - [[QA-13 Which dev tools to adopt, run in CI|Which dev tools to adopt, run in CI (QA-13)]] (open)

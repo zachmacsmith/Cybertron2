@@ -4,11 +4,10 @@
 
 [The desk](https://claude.ai/artifact/MAn9WhTy6gGjpjcL3duoVm): the same, as a page, refreshed weekly.
 
-## Waiting on you (13)
+## Waiting on you (12)
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]]
 - [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]]
 - [[Q-82 Trying and learning|Trying and learning (Q-82)]]
-- [[Q-81 Knowledge in their own words|Knowledge in their own words (Q-81)]]
 - [[Q-78 Whether to build the fishing legibility fixes|Whether to build the fishing legibility fixes (Q-78)]]
 - [[Q-77 Whether to tune how often the river reads spate or flood now|Whether to tune how often the river reads spate or flood now (Q-77)]]
 - [[Q-75 Whether D2-210's yearly upkeep band wins over the river proposal's…|Whether D2-210's yearly upkeep band wins over the river proposal's… (Q-75)]]
@@ -17,7 +16,7 @@
 - [[Q-56 How the weather should follow each place's climate from the generated…|How the weather should follow each place's climate from the generated… (Q-56)]]
 - [[Q-47 Where the economy stops for now|Where the economy stops for now (Q-47)]]
 - [[Q-45 The generation redesign|The generation redesign (Q-45)]]
-- … all of them: [[All asks]]
+- [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]]
 
 ## To confirm or revisit
 - [[C-2 (Closed 2 Nov|(Closed 2 Nov (C-2)]]: closed by agent

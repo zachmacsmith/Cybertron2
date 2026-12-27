@@ -27,6 +27,9 @@ conversation (10 Dec: "Redirect for the restructure ([[WA-21 The locality queue|
 
 
 ## Mentioned by
+- [[QA-76 How a feature answers the rest of the engine|How a feature answers the rest of the engine (QA-76)]]
+- [[QA-81 Herding's tests stay in tests while its code is carved into its…|Herding's tests stay in tests/ while its code is carved into its… (QA-81)]]
+- [[QA-93 Tests that use a feature's underscore names|Tests that use a feature's underscore names (QA-93)]]
 - [[QA-97 The interfaces phase|The interfaces phase (QA-97)]]
 - [[QA-98 The six demonstration behaviour changes|The six demonstration behaviour changes (QA-98)]]
 - [[QA-99 Gear's carve the defaults the lane took|Gear's carve: the defaults the lane took (QA-99)]]

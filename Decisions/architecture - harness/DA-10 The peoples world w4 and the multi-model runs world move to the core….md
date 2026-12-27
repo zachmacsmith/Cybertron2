@@ -22,6 +22,7 @@ conversation (8 Dec: "Go ahead with everything (8 Dec, answering [[QA-31 The old
 
 
 ## Mentioned by
+- [[Q-81 Knowledge in their own words|Knowledge in their own words (Q-81)]]
 - [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]]
 - [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|Whether to rebuild the people of the peoples world w4 and the… (QA-32)]]
 - [[QA-33 Whether simple crafts should start lower now every world learns by…|Whether simple crafts should start lower now every world learns by… (QA-33)]]

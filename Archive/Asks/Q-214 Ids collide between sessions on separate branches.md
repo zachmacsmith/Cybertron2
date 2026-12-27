@@ -1,13 +1,13 @@
 ---
 id: Q-214
 kind: ask
-state: open
-updated: "2026-12-08"
+state: closed
+updated: "2026-12-27"
 ---
 
 # Ids collide between sessions on separate branches (Q-214)
 
-*open · bench*
+*closed, by zach · bench*
 
 ## The question
 **Ids collide between sessions on separate branches (main has reused [[W-202 World 0 live runs|W-202]], [[W-203 Build Fallowmere|W-203]], [[W-108 The waters calibrated across many generated environments|W-108]], [[O-201 Build World 0's maker|O-201]] since my last merge): give session bench its own range (W-500 up, and the same for Q, L, O), or renumber at each merge**
@@ -17,6 +17,8 @@ updated: "2026-12-08"
 **Default:** renumber at each merge
 
 **Default applies on:** 2026-11-24
+
+**Zach's answer:** the rest look fine too. (27 Dec, on the list of questions to close; spelling corrected)
 
 
 ## Linked

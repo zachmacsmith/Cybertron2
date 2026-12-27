@@ -1,13 +1,13 @@
 ---
 id: Q-210
 kind: ask
-state: open
-updated: "2026-12-08"
+state: closed
+updated: "2026-12-27"
 ---
 
 # Whether to keep World 0's Haiku 4.5 arm running (Q-210)
 
-*open · bench*
+*closed, by zach · bench*
 
 ## The question
 
@@ -17,6 +17,8 @@ updated: "2026-12-08"
 **Default:** keep it running under the 90% weekly stop
 
 **Default applies on:** 2026-11-24
+
+**Zach's answer:** leaving behind world 0. (27 Dec, on the list of questions to close; spelling corrected)
 
 
 ## Linked

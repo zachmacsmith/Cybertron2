@@ -1,13 +1,13 @@
 ---
 id: Q-101
 kind: ask
-state: open
-updated: "2026-11-24"
+state: closed
+updated: "2026-12-27"
 ---
 
 # The two priority threads' scope (Q-101)
 
-*open · 37.2*
+*closed, by zach · 37.2*
 
 ## The question
 

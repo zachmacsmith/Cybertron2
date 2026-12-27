@@ -21,6 +21,7 @@ conversation (22 Nov: "conversation (22 Nov, answers to the open questions)")
 
 
 ## Mentioned by
+- [[Q-81 Knowledge in their own words|Knowledge in their own words (Q-81)]]
 - [[Knowledge in their own words a purposeful core, knowledge that…|Knowledge in their own words: a purposeful core, knowledge that…]]
 - [[A grammar of acting a few universal verbs, the thing as the target…|A grammar of acting: a few universal verbs, the thing as the target…]]
 - [[The build plan|The build plan]]

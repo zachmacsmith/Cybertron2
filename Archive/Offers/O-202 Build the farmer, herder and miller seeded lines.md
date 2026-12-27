@@ -21,3 +21,7 @@ updated: "2026-12-08"
 
 ## Linked
 - parent: [[W-202 World 0 live runs|World 0 live runs (W-202)]]
+
+
+## Mentioned by
+- [[Q-211 World 0 is hard|World 0 is hard (Q-211)]]

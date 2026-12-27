@@ -28,7 +28,7 @@ proposal written; land prototype full sweep (267 of 270 met; today's pins 72); s
 - under it: [[OV-6 Seed each water body's resident fish at a world's making in the wild…|Seed each water body's resident fish at a world's making in the wild… (OV-6)]] (open)
 - under it: [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|Whether the generator may shape the land, near where it is wanted, to… (QV-7)]] (open)
 - under it: [[QV-8 Whether a place is stated by its livelihoods|Whether a place is stated by its livelihoods (QV-8)]] (open)
-- under it: [[QV-9 The build order of the fill-and-repair generator|The build order of the fill-and-repair generator (QV-9)]] (open)
+- under it: [[QV-9 The build order of the fill-and-repair generator|The build order of the fill-and-repair generator (QV-9)]] (closed)
 - under it: [[QV-10 Whether every person is meant to set wicker traps at known once a…|Whether every person is meant to set wicker traps at known once a… (QV-10)]] (open)
 - under it: [[WV-5 An audit for over-fitting|An audit for over-fitting (WV-5)]] (paused)
 

@@ -20,5 +20,6 @@ R3's bare page, where the whole reply was typed as JSON
 
 
 ## Mentioned by
+- [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]]
 - [[A page for playing an agent|A page for playing an agent]]
 - [[Proposal the verbs, and what each agent is shown|Proposal: the verbs, and what each agent is shown]]

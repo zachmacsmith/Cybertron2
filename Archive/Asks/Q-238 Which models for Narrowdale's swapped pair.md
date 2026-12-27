@@ -1,16 +1,18 @@
 ---
 id: Q-238
 kind: ask
-state: open
-updated: "2026-12-08"
+state: closed
+updated: "2026-12-27"
 ---
 
 # Which models for Narrowdale's swapped pair (Q-238)
 
-*open · bench*
+*closed, by zach · bench*
 
 ## The question
 
+
+**Zach's answer:** I agree with your ruling for the next 5. (27 Dec, on the list of questions to close; spelling corrected)
 
 
 ## Linked

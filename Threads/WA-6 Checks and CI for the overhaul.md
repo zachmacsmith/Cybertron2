@@ -23,7 +23,7 @@ started. 8 Dec: CI, the counters and the dev tools are the critic session's ([[W
 - relates: [[DA-3 The architecture's checks|The architecture's checks (DA-3)]]
 - under it: [[OA-1 Build the migration's safety net now, as test code only|Build the migration's safety net now, as test code only (OA-1)]] (closed)
 - under it: [[OA-3 Make DA-4 enforceable|Make DA-4 enforceable (OA-3)]] (closed)
-- under it: [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]] (open)
+- under it: [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]] (closed)
 - under it: [[QA-13 Which dev tools to adopt, run in CI|Which dev tools to adopt, run in CI (QA-13)]] (open)
 
 

@@ -1,13 +1,13 @@
 ---
 id: QA-9
 kind: ask
-state: open
-updated: "2026-12-08"
+state: closed
+updated: "2026-12-27"
 ---
 
 # Whether a CI job on every push runs a small set of stored bot-played… (QA-9)
 
-*open · arch*
+*closed, by zach · arch*
 
 ## The question
 
@@ -17,6 +17,8 @@ updated: "2026-12-08"
 **Default:** propose it in [[OA-1 Build the migration's safety net now, as test code only|OA-1]]'s build
 
 **Default applies on:** 2026-12-10
+
+**Zach's answer:** the rest look fine too. (27 Dec, on the list of questions to close; spelling corrected)
 
 
 ## Linked

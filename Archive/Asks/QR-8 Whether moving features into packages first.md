@@ -1,13 +1,13 @@
 ---
 id: QR-8
 kind: ask
-state: open
-updated: "2026-12-09"
+state: closed
+updated: "2026-12-27"
 ---
 
 # Whether moving features into packages first (QR-8)
 
-*open · arch*
+*closed, by zach · arch*
 
 ## The question
 Review note §1, §4.7. Conflicts with the plan's wave 8.3 (see the conflict under [[WR-2 A review of the engine's overhaul against its design and build plan|WR-2]]).
@@ -17,6 +17,8 @@ Review note §1, §4.7. Conflicts with the plan's wave 8.3 (see the conflict und
 **Default:** no decision recorded; the plan stays as written on 8 Dec
 
 **Default applies on:** 2026-12-12
+
+**Zach's answer:** the rest look fine too. (27 Dec, on the list of questions to close; spelling corrected)
 
 
 ## Linked

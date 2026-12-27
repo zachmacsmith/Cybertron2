@@ -30,7 +30,7 @@ started
 - under it: [[O-219 Delete the two bot runs published by mistake after Zach said bot runs…|Delete the two bot runs published by mistake after Zach said bot runs… (O-219)]] (open)
 - under it: [[Q-236 Whether a child born in a run is given its mother's goal line at birth|Whether a child born in a run is given its mother's goal line at birth (Q-236)]] (closed)
 - under it: [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]] (closed)
-- under it: [[Q-238 Which models for Narrowdale's swapped pair|Which models for Narrowdale's swapped pair (Q-238)]] (open)
+- under it: [[Q-238 Which models for Narrowdale's swapped pair|Which models for Narrowdale's swapped pair (Q-238)]] (closed)
 - under it: [[Q-239 Whether a child of parents of two peoples is always of its mother's…|Whether a child of parents of two peoples is always of its mother's… (Q-239)]] (open)
 - under it: [[Q-241 Bone is given by nothing in the engine, so a bone hook cannot be made|Bone is given by nothing in the engine, so a bone hook cannot be made (Q-241)]] (open)
 - under it: [[Q-243 Whether a summer sowing should give a real second grain crop, and…|Whether a summer sowing should give a real second grain crop, and… (Q-243)]] (open)

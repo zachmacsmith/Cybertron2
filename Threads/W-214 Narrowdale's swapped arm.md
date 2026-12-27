@@ -20,10 +20,11 @@ started
 
 ## Linked
 - parent: [[W-212 Narrowdale, the second bicultural world|Narrowdale, the second bicultural world (W-212)]]
-- under it: [[Q-242 Whether a keep rule on 'grain' should hold back beans too|Whether a keep rule on 'grain' should hold back beans too (Q-242)]] (open)
+- under it: [[Q-242 Whether a keep rule on 'grain' should hold back beans too|Whether a keep rule on 'grain' should hold back beans too (Q-242)]] (closed)
 - under it: [[Q-244 A death line reads 'Elias, a infant, died in the night'|A death line reads 'Elias, a infant, died in the night' (Q-244)]] (open)
 
 
 ## Mentioned by
+- [[Q-238 Which models for Narrowdale's swapped pair|Which models for Narrowdale's swapped pair (Q-238)]]
 - [[Q-242 Whether a keep rule on 'grain' should hold back beans too|Whether a keep rule on 'grain' should hold back beans too (Q-242)]]
 - [[Q-244 A death line reads 'Elias, a infant, died in the night'|A death line reads 'Elias, a infant, died in the night' (Q-244)]]

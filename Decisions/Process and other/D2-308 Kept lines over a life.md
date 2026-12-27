@@ -22,6 +22,7 @@ conversation (23 Nov: "8. That's fair. Let's just go for now but we can flag tha
 
 ## Mentioned by
 - [[D5-19 Seeded lines are never trimmed silently|Seeded lines are never trimmed silently (D5-19)]]
+- [[Q-81 Knowledge in their own words|Knowledge in their own words (Q-81)]]
 - [[L-160 Kept lines over a life|Kept lines over a life (L-160)]]
 - [[Knowledge in their own words a purposeful core, knowledge that…|Knowledge in their own words: a purposeful core, knowledge that…]]
 - [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]

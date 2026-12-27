@@ -6,11 +6,9 @@
 - [[Q-246 Whether a slaughter should let one name which beast|Whether a slaughter should let one name which beast (Q-246)]] (open)
 - [[Q-244 A death line reads 'Elias, a infant, died in the night'|A death line reads 'Elias, a infant, died in the night' (Q-244)]] (open)
 - [[Q-243 Whether a summer sowing should give a real second grain crop, and…|Whether a summer sowing should give a real second grain crop, and… (Q-243)]] (open)
-- [[Q-242 Whether a keep rule on 'grain' should hold back beans too|Whether a keep rule on 'grain' should hold back beans too (Q-242)]] (open)
 - [[Q-241 Bone is given by nothing in the engine, so a bone hook cannot be made|Bone is given by nothing in the engine, so a bone hook cannot be made (Q-241)]] (open)
 - [[Q-240 Whether to lay the cart track on Marchwater's river road|Whether to lay the cart track on Marchwater's river road (Q-240)]] (open)
 - [[Q-239 Whether a child of parents of two peoples is always of its mother's…|Whether a child of parents of two peoples is always of its mother's… (Q-239)]] (open)
-- [[Q-238 Which models for Narrowdale's swapped pair|Which models for Narrowdale's swapped pair (Q-238)]] (open)
 - [[Q-234 Where milk lands|Where milk lands (Q-234)]] (open)
 - [[Q-233 Marchwater's starting food|Marchwater's starting food (Q-233)]] (open)
 - [[Q-231 Whether crafts are known in clusters, not one by one|Whether crafts are known in clusters, not one by one (Q-231)]] (open)
@@ -19,36 +17,27 @@
 - [[Q-228 Whether the craft lines|Whether the craft lines (Q-228)]] (open)
 - [[Q-227 Whether the 10 kg on-foot limit should rise now that bulk goods weigh…|Whether the 10 kg on-foot limit should rise now that bulk goods weigh… (Q-227)]] (open)
 - [[Q-225 Whether the Scattering is redesigned so its households can keep…|Whether the Scattering is redesigned so its households can keep… (Q-225)]] (open)
-- [[Q-222 Whether World 0b's Highpool is made able to live through its winter…|Whether World 0b's Highpool is made able to live through its winter… (Q-222)]] (open)
 - [[Q-221 Whether a household short of food with no share rule in its book…|Whether a household short of food with no share rule in its book… (Q-221)]] (open)
 - [[Q-220 Whether Fallowmere and the Scattering start with a standing barley…|Whether Fallowmere and the Scattering start with a standing barley… (Q-220)]] (open)
 - [[Q-219 The next monoculture round as a validation of the benchmark|The next monoculture round as a validation of the benchmark (Q-219)]] (open)
 - [[Q-218 Ploughing works anyone's oxen when one has none here|Ploughing works anyone's oxen when one has none here (Q-218)]] (open)
-- [[Q-217 World 0's trade between the villages never happened|World 0's trade between the villages never happened (Q-217)]] (open)
-- [[Q-214 Ids collide between sessions on separate branches|Ids collide between sessions on separate branches (Q-214)]] (open)
 - [[Q-213 How a monoculture run is scored|How a monoculture run is scored (Q-213)]] (open)
-- [[Q-211 World 0 is hard|World 0 is hard (Q-211)]] (open)
-- [[Q-210 Whether to keep World 0's Haiku 4.5 arm running|Whether to keep World 0's Haiku 4.5 arm running (Q-210)]] (open)
 - [[Q-209 How many people one place may hold|How many people one place may hold (Q-209)]] (open)
 - [[Q-208 Whether 'road networks are meshes by default, a tree or dead end only…|Whether 'road networks are meshes by default, a tree or dead end only… (Q-208)]] (open)
 - [[Q-206 A kin rule no partnering or trying for children between parent and…|A kin rule: no partnering or trying for children between parent and… (Q-206)]] (open)
-- [[Q-205 Whether people born in a monoculture run are given the graded goal…|Whether people born in a monoculture run are given the graded goal… (Q-205)]] (open)
 - [[Q-203 How separated groups can learn of each other|How separated groups can learn of each other (Q-203)]] (open)
-- [[Q-202 The monoculture worlds' clock|The monoculture worlds' clock (Q-202)]] (open)
 - [[Q-201 The monoculture suite's shape|The monoculture suite's shape (Q-201)]] (open)
 - [[Q-113 Yesterday's refusals do not reach the next morning's plan|Yesterday's refusals do not reach the next morning's plan (Q-113)]] (open)
 - [[Q-112 D5-2 only partly met|D5-2 only partly met (Q-112)]] (open)
 - [[Q-110 The engine-runs-1 tag could not be pushed|The engine-runs-1 tag could not be pushed (Q-110)]] (open)
 - [[Q-109 The hunting method 'drive'|The hunting method 'drive' (Q-109)]] (open)
 - [[Q-106 The lamprey's second fault|The lamprey's second fault (Q-106)]] (open)
-- [[Q-105 Whether World 0b is reworked before it is the benchmark world|Whether World 0b is reworked before it is the benchmark world (Q-105)]] (open)
 - [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|Tests behind the interfaces and each feature's ceilings in its folder (QA-105)]] (open)
 - [[QA-104 The wide interfaces narrowed and the tools' projection entries|The wide interfaces narrowed and the tools' projection entries (QA-104)]] (open)
 - [[Q-103 The interface rebuild's defaults|The interface rebuild's defaults (Q-103)]] (open)
 - [[QA-103 Building's record private|Building's record private (QA-103)]] (open)
 - [[Q-102 The interface's size|The interface's size (Q-102)]] (open)
 - [[QA-102 The two-way core files|The two-way core files (QA-102)]] (open)
-- [[Q-101 The two priority threads' scope|The two priority threads' scope (Q-101)]] (open)
 - [[QA-101 The place view's queries moved into each feature's place.py|The place view's queries moved into each feature's place.py (QA-101)]] (open)
 - [[Q-100 Old water worlds|Old water worlds (Q-100)]] (open)
 - [[QA-100 Processing's carve the defaults the lane took|Processing's carve: the defaults the lane took (QA-100)]] (open)
@@ -58,8 +47,6 @@
 - [[QA-96 Roads' carve the defaults the lane took|Roads' carve: the defaults the lane took (QA-96)]] (open)
 - [[QA-95 A water body's fish grow at its parcels' rates weighted by their size|A water body's fish grow at its parcels' rates weighted by their size (QA-95)]] (open)
 - [[QA-94 Which engine modules are the remaining physical features, and their…|Which engine modules are the remaining physical features, and their… (QA-94)]] (open)
-- [[QA-93 Tests that use a feature's underscore names|Tests that use a feature's underscore names (QA-93)]] (open)
-- [[QA-92 The hourly scheduled task still wakes this session with the old WA-11…|The hourly scheduled task still wakes this session with the old WA-11… (QA-92)]] (open)
 - [[QA-91 Building's carve|Building's carve (QA-91)]] (open)
 - [[Q-90 The signs design's eight choices|The signs design's eight choices (Q-90)]] (open)
 - [[QA-90 A painted line on wattle fades when the building loses a level|A painted line on wattle fades when the building loses a level (QA-90)]] (open)
@@ -72,14 +59,11 @@
 - [[QA-83 The woods ask herding which parcels are grazed|The woods ask herding which parcels are grazed (QA-83)]] (open)
 - [[Q-82 Trying and learning|Trying and learning (Q-82)]] (open)
 - [[QA-82 A party seen far off shows a pack ox only while the ox lives|A party seen far off shows a pack ox only while the ox lives (QA-82)]] (open)
-- [[Q-81 Knowledge in their own words|Knowledge in their own words (Q-81)]] (open)
-- [[QA-81 Herding's tests stay in tests while its code is carved into its…|Herding's tests stay in tests/ while its code is carved into its… (QA-81)]] (open)
 - [[QA-79 Grazed stubble once a night per field, not once per herd|Grazed stubble once a night per field, not once per herd (QA-79)]] (open)
 - [[Q-78 Whether to build the fishing legibility fixes|Whether to build the fishing legibility fixes (Q-78)]] (open)
 - [[QA-78 Where the generator's society builder and the land format live after…|Where the generator's society builder and the land format live after… (QA-78)]] (open)
 - [[Q-77 Whether to tune how often the river reads spate or flood now|Whether to tune how often the river reads spate or flood now (Q-77)]] (open)
 - [[QA-77 Where the engine's start checks come from|Where the engine's start checks come from (QA-77)]] (open)
-- [[QA-76 How a feature answers the rest of the engine|How a feature answers the rest of the engine (QA-76)]] (open)
 - [[Q-75 Whether D2-210's yearly upkeep band wins over the river proposal's…|Whether D2-210's yearly upkeep band wins over the river proposal's… (Q-75)]] (open)
 - [[QA-70 Where the dead's owner goes|Where the dead's owner goes (QA-70)]] (open)
 - [[Q-68 How high the surplus can go in the medieval worlds, against the…|How high the surplus can go in the medieval worlds, against the… (Q-68)]] (open)
@@ -118,11 +102,9 @@
 - [[Q-28 The economy check counts crops that winter will clear|The economy check counts crops that winter will clear (Q-28)]] (open)
 - [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]] (open)
 - [[QV-28 The 53 world files under cybertron2specs|The 53 world files under cybertron2/specs/ (QV-28)]] (open)
-- [[QA-27 Landing the overhaul's work|Landing the overhaul's work (QA-27)]] (open)
 - [[QV-27 Whether the world format groups each person|Whether the world format groups each person (QV-27)]] (open)
 - [[QA-25 Whether the timeline is always on in one engine|Whether the timeline is always on in one engine (QA-25)]] (open)
 - [[QV-25 The world format|The world format (QV-25)]] (open)
-- [[Q-24a Q-24 settled in part by Zach|Q-24 settled in part by Zach (Q-24a)]] (open)
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]] (open)
 - [[QV-24 The world format schema, revised after review|The world format schema, revised after review (QV-24)]] (open)
 - [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]] (open)
@@ -144,17 +126,13 @@
 - [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
 - [[QA-13 Which dev tools to adopt, run in CI|Which dev tools to adopt, run in CI (QA-13)]] (open)
 - [[QV-13 The design package's five decisions beyond QV-12|The design package's five decisions beyond QV-12 (QV-13)]] (open)
-- [[QA-12 Whether to record as a rule|Whether to record as a rule (QA-12)]] (open)
 - [[QV-12 The generator redesign's ten decisions|The generator redesign's ten decisions (QV-12)]] (open)
 - [[QA-11 Whether the programme's contracts are expressed as row schemas…|Whether the programme's contracts are expressed as row schemas… (QA-11)]] (open)
 - [[QV-11 After the over-fitting audit|After the over-fitting audit (QV-11)]] (open)
 - [[QA-10 Whether society is its own thin part between the world rules and the…|Whether society is its own thin part between the world rules and the… (QA-10)]] (open)
 - [[QV-10 Whether every person is meant to set wicker traps at known once a…|Whether every person is meant to set wicker traps at known once a… (QV-10)]] (open)
 - [[Q-9 37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k|37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k (Q-9)]] (open)
-- [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]] (open)
-- [[QV-9 The build order of the fill-and-repair generator|The build order of the fill-and-repair generator (QV-9)]] (open)
 - [[QA-8 Whether the players and readers keep two contracts|Whether the players and readers keep two contracts (QA-8)]] (open)
-- [[QR-8 Whether moving features into packages first|Whether moving features into packages first (QR-8)]] (open)
 - [[QV-8 Whether a place is stated by its livelihoods|Whether a place is stated by its livelihoods (QV-8)]] (open)
 - [[QA-7 Whether each feature declares the state keys it writes and reads…|Whether each feature declares the state keys it writes and reads… (QA-7)]] (open)
 - [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|Whether the generator may shape the land, near where it is wanted, to… (QV-7)]] (open)
@@ -172,12 +150,13 @@
 - [[QE-1 Whether to republish the older runs' checkpoints in pieces|Whether to republish the older runs' checkpoints in pieces (QE-1)]] (open)
 - [[Q-RR1 Checkpoint at every step, or every day plus the step's changes|Checkpoint at every step, or every day plus the step's changes (Q-RR1)]] (open)
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
-- [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (151)
+## Closed (174)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
+- [[Q-242 Whether a keep rule on 'grain' should hold back beans too|Whether a keep rule on 'grain' should hold back beans too (Q-242)]]
+- [[Q-238 Which models for Narrowdale's swapped pair|Which models for Narrowdale's swapped pair (Q-238)]]
 - [[Q-237 Whether a child raised in the other people's household is played by…|Whether a child raised in the other people's household is played by… (Q-237)]]
 - [[Q-236 Whether a child born in a run is given its mother's goal line at birth|Whether a child born in a run is given its mother's goal line at birth (Q-236)]]
 - [[Q-235 Whether ploughing or hoeing a field that is partly sown should break…|Whether ploughing or hoeing a field that is partly sown should break… (Q-235)]]
@@ -185,15 +164,24 @@
 - [[Q-226 Whether a household's 'keep at least' floor yields when its people…|Whether a household's 'keep at least' floor yields when its people… (Q-226)]]
 - [[Q-224 The arrival view counts the viewer|The arrival view counts the viewer (Q-224)]]
 - [[Q-223 How to spend the rest of the week on the 200-day arms|How to spend the rest of the week on the 200-day arms (Q-223)]]
+- [[Q-222 Whether World 0b's Highpool is made able to live through its winter…|Whether World 0b's Highpool is made able to live through its winter… (Q-222)]]
+- [[Q-217 World 0's trade between the villages never happened|World 0's trade between the villages never happened (Q-217)]]
 - [[Q-216 The rebuilt prompt hides acts and options|The rebuilt prompt hides acts and options (Q-216)]]
 - [[Q-215 The usage budget fits two of World 0b's five arms to 200 days this…|The usage budget fits two of World 0b's five arms to 200 days this… (Q-215)]]
+- [[Q-214 Ids collide between sessions on separate branches|Ids collide between sessions on separate branches (Q-214)]]
 - [[Q-212 The monoculture worlds' aim|The monoculture worlds' aim (Q-212)]]
+- [[Q-211 World 0 is hard|World 0 is hard (Q-211)]]
+- [[Q-210 Whether to keep World 0's Haiku 4.5 arm running|Whether to keep World 0's Haiku 4.5 arm running (Q-210)]]
 - [[Q-207 Which of the five monoculture worlds to build first|Which of the five monoculture worlds to build first (Q-207)]]
+- [[Q-205 Whether people born in a monoculture run are given the graded goal…|Whether people born in a monoculture run are given the graded goal… (Q-205)]]
 - [[Q-204 Whether the 'never an all-Haiku society' rule is noted as not…|Whether the 'never an all-Haiku society' rule is noted as not… (Q-204)]]
+- [[Q-202 The monoculture worlds' clock|The monoculture worlds' clock (Q-202)]]
 - [[Q-111 Whether a household's keep floor yields when its people are starving|Whether a household's keep floor yields when its people are starving (Q-111)]]
 - [[Q-108 Vermin's sudden illness saturates in every world|Vermin's sudden illness saturates in every world (Q-108)]]
 - [[Q-107 Which worlds the stable engine's acceptance and the comparative runs…|Which worlds the stable engine's acceptance and the comparative runs… (Q-107)]]
+- [[Q-105 Whether World 0b is reworked before it is the benchmark world|Whether World 0b is reworked before it is the benchmark world (Q-105)]]
 - [[Q-104 Merging this thread's fixes to main|Merging this thread's fixes to main (Q-104)]]
+- [[Q-101 The two priority threads' scope|The two priority threads' scope (Q-101)]]
 - [[Q-98 One clock for the water's food before anything is sized|One clock for the water's food before anything is sized (Q-98)]]
 - [[Q-97 Hollinford without leather|Hollinford without leather (Q-97)]]
 - [[QA-97 The interfaces phase|The interfaces phase (QA-97)]]
@@ -201,7 +189,9 @@
 - [[Q-95 Whether a capable second-living trader gets the capable trader lines|Whether a capable second-living trader gets the capable trader lines (Q-95)]]
 - [[Q-94 Whether a head at the 20-line cap lets a base line go before the gate…|Whether a head at the 20-line cap lets a base line go before the gate… (Q-94)]]
 - [[Q-93 The livelihood lines' defaults taken|The livelihood lines' defaults taken (Q-93)]]
+- [[QA-93 Tests that use a feature's underscore names|Tests that use a feature's underscore names (QA-93)]]
 - [[Q-92 W-102's four defaults taken while fixing the prompt's shapes, never…|W-102's four defaults taken while fixing the prompt's shapes, never… (Q-92)]]
+- [[QA-92 The hourly scheduled task still wakes this session with the old WA-11…|The hourly scheduled task still wakes this session with the old WA-11… (QA-92)]]
 - [[Q-91 How a water-only village is made able to last the year|How a water-only village is made able to last the year (Q-91)]]
 - [[Q-89 Whether a water-only village should last the year, or the spring gap…|Whether a water-only village should last the year, or the spring gap… (Q-89)]]
 - [[Q-88 Whether a chore that yields a trivial amount|Whether a chore that yields a trivial amount (Q-88)]]
@@ -210,10 +200,13 @@
 - [[Q-85 One book of standing rules per household and person for eating and…|One book of standing rules per household and person for eating and… (Q-85)]]
 - [[Q-84 The building scale|The building scale (Q-84)]]
 - [[Q-83 Whether the smoke racks hold a real hut's load|Whether the smoke racks hold a real hut's load (Q-83)]]
+- [[Q-81 Knowledge in their own words|Knowledge in their own words (Q-81)]]
+- [[QA-81 Herding's tests stay in tests while its code is carved into its…|Herding's tests stay in tests/ while its code is carved into its… (QA-81)]]
 - [[Q-80 Whether acts on owned things default to one's own|Whether acts on owned things default to one's own (Q-80)]]
 - [[QA-80 The wild's willow never sees grazing|The wild's willow never sees grazing (QA-80)]]
 - [[Q-79 Whether to fix the fishing bugs the live runs exposed|Whether to fix the fishing bugs the live runs exposed (Q-79)]]
 - [[Q-76 Whether the runs world's medium arm needs more keeping capital|Whether the runs world's medium arm needs more keeping capital (Q-76)]]
+- [[QA-76 How a feature answers the rest of the engine|How a feature answers the rest of the engine (QA-76)]]
 - [[QA-75 Whether the hook points built today for life and farming|Whether the hook points built today for life and farming (QA-75)]]
 - [[Q-74 Whether a weir's first section costs a base of 6 timber and 8 units…|Whether a weir's first section costs a base of 6 timber and 8 units… (Q-74)]]
 - [[QA-74 Whether farming is an installed package with a manifest marked…|Whether farming is an installed package with a manifest marked… (QA-74)]]
@@ -276,11 +269,13 @@
 - [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]]
 - [[QA-29 Whether the process splits Zach's decisions from engineering that…|Whether the process splits Zach's decisions from engineering that… (QA-29)]]
 - [[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Keep the 38 built verbs, or fold them back to about 22 to 24 (Q-27)]]
+- [[QA-27 Landing the overhaul's work|Landing the overhaul's work (QA-27)]]
 - [[Q-26 Built without decisions, found by the 5 Nov sweep of 37.4's proposals|Built without decisions, found by the 5 Nov sweep of 37.4's proposals (Q-26)]]
 - [[QA-26 Whether acts are planned as an order with optional anchors|Whether acts are planned as an order with optional anchors (QA-26)]]
 - [[QV-26 Whether three versions are a standing rule, each recorded with every…|Whether three versions are a standing rule, each recorded with every… (QV-26)]]
 - [[Q-25 Zach's decisions now open, in one list|Zach's decisions now open, in one list (Q-25)]]
 - [[Q-24 Built for the building package|Built for the building package (Q-24)]]
+- [[Q-24a Q-24 settled in part by Zach|Q-24 settled in part by Zach (Q-24a)]]
 - [[Q-23 Built for Package F|Built for Package F (Q-23)]]
 - [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]]
 - [[Q-22 Built for Package D|Built for Package D (Q-22)]]
@@ -295,9 +290,13 @@
 - [[QA-14 Whether code|Whether code (QA-14)]]
 - [[Q-13 D4-37 (whoever is owed may release a debt|D4-37 (whoever is owed may release a debt (Q-13)]]
 - [[Q-12 Decisions made with 37.2 that belong in 37.4's spec areas and are not…|Decisions made with 37.2 that belong in 37.4's spec areas and are not… (Q-12)]]
+- [[QA-12 Whether to record as a rule|Whether to record as a rule (QA-12)]]
 - [[Q-11 Who holds a plot|Who holds a plot (Q-11)]]
 - [[Q-10 (Closed 2 Nov|(Closed 2 Nov (Q-10)]]
+- [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]]
+- [[QV-9 The build order of the fill-and-repair generator|The build order of the fill-and-repair generator (QV-9)]]
 - [[Q-8 (Closed 2 Nov|(Closed 2 Nov (Q-8)]]
+- [[QR-8 Whether moving features into packages first|Whether moving features into packages first (QR-8)]]
 - [[Q-7 (Closed 2 Nov|(Closed 2 Nov (Q-7)]]
 - [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[Q-6 (Closed 2 Nov|(Closed 2 Nov (Q-6)]]
@@ -325,5 +324,6 @@
 - [[Q-K1 Kept for good|Kept for good (Q-K1)]]
 - [[Q-K2 Kept for good for weak models on D4-28's queue (Haiku)|Kept for good for weak models on D4-28's queue (Haiku) (Q-K2)]]
 - [[Q-K3 Whether the memory request asks outright when a place opens|Whether the memory request asks outright when a place opens (Q-K3)]]
+- [[Q-RR3 The human player's first interface|The human player's first interface (Q-RR3)]]
 - [[Q-RR4 The physical writes outside World.apply|The physical writes outside `World.apply` (Q-RR4)]]
 - [[Q-RR6 Who builds R1|Who builds R1 (Q-RR6)]]

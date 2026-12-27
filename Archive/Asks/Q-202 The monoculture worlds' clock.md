@@ -1,13 +1,13 @@
 ---
 id: Q-202
 kind: ask
-state: open
-updated: "2026-12-08"
+state: closed
+updated: "2026-12-27"
 ---
 
 # The monoculture worlds' clock (Q-202)
 
-*open · bench*
+*closed, by zach · bench*
 
 ## The question
 
@@ -17,6 +17,8 @@ updated: "2026-12-08"
 **Default:** lifespan 64, 200 days
 
 **Default applies on:** 2026-11-30
+
+**Zach's answer:** I agree with your ruling for the next 5. (27 Dec, on the list of questions to close; spelling corrected)
 
 
 ## Linked

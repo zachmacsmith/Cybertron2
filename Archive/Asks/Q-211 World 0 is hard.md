@@ -1,13 +1,13 @@
 ---
 id: Q-211
 kind: ask
-state: open
-updated: "2026-12-08"
+state: closed
+updated: "2026-12-27"
 ---
 
 # World 0 is hard (Q-211)
 
-*open · bench*
+*closed, by zach · bench*
 
 ## The question
 
@@ -17,6 +17,8 @@ updated: "2026-12-08"
 **Default:** keep World 0 as it is for every arm
 
 **Default applies on:** 2026-11-24
+
+**Zach's answer:** leaving behind world 0. (27 Dec, on the list of questions to close; spelling corrected)
 
 
 ## Linked

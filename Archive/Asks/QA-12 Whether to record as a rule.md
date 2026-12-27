@@ -1,13 +1,13 @@
 ---
 id: QA-12
 kind: ask
-state: open
-updated: "2026-12-07"
+state: closed
+updated: "2026-12-27"
 ---
 
 # Whether to record as a rule (QA-12)
 
-*open · arch*
+*closed, by zach · arch*
 
 ## The question
 
@@ -17,6 +17,8 @@ updated: "2026-12-07"
 **Default:** kept as the target's proposal, not a decision
 
 **Default applies on:** 2026-12-10
+
+**Zach's answer:** the rest look fine too. (27 Dec, on the list of questions to close; spelling corrected)
 
 
 ## Linked

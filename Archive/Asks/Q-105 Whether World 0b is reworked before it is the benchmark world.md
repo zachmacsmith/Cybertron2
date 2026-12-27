@@ -1,13 +1,13 @@
 ---
 id: Q-105
 kind: ask
-state: open
-updated: "2026-11-24"
+state: closed
+updated: "2026-12-27"
 ---
 
 # Whether World 0b is reworked before it is the benchmark world (Q-105)
 
-*open · stable*
+*closed, by zach · stable*
 
 ## The question
 
@@ -17,6 +17,8 @@ updated: "2026-11-24"
 **Default:** acceptance checked on World 0b as it is, from bench's branch
 
 **Default applies on:** 2026-11-27
+
+**Zach's answer:** leaving behind world 0. (27 Dec, on the list of questions to close; spelling corrected)
 
 
 ## Linked

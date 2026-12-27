@@ -1,13 +1,13 @@
 ---
 id: QA-27
 kind: ask
-state: open
-updated: "2026-12-08"
+state: closed
+updated: "2026-12-27"
 ---
 
 # Landing the overhaul's work (QA-27)
 
-*open · arch*
+*closed, by zach · arch*
 
 ## The question
 
@@ -15,6 +15,8 @@ updated: "2026-12-08"
 **Recommended:** yes to all
 
 **Default:** none: open for Zach
+
+**Zach's answer:** the rest look fine too. (27 Dec, on the list of questions to close; spelling corrected)
 
 
 ## Linked
