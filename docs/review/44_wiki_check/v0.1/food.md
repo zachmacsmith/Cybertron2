@@ -25,8 +25,8 @@ Food that needs cooking requires a lit fire where the person sleeps. Raw grain g
 
 ## Where food comes from
 
-- **Gathering:** greens, roots, berries, mushrooms and nuts, each in season. Mushrooms can poison an unpractised gatherer. In World 2 gathering brings in half as much again for the same work.
-- **Fishing:** by hand in the shallows, or with lines, nets, traps and weirs. A first weir takes up to 30% of the fish in its stretch, or 20% in World 2.
+- **Gathering:** greens, roots, berries, mushrooms and nuts, each in season. Mushrooms can poison an unpractised gatherer.
+- **Fishing:** by hand in the shallows, or with lines, nets, traps and weirs. A first weir takes up to 30% of the fish in its stretch.
 - **Hunting:** deer, boar, hares and birds, stalked, driven, snared or netted.
 - **Farming:** grain, rye and beans.
 - **Animals:** milk, eggs and slaughter. A slaughtered cow gives 150 kg of meat, worth 90 units of food. Each home starts with six hens.
@@ -35,7 +35,7 @@ Food that needs cooking requires a lit fire where the person sleeps. Raw grain g
 
 Dry in bins, whole grain loses about 0.13% a night, and twice that loose on a ground floor. Bread loses about a quarter a night even when kept dry. Fresh meat indoors loses about 28% a night, more in summer and far less in winter. Milk lasts only the day.
 
-Meat and fish can be dried by a fire, smoked or salted. Dried meat kept in bins loses under 1% a night. Milk can become cheese. Lightly smoked fish and meat keep about a third longer in World 2. Rats and mice eat from stores; chests, bins and sacks reduce what they reach.
+Meat and fish can be dried by a fire, smoked or salted. Dried meat kept in bins loses under 1% a night. Milk can become cheese. Rats and mice eat from stores; chests, bins and sacks reduce what they reach.
 
 ## Going hungry
 
@@ -50,5 +50,3 @@ A night without a full ration, including the extra for work, is a missed meal.
 One full meal resets the count towards death. Strength returns one step for each night of eating enough.
 
 A person can go hungry beside a full store if a household rule keeps that food back. The message then says only that there was nothing more to eat.
-
-> The message names the rule that kept the food back.
