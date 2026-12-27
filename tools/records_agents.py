@@ -221,7 +221,7 @@ def subagent_log(code) -> str:
 
 def read_subagents(code) -> list:
     try:
-        return [json.loads(x) for x in open(subagent_log(code), encoding="utf-8") if x.strip()]
+        return [json.loads(x) for x in dict.fromkeys(open(subagent_log(code), encoding="utf-8")) if x.strip()]
     except OSError:
         return []
 

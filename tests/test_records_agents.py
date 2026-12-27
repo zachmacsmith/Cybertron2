@@ -36,7 +36,7 @@ def clones(tmp_path):
     for d in ("docs/cybertron2/items/_views", "docs/cybertron2/agents", "docs/cybertron2/proposals", "tools", "cybertron2/infra"):
         os.makedirs(one / d)
     keep = ["docs/cybertron2/items/WR-5.md", "docs/cybertron2/items/D2-280.md", "docs/cybertron2/agents/R.md",
-            "docs/cybertron2/agents/A.md", "cybertron2/__init__.py", "cybertron2/infra/__init__.py", "cybertron2/infra/privacy.py"]
+            "docs/cybertron2/agents/A.md", "cybertron2/__init__.py", "cybertron2/infra/__init__.py", "cybertron2/infra/privacy.py", ".gitattributes"]
     keep += [f"docs/cybertron2/items/_views/{n}.md" for n in ("OPEN", "WORK", "DECISIONS")] + TOOLS
     for f in keep:
         text = open(os.path.join(ROOT, f)).read()
