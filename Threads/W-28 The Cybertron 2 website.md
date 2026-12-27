@@ -7,7 +7,7 @@ updated: "2026-12-22"
 
 # The Cybertron 2 website (W-28)
 
-*waiting · site (c2viz, session "Cybertron website") · touched 22 Dec (today)*
+*waiting · site (c2viz, session "Cybertron website") · touched 22 Dec (5 days ago)*
 
 > **Next:** viewer files for the older runs published since 11 Dec
 

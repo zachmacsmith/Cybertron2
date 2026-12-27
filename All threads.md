@@ -72,6 +72,7 @@
 - [[WV-6 The generator redesign|The generator redesign (WV-6)]] (active)
 - [[WA-5 Levels of abstraction|Levels of abstraction (WA-5)]] (queued)
 - [[WV-5 An audit for over-fitting|An audit for over-fitting (WV-5)]] (paused)
+- [[W4-4 The engine bug register|The engine bug register (W4-4)]] (active)
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]] (queued)
 - [[WB-4 Direct-proof checks from neon's invariant proposal|Direct-proof checks from neon's invariant proposal (WB-4)]] (queued)
 - [[WV-4 The land generator redesigned, scoped|The land generator redesigned, scoped (WV-4)]] (paused)
