@@ -187,3 +187,25 @@ def test_a_clash_is_said_and_the_commit_stands(repo):
     assert sh(work, "git", "show", "origin/main:docs/review/zz_land/n.md") == "theirs\nmine\n"
     assert "Thread: WB-3" in sh(work, "git", "log", "-1", "--format=%B", "origin/main")
     assert "nothing to land" in land(work).stdout
+
+
+def test_a_record_moved_to_a_path_that_is_no_record_is_not_deleted_from_main(repo):
+    """Only the deletion landed, and 22 pages went from main (27 Dec)."""
+    work = repo
+    page = "".join(f"line {k} of a page\n" for k in range(30))
+    commit(work, "record WB-3: a page\n\nAgent: builder\nThread: WB-3", **{
+        "docs__review__zz_land__page.md": page, "docs__review__zz_land__again.md": "short\n", "docs__review__zz_land__old.md": "old\n"})
+    assert land(work).returncode == 0
+    os.makedirs(os.path.join(work, "docs/cybertron2/zz_wiki"))
+    sh(work, "git", "mv", "docs/review/zz_land/page.md", "docs/cybertron2/zz_wiki/page.md")
+    sh(work, "git", "rm", "-q", "docs/review/zz_land/again.md", "docs/review/zz_land/old.md")
+    commit(work, "record WB-3: moved\n\nAgent: builder\nThread: WB-3", **{
+        "docs__review__zz_land__note.md": "moved\n", "docs__cybertron2__zz_wiki__again.md": "written afresh, and at length\n"})
+    r = land(work)
+    assert r.returncode == 0 and "2 file(s) stay on main" in r.stdout and "page.md" in r.stdout, r.stdout + r.stderr
+    sh(work, "git", "fetch", "-q", "origin", "main")
+    files = sh(work, "git", "ls-tree", "-r", "--name-only", "origin/main").split("\n")
+    assert {"docs/review/zz_land/page.md", "docs/review/zz_land/again.md", "docs/review/zz_land/note.md"} <= set(files)
+    assert "docs/review/zz_land/old.md" not in files                                         # a plain deletion still lands
+    assert "docs/cybertron2/zz_wiki/page.md" not in files
+    assert "nothing to land" in land(work).stdout
