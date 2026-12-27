@@ -24,8 +24,8 @@ from `records status`; commits from `records commit` (typed subjects and trailer
 
 **Ids carry their session** (DV-1, Zach 6 Dec: "Make that a rule that everyone knows"): every new record id is its kind letter,
 the code of the session that made it, and a number: `W2-4` (37.2), `Q4-12` (37.4), `OV-1` (c2viz), `D2-n` as decisions always
-were. Codes: 37.1 `1`, 37.2 `2`, 37.4 `4`, c2viz `V`, site `E`, stable `S`, lead `Z`, arch `A` (the engine's architecture overhaul, W-112), critic `R` (designer and critic for Claude designs and builds), builder `B` (builds WR-1); a new session gets one in `tools/records.py`
-(`SESSIONS`) before it records anything. Each session numbers only its own series, so ids never clash, whatever branch each is on.
+were. A session gets its code by itself with its first record, and `records agents` lists every agent (WR-5); say who you are
+first if you hold a role: `records whoami critic`. Each agent numbers only its own series, so ids never clash, whatever branch each is on.
 Ids made before 6 Dec keep their bare form (`W-107`). `records new` and `records decide` do this; never write an id by hand.
 
 **How Zach is told about things** (D2-254): always name a question, proposal, thread or decision by a short plain description
