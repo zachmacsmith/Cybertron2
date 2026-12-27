@@ -80,7 +80,12 @@ On each new thread, ask, deferral, offer or remark of Zach's:
 **First test, step 1 only (27 Dec):** ten known returns, matched by shared words with all ids removed, against 114 to 204 older items.
 The right one was in the first four for 4, in the first ten for 8. The two missed (the society layer, the engine overhaul) had
 changed vocabulary altogether; matching by meaning, or against each idea's whole history, is the next thing to try. Whether the model's
-step rejects the other nine well is not tested, and matters more: false links would make the web useless.
+step rejects the other nine well was tested next.
+
+**Second test, the model's step (27 Dec; docs/review/43_threads/model_tests/):** given all 74 older notes at once and no shortlist, a cheap
+model gave 39 matches for 125 newer items: 32 right, 3 partly, 4 wrong, and none wrong at high confidence. With a middle model beside
+it, all eight known returns were found and 22 right links had no direct record. So step 1 is dropped while the list is short; a middle
+model checks the unsure ones. The outline test favours the middle model: the cheap one gets the order right but misses causes.
 
 ### Experiments, gaps and reasons (Zach, 27 Dec)
 
@@ -157,6 +162,7 @@ spec/process/how_we_work.md; tools/records.py (`pack`, `log`, `show`); the recor
 - **27 Dec 2026:** three messier threads rebuilt at Zach's ask; "Where threads touch" added from what they showed.
 - **27 Dec 2026:** Zach confirmed the trigger guessed for the overhaul and gave the reasons for its pause, the fishing thread's and the
   benchmark branch's growth. Added: experiments, gaps, looking-back notes, marking ideas.
+- **27 Dec 2026:** both model tests run; the shortlist by words dropped, and who writes what settled as a recommendation.
 
 ## Sources
 
