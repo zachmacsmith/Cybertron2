@@ -168,6 +168,7 @@
 - [[QA-2 Whether conditions that another system reads|Whether conditions that another system reads (QA-2)]] (open)
 - [[Q4-1 Whether to adopt capability-driven development as the standing process|Whether to adopt capability-driven development as the standing process (Q4-1)]] (open)
 - [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]] (open)
+- [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]] (open)
 - [[QE-1 Whether to republish the older runs' checkpoints in pieces|Whether to republish the older runs' checkpoints in pieces (QE-1)]] (open)
 - [[Q-RR1 Checkpoint at every step, or every day plus the step's changes|Checkpoint at every step, or every day plus the step's changes (Q-RR1)]] (open)
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)

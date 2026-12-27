@@ -4,8 +4,9 @@
 
 [The desk](https://claude.ai/artifact/MAn9WhTy6gGjpjcL3duoVm): the same, as a page, refreshed weekly.
 
-## Waiting on you (12)
+## Waiting on you (13)
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]]
+- [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]]
 - [[Q-82 Trying and learning|Trying and learning (Q-82)]]
 - [[Q-81 Knowledge in their own words|Knowledge in their own words (Q-81)]]
 - [[Q-78 Whether to build the fishing legibility fixes|Whether to build the fishing legibility fixes (Q-78)]]
@@ -16,7 +17,7 @@
 - [[Q-56 How the weather should follow each place's climate from the generated…|How the weather should follow each place's climate from the generated… (Q-56)]]
 - [[Q-47 Where the economy stops for now|Where the economy stops for now (Q-47)]]
 - [[Q-45 The generation redesign|The generation redesign (Q-45)]]
-- [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]]
+- … all of them: [[All asks]]
 
 ## To confirm or revisit
 - [[C-2 (Closed 2 Nov|(Closed 2 Nov (C-2)]]: closed by agent
@@ -32,7 +33,7 @@
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 
-## Active threads (40)
+## Active threads (39)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -119,8 +120,6 @@
   next: See docs/review/43_threads/offered.md: items 2, 3, 5 and 7 are this thread's
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]  
   next: Pieces 4 to 9 are being built under WR-5; Zach goes through the 12 grouped questions and the closures with…
-- [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]  
-  next: Piece 7, the check for returning ideas
 
 **site**
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  
@@ -132,7 +131,7 @@
 - [[W-111 Priority thread a|Priority thread a (W-111)]]  
   next: Zach: push the tag engine-runs-1 at 34afb75f (Q-110; this session cannot push tags); open: Q-108 vermin's…
 
-## Waiting threads (12)
+## Waiting threads (13)
 
 **37.2**
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]]  
@@ -158,6 +157,10 @@
 - [[W4-2 Every engine mechanic and every proposed extension audited against…|Every engine mechanic and every proposed extension audited against… (W4-2)]]  
   next: Zach: whether to adopt the process (Q4-1) and one engine first (Q4-2); then the free measurement builds (the…
 - [[W4-3 The benchmark worlds again, all Haiku, with the written craft lines on|The benchmark worlds again, all Haiku, with the written craft lines on (W4-3)]]
+
+**critic**
+- [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]  
+  next: Zach says whether to open the pull request (QC-1); the sweep is not scheduled
 
 **lead**
 - [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]

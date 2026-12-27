@@ -1,21 +1,21 @@
 ---
 id: WR-5
 kind: thread
-state: active
+state: waiting
 updated: "2026-12-27"
 ---
 
 # Building the records and agents tooling (WR-5)
 
-*active · critic · touched 27 Dec (today)*
+*waiting · critic · touched 27 Dec (today)*
 
-> **Next:** Piece 7, the check for returning ideas
+> **Next:** Zach says whether to open the pull request ([[QC-1 Whether to open a pull request for the records and agents tooling|QC-1]]); the sweep is not scheduled
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in
 
 ## Done so far, and what is left
-27 Dec: pieces 4 to 6 built on claude/records-build, not merged. 6: flags kept as events, one append-only file per agent, so two agents never conflict; raise, reply, settle, reject, group; first on opening a thread, one line after any command; a thread cannot be closed over an open flag. Left out: channels of their own, waking an idle agent, moving the board
+27 Dec: pieces 4 to 9 built and tested on claude/records-build, not merged. 7, returning ideas: over four readings by a middle model, seven of eight known returns found; three of the seven were found only under the task's earlier wording and not tried again; the eighth ([[Q-82 Trying and learning|Q-82]], trying and learning, against [[L-103 Crafting and discovering new things|L-103]]) missed each time it was read, three times. 8, precedents: the known ruling is among the eight shown for 14 of 20 questions, in the top three for 13. 9, sweep: end to end on a copy, stopped at once when nothing was new; its triage was cautious (0 of 10 called dead or ruled, though the 27 Dec triage called [[Q-24a Q-24 settled in part by Zach|Q-24a]] dead and [[Q-29 scheduler.md and the weather scheduler (D4-109)|Q-29]] ruled). Left out: role files, stopping an agent, a pull-request check on commit names, model-written phases, looking-back notes, channels, the bug sweep, other registers
 
 ## Where
 - `docs/review/43_threads/build_brief.md`
@@ -24,7 +24,10 @@ Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the b
 
 ## Linked
 - parent: [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]
+- waits on: [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]]
+- under it: [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]] (open)
 
 
 ## Mentioned by
+- [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]]
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]

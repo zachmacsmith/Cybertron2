@@ -34,7 +34,7 @@ started
 - under it: [[OR-6 Build flags on threads, with replies and channels|Build flags on threads, with replies and channels (OR-6)]] (open)
 - under it: [[OR-8 Build precedents|Build precedents (OR-8)]] (open)
 - under it: [[OR-9 Build the weekly sweep over old threads and runs|Build the weekly sweep over old threads and runs (OR-9)]] (open)
-- under it: [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]] (active)
+- under it: [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]] (waiting)
 
 
 ## Mentioned by
