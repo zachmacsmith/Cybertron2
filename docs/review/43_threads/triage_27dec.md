@@ -46,6 +46,9 @@ that has been stopped since 11 Dec (suggested: yes, looked at again if it stays 
 seed only if that fails, logged); (c) when does a specific wish apply (suggested: from the start, with small edits after); (d) do run settings belong to
 the world or the run (suggested: the run).
 
+**Zach, 27 Dec, on 2 and 11:** the two rules are adopted (DR-4). The checks and the measuring of what is used (Q4-4, Q4-1) are a proposal, not a question, and are answered with the
+session doing them. The triage should have kept proposals apart from questions.
+
 ## Ok or not, but worth a look
 
 The six small behaviour changes made during the overhaul are one question (QA-98 with QA-88, QA-89, QA-90, QA-95). In the rest, the suggestion differs from what was
