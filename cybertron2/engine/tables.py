@@ -3,6 +3,7 @@
     python -m cybertron2.engine tables                      every published run that has none yet, or was published again since
     python -m cybertron2.engine tables RUN... [--force]     these runs
     ... --out DIR                                           build only, into DIR (nothing is uploaded)
+    python -m cybertron2.engine tables --versions [--out DIR]   only the catalogue's engine versions, for every run (infra/versions.py)
 
 `publish --push` builds them for the runs it sends. Three layers, each made from the one before:
 
@@ -421,6 +422,7 @@ def entry(run: Published, T: dict, F: dict, C: dict) -> dict:
     started = min(r["started"] for r in run.rows("journal/steps.parquet", ["started"]))
     from cybertron2.engine import naming as NM
     from cybertron2.engine import branch as BR
+    from cybertron2.infra import versions as VN
     segments = [BR.parent_of(s["kind"], s["parent"]) for s in run.rows("journal/segments.parquet", ["kind", "parent"])]
     parent = next((p for p in reversed(segments) if p), None)
     return {"name": run.name, "run_id": NM._identity(F["meta"], started), "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)), "cast": cast(roles),
@@ -429,7 +431,8 @@ def entry(run: Published, T: dict, F: dict, C: dict) -> dict:
             "generated_seed": (spec.get("generated") or {}).get("seed"), "settings": _sha(settings), "packs": spec.get("packs"),
             "craft_lines": bool(spec.get("craft_lines")), "planned_days": spec.get("days"), "days": days, "finished": days >= int(spec.get("days") or 0),
             "peoples": sorted({p for p in F["kin"].values() if p}), "roles": roles,
-            "engine": {"git": prov.get("git"), "tag": prov.get("tag"), "dirty": prov.get("dirty"), "code": prov.get("code_sha")},
+            "engine": {"git": prov.get("git"), "tag": prov.get("tag"), "dirty": prov.get("dirty"), "code": prov.get("code_sha"),
+                       "files": VN.mark(prov.get("modules"))},                       # its numbered version is worked out from this (write_catalog)
             "world_schema": json.loads(F["meta"].get("world_schema") or "0"),
             "people_first": len(F["first"]["people"]), "alive_last": sum(g["alive"][-1] for g in C["groups"]), "births": total("births"), "deaths": total("deaths"),
             "hunger_deaths": total("hunger_deaths"), "conceived": total("conceived"), "person_days": person_days, "missed": total("missed"),
@@ -475,9 +478,10 @@ def write(run: Published, out, exported=None) -> dict:
     return entry(run, T, F, C) | {"of": exported}
 
 
-def put_up(repo: str, out: Path, entries: dict, names: list) -> None:
+def put_up(repo: str, out: Path, entries, names: list, message=None) -> None:
     """These runs' tables and chart files, with the catalogue, in one commit. The catalogue is the one there at that moment with these runs put
-    in, and the commit is refused (and done again) if the dataset moved meanwhile: two machines publishing at once lose nothing."""
+    in, and the commit is refused (and done again) if the dataset moved meanwhile: two machines publishing at once lose nothing. `entries` may
+    instead be a function from the lines there to all the lines."""
     from huggingface_hub import HfApi, hf_hub_download
     from huggingface_hub.errors import EntryNotFoundError, HfHubHTTPError
     api = HfApi()
@@ -487,9 +491,10 @@ def put_up(repo: str, out: Path, entries: dict, names: list) -> None:
             old = json.loads(Path(hf_hub_download(repo_id=repo, filename=f"{CHARTS}/catalog.json", repo_type="dataset", revision=sha)).read_text())["runs"]
         except EntryNotFoundError:                                          # none yet (any other failure stops: never an emptied catalogue)
             old = []
-        write_catalog(out, {x["name"]: x for x in old} | entries)
+        there = {x["name"]: x for x in old}
+        write_catalog(out, entries(there) if callable(entries) else there | entries)
         try:
-            api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(out), parent_commit=sha, commit_message=f"tables and charts ({len(names)} runs: {', '.join(names)[:120]})",
+            api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(out), parent_commit=sha, commit_message=message or f"tables and charts ({len(names)} runs: {', '.join(names)[:120]})",
                               allow_patterns=[f"{FOLDER}/{n}/tables/*" for n in names] + [f"{CHARTS}/{n}.json" for n in names] + [f"{CHARTS}/catalog.json"])
             return
         except HfHubHTTPError as e:
@@ -499,6 +504,8 @@ def put_up(repo: str, out: Path, entries: dict, names: list) -> None:
 
 
 def write_catalog(out, entries: dict) -> None:
+    from cybertron2.infra import versions as VN
+    VN.number(entries.values())
     f = Path(out) / CHARTS / "catalog.json"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps({"version": VERSION, "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "runs": compare(list(entries.values()))}, separators=(",", ":")))
@@ -519,6 +526,33 @@ def after_publish(root: Path, names: list, private: list, repo: str, push: bool 
     elif entries:
         write_catalog(out, entries)
     return entries
+
+
+def versions(out=None, repo=None) -> dict:
+    """The engine version on every line of the published catalogue, lines from before the mark was kept included. Nothing else changes; a run
+    whose version was numbered after it was published gets it here, or with the next run published."""
+    import tempfile
+    import urllib.request
+
+    from cybertron2.infra import publish as P
+    from cybertron2.infra import versions as VN
+    repo = repo or P.default_repo()
+    if not VN.versions():
+        raise SystemExit("the versions (docs/cybertron2/engine_versions) are not here")
+    base, now = f"https://huggingface.co/datasets/{repo}/resolve/main", {}
+
+    def lines(there):
+        now.clear()
+        now.update(there)
+        VN.fill(there.values(), base)
+        return there
+    if out:
+        write_catalog(out, lines({x["name"]: x for x in json.loads(urllib.request.urlopen(f"{base}/{CHARTS}/catalog.json", timeout=60).read())["runs"]}))
+    else:
+        put_up(repo, Path(tempfile.mkdtemp(prefix="versions_")), lines, [], "each run's engine version in the catalogue")
+    count = collections.Counter(r["engine"].get("version") or "no numbered version" for r in now.values())
+    print(", ".join(f"{v}: {n}" for v, n in sorted(count.items())))
+    return now
 
 
 def _job(base: str, revision_fs: bool, out: str, exported) -> dict:

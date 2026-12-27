@@ -142,6 +142,8 @@ def test_the_tables_and_the_chart_file_agree_with_the_world(model_run, tmp_path)
     for d in (1, 2):                                                           # what was gained and lost is what the stock changed by
         assert abs(chart["food"][d] - chart["food"][d - 1] - flow(d, "+") + flow(d, "-")) < 0.2
     assert sum(r["meals"] for r in rows("tables/goods.parquet") if r["why"] == "eaten") > 0
+    line = json.loads((out / "charts" / "catalog.json").read_text())["runs"][0]["engine"]
+    assert len(line["files"]) == 16 and line["version"] is None                # today's engine has no number yet
     assert entries[run.name]["days"] == 3 and json.loads((out / "charts" / "catalog.json").read_text())["runs"][0]["name"] == run.name
 
 

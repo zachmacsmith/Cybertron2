@@ -12,6 +12,9 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import engine_versions as E
 import wiki as W
 
+from cybertron2.engine import tables as TB
+from cybertron2.infra import versions as VN
+
 KNOWN = E.versions()
 
 
@@ -71,9 +74,24 @@ def test_a_section_is_read_again_when_its_code_changed():
     assert "engine/households_known:lines_for" in s[""][""]
 
 
+def test_the_catalogue_numbers_every_run(tmp_path, monkeypatch):
+    """What a run says of itself is not used, a line with no mark is left alone, and without the versions at hand nothing is wiped."""
+    lines = {n: {"world": "w", "roles": {}, "settings": "s", "name": n, "engine": e} for n, e in {
+        "old": {"files": VN.mark(KNOWN["0.1.0"]["files"])}, "says": {"files": VN.mark(KNOWN["0.1.1"]["files"]), "version": "0.2.2"},
+        "test": {"files": "unknown"}, "bare": {"git": "x"}}.items()}
+
+    def got():
+        TB.write_catalog(tmp_path, lines)
+        return {x["name"]: x["engine"].get("version", "-") for x in json.loads((tmp_path / "charts/catalog.json").read_text())["runs"]}
+    assert got() == {"old": "0.1.0", "says": "0.1.1", "test": None, "bare": "-"}
+    monkeypatch.setattr(VN, "HOME", tmp_path / "nowhere")
+    assert got() == {"old": "0.1.0", "says": "0.1.1", "test": None, "bare": "-"}
+
+
 def test_wiki(tmp_path):
-    rec = {"b": {"modules": KNOWN["0.1.1"]["files"]}, "a": {"modules": KNOWN["0.1.1"]["files"]}, "c": {"modules": {}}}
-    made = W.make(tmp_path, rec)
+    m = VN.mark(KNOWN["0.1.1"]["files"])
+    rows = [{"name": n, "days": d, "engine": {"files": f}} for n, d, f in (("b", 100, m), ("a", 20, m), ("c", 100, "other"), ("short", 9, m), ("w_bots", 90, m))]
+    made = W.make(tmp_path, rows)
     assert json.loads((tmp_path / "index.json").read_text())[-1] == {"v": "0.1.0"}
     new = json.loads((tmp_path / "0.1.1.json").read_text())
     assert new["runs"] == ["a", "b"] and made["0.1.0"]["runs"] == [] and set(new["pages"]) == set(W.PAGES)
@@ -91,4 +109,4 @@ def test_a_new_version_starts_from_the_last(tmp_path, monkeypatch):
     todo = yaml.safe_load((tmp_path / "w/0.1.1/to_check.yaml").read_text())
     assert "The work" in todo["farming"] and "engine/households_known:lines_for" in todo["new"][""]
     shutil.copy(tmp_path / "w/0.1.0/lists.json", tmp_path / "w/0.1.1/lists.json")
-    assert "The work" in W.make(tmp_path / "out", {})["0.1.1"]["unchecked"]["farming"]
+    assert "The work" in W.make(tmp_path / "out", [])["0.1.1"]["unchecked"]["farming"]

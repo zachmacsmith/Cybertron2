@@ -13,7 +13,6 @@ import functools
 import hashlib
 import json
 import os
-import re
 import subprocess
 import sys
 import tarfile
@@ -25,25 +24,22 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-HOME = ROOT / "docs/cybertron2/engine_versions"
+sys.path.insert(0, str(ROOT))
+from cybertron2.infra.versions import (
+    FILES,
+    HOME,
+    NAME,
+    match,
+    order,
+    versions,
+)
+
 WIKI = ROOT / "docs/cybertron2/wiki"
 CACHE = Path(os.environ.get("ENGINE_CACHE") or Path(tempfile.gettempdir()) / "cybertron2_engines")
-NAME = re.compile(r"\d+\.\d+\.\d+")
-FILES = re.compile(r"cybertron2/(engine|wild)/[^/]+\.py")
-
-
-def order(v):
-    return tuple(map(int, v.split(".")))
 
 
 def benchmark(v):
     return v.rsplit(".", 1)[0]
-
-
-def versions(home=None) -> dict:
-    """{version: its file}, oldest first."""
-    got = {f.stem: yaml.safe_load(f.read_text()) for f in (home or HOME).glob("*.yaml") if NAME.fullmatch(f.stem)}
-    return {v: {**got[v], "version": v} for v in sorted(got, key=order)}
 
 
 def previous(v, known=None):
@@ -179,17 +175,6 @@ def check(v, home=None) -> tuple:
         if c.get("kind") == "number" and not {"label", "from", "to"} <= set(c):
             wrong.append(f"a number needs a label, from and to: {c['what']}")
     return wrong, look
-
-
-# ---------------------------------------------------------------------- which version a run was played on
-def match(modules, known=None):
-    """The version whose engine files a run recorded; a file may differ only in a form the version's file lists under `also`."""
-    mine = {k: h for k, h in modules.items() if FILES.fullmatch(k)}
-    for v, me in (known or versions()).items():
-        also = {k: [q["hash"] for q in x] for k, x in (me.get("also") or {}).items()}
-        if mine and set(mine) == set(me["files"]) and all(h == me["files"][k] or h in also.get(k, ()) for k, h in mine.items()):
-            return v
-    return None
 
 
 # ---------------------------------------------------------------------- the wiki's sections whose code changed

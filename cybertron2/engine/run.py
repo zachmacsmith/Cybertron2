@@ -1370,6 +1370,7 @@ def main(argv=None):
     tb.add_argument("runs", nargs="*")
     tb.add_argument("--force", action="store_true", help="build again those already built")
     tb.add_argument("--out", help="build here only, uploading nothing")
+    tb.add_argument("--versions", action="store_true", help="only work out each published run's engine version again, in the catalogue")
     tb.add_argument("--repo")
     tb.add_argument("--jobs", type=int, default=3)
     xp = sub.add_parser("experiments", help="check docs/cybertron2/experiments.yaml against the published runs, and list those in none")
@@ -1443,7 +1444,10 @@ def main(argv=None):
             print(EX.fetch(args.run_id, args.out, args.revision, args.repo))
     elif args.cmd == "tables":
         from cybertron2.engine import tables as TB
-        TB.backfill(args.runs or None, args.out, args.force, args.repo, args.jobs)
+        if args.versions:
+            TB.versions(args.out, args.repo)
+        else:
+            TB.backfill(args.runs or None, args.out, args.force, args.repo, args.jobs)
     elif args.cmd == "experiments":
         from cybertron2.engine import experiments as XP
         return XP.main(args.push, args.repo)

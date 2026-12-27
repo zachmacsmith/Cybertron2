@@ -4,27 +4,25 @@ the version registry and its changes, the faults, the engine's own tables, the p
   lists VERSION           read the version's lists from its engine into its folder (once, at its release)
   start VERSION           a new version's pages: a copy of the last one's, and to_check.yaml, the sections whose code changed
   make --out DIR [--runs FILE]   every version's file and the list of versions, as the site reads them
-                          (--runs: runs' recorded engines, {run: {...provenance}}; without it they are read from Hugging Face)
+                          (--runs: a run catalogue; without it the published one is read)
 """
 import argparse
-import io
 import json
 import re
 import shutil
 import subprocess
 import sys
-import time
-import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import engine_versions as E
 import yaml
 
+from cybertron2.infra import versions as VN
+
 PAGES = ["day", "food", "farming", "animals", "building", "families", "memory", "senses", "talk", "death"]
 FAULTS = E.ROOT / "docs/review/44_wiki_check/v0.1.0"
-HUB = "https://huggingface.co/datasets/zachmacsmith/cybertron2-runs/resolve/main/"
+HUB = "https://huggingface.co/datasets/zachmacsmith/cybertron2-runs/resolve/main"
 TRIAL = 20                                         # a run of fewer days is a trial, and is left out
 
 
@@ -88,43 +86,17 @@ def changelog(v, known) -> str:
 
 
 # ---------------------------------------------------------------------- runs
-def recorded() -> dict:
-    """{run: what it recorded of its engine} for every published run that is not a trial or played by bots, from Hugging Face."""
-    import pyarrow.parquet as pq
-
-    def get(p, tries=5):
-        try:
-            return urllib.request.urlopen(HUB + p, timeout=60).read()
-        except urllib.error.HTTPError as e:
-            if e.code not in (429, 500, 502, 503) or not tries:
-                raise
-            time.sleep(min(60, int(e.headers.get("Retry-After") or 0) or 3 * (6 - tries)))
-            return get(p, tries - 1)
-    cat = json.loads(get("charts/catalog.json"))
-    rows = next(v for v in cat.values() if isinstance(v, (list, dict)) and len(v) > 20)
-    rows = list(rows.values()) if isinstance(rows, dict) else rows
-    keep = [r["name"] for r in rows if (r.get("days") or 0) >= TRIAL and "bots" not in r["name"]]
-
-    def one(run):
-        kept = E.CACHE / "recorded" / f"{run}.json"             # what a run recorded never changes
-        if kept.exists():
-            return run, json.loads(kept.read_text())
-        t = pq.read_table(io.BytesIO(get(f"runs/{run}/journal/meta.parquet")))
-        meta = dict(zip(t.column(0).to_pylist(), t.column(1).to_pylist(), strict=True))
-        kept.parent.mkdir(parents=True, exist_ok=True)
-        kept.write_text(meta.get("provenance") or "{}")
-        return run, json.loads(meta.get("provenance") or "{}")
-    with ThreadPoolExecutor(6) as pool:
-        return dict(pool.map(one, keep))
+def runs_of(rows, known) -> dict:
+    """{version: its runs}, from the catalogue's lines: neither trials nor runs played by bots."""
+    VN.number(rows, known)
+    keep = [r for r in rows if (r.get("days") or 0) >= TRIAL and "bots" not in r["name"]]
+    return {v: sorted(r["name"] for r in keep if r["engine"].get("version") == v) for v in known}
 
 
-def runs_of(rec, known) -> dict:
-    out = {v: [] for v in known}
-    for run, p in sorted(rec.items()):
-        v = E.match(p.get("modules") or {}, known)
-        if v:
-            out[v].append(run)
-    return out
+def catalogue() -> list:
+    rows = json.loads(urllib.request.urlopen(f"{HUB}/charts/catalog.json", timeout=60).read())["runs"]
+    VN.fill([r for r in rows if (r.get("days") or 0) >= TRIAL], HUB, E.CACHE / "recorded")     # lines from before the catalogue kept the mark
+    return rows
 
 
 def runs_note(me) -> str:
@@ -159,10 +131,10 @@ def start(v) -> dict:
     return todo
 
 
-def make(out, rec) -> dict:
+def make(out, rows) -> dict:
     known = {v: x for v, x in E.versions().items() if (E.WIKI / v / "lists.json").exists()}
     out.mkdir(parents=True, exist_ok=True)
-    runs, made = runs_of(rec, E.versions()), {}
+    runs, made = runs_of(rows, E.versions()), {}
     for v, me in known.items():
         at = E.WIKI / v
         todo = yaml.safe_load((at / "to_check.yaml").read_text()) if (at / "to_check.yaml").exists() else {}
@@ -189,7 +161,7 @@ def main(argv=None):
         todo = start(a.version)
         print(f"{sum(map(len, todo.values()))} sections to read again")
     else:
-        for v, m in make(a.out, json.loads(a.runs.read_text()) if a.runs else recorded()).items():
+        for v, m in make(a.out, json.loads(a.runs.read_text())["runs"] if a.runs else catalogue()).items():
             print(f"{v}: {len(m['pages'])} pages, {len(m['ref']['crafts'])} crafts, {len(m['faults'])} faults, {len(m['runs'])} runs, "
                   f"{sum(map(len, m['unchecked'].values()))} sections not checked")
 
