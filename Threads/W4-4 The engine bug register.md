@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · 37.4 · touched 27 Dec (today)*
 
-> **Next:** five Sonnet readers running on Wealdmarch 10 to 14 (docs/review/38_space_engine/81_bug_sweep/); then check their findings against the code and add what holds to docs/cybertron2/bugs.md
+> **Next:** when the physics reader finishes: verify the likely findings, write the confirmed ones into bugs.md, and give Zach a breakdown of the findings by cause (two sources of truth, a sign or report computed apart from the state, the act pipeline's order, local logic slips, missing explanations, design calls), with which of them the overhaul ([[W-112 Priority thread b|W-112]]) removes by its structure and which it does not
 
 ## What it is
 Zach, 27 Dec: "Can we create a running collection of bugs, where I document them but not fix them yet, because I can fix them later after restructuring the engine. ... Then, I want cheaper models to dig into the data from the most recent Wealdmarch 64 people runs with the express goal of identifying things that seem like potential bugs or weird behavior, confusing interface etc. You could screen for when the models use the interface wrong, when they are confused, or things just don't physically make sense." The register is docs/cybertron2/bugs.md.

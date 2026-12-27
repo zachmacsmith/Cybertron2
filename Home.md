@@ -66,7 +66,7 @@
 - [[W-113 Consolidating 37.4's threads and the open asks|Consolidating 37.4's threads and the open asks (W-113)]]  
   next: Zach: the six grouped decisions
 - [[W4-4 The engine bug register|The engine bug register (W4-4)]]  
-  next: five Sonnet readers running on Wealdmarch 10 to 14 (docs/review/38_space_engine/81_bug_sweep/); then check…
+  next: when the physics reader finishes: verify the likely findings, write the confirmed ones into bugs.md, and give…
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  
