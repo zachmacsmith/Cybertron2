@@ -12,21 +12,65 @@ runs played on it and its known faults, so a reader of a run can see which rules
 
 ## The proposal
 
-| Part of a version | Made by | Changes after release |
-|---|---|---|
-| Lists (acts, crafts, goods, buildings) | a script, from that version's engine tables | never |
-| Explanation pages | an agent, before the release, each claim tied to a line of code | corrections only |
-| Changelog: numbers | a script, comparing the two versions' tables | never |
-| Changelog: behaviour | an agent, from the engine versions log | corrections only |
-| Faults resolved | the bug register | never |
-| Known faults | the bug register, each with the versions it stands in | **grows**, as faults in old versions are still being found |
-| Runs and experiments | the published catalogue (every run records its engine) | grows |
+Zach, 27 Dec: these parts "should be reading from some sort of shared registries". The wiki keeps no facts of its own. It is put together from
+three registries and one folder of pages.
 
-- **Updating a page:** only the claims whose cited code changed between the two versions are read again.
-- **A fault carries:** the versions it stands in, checked in each version's code and not assumed from the date it was found; what it may distort;
-  and how often it struck, where measured.
-- **A run's page** links to its version's wiki and shows the faults that stand in that version.
-- **Between benchmark releases** no wiki is made: the engine changes too often for a page a change.
+| Shown in the wiki | Read from | Kept by |
+|---|---|---|
+| Version, dates, worlds, changelog | **the version registry**: one file an engine version | whoever changes the engine |
+| Known faults, faults fixed | **the bug register** (DR-3) | whoever finds or fixes a bug |
+| Runs and experiments | the run catalogue and experiments table (DE-1, DE-2) | publishing a run |
+| Lists (acts, crafts, goods, buildings) | the engine's own tables at that version | a script |
+| Explanation pages | `docs/wiki/<version>/`, each claim tied to a line of code | an agent, at a release |
+
+### 1. The version registry
+
+`docs/cybertron2/engine_versions/0.1.1.yaml`, on `main`, in place of the prose log on the benchmark's branch.
+
+| Field | |
+|---|---|
+| version, previous | 0.1.1, 0.1.0. The benchmark is the first two numbers (DE-6) |
+| commit, files | the commit, and a hash of each engine file, so a run is matched by what it recorded |
+| also counts as this | known small differences (a crash fix, who plays a household's head) |
+| old names | the log's v0.2.1 and v0.2.2 |
+| changes | a line each: number (from, to), rule, or fix (the bug's id), in a reader's words, with its decision and commit |
+
+`next.yaml` collects the changes since the last release. **A change to the engine adds its line in the same pull request.** At a release the file
+takes its number. Nobody writes a changelog afterwards from memory.
+
+### 2. What the bug register needs for this (for DR-3's form)
+
+- **Stands in:** yes, no or not checked, for each version, with the line of code read. "Fixed in" alone is not enough: an old bug found today must be
+  checked in every version that has published runs.
+- **For readers:** a plain title, what happens, and what to be careful about when reading results. Engineers' text stays separate.
+- **Only for some models:** yes or no.
+
+### 3. What happens at a release
+
+1. A version file with a number lands on `main`. That starts a workflow, which makes the tag itself (sessions cannot push tags, Q-110).
+2. **By script:** the lists are made from that version's engine, its tables are compared with the version before, and a number that changed with no line
+   in `changes` fails the release.
+3. **By script:** the last version's pages are copied to a new folder, and every claim whose code changed is listed.
+4. **By an agent:** only those claims are read again and rewritten. The release waits until none is left.
+5. The version's wiki is put on the Hub beside the run catalogue, and the list of versions gains a line. The site reads both, so it needs no change.
+
+### 4. Old versions stay side by side, not only in git history
+
+- One folder a version in the repository, one file a version on the Hub. The site must open any of them, and an old one still changes: faults go on being
+  found in it and runs added. A version is about 130 KB.
+- **Pages and lists are frozen** at release, corrections apart. **Faults and runs are not copied into the folder:** they are read afresh each time the
+  file is made, so a bug found next year shows in 0.1.0 by itself.
+- Made again when the bug register or the run catalogue changes, by the same workflow.
+
+### What stays by hand
+
+The explanation pages, and the words of each change and fault. The comparison of tables sees only numbers kept in tables: in 0.1.1 the hunting chances sat in
+code beside them and were found by reading. The overhaul's registries make this better.
+
+### What was made by hand for 0.1 and moves over
+
+The 0.1.1 changelog becomes the first two version files. The readers' words, versions and sizes of the 40 faults
+(`docs/review/44_wiki_check/v0.1.0/faults.json`, `faults_fixed.json`) go into the bug entries. Seven of those faults have no entry of their own yet.
 
 ## What stands today (measured 27 Dec)
 
@@ -40,15 +84,16 @@ runs played on it and its known faults, so a reader of a run can see which rules
 
 ## Open questions
 
-None.
+1. Whether the version registry and the script that makes the wiki from it are built now, or with the site. Recommended: now. They touch neither the engine nor
+   the site, and lines written as changes are made cannot be recovered later. The faults part waits for the bug entries, whose building Zach put off.
+2. Putting the wiki files on the Hub needs Zach's go-ahead.
 
 Answered: the numbering (DE-6): benchmark 0.x includes only engines 0.x.y, every world of a benchmark wholly on one engine.
-
 Answered: the first is made for 0.1 (Zach, 27 Dec: "Yes, make the 0.1 wiki now").
 
 ## Affects
 
-LE-4, L-129, LR-9, W-223, W4-4.
+LE-4, L-129, LR-9, W-223, W4-4, DR-3 (three fields), Q-110.
 
 ## History
 
@@ -63,6 +108,8 @@ LE-4, L-129, LR-9, W-223, W4-4.
 - **27 Dec 2026, later:** Zach: "Shouldn't we just separate version 0.1 into 0.1 and 0.1.1 for the world 2 version?" Done: one version for
   each set of rules, no notes on where a world differs, and a real changelog (16 numbers, 5 rules, 7 faults fixed).
 - **27 Dec 2026, later:** Zach accepted one numbering for benchmarks and engines (DE-6). The first version in the mock is now 0.1.0.
+- **27 Dec 2026, later:** rewritten round shared registries, at Zach's word: a version registry, the bug register, the run catalogue; a wiki made at each
+  release; old versions side by side. Not yet decided.
 
 ## Sources
 
