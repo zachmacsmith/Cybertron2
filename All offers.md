@@ -28,25 +28,19 @@
 - [[OR-11 Second part of the records tooling|Second part of the records tooling (OR-11)]] (open)
 - [[OR-10 Set up the two engine lines, frozen and next, with runs labelled by…|Set up the two engine lines, frozen and next, with runs labelled by… (OR-10)]] (open)
 - [[OV-10 Fix the generator's cross-process nondeterminism found 8 Dec|Fix the generator's cross-process nondeterminism found 8 Dec (OV-10)]] (open)
-- [[OR-9 Build the weekly sweep over old threads and runs|Build the weekly sweep over old threads and runs (OR-9)]] (open)
 - [[OV-9 records tool|records tool (OV-9)]] (open)
-- [[OR-8 Build precedents|Build precedents (OR-8)]] (open)
 - [[OV-8 c2viz draw a generated world's river on its own cells and drop…|c2viz: draw a generated world's river on its own cells and drop… (OV-8)]] (open)
 - [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]] (open)
-- [[OR-7 Build the check for returning ideas and forgotten questions|Build the check for returning ideas and forgotten questions (OR-7)]] (open)
-- [[OR-6 Build flags on threads, with replies and channels|Build flags on threads, with replies and channels (OR-6)]] (open)
 - [[OV-6 Seed each water body's resident fish at a world's making in the wild…|Seed each water body's resident fish at a world's making in the wild… (OV-6)]] (open)
 - [[O-5 Reconcile the audits into the records|Reconcile the audits into the records (O-5)]] (open)
 - [[OB-5 Cut the behaviour job back to about 3 minutes|Cut the behaviour job back to about 3 minutes (OB-5)]] (open)
-- [[OR-5 Build threads as histories|Build threads as histories (OR-5)]] (open)
-- [[OR-4 Build agents registering themselves, with every record and commit…|Build agents registering themselves, with every record and commit… (OR-4)]] (open)
 - [[OR-3 Add the 22 missing links between old ideas and later work, as maybe|Add the 22 missing links between old ideas and later work, as maybe (OR-3)]] (open)
 - [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - [[OR-2 Correct the 23 outdated threads|Correct the 23 outdated threads (OR-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
 
-## Closed (53)
+## Closed (59)
 - [[O-221 Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on|Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on (O-221)]]
 - [[O-220 Run all-Haiku 5.5 controls of Fallowmere|Run all-Haiku 5.5 controls of Fallowmere (O-220)]]
 - [[O-218 Publish the finished runs not yet on Hugging Face|Publish the finished runs not yet on Hugging Face (O-218)]]
@@ -72,19 +66,25 @@
 - [[OV-11 Add a cut step to the lean rebuild's plan|Add a cut step to the lean rebuild's plan (OV-11)]]
 - [[OA-10 One behaviour-fix PR for leftovers 13, 14, 15 and 18|One behaviour-fix PR for leftovers 13, 14, 15 and 18 (OA-10)]]
 - [[OA-9 Two further cuts for Zach's yes|Two further cuts for Zach's yes (OA-9)]]
+- [[OR-9 Build the weekly sweep over old threads and runs|Build the weekly sweep over old threads and runs (OR-9)]]
 - [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]]
+- [[OR-8 Build precedents|Build precedents (OR-8)]]
 - [[OE-7 Redo the model page in the mock|Redo the model page in the mock (OE-7)]]
+- [[OR-7 Build the check for returning ideas and forgotten questions|Build the check for returning ideas and forgotten questions (OR-7)]]
 - [[OV-7 Write a process proposal against over-fitting|Write a process proposal against over-fitting (OV-7)]]
 - [[O-6 Set up the live check|Set up the live check (O-6)]]
 - [[OA-6 Trimming the codebase further|Trimming the codebase further (OA-6)]]
 - [[OE-6 Build the model page in the mock with little shown at first|Build the model page in the mock with little shown at first (OE-6)]]
+- [[OR-6 Build flags on threads, with replies and channels|Build flags on threads, with replies and channels (OR-6)]]
 - [[OA-5 Add cutting code to the build plan as a stated aim, not a line-count…|Add cutting code to the build plan as a stated aim, not a line-count… (OA-5)]]
 - [[OE-5 On Zach's word|On Zach's word (OE-5)]]
+- [[OR-5 Build threads as histories|Build threads as histories (OR-5)]]
 - [[OV-5 c2viz a generated world's river claims its own ground close up|c2viz: a generated world's river claims its own ground close up (OV-5)]]
 - [[O-4 Bridge the backward family-tree build into world generation as an…|Bridge the backward family-tree build into world generation as an… (O-4)]]
 - [[OA-4 Design goods with identity|Design goods with identity (OA-4)]]
 - [[OB-4 Build the builder's share of neon's invariant-testing proposal|Build the builder's share of neon's invariant-testing proposal (OB-4)]]
 - [[OE-4 Take to the overhaul's society part|Take to the overhaul's society part (OE-4)]]
+- [[OR-4 Build agents registering themselves, with every record and commit…|Build agents registering themselves, with every record and commit… (OR-4)]]
 - [[OV-4 c2viz show the hour in the day view by the light's character|c2viz: show the hour in the day view by the light's character (OV-4)]]
 - [[O-3 Build the switches that turn a food source off in a world|Build the switches that turn a food source off in a world (O-3)]]
 - [[OA-3 Make DA-4 enforceable|Make DA-4 enforceable (OA-3)]]

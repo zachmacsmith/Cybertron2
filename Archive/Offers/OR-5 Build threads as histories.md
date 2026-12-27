@@ -1,13 +1,13 @@
 ---
 id: OR-5
 kind: offer
-state: open
+state: accepted
 updated: "2026-12-27"
 ---
 
 # Build threads as histories (OR-5)
 
-*open · critic*
+*accepted, by agent (provisional) · critic*
 
 ## The offer
 Offered to Zach 27 Dec; proposals/threads_as_history.md. Number 5 in docs/review/43_threads/offered.md

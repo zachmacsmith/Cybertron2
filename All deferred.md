@@ -204,7 +204,6 @@
 - [[LA-2 Gear's wear is lost at death|Gear's wear is lost at death (LA-2)]] (open)
 - [[LB-2 records land leaves the landed record commits on the code branch|records land leaves the landed record commits on the code branch (LB-2)]] (open)
 - [[LE-2 Better views of each world on the website's Worlds tab|Better views of each world on the website's Worlds tab (LE-2)]] (open)
-- [[LR-2 The records tooling's session registry|The records tooling's session registry (LR-2)]] (open)
 - [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]] (open)
 - [[L-1 Signs of slow change on long journeys|Signs of slow change on long journeys (L-1)]] (open)
 - [[LA-1 The media a growing society needs, as world and information features…|The media a growing society needs, as world and information features… (LA-1)]] (open)
@@ -213,7 +212,7 @@
 - [[LR-1 Jobs written several times whose copies disagree, each to be made one…|Jobs written several times whose copies disagree, each to be made one… (LR-1)]] (open)
 - [[LV-1 Generator caching|Generator caching (LV-1)]] (open)
 
-## Closed (14)
+## Closed (15)
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]
 - [[L-189 Interface and resolver faults from World 0b's refusals|Interface and resolver faults from World 0b's refusals (L-189)]]
 - [[L-179 Every take's line says 'food worth about 1 meal' at the least|Every take's line says 'food worth about 1 meal' at the least (L-179)]]
@@ -228,3 +227,4 @@
 - [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]]
 - [[LA-7 A weir's crew, gap and sections|A weir's crew, gap and sections (LA-7)]]
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]
+- [[LR-2 The records tooling's session registry|The records tooling's session registry (LR-2)]]

@@ -1,13 +1,13 @@
 ---
 id: LR-2
 kind: deferred
-state: open
-updated: "2026-12-09"
+state: closed
+updated: "2026-12-27"
 ---
 
 # The records tooling's session registry (LR-2)
 
-*open · critic*
+*closed, by agent (provisional) · critic*
 
 ## Later
 Zach, 9 Dec: 'Why is a new session changing the records.py? Is there not a way to tool call register yourself?' then 'flag the tooling fix and something for later'. Meanwhile this review records under the critic's code.

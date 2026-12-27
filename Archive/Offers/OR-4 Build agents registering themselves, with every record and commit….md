@@ -1,16 +1,16 @@
 ---
-id: OR-8
+id: OR-4
 kind: offer
-state: open
+state: accepted
 updated: "2026-12-27"
 ---
 
-# Build precedents (OR-8)
+# Build agents registering themselves, with every record and commit… (OR-4)
 
-*open · critic*
+*accepted, by agent (provisional) · critic*
 
 ## The offer
-Offered to Zach 27 Dec; proposals/precedents.md. Number 8 in docs/review/43_threads/offered.md
+Offered to Zach 27 Dec; proposals/agents_registry.md. Number 4 in docs/review/43_threads/offered.md
 
 **Default:** wait for Zach's go
 

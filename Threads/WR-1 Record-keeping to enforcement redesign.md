@@ -23,7 +23,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 
 
 ## Linked
-- under it: [[LR-2 The records tooling's session registry|The records tooling's session registry (LR-2)]] (open)
+- under it: [[LR-2 The records tooling's session registry|The records tooling's session registry (LR-2)]] (closed)
 - under it: [[LR-3 A thread has no log of reports|A thread has no log of reports (LR-3)]] (open)
 - under it: [[QR-1 Whether to adopt the unified three-layer enforcement architecture|Whether to adopt the unified three-layer enforcement architecture (QR-1)]] (closed)
 - under it: [[QR-2 Whether to enforce anti-overfitting mechanically in commit-check and…|Whether to enforce anti-overfitting mechanically in commit-check and… (QR-2)]] (closed)

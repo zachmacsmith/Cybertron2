@@ -1,16 +1,16 @@
 ---
-id: OR-6
+id: OR-8
 kind: offer
-state: open
+state: accepted
 updated: "2026-12-27"
 ---
 
-# Build flags on threads, with replies and channels (OR-6)
+# Build precedents (OR-8)
 
-*open · critic*
+*accepted, by agent (provisional) · critic*
 
 ## The offer
-Offered to Zach 27 Dec; proposals/thread_flags.md. Number 6 in docs/review/43_threads/offered.md
+Offered to Zach 27 Dec; proposals/precedents.md. Number 8 in docs/review/43_threads/offered.md
 
 **Default:** wait for Zach's go
 

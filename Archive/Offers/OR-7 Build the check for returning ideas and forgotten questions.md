@@ -1,13 +1,13 @@
 ---
 id: OR-7
 kind: offer
-state: open
+state: accepted
 updated: "2026-12-27"
 ---
 
 # Build the check for returning ideas and forgotten questions (OR-7)
 
-*open · critic*
+*accepted, by agent (provisional) · critic*
 
 ## The offer
 Offered to Zach 27 Dec; proposals/threads_as_history.md. Number 7 in docs/review/43_threads/offered.md
