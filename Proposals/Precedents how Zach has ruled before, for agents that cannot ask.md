@@ -83,6 +83,7 @@ The decision and ask items in `tools/records.py`; `spec/process/how_we_work.md`;
 
 - **27 Dec 2026:** written from Zach's idea of "a record of how I ruled on past questions", with "the specific outcome and quoting my reasoning".
 - **27 Dec 2026:** "do past rulings clash?" added by Zach; the triage approved for the open questions.
+- **27 Dec 2026:** the triage run on 173 questions (docs/review/43_threads/triage_27dec.md): 45 are really Zach's, 32 of them live, in 12 groups. One reader leaned on a replaced decision, so a precedent must show what replaced it.
 
 ## Sources
 

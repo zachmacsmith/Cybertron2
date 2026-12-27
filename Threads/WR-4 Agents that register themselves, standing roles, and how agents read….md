@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · critic · touched 27 Dec (today)*
 
-> **Next:** Zach: try the triage on the 172 open questions (proposals/precedents.md)?; the three weights; then the order: registry, flags with replies, precedents
+> **Next:** Zach: the triage's 12 grouped questions and whether to close the dead and settled ones (docs/review/43_threads/triage_27dec.md); then the order: registry, flags with replies, precedents, weekly sweep
 
 ## What it is
 Zach, 27 Dec, from a note to himself: an agent registers itself, ids sort themselves out, agents hold roles (reviewer, bug finder), subagents are logged under it; plus the main ways agents interact with threads, and the repository's main areas
