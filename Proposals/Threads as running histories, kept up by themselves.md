@@ -62,6 +62,36 @@ a state; an entry only records that they were opened, reworded or answered.
 - Scratch scripts and chart data are saved with the thread by default; large files go to storage with a link.
 - The repository is public: transcripts and private pages are linked, never copied in.
 
+### The guide layer (Zach, 27 Dec)
+
+An outline like the website's (its phases, its turning points, its ideas) is worth storing, for agents to read first. It sits on top
+of the records and is never part of them.
+
+- **Kept apart and labelled:** its own folder, each page headed "machine-written, may be wrong". Nothing may cite it as evidence, and a
+  decision, an ask or a rule never comes from it.
+- **Every sentence names its entries,** so a reader can check it in one step. A guess is marked as one.
+- **It knows when it is stale:** a page keeps the list of entries it was written from; new entries on the thread mark it behind, and only
+  then is it rewritten.
+- **Corrections last:** when Zach or an agent corrects a page, the correction is an entry, and later rewrites must keep to it.
+- **Cheap models, in the background,** through `cybertron2/infra/llm.py` (`claude -p` on the subscription), whose usage stop reads the
+  account's own five-hour and weekly figures. This work stops well below the level runs stop at, so it never takes a run's share.
+
+### Catching an idea that returns
+
+On each new thread, ask, deferral, offer or remark of Zach's:
+
+1. **Shortlist by code:** the ten older later-items most alike in wording.
+2. **A cheap model reads the ten** and answers: the same idea, builds on it, clashes with it, or unrelated, with the words that show it.
+3. **A possible link is stored as `maybe`,** with its reason, on both ends. It shows in the thread's view as a possible link.
+4. **It is settled in passing:** the agent on the thread is shown it at once ("this may be the idea noted on 12 Nov") and confirms or
+   drops it. Dropped pairs are remembered, so they are not raised again.
+5. **When a link is confirmed, the old note is updated by code:** "taken up by ...", so it no longer reads as untouched.
+
+**First test, step 1 only (27 Dec):** ten known returns, matched by shared words with all ids removed, against 114 to 204 older items.
+The right one was in the first four for 4, in the first ten for 8. The two missed (the society layer, the engine overhaul) had
+changed vocabulary altogether; matching by meaning, or against each idea's whole history, is the next thing to try. Whether the model's
+step rejects the other nine well is not tested, and matters more: false links would make the web useless.
+
 ### Reading it
 
 - `thread [[W-28 The Cybertron 2 website|W-28]]`: groups, one line each; then one group; then one entry in full.
@@ -108,6 +138,8 @@ spec/process/how_we_work.md; tools/records.py (`pack`, `log`, `show`); the recor
 - **27 Dec 2026:** written from a conversation with Zach, after a review of how the records tool is used. He described threads as "a
   file system / OS for the process of development over time". He added that it must be automated, then that ideas return and
   clash, then that it is for handing work to new agents. Trial built the same day.
+- **27 Dec 2026:** the outline matched Zach's memory, and the ideas found were the ones he would have named. Added at his questions: the
+  guide layer, and catching returning ideas, with a first test of the shortlist.
 
 ## Sources
 
