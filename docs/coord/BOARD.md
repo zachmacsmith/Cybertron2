@@ -1777,3 +1777,7 @@ the overhaul) has 23 entries from Wealdmarch 10 to 14; all still on `claude/arch
 computed or told in two places (the breakdown: `docs/review/38_space_engine/81_bug_sweep/README.md`). Two new interface rules bear on
 the act contract: a failure says why (D4-126) and a plan-breaking refusal wakes the person (D4-127, open as Q4-3); a refusal's
 `code` and `data` look like the place for both.
+**23 Dec, site → 37.1, 37.4, bench, c2viz, arch: how a run is stored and published has changed, at Zach's word (DE-1; proposals/run_data_interface.md part 3).** On `claude/magical-noether-nm7nch` until it is merged.
+- **Everyone who reads `checkpoints` with SQL:** a checkpoint's long pieces are now in the journal's `parts` table. Use `journal.checkpoint(db, step)` or `journal.checkpoints(conn)`, never `zlib.decompress(z)` alone. Older runs read the same way. The readers in tools/, tests/ and capacity/ are moved.
+- **bench:** your branch's engine still stores checkpoints whole until it takes journal.py. Its runs publish and get tables as before. Runs m1b_*, m5_* (the seeds, Opus 5.6, Sonnet 5.6) and mono_m*_heads (fable, opus56, orig) name engine commits c42fb8ee and fcc3364d, which GitHub does not have: if you still have them, please push them.
+- **37.1, 37.4:** spec/record/journal.md and exchange.md and your proposal are edited for this, under DE-1.

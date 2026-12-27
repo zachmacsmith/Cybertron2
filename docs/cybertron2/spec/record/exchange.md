@@ -16,6 +16,7 @@ continued from any committed step.
   from any point.
 - D1-4: as below.
 - D1-5: Parquet for export, publishing and the site.
+- DE-1: A run is stored and published in three layers: the record (the journal, each repeated piece of a checkpoint stored once and rebuilt to the byte, with the engine code the run had where main lacks it), tables for questions (runs/<run>/tables/), and small chart files with a catalogue of runs for the website (charts/); the last two are built when a run is published and can be rebuilt from the record at any time
 
 ## Mechanics
 
@@ -25,8 +26,16 @@ continued from any committed step.
   - `people_days`, `holdings` (container, item, qty, day), `claims`, `buildings`, `parcels`;
   - `acts`, `beliefs` (agent, day, about, what, as of), `messages` (said, told, heard by whom, where), `calls`;
   - `frames` and `layout` (views.md).
+- **Tables** (DE-1): `<run>/tables/*.parquet`, with `index.json` saying what each holds. Built from the published record alone, so they can be
+  rebuilt for any run:
+  - `people`, `nights` (a person a night: ate, missed, short, hunger, work, where slept), `meals`, `goods` (made and lost, why, by whom), `acts`,
+    `skills`, `households`, `rules`, `trades`, `happenings`, `houses`, `diaries`;
+  - missed meals come from the nightly log. A person's `hunger` (0, -1, -2) is how starved they are, not a count.
+- **Chart files** (DE-1): `charts/<run>.json`, numbers a day for each group of people (their people, seat, model) and for the world;
+  `charts/catalog.json`, a line a run: world, seed, models by role, engine, outcome, and the runs it compares with (`repeats`, `swaps`,
+  `references`).
 - **Publish:**
-  - both kinds of table, a catalog row and the dataset card;
+  - both kinds of table, the analysis tables, the chart file with its catalogue line, and the dataset card;
   - through the privacy gate (this machine's session, container, account and organisation ids and the account email replaced and
     then scanned for, as `cybertron2/publish_hf.py` and cybertron 1's publisher do);
   - only with `--push`;
@@ -43,6 +52,7 @@ continued from any committed step.
 ```
 python -m cybertron2.engine export RUN... --out DIR
 python -m cybertron2.engine publish RUN... [--push] [--viewer | --no-viewer]     # website files too: by default for finished runs
+python -m cybertron2.engine tables [RUN...] [--force] [--out DIR]     # tables and chart files of published runs (default: those with none)
 python -m cybertron2.engine import DIR --out RUN
 python -m cybertron2.engine fetch RUN_ID [--revision vX.Y] --out RUN
 ```
@@ -66,4 +76,4 @@ None beyond journal.md.
 proposals/run_record.md §6; cybertron 1: `cybertron/export.py`, `publish.py`, `fetch.py`, docs/data_format.md,
 `site/lib/cybertron-data.js`.
 
-*Current as of 24 Oct 2026: D1-1, D1-3, D1-4, D1-5.*
+*Current as of 23 Dec 2026: D1-1, D1-3, D1-4, D1-5, DE-1.*
