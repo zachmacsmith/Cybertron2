@@ -7,8 +7,7 @@ state: waiting
 created: "2026-12-27"
 seq: 188
 parent: ["WR-4"]
-waits_on: ["QC-1"]
-next: "Zach says whether to open the pull request (QC-1); the sweep is not scheduled. Flag tiers added 27 Dec at Zach's suggestion ('Probably should eb differne tiers for hte flags'): answer, compare, context, each with its instruction printed beside it"
+next: "Pull request 191 is open: merge it on Zach's word once its checks pass, then post on the board which commands went. Then the brief's second part: runs linked to threads and the code half of placing loose entries first; model reading after usage resets, 31 Dec 04:00 UTC"
 notes: "27 Dec: pieces 4 to 9 built and tested on claude/records-build, not merged. 7, returning ideas: over four readings by a middle model, seven of eight known returns found; three of the seven were found only under the task's earlier wording and not tried again; the eighth (Q-82, trying and learning, against L-103) missed each time it was read, three times. 8, precedents: the known ruling is among the eight shown for 14 of 20 questions, in the top three for 13. 9, sweep: end to end on a copy, stopped at once when nothing was new; its triage was cautious (0 of 10 called dead or ruled, though the 27 Dec triage called Q-24a dead and Q-29 ruled). Left out: role files, stopping an agent, a pull-request check on commit names, model-written phases, looking-back notes, channels, the bug sweep, other registers"
 started: 27 Dec
 table: in_progress
