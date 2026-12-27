@@ -1,9 +1,10 @@
-"""Claude Code hooks for the records (D2-233, D2-235): the stop check and the commit check. Stdlib only.
+"""Claude Code hooks for the records (D2-233, D2-235, DE-5): the stop check and the commit check. Stdlib only.
 
 stopcheck     (Stop hook) If the reply that is ending makes a promise or an offer ("I'll ...", "shall I ...", "left: ...") and no
               record changed during the turn, send it back once with the reason. Passes when a record (an item, WORK, OPEN or
               DECISIONS) was written or committed after the user's last message, after `records ack "why"`, or when the hook
-              already sent this stop back once (stop_hook_active).
+              already sent this stop back once (stop_hook_active). Before that: if commits here hold records main lacks, send the
+              reply back once to land them (DE-5); an `ack` in the turn passes this too.
 commit-check  (PreToolUse on Bash `git commit`) Refuse a commit whose message lacks the trailers (Agent, Thread; or a subject
               typed `upkeep`), names a thread that is not an item, or puts the trailers outside the last paragraph.
               `records commit` writes the trailers itself and is let through.
@@ -100,6 +101,26 @@ def _recorded_since(t0: float) -> bool:
     return False
 
 
+def _off_main(t0: float) -> str:
+    """Why this turn may not end yet: its checkout holds records main lacks (DE-5), or "" (also when that cannot be read)."""
+    try:
+        if os.path.exists(ACK) and os.path.getmtime(ACK) > t0:
+            return ""
+        sys.path.insert(0, HERE)
+        import records
+        rows = records.unlanded()
+        if not rows:
+            return ""
+        names = "\n- ".join(records.git("log", "-1", "--format=%h %s", c).strip()[:100] for c, _, _ in rows[-3:])
+        more = f"\n(and {len(rows) - 3} earlier)" if len(rows) > 3 else ""
+    except (Exception, SystemExit):                                        # noqa: BLE001  the hook fails open (D2-285)
+        return ""
+    return (f"The stop check (DE-5): {len(rows)} commit(s) here hold records main lacks, so no other session sees them:\n- {names}"
+            f"{more}\nRun: python3 tools/records.py land (on main itself: git pull --rebase, then git push). Zach's standing "
+            "permission for records-only pushes to main is in CLAUDE.md. If they cannot land now, tell him why and run: python3 "
+            "tools/records.py ack \"<why>\". Then end the reply.")
+
+
 def stopcheck() -> int:
     try:
         hook = json.load(sys.stdin)
@@ -111,6 +132,10 @@ def stopcheck() -> int:
     if not tp or not os.path.exists(tp):
         return 0
     ts, text = _last_turn(tp)
+    off = _off_main(_epoch(ts))
+    if off:
+        print(json.dumps({"decision": "block", "reason": off}))
+        return 0
     if not text:
         return 0
     hits = [m.group(0).strip() for m in PROMISE.finditer(text)]
