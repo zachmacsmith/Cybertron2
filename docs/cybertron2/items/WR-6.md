@@ -7,7 +7,7 @@ state: queued
 created: "2026-12-27"
 seq: 201
 parent: ["WR-1"]
-next: Build chat (WR-5) to build; the world loader part agreed with arch and the generator's owner
+next: "Agreed in full (DR-6, DR-7, DR-8). Build chat (WR-5): the list and the count first; then the loader, agreed with arch and the generator's owner"
 notes: started
 started: 27 Dec
 table: in_progress
