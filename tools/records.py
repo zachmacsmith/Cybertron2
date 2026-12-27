@@ -13,7 +13,7 @@ Agents' verbs (each one call; see .claude/skills/records/SKILL.md):
   set ID field=value ...  |  link ID EDGE OTHER [--reason R]  |  close ID --by agent|zach|default|relayed [--note N]
   decide --rule R --area spec/AREA.md --quote Q [--closes Q-n ...] [--replaces D-n] [--parent W-n] [--proposal FILE]
   commit -m SUBJECT [--type T] [--thread W-n] [PATH ...]   (stages the records and PATHs, writes the trailers)
-  render [--check] | check [--strict] | migrate | whoami [NAME]
+  render [--check] | check [--strict] | migrate | whoami [NAME] | agents [CODE]
 Hooks: brief (SessionStart), commit-check (PreToolUse on git commit), stopcheck (Stop).
 Stdlib only.
 """
@@ -49,11 +49,10 @@ PENDING = os.path.join(GITDIR, "records-pending.json")
 WHOAMI = os.path.join(GITDIR, "records-agent")
 TODAY = dt.date.today()
 
-ID_RE = r"(?:D[0-9A-Z]|H|[WQLOC][0-9A-Z]?)-\d+[a-z]?"                     # kind, then the session's code (DV-1), then a number
-# Every new id carries the code of the session that made it (DV-1), so two sessions can never take the same id, whatever branch
+ID_RE = r"(?:D(?:[0-9A-Z]|[A-Z][0-9])|H|[WQLOC](?:[0-9A-Z]|[A-Z][0-9])?)-\d+[a-z]?"     # kind, then the agent's code (DV-1), then a number
+# Every new id carries the code of the agent that made it (DV-1), so two sessions can never take the same id, whatever branch
 # each works on: W2-1 is 37.2's, QV-3 the c2viz session's, D4-9 37.4's. Ids made before 6 Dec keep their bare form (W-107, Q-63).
-# A new session gets a code here before it records anything (`records whoami` refuses a session with none).
-SESSIONS = {"37.1": "1", "37.2": "2", "37.4": "4", "c2viz": "V", "site": "E", "stable": "S", "lead": "Z", "arch": "A", "critic": "R", "builder": "B"}
+# A session is given its code by its first record (tools/records_agents.py); `records agents` lists them.
 KINDS = {"W": "thread", "Q": "ask", "L": "deferred", "O": "offer", "C": "conflict", "D": "decision", "H": "decision"}
 EDGES = ["parent", "waits_on", "blocks", "replaces", "decides", "relates", "bears_on"]   # bears_on: the prospective threads an item will matter to (D2-300)
 BY = ["zach", "agent", "default", "relayed"]
@@ -110,8 +109,11 @@ def parse_value(s: str):
 
 def read_item(path) -> dict:
     with open(path, encoding="utf-8") as f:
-        text = f.read()
-    it = {"path": path}
+        return {"path": path, **parse_item(f.read())}
+
+
+def parse_item(text) -> dict:
+    it = {}
     m = re.match(r"---\n(.*?)\n---\n?(.*)\Z", text, re.S)
     if not m:
         it["body"] = text
@@ -191,6 +193,23 @@ def git(*a, check=False) -> str:
     if check and r.returncode:
         raise SystemExit(r.stderr.strip())
     return r.stdout
+
+
+def read_tree(ref, folder, suffix="") -> dict:
+    """{path: text} of the files a ref holds under a folder, in one read."""
+    rows = [l.split("\t", 1) for l in git("ls-tree", "-r", ref, "--", folder + "/").split("\n") if l]
+    rows = [(m.split()[2], p) for m, p in rows if p.endswith(suffix)]
+    if not rows:
+        return {}
+    data = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, input="".join(f"{b}\n" for b, _ in rows).encode(),
+                          capture_output=True).stdout
+    out, k = {}, 0
+    for _, p in rows:
+        end = data.index(b"\n", k)
+        n = int(data[k:end].split()[2])
+        out[p] = data[end + 1:end + 1 + n].decode("utf-8", "replace")
+        k = end + 2 + n
+    return out
 
 
 _touch_cache: dict = {}
@@ -591,14 +610,10 @@ def agent_name() -> str:
         return os.environ.get("RECORDS_AGENT", "")
 
 
-def session_code(agent=None) -> str:
-    """The session's code for its ids (DV-1); refuses a session without one."""
-    agent = agent if agent is not None else agent_name()
-    code = SESSIONS.get(agent)
-    if not code:
-        raise SystemExit(f"records: the session {agent or '(unset)'!r} has no id code; set it with `records whoami <session>` "
-                         f"(known: {', '.join(sorted(SESSIONS))}), or add a new session's code to SESSIONS in tools/records.py first")
-    return code
+def session_code() -> str:
+    """This session's code for its ids (DV-1), given to it now if it has none."""
+    import records_agents
+    return (records_agents.mine() or records_agents.register())["code"]
 
 
 def next_id(prefix) -> str:
@@ -793,9 +808,7 @@ def cmd_brief(web):
     me = agent_name()
     if not web.items:
         return 0
-    print(f"# The records, {TODAY} (you: {me or 'unset: run python3 tools/records.py whoami <37.2|37.4|...>'})")
-    print("New ids carry the session's code (DV-1): W2-n, Q4-n, LV-n, D2-n (37.2 2, 37.4 4, 37.1 1, c2viz V, site E, stable S, lead Z); "
-          "old ids keep their bare form (W-107).")
+    print(f"# The records, {TODAY} (you: {me or 'not registered; your first record gives you a code'})")
     print("Status answers come from `records status`, not memory; record each event with one call and commit with "
           "`records commit` (skill: .claude/skills/records). A promise or offer in a reply needs a record (stop check).")
     for line in main_news():
@@ -1103,8 +1116,8 @@ def infer_type(paths) -> str:
     return "design"
 
 
-def trailers(agent, threads, p) -> list:
-    out = [f"Agent: {agent}"]
+def trailers(agent, threads, p, code="") -> list:
+    out = [f"Agent: {agent}"] + ([f"Agent-Code: {code}"] if code else [])
     for t in threads:
         out.append(f"Thread: {t}")
     for key, name in (("opens", "Opens"), ("closes", "Closes"), ("decides", "Decides"), ("builds", "Builds")):
@@ -1118,6 +1131,14 @@ ATTRIBUTION = os.environ.get("RECORDS_ATTRIBUTION", "")
 
 def cmd_commit(msg, typ, thread, paths, body, builds):
     p = pending()
+    threads = as_list(thread) or p.get("threads", []) or []
+    session_code()
+    import records_agents
+    card = records_agents.mine()
+    agent = card["name"]
+    log = records_agents.log_subagents(card, threads)
+    if log:
+        p.setdefault("paths", []).append(log)
     if builds:
         p["builds"] = sorted(set(p.get("builds", []) + as_list(builds)), key=num)
     render()
@@ -1127,7 +1148,6 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
     if not staged:
         raise SystemExit("nothing staged")
     typ = typ or infer_type(staged)
-    threads = as_list(thread) or p.get("threads", []) or []
     if not threads and typ != "upkeep":
         raise SystemExit("commit: name a thread (--thread W-n), or --type upkeep (D2-235)")
     main = threads[0] if threads else ""
@@ -1136,11 +1156,8 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
     prob = _check_commit_problem(subject, body or "")
     if prob:
         raise SystemExit("commit: " + prob)
-    agent = agent_name()
-    if not agent:                                                         # never "Agent: unknown" (a rebuilt container loses .git/records-agent)
-        sys.exit("records: no agent name: run `python3 tools/records.py whoami <name>` (e.g. 37.2) or set RECORDS_AGENT, then commit")
     att = [ATTRIBUTION] if ATTRIBUTION else _attribution(agent)
-    text = subject + ("\n\n" + body if body else "") + "\n\n" + "\n".join(trailers(agent, threads, p) + att)
+    text = subject + ("\n\n" + body if body else "") + "\n\n" + "\n".join(trailers(agent, threads, p, card["code"]) + att)
     r = subprocess.run(["git", "commit", "-q", "-F", "-"], cwd=ROOT, input=text, text=True, capture_output=True)
     if r.returncode:
         raise SystemExit(r.stderr + r.stdout)
@@ -1178,7 +1195,7 @@ def _attribution(agent: str = "") -> list:
 
 # ---------------------------------------------------------------------- land (WB-3; DR-2 (2); DE-5)
 # What a records-only pull request may hold: records-automerge.yml merges one that touches nothing else (`records scope`).
-RECORD_RE = re.compile(r"^(docs/cybertron2/(items|spec|proposals|guides)/|docs/cybertron2/(OPEN|WORK|DECISIONS|README|bugs)\.md$"
+RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|spec|proposals|guides)/|docs/cybertron2/(OPEN|WORK|DECISIONS|README|bugs)\.md$"
                        r"|docs/coord/BOARD\.md$|docs/review/)")
 
 
@@ -1404,8 +1421,8 @@ def main_news() -> list:
         out.append(f"! {len(mine)} commit(s) here hold records main lacks, so no other session sees them: "
                    "python3 tools/records.py land")
     here = set(git("rev-list", "origin/main..HEAD").split())
-    theirs = [c for c, _, _ in unlanded("HEAD", "origin/main")                                    # not one's own, landed
-              if not here & set(git("log", "-1", "--format=%(trailers:key=Landed-From,valueonly)", c).split())]
+    theirs = [c for c, rec, _ in unlanded("HEAD", "origin/main")                # not one's own, landed, nor a registration alone
+              if any(not f.startswith("docs/cybertron2/agents/") for f in rec) and not here & set(git("log", "-1", "--format=%(trailers:key=Landed-From,valueonly)", c).split())]
     if theirs:
         out.append(f"! main has {len(theirs)} commit(s) of records this checkout lacks: git merge origin/main (on main: git pull "
                    "--rebase). A branch held to one engine takes the records alone, once its own are landed: "
@@ -1889,7 +1906,10 @@ def main(argv=None) -> int:
     sub.add_parser("render").add_argument("--check", action="store_true")
     sub.add_parser("check").add_argument("--strict", action="store_true")
     sub.add_parser("migrate")
-    sub.add_parser("whoami").add_argument("name", nargs="?")
+    s = sub.add_parser("whoami")
+    s.add_argument("name", nargs="?")
+    s.add_argument("--role", default="")
+    sub.add_parser("agents").add_argument("code", nargs="?", default="")
     sub.add_parser("ack").add_argument("why")
     sub.add_parser("check-commits").add_argument("range")
     sub.add_parser("branches")
@@ -1909,11 +1929,14 @@ def main(argv=None) -> int:
     if c == "check":
         return check(a.strict)
     if c == "whoami":
-        if a.name:
-            session_code(a.name)                                           # DV-1: a session records only once it has a code
-            open(WHOAMI, "w").write(a.name)
-        print(f"{agent_name()} (ids {'W' + SESSIONS[agent_name()] + '-n, Q' + SESSIONS[agent_name()] + '-n, D' + SESSIONS[agent_name()] + '-n' if agent_name() in SESSIONS else 'none: no code'})")
+        import records_agents
+        me = records_agents.register(a.name, a.role) if a.name else records_agents.mine()
+        print(f"{me['name']} (ids W{me['code']}-n, Q{me['code']}-n, D{me['code']}-n)" if me else
+              "not registered: your first record gives you a code (or name yourself: records whoami NAME [--role R])")
         return 0
+    if c == "agents":
+        import records_agents
+        return records_agents.cmd_agents(a.code)
     if c == "new":
         cmd_new(a.kind, a.title, a.owner, a.parent, a.text, a.fields)
         return 0
@@ -1984,4 +2007,5 @@ if __name__ == "__main__":
     import signal
     signal.signal(signal.SIGPIPE, signal.SIG_DFL)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    sys.modules["records"] = sys.modules["__main__"]                     # the other records_* modules share this one's state
     sys.exit(main())

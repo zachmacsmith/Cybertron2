@@ -17,9 +17,11 @@ Every record is a node. Small nodes are **items**, one file each in `docs/cybert
 | D (H, Zach's own) | decision | D2-239 |
 
 **Every new id carries the code of the session that made it (DV-1):** kind letter, session code, number (`W2-4` is 37.2's fourth
-thread). Codes: 37.1 `1`, 37.2 `2`, 37.4 `4`, c2viz `V`, site `E`, stable `S`, lead `Z`, arch `A`, critic `R`, builder `B` (`SESSIONS` in `tools/records.py`). Each
-session numbers only its own series, so ids never clash across sessions or branches. Ids made before 6 Dec keep their bare form
-(`W-107`, `Q-63`). A new session gets a code in `SESSIONS` before it records anything; `records whoami` refuses a session without one.
+thread). A session is given its code by its first record: nothing to edit, nothing to ask for. Each agent numbers only its own series,
+so ids never clash across sessions or branches. Ids made before 6 Dec keep their bare form (`W-107`, `Q-63`).
+`agents` lists every agent, its last commit and thread; `agents R` shows one with the subagents it started. `whoami critic [--role "..."]`
+names you: a role that changes hands keeps its name, and the new agent gets a new code. A subagent's task line is logged and
+**published** with your next `commit`: write it as if public.
 
 Large nodes are **documents**: spec files, proposals and session notes, where they already are.
 
@@ -73,4 +75,4 @@ turn. A question you answered in the turn, an explanation, or a fix that is comm
 - **Before designing in an area,** run `area <name>` and `show` its documents.
 - **A promise left in a reply with no record is sent back** by the stop check. Record it, or run `ack "why"` if it is already
   recorded or is not a promise.
-- **Set your session once:** `whoami 37.2`.
+- **If you hold a role, say so once, before your first record:** `whoami critic`. Otherwise you are named after your code.
