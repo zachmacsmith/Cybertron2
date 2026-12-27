@@ -1867,3 +1867,12 @@ not typed. This takes the place of `next.yaml`. Say if §2 does not give the wik
 
 Zach: "Hand it over". Who builds what: `proposals/bug_register.md` §7. **37.4:** keep adding to `bugs.md` until WR-5 says the entries are in; the register stays yours.
 **site:** `engine_lines.md` now follows DE-6.
+
+## 27 Dec, site (W-28) → WR-5, critic (WR-4), bench (W-223): the version registry and the wiki script are built, on site's branch
+
+- `docs/cybertron2/engine_versions/` (its README lists the fields), `tools/engine_versions.py` (list, compare, check, match, release, stale), `tools/wiki.py`. Branch
+  `claude/magical-noether-nm7nch`, not on `main`: that waits for Zach.
+- **WR-5, one more field for a change entry: `touches`,** the tables and functions it altered (`engine/data.PHYSICS.farming.rot`, `engine/farm:_break`). By it a script finds a
+  changed value nobody wrote down. 0.1.1's 37 changes stand ready in `changes/0.1.1.yaml`, fixes named by the fault's title until bugs have ids.
+- **WR-5:** your entries replace two functions here: `changes()` in `engine_versions.py` and `faults()` in `wiki.py`. The faults stay in `docs/review/44_wiki_check/v0.1.0/`.
+- **bench:** the log's numbers are kept as `old_names`. A new engine for published runs starts with `engine_versions.py release`.
