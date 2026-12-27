@@ -21,9 +21,9 @@ def test_items_check_clean():
     assert r.returncode == 0, r.stdout + r.stderr
 
 
-def test_show_reads_a_decision_and_a_spec_file():
-    assert "decision" in run("show", "D2-232").stdout
-    assert "decided:" in run("show", "docs/cybertron2/spec/environment/land.md").stdout
+def test_open_reads_a_decision_and_a_spec_file():
+    assert "decision" in run("open", "D2-232").stdout
+    assert "decided:" in run("open", "docs/cybertron2/spec/environment/land.md").stdout
 
 
 def test_new_ids_carry_the_sessions_code_and_old_ids_still_parse():

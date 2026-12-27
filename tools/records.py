@@ -8,7 +8,8 @@ are views: their prose is kept in docs/cybertron2/items/_views/<NAME>.md with a 
 they have one, else derived (title from the first heading, summary from the proposals index or a "## Summary" section).
 
 Agents' verbs (each one call; see .claude/skills/records/SKILL.md):
-  show ID | ls ID | tree ID | area NAME | find WORDS | log ID | status [--owner O] | brief | digest | pack ID...
+  open X [entries|links|full] | why X | since [DATE] | sql [QUERY]   (threads as histories: tools/records_threads.py)
+  tree ID | area NAME | find WORDS | surface ID | status [--owner O] [--differ] | brief | digest
   new KIND --title T [--owner O] [--parent P] [--text X] [field=value ...]
   set ID field=value ...  |  link ID EDGE OTHER [--reason R]  |  close ID --by agent|zach|default|relayed [--note N]
   decide --rule R --area spec/AREA.md --quote Q [--closes Q-n ...] [--replaces D-n] [--parent W-n] [--proposal FILE]
@@ -195,21 +196,24 @@ def git(*a, check=False) -> str:
     return r.stdout
 
 
-def read_tree(ref, folder, suffix="") -> dict:
-    """{path: text} of the files a ref holds under a folder, in one read."""
-    rows = [l.split("\t", 1) for l in git("ls-tree", "-r", ref, "--", folder + "/").split("\n") if l]
-    rows = [(m.split()[2], p) for m, p in rows if p.endswith(suffix)]
-    if not rows:
-        return {}
-    data = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, input="".join(f"{b}\n" for b, _ in rows).encode(),
-                          capture_output=True).stdout
-    out, k = {}, 0
-    for _, p in rows:
+def blobs(shas) -> list:
+    """The texts of these blobs, in one read."""
+    data = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, input="".join(f"{b}\n" for b in shas).encode(),
+                          capture_output=True).stdout if shas else b""
+    out, k = [], 0
+    for _ in shas:
         end = data.index(b"\n", k)
         n = int(data[k:end].split()[2])
-        out[p] = data[end + 1:end + 1 + n].decode("utf-8", "replace")
+        out.append(data[end + 1:end + 1 + n].decode("utf-8", "replace"))
         k = end + 2 + n
     return out
+
+
+def read_tree(ref, folder, suffix="") -> dict:
+    """{path: text} of the files a ref holds under a folder."""
+    rows = [l.split("\t", 1) for l in git("ls-tree", "-r", ref, "--", folder + "/").split("\n") if l]
+    rows = [(m.split()[2], p) for m, p in rows if p.endswith(suffix)]
+    return dict(zip([p for _, p in rows], blobs([b for b, _ in rows])))
 
 
 _touch_cache: dict = {}
@@ -680,7 +684,7 @@ def cmd_show(web, i, full=True):
     _list(web, "doc", docs, limit=10)
     if its:
         shown = its[:12]
-        print(f"  mentioned by {len(its)}: " + ", ".join(shown) + (f" and {len(its) - 12} more (ls {nid} --all)" if len(its) > 12 else ""))
+        print(f"  mentioned by {len(its)}: " + ", ".join(shown) + (f" and {len(its) - 12} more (open {nid} links)" if len(its) > 12 else ""))
     if newer:
         print(f"  ! {len(newer)} links newer than this: {', '.join(newer)}")
     return 0
@@ -692,20 +696,6 @@ def _list(web, edge, ids, limit=15, allrows=False):
         print(web.line(o, edge))
     if not allrows and len(ids) > limit:
         print(f"  ... and {len(ids) - limit} more")
-
-
-def cmd_ls(web, i, allrows=False):
-    n = web.node(i)
-    if not n:
-        print(f"{i}: not found")
-        return 1
-    nid = n["id"]
-    print(web.line(nid, "self").strip())
-    for e in EDGES:
-        _list(web, e, as_list(n.get(e)), allrows=allrows)
-    _list(web, "child", web.children.get(nid, []), allrows=allrows)
-    _list(web, "mention", sorted(web.mentions.get(nid, set())), allrows=allrows)
-    return 0
 
 
 def cmd_tree(web, i, depth=0, seen=None):
@@ -755,32 +745,27 @@ def cmd_find(web, words):
     return 0
 
 
-def cmd_log(web, i, limit=12):
-    n = web.node(i)
-    if not n:
-        print(f"{i}: not found")
-        return 1
-    nid = n["id"]
-    related = [nid] + [o for e in EDGES for o in as_list(n.get(e))] + web.children.get(nid, [])
-    pat = "|".join(re.escape(x) for x in related)
-    out = git("log", "--all", f"-{limit * 4}", "-E", f"--grep=\\b({pat})\\b", "--format=%ad %h %s", "--date=short")
-    lines = out.strip().split("\n")[:limit]
-    print("\n".join(l[:160] for l in lines if l))
-    return 0
-
-
-def cmd_status(web, owner=None):
+def cmd_status(web, owner=None, differ=False):
     live = [it for it in web.items.values() if it["kind"] == "thread" and not is_closed(it)
             and (not owner or owner in it.get("owner", ""))]
+    import records_threads as T
+    worked = {i: (st, why) for i, st, why in T.db().execute("select id, state, why from threads")}
+    off = [it for it in live if T.differs(it.get("state", ""), worked[it["id"]][0])]
+    if differ:
+        print(f"{len(off)} of {len(live)} live threads are not as their record says (worked out from what happened):")
+        for it in sorted(off, key=lambda x: (x.get("owner", ""), num(x["id"]))):
+            print(f"  {title_of(it)[:70]} ({it['id']}): says {it.get('state')}, is {worked[it['id']][0]}: {worked[it['id']][1]}")
+        return 0
     by_owner: dict = {}
     for it in live:
         by_owner.setdefault(it.get("owner", "?"), []).append(it)
     for o, its in sorted(by_owner.items()):
-        act = [x for x in its if x.get("state") == "active"]
+        act = [x for x in its if worked[x["id"]][0] == "active"]
         print(f"{o}: {len(its)} live ({len(act)} active)" + ("  ! over the soft limit of 6 active: revisit" if len(act) > 6 else ""))
-        for it in sorted(its, key=lambda x: (x.get("state") != "active", num(x["id"]))):
+        for it in sorted(its, key=lambda x: (worked[x["id"]][0] != "active", num(x["id"]))):
+            st, why = worked[it["id"]]
             nxt = it.get("next") or _left(it.get("notes", ""))
-            print(f"  {title_of(it)[:80]} ({it['id']}, {it.get('state', '')}, touched {it.get('touched', '')})")
+            print(f"  {title_of(it)[:80]} ({it['id']}) {st}: {why}" + (f" [the record says {it.get('state')}]" if it in off else ""))
             if nxt:
                 print(f"      next: {nxt[:150]}")
     asks = [it for it in web.items.values() if it["kind"] == "ask" and not is_closed(it)
@@ -895,28 +880,6 @@ def cmd_surface(web, ids, closed=False):
                 and not as_list(it.get("bears_on"))]
     if untagged:
         print(f"\n({len(untagged)} open deferred items bear on no thread yet: `records.py check` lists them)")
-    return 0
-
-
-def cmd_pack(web, ids):
-    """The context to hand over: each node in full, its links one line each, the files to read, the open asks under it."""
-    print(f"# Context pack: {', '.join(ids)} ({TODAY})\n")
-    print("Read first: CLAUDE.md; .claude/skills/records/SKILL.md (how to record). Then the nodes below.\n")
-    files = set()
-    for i in ids:
-        print("-" * 72)
-        cmd_show(web, i)
-        n = web.node(i) or {}
-        for d in web.mentions.get(n.get("id", i), ()):
-            if d in web.docs:
-                files.add(d)
-        for c in web.children.get(n.get("id", i), []):
-            if not is_closed(web.items[c]):
-                print(web.line(c, "open"))
-    if files:
-        print("\nDocuments that mention these (open as needed):")
-        for f in sorted(files)[:30]:
-            print(f"  {f}: {web.docs[f]['title']}")
     return 0
 
 
@@ -1845,16 +1808,23 @@ def cmd_export(web, out) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("show", "ls", "tree", "log"):
-        s = sub.add_parser(name)
-        s.add_argument("id")
-        s.add_argument("--all", action="store_true")
+    s = sub.add_parser("open", help="a thread, item, document or entry: one page, more on demand")
+    s.add_argument("id")
+    s.add_argument("depth", nargs="?", default="page", choices=["page", "entries", "links", "full"])
+    sub.add_parser("why", help="FILE:LINE, a file, an id or words in the code: what led to it").add_argument("x")
+    s = sub.add_parser("since", help="what changed on your threads since you last asked")
+    s.add_argument("when", nargs="?", default="")
+    s.add_argument("--thread", default="")
+    s.add_argument("--all", action="store_true")
+    sub.add_parser("sql", help="the records as a database, read only").add_argument("query", nargs="?", default="")
+    sub.add_parser("tree").add_argument("id")
     sub.add_parser("area").add_argument("name")
     sub.add_parser("find").add_argument("words", nargs="+")
-    sub.add_parser("status").add_argument("--owner")
+    s = sub.add_parser("status")
+    s.add_argument("--owner")
+    s.add_argument("--differ", action="store_true", help="only the threads whose written state is not what happened")
     sub.add_parser("brief")
     sub.add_parser("digest").add_argument("--limit", type=int, default=8)
-    sub.add_parser("pack").add_argument("ids", nargs="+")
     s = sub.add_parser("surface")
     s.add_argument("ids", nargs="+")
     s.add_argument("--closed", action="store_true")
@@ -1970,28 +1940,24 @@ def main(argv=None) -> int:
     if c == "commit-check":
         from records_hooks import commit_check
         return commit_check()
+    if c in ("open", "why", "since", "sql"):
+        import records_threads as T
+        return {"open": lambda: T.cmd_open(a.id, a.depth), "why": lambda: T.cmd_why(a.x), "since": lambda: T.cmd_since(a.when, a.thread, a.all),
+                "sql": lambda: T.cmd_sql(a.query)}[c]()
     web = Web()
-    if c == "show":
-        return cmd_show(web, a.id)
-    if c == "ls":
-        return cmd_ls(web, a.id, a.all)
     if c == "tree":
         cmd_tree(web, a.id)
         return 0
-    if c == "log":
-        return cmd_log(web, a.id)
     if c == "area":
         return cmd_area(web, a.name)
     if c == "find":
         return cmd_find(web, a.words)
     if c == "status":
-        return cmd_status(web, a.owner)
+        return cmd_status(web, a.owner, a.differ)
     if c == "brief":
         return cmd_brief(web)
     if c == "digest":
         return cmd_digest(web, a.limit)
-    if c == "pack":
-        return cmd_pack(web, a.ids)
     if c == "surface":
         return cmd_surface(web, a.ids, a.closed)
     if c == "branches":

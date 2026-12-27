@@ -52,16 +52,16 @@ turn. A question you answered in the turn, an explanation, or a fix that is comm
 
 | Call | Shows |
 |---|---|
-| `status [--owner 37.2]` | the live threads with their next steps, asks, provisional closes, branches no thread names. **Every status answer comes from here, not from memory.** |
-| `show <id or path>` | the node in full (a document: its summary, outline, decided lines and open questions), its links one line each, what mentions it, and a "links newer" flag |
-| `ls <id> [--all]` | everything linked, one line each |
+| `status [--owner 37.2] [--differ]` | the live threads, their state worked out (and what the record says where that differs; `--differ` lists only those), next steps, asks, provisional closes, branches no thread names. **Every status answer comes from here, not from memory.** |
+| `open <id, path or hash> [entries, links or full]` | one page on a thread, item, document or single entry: what it is, its state **worked out from what happened**, what is open, its last entries. `entries` lists all, `links` everything tied to it, `full` the whole text. This is also what to hand to another agent |
+| `why <file:line, id or words in the code>` | what led to it: the entry, the thread, the decision, Zach's words |
+| `since [date] [--thread W-n or --all]` | what changed on your threads since you last asked |
+| `sql ["select ..."]` | anything else, read only: every entry and item as a database. With no query, its tables |
 | `surface <thread> [--closed]` | everything put off for a thread and its child threads: items that bear on it, wait on it, sit under it or name it (D2-300). Run it when work on a thread begins |
 | `tree W-n` | the thread's sub-threads and items |
 | `area <spec area>` | every decision in it, and the open items |
 | `find <words>` | search |
-| `log <id>` | recent commits on the node and its direct links |
 | `digest` | Zach's asks, the most waited-on first. At most about 8, one choice each, with a recommendation and a default |
-| `pack <ids...>` | the context to hand to another agent, a new thread or a subagent. Paste its output into their prompt |
 | `brief` | runs at session start and after each compaction. Read it before working |
 
 ## Rules
@@ -72,7 +72,7 @@ turn. A question you answered in the turn, an explanation, or a fix that is comm
 - **Decisions only on Zach's own statement,** quoted. A "sure" to your recommendation is "default taken" (`--by default`), not a
   decision.
 - **Every new ask, offer and deferral has a parent thread.** Every code change has a thread (D2-237).
-- **Before designing in an area,** run `area <name>` and `show` its documents.
+- **Before designing in an area,** run `area <name>` and `open` its documents.
 - **A promise left in a reply with no record is sent back** by the stop check. Record it, or run `ack "why"` if it is already
   recorded or is not a promise.
 - **If you hold a role, say so once, before your first record:** `whoami critic`. Otherwise you are named after your code.
