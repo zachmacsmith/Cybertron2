@@ -9,6 +9,7 @@
 - [ideas_that_came_back.md](ideas_that_came_back.md): seven ideas that were noted, returned from other work, and became something.
 - [model_tests/](model_tests/README.md): whether cheaper models can catch returning ideas and write the outlines.
 - [triage_27dec.md](triage_27dec.md): the 173 open questions sorted, and the short list for Zach.
+- [ruling_age.md](ruling_age.md): whether showing a ruling's age, and what came after it, stops it being leaned on too much.
 - [outdated_threads.md](outdated_threads.md): which unfinished threads are out of date, and how.
 
 ## What the website's rebuild gave

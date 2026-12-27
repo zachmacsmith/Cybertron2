@@ -17,7 +17,7 @@ Five readers (a middle model) took the 173 open questions on `main`, with all 57
 ## What the check changed
 
 - **Three "dead" ones were only partly shown** (Q-78, Q-219, Q-246), now "not sure".
-- **One "ruled" one leaned on a decision that had since been replaced,** on another matter (Q-234), now Zach's. A precedent search must show what replaced what.
+- **One "ruled" one leaned on a decision since changed in part,** and about another matter (Q-234), now Zach's. A precedent search must show what replaced what.
 - **One "ruled" one was a stretch** (QA-47), now an agent's.
 - **No clash between rulings survived.** The one found (QA-99, DA-24 against DA-25) is a later ruling amending the earlier. Each reader looked only around its own
   questions, so this does not show there are none.
