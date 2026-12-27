@@ -2,14 +2,14 @@
 id: WR-1
 kind: thread
 state: active
-updated: "2026-12-08"
+updated: "2026-12-27"
 ---
 
 # Record-keeping to enforcement redesign (WR-1)
 
-*active · critic · touched 8 Dec (19 days ago)*
+*active · critic · touched 27 Dec (today)*
 
-> **Next:** Zach to review enforcement_redesign.md and its four open questions ([[QR-1 Whether to adopt the unified three-layer enforcement architecture|QR-1]] to [[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|QR-4]]); arch ([[WA-6 Checks and CI for the overhaul|WA-6]]) and c2viz ([[WV-5 An audit for over-fitting|WV-5]]) to parent their process threads under [[WR-1 Record-keeping to enforcement redesign|WR-1]] when merging; a builder session implements PRs 1 to 4 once approved
+> **Next:** Its four questions are answered. What was planned and is not in place, in order of worth: docs/review/42_enforcement/gaps_27dec.md; first pull request 138 (the privacy gate)
 
 ## What it is
 Opened by critic at Zach's ask (8 Dec 2026) as the umbrella thread for the shift from post-hoc recordkeeping to in-the-moment mechanical enforcement. Folds the records system ([[W-65 The records system|W-65]]) on main, and coordinates folding Checks and CI ([[WA-6 Checks and CI for the overhaul|WA-6]] on arch's branch) and the anti-overfitting practices ([[WV-5 An audit for over-fitting|WV-5]] / proposals/failures_as_evidence.md on c2viz's branch) once those branches land. Design only in this session; no build code written here.

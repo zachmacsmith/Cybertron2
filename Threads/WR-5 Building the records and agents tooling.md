@@ -30,6 +30,7 @@ Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the b
 
 ## Mentioned by
 - [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]]
+- [[W-65 The records system|The records system (W-65)]]
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]
 - [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]]
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]]

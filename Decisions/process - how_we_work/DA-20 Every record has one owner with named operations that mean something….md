@@ -27,5 +27,4 @@ conversation (9 Dec: "One owner per record, with named operations. Writes from o
 - [[QA-102 The two-way core files|The two-way core files (QA-102)]]
 - [[QR-6 Whether the overhaul builds record ownership|Whether the overhaul builds record ownership (QR-6)]]
 - [[QR-8 Whether moving features into packages first|Whether moving features into packages first (QR-8)]]
-- [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

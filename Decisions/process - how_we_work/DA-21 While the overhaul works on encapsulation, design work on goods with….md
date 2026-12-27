@@ -26,7 +26,6 @@ conversation (9 Dec: "PAUSED: Design work on goods with identity, society and wi
 - [[DA-25 The second locality queue amends DA-24|The second locality queue amends DA-24 (DA-25)]]
 - [[QA-99 Gear's carve the defaults the lane took|Gear's carve: the defaults the lane took (QA-99)]]
 - [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
-- [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
 - [[LR-23 Which unused or little-used engine features to delete|Which unused or little-used engine features to delete (LR-23)]]
 - [[Moments acts that meet resistance, and fights decided step by step|Moments: acts that meet resistance, and fights decided step by step]]
 - [[The kernel|The kernel]]

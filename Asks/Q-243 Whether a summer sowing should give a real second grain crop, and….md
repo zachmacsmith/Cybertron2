@@ -2,7 +2,7 @@
 id: Q-243
 kind: ask
 state: open
-updated: "2026-12-08"
+updated: "2026-12-27"
 ---
 
 # Whether a summer sowing should give a real second grain crop, and… (Q-243)
@@ -14,4 +14,4 @@ From the cross-run harvest reading, 29 Nov: farm food in year 1 was 0 to 25% of 
 
 
 ## Linked
-- parent: [[W-212 Narrowdale, the second bicultural world|Narrowdale, the second bicultural world (W-212)]]
+- parent: [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]

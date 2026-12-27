@@ -2,12 +2,14 @@
 id: W-70
 kind: thread
 state: queued
-updated: "2026-11-20"
+updated: "2026-12-27"
 ---
 
 # Verbs and livelihood archetypes, before the engine rework (W-70)
 
-*queued · 37.4 (with Zach) · touched 20 Nov (37 days ago)*
+*queued · 37.4 (with Zach) · touched 27 Dec (today)*
+
+> **Next:** The livelihoods are built: 15 rows with specialisms (engine/livelihoods.py), used by worlds with a `skills` block. Not built: the split of what everyone knows (107 of 161 crafts are still marked known to all), trying and learning ([[Q-82 Trying and learning|Q-82]]), seeded memory by livelihood ([[L-141 How much seeded memory each livelihood starts with|L-141]]). The verb list was never folded (40 verbs). Goes on with [[LR-16 Starting knowledge that differs more between people, a limit on what…|LR-16]]
 
 ## Done so far, and what is left
 scope (20 Nov): the verb list ([[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Q-27]]); livelihood archetypes and specialisation (proposals/livelihood_archetypes.md); [[D2-251 Every technique, fitting and thing to build says what it does and why…|D2-251]], the ladder of detail by familiarity for every technique, fitting and thing to build (today 15 fittings carry a one-line 'does', no technique carries a description, and the knowledge levels aware of, a rough idea and knows exist but choose no detail)

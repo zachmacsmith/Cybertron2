@@ -112,11 +112,11 @@ done: [[DA-25 The second locality queue amends DA-24|DA-25]] items 3, 5a, 5c, 5d
 - [[QA-103 Building's record private|Building's record private (QA-103)]]
 - [[QA-104 The wide interfaces narrowed and the tools' projection entries|The wide interfaces narrowed and the tools' projection entries (QA-104)]]
 - [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|Tests behind the interfaces and each feature's ceilings in its folder (QA-105)]]
+- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
+- [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-22 Locality queue item 5, a parallel lane|Locality queue item 5, a parallel lane (WA-22)]]
 - [[WA-23 Locality queue item 6, a parallel lane|Locality queue item 6, a parallel lane (WA-23)]]
 - [[WA-24 Locality queue item 4, a parallel lane|Locality queue item 4, a parallel lane (WA-24)]]
 - [[LA-6 Death and birth|Death and birth (LA-6)]]
-- [[LA-8 Seven of the buildings' owner's operations set one field whose shape…|Seven of the buildings' owner's operations set one field whose shape… (LA-8)]]
-- [[LA-9 Tests set a building's fields straight into the store|Tests set a building's fields straight into the store (LA-9)]]
-- … and 14 more
+- … and 16 more

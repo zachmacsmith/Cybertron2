@@ -26,5 +26,4 @@ updated: "2026-12-27"
 
 
 ## Mentioned by
-- [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]
 - [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]

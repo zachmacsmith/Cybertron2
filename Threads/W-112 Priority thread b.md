@@ -1,15 +1,15 @@
 ---
 id: W-112
 kind: thread
-state: active
-updated: "2026-12-08"
+state: paused
+updated: "2026-12-27"
 ---
 
 # Priority thread b (W-112)
 
-*active · 37.2 · touched 8 Dec (19 days ago)*
+*paused · 37.2 · touched 27 Dec (today)*
 
-> **Next:** Landing: waits on Zach's answer to [[QA-27 Landing the overhaul's work|QA-27]] (push documents and records to main, tools/records.py as a pull request, design paused until [[OA-1 Build the migration's safety net now, as test code only|OA-1]] and [[OA-3 Make DA-4 enforceable|OA-3]] land) and [[QA-29 Whether the process splits Zach's decisions from engineering that…|QA-29]] (which work waits on asks). Then rewrite target.md as one current document: the experiment and the instrument's version as their own layer (world, packs, instrument, experiment with arms as declared differences: review_8dec.md part 2); [[WA-4 The society layer and what the engine may know about a society|WA-4]], [[WA-5 Levels of abstraction|WA-5]] and [[WA-6 Checks and CI for the overhaul|WA-6]] into their own proposal files; [[QA-1 Whether the engine is split into six parts, each importing only the…|QA-1]], [[QA-2 Whether conditions that another system reads|QA-2]] and [[QA-8 Whether the players and readers keep two contracts|QA-8]] rewritten. With Zach: the sub-threads' asks, [[QA-28 Whether the reply schema is held fixed for a whole stretch|QA-28]], offer [[OA-2 Build the economy atlas as a reader|OA-2]], [[WA-1 Goods with identity|WA-1]]'s proposal.
+> **Next:** Paused: stopped at Zach's word, 11 Dec. On return: settle what is open under it, rewrite target.md as one document, and scope the body's state ([[LR-14 Each person's body state gets one owner and one interface, as the…|LR-14]]) and time within the day ([[LR-15 Time within the day|LR-15]])
 
 ## What it is
 Priority thread b: the engine's architecture overhauled: general mechanisms over typed rows, systems owning only their own specifics, the shared core (registry checks, one condition grammar, one resolver, the phase list), guards and process, built on feature_packages.md and engine_overhaul.md ([[D4-103 The engine overhaul goes ahead, in phases|D4-103]])
@@ -62,7 +62,7 @@ started
 - under it: [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]] (queued)
 - under it: [[WA-5 Levels of abstraction|Levels of abstraction (WA-5)]] (queued)
 - under it: [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]] (benched)
-- under it: [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]] (active)
+- under it: [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]] (paused)
 
 
 ## Mentioned by

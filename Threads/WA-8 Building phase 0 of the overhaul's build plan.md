@@ -1,15 +1,15 @@
 ---
 id: WA-8
 kind: thread
-state: active
-updated: "2026-12-08"
+state: waiting
+updated: "2026-12-27"
 ---
 
 # Building phase 0 of the overhaul's build plan (WA-8)
 
-*active · arch · touched 8 Dec (19 days ago)*
+*waiting · arch · touched 27 Dec (today)*
 
-> **Next:** Wave 0 done: 0.1 the act tour merged (pull request 82); 0.2 the checkpoint property, pull request 84, merging on green. Wave 1 continues as [[WA-11 Building wave 1 of the overhaul's build plan|WA-11]].
+> **Next:** Its steps are merged (pull requests 82 and 84, 8 Dec). Left: asks [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|QA-32]], [[QA-33 Whether simple crafts should start lower now every world learns by…|QA-33]], [[QA-44 How the 33 worlds without the wild layer|QA-44]], then close
 
 ## What it is
 Building phase 0 of the overhaul's build plan: the safety net (0.1 reference bot runs and re-blessing, 0.1b act tour, 0.2 prompt and schema snapshots, 0.3 checkpoint property test, 0.4 CI, 0.5 counters), one short branch and pull request per step ([[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|DA-4]])
@@ -32,7 +32,7 @@ started
 - under it: [[QA-33 Whether simple crafts should start lower now every world learns by…|Whether simple crafts should start lower now every world learns by… (QA-33)]] (open)
 - under it: [[QA-34 Whether phase PRs still wait for Zach's look|Whether phase PRs still wait for Zach's look (QA-34)]] (closed)
 - under it: [[QA-44 How the 33 worlds without the wild layer|How the 33 worlds without the wild layer (QA-44)]] (open)
-- under it: [[WA-9 Behaviour fixes for leftovers 13 to 18|Behaviour fixes for leftovers 13 to 18 (WA-9)]] (active)
+- under it: [[WA-9 Behaviour fixes for leftovers 13 to 18|Behaviour fixes for leftovers 13 to 18 (WA-9)]] (done)
 
 
 ## Mentioned by

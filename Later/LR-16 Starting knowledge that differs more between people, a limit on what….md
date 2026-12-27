@@ -23,3 +23,4 @@ Zach, 27 Dec (spelling corrected): 'this should be managed by starting knowledge
 
 ## Mentioned by
 - [[Q-102 The interface's size|The interface's size (Q-102)]]
+- [[W-70 Verbs and livelihood archetypes, before the engine rework|Verbs and livelihood archetypes, before the engine rework (W-70)]]

@@ -1,19 +1,13 @@
 # All threads
 
 ## Open
-- [[W-215 The craft comparison's third arm|The craft comparison's third arm (W-215)]] (queued)
-- [[W-214 Narrowdale's swapped arm|Narrowdale's swapped arm (W-214)]] (queued)
-- [[W-213 Narrowdale's first arm|Narrowdale's first arm (W-213)]] (queued)
-- [[W-212 Narrowdale, the second bicultural world|Narrowdale, the second bicultural world (W-212)]] (queued)
-- [[W-211 Marchwater's first runs|Marchwater's first runs (W-211)]] (queued)
+- [[W-211 Marchwater's first runs|Marchwater's first runs (W-211)]] (paused)
 - [[W-210 Design the first bicultural world|Design the first bicultural world (W-210)]] (queued)
-- [[W-209 Two arms on a cut-down Fallowmere|Two arms on a cut-down Fallowmere (W-209)]] (queued)
 - [[W-204 200-day monoculture runs on Fallowmere and the Scattering, the five…|200-day monoculture runs on Fallowmere and the Scattering, the five… (W-204)]] (active)
 - [[W-203 Build Fallowmere|Build Fallowmere (W-203)]] (active)
-- [[W-202 World 0 live runs|World 0 live runs (W-202)]] (active)
 - [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]] (active)
 - [[W-113 Consolidating 37.4's threads and the open asks|Consolidating 37.4's threads and the open asks (W-113)]] (active)
-- [[W-112 Priority thread b|Priority thread b (W-112)]] (active)
+- [[W-112 Priority thread b|Priority thread b (W-112)]] (paused)
 - [[W-111 Priority thread a|Priority thread a (W-111)]] (active)
 - [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]] (active)
 - [[W-108 The waters calibrated across many generated environments|The waters calibrated across many generated environments (W-108)]] (active)
@@ -59,15 +53,14 @@
 - [[WA-21 The locality queue|The locality queue (WA-21)]] (paused)
 - [[W-12 Forays trips out into the land and back, with what is found and told|Forays: trips out into the land and back, with what is found and told (W-12)]] (queued)
 - [[WV-12 Design (no build)|Design (no build) (WV-12)]] (paused)
-- [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]] (active)
-- [[WV-11 The ensemble tool|The ensemble tool (WV-11)]] (queued)
+- [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]] (paused)
+- [[WV-11 The ensemble tool|The ensemble tool (WV-11)]] (waiting)
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]] (active)
-- [[WV-10 Design (no build)|Design (no build) (WV-10)]] (queued)
-- [[WA-9 Behaviour fixes for leftovers 13 to 18|Behaviour fixes for leftovers 13 to 18 (WA-9)]] (active)
-- [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (queued)
-- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]] (active)
+- [[WV-10 Design (no build)|Design (no build) (WV-10)]] (waiting)
+- [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (paused)
+- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]] (waiting)
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]] (active)
-- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]] (active)
+- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]] (paused)
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]] (benched)
 - [[WV-6 The generator redesign|The generator redesign (WV-6)]] (active)
 - [[W4-5 How the engine's checks, their worlds, documents and results are…|How the engine's checks, their worlds, documents and results are… (W4-5)]] (active)
@@ -91,15 +84,21 @@
 - [[WE-1 Records reach main by themselves|Records reach main by themselves (WE-1)]] (active)
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]] (active)
 
-## Closed (98)
+## Closed (105)
 - [[W-219 Fallowmere with each household head on Fable 5.2 and the rest on…|Fallowmere with each household head on Fable 5.2 and the rest on… (W-219)]]
 - [[W-218 Opus-heads arms rerun on the code their worlds' 5.5 arms ran on|Opus-heads arms rerun on the code their worlds' 5.5 arms ran on (W-218)]]
 - [[W-217 All-Haiku 5.5 controls of Fallowmere|All-Haiku 5.5 controls of Fallowmere (W-217)]]
 - [[W-216 Opus heads, Haiku households|Opus heads, Haiku households (W-216)]]
+- [[W-215 The craft comparison's third arm|The craft comparison's third arm (W-215)]]
+- [[W-214 Narrowdale's swapped arm|Narrowdale's swapped arm (W-214)]]
+- [[W-213 Narrowdale's first arm|Narrowdale's first arm (W-213)]]
+- [[W-212 Narrowdale, the second bicultural world|Narrowdale, the second bicultural world (W-212)]]
+- [[W-209 Two arms on a cut-down Fallowmere|Two arms on a cut-down Fallowmere (W-209)]]
 - [[W-208 The craft descriptions rewritten to D5-14|The craft descriptions rewritten to D5-14 (W-208)]]
 - [[W-207 The craft lines rewritten to D5-13|The craft lines rewritten to D5-13 (W-207)]]
 - [[W-206 The craft lines triaged to soft limits by level, shorter for the 87…|The craft lines triaged to soft limits by level, shorter for the 87… (W-206)]]
 - [[W-205 Every craft's lines by familiarity|Every craft's lines by familiarity (W-205)]]
+- [[W-202 World 0 live runs|World 0 live runs (W-202)]]
 - [[W-109 The prompt's interface restored|The prompt's interface restored (W-109)]]
 - [[W-105 The founders' seeded lines for every built livelihood|The founders' seeded lines for every built livelihood (W-105)]]
 - [[W-104 Build the after-runs list from live run 1|Build the after-runs list from live run 1 (W-104)]]
@@ -176,6 +175,7 @@
 - [[W-11 Landscapes still to tune|Landscapes still to tune (W-11)]]
 - [[W-10 37.2's spec write-ups owed since 2 and 3 Nov|37.2's spec write-ups owed since 2 and 3 Nov (W-10)]]
 - [[W-9 Compile the generator into specworldgeneration.md|Compile the generator into spec/world/generation.md (W-9)]]
+- [[WA-9 Behaviour fixes for leftovers 13 to 18|Behaviour fixes for leftovers 13 to 18 (WA-9)]]
 - [[W-8 Couple the food web to 37.4's weather and climate|Couple the food web to 37.4's weather and climate (W-8)]]
 - [[W-7 The ecology branch's next steps|The ecology branch's next steps (W-7)]]
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]

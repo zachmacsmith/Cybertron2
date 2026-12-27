@@ -1,15 +1,15 @@
 ---
 id: WV-11
 kind: thread
-state: queued
-updated: "2026-12-08"
+state: waiting
+updated: "2026-12-27"
 ---
 
 # The ensemble tool (WV-11)
 
-*queued · c2viz · touched 8 Dec (19 days ago)*
+*waiting · c2viz · touched 27 Dec (today)*
 
-> **Next:** Scope written (proposals/ranges.md; 02zzzq_pipeline/ranges/profile.md); waits on Zach: [[QV-22 The range tool's scope|QV-22]] (the scope's choices) and [[QV-21 The generator's knobs|QV-21]] (the knobs). Nothing built.
+> **Next:** Scope written (proposals/ranges.md); nothing built. Zach, 27 Dec: 'I still want to come back to' the generator threads, with the restructure: [[QV-21 The generator's knobs|QV-21]], [[QV-22 The range tool's scope|QV-22]]
 
 ## What it is
 The ensemble tool: build about 30 seeds of one statement and show the spread of worlds it makes (livings, people, pressure, ages, refusals), as the common way to see and calibrate the generator's knobs (Zach, 8 Dec: 'My favourite idea is making a common tool to generate like 30 seeds to see what kinda of worlds are produced and making this a common thing')

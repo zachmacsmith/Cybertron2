@@ -28,7 +28,6 @@ updated: "2026-12-08"
 - [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]]
 - [[QA-13 Which dev tools to adopt, run in CI|Which dev tools to adopt, run in CI (QA-13)]]
 - [[QA-27 Landing the overhaul's work|Landing the overhaul's work (QA-27)]]
-- [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]

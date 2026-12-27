@@ -16,7 +16,7 @@ Left from [[Q-218 Ploughing works anyone's oxen when one has none here|Q-218]]; 
 
 
 ## Linked
-- parent: [[W-202 World 0 live runs|World 0 live runs (W-202)]]
+- parent: [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]
 
 
 ## Mentioned by

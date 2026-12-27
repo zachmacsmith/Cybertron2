@@ -48,7 +48,7 @@ started
 - under it: [[W-206 The craft lines triaged to soft limits by level, shorter for the 87…|The craft lines triaged to soft limits by level, shorter for the 87… (W-206)]] (done)
 - under it: [[W-207 The craft lines rewritten to D5-13|The craft lines rewritten to D5-13 (W-207)]] (done)
 - under it: [[W-208 The craft descriptions rewritten to D5-14|The craft descriptions rewritten to D5-14 (W-208)]] (done)
-- under it: [[W-209 Two arms on a cut-down Fallowmere|Two arms on a cut-down Fallowmere (W-209)]] (queued)
+- under it: [[W-209 Two arms on a cut-down Fallowmere|Two arms on a cut-down Fallowmere (W-209)]] (done)
 - under it: [[W-216 Opus heads, Haiku households|Opus heads, Haiku households (W-216)]] (done)
 
 

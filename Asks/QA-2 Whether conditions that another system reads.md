@@ -24,7 +24,6 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
-- [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[Minds what a person sees and how they reply|Minds: what a person sees and how they reply]]

@@ -30,7 +30,7 @@
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 
-## Active threads (40)
+## Active threads (34)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -46,7 +46,7 @@
 - [[W-64 Food, weight and work on one basis|Food, weight and work on one basis (W-64)]]  
   next: the data change merged (49d6d49c); left: salting rate (Q-73), the unit of work in hours (Q-69, default taken…
 - [[W-65 The records system|The records system (W-65)]]  
-  next: the header pass over the spec files and proposals; run threads labelled as such, with their branch (D2-238)…
+  next: Carried on by WR-3, WR-4 and WR-5. Left here: Q-67 (three rules never in Zach's own words), O-1
 - [[W-69 Nutrition worlds|Nutrition worlds (W-69)]]  
   next: after the first build (recipes shown with the batches, the gate check, the fishing bugs and the target rule)…
 - [[W-85 The wave's integrated design|The wave's integrated design (W-85)]]  
@@ -57,8 +57,6 @@
   next: both reads done (sweep.md, generality.md); the proposal waters_general.md with Zach (Q-98, Q-99); then 5b…
 - [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]]  
   next: arch: surveys A and B checked complete against the brief; synthesised into target.md (W-112); close once Zach…
-- [[W-112 Priority thread b|Priority thread b (W-112)]]  
-  next: Landing: waits on Zach's answer to QA-27 (push documents and records to main, tools/records.py as a pull…
 
 **37.4**
 - [[W-113 Consolidating 37.4's threads and the open asks|Consolidating 37.4's threads and the open asks (W-113)]]  
@@ -75,22 +73,12 @@
   next: The scheduler (DA-16) built for the day's existing steps (wave 1.2, WA-11; times calibrate, QA-57); acts at…
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]  
   next: proposal written (proposals/within_day_wakes.md, discussion, from target.md §23, §23b); Zach: QA-22, QA-23…
-- [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]  
-  next: Zach answered 8 Dec (DA-15 shelter, DA-16 scheduler, DA-17 society; QA-51 arch builds wave 0; OA-11 wave 1…
-- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]  
-  next: Wave 0 done: 0.1 the act tour merged (pull request 82); 0.2 the checkpoint property, pull request 84, merging…
-- [[WA-9 Behaviour fixes for leftovers 13 to 18|Behaviour fixes for leftovers 13 to 18 (WA-9)]]  
-  next: Read each, fix on one branch, state how play and prompts change, PR, merge on green (DA-12)
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]  
   next: DA-14 (8 Dec): the body and needs are the overhaul's, built by arch; 37.2's body threads under this one.…
-- [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]  
-  next: Zach's overnight order (9 Dec; DA-19, DA-20, DA-21; docs/review/41_architecture/overnight_9dec.md): 1)…
 
 **bench**
 - [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]  
-  next: Zach's go to build World 0 (monoculture_five_worlds.md §1a): the maker, gate and settle checks, farming acts…
-- [[W-202 World 0 live runs|World 0 live runs (W-202)]]  
-  next: rerun w0_matrix.py and w0_population_compare.py when Haiku 5.5 (about 03:00 UTC) and Haiku 4.5 (about 04:15)…
+  next: World 0 was built and run in November, then set aside (Fallowmere is the benchmark world). Left: the open…
 - [[W-203 Build Fallowmere|Build Fallowmere (W-203)]]  
   next: Fallowmere rebuilt 27 Nov with D5-8 to D5-10 (runs on every river stretch, eight people's seeded crafts, salt…
 - [[W-204 200-day monoculture runs on Fallowmere and the Scattering, the five…|200-day monoculture runs on Fallowmere and the Scattering, the five… (W-204)]]  
@@ -98,7 +86,7 @@
 
 **builder**
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]]  
-  next: watch the first nightly run on main (03:17 UTC); then, after a few code pull requests through the report-only…
+  next: Running on every code change and nightly. Left: whether a failed check may stop a merge (protecting main)…
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]  
   next: Zach's call (Tier 1) whether the behaviour check may fail a pull request; it ran green on pull request 2 in…
 
@@ -112,7 +100,7 @@
 
 **critic**
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]  
-  next: Zach to review enforcement_redesign.md and its four open questions (QR-1 to QR-4); arch (WA-6) and c2viz…
+  next: Its four questions are answered. What was planned and is not in place, in order of worth…
 - [[WR-3 Threads as running histories|Threads as running histories (WR-3)]]  
   next: See docs/review/43_threads/offered.md: items 2, 3, 5 and 7 are this thread's
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]  
@@ -130,7 +118,7 @@
 - [[W-111 Priority thread a|Priority thread a (W-111)]]  
   next: Zach: push the tag engine-runs-1 at 34afb75f (Q-110; this session cannot push tags); open: Q-108 vermin's…
 
-## Waiting threads (12)
+## Waiting threads (15)
 
 **37.2**
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]]  
@@ -157,11 +145,21 @@
   next: Zach: whether to adopt the process (Q4-1) and one engine first (Q4-2); then the free measurement builds (the…
 - [[W4-3 The benchmark worlds again, all Haiku, with the written craft lines on|The benchmark worlds again, all Haiku, with the written craft lines on (W4-3)]]
 
+**arch**
+- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]  
+  next: Its steps are merged (pull requests 82 and 84, 8 Dec). Left: asks QA-32, QA-33, QA-44, then close
+
+**c2viz**
+- [[WV-10 Design (no build)|Design (no build) (WV-10)]]  
+  next: Design written (proposals/sites_and_pins.md); nothing built. Zach, 27 Dec: 'I still want to come back to' the…
+- [[WV-11 The ensemble tool|The ensemble tool (WV-11)]]  
+  next: Scope written (proposals/ranges.md); nothing built. Zach, 27 Dec: 'I still want to come back to' the…
+
 **lead**
 - [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]
 
-## Queued and paused (37)
-[[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] Verbs and livelihood archetypes, before the engine rework, [[W-76 The timber economy|W-76]] The timber economy, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed, [[W-209 Two arms on a cut-down Fallowmere|W-209]] Two arms on a cut-down Fallowmere, [[W-210 Design the first bicultural world|W-210]] Design the first bicultural world, [[W-211 Marchwater's first runs|W-211]] Marchwater's first runs, [[W-212 Narrowdale, the second bicultural world|W-212]] Narrowdale, the second bicultural world, [[W-213 Narrowdale's first arm|W-213]] Narrowdale's first arm, [[W-214 Narrowdale's swapped arm|W-214]] Narrowdale's swapped arm, [[W-215 The craft comparison's third arm|W-215]] The craft comparison's third arm, [[WA-4 The society layer and what the engine may know about a society|WA-4]] The society layer and what the engine may know about a society, [[WA-5 Levels of abstraction|WA-5]] Levels of abstraction, [[WA-6 Checks and CI for the overhaul|WA-6]] Checks and CI for the overhaul, [[WA-21 The locality queue|WA-21]] The locality queue, [[WB-4 Direct-proof checks from neon's invariant proposal|WB-4]] Direct-proof checks from neon's invariant proposal, [[WV-4 The land generator redesigned, scoped|WV-4]] The land generator redesigned, scoped, [[WV-5 An audit for over-fitting|WV-5]] An audit for over-fitting, [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|WV-9]] A sweep of about 100 generated worlds, looked over for gaps, [[WV-10 Design (no build)|WV-10]] Design (no build), [[WV-11 The ensemble tool|WV-11]] The ensemble tool, [[WV-12 Design (no build)|WV-12]] Design (no build)
+## Queued and paused (33)
+[[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] Verbs and livelihood archetypes, before the engine rework, [[W-76 The timber economy|W-76]] The timber economy, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed, [[W-112 Priority thread b|W-112]] Priority thread b, [[W-210 Design the first bicultural world|W-210]] Design the first bicultural world, [[W-211 Marchwater's first runs|W-211]] Marchwater's first runs, [[WA-4 The society layer and what the engine may know about a society|WA-4]] The society layer and what the engine may know about a society, [[WA-5 Levels of abstraction|WA-5]] Levels of abstraction, [[WA-6 Checks and CI for the overhaul|WA-6]] Checks and CI for the overhaul, [[WA-7 The overhaul's build plan|WA-7]] The overhaul's build plan, [[WA-11 Building wave 1 of the overhaul's build plan|WA-11]] Building wave 1 of the overhaul's build plan, [[WA-21 The locality queue|WA-21]] The locality queue, [[WB-4 Direct-proof checks from neon's invariant proposal|WB-4]] Direct-proof checks from neon's invariant proposal, [[WV-4 The land generator redesigned, scoped|WV-4]] The land generator redesigned, scoped, [[WV-5 An audit for over-fitting|WV-5]] An audit for over-fitting, [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|WV-9]] A sweep of about 100 generated worlds, looked over for gaps, [[WV-12 Design (no build)|WV-12]] Design (no build)
 
 ## Decided this week (12)
 - [[D4-127 A refusal that breaks the rest of a person's plan for the day, so…|A refusal that breaks the rest of a person's plan for the day, so… (D4-127)]]

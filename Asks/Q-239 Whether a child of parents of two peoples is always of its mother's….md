@@ -2,7 +2,7 @@
 id: Q-239
 kind: ask
 state: open
-updated: "2026-12-08"
+updated: "2026-12-27"
 ---
 
 # Whether a child of parents of two peoples is always of its mother's… (Q-239)
@@ -14,7 +14,7 @@ Zach's uncertainty, 29 Nov. Default taken: always the mother ([[D5-16 Bicultural
 
 
 ## Linked
-- parent: [[W-212 Narrowdale, the second bicultural world|Narrowdale, the second bicultural world (W-212)]]
+- parent: [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]
 
 
 ## Mentioned by

@@ -22,5 +22,4 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
-- [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]

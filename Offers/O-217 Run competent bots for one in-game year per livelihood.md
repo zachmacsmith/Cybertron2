@@ -2,7 +2,7 @@
 id: O-217
 kind: offer
 state: open
-updated: "2026-12-08"
+updated: "2026-12-27"
 ---
 
 # Run competent bots for one in-game year per livelihood (O-217)
@@ -18,4 +18,4 @@ updated: "2026-12-08"
 
 
 ## Linked
-- parent: [[W-212 Narrowdale, the second bicultural world|Narrowdale, the second bicultural world (W-212)]]
+- parent: [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]

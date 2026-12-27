@@ -2,7 +2,7 @@
 id: Q-241
 kind: ask
 state: open
-updated: "2026-12-08"
+updated: "2026-12-27"
 ---
 
 # Bone is given by nothing in the engine, so a bone hook cannot be made (Q-241)
@@ -14,4 +14,4 @@ updated: "2026-12-08"
 
 
 ## Linked
-- parent: [[W-212 Narrowdale, the second bicultural world|Narrowdale, the second bicultural world (W-212)]]
+- parent: [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]

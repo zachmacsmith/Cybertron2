@@ -37,6 +37,7 @@ started
 
 
 ## Mentioned by
+- [[W-65 The records system|The records system (W-65)]]
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]
 - [[LR-5 Experiments linked to threads|Experiments linked to threads (LR-5)]]
 - [[LR-6 Gaps flagged in the guide layer|Gaps flagged in the guide layer (LR-6)]]

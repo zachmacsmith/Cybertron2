@@ -38,7 +38,6 @@ started
 - [[QA-43 Whether every per-unit state becomes explicit pieces|Whether every per-unit state becomes explicit pieces (QA-43)]]
 - [[QA-64 Whether applying a primitive that an owner defines|Whether applying a primitive that an owner defines (QA-64)]]
 - [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
-- [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]]
 - [[LA-2 Gear's wear is lost at death|Gear's wear is lost at death (LA-2)]]
 - [[LA-5 Gear's piece primitives|Gear's piece primitives (LA-5)]]

@@ -32,7 +32,6 @@ started. 8 Dec: CI, the counters and the dev tools are the critic session's ([[W
 - [[QA-13 Which dev tools to adopt, run in CI|Which dev tools to adopt, run in CI (QA-13)]]
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]]
 - [[QR-1 Whether to adopt the unified three-layer enforcement architecture|Whether to adopt the unified three-layer enforcement architecture (QR-1)]]
-- [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]
 - [[OA-1 Build the migration's safety net now, as test code only|Build the migration's safety net now, as test code only (OA-1)]]
 - [[OA-3 Make DA-4 enforceable|Make DA-4 enforceable (OA-3)]]

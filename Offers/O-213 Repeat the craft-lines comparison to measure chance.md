@@ -2,7 +2,7 @@
 id: O-213
 kind: offer
 state: open
-updated: "2026-12-08"
+updated: "2026-12-27"
 ---
 
 # Repeat the craft-lines comparison to measure chance (O-213)
@@ -18,7 +18,7 @@ updated: "2026-12-08"
 
 
 ## Linked
-- parent: [[W-209 Two arms on a cut-down Fallowmere|Two arms on a cut-down Fallowmere (W-209)]]
+- parent: [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]
 
 
 ## Mentioned by

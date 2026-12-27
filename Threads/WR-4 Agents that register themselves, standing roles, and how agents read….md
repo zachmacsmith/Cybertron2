@@ -41,6 +41,7 @@ started
 
 ## Mentioned by
 - [[DR-4 Two rules against tuning to pass checks|Two rules against tuning to pass checks (DR-4)]]
+- [[W-65 The records system|The records system (W-65)]]
 - [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
 - [[LR-13 The world file's open questions, taken up again with the restructure|The world file's open questions, taken up again with the restructure (LR-13)]]
 - [[LR-21 Two spec texts behind their rulings|Two spec texts behind their rulings (LR-21)]]

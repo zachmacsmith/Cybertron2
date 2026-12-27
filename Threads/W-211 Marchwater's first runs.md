@@ -1,15 +1,15 @@
 ---
 id: W-211
 kind: thread
-state: queued
-updated: "2026-12-08"
+state: paused
+updated: "2026-12-27"
 ---
 
 # Marchwater's first runs (W-211)
 
-*queued · bench · touched 28 Nov (29 days ago)*
+*paused · bench · touched 27 Dec (today)*
 
-> **Next:** Stopped on the 5-hour usage stop (91%): arm 1 finished days 0-8, arm 2 days 0-7. Resume both to day 10 with marchwater.sh once the window resets, on Zach's word; then read the runs
+> **Next:** Stopped by the 5-hour usage limit (arm 1 after day 8, arm 2 after day 7). Continue to day 10 only if Zach wants it; then read the runs
 
 ## What it is
 Zach, 28 Nov. After the claim hole's fix ([[D5-20 A claim on a building or herd that another household or person holds…|D5-20]]).

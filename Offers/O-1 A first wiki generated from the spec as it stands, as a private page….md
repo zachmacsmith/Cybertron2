@@ -23,4 +23,5 @@ updated: "2026-11-20"
 
 
 ## Mentioned by
+- [[W-65 The records system|The records system (W-65)]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]

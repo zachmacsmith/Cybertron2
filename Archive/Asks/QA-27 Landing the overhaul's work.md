@@ -25,5 +25,4 @@ updated: "2026-12-27"
 
 ## Mentioned by
 - [[QA-29 Whether the process splits Zach's decisions from engineering that…|Whether the process splits Zach's decisions from engineering that… (QA-29)]]
-- [[W-112 Priority thread b|Priority thread b (W-112)]]
 - *and 1 index or audit notes*

@@ -2,14 +2,14 @@
 id: W-65
 kind: thread
 state: active
-updated: "2026-12-08"
+updated: "2026-12-27"
 ---
 
 # The records system (W-65)
 
-*active · 37.2 · touched 20 Nov (37 days ago)*
+*active · 37.2 · touched 27 Dec (today)*
 
-> **Next:** the header pass over the spec files and proposals; run threads labelled as such, with their branch ([[D2-238 Branches|D2-238]]); check the desk once opened, and after the 22 Nov refresh
+> **Next:** Carried on by [[WR-3 Threads as running histories|WR-3]], [[WR-4 Agents that register themselves, standing roles, and how agents read…|WR-4]] and [[WR-5 Building the records and agents tooling|WR-5]]. Left here: [[Q-67 Confirm three rules the sessions follow without your own words behind…|Q-67]] (three rules never in Zach's own words), [[O-1 A first wiki generated from the spec as it stands, as a private page…|O-1]]
 
 ## What it is
 Tracking threads automatically (Zach, 20 Nov: "Go build it", after 02zzp): a structured thread registry (threads.yaml) WORK.md is generated from, a session-start brief and a stop check as Claude Code hooks, truth checks on every push to main, and a status page refreshed weekly

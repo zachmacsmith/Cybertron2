@@ -25,7 +25,7 @@ Zach, 28 Nov ([[D5-16 Bicultural worlds|D5-16]]). Design note first, grounded in
 - under it: [[D5-19 Seeded lines are never trimmed silently|Seeded lines are never trimmed silently (D5-19)]] (live)
 - under it: [[D5-20 A claim on a building or herd that another household or person holds…|A claim on a building or herd that another household or person holds… (D5-20)]] (live)
 - under it: [[Q-232 The claim hole|The claim hole (Q-232)]] (closed)
-- under it: [[W-211 Marchwater's first runs|Marchwater's first runs (W-211)]] (queued)
+- under it: [[W-211 Marchwater's first runs|Marchwater's first runs (W-211)]] (paused)
 
 
 ## Mentioned by

@@ -1,15 +1,15 @@
 ---
 id: WV-9
 kind: thread
-state: queued
-updated: "2026-12-08"
+state: paused
+updated: "2026-12-27"
 ---
 
 # A sweep of about 100 generated worlds, looked over for gaps (WV-9)
 
-*queued · c2viz · touched 8 Dec (19 days ago)*
+*paused · c2viz · touched 27 Dec (today)*
 
-> **Next:** Done 8 Dec: sweep_gaps.md written; [[QV-19 Which of the generator's structural limits found by the two 100-world…|QV-19]] (which structural limit to rebuild first) and [[OV-22 Refuse by name the two place pins the generator accepts and never…|OV-22]] (the two unread place pins) open
+> **Next:** The sweep is done (sweep_gaps.md), but Zach, 27 Dec: 'the 100 worlds I don't think I properly dug into'. Go through its gaps with Zach when the generator is taken up again ([[QV-19 Which of the generator's structural limits found by the two 100-world…|QV-19]], [[OV-22 Refuse by name the two place pins the generator accepts and never…|OV-22]])
 
 ## What it is
 A sweep of about 100 generated worlds, looked over for gaps (Zach, 8 Dec: 'Can you try generating a bunhc of worlds. Like 100 different ones. And then look for gpas')

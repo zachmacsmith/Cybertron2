@@ -2,7 +2,7 @@
 id: L-201
 kind: deferred
 state: open
-updated: "2026-12-08"
+updated: "2026-12-27"
 ---
 
 # founders.py has seeded-line templates only for the basics, people… (L-201)
@@ -16,5 +16,5 @@ updated: "2026-12-08"
 
 
 ## Linked
-- parent: [[W-202 World 0 live runs|World 0 live runs (W-202)]]
+- parent: [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]
 - bears on: [[W-85 The wave's integrated design|The wave's integrated design (W-85)]]

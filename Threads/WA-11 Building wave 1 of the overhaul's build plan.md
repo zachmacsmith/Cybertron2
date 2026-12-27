@@ -1,15 +1,15 @@
 ---
 id: WA-11
 kind: thread
-state: active
-updated: "2026-12-09"
+state: paused
+updated: "2026-12-27"
 ---
 
 # Building wave 1 of the overhaul's build plan (WA-11)
 
-*active · arch · touched 9 Dec (18 days ago)*
+*paused · arch · touched 27 Dec (today)*
 
-> **Next:** Zach's overnight order (9 Dec; [[DA-19 On the overhaul branch, a commit that only moves code leaves the…|DA-19]], [[DA-20 Every record has one owner with named operations that mean something…|DA-20]], [[DA-21 While the overhaul works on encapsulation, design work on goods with…|DA-21]]; docs/review/41_architecture/overnight_9dec.md): 1) ratchets on the AST (writes and reads from outside each record's owner, largest import cycle, imports inside functions, each package's imports into the engine, slot kinds per package); 2) cheap cleanups (hoist imports that move without a cycle, fix clashing aliases: PK is packs and packages); 3) the herds owner, then the report; 4) the body and goods owners, unifying their duplicated jobs; 5) people, buildings, parcels; 6) merge wild's slots into a few general hooks checked against declared signatures; 7) the second package
+> **Next:** Paused with the overhaul: stopped at Zach's word, 11 Dec. The work goes on under [[WA-21 The locality queue|WA-21]] (the locality queue), on claude/arch-overhaul; asks [[QA-58 How the night's parts go onto the scheduler|QA-58]], [[QA-59 Whether the item and craft tables' row order becomes explicit before…|QA-59]]
 
 ## What it is
 Building wave 1 of the overhaul's build plan: the joins (1.1 per-world context, 1.2 the scheduler of [[DA-16 Time within the day runs on a more general scheduler with clear…|DA-16]], 1.3 seed steps, 1.4 rows by feature), structural, one short branch and pull request per step, each leaving the behaviour check's six worlds and the act tour unchanged
@@ -55,7 +55,6 @@ started
 - [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[QR-8 Whether moving features into packages first|Whether moving features into packages first (QR-8)]]
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
-- [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]]
 - [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - [[WA-21 The locality queue|The locality queue (WA-21)]]
 - [[WR-2 A review of the engine's overhaul against its design and build plan|A review of the engine's overhaul against its design and build plan (WR-2)]]

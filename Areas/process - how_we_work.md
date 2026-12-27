@@ -59,7 +59,7 @@
 - [[QA-40 Whether goods with identity is built as proposed|Whether goods with identity is built as proposed (QA-40)]] (open)
 - [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]] (waiting)
 - [[W-85 The wave's integrated design|The wave's integrated design (W-85)]] (active)
-- [[W-112 Priority thread b|Priority thread b (W-112)]] (active)
+- [[W-112 Priority thread b|Priority thread b (W-112)]] (paused)
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]] (active)
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]] (active)
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]] (queued)
