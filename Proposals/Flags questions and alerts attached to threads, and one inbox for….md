@@ -35,8 +35,9 @@ Claude Code's own messages between sessions are used only to wake an agent that 
 | Kind | question, looks like (an older thing), concern, note |
 | Line | under 30 words, written so it can be read out to Zach as it is |
 | Evidence | the quoted words, and where they are |
+| Group | optional: the pool of related flags it belongs to |
 | Write-up | optional: a path to a longer file |
-| State | open, asked of Zach, settled, rejected, lapsed; with who and one line of why |
+| State | open, asked of Zach, settled, rejected; with who and one line of why |
 
 - **Different from an ask (Q-).** An ask needs Zach. A flag is for the agent; the agent settles most and raises with Zach only what is his.
   It then becomes an ask, linked.
@@ -73,10 +74,31 @@ It gave six forgotten questions; two it marked high confidence, and the quotes o
 It also advised folding the packages thread ([[W-43 The engine as feature packages|W-43]]) under the overhaul, the times-of-day note ([[L-102 Acting at different times of the day, as one general system|L-102]]) under [[WA-2 Time within a day as a spine seam|WA-2]], and keeping [[L-106 MAJOR what the engine remembers and settles for agents, and…|L-106]] apart, since it also
 covers memory. Whether the questions are worth asking is Zach's to judge. The cost: about 190,000 tokens for three pairs, because it read whole proposals.
 
-## Keeping it small
+## Keeping it from swamping the work
 
-- **The danger is one more pile.** 172 asks and 33 offers are open now. So: at most three automated flags on a thread at once; an automated
-  note not looked at in 14 days of work on its thread lapses; and each check's rejection rate is kept, a check mostly rejected being switched off.
+No fixed limits on flags (Zach, 27 Dec: "arbitrary limits isn't something we should set but more just about limiting the systems that raise them").
+A cap hides a pile without mending its cause.
+
+- **Limit the source.** A check runs at set moments (a thread opened, its design written, an old thread tidied), not all the time. Its cost and
+  how many of its flags proved useful are shown, and Zach decides whether it goes on.
+- **Pool what is related.** Flags about the same thing become one group with one line, linked to its members, and settled together. The
+  group is itself a link between the threads it touches.
+- **Never in the way.** Flags show as one line until opened. They stay out of Zach's questions unless an agent working on that thread raises one.
+- **A quiet thread's flags stay quiet.** They wait with the thread and come up when someone returns to it.
+- **Tidying old threads is its own job,** run now and then, not mixed into live work.
+
+**If they pile up, ask which of three it is:**
+
+| Cause (Zach's) | How it would show | What to do |
+|---|---|---|
+| Made faster than one person can answer | many at once, from few threads, while agents run alone | agents settle more themselves; ask in groups |
+| Too many false alarms | most looked at are rejected | change or stop that check |
+| Not grouped | many on one subject | pool them |
+
+**The open questions today (Q-, 172) look like the first and third.** 132 of them were made in two weeks (45 from 23 to 29 Nov, 87 from 7 to 13 Dec, when
+agents ran through the night). Eight threads hold 91; one paused thread holds 29. 58 sit on threads nobody is working on. How many were
+never worth asking cannot be read from the records, since they do not mark it.
+
 - **Not built:** channels, private messages, read receipts, threads of replies. A flag has one answer. Talk that needs more is a thread or a session message.
 - **The board** stays for announcements to everyone, or goes once flags work.
 
@@ -110,6 +132,7 @@ covers memory. Whether the questions are worth asking is Zach's to judge. The co
 - **27 Dec 2026:** written from Zach's ideas: a question or alert attached to a thread by other agents or automated systems, "Hey this automated
   system said this looks similar to this previous thing we did, did we forget about X?", an inbox, and "I wouldn't want to overbuild". Zach
   leans to keeping it in the repository ("I would have control").
+- **27 Dec 2026:** the caps and the 14-day lapse removed at Zach's word; sources limited, related flags pooled, three causes of a pile told apart.
 
 ## Sources
 
