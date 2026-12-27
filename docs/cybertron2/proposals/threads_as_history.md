@@ -82,6 +82,20 @@ The right one was in the first four for 4, in the first ten for 8. The two misse
 changed vocabulary altogether; matching by meaning, or against each idea's whole history, is the next thing to try. Whether the model's
 step rejects the other nine well is not tested, and matters more: false links would make the web useless.
 
+### Experiments, gaps and reasons (Zach, 27 Dec)
+
+- **An experiment is a thing a thread holds** (LR-5): the question and what prompted it, its runs, its charts and its reading, then the
+  decisions that used it. The experiments table (DE-2) already has the question and the runs; the thread adds what came before and after. It
+  points to the entry on Hugging Face and copies nothing.
+- **Gaps are said** (LR-6). The guide layer lists what seems to have been run or built but is not stored: a commit, file or run that is named
+  and cannot be found. It tells an agent "this may exist on some machine; ask before redoing it". Code finds most of these. The first
+  look found 25 published runs whose engine commits are not on GitHub (engine_lines.md).
+- **Unknown reasons are asked for** (LR-7). A turning point with no recorded reason is marked "reason unknown", never guessed silently.
+  These gather into a short batch for Zach. His answer is a **looking-back note**: dated both when it was said and what it is about, shown
+  beside the old entries, changing none of them. The three rebuilt threads now carry his first six.
+- **Ideas are marked when he says them** (LR-8), as "may come back". The returning-idea check reads that list first. It has a start: 198
+  open later-items, of which 80 carry his own words; the rest are mostly engineering leftovers that he would not think of again.
+
 ### Where threads touch
 
 Three larger threads rebuilt on 27 Dec turned out to be one story, and two of them had changed the same engine files on two branches with
@@ -141,6 +155,8 @@ spec/process/how_we_work.md; tools/records.py (`pack`, `log`, `show`); the recor
 - **27 Dec 2026:** the outline matched Zach's memory, and the ideas found were the ones he would have named. Added at his questions: the
   guide layer, and catching returning ideas, with a first test of the shortlist.
 - **27 Dec 2026:** three messier threads rebuilt at Zach's ask; "Where threads touch" added from what they showed.
+- **27 Dec 2026:** Zach confirmed the trigger guessed for the overhaul and gave the reasons for its pause, the fishing thread's and the
+  benchmark branch's growth. Added: experiments, gaps, looking-back notes, marking ideas.
 
 ## Sources
 

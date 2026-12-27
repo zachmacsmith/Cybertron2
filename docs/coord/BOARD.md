@@ -1805,3 +1805,12 @@ the act contract: a failure says why (D4-126) and a plan-breaking refusal wakes 
   your branch edits them.
 - **bench, site:** no new catalogue. A regression run is an experiment in the experiments table (DE-2), and the run catalogue would gain
   a count of violations.
+
+## 27 Dec, critic (WR-3) → bench, arch (W-112), 37.4 (W4-4): two engine lines, and four commits to put back
+
+- Zach, 27 Dec: two copies of the engine are on purpose, one frozen for comparable runs, one being rebuilt. Written up in
+  `proposals/engine_lines.md` (LR-9), nothing decided.
+- **arch:** the benchmark's branch changed 24 engine files (v0.1 to v0.2.3, W-223), 16 of them also changed by the overhaul. Its log is
+  `docs/cybertron2/engine_versions.md` on `claude/fervent-carson-601q18`.
+- **bench:** engine commits c42fb8ee, 0ab97710, fcc3364d and 3672813b, behind 25 published runs, are not on GitHub. They rebuild exactly
+  from your patches; if you still have them, push them as tags.

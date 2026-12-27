@@ -467,7 +467,7 @@ Livelihood lines were merged, stage 5 begun and the waters studied across many w
 - 419. 11-24 05:05 **decision** tests by module (D2-355); techniques' fields apart (D2-356); site material's work added to the cost (D2-357)
 - 420. 11-24 05:12 **build** resume after the interrupt: what is done, the new rules (D2-353, D2-355, D2-356), what is left
 
-## New content frozen; a stable engine first (2026-11-24 to 2026-11-28, 92 entries)
+## New content frozen; a stable engine first (2026-11-24 to 2026-11-28, 93 entries)
 
 The remaining stages stopped behind a stable engine for comparing models, which took over the fault list.
 
@@ -529,37 +529,38 @@ The remaining stages stopped behind a stable engine for comparing models, which 
 - 476. 11-24 **ask** Hollinford without leather (Q-97, closed)
 - 477. 11-24 **ask** One clock for the water's food before anything is sized (Q-98, closed)
 - 478. 11-24 **ask** How much of the waters made general comes before live run 2 (Q-99, open)
-- 479. 11-25 01:44 **run** the live check restarted cleanly (the first launch's orphaned processes shared the run directories; discarded)
-- 480. 11-25 01:52 **fix** two faults from Eelmouth's live check: an act word that is also a craft one knows is read as the craft where the act names nothing or is not in this world (the hunting dr
-- 481. 11-25 02:07 **run** the live check read: both runs clean of errors, five engine faults found and fixed
-- 482. 11-25 02:15 **fix** the gate's all-Haiku check (P17) reads the weakest tier as the cast's 'rest' model's family, any version: an all-Haiku 4.5 world had passed while an all-Haiku 5.5 one was
-- 483. 11-25 02:23 **fix** the act word read as a craft only where the act is not in this world: the earlier rule also took 'watch' a field for the field-guarding craft (stage 4's watch test)
-- 484. 11-25 02:39 **talk** next step: the pending fixes, the full suite, the tag
-- 485. 11-25 02:39 **offer/ask** ask: the drive name clash, rename the hunting method
-- 486. 11-25 03:10 **fix** wip: the hunting method renamed 'hunting drive' (Q-109; old worlds read on load; the registries refuse a shared name and a way of no craft); the all-Haiku check a warning
-- 487. 11-25 03:16 **talk** next step: the full suite, then main and the tag
-- 488. 11-25 03:16 **fix** the even split shares the household's stores only, after what each carries (one's own hands are one's own), and the morning says the food was shared out; the raids' repla
-- 489. 11-25 03:54 **talk** deferred: fishing at a home feeds little, against the shallows' 11.4x (checked together)
-- 490. 11-25 03:54 **talk** main at 34afb75f passed the full suite; the tag refused by this session's access, asked of Zach
-- 491. 11-25 12:11 **talk** Q-108 with bench's numbers from the 200-day arms
-- 492. 11-25 **later** Fishing at a home feeds little (L-192, open)
-- 493. 11-25 **offer** Set up the live check (O-6, closed)
-- 494. 11-25 **ask** Which worlds the stable engine's acceptance and the comparative runs… (Q-107, closed)
-- 495. 11-25 **ask** Vermin's sudden illness saturates in every world (Q-108, closed)
-- 496. 11-25 **ask** The hunting method 'drive' (Q-109, open)
-- 497. 11-25 **ask** The engine-runs-1 tag could not be pushed (Q-110, open)
-- 498. 11-25 **ask** Whether a household short of food with no share rule in its book… (Q-221, open)
-- 499. 11-26 22:38 **fix** wip: a hungry meal names the household's rule that kept the food back and what it kept, at or under its floor too (the Meades starved told 'nothing more'); an empty store
-- 500. 11-26 **ask** Whether a household's keep floor yields when its people are starving (Q-111, closed)
-- 501. 11-26 **ask** The arrival view counts the viewer (Q-224, closed)
-- 502. 11-26 **ask** Whether a household's 'keep at least' floor yields when its people… (Q-226, closed)
-- 503. 11-27 06:53 **fix** wip: a too-heavy-to-set-off reply's acts read as the interface writes them, so 'go' sets off (bench: 0 departures from 108 lighten calls); its goods shown finely (no '0 s
-- 504. 11-27 07:03 **fix** wip: the carry limits shown (the go act: on foot, a pack basket, a handcart, a pack ox, from the data) and what the carrying gear does (a pack basket: 15 kg more on the r
-- 505. 11-27 07:14 **offer/ask** the weir, heavy-load and carrying fixes on main; ask: D5-2's 'does' for every technique
-- 506. 11-27 **later** D5-2's 'every technique with what it does' not met (L-204, open)
-- 507. 11-27 **ask** D5-2 only partly met (Q-112, open)
-- 508. 11-28 06:40 **decision** Zach: a rule's floor holds even when its people starve; the rules are theirs to change (D6-1, closes Q-111)
-- 509. 11-28 06:52 **offer/ask** ask: yesterday's refusals in the morning
-- 510. 11-28 19:57 **build** vermin's sudden illness scaled to the worlds' own rat densities (stores.ILLNESS rats 120 to 1200: x1.3 at a home's usual exposure, not x1.9 to x3 everywhere), D2-149's ba
-- 511. 11-28 **decision** A household's or a person's rules hold as written, a keep floor… (D6-1, live)
-- 512. 11-28 **ask** Yesterday's refusals do not reach the next morning's plan (Q-113, open)
+- 479. 11-24 **looking back** Why it was paused: "because of the prompting and other issues making me want to do the restructure". (Zach, 2026-12-27, looking back)
+- 480. 11-25 01:44 **run** the live check restarted cleanly (the first launch's orphaned processes shared the run directories; discarded)
+- 481. 11-25 01:52 **fix** two faults from Eelmouth's live check: an act word that is also a craft one knows is read as the craft where the act names nothing or is not in this world (the hunting dr
+- 482. 11-25 02:07 **run** the live check read: both runs clean of errors, five engine faults found and fixed
+- 483. 11-25 02:15 **fix** the gate's all-Haiku check (P17) reads the weakest tier as the cast's 'rest' model's family, any version: an all-Haiku 4.5 world had passed while an all-Haiku 5.5 one was
+- 484. 11-25 02:23 **fix** the act word read as a craft only where the act is not in this world: the earlier rule also took 'watch' a field for the field-guarding craft (stage 4's watch test)
+- 485. 11-25 02:39 **talk** next step: the pending fixes, the full suite, the tag
+- 486. 11-25 02:39 **offer/ask** ask: the drive name clash, rename the hunting method
+- 487. 11-25 03:10 **fix** wip: the hunting method renamed 'hunting drive' (Q-109; old worlds read on load; the registries refuse a shared name and a way of no craft); the all-Haiku check a warning
+- 488. 11-25 03:16 **talk** next step: the full suite, then main and the tag
+- 489. 11-25 03:16 **fix** the even split shares the household's stores only, after what each carries (one's own hands are one's own), and the morning says the food was shared out; the raids' repla
+- 490. 11-25 03:54 **talk** deferred: fishing at a home feeds little, against the shallows' 11.4x (checked together)
+- 491. 11-25 03:54 **talk** main at 34afb75f passed the full suite; the tag refused by this session's access, asked of Zach
+- 492. 11-25 12:11 **talk** Q-108 with bench's numbers from the 200-day arms
+- 493. 11-25 **later** Fishing at a home feeds little (L-192, open)
+- 494. 11-25 **offer** Set up the live check (O-6, closed)
+- 495. 11-25 **ask** Which worlds the stable engine's acceptance and the comparative runs… (Q-107, closed)
+- 496. 11-25 **ask** Vermin's sudden illness saturates in every world (Q-108, closed)
+- 497. 11-25 **ask** The hunting method 'drive' (Q-109, open)
+- 498. 11-25 **ask** The engine-runs-1 tag could not be pushed (Q-110, open)
+- 499. 11-25 **ask** Whether a household short of food with no share rule in its book… (Q-221, open)
+- 500. 11-26 22:38 **fix** wip: a hungry meal names the household's rule that kept the food back and what it kept, at or under its floor too (the Meades starved told 'nothing more'); an empty store
+- 501. 11-26 **ask** Whether a household's keep floor yields when its people are starving (Q-111, closed)
+- 502. 11-26 **ask** The arrival view counts the viewer (Q-224, closed)
+- 503. 11-26 **ask** Whether a household's 'keep at least' floor yields when its people… (Q-226, closed)
+- 504. 11-27 06:53 **fix** wip: a too-heavy-to-set-off reply's acts read as the interface writes them, so 'go' sets off (bench: 0 departures from 108 lighten calls); its goods shown finely (no '0 s
+- 505. 11-27 07:03 **fix** wip: the carry limits shown (the go act: on foot, a pack basket, a handcart, a pack ox, from the data) and what the carrying gear does (a pack basket: 15 kg more on the r
+- 506. 11-27 07:14 **offer/ask** the weir, heavy-load and carrying fixes on main; ask: D5-2's 'does' for every technique
+- 507. 11-27 **later** D5-2's 'every technique with what it does' not met (L-204, open)
+- 508. 11-27 **ask** D5-2 only partly met (Q-112, open)
+- 509. 11-28 06:40 **decision** Zach: a rule's floor holds even when its people starve; the rules are theirs to change (D6-1, closes Q-111)
+- 510. 11-28 06:52 **offer/ask** ask: yesterday's refusals in the morning
+- 511. 11-28 19:57 **build** vermin's sudden illness scaled to the worlds' own rat densities (stores.ILLNESS rats 120 to 1200: x1.3 at a home's usual exposure, not x1.9 to x3 everywhere), D2-149's ba
+- 512. 11-28 **decision** A household's or a person's rules hold as written, a keep floor… (D6-1, live)
+- 513. 11-28 **ask** Yesterday's refusals do not reach the next morning's plan (Q-113, open)

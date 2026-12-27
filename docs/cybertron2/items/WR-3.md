@@ -8,7 +8,7 @@ created: "2026-12-27"
 seq: 186
 parent: ["WR-1"]
 relates: ["LR-3"]
-next: "Zach compares three more rebuilt threads (fishing and hunting, the engine's rework, the population benchmark) with his memory; then the test of the returning-idea check on all later-items with a cheap model (Zach: yes, next)"
+next: The returning-idea check tried with a cheap model, against the 80 open later-items that carry Zach's words (LR-8), and a cheap model's outline of one thread against the one Zach confirmed; then his answers on engine_lines.md and the proposal's open questions
 notes: started
 relates_why: ["LR-3: LR-3 asked for a dated log on each thread; this proposal takes it up"]
 started: 27 Dec

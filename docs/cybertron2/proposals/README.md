@@ -372,6 +372,7 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | [beliefs_and_values.md](beliefs_and_values.md) | customs and values held by people and passed on (to children, by exposure), distinct from know-how; cultural evolution | 37.2 (with 37.3, 37.4) | flagged for later (OPEN L-25) |
 | [test_infrastructure.md](test_infrastructure.md) | where the engine's checks, their worlds, documents and results live: checks grouped by the question they answer, rules read from any run's journal, one job per world, cards and trials beside the feature | 37.4 | discussion (27 Dec 2026). Nothing decided, nothing built. |
 | [threads_as_history.md](threads_as_history.md) | threads as running histories kept up by themselves: entries that never change, groups that can be redone, a generated view of what is true now, ideas followed across threads, handing over to a new agent; a trial on the website thread | critic | discussion |
+| [engine_lines.md](engine_lines.md) | a frozen engine for benchmark runs beside the one being rebuilt; every version a published run used tagged and runnable; runs labelled by what they are for; the published runs' versions measured | critic, for arch and bench | discussion |
 | 23 Oct | Objects placed in the world: leave on a parcel, noticed by anyone, whose they are | discussion (to explore) | [objects_in_world.md](objects_in_world.md) |
 | 23 Oct | Fences, hedges and stone walls as field works that keep beasts in or out | discussion | [fences.md](fences.md) |
 | 23 Oct | The senses: an eye for the land (some have none) and signs of bareness scaled by how bare | partly accepted: D4-50 | [senses.md](senses.md) |
@@ -524,3 +525,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 24 Dec | Runs in one flat list, named by the engine from start, world and models, with an id each; an experiments table in the repository groups them | accepted: DE-2, DE-3 | [run_data_interface.md](run_data_interface.md) |
 | 27 Dec | one structure for the engine's checks, their worlds, documents and results; rules read from any run's journal | discussion | [test_infrastructure.md](test_infrastructure.md) |
 | 27 Dec | threads as running histories, captured by code, tidied by a model, explained by agents; trial on the website thread | discussion | [threads_as_history.md](threads_as_history.md) |
+| 27 Dec | a frozen engine line for benchmark runs beside the one being rebuilt | discussion | [engine_lines.md](engine_lines.md) |
