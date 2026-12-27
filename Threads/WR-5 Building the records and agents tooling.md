@@ -1,15 +1,15 @@
 ---
 id: WR-5
 kind: thread
-state: waiting
+state: active
 updated: "2026-12-27"
 ---
 
 # Building the records and agents tooling (WR-5)
 
-*waiting · critic · touched 27 Dec (today)*
+*active · critic · touched 27 Dec (today)*
 
-> **Next:** Pull request 191 is open: merge it on Zach's word once its checks pass, then post on the board which commands went. Then the brief's second part: runs linked to threads and the code half of placing loose entries first; model reading after usage resets, 31 Dec 04:00 UTC
+> **Next:** First part merged 27 Dec (pull request 191), told on the board. Next, once usage resets (31 Dec 04:00 UTC): the brief's second part, runs linked to threads and the code half of placing loose entries first. Pull request 192 (engine tests in CI only when engine code changed, [[WB-1 Report-only CI for code|WB-1]]) waits on Zach's word to merge
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in

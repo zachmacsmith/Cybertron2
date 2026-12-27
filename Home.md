@@ -31,7 +31,7 @@
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 
-## Active threads (39)
+## Active threads (40)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -118,6 +118,8 @@
   next: See docs/review/43_threads/offered.md: items 2, 3, 5 and 7 are this thread's
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]  
   next: The second part of the build goes on under WR-5 (build_brief.md); here, Zach goes through the 19 questions…
+- [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]  
+  next: First part merged 27 Dec (pull request 191), told on the board. Next, once usage resets (31 Dec 04:00 UTC)…
 
 **site**
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  
@@ -129,7 +131,7 @@
 - [[W-111 Priority thread a|Priority thread a (W-111)]]  
   next: Zach: push the tag engine-runs-1 at 34afb75f (Q-110; this session cannot push tags); open: Q-108 vermin's…
 
-## Waiting threads (13)
+## Waiting threads (12)
 
 **37.2**
 - [[W-25 Keeping each world's full 150 m land with it|Keeping each world's full 150 m land with it (W-25)]]  
@@ -155,10 +157,6 @@
 - [[W4-2 Every engine mechanic and every proposed extension audited against…|Every engine mechanic and every proposed extension audited against… (W4-2)]]  
   next: Zach: whether to adopt the process (Q4-1) and one engine first (Q4-2); then the free measurement builds (the…
 - [[W4-3 The benchmark worlds again, all Haiku, with the written craft lines on|The benchmark worlds again, all Haiku, with the written craft lines on (W4-3)]]
-
-**critic**
-- [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]  
-  next: Pull request 191 is open: merge it on Zach's word once its checks pass, then post on the board which commands…
 
 **lead**
 - [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]
