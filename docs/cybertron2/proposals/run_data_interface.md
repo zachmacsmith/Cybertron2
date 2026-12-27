@@ -179,6 +179,8 @@ What the audit found (38.58 sweep, and the 4 Nov publishing):
 
 ## History
 
+- 25 Dec 2026: the compare page's day-by-day and breakdown charts are chosen from a list at the left, the usual ones in view and the rest
+  under "More charts"; the list of other experiments is removed from the page (both Zach). The experiments table is still published.
 - 24 Dec 2026: comparisons of models built (DE-4), after Zach: "I do think we should split by world, but shoukd be able to create establushed
   world groupings, and then decide which models to include". The Society Eval experiment became a set of three setups. The website's compare
   page reads them. Its pooled scores differ from bench's chart by up to 0.06 points: bench counts Wealdmarch's people at dawn and the other
