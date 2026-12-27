@@ -24,6 +24,7 @@ updated: "2026-12-09"
 
 
 ## Mentioned by
+- [[LR-13 The world file's open questions, taken up again with the restructure|The world file's open questions, taken up again with the restructure (LR-13)]]
 - [[Proposal the world format and its schema|Proposal: the world format and its schema]]
 - [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
 - [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]

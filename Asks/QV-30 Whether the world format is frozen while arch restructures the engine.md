@@ -21,3 +21,7 @@ updated: "2026-12-09"
 
 ## Linked
 - parent: [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]]
+
+
+## Mentioned by
+- [[LR-13 The world file's open questions, taken up again with the restructure|The world file's open questions, taken up again with the restructure (LR-13)]]

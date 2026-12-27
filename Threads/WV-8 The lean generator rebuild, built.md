@@ -103,6 +103,7 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[WV-10 Design (no build)|Design (no build) (WV-10)]]
 - [[WV-11 The ensemble tool|The ensemble tool (WV-11)]]
 - [[WV-12 Design (no build)|Design (no build) (WV-12)]]
+- [[LR-13 The world file's open questions, taken up again with the restructure|The world file's open questions, taken up again with the restructure (LR-13)]]
 - [[LV-1 Generator caching|Generator caching (LV-1)]]
 - [[LV-2 A lake or river village draws no fisher|A lake or river village draws no fisher (LV-2)]]
 - [[LV-3 Make generation fast|Make generation fast (LV-3)]]
@@ -112,6 +113,5 @@ The lean generator rebuild, built (Zach, 8 Dec: 'Can we build this now?'): deter
 - [[OV-14 Split the built world into one layer file per stage|Split the built world into one layer file per stage (OV-14)]]
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]]
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
-- [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]]
-- … and 17 more
+- … and 18 more
 - *and 1 index or audit notes*

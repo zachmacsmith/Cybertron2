@@ -105,5 +105,5 @@ started
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]]
-- … and 38 more
+- … and 39 more
 - *and 2 index or audit notes*

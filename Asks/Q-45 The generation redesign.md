@@ -32,6 +32,7 @@ updated: "2026-11-22"
 - [[WV-2 The backward family-tree build bridged into world generation as an…|The backward family-tree build bridged into world generation as an… (WV-2)]]
 - [[WV-6 The generator redesign|The generator redesign (WV-6)]]
 - [[L-108 Calibrating the backward people build|Calibrating the backward people build (L-108)]]
+- [[LR-13 The world file's open questions, taken up again with the restructure|The world file's open questions, taken up again with the restructure (LR-13)]]
 - [[O-4 Bridge the backward family-tree build into world generation as an…|Bridge the backward family-tree build into world generation as an… (O-4)]]
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
 - [[OV-20 Evaluate the two people builds|Evaluate the two people builds (OV-20)]]

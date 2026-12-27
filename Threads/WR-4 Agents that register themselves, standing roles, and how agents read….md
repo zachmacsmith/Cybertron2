@@ -27,6 +27,7 @@ started
 - relates: [[LR-2 The records tooling's session registry|The records tooling's session registry (LR-2)]]
 - relates: [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]]
 - relates: [[WR-3 Threads as running histories|Threads as running histories (WR-3)]]
+- under it: [[LR-13 The world file's open questions, taken up again with the restructure|The world file's open questions, taken up again with the restructure (LR-13)]] (open)
 - under it: [[OR-1 Close the 24 dead questions and the 21 settled by past rulings|Close the 24 dead questions and the 21 settled by past rulings (OR-1)]] (open)
 - under it: [[OR-4 Build agents registering themselves, with every record and commit…|Build agents registering themselves, with every record and commit… (OR-4)]] (open)
 - under it: [[OR-6 Build flags on threads, with replies and channels|Build flags on threads, with replies and channels (OR-6)]] (open)
@@ -37,6 +38,7 @@ started
 
 ## Mentioned by
 - [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
+- [[LR-13 The world file's open questions, taken up again with the restructure|The world file's open questions, taken up again with the restructure (LR-13)]]
 - [[OR-1 Close the 24 dead questions and the 21 settled by past rulings|Close the 24 dead questions and the 21 settled by past rulings (OR-1)]]
 - [[OR-4 Build agents registering themselves, with every record and commit…|Build agents registering themselves, with every record and commit… (OR-4)]]
 - [[OR-6 Build flags on threads, with replies and channels|Build flags on threads, with replies and channels (OR-6)]]
