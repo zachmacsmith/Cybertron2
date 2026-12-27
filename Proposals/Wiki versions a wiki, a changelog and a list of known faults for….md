@@ -5,12 +5,12 @@ updated: "2026-12-27"
 ---
 # Wiki versions: a wiki, a changelog and a list of known faults for each benchmark version
 
-*proposal · discussion · `docs/cybertron2/proposals/wiki_versions.md`*
+*proposal · partly accepted: DE-6 · `docs/cybertron2/proposals/wiki_versions.md`*
 
 > a wiki for each benchmark version, with a changelog, its runs and its known faults
 
 
-**Status:** discussion (27 Dec 2026). The wiki for Society Eval 0.1 is in the mock, with its changes, faults and runs. Nothing is built in
+**Status:** partly accepted: [[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|DE-6]], the numbering (27 Dec 2026); the rest in discussion. The wiki for Society Eval 0.1 is in the mock, with its changes, faults and runs. Nothing is built in
 the site.
 
 **Owner:** site. The version tags are `engine_lines.md`'s (arch, bench); the fault list is 37.4's (`bugs.md`).
@@ -72,6 +72,7 @@ Answered: the first is made for 0.1 (Zach, 27 Dec: "Yes, make the 0.1 wiki now")
   five, then five at a time with a step back and forward at fixed places.
 - **27 Dec 2026, later:** Zach: "Shouldn't we just separate version 0.1 into 0.1 and 0.1.1 for the world 2 version?" Done: one version for
   each set of rules, no notes on where a world differs, and a real changelog (16 numbers, 5 rules, 7 faults fixed).
+- **27 Dec 2026, later:** Zach accepted one numbering for benchmarks and engines ([[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|DE-6]]). The first version in the mock is now 0.1.0.
 
 ## Sources
 

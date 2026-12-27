@@ -27,5 +27,6 @@ updated: "2026-12-06"
 
 ## Mentioned by
 - [[W-14 Claims and ownership by physics, part 2|Claims and ownership by physics, part 2 (W-14)]]
+- [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]]
 - [[09 Mapping economic layers onto the engine, from foragers to the…|09: Mapping economic layers onto the engine, from foragers to the…]]
 - *and 2 index or audit notes*

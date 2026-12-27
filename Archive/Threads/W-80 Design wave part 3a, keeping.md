@@ -28,6 +28,7 @@ done 23 Nov: the design part is carried into the integrated design set (proposal
 ## Mentioned by
 - [[L-115 Dried fish in the economy spec|Dried fish in the economy spec (L-115)]]
 - [[L-154 The scale gap in stores|The scale gap in stores (L-154)]]
+- [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]]
 - [[U4. Processing containers lots that become the next good over nights|U4. Processing containers: lots that become the next good over nights]]
 - [[The morning of 23 Nov what the overnight design wave found, and the…|The morning of 23 Nov: what the overnight design wave found, and the…]]
 - [[Design wave part 2 materials and making (withies, cord and flax…|Design wave part 2: materials and making (withies, cord and flax…]]

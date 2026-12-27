@@ -43,6 +43,7 @@
 - [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - [[OR-2 Correct the 23 outdated threads|Correct the 23 outdated threads (OR-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
+- [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
 - [[OR-1 Close the 24 dead questions and the 21 settled by past rulings|Close the 24 dead questions and the 21 settled by past rulings (OR-1)]] (open)
 
 ## Closed (52)

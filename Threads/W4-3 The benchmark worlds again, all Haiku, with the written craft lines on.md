@@ -16,3 +16,7 @@ updated: "2026-12-21"
 - `branch claude/craftlines-haiku-w4-3 (db2659df): cybertron2/specs/craftlines/ (specs, make_specs.py, queue)`
 - `World 0's engine with the switch ported: claude/w0-engine-craftlines-port (69647f84)`
 - `runs in /home/user/clrepeat/v2/runs, published as craftlines_<world>_haiku55`
+
+
+## Mentioned by
+- [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]]

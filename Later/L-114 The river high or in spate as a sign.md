@@ -25,6 +25,7 @@ updated: "2026-11-23"
 
 ## Mentioned by
 - [[W-57 The lake runs' seven engine faults|The lake runs' seven engine faults (W-57)]]
+- [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]]
 - [[River signs the water as people sense it|River signs: the water as people sense it]]
 - [[U8. Signs and senses the river's signs with their leads, keeping's…|U8. Signs and senses: the river's signs with their leads, keeping's…]]
 - [[Brief the waters calibrated across many generated environments…|Brief: the waters calibrated across many generated environments…]]
