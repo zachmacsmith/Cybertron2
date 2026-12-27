@@ -29,7 +29,7 @@
 - [[OV-9 records tool|records tool (OV-9)]] (open)
 - [[OV-8 c2viz draw a generated world's river on its own cells and drop…|c2viz: draw a generated world's river on its own cells and drop… (OV-8)]] (open)
 - [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]] (open)
-- [[OE-6 Build the model page in the mock from its proposed contents|Build the model page in the mock from its proposed contents (OE-6)]] (open)
+- [[OE-6 Build the model page in the mock with little shown at first|Build the model page in the mock with little shown at first (OE-6)]] (open)
 - [[OV-6 Seed each water body's resident fish at a world's making in the wild…|Seed each water body's resident fish at a world's making in the wild… (OV-6)]] (open)
 - [[O-5 Reconcile the audits into the records|Reconcile the audits into the records (O-5)]] (open)
 - [[OB-5 Cut the behaviour job back to about 3 minutes|Cut the behaviour job back to about 3 minutes (OB-5)]] (open)

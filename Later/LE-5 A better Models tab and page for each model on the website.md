@@ -22,4 +22,4 @@ updated: "2026-12-27"
 
 ## Mentioned by
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]
-- [[OE-6 Build the model page in the mock from its proposed contents|Build the model page in the mock from its proposed contents (OE-6)]]
+- [[OE-6 Build the model page in the mock with little shown at first|Build the model page in the mock with little shown at first (OE-6)]]
