@@ -118,7 +118,7 @@
 - [[WR-3 Threads as running histories|Threads as running histories (WR-3)]]  
   next: See docs/review/43_threads/offered.md: items 2, 3, 5 and 7 are this thread's
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]  
-  next: Pieces 4 to 9 are being built under WR-5; Zach goes through the 12 grouped questions and the closures with…
+  next: The second part of the build goes on under WR-5 (build_brief.md); here, Zach goes through the 19 questions…
 
 **site**
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  

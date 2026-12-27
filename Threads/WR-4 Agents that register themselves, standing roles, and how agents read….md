@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · critic · touched 27 Dec (today)*
 
-> **Next:** Pieces 4 to 9 are being built under [[WR-5 Building the records and agents tooling|WR-5]]; Zach goes through the 12 grouped questions and the closures with critic (docs/review/43_threads/triage_27dec.md)
+> **Next:** The second part of the build goes on under [[WR-5 Building the records and agents tooling|WR-5]] (build_brief.md); here, Zach goes through the 19 questions past rulings seem to settle, then the grouped ones (triage_27dec.md)
 
 ## What it is
 Zach, 27 Dec, from a note to himself: an agent registers itself, ids sort themselves out, agents hold roles (reviewer, bug finder), subagents are logged under it; plus the main ways agents interact with threads, and the repository's main areas
@@ -34,6 +34,7 @@ started
 - under it: [[OR-6 Build flags on threads, with replies and channels|Build flags on threads, with replies and channels (OR-6)]] (open)
 - under it: [[OR-8 Build precedents|Build precedents (OR-8)]] (open)
 - under it: [[OR-9 Build the weekly sweep over old threads and runs|Build the weekly sweep over old threads and runs (OR-9)]] (open)
+- under it: [[OR-11 Second part of the records tooling|Second part of the records tooling (OR-11)]] (open)
 - under it: [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]] (waiting)
 
 
@@ -46,6 +47,7 @@ started
 - [[OR-6 Build flags on threads, with replies and channels|Build flags on threads, with replies and channels (OR-6)]]
 - [[OR-8 Build precedents|Build precedents (OR-8)]]
 - [[OR-9 Build the weekly sweep over old threads and runs|Build the weekly sweep over old threads and runs (OR-9)]]
+- [[OR-11 Second part of the records tooling|Second part of the records tooling (OR-11)]]
 - [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[Precedents how Zach has ruled before, for agents that cannot ask|Precedents: how Zach has ruled before, for agents that cannot ask]]
 - [[Regular sweeps tidying old threads, and the lists they fill|Regular sweeps: tidying old threads, and the lists they fill]]
