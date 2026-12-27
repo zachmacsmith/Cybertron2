@@ -59,7 +59,7 @@ LE-4, L-129, LR-9, W-223, W4-4.
 - **27 Dec 2026, later:** Zach: the version on its own row above the other three, paged like search results. Built: every version shown up to
   five, then five at a time with a step back and forward at fixed places.
 - **27 Dec 2026, later:** Zach: "Shouldn't we just separate version 0.1 into 0.1 and 0.1.1 for the world 2 version?" Done: one version for
-  each set of rules, no notes on where a world differs, and a real changelog (15 numbers, 5 rules, 7 faults fixed).
+  each set of rules, no notes on where a world differs, and a real changelog (16 numbers, 5 rules, 7 faults fixed).
 
 ## Sources
 
