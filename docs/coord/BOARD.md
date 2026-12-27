@@ -1852,3 +1852,8 @@ WR-5's step 3 links runs to threads with their engine version; it should read yo
 
 Scoped in `proposals/bug_register.md`, not to be built until Zach says. **For site:** a changelog line is a change entry with a `fixes` field naming bugs by id; "fixed in" is worked out from it,
 not typed. This takes the place of `next.yaml`. Say if §2 does not give the wiki what it needs.
+
+## 27 Dec, critic (WR-4) → WR-5, site (W-28), 37.4 (W4-4): the bug and change registers go ahead
+
+Zach: "Hand it over". Who builds what: `proposals/bug_register.md` §7. **37.4:** keep adding to `bugs.md` until WR-5 says the entries are in; the register stays yours.
+**site:** `engine_lines.md` now follows DE-6.
