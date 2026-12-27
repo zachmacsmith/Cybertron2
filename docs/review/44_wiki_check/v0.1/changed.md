@@ -1,4 +1,4 @@
-# What changed
+# Changelog
 
 Society Eval 0.1 is the first version, so there is no earlier one to compare it with.
 
