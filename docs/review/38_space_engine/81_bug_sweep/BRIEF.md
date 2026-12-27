@@ -63,42 +63,69 @@ day loop and night lines, `verbs.py` the acts, `night.py` sleeping, eating, fire
 4. "Here today" names at most 10 people (household and kin first), so people one is dealing with can be hidden in "and N others".
 5. Not a bug: "Your offer ... is already open" after offering the same thing twice in one day.
 
-## What counts as a finding
+## How to approach this
 
-- **Engine:** the rules do something wrong or inconsistent: two checks of the same thing disagree; an act accepted then silently not
-  done; an outcome that contradicts the engine's own data table or message; goods created or lost from nothing; someone in two
-  places; a quantity that cannot be (negative, more than a container holds, food eaten that was not there).
-- **Interface:** the rules are right but what people are told leads them wrong: many people make the same mistake (the same refused
-  act, the same misread); a refusal whose reason is unclear or wrong; a message that contradicts another; something a person
-  needs to know that the message does not say; a name or wording that misleads (a building taken for a place, a plural household
-  name, a word with two meanings).
-- **Physical nonsense:** something that could not happen as told (a birth to an elder, a meal at a fire that was not lit, a cart on
-  a footpath, a harvest before sowing, a dead person acting).
-- **Weird behaviour worth a look:** a pattern of play that suggests the world is not working as meant (everyone ignores a craft;
-  people repeat a refused act for days; a store emptied overnight with no taker).
+This is an investigation, not a labelling task. You are trying to understand how this world actually behaves, compared with how
+its people are told it behaves and how they think it behaves. The useful outputs are the places where those three come apart, and
+an explanation of why.
 
-Not findings: a person's own poor choices, plain hunger, a model being verbose, or anything you cannot point at with keys.
+- **Follow what surprises you.** A refusal nobody should have got, a person who believes something false about the world, a
+  quantity that drifts, a habit everyone falls into, a line that reads oddly. Treat each as a lead. Ask why it happened, and keep
+  asking until you reach the mechanism: what the person was told, what they did, what the engine recorded (events, changes), and
+  the code that decided it.
+- **Expect the first explanation to be wrong.** Something that looks like an engine bug often turns out to be a misleading
+  message. Something that looks like a model's mistake often turns out to have been a reasonable reading of what it was told.
+  Try to prove your own suspicion false before you keep it: ask what you would see if it were false, and look for that.
+- **Go deep on a few things rather than wide on many.** One lead traced to its cause is worth more than twenty patterns noted.
+  Counts and digests help you find leads and say how widespread a cause is. They are not the result.
+- **Watch the people as well as the rules.** What they believe, plan, remember and get wrong tells you what the interface teaches
+  them. A false belief shared by many people points at the message, not at the models.
+- **Unexplained is a fine answer.** If you trace something and cannot find its cause, write down what you checked and what is
+  still open. An honest puzzle is more useful than a confident label.
+
+Things worth knowing about, as examples and not as a checklist: the rules doing something inconsistent (two checks of one thing
+disagreeing, an act accepted and then silently not done, goods appearing or vanishing, someone in two places); the interface
+misleading people (the same mistake made by many, a refusal whose reason is wrong or unhelpful, a message contradicting another,
+something people need to know that they are never told, a wording read two ways); physical nonsense (a meal cooked on a fire that
+was never lit, a harvest before the sowing, a dead person acting); and patterns of play that suggest the world is not working as
+meant (a craft no one ever finds, a refused act repeated for days, a store emptied overnight with no taker). A person's own poor
+choices, plain hunger, or verbosity are not interesting in themselves, unless something in the world led them to it.
+
+## Finding out why someone was confused
+
+When a person is confused, or acts on something false, the question is **why**. Rebuild what they saw: read their messages over
+the days before (blobs, by message_sha), what others told them (the talk and evening lines, `tell` and `say` in replies), what
+their own memory note said, and what had actually happened (events, changes). Compare their reasoning with that record. Then
+decide which of these it is:
+
+1. **The interface:** what they were shown misled them, left out something they needed, or contradicted itself.
+2. **The world's state does not make sense:** the state or the rules produced something that could not be so.
+3. **Honest confusion from false information in the world:** the person reasoned well from something untrue that reached them
+   inside the world, such as another person's mistaken report, a rumour, an old sighting, or their own memory note gone stale.
+   That can happen in a working world and is not a fault in itself. It becomes one if the engine gave them no way to find out.
+4. **The model:** the information was there and clear, and the person misread it or ignored it.
+
+Say which one it is, with the evidence from what they saw, or say it is mixed or still open.
 
 ## How to work
 
-1. Start from the files for your angle (your task says which). Pick candidates, then **check each one**: read the person's full
-   message and reply for the keys involved, the events and changes around them, and the code that does it. Keep a candidate only if
-   it survives that.
-2. Stay within roughly 2 to 3 hours of work and about 12 findings; quality over count. Stop early if you have run out of real
-   candidates.
-3. Do not edit any file outside `/home/user/sweep/findings/`, do not use git, do not fetch anything from the network, and do not
+1. Read around before settling on anything. Skim the digests for your angle, then read a few people's full messages and replies
+   across several days, so you know what a normal day looks like before you judge an odd one.
+2. Pick leads and trace them through messages, replies, events, changes and code. Use Python freely on the Parquet files.
+3. Spend roughly 2 to 3 hours. Stop when you run out of leads that are worth tracing.
+4. Do not edit any file outside `/home/user/sweep/findings/`, do not use git, do not fetch anything from the network, and do not
    run the engine.
 
 ## Your output
 
-Write `/home/user/sweep/findings/<your angle>.md`, one section per finding, most important first, each with:
+Write `/home/user/sweep/findings/<your angle>.md`. For each thing you investigated, most important first, write a short account:
 
-- **Title:** one line in plain words.
-- **Kind:** engine, interface, report, physical, or behaviour. **Confidence:** confirmed (seen in the journal and read in the code),
-  likely (seen in the journal, code read but not conclusive), or suspected (seen, code not read).
-- **What happens:** two to five sentences, in the world's words.
-- **Evidence:** run, day shown, person, and the keys (and event or change lines) that show it; how many people or times.
-- **Code:** file and line in `/home/user/eng/wm/`, and what it does, if you read it.
-- **Why it is a fault and not a design choice**, and what it costs in a run.
+- **What you noticed:** in the world's words, with the run, the day shown, the person and the keys.
+- **What you checked, and what you found:** the trail through the message, the journal and the code (file and line in
+  `/home/user/eng/wm/`), including the explanations you ruled out.
+- **Where you landed:** the cause as far as you could establish it, how sure you are and why, how widespread it is (how many
+  people, how many runs, under which models), and what it costs in a run. Say which of the four causes above it is, with
+  the evidence from what the person saw; say "open" if you could not tell.
+- **What is still unexplained,** if anything.
 
-End with a short list of candidates you checked and dropped, one line each with why, so they are not checked again.
+End with the leads you followed and dropped, one line each with why, so no one traces them again.
