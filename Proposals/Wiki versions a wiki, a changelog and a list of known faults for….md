@@ -61,6 +61,8 @@ Answered: the first is made for 0.1 (Zach, 27 Dec: "Yes, make the 0.1 wiki now")
 - **27 Dec 2026:** written from Zach's description, after the first wiki was put in the mock.
 - **27 Dec 2026, later:** Zach: "I imagine I would have future sets. Yes, make the 0.1 wiki now". Built in the mock: one data file a version, a
   picker that appears with a second version, addresses that name the version, and a link from each run to its own version's rules and faults.
+- **27 Dec 2026, later:** at Zach's suggestion the left column holds content only; the version, changelog, known faults and runs moved to
+  one row at the top right. No right column: it would narrow the lists for three links.
 
 ## Sources
 
