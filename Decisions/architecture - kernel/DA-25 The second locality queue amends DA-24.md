@@ -40,4 +40,5 @@ conversation (10 Dec: "Redirect for the restructure ([[WA-21 The locality queue|
 - [[QA-104 The wide interfaces narrowed and the tools' projection entries|The wide interfaces narrowed and the tools' projection entries (QA-104)]]
 - [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|Tests behind the interfaces and each feature's ceilings in its folder (QA-105)]]
 - [[WA-21 The locality queue|The locality queue (WA-21)]]
+- [[Moments acts that meet resistance, and fights decided step by step|Moments: acts that meet resistance, and fights decided step by step]]
 - [[The kernel|The kernel]]
