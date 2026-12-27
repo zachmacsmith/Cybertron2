@@ -23,4 +23,5 @@ conversation (27 Dec: "27 Dec: "note on the bug register (which is a thing I thi
 
 ## Mentioned by
 - [[The bug register as entries|The bug register as entries]]
+- [[Wiki versions a wiki, a changelog and a list of known faults for…|Wiki versions: a wiki, a changelog and a list of known faults for…]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

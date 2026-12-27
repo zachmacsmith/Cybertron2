@@ -30,5 +30,6 @@ conversation (24 Dec: "yes build the naming and the experiments table together")
 - [[A fixed data interface for runs versioned shapes, one read layer…|A fixed data interface for runs: versioned shapes, one read layer…]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]
+- [[Wiki versions a wiki, a changelog and a list of known faults for…|Wiki versions: a wiki, a changelog and a list of known faults for…]]
 - [[Export, publish, import|Export, publish, import]]
 - [[The journal|The journal]]
