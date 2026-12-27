@@ -8,7 +8,7 @@ created: "2026-12-27"
 seq: 186
 parent: ["WR-1"]
 relates: ["LR-3"]
-next: The returning-idea check tried with a cheap model, against the 80 open later-items that carry Zach's words (LR-8), and a cheap model's outline of one thread against the one Zach confirmed; then his answers on engine_lines.md and the proposal's open questions
+next: "Zach: look over the 22 suggested links between old ideas and later work that no record holds, and whether to build the first part (catching returning ideas, and entries for every thread)"
 notes: started
 relates_why: ["LR-3: LR-3 asked for a dated log on each thread; this proposal takes it up"]
 started: 27 Dec

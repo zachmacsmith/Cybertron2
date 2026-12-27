@@ -7,6 +7,7 @@
 - `thread.py <name>`: builds and reads one (`ls`, `ls <group>`, `show <n>`, `find`, `type`). `threads.json`: what each gathers. In each
   folder, `groups.json`: the grouping and its summaries, by a model, so possibly wrong.
 - [ideas_that_came_back.md](ideas_that_came_back.md): seven ideas that were noted, returned from other work, and became something.
+- [model_tests/](model_tests/README.md): whether cheaper models can catch returning ideas and write the outlines.
 
 ## What the website's rebuild gave
 
