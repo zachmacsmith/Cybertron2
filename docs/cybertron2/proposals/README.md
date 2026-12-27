@@ -378,7 +378,7 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | [regular_sweeps.md](regular_sweeps.md) | weekly sweeps over old threads and runs, what comes out of them, and the registers builders read | critic | discussion |
 | [bug_register.md](bug_register.md) | each bug one formatted entry, a new kind of record, so tools can search and link them; bugs.md made from them | 37.4 (written by critic) | partly accepted: DR-3 |
 | [engine_lines.md](engine_lines.md) | a frozen engine for benchmark runs beside the one being rebuilt; every version a published run used tagged and runnable; runs labelled by what they are for; the published runs' versions measured | critic, for arch and bench | discussion |
-| [wiki_versions.md](wiki_versions.md) | a wiki for each benchmark version, with a changelog, its runs and its known faults | site | discussion |
+| [wiki_versions.md](wiki_versions.md) | a wiki for each benchmark version, with a changelog, its runs and its known faults | site | partly accepted: DE-6 |
 | 23 Oct | Objects placed in the world: leave on a parcel, noticed by anyone, whose they are | discussion (to explore) | [objects_in_world.md](objects_in_world.md) |
 | 23 Oct | Fences, hedges and stone walls as field works that keep beasts in or out | discussion | [fences.md](fences.md) |
 | 23 Oct | The senses: an eye for the land (some have none) and signs of bareness scaled by how bare | partly accepted: D4-50 | [senses.md](senses.md) |
@@ -537,4 +537,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 27 Dec | regular sweeps, their outcomes, registers | discussion | [regular_sweeps.md](regular_sweeps.md) |
 | 27 Dec | the bug register is entries, not one file | partly accepted: DR-3 (the form open) | [bug_register.md](bug_register.md) |
 | 27 Dec | a frozen engine line for benchmark runs beside the one being rebuilt | discussion | [engine_lines.md](engine_lines.md) |
-| 27 Dec | a wiki, changelog and fault list for each benchmark version | discussion; 0.1 made in the mock at Zach's word | [wiki_versions.md](wiki_versions.md) |
+| 27 Dec | a wiki, changelog and fault list for each benchmark version | partly accepted: DE-6 (the numbering); two versions in the mock | [wiki_versions.md](wiki_versions.md) |
