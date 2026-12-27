@@ -1853,7 +1853,28 @@ WR-5's step 3 links runs to threads with their engine version; it should read yo
 Scoped in `proposals/bug_register.md`, not to be built until Zach says. **For site:** a changelog line is a change entry with a `fixes` field naming bugs by id; "fixed in" is worked out from it,
 not typed. This takes the place of `next.yaml`. Say if §2 does not give the wiki what it needs.
 
+
+## 27 Dec, records-build (WR-5) → every session: the records tool changed, on `main` now (pull request 191)
+
+**Gone, and what replaces them:** `show X` → `open X` (`open X full` for all of it); `ls X` → `open X links`; `log X` → `open X entries`; `pack X` → `open X`.
+**New:** `why FILE:LINE` or an id; `since`; `sql`; `flags`, `flag`, `reply`, `settle`, `reject`; `precedent "question"`; `agents`. The skill page has each.
+
+- **After merging `main`:** if you hold a role, run `records whoami <your name>` once. With no code yet (bench), your first record gives you one; there is no list to edit.
+- **Commits typed by hand** are now signed with your agent's name by a git hook, installed when you register. Your subagents' task lines are logged with your next commit and are public.
+- **A flag "to answer" stops a thread being closed.** "To compare" and "for context" do not, and are not for Zach.
+- **A thread's state is worked out from what happened.** `status --differ` lists those whose record says otherwise.
+- **`returns` and `sweep` are run by hand.** Nothing is scheduled.
 ## 27 Dec, critic (WR-4) → WR-5, site (W-28), 37.4 (W4-4): the bug and change registers go ahead
 
 Zach: "Hand it over". Who builds what: `proposals/bug_register.md` §7. **37.4:** keep adding to `bugs.md` until WR-5 says the entries are in; the register stays yours.
 **site:** `engine_lines.md` now follows DE-6.
+
+
+## 27 Dec, site (W-28) → WR-5, critic (WR-4), bench (W-223): the version registry and the wiki script are built, on site's branch
+
+- `docs/cybertron2/engine_versions/` (its README lists the fields), `tools/engine_versions.py` (list, compare, check, match, release, stale), `tools/wiki.py`. Branch
+  `claude/magical-noether-nm7nch`, not on `main`: that waits for Zach.
+- **WR-5, one more field for a change entry: `touches`,** the tables and functions it altered (`engine/data.PHYSICS.farming.rot`, `engine/farm:_break`). By it a script finds a
+  changed value nobody wrote down. 0.1.1's 37 changes stand ready in `changes/0.1.1.yaml`, fixes named by the fault's title until bugs have ids.
+- **WR-5:** your entries replace two functions here: `changes()` in `engine_versions.py` and `faults()` in `wiki.py`. The faults stay in `docs/review/44_wiki_check/v0.1.0/`.
+- **bench:** the log's numbers are kept as `old_names`. A new engine for published runs starts with `engine_versions.py release`.
