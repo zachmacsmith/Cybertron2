@@ -34,6 +34,7 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - under it: [[LE-4 A Wiki tab on the website beside Experiments, Models, Worlds and Runs|A Wiki tab on the website beside Experiments, Models, Worlds and Runs (LE-4)]] (open)
 - under it: [[LE-5 A better Models tab and page for each model on the website|A better Models tab and page for each model on the website (LE-5)]] (open)
 - under it: [[LE-6 Experiments and new chart types reaching the website from the Hub…|Experiments and new chart types reaching the website from the Hub… (LE-6)]] (open)
+- under it: [[LE-8 Examples on each model's page|Examples on each model's page (LE-8)]] (open)
 - under it: [[OE-1 Extend proposalsrun_data_interface.md|Extend proposals/run_data_interface.md (OE-1)]] (closed)
 - under it: [[OE-2 Publish bench's population ceiling with each world setup, alongside…|Publish bench's population ceiling with each world setup, alongside… (OE-2)]] (closed)
 - under it: [[OE-3 Move the list of other experiments off the website's compare page and…|Move the list of other experiments off the website's compare page and… (OE-3)]] (closed)
@@ -64,6 +65,7 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - [[LE-5 A better Models tab and page for each model on the website|A better Models tab and page for each model on the website (LE-5)]]
 - [[LE-6 Experiments and new chart types reaching the website from the Hub…|Experiments and new chart types reaching the website from the Hub… (LE-6)]]
 - [[LE-7 The spec and the engine disagree in 67 listed places, and some…|The spec and the engine disagree in 67 listed places, and some… (LE-7)]]
+- [[LE-8 Examples on each model's page|Examples on each model's page (LE-8)]]
 - [[OE-1 Extend proposalsrun_data_interface.md|Extend proposals/run_data_interface.md (OE-1)]]
 - [[OE-2 Publish bench's population ceiling with each world setup, alongside…|Publish bench's population ceiling with each world setup, alongside… (OE-2)]]
 - [[OE-3 Move the list of other experiments off the website's compare page and…|Move the list of other experiments off the website's compare page and… (OE-3)]]

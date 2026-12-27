@@ -167,6 +167,7 @@
 - [[LR-9 Engine lines|Engine lines (LR-9)]] (open)
 - [[L-8 Herds wandering onto edges|Herds wandering onto edges (L-8)]] (open)
 - [[LA-8 Seven of the buildings' owner's operations set one field whose shape…|Seven of the buildings' owner's operations set one field whose shape… (LA-8)]] (open)
+- [[LE-8 Examples on each model's page|Examples on each model's page (LE-8)]] (open)
 - [[LR-8 Ideas Zach is likely to come back to marked as such when he says…|Ideas Zach is likely to come back to marked as such when he says… (LR-8)]] (open)
 - [[L-7 Waiting on a road for camps, tolls, patrols and ambushes|Waiting on a road for camps, tolls, patrols and ambushes (L-7)]] (open)
 - [[LE-7 The spec and the engine disagree in 67 listed places, and some…|The spec and the engine disagree in 67 listed places, and some… (LE-7)]] (open)
