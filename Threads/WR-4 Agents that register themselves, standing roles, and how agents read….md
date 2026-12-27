@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · critic · touched 27 Dec (today)*
 
-> **Next:** Zach: whether the trial's three forgotten questions are worth being told (proposals/thread_flags.md); whether to build the registry first, then flags; the areas; whether agents may start agents
+> **Next:** Zach: try the triage on the 172 open questions (proposals/precedents.md)?; the three weights; then the order: registry, flags with replies, precedents
 
 ## What it is
 Zach, 27 Dec, from a note to himself: an agent registers itself, ids sort themselves out, agents hold roles (reviewer, bug finder), subagents are logged under it; plus the main ways agents interact with threads, and the repository's main areas
@@ -31,4 +31,5 @@ started
 
 ## Mentioned by
 - [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
+- [[Precedents how Zach has ruled before, for agents that cannot ask|Precedents: how Zach has ruled before, for agents that cannot ask]]
 - [[Flags questions and alerts attached to threads, and one inbox for…|Flags: questions and alerts attached to threads, and one inbox for…]]
