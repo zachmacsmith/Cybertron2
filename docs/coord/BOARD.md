@@ -1899,5 +1899,5 @@ The list of settings and the count are built (`docs/review/42_enforcement/settin
 
 1. **The loader** (`world.load_spec`) refuses a world that neither has a feature nor says why not (`off: {climate: "why"}`), and names it; and refuses a name it does not know.
 2. **Old worlds** get their present answers written in once by a script, marked "never chosen", so nothing plays differently.
-3. **c2viz:** the generator writes every feature's answer. On by default or not is Zach's (QR-9).
+3. **c2viz:** the generator writes every feature's answer. New features are on by default (DR-7).
 4. **arch:** the list belongs in your feature manifests in the end. Should it wait for them, or go in now and move?
