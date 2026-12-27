@@ -23,7 +23,6 @@ built 9 Dec: adversarial privacy test, run invariants (every-step resume, checkp
 
 
 ## Mentioned by
-- [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
 - [[OB-4 Build the builder's share of neon's invariant-testing proposal|Build the builder's share of neon's invariant-testing proposal (OB-4)]]
 - [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]

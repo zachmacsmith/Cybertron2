@@ -40,7 +40,6 @@ pull request 2 merged 8 Dec with a merge commit (3e5a9173) at Zach's word; CI on
 - [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]]
 - [[QC-2 How a failed check should stop a merge, since a rule on GitHub would…|How a failed check should stop a merge, since a rule on GitHub would… (QC-2)]]
 - [[WB-3 records land|records land (WB-3)]]
-- [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
 - [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|Rewinding or forking a run with an evening or a night's urgent call… (LA-3)]]
 - [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]]
 - [[LB-2 records land leaves the landed record commits on the code branch|records land leaves the landed record commits on the code branch (LB-2)]]

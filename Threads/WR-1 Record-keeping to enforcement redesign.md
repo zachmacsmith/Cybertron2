@@ -39,7 +39,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - under it: [[WR-3 Threads as running histories|Threads as running histories (WR-3)]] (active)
 - under it: [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]] (active)
 - under it: [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]] (queued)
-- under it: [[WR-7 Code that no world ever runs, listed every night|Code that no world ever runs, listed every night (WR-7)]] (queued)
+- under it: [[WR-7 Code that no world ever runs, listed every night|Code that no world ever runs, listed every night (WR-7)]] (waiting)
 
 
 ## Mentioned by

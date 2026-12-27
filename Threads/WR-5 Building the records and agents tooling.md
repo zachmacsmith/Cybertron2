@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · critic · touched 27 Dec (today)*
 
-> **Next:** Pull request 193 merged 27 Dec (registers; land mended), told on the board. Now, at Zach's yes of 27 Dec: pull request 138 brought up to date ([[WB-4 Direct-proof checks from neon's invariant proposal|WB-4]]; merging stays Zach's), then which checks should stop a merge and Zach's steps for it ([[WB-1 Report-only CI for code|WB-1]]), then settings worlds leave off ([[WR-6 Every optional setting answered by every world, and counted|WR-6]]) and code no world runs ([[WR-7 Code that no world ever runs, listed every night|WR-7]]). After those: runs linked to threads, loose entries, outlines
+> **Next:** Waiting on Zach's word to merge: pull requests 138 (brought up to date), 196 (all-checks, and one command that merges, [[DR-9 A pull request is merged by one command, which refuses unless every…|DR-9]]) and 197 (settings and unreached code counted). Then the loader of [[WR-6 Every optional setting answered by every world, and counted|WR-6]] once arch and c2viz answer; runs linked to threads, loose entries, outlines
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in
@@ -32,8 +32,6 @@ Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the b
 - [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]]
 - [[W-65 The records system|The records system (W-65)]]
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]
-- [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]]
-- [[WR-7 Code that no world ever runs, listed every night|Code that no world ever runs, listed every night (WR-7)]]
 - [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]]
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]]
 - [[OR-4 Build agents registering themselves, with every record and commit…|Build agents registering themselves, with every record and commit… (OR-4)]]
