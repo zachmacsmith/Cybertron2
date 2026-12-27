@@ -1,7 +1,7 @@
 # Which unfinished threads are out of date (27 Dec 2026)
 
 Read from `main`: each thread's state and next step, against the last commit naming it on any branch, pull requests and closed asks.
-One reader's judgement. **Corrected later on 27 Dec** with Zach's yes, all but W-73, W-85 and W-43, not yet answered.
+One reader's judgement. **Corrected later on 27 Dec** with Zach's yes, all 23.
 
 - **76 are unfinished.** 39 say "active"; 33 of those have had no commit or update since 12 Dec. The other six are from this week.
 - **29 of the 76** have had nothing since November.

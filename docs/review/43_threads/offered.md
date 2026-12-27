@@ -8,8 +8,8 @@ the two disagree.
 | | Offer | State |
 |---|---|---|
 | 1 (OR-1) | Close the 24 dead questions and the 21 settled by past rulings (`triage_27dec.md`) | the dead ones closed 27 Dec (23; the world file one left open); of the 21 settled, 17 closed, 1 moved to later, 3 kept open |
-| 2 (OR-2) | Correct the 23 outdated threads (`outdated_threads.md`) | 20 done 27 Dec; W-73, W-85 and W-43 not answered yet |
-| 3 (OR-3) | Add the 22 missing links between old ideas and later work, as "maybe" (`model_tests/`) | waits on Zach |
+| 2 (OR-2) | Correct the 23 outdated threads (`outdated_threads.md`) | all 23 done 27 Dec |
+| 3 (OR-3) | Add the 22 missing links between old ideas and later work, as "maybe" (`model_tests/`) | done 27 Dec |
 
 ## Building: code, on a branch, in this order
 
