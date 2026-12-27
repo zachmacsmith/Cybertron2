@@ -10,3 +10,4 @@
 {"id": "E.10", "date": "2026-12-27", "task": "Wiki pages: animals, building", "type": "general-purpose", "model": "large", "threads": ["W-28"], "key": "8cc20e75b0"}
 {"id": "E.11", "date": "2026-12-27", "task": "Known faults of version 0.1", "type": "general-purpose", "model": "large", "threads": ["W-28"], "key": "537376f0b9"}
 {"id": "E.12", "date": "2026-12-27", "task": "Waking Claude on a git tag", "type": "claude-code-guide", "model": "small", "threads": ["W-28"], "key": "1b7e8f520a"}
+{"id": "E.13", "date": "2026-12-27", "task": "Find Zach's own phrases in transcripts", "type": "general-purpose", "model": "middle", "threads": ["W-28"], "key": "1c5a620c32"}
