@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *waiting · critic · touched 27 Dec (today)*
 
-> **Next:** Zach says whether to open the pull request ([[QC-1 Whether to open a pull request for the records and agents tooling|QC-1]]); the sweep is not scheduled
+> **Next:** Zach says whether to open the pull request ([[QC-1 Whether to open a pull request for the records and agents tooling|QC-1]]); the sweep is not scheduled. Flag tiers added 27 Dec at Zach's suggestion ('Probably should eb differne tiers for hte flags'): answer, compare, context, each with its instruction printed beside it
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in

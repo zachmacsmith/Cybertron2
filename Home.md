@@ -159,7 +159,7 @@
 
 **critic**
 - [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]  
-  next: Zach says whether to open the pull request (QC-1); the sweep is not scheduled
+  next: Zach says whether to open the pull request (QC-1); the sweep is not scheduled. Flag tiers added 27 Dec at…
 
 **lead**
 - [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]
