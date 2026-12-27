@@ -1,7 +1,7 @@
 ---
 id: OE-4
 kind: offer
-title: "Log for the overhaul's society part (WA-4, with where the line is for what the engine may know (QA-18)): a newcomer is told exactly who holds every plot and building, disputes included, read from the claims table as truth; and propose a second test beside QA-16's: two worlds that differ only in claims the person has had no way to learn of give that person the same prompt, with no query for whose a thing is that lacks an asker"
+title: "Take to the overhaul's society part (WA-4), under where the line is for what the engine may know (QA-18): Zach's view (27 Dec, asked as a question, not yet decided) that claims are cultural, stated or written down, and that restricted use should come from locks, keys, guards and watchers; so the claims table goes, keeping a household's habits; with the leak that newcomers are told every holder, and a test that a person's prompt cannot differ by claims they had no way to learn of"
 owner: site
 state: open
 created: "2026-12-27"
