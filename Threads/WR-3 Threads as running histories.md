@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · critic · touched 27 Dec (today)*
 
-> **Next:** The returning-idea check tried with a cheap model, against the 80 open later-items that carry Zach's words ([[LR-8 Ideas Zach is likely to come back to marked as such when he says…|LR-8]]), and a cheap model's outline of one thread against the one Zach confirmed; then his answers on engine_lines.md and the proposal's open questions
+> **Next:** Zach: look over the 22 suggested links between old ideas and later work that no record holds, and whether to build the first part (catching returning ideas, and entries for every thread)
 
 ## What it is
 Zach, 27 Dec: 'Proposal and trial', after describing a thread as a running record of what was done over time, comprehensive, easy to navigate and kept up automatically. Trial in docs/review/43_threads/.

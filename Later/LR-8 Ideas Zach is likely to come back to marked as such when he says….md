@@ -21,5 +21,4 @@ Zach, 27 Dec: 'make it relatively clear as something I might come back to later 
 
 
 ## Mentioned by
-- [[WR-3 Threads as running histories|Threads as running histories (WR-3)]]
 - [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]
