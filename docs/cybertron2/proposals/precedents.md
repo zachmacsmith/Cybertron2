@@ -59,6 +59,7 @@ Raised by Zach. So every entry has a weight, and starts at the lowest its words 
 Zach, 27 Dec: "I'm just building fast, and the second is that I haven't got any good triage or grouping or prioritising" (spelling corrected).
 For each open question, in this order:
 
+0. **Is it a question at all?** A proposal waiting for a yes is listed apart, and goes to Zach from the session that will do it.
 1. **Is it dead?** Answered elsewhere, or overtaken. Suggest closing it, with the evidence.
 2. **Does a rule or ruling settle it?** Suggest the default, with the precedent.
 3. **Do past rulings clash on it?** Show both, quoted: a clash often marks something worth discussing.
