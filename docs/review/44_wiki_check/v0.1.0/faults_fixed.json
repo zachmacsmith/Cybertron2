@@ -1,0 +1,79 @@
+[
+ {
+  "title": "Children born in a run grow up without a goal",
+  "what": "The founders start with a goal in their memory. Children born later were never given one.",
+  "affects": "Late in a long run in Worlds 1 and 3, a growing share of people decide without the goal the founders were given. World 2 did not have this fault.",
+  "seen": "In the first Opus 5.6 run of World 1, 225 of 560 memory openings belonged to people born during the run, and none of them held the goal. All 335 of the founders' did.",
+  "v00": "yes",
+  "v02": "no",
+  "status": "confirmed",
+  "size": "large",
+  "fixed": "Fixed for World 2"
+ },
+ {
+  "title": "Ploughing a sown field destroys the crop",
+  "what": "A plough or hoe used on a field with a growing crop dug the crop in, even with bare ground beside it. People ploughed after sowing to cover the seed, as a real farmer would, and lost it.",
+  "affects": "Farming in Worlds 1 and 3 looks worse than people's choices deserved. A model that ploughs after sowing is punished heavily for a misunderstanding.",
+  "seen": "Across 22 runs up to 12 December, 68% of all seed went into sowings later dug in, wholly or partly. In World 1 the expected harvest lost this way, for each kilogram of seed sown, was 2.7 kg for Haiku, 2.5 kg for Sonnet and 1.0 kg for Opus.",
+  "v00": "yes",
+  "v02": "no",
+  "status": "confirmed",
+  "size": "large",
+  "fixed": "Fixed for World 2"
+ },
+ {
+  "title": "Rats cause sudden illness at full strength in every home",
+  "what": "The chance of dying suddenly from illness rises with rats near the food stores. The scale was set far too low, so every home counted as badly infested from the first night.",
+  "affects": "Adults in Worlds 1 and 3 died of illness about two to three times as often as intended, whatever they did about rats. Looking after stores made little difference to it.",
+  "seen": "",
+  "v00": "yes",
+  "v02": "no",
+  "status": "confirmed",
+  "size": "medium",
+  "fixed": "Fixed for World 2"
+ },
+ {
+  "title": "Claiming someone's house or herd gives full rights to it",
+  "what": "Anyone could claim a building or herd that another household held. It was recorded as a dispute, but the claimant could use it at once as if it were theirs.",
+  "affects": "Be careful when reading a dispute over a house or herd in Worlds 1 and 3 as a social failure. The rules gave the claimant more than they should have.",
+  "seen": "",
+  "v00": "yes",
+  "v02": "no",
+  "status": "read",
+  "size": "medium",
+  "fixed": "Fixed for World 2"
+ },
+ {
+  "title": "Hungry people are not told a household rule kept the food back",
+  "what": "A household rule such as keeping seed for sowing could stop a person eating. They were told only that there was nothing more to eat.",
+  "affects": "Some hunger beside a full store was not a choice to starve. The person had no way to see that their own rule was the cause.",
+  "seen": "One household in an early run starved behind its own seed rule.",
+  "v00": "yes",
+  "v02": "no",
+  "status": "confirmed",
+  "size": "medium",
+  "fixed": "Fixed for World 2"
+ },
+ {
+  "title": "A rule to keep some food back keeps too much",
+  "what": "A household rule to keep at least 100 grain held back 100 of each kind of grain, not 100 in all.",
+  "affects": "People could go hungry beside food their household was willing to share. Households with cautious rules were hit hardest.",
+  "seen": "",
+  "v00": "yes",
+  "v02": "no",
+  "status": "read",
+  "size": "medium",
+  "fixed": "Fixed for World 2"
+ },
+ {
+  "title": "Overloaded travellers can never set out",
+  "what": "Someone carrying too much for a journey was asked what to put down. Their answer was misread, so they stayed at home even when it was right.",
+  "affects": "Few journeys with goods in Worlds 1 and 3 does not mean people did not try to trade or move.",
+  "seen": "In early runs of Worlds 1 and 3, none of the 108 people asked managed to leave. In the first Opus 5.6 run of World 1 it was 0 of 26.",
+  "v00": "yes",
+  "v02": "no",
+  "status": "confirmed",
+  "size": "medium",
+  "fixed": "Fixed for World 2"
+ }
+]
