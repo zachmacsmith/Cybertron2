@@ -15,6 +15,19 @@ Kinds: **engine** (the rules do the wrong thing), **interface** (the rules are r
 
 Days are given as the people see them (day 1 is the engine's day 0).
 
+## What the fixes follow
+
+Two of Zach's rules for the interface (27 Dec), which every fix here is written to and which a reader of a run checks against:
+
+- **A failure says why (D4-126).** When an act fails, or does not do what the person meant, they are told why in the world's
+  terms, so they can work out what to do differently: "the rain took more wood than you carried, and the fire would not catch";
+  "you lay down at home, but every bed was taken". It explains and does not prescribe, and it is for the interface and the rules'
+  mechanics, not for knowledge people are meant to find out. A silent failure, or a refusal whose reason is wrong or unhelpful,
+  is an interface fault under this rule.
+- **A refusal that breaks the plan wakes the person (D4-127).** When a refused act leaves the rest of the day's plan pointless,
+  the person is asked again before the day goes on, as a refused departure under too heavy a load already is (D4-32). Which
+  refusals do so is open: which refusals wake a person to change their plan (Q4-3).
+
 ## Entries
 
 ### 1. A father is told of a birth he was not there for (engine; confirmed)
@@ -48,6 +61,7 @@ Days are given as the people see them (day 1 is the engine's day 0).
   silent.
 - **Same root, a report fault:** "You lit a fire in the open (1.5 heat from what you carried)" (`run.py`, `night_lines`) always
   prints the dry night's heat, also on a wet night when 2.25 burned.
+- **Under D4-126:** the silent failure is the fault; the night line should say why the fire did not catch.
 - **Fix idea:** check against the night's weather when the act is taken (the weather is known by then), or warn that rain takes
   more; and a night line when a fire meant does not catch ("the rain took more fuel than you carried, and the fire would not
   catch"); print the heat that burned.
@@ -83,6 +97,17 @@ Days are given as the people see them (day 1 is the engine's day 0).
   guests and travellers, who have few kin to be listed first.
 - **Fix idea:** name everyone present (a name is a word or two), or put first those one has dealings with: open offers either
   way, who spoke to one or was spoken to, a partner sought, one's host.
+
+### 5. A refused act does not stop the acts that depended on it (interface; suspected, the case not yet looked up)
+
+- **What happens:** the day's plan runs act by act, and a refused act is skipped while the rest go ahead (`run.py`, the work
+  loop: a refusal is recorded and the next act is tried). A departure planned for the evening goes ahead though the take it was
+  for was refused.
+- **Evidence:** Zach, 27 Dec: Maud went to pick up a pile and then leave; the take was refused because there were several piles
+  and the engine did not know which; she left anyway, without what she came for. The run and day are not yet looked up.
+- **Why a fault:** D4-127. Only a refused departure under too heavy a load wakes the person again (D4-32, `lighten_prompt`).
+- **Fix idea:** as Q4-3 settles; and for an ambiguous target, a refusal that names the choices ("there are two piles of timber
+  here: Hugh's by the door and the common pile").
 
 ### Not bugs (kept so they are not found again)
 
