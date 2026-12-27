@@ -1,0 +1,23 @@
+---
+id: LR-14
+kind: deferred
+state: open
+updated: "2026-12-27"
+---
+
+# Each person's body state gets one owner and one interface, as the… (LR-14)
+
+*open · critic*
+
+## Later
+Zach, 27 Dec (spelling corrected): 'yes, and also each person's body state as well, which isn't built (this should be scoped for the restructure)'. [[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]] already rules that the body is parted from the person and its conditions written only by its own processes; what is missing is the scope and the build
+
+**Waits on:** the restructure ([[W-112 Priority thread b|W-112]]) being taken up again
+
+
+## Linked
+- parent: [[W-112 Priority thread b|Priority thread b (W-112)]]
+
+
+## Mentioned by
+- [[QA-38 Whether a person's mind is written and read only through one memory…|Whether a person's mind is written and read only through one memory… (QA-38)]]

@@ -1,13 +1,13 @@
 ---
 id: QA-41
 kind: ask
-state: open
-updated: "2026-12-08"
+state: closed
+updated: "2026-12-27"
 ---
 
 # When an act names no piece of an identity good (QA-41)
 
-*open · arch*
+*closed, by zach · arch*
 
 ## The question
 
@@ -17,6 +17,8 @@ updated: "2026-12-08"
 **Default:** kept as a proposal; nothing is built on it until Zach answers
 
 **Default applies on:** 2026-12-11
+
+**Zach's answer:** Yes, also this is the sort of refusal where it should probably wake them up again to let them choose if they forgot to, maybe? With caching this should be cheap?
 
 
 ## Linked

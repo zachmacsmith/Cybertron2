@@ -2,7 +2,7 @@
 id: Q-112
 kind: ask
 state: open
-updated: "2026-11-27"
+updated: "2026-12-27"
 ---
 
 # D5-2 only partly met (Q-112)

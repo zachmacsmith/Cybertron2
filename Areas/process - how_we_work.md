@@ -56,10 +56,7 @@
 ## Open here
 - [[LR-1 Jobs written several times whose copies disagree, each to be made one…|Jobs written several times whose copies disagree, each to be made one… (LR-1)]] (open)
 - [[Q-67 Confirm three rules the sessions follow without your own words behind…|Confirm three rules the sessions follow without your own words behind… (Q-67)]] (open)
-- [[QA-20 Whether time within a day goes into the target and its build order as…|Whether time within a day goes into the target and its build order as… (QA-20)]] (open)
-- [[QA-25 Whether the timeline is always on in one engine|Whether the timeline is always on in one engine (QA-25)]] (open)
 - [[QA-40 Whether goods with identity is built as proposed|Whether goods with identity is built as proposed (QA-40)]] (open)
-- [[QA-60 Which engine features and standalone tools to delete, since the…|Which engine features and standalone tools to delete, since the… (QA-60)]] (open)
 - [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]] (waiting)
 - [[W-85 The wave's integrated design|The wave's integrated design (W-85)]] (active)
 - [[W-112 Priority thread b|Priority thread b (W-112)]] (active)

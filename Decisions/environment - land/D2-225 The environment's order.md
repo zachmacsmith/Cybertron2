@@ -21,6 +21,7 @@ conversation (17 Nov, to OPEN [[Q-52 Environment systems|Q-52]]: "5. sure")
 
 ## Mentioned by
 - [[Q-52 Environment systems|Environment systems (Q-52)]]
+- [[LR-20 Weather made to follow each place's land, then water, cover and fire…|Weather made to follow each place's land, then water, cover and fire… (LR-20)]]
 - [[Environment systems the land at three speeds, on the places the…|Environment systems: the land at three speeds, on the places the…]]
 - [[The land and its stocks|The land and its stocks]]
 - *and 3 index or audit notes*

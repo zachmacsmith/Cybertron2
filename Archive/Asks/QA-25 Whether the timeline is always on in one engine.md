@@ -1,20 +1,22 @@
 ---
-id: QA-20
+id: QA-25
 kind: ask
-state: open
-updated: "2026-12-08"
+state: closed
+updated: "2026-12-27"
 ---
 
-# Whether time within a day goes into the target and its build order as… (QA-20)
+# Whether the timeline is always on in one engine (QA-25)
 
-*open · arch*
+*closed, by zach · arch*
 
 ## The question
 
 
-**Recommended:** yes: it passes the promotion rule (nine one-off timings) and three present faults (act-index order, theft seen by anyone at the node that day, no noticing within the day)
+**Recommended:** always on; steps that change outcomes wait for the stored replays
 
 **Default:** none: open for Zach
+
+**Zach's answer:** If not mentioned, assume I agree. (27 Dec, on the numbered list of 19; spelling corrected)
 
 
 ## Linked
@@ -23,11 +25,8 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[DA-21 While the overhaul works on encapsulation, design work on goods with…|While the overhaul works on encapsulation, design work on goods with… (DA-21)]]
-- [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]]
 - [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
-- [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
-- [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[Time within a day|Time within a day]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

@@ -1,13 +1,13 @@
 ---
 id: QA-38
 kind: ask
-state: open
-updated: "2026-12-08"
+state: closed
+updated: "2026-12-27"
 ---
 
 # Whether a person's mind is written and read only through one memory… (QA-38)
 
-*open · arch*
+*closed, by zach · arch*
 
 ## The question
 target.md §19 (the memory encapsulation) and contracts.md §5. It is also where [[L-106 MAJOR what the engine remembers and settles for agents, and…|L-106]]'s agent-controlled memory would be built. Counted at d2a08834.
@@ -17,6 +17,8 @@ target.md §19 (the memory encapsulation) and contracts.md §5. It is also where
 **Default:** kept as a proposal; nothing is built or enforced on it until Zach answers
 
 **Default applies on:** 2026-12-11
+
+**Zach's answer:** Yes, and also each person's body state as well, which isn't built (this should be scoped for the restructure).
 
 
 ## Linked

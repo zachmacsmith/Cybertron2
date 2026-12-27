@@ -18,10 +18,7 @@
 
 ## Open here
 - [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]] (open)
-- [[QA-7 Whether each feature declares the state keys it writes and reads…|Whether each feature declares the state keys it writes and reads… (QA-7)]] (open)
 - [[QA-37 Whether the engine gets one diagnostics stream|Whether the engine gets one diagnostics stream (QA-37)]] (open)
 - [[QA-40 Whether goods with identity is built as proposed|Whether goods with identity is built as proposed (QA-40)]] (open)
-- [[QA-41 When an act names no piece of an identity good|When an act names no piece of an identity good (QA-41)]] (open)
 - [[QA-42 Whether a gear item may also be an identity kind|Whether a gear item may also be an identity kind (QA-42)]] (open)
-- [[QA-43 Whether every per-unit state becomes explicit pieces|Whether every per-unit state becomes explicit pieces (QA-43)]] (open)
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]] (active)

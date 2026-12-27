@@ -22,10 +22,11 @@ started
 - parent: [[W-112 Priority thread b|Priority thread b (W-112)]]
 - under it: [[LA-2 Gear's wear is lost at death|Gear's wear is lost at death (LA-2)]] (open)
 - under it: [[LA-5 Gear's piece primitives|Gear's piece primitives (LA-5)]] (open)
+- under it: [[LR-22 The older separate wear tracking replaced when goods become pieces|The older separate wear tracking replaced when goods become pieces (LR-22)]] (open)
 - under it: [[QA-40 Whether goods with identity is built as proposed|Whether goods with identity is built as proposed (QA-40)]] (open)
-- under it: [[QA-41 When an act names no piece of an identity good|When an act names no piece of an identity good (QA-41)]] (open)
+- under it: [[QA-41 When an act names no piece of an identity good|When an act names no piece of an identity good (QA-41)]] (closed)
 - under it: [[QA-42 Whether a gear item may also be an identity kind|Whether a gear item may also be an identity kind (QA-42)]] (open)
-- under it: [[QA-43 Whether every per-unit state becomes explicit pieces|Whether every per-unit state becomes explicit pieces (QA-43)]] (open)
+- under it: [[QA-43 Whether every per-unit state becomes explicit pieces|Whether every per-unit state becomes explicit pieces (QA-43)]] (closed)
 
 
 ## Mentioned by
@@ -43,6 +44,7 @@ started
 - [[LA-5 Gear's piece primitives|Gear's piece primitives (LA-5)]]
 - [[LB-1 Eelmouth's weir writes three building fields the declared world shape…|Eelmouth's weir writes three building fields the declared world shape… (LB-1)]]
 - [[LE-1 Claims leave the engine and become what people say, mark or write|Claims leave the engine and become what people say, mark or write (LE-1)]]
+- [[LR-22 The older separate wear tracking replaced when goods become pieces|The older separate wear tracking replaced when goods become pieces (LR-22)]]
 - [[OA-4 Design goods with identity|Design goods with identity (OA-4)]]
 - [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]

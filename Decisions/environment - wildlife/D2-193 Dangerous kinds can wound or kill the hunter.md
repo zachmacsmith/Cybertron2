@@ -23,6 +23,7 @@ hunting with no risk to the hunter
 - [[D2-196 Hounds in wave 2, with the wolves|Hounds in wave 2, with the wolves (D2-196)]]
 - [[Carcasses, decay and what comes to them|Carcasses, decay and what comes to them]]
 - [[Proposal what people make of wild things economies, husbandry…|Proposal: what people make of wild things: economies, husbandry…]]
+- [[Moments acts that meet resistance, and fights decided step by step|Moments: acts that meet resistance, and fights decided step by step]]
 - [[Proposal wild behaviour, kinds composed of facets, each a module of…|Proposal: wild behaviour, kinds composed of facets, each a module of…]]
 - [[Proposal the wild layer, one general system for ecosystems and…|Proposal: the wild layer, one general system for ecosystems and…]]
 - [[Proposal wild systems, layered kinds that people can learn to read|Proposal: wild systems, layered kinds that people can learn to read]]

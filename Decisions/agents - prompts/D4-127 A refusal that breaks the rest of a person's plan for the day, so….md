@@ -22,3 +22,4 @@ conversation (27 Dec: "I also want to add so more of the refusals of types where
 
 ## Mentioned by
 - [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]]
+- [[Moments acts that meet resistance, and fights decided step by step|Moments: acts that meet resistance, and fights decided step by step]]

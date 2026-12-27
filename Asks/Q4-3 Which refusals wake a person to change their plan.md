@@ -24,4 +24,6 @@ updated: "2026-12-27"
 
 
 ## Mentioned by
+- [[QA-41 When an act names no piece of an identity good|When an act names no piece of an identity good (QA-41)]]
 - [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+- [[Moments acts that meet resistance, and fights decided step by step|Moments: acts that meet resistance, and fights decided step by step]]

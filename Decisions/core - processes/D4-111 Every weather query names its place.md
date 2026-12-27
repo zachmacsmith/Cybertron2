@@ -22,6 +22,7 @@ replaces [[D4-109 The weather scheduler|D4-109]]'s reference-node default
 ## Mentioned by
 - [[Q-29 scheduler.md and the weather scheduler (D4-109)|scheduler.md and the weather scheduler (D4-109) (Q-29)]]
 - [[W-8 Couple the food web to 37.4's weather and climate|Couple the food web to 37.4's weather and climate (W-8)]]
+- [[LR-21 Two spec texts behind their rulings|Two spec texts behind their rulings (LR-21)]]
 - [[Climate from the land|Climate from the land]]
 - [[Environment systems the land at three speeds, on the places the…|Environment systems: the land at three speeds, on the places the…]]
 - [[Damage to shelter in levels, by structure and weather; camps as…|Damage to shelter in levels, by structure and weather; camps as…]]

@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · critic · touched 27 Dec (today)*
 
-> **Next:** The second part of the build goes on under [[WR-5 Building the records and agents tooling|WR-5]] (build_brief.md); here, Zach goes through the 19 questions past rulings seem to settle, then the grouped ones (triage_27dec.md)
+> **Next:** Zach on the rest of the triage: the grouped questions, then the 62 with a suggested answer (docs/review/43_threads/triage_27dec.md); the second part of the build goes on under [[WR-5 Building the records and agents tooling|WR-5]]
 
 ## What it is
 Zach, 27 Dec, from a note to himself: an agent registers itself, ids sort themselves out, agents hold roles (reviewer, bug finder), subagents are logged under it; plus the main ways agents interact with threads, and the repository's main areas
@@ -29,7 +29,8 @@ started
 - relates: [[WR-3 Threads as running histories|Threads as running histories (WR-3)]]
 - under it: [[DR-4 Two rules against tuning to pass checks|Two rules against tuning to pass checks (DR-4)]] (live)
 - under it: [[LR-13 The world file's open questions, taken up again with the restructure|The world file's open questions, taken up again with the restructure (LR-13)]] (open)
-- under it: [[OR-1 Close the 24 dead questions and the 21 settled by past rulings|Close the 24 dead questions and the 21 settled by past rulings (OR-1)]] (open)
+- under it: [[LR-21 Two spec texts behind their rulings|Two spec texts behind their rulings (LR-21)]] (open)
+- under it: [[OR-1 Close the 24 dead questions and the 21 settled by past rulings|Close the 24 dead questions and the 21 settled by past rulings (OR-1)]] (accepted)
 - under it: [[OR-4 Build agents registering themselves, with every record and commit…|Build agents registering themselves, with every record and commit… (OR-4)]] (open)
 - under it: [[OR-6 Build flags on threads, with replies and channels|Build flags on threads, with replies and channels (OR-6)]] (open)
 - under it: [[OR-8 Build precedents|Build precedents (OR-8)]] (open)
@@ -42,6 +43,7 @@ started
 - [[DR-4 Two rules against tuning to pass checks|Two rules against tuning to pass checks (DR-4)]]
 - [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
 - [[LR-13 The world file's open questions, taken up again with the restructure|The world file's open questions, taken up again with the restructure (LR-13)]]
+- [[LR-21 Two spec texts behind their rulings|Two spec texts behind their rulings (LR-21)]]
 - [[OR-1 Close the 24 dead questions and the 21 settled by past rulings|Close the 24 dead questions and the 21 settled by past rulings (OR-1)]]
 - [[OR-4 Build agents registering themselves, with every record and commit…|Build agents registering themselves, with every record and commit… (OR-4)]]
 - [[OR-6 Build flags on threads, with replies and channels|Build flags on threads, with replies and channels (OR-6)]]

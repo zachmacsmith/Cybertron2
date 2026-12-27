@@ -31,10 +31,11 @@ exploration proposal written (proposals/monoculture_worlds.md): axes, a 12-world
 - under it: [[D5-1 Monoculture benchmark runs seed the graded goal line, in the same…|Monoculture benchmark runs seed the graded goal line, in the same… (D5-1)]] (replaced)
 - under it: [[D5-4 The gate's all-Haiku check|The gate's all-Haiku check (D5-4)]] (live)
 - under it: [[D5-16 Bicultural worlds|Bicultural worlds (D5-16)]] (live)
+- under it: [[LR-18 Signs that carry between places, such as distant smoke, added as data|Signs that carry between places, such as distant smoke, added as data (LR-18)]] (open)
 - under it: [[O-201 Build World 0's maker|Build World 0's maker (O-201)]] (closed)
 - under it: [[Q-201 The monoculture suite's shape|The monoculture suite's shape (Q-201)]] (open)
 - under it: [[Q-202 The monoculture worlds' clock|The monoculture worlds' clock (Q-202)]] (closed)
-- under it: [[Q-203 How separated groups can learn of each other|How separated groups can learn of each other (Q-203)]] (open)
+- under it: [[Q-203 How separated groups can learn of each other|How separated groups can learn of each other (Q-203)]] (closed)
 - under it: [[Q-204 Whether the 'never an all-Haiku society' rule is noted as not…|Whether the 'never an all-Haiku society' rule is noted as not… (Q-204)]] (closed)
 - under it: [[Q-205 Whether people born in a monoculture run are given the graded goal…|Whether people born in a monoculture run are given the graded goal… (Q-205)]] (closed)
 - under it: [[Q-206 A kin rule no partnering or trying for children between parent and…|A kin rule: no partnering or trying for children between parent and… (Q-206)]] (open)
@@ -72,6 +73,7 @@ exploration proposal written (proposals/monoculture_worlds.md): axes, a 12-world
 - [[W-203 Build Fallowmere|Build Fallowmere (W-203)]]
 - [[W-204 200-day monoculture runs on Fallowmere and the Scattering, the five…|200-day monoculture runs on Fallowmere and the Scattering, the five… (W-204)]]
 - [[W-210 Design the first bicultural world|Design the first bicultural world (W-210)]]
+- [[LR-18 Signs that carry between places, such as distant smoke, added as data|Signs that carry between places, such as distant smoke, added as data (LR-18)]]
 - [[O-201 Build World 0's maker|Build World 0's maker (O-201)]]
 - [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]
 - [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]

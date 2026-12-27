@@ -21,4 +21,5 @@ conversation (27 Dec: "I think a core design tenet should be if they make a mist
 
 
 ## Mentioned by
+- [[Moments acts that meet resistance, and fights decided step by step|Moments: acts that meet resistance, and fights decided step by step]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]

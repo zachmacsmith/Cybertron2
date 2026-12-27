@@ -23,6 +23,7 @@ started
 - relates: [[W-94 Timed actions|Timed actions (W-94)]]
 - bears on: [[W-112 Priority thread b|Priority thread b (W-112)]]
 - under it: [[LA-4 One-off events on the scheduler|One-off events on the scheduler (LA-4)]] (open)
+- under it: [[LR-17 Moments acts that meet resistance, pressing on, and fights decided…|Moments: acts that meet resistance, pressing on, and fights decided… (LR-17)]] (open)
 - under it: [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]] (open)
 - under it: [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]] (open)
 
@@ -36,8 +37,10 @@ started
 - [[QA-58 How the night's parts go onto the scheduler|How the night's parts go onto the scheduler (QA-58)]]
 - [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[LA-4 One-off events on the scheduler|One-off events on the scheduler (LA-4)]]
+- [[LR-17 Moments acts that meet resistance, pressing on, and fights decided…|Moments: acts that meet resistance, pressing on, and fights decided… (LR-17)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[Levels of abstraction behaviour and recipes at levels behind one…|Levels of abstraction: behaviour and recipes at levels behind one…]]
+- [[Moments acts that meet resistance, and fights decided step by step|Moments: acts that meet resistance, and fights decided step by step]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

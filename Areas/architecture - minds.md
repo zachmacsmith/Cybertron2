@@ -18,4 +18,3 @@
 - [[QA-19 Whether behaviour|Whether behaviour (QA-19)]] (open)
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]] (open)
 - [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]] (open)
-- [[QA-38 Whether a person's mind is written and read only through one memory…|Whether a person's mind is written and read only through one memory… (QA-38)]] (open)

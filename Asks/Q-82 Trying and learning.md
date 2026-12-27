@@ -22,6 +22,7 @@ Proposal docs/cybertron2/proposals/trying_and_learning.md (22 Nov), from learnin
 ## Mentioned by
 - [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]]
 - [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
+- [[LR-16 Starting knowledge that differs more between people, a limit on what…|Starting knowledge that differs more between people, a limit on what… (LR-16)]]
 - [[The build plan|The build plan]]
 - [[Design wave part 4, the people what they are told, what they know…|Design wave part 4, the people: what they are told, what they know…]]
 - *and 4 index or audit notes*

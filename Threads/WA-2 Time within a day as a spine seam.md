@@ -23,9 +23,10 @@ started
 - bears on: [[W-112 Priority thread b|Priority thread b (W-112)]]
 - under it: [[DA-7 Within a day|Within a day (DA-7)]] (live)
 - under it: [[DA-16 Time within the day runs on a more general scheduler with clear…|Time within the day runs on a more general scheduler with clear… (DA-16)]] (live)
-- under it: [[QA-20 Whether time within a day goes into the target and its build order as…|Whether time within a day goes into the target and its build order as… (QA-20)]] (open)
+- under it: [[LR-15 Time within the day|Time within the day (LR-15)]] (open)
+- under it: [[QA-20 Whether time within a day goes into the target and its build order as…|Whether time within a day goes into the target and its build order as… (QA-20)]] (closed)
 - under it: [[QA-21 Whether new code reads the season and daylight through a per-place…|Whether new code reads the season and daylight through a per-place… (QA-21)]] (open)
-- under it: [[QA-25 Whether the timeline is always on in one engine|Whether the timeline is always on in one engine (QA-25)]] (open)
+- under it: [[QA-25 Whether the timeline is always on in one engine|Whether the timeline is always on in one engine (QA-25)]] (closed)
 - under it: [[QA-26 Whether acts are planned as an order with optional anchors|Whether acts are planned as an order with optional anchors (QA-26)]] (closed)
 - under it: [[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|Who writes the time-within-a-day spec the timeline waits on, named as… (QA-52)]] (closed)
 - under it: [[QA-53 Whether time runs as the critic's timeline runner|Whether time runs as the critic's timeline runner (QA-53)]] (closed)
@@ -44,6 +45,7 @@ started
 - [[QA-53 Whether time runs as the critic's timeline runner|Whether time runs as the critic's timeline runner (QA-53)]]
 - [[QA-57 What time within the day each of the day's steps stands at on the…|What time within the day each of the day's steps stands at on the… (QA-57)]]
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]
+- [[LR-15 Time within the day|Time within the day (LR-15)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[Levels of abstraction behaviour and recipes at levels behind one…|Levels of abstraction: behaviour and recipes at levels behind one…]]
 - [[Flags questions and alerts attached to threads, and one inbox for…|Flags: questions and alerts attached to threads, and one inbox for…]]

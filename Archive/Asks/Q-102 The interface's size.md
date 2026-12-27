@@ -1,13 +1,13 @@
 ---
 id: Q-102
 kind: ask
-state: open
-updated: "2026-11-24"
+state: closed
+updated: "2026-12-27"
 ---
 
 # The interface's size (Q-102)
 
-*open · 37.2*
+*closed, by zach · 37.2*
 
 ## The question
 
@@ -17,6 +17,8 @@ updated: "2026-11-24"
 **Default:** in full ([[D2-351 What a person is shown follows what they have learnt|D2-351]])
 
 **Default applies on:** 2026-12-01
+
+**Zach's answer:** Yes, this should be managed by starting knowledge probably being more heterogeneous and each person just being limited in how much they can learn well over their lifetime.
 
 
 ## Linked

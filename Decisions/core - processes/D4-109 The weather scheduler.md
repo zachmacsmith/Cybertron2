@@ -24,6 +24,7 @@ the drawn spells of [[D2-69 The scheduler's layers|D2-69]] (a run of a type is n
 - [[D4-111 Every weather query names its place|Every weather query names its place (D4-111)]]
 - [[Q-29 scheduler.md and the weather scheduler (D4-109)|scheduler.md and the weather scheduler (D4-109) (Q-29)]]
 - [[W-16 The engine overhaul|The engine overhaul (W-16)]]
+- [[LR-21 Two spec texts behind their rulings|Two spec texts behind their rulings (LR-21)]]
 - [[Carcasses, decay and what comes to them|Carcasses, decay and what comes to them]]
 - [[Climate from the land|Climate from the land]]
 - [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]

@@ -21,6 +21,3 @@
 - [[D4-112 The land's base fertility, multiplicative|The land's base fertility, multiplicative (D4-112)]]
 - [[D4-113 Renewal rules are handed the weather where the stock is|Renewal rules are handed the weather where the stock is (D4-113)]]
 - [[D4-114 What is physically there can be used|What is physically there can be used (D4-114)]]
-
-## Open here
-- [[Q-30 livestock.md's fence upkeep (D2-130) and D4-114|livestock.md's fence upkeep (D2-130) and D4-114 (Q-30)]] (open)

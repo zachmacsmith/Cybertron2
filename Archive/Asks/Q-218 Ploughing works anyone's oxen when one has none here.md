@@ -1,13 +1,13 @@
 ---
 id: Q-218
 kind: ask
-state: open
-updated: "2026-12-08"
+state: closed
+updated: "2026-12-27"
 ---
 
 # Ploughing works anyone's oxen when one has none here (Q-218)
 
-*open · bench*
+*closed, by zach · bench*
 
 ## The question
 
@@ -18,6 +18,8 @@ updated: "2026-12-08"
 
 **Default applies on:** 2026-11-26
 
+**Zach's answer:** Yes, and this relates to claims being dissolved into physical ways of stopping people.
+
 
 ## Linked
 - parent: [[W-202 World 0 live runs|World 0 live runs (W-202)]]
@@ -25,3 +27,6 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[L-189 Interface and resolver faults from World 0b's refusals|Interface and resolver faults from World 0b's refusals (L-189)]]
+- [[LR-17 Moments acts that meet resistance, pressing on, and fights decided…|Moments: acts that meet resistance, pressing on, and fights decided… (LR-17)]]
+- [[LR-19 Ploughing uses only one's own oxen unless another's are named|Ploughing uses only one's own oxen unless another's are named (LR-19)]]
+- [[Moments acts that meet resistance, and fights decided step by step|Moments: acts that meet resistance, and fights decided step by step]]

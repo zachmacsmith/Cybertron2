@@ -38,11 +38,12 @@ done 24 Nov: the gate at a run's start, the old water worlds' traps, the lamprey
 - under it: [[L-191 The shallows' richness|The shallows' richness (L-191)]] (open)
 - under it: [[L-192 Fishing at a home feeds little|Fishing at a home feeds little (L-192)]] (open)
 - under it: [[L-204 D5-2's 'every technique with what it does' not met|D5-2's 'every technique with what it does' not met (L-204)]] (open)
+- under it: [[LR-16 Starting knowledge that differs more between people, a limit on what…|Starting knowledge that differs more between people, a limit on what… (LR-16)]] (open)
 - under it: [[O-5 Reconcile the audits into the records|Reconcile the audits into the records (O-5)]] (open)
 - under it: [[O-6 Set up the live check|Set up the live check (O-6)]] (closed)
 - under it: [[Q-100 Old water worlds|Old water worlds (Q-100)]] (open)
 - under it: [[Q-101 The two priority threads' scope|The two priority threads' scope (Q-101)]] (closed)
-- under it: [[Q-102 The interface's size|The interface's size (Q-102)]] (open)
+- under it: [[Q-102 The interface's size|The interface's size (Q-102)]] (closed)
 - under it: [[Q-103 The interface rebuild's defaults|The interface rebuild's defaults (Q-103)]] (open)
 - under it: [[Q-104 Merging this thread's fixes to main|Merging this thread's fixes to main (Q-104)]] (closed)
 - under it: [[Q-105 Whether World 0b is reworked before it is the benchmark world|Whether World 0b is reworked before it is the benchmark world (Q-105)]] (closed)
@@ -101,5 +102,5 @@ done 24 Nov: the gate at a run's start, the old water worlds' traps, the lamprey
 - [[L-187 Regressions from the wave for stage 5b|Regressions from the wave for stage 5b (L-187)]]
 - [[L-188 Smaller regressions from the wave|Smaller regressions from the wave (L-188)]]
 - [[L-189 Interface and resolver faults from World 0b's refusals|Interface and resolver faults from World 0b's refusals (L-189)]]
-- … and 16 more
+- … and 17 more
 - *and 4 index or audit notes*

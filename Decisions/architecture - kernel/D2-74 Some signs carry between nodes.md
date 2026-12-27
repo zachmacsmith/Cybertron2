@@ -25,6 +25,7 @@ conversation
 - [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]]
 - [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]]
 - [[L-194 Signs that cross an edge to the next place|Signs that cross an edge to the next place (L-194)]]
+- [[LR-18 Signs that carry between places, such as distant smoke, added as data|Signs that carry between places, such as distant smoke, added as data (LR-18)]]
 - [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]]
 - [[Proposal the environment over time (one scheduler for eras, years…|Proposal: the environment over time (one scheduler for eras, years…]]
 - [[Proposal the landscape generator (a world under the graph)|Proposal: the landscape generator (a world under the graph)]]

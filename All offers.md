@@ -45,9 +45,8 @@
 - [[OR-2 Correct the 23 outdated threads|Correct the 23 outdated threads (OR-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
-- [[OR-1 Close the 24 dead questions and the 21 settled by past rulings|Close the 24 dead questions and the 21 settled by past rulings (OR-1)]] (open)
 
-## Closed (52)
+## Closed (53)
 - [[O-221 Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on|Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on (O-221)]]
 - [[O-220 Run all-Haiku 5.5 controls of Fallowmere|Run all-Haiku 5.5 controls of Fallowmere (O-220)]]
 - [[O-218 Publish the finished runs not yet on Hugging Face|Publish the finished runs not yet on Hugging Face (O-218)]]
@@ -99,4 +98,5 @@
 - [[OA-1 Build the migration's safety net now, as test code only|Build the migration's safety net now, as test code only (OA-1)]]
 - [[OB-1 Open two pull requests to main once WB-1's CI run is green|Open two pull requests to main once WB-1's CI run is green (OB-1)]]
 - [[OE-1 Extend proposalsrun_data_interface.md|Extend proposals/run_data_interface.md (OE-1)]]
+- [[OR-1 Close the 24 dead questions and the 21 settled by past rulings|Close the 24 dead questions and the 21 settled by past rulings (OR-1)]]
 - [[OV-1 Test the backward people build on the environmental calibration set|Test the backward people build on the environmental calibration set (OV-1)]]

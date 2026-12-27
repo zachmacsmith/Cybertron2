@@ -28,6 +28,7 @@ stopped by Zach 24 Nov; all five published as they stood: Haiku 5.5 day 23 (10 a
 - under it: [[D5-3 A pinned, tagged kept line|A pinned, tagged kept line (D5-3)]] (live)
 - under it: [[L-201 founders.py has seeded-line templates only for the basics, people…|founders.py has seeded-line templates only for the basics, people… (L-201)]] (open)
 - under it: [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]] (closed)
+- under it: [[LR-19 Ploughing uses only one's own oxen unless another's are named|Ploughing uses only one's own oxen unless another's are named (LR-19)]] (open)
 - under it: [[O-202 Build the farmer, herder and miller seeded lines|Build the farmer, herder and miller seeded lines (O-202)]] (closed)
 - under it: [[O-204 Read World 0b's agents' own reasoning on days they could have tried…|Read World 0b's agents' own reasoning on days they could have tried… (O-204)]] (closed)
 - under it: [[O-205 A salience test of the fixed prompt|A salience test of the fixed prompt (O-205)]] (open)
@@ -36,7 +37,7 @@ stopped by Zach 24 Nov; all five published as they stood: Haiku 5.5 day 23 (10 a
 - under it: [[Q-215 The usage budget fits two of World 0b's five arms to 200 days this…|The usage budget fits two of World 0b's five arms to 200 days this… (Q-215)]] (closed)
 - under it: [[Q-216 The rebuilt prompt hides acts and options|The rebuilt prompt hides acts and options (Q-216)]] (closed)
 - under it: [[Q-217 World 0's trade between the villages never happened|World 0's trade between the villages never happened (Q-217)]] (closed)
-- under it: [[Q-218 Ploughing works anyone's oxen when one has none here|Ploughing works anyone's oxen when one has none here (Q-218)]] (open)
+- under it: [[Q-218 Ploughing works anyone's oxen when one has none here|Ploughing works anyone's oxen when one has none here (Q-218)]] (closed)
 - under it: [[Q-222 Whether World 0b's Highpool is made able to live through its winter…|Whether World 0b's Highpool is made able to live through its winter… (Q-222)]] (closed)
 
 
@@ -53,6 +54,7 @@ stopped by Zach 24 Nov; all five published as they stood: Haiku 5.5 day 23 (10 a
 - [[Q-222 Whether World 0b's Highpool is made able to live through its winter…|Whether World 0b's Highpool is made able to live through its winter… (Q-222)]]
 - [[L-201 founders.py has seeded-line templates only for the basics, people…|founders.py has seeded-line templates only for the basics, people… (L-201)]]
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]
+- [[LR-19 Ploughing uses only one's own oxen unless another's are named|Ploughing uses only one's own oxen unless another's are named (LR-19)]]
 - [[O-201 Build World 0's maker|Build World 0's maker (O-201)]]
 - [[O-202 Build the farmer, herder and miller seeded lines|Build the farmer, herder and miller seeded lines (O-202)]]
 - [[O-204 Read World 0b's agents' own reasoning on days they could have tried…|Read World 0b's agents' own reasoning on days they could have tried… (O-204)]]

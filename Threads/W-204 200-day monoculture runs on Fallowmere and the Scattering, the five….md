@@ -37,7 +37,7 @@ started
 - under it: [[Q-223 How to spend the rest of the week on the 200-day arms|How to spend the rest of the week on the 200-day arms (Q-223)]] (closed)
 - under it: [[Q-227 Whether the 10 kg on-foot limit should rise now that bulk goods weigh…|Whether the 10 kg on-foot limit should rise now that bulk goods weigh… (Q-227)]] (open)
 - under it: [[Q-228 Whether the craft lines|Whether the craft lines (Q-228)]] (open)
-- under it: [[Q-229 Which of the 33 suspected engine faults found while writing the craft…|Which of the 33 suspected engine faults found while writing the craft… (Q-229)]] (open)
+- under it: [[Q-229 Which of the 33 suspected engine faults found while writing the craft…|Which of the 33 suspected engine faults found while writing the craft… (Q-229)]] (closed)
 - under it: [[Q-230 Whether some of the 87 crafts everyone knows|Whether some of the 87 crafts everyone knows (Q-230)]] (open)
 - under it: [[Q-231 Whether crafts are known in clusters, not one by one|Whether crafts are known in clusters, not one by one (Q-231)]] (open)
 - under it: [[Q-246 Whether a slaughter should let one name which beast|Whether a slaughter should let one name which beast (Q-246)]] (open)

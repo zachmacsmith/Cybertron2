@@ -27,10 +27,11 @@ started
 - under it: [[DA-21 While the overhaul works on encapsulation, design work on goods with…|While the overhaul works on encapsulation, design work on goods with… (DA-21)]] (live)
 - under it: [[DA-24 The restructure's goal is locality|The restructure's goal is locality (DA-24)]] (live)
 - under it: [[LR-1 Jobs written several times whose copies disagree, each to be made one…|Jobs written several times whose copies disagree, each to be made one… (LR-1)]] (open)
+- under it: [[LR-23 Which unused or little-used engine features to delete|Which unused or little-used engine features to delete (LR-23)]] (open)
 - under it: [[OA-14 Correct the build plan's seed steps|Correct the build plan's seed steps (OA-14)]] (open)
 - under it: [[QA-58 How the night's parts go onto the scheduler|How the night's parts go onto the scheduler (QA-58)]] (open)
 - under it: [[QA-59 Whether the item and craft tables' row order becomes explicit before…|Whether the item and craft tables' row order becomes explicit before… (QA-59)]] (open)
-- under it: [[QA-60 Which engine features and standalone tools to delete, since the…|Which engine features and standalone tools to delete, since the… (QA-60)]] (open)
+- under it: [[QA-60 Which engine features and standalone tools to delete, since the…|Which engine features and standalone tools to delete, since the… (QA-60)]] (closed)
 - under it: [[QR-5 Whether commits on the overhaul branch that claim only to move code…|Whether commits on the overhaul branch that claim only to move code… (QR-5)]] (closed)
 - under it: [[QR-6 Whether the overhaul builds record ownership|Whether the overhaul builds record ownership (QR-6)]] (closed)
 - under it: [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]] (closed)
@@ -61,6 +62,7 @@ started
 - [[LR-1 Jobs written several times whose copies disagree, each to be made one…|Jobs written several times whose copies disagree, each to be made one… (LR-1)]]
 - [[LR-3 A thread has no log of reports|A thread has no log of reports (LR-3)]]
 - [[LR-4 The behaviour check compares against the merge base of --base and…|The behaviour check compares against the merge base of --base and… (LR-4)]]
+- [[LR-23 Which unused or little-used engine features to delete|Which unused or little-used engine features to delete (LR-23)]]
 - [[OA-14 Correct the build plan's seed steps|Correct the build plan's seed steps (OA-14)]]
 - [[CR-2 The build plan against the overhaul branch|The build plan against the overhaul branch (CR-2)]]
 - [[Core events answered by their owners a death, a birth, plots…|Core events answered by their owners: a death, a birth, plots…]]

@@ -22,6 +22,7 @@ the weather reading only a node's height ([[D4-109 The weather scheduler|D4-109]
 ## Mentioned by
 - [[Q-56 How the weather should follow each place's climate from the generated…|How the weather should follow each place's climate from the generated… (Q-56)]]
 - [[W-51 Testing the weather across dry, cold, coastal and mountain worlds…|Testing the weather across dry, cold, coastal and mountain worlds… (W-51)]]
+- [[LR-20 Weather made to follow each place's land, then water, cover and fire…|Weather made to follow each place's land, then water, cover and fire… (LR-20)]]
 - [[Climate from the land|Climate from the land]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[The land and its stocks|The land and its stocks]]

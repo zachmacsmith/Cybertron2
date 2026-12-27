@@ -26,6 +26,7 @@ built and on main 20 Nov (merged with [[W-62 Merging the water work from its twe
 - replaces: [[W-11 Landscapes still to tune|Landscapes still to tune (W-11)]]
 - under it: [[D2-245 The calibration suite is all twelve worlds of…|The calibration suite is all twelve worlds of… (D2-245)]] (live)
 - under it: [[D2-252 The calibration suite measures how the worlds differ, world by world…|The calibration suite measures how the worlds differ, world by world… (D2-252)]] (live)
+- under it: [[LR-20 Weather made to follow each place's land, then water, cover and fire…|Weather made to follow each place's land, then water, cover and fire… (LR-20)]] (open)
 - under it: [[QV-6 What the world generator is for|What the world generator is for (QV-6)]] (closed)
 
 
@@ -45,6 +46,7 @@ built and on main 20 Nov (merged with [[W-62 Merging the water work from its twe
 - [[L-75 The generator's lakes and heat target|The generator's lakes and heat target (L-75)]]
 - [[L-101 Compile the generator into specworldgeneration.md|Compile the generator into spec/world/generation.md (L-101)]]
 - [[L-127 The ecology's calibration backlog|The ecology's calibration backlog (L-127)]]
+- [[LR-20 Weather made to follow each place's land, then water, cover and fire…|Weather made to follow each place's land, then water, cover and fire… (LR-20)]]
 - [[Calibration worlds a suite of diverse places to calibrate against|Calibration worlds: a suite of diverse places to calibrate against]]
 - [[Proposal the world states its present, and the generator fills and…|Proposal: the world states its present, and the generator fills and…]]
 - [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
