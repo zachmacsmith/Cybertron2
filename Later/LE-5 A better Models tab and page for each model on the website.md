@@ -21,5 +21,6 @@ updated: "2026-12-27"
 
 
 ## Mentioned by
+- [[LE-8 Examples on each model's page|Examples on each model's page (LE-8)]]
 - [[OE-6 Build the model page in the mock with little shown at first|Build the model page in the mock with little shown at first (OE-6)]]
 - [[OE-7 Redo the model page in the mock|Redo the model page in the mock (OE-7)]]

@@ -17,4 +17,4 @@ Zach, 27 Dec: examples of interesting events or sequences of events from a model
 
 ## Linked
 - parent: [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]
-- bears on: [[LE-2 Better views of each world on the website's Worlds tab|Better views of each world on the website's Worlds tab (LE-2)]]
+- bears on: [[LE-5 A better Models tab and page for each model on the website|A better Models tab and page for each model on the website (LE-5)]]
