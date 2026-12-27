@@ -256,7 +256,7 @@ forage does nothing for children where wild food is on, as the craft that replac
 ### Which engines of Society Eval 0.1 each stands in (27 Dec)
 
 Every entry above was read in both engines the 0.1 runs used (00c8cb9b for Worlds 1 and 3, 1c7681be for World 2): entries 1 to 24 and nine
-of the smaller ones stand in both, with file and line for each in `docs/review/44_wiki_check/v0.1/faults.json`. Seen since in runs: 13, 14,
+of the smaller ones stand in both, with file and line for each in `docs/review/44_wiki_check/v0.1.0/faults.json`. Seen since in runs: 13, 14,
 17, 20 and 23, and childhood memories shown to Haiku models only (0 of 1,440 morning messages in m5_opus56, 857 of 7,494 in a World 2 run).
 
 Only in Worlds 1 and 3, fixed before World 2 and not registered until now (`faults_fixed.json` there): people born in a run never given the
