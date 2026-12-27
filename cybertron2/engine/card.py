@@ -17,6 +17,7 @@ WIKI = CODE + "/tree/main/docs/cybertron2/wiki"
 OLD = "runs/README.md"                            # the index each upload used to write beside the runs
 BENCHMARK = "society-eval-"
 
+# The description is Zach's own, from zachmacsmith.com/projects: change it there first, and never reword it here.
 HEAD = """---
 license: cc-by-4.0
 pretty_name: Cybertron 2 runs
@@ -29,8 +30,18 @@ tags:
 
 # Cybertron 2 runs
 
-Societies of language model agents, each living in one simulated world for days to months. Agents farm, build, trade, talk and raise
-families. Each acts only where it is and sees only its own place.
+Rebuilding AI societies from the bottom up, from needs and households, with more decisions left to the models.
+
+Cybertron 2 rebuilds AI societies from the bottom up: agents are given rich needs and a proper world to inhabit. Every agent exists at a place,
+needs a steady supply of food and shelter, and can sense, act in and be affected by its surroundings, but it sees only where it stands and must
+travel to learn more. Needs create motivation without telling agents what to want, and turn resources into real leverage: prime farming land, a
+keen observation or a sought-after skill can all be traded, gatekept or fought over. Societies start from households and build up. In some runs,
+finding partners created its own marriage market of gift-giving, with some parents arranging marriages while their children were still young.
+
+Its main direction is SocietyEval, a benchmark for long-horizon, multi-agent capabilities, scored by population growth over long horizons. Even
+preliminary runs where one model plays every agent clearly separate models, and the differences trace back to real decisions: when to reap, how
+much fish to preserve, whether to carry food to a neighbouring village for the winter. Households led by Opus with Haiku members kept most of the
+all-Opus outcome at about a quarter of the cost.
 
 Code: [github.com/zachmacsmith/Cybertron2](https://github.com/zachmacsmith/Cybertron2). These runs are not comparable with the Cybertron 1 runs in
 [charter-runs](https://huggingface.co/datasets/zachmacsmith/charter-runs).
