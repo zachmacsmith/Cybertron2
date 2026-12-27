@@ -29,6 +29,11 @@ started
 - under it: [[LR-6 Gaps flagged in the guide layer|Gaps flagged in the guide layer (LR-6)]] (open)
 - under it: [[LR-7 Reasons asked of Zach and kept as looking-back notes on earlier…|Reasons asked of Zach and kept as looking-back notes on earlier… (LR-7)]] (open)
 - under it: [[LR-8 Ideas Zach is likely to come back to marked as such when he says…|Ideas Zach is likely to come back to marked as such when he says… (LR-8)]] (open)
+- under it: [[OR-2 Correct the 23 outdated threads|Correct the 23 outdated threads (OR-2)]] (open)
+- under it: [[OR-3 Add the 22 missing links between old ideas and later work, as maybe|Add the 22 missing links between old ideas and later work, as maybe (OR-3)]] (open)
+- under it: [[OR-5 Build threads as histories|Build threads as histories (OR-5)]] (open)
+- under it: [[OR-7 Build the check for returning ideas and forgotten questions|Build the check for returning ideas and forgotten questions (OR-7)]] (open)
+- under it: [[OR-10 Set up the two engine lines, frozen and next, with runs labelled by…|Set up the two engine lines, frozen and next, with runs labelled by… (OR-10)]] (open)
 
 
 ## Mentioned by
@@ -37,6 +42,11 @@ started
 - [[LR-6 Gaps flagged in the guide layer|Gaps flagged in the guide layer (LR-6)]]
 - [[LR-7 Reasons asked of Zach and kept as looking-back notes on earlier…|Reasons asked of Zach and kept as looking-back notes on earlier… (LR-7)]]
 - [[LR-8 Ideas Zach is likely to come back to marked as such when he says…|Ideas Zach is likely to come back to marked as such when he says… (LR-8)]]
+- [[OR-2 Correct the 23 outdated threads|Correct the 23 outdated threads (OR-2)]]
+- [[OR-3 Add the 22 missing links between old ideas and later work, as maybe|Add the 22 missing links between old ideas and later work, as maybe (OR-3)]]
+- [[OR-5 Build threads as histories|Build threads as histories (OR-5)]]
+- [[OR-7 Build the check for returning ideas and forgotten questions|Build the check for returning ideas and forgotten questions (OR-7)]]
+- [[OR-10 Set up the two engine lines, frozen and next, with runs labelled by…|Set up the two engine lines, frozen and next, with runs labelled by… (OR-10)]]
 - [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[Flags questions and alerts attached to threads, and one inbox for…|Flags: questions and alerts attached to threads, and one inbox for…]]
 - [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]

@@ -27,9 +27,19 @@ started
 - relates: [[LR-2 The records tooling's session registry|The records tooling's session registry (LR-2)]]
 - relates: [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]]
 - relates: [[WR-3 Threads as running histories|Threads as running histories (WR-3)]]
+- under it: [[OR-1 Close the 24 dead questions and the 21 settled by past rulings|Close the 24 dead questions and the 21 settled by past rulings (OR-1)]] (open)
+- under it: [[OR-4 Build agents registering themselves, with every record and commit…|Build agents registering themselves, with every record and commit… (OR-4)]] (open)
+- under it: [[OR-6 Build flags on threads, with replies and channels|Build flags on threads, with replies and channels (OR-6)]] (open)
+- under it: [[OR-8 Build precedents|Build precedents (OR-8)]] (open)
+- under it: [[OR-9 Build the weekly sweep over old threads and runs|Build the weekly sweep over old threads and runs (OR-9)]] (open)
 
 
 ## Mentioned by
+- [[OR-1 Close the 24 dead questions and the 21 settled by past rulings|Close the 24 dead questions and the 21 settled by past rulings (OR-1)]]
+- [[OR-4 Build agents registering themselves, with every record and commit…|Build agents registering themselves, with every record and commit… (OR-4)]]
+- [[OR-6 Build flags on threads, with replies and channels|Build flags on threads, with replies and channels (OR-6)]]
+- [[OR-8 Build precedents|Build precedents (OR-8)]]
+- [[OR-9 Build the weekly sweep over old threads and runs|Build the weekly sweep over old threads and runs (OR-9)]]
 - [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[Precedents how Zach has ruled before, for agents that cannot ask|Precedents: how Zach has ruled before, for agents that cannot ask]]
 - [[Regular sweeps tidying old threads, and the lists they fill|Regular sweeps: tidying old threads, and the lists they fill]]
