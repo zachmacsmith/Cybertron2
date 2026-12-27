@@ -261,9 +261,15 @@ def item_blobs(ref: str) -> dict:
 
 
 def stranded(args) -> int:
-    main = item_blobs(args.main)
+    main, ever = item_blobs(args.main), set()
+    for ln in git("log", "--no-merges", "--raw", "--no-abbrev", "--no-renames", "--format=", args.main, "--",
+                  "docs/cybertron2/items").splitlines():
+        if ln.startswith(":"):
+            meta, path = ln.split("\t", 1)
+            ever.add((path, meta.split()[3]))
     refs = [r for r in git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin").split()
-            if r not in (args.main, "origin/HEAD", "origin", "origin/vault")]
+            if r not in (args.main, "origin/HEAD", "origin", "origin/vault")
+            and not r.endswith("-records")]                                   # the land tool's copies of another branch's commits
     lines, found = [f"## Records off main (DR-2): items a branch holds that {args.main} does not, or holds differently", ""], 0
     for ref in sorted(refs):
         if subprocess.run(["git", "merge-base", "--is-ancestor", ref, args.main], cwd=ROOT).returncode == 0:
@@ -272,7 +278,8 @@ def stranded(args) -> int:
         new = sorted(p for p in mine if p not in main)
         base = git("merge-base", ref, args.main).strip()
         then = item_blobs(base)
-        moved = sorted(p for p in mine if p in main and mine[p] != main[p] and mine[p] != then.get(p))   # changed on the branch
+        moved = sorted(p for p in mine if p in main and mine[p] != main[p] and mine[p] != then.get(p)     # changed on the branch,
+                       and (p, mine[p]) not in ever)                      # to text main never held (not landed, then moved on)
         if new or moved:
             found += len(new) + len(moved)
             ids = lambda ps: ", ".join(Path(p).stem for p in ps[:12]) + (f" and {len(ps) - 12} more" if len(ps) > 12 else "")

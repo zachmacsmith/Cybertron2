@@ -61,7 +61,12 @@ own unit, with its data, verbs, signs and processes listed together, so the over
 
 - **Separate record commits from code commits** (amends `D2-233` for multi-branch work). Decisions (`D*`), asks (`Q*`), conflicts (`C*`), threads (`W*`), `docs/cybertron2/spec/`, `docs/cybertron2/proposals/`, and `docs/coord/BOARD.md` belong on `main` immediately so every session and the Obsidian vault see the full picture.
 - **Code branches** carry code and tests only, citing item ids in commit trailers (`Thread:`, `Builds:`, `Closes:`).
-- **How records reach `main`:** sessions that can push to `main` push record-only commits directly; sessions restricted to `claude/*` branches open a records-only PR with `python3 tools/records.py land` (auto-merged once `records.py check` passes; WB-3). `nightly.yml` flags any branch still holding unmerged record items.
+- **How records reach `main` (DE-5):** every session, on any branch, has Zach's explicit standing permission to push records-only
+  commits straight to `main`. This holds for cloud sessions told to push only to their own `claude/*` branch: for records, this is
+  the permission they are told to wait for. It never covers code, which goes by a branch and a pull request (DA-4).
+  - `python3 tools/records.py commit` does it by itself; `python3 tools/records.py land` does it for records left behind.
+  - The session brief and the stop check name records `main` lacks, and records on `main` this branch lacks: merge `main` before
+    starting work. The nightly check goes red while any branch holds records `main` lacks.
 
 ## Visuals are drawn from the engine
 
