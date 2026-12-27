@@ -13,18 +13,18 @@ Ideas and faults met while building the mock and passed on: claims as culture (n
 - 148. 12-27 01:52 **offer/ask** Offer widened: land records on main as they are made
 - 149. 12-27 02:13 **offer/ask** Offer revised: standing permission to push records to main
 - 150. 12-27 02:15 **offer/ask** Offer revised: records reach main by themselves
-- 161. 12-27 **offer** Take to the overhaul's society part (OE-4, closed)
+- 163. 12-27 **offer** Take to the overhaul's society part (OE-4, closed)
 
 ## Flagged for later (2026-12-27 to 2026-12-27, 6 entries)
 
 What was set aside with a note of what it waits on: worlds, comparing runs, the wiki, models, and experiments from the Hub alone.
 
 - 151. 12-27 02:58 **talk** The website's later work flagged: worlds, comparing runs, a wiki, models, experiments from the Hub
-- 156. 12-27 **later** Better views of each world on the website's Worlds tab (LE-2, open)
-- 157. 12-27 **later** Comparing runs on the website (LE-3, open)
-- 158. 12-27 **later** A Wiki tab on the website beside Experiments, Models, Worlds and Runs (LE-4, open)
-- 159. 12-27 **later** A better Models tab and page for each model on the website (LE-5, open)
-- 160. 12-27 **later** Experiments and new chart types reaching the website from the Hub… (LE-6, open)
+- 158. 12-27 **later** Better views of each world on the website's Worlds tab (LE-2, open)
+- 159. 12-27 **later** Comparing runs on the website (LE-3, open)
+- 160. 12-27 **later** A Wiki tab on the website beside Experiments, Models, Worlds and Runs (LE-4, open)
+- 161. 12-27 **later** A better Models tab and page for each model on the website (LE-5, open)
+- 162. 12-27 **later** Experiments and new chart types reaching the website from the Hub… (LE-6, open)
 
 ## The first site (2026-11-04 to 2026-11-08, 7 entries)
 
@@ -229,7 +229,7 @@ Trades in the transcript, holdings, a Profile view of memory, and daily senses.
 - 142. 12-26 16:46 **talk** Score switch built in the mock
 - 143. 12-27 01:27 **talk** Road and arrival senses added in the mock
 
-## The model page (2026-12-27 to 2026-12-27, 6 entries)
+## The model page (2026-12-27 to 2026-12-27, 8 entries)
 
 What a page about one model should show: cut to one line, one chart and four questions, then built in the mock on 27 Dec for Zach to look at.
 
@@ -237,5 +237,7 @@ What a page about one model should show: cut to one line, one chart and four que
 - 153. 12-27 03:25 **talk** The model page built in the mock
 - 154. 12-27 03:26 **offer/ask** The offer of the model page closed
 - 155. 12-27 03:29 **offer/ask** The model page's dots questioned; a redo offered
-- 162. 12-27 **offer** Build the model page in the mock with little shown at first (OE-6, closed)
-- 163. 12-27 **offer** Redo the model page in the mock (OE-7, open)
+- 156. 12-27 03:50 **talk** Zach's yes on the model page recorded, and built
+- 157. 12-27 03:50 **talk** The model page rebuilt as two choices, chart and worlds
+- 164. 12-27 **offer** Build the model page in the mock with little shown at first (OE-6, closed)
+- 165. 12-27 **offer** Redo the model page in the mock (OE-7, closed)

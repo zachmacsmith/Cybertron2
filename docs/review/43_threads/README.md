@@ -7,6 +7,7 @@
 - `thread.py <name>`: builds and reads one (`ls`, `ls <group>`, `show <n>`, `find`, `type`). `threads.json`: what each gathers. In each
   folder, `groups.json`: the grouping and its summaries, by a model, so possibly wrong.
 - [ideas_that_came_back.md](ideas_that_came_back.md): seven ideas that were noted, returned from other work, and became something.
+- [model_tests/](model_tests/README.md): whether cheaper models can catch returning ideas and write the outlines.
 
 ## What the website's rebuild gave
 
@@ -50,9 +51,9 @@ one question appears two or three times (its commit, its item, its later rewordi
 
 **What they add to the website's trial:**
 
-1. **They are one story.** The fishing build broke the prompt the benchmark was using (24 Nov); that opened both the stable engine and
+1. **They are one story** (Zach confirmed it, 27 Dec). The fishing build broke the prompt the benchmark was using (24 Nov); that opened both the stable engine and
    the overhaul the same morning. No thread shows this alone: each needs to show where it touched another.
-2. **A clash nobody had linked.** The benchmark changed the engine on its own branch (versions v0.1 to v0.2.3, 24 engine files) while
+2. **Two engines, and one side does not mention the other.** Zach, 27 Dec: this is on purpose (engine_lines.md). The benchmark changed the engine on its own branch (versions v0.1 to v0.2.3, 24 engine files) while
    the overhaul moved 288. Sixteen files are changed by both, and neither is on main. The benchmark's side says its changes are to be
    reapplied (W-223); nothing found on the overhaul's side mentions them.
 3. **Ids that clashed put commits in the wrong thread.** On 23 Nov two sessions both used W-103 and W-105 to W-107. They were told apart
