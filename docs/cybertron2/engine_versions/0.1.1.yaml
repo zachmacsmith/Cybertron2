@@ -16,6 +16,7 @@ also:
   cybertron2/engine/knowledge.py:
   - hash: 0a141a02b8a5e8f6
     why: 'before a crash fix: a refusal that names a tool lying in a pile or cart'
+    note: two began before the last crash fix
   cybertron2/engine/__init__.py:
   - hash: fba3aeb0cc40e66b
     why: the engine's own number for itself, v0.2.1

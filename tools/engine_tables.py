@@ -51,7 +51,7 @@ def main(root, dest):
                 continue
             try:
                 m = importlib.import_module(f"cybertron2.{pack}.{f.stem}")
-            except Exception as e:                      # said, never passed over: a table not read is a change not seen
+            except Exception as e:  # noqa: BLE001 - said, never passed over: a table not read is a change not seen
                 failed.append(f"{at}: {e!r}")
                 continue
             for n in tree.body:

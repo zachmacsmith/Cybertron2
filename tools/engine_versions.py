@@ -9,6 +9,7 @@
 """
 import argparse
 import fnmatch
+import functools
 import hashlib
 import json
 import os
@@ -64,7 +65,12 @@ def git(*a, text=True):
 def tree(ref) -> Path:
     """The code at a version or a commit, in a folder of its own."""
     known = versions()
-    sha = git("rev-parse", "--verify", (known[ref]["commit"] if ref in known else ref) + "^{commit}").strip()
+    ref = known[ref]["commit"] if ref in known else ref
+    try:
+        sha = git("rev-parse", "--verify", ref + "^{commit}").strip()
+    except subprocess.CalledProcessError:               # a checkout without its history: that one commit is fetched
+        git("fetch", "-q", "--depth=1", "origin", ref)
+        sha = git("rev-parse", "--verify", "FETCH_HEAD^{commit}").strip()
     at = CACHE / sha
     if not at.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
@@ -84,6 +90,7 @@ def hashes(root) -> dict:
             for f in sorted((root / "cybertron2").rglob("*.py")) if FILES.fullmatch(str(f.relative_to(root)))}
 
 
+@functools.lru_cache(8)
 def contents(ref) -> dict:
     root = tree(ref)
     tool = ROOT / "tools/engine_tables.py"
@@ -127,6 +134,11 @@ def check(v, home=None) -> tuple:
     here = hashes(tree(me["commit"]))
     if me["files"] != here:
         wrong.append("its file hashes are not its commit's: " + ", ".join(sorted(k for k in {*here, *me["files"]} if here.get(k) != me["files"].get(k))))
+    have = contents(me["commit"])
+    have = [*have["tables"], *have["functions"]]
+    for page, secs in sources(v).items():
+        wrong += [f"the wiki's {page}, {s or 'opening'}, rests on {p}, which this engine does not have"
+                  for s, pats in secs.items() for p in pats if not any(names(p, k) for k in have)]
     if not was:
         return wrong, look
     d = compare(known[was]["commit"], me["commit"])
@@ -137,7 +149,7 @@ def check(v, home=None) -> tuple:
     for p, of in named:
         if not any(names(p, k) for k in keys):
             wrong.append(f"{p} did not change, but is named by: {of}")
-    free = lambda ks: [k for k in ks if not any(names(p, k) for p, _ in named)]   # noqa: E731
+    free = lambda ks: [k for k in ks if not any(names(p, k) for p, _ in named)]
     for k in free(d["tables"]):
         a, b = (str(q)[:60] for q in d["tables"][k])
         wrong.append(f"{k} went from {a} to {b}, and no change names it")
@@ -164,19 +176,33 @@ def match(modules, known=None):
 
 
 # ---------------------------------------------------------------------- the wiki's sections whose code changed
+def sources(v) -> dict:
+    f = WIKI / v / "sources.yaml"
+    return yaml.safe_load(f.read_text()) if f.exists() else {}
+
+
 def stale(v) -> dict:
-    """{page: {section: [what changed under it]}}, from the sources of the version before; "" is a page's opening."""
+    """{page: {section: [what changed under it]}}, from the sources of the version before; "" is a page's opening. What changed under
+    no section at all comes last, as {"": {"": [...]}}: a new part of the engine is under none, and may need a section."""
     was = previous(v)
     if not was:
         return {}
     d = compare(was, v)
     keys, out = [*d["tables"], *d["functions"]], {}
-    for page, secs in yaml.safe_load((WIKI / was / "sources.yaml").read_text()).items():
+    under = set()
+    for page, secs in sources(was).items():
         for s, pats in secs.items():
             hit = [k for k in keys if any(names(p, k) for p in pats)]
             if hit:
                 out.setdefault(page, {})[s] = hit
-    return out
+                under |= {*hit}
+    plain = known_plain(v)
+    rest = [k for k in keys if k not in under and not any(names(p, k) for p in plain)]
+    return {**out, "": {"": rest}} if rest else out
+
+
+def known_plain(v):
+    return versions()[v].get("no_effect") or {}
 
 
 def release(v, commit) -> Path:
@@ -197,14 +223,16 @@ def release(v, commit) -> Path:
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("list")
-    p = sub.add_parser("compare"); p.add_argument("a"); p.add_argument("b"); p.add_argument("--functions", action="store_true")   # noqa: E702
-    p = sub.add_parser("check"); p.add_argument("version", nargs="?")   # noqa: E702
-    p = sub.add_parser("match"); p.add_argument("file")   # noqa: E702
-    p = sub.add_parser("release"); p.add_argument("version"); p.add_argument("--commit", required=True)   # noqa: E702
-    p = sub.add_parser("stale"); p.add_argument("version")   # noqa: E702
+    sub.add_parser("list").add_argument("--commits", action="store_true", help="only each version and its whole commit")
+    p = sub.add_parser("compare"); p.add_argument("a"); p.add_argument("b"); p.add_argument("--functions", action="store_true")
+    p = sub.add_parser("check"); p.add_argument("version", nargs="?")
+    p = sub.add_parser("match"); p.add_argument("file")
+    p = sub.add_parser("release"); p.add_argument("version"); p.add_argument("--commit", required=True)
+    p = sub.add_parser("stale"); p.add_argument("version")
     a = ap.parse_args(argv)
-    if a.cmd == "list":
+    if a.cmd == "list" and a.commits:
+        print(*(f"{v} {x['commit']}" for v, x in versions().items()), sep="\n")
+    elif a.cmd == "list":
         tags = set(git("tag").split())
         for v, x in versions().items():
             print(f"{v}  {x['commit'][:8]}  {x['date']}  worlds {', '.join(map(str, x['worlds'])) or 'none'}  {'tagged' if f'engine-{v}' in tags else 'no tag here'}")
@@ -232,7 +260,7 @@ def main(argv=None):
     elif a.cmd == "stale":
         for page, secs in stale(a.version).items():
             for s, hit in secs.items():
-                print(f"{page}: {s or 'opening'}: {', '.join(hit[:4])}{f' and {len(hit) - 4} more' if len(hit) > 4 else ''}")
+                print(f"{f'{page}: ' + (s or 'opening') if page else 'UNDER NO SECTION'}: {', '.join(hit[:4])}{f' and {len(hit) - 4} more' if len(hit) > 4 else ''}")
 
 
 if __name__ == "__main__":

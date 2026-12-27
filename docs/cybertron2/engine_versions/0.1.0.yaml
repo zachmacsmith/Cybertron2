@@ -13,12 +13,15 @@ also:
   cybertron2/engine/run.py:
   - hash: 61f92ee5c1b94b1c
     why: household heads can be played by a different model
+    note: in some, household heads can be played by a different model
   cybertron2/engine/life.py:
   - hash: 2fd72c3cdd8f8402
     why: household heads can be played by a different model
+    note: in some, household heads can be played by a different model
   cybertron2/engine/verbs.py:
   - hash: 2cf60337a211a92f
     why: 'a crash fixed: giving for a person one works for'
+    note: three have a crash fixed
 files:
   cybertron2/engine/__init__.py: 0a0bdf7266b0e58f
   cybertron2/engine/__main__.py: c26b4e9d2e06a905
