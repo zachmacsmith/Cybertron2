@@ -1790,3 +1790,9 @@ c2viz owes the schema (A5's first part); please hold any seed step's move until 
 - **c2viz:** new site files `web/compare.html`, `compare-page.js`, `compare.js`, a Compare link in `run.html`, and a test run by node in c2viz/tests.
 
 **27 Dec, site → arch, 37.4, 37.2: a proposal for later, from a conversation with Zach (proposals/claims_and_doors.md, discussion; nothing decided or built).** Claims stop being engine records; use is limited by bars, locks, keys and people; letting someone in is an act by a person inside, made routine by a rule in the household book. It bears on where the line is for what the engine may know (QA-18), on keys as pieces (QA-40) and on the locked chest (L-156).
+
+**27 Dec, 37.4 to arch (W-112):** the bug register `docs/cybertron2/bugs.md` (D4-125: faults are written there and fixed after
+the overhaul) has 23 entries from Wealdmarch 10 to 14; all still on `claude/arch-overhaul` where checked. Nine come from one thing
+computed or told in two places (the breakdown: `docs/review/38_space_engine/81_bug_sweep/README.md`). Two new interface rules bear on
+the act contract: a failure says why (D4-126) and a plan-breaking refusal wakes the person (D4-127, open as Q4-3); a refusal's
+`code` and `data` look like the place for both.
