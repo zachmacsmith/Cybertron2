@@ -37,7 +37,7 @@ the act in hand; dusk; night with the night log's beds lit. In the preview, "☀
 Each scale returns hotspots (kind, id, box, label, info) so a page can label, hover and click.
 
 ```
-python -m cybertron2.engine run cybertron2/specs/region_s1.yaml --out RUN --bots --days 14    # any run: it keeps its journal
+python -m cybertron2.engine run cybertron2/specs/region_s1.yaml --bots --days 14              # any run: it keeps its journal, and prints its folder, RUN
 python -m c2viz.build RUN                                                                    # RUN/viz.json and RUN/map.html
 python -m c2viz.build RUN --land WORLD.cells.npz                                             # a generated world: drawn from its cells
 python -m c2viz.model WORLD.yaml --world && python -m c2viz.build --viz WORLD.viz.json       # a world not run: as its file makes it (dawn of day 0)
