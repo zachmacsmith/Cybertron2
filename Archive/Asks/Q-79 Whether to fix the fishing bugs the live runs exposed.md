@@ -24,6 +24,7 @@ updated: "2026-11-23"
 - [[W-72 Signs of the river|Signs of the river (W-72)]]
 - [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]]
 - [[W-81 Design wave part 3b, taking|Design wave part 3b, taking (W-81)]]
+- [[The bug register as entries|The bug register as entries]]
 - [[The build plan|The build plan]]
 - [[U0 the basis in code (stage 1)|U0: the basis in code (stage 1)]]
 - [[U1. Water and wild stocks the shallows by water type, the runs, the…|U1. Water and wild stocks: the shallows by water type, the runs, the…]]

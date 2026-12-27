@@ -19,3 +19,4 @@ proposals/craft_lines/suspected_faults.md, with each craft's evidence in craft_l
 
 ## Mentioned by
 - [[W-205 Every craft's lines by familiarity|Every craft's lines by familiarity (W-205)]]
+- [[The bug register as entries|The bug register as entries]]

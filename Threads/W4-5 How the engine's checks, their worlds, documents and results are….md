@@ -32,6 +32,7 @@ started
 - [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]]
 - [[LR-11 Runs on Hugging Face labelled by what they are for|Runs on Hugging Face labelled by what they are for (LR-11)]]
 - [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
+- [[The bug register as entries|The bug register as entries]]
 - [[Capability-driven development a card for every mechanic, a pipeline…|Capability-driven development: a card for every mechanic, a pipeline…]]
 - [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]
 - [[Regular sweeps tidying old threads, and the lists they fill|Regular sweeps: tidying old threads, and the lists they fill]]

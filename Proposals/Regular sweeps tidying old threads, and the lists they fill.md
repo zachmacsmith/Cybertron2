@@ -53,7 +53,7 @@ A register is worth having only if some step reads it. So each names its reader.
 
 | Register | Filled by | Read when |
 |---|---|---|
-| Suspected and known bugs (exists: [[W4-4 The engine bug register|W4-4]]) | bug sweeps, test worlds, feature runs, interviews with models | before fixing or changing that part; before trusting a run on that version |
+| Suspected and known bugs (exists: [[W4-4 The engine bug register|W4-4]]; to become entries, `bug_register.md`) | bug sweeps, test worlds, feature runs, interviews with models | before fixing or changing that part; before trusting a run on that version |
 | Tried and failed | closed and dropped threads | before designing in that area |
 | Precedents | Zach's answers | when unsure |
 | Clashing rulings | the triage | when a question touches either |
