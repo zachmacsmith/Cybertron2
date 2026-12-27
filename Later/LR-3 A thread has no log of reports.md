@@ -23,4 +23,5 @@ Zach, 9 Dec: 'Surely it should be like a chain / graph of reports as it goes? do
 
 ## Mentioned by
 - [[WR-3 Threads as running histories|Threads as running histories (WR-3)]]
+- [[LR-7 Reasons asked of Zach and kept as looking-back notes on earlier…|Reasons asked of Zach and kept as looking-back notes on earlier… (LR-7)]]
 - [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]

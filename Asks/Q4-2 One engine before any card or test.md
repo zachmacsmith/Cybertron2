@@ -23,4 +23,6 @@ updated: "2026-12-21"
 
 ## Mentioned by
 - [[W4-2 Every engine mechanic and every proposed extension audited against…|Every engine mechanic and every proposed extension audited against… (W4-2)]]
+- [[LR-9 Engine lines|Engine lines (LR-9)]]
+- [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]

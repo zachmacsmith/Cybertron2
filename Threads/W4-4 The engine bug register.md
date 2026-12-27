@@ -22,6 +22,7 @@ started
 - under it: [[D4-125 A fault found in the engine or its interface is written into the bug…|A fault found in the engine or its interface is written into the bug… (D4-125)]] (live)
 - under it: [[D4-126 When an act fails or does not do what the person meant, what they are…|When an act fails or does not do what the person meant, what they are… (D4-126)]] (live)
 - under it: [[D4-127 A refusal that breaks the rest of a person's plan for the day, so…|A refusal that breaks the rest of a person's plan for the day, so… (D4-127)]] (live)
+- under it: [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]] (open)
 - under it: [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]] (open)
 
 
@@ -30,4 +31,5 @@ started
 - [[D4-126 When an act fails or does not do what the person meant, what they are…|When an act fails or does not do what the person meant, what they are… (D4-126)]]
 - [[D4-127 A refusal that breaks the rest of a person's plan for the day, so…|A refusal that breaks the rest of a person's plan for the day, so… (D4-127)]]
 - [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]]
+- [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]]
 - [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]

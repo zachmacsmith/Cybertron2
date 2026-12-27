@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · critic · touched 27 Dec (today)*
 
-> **Next:** Zach compares three more rebuilt threads (fishing and hunting, the engine's rework, the population benchmark) with his memory; then the test of the returning-idea check on all later-items with a cheap model (Zach: yes, next)
+> **Next:** The returning-idea check tried with a cheap model, against the 80 open later-items that carry Zach's words ([[LR-8 Ideas Zach is likely to come back to marked as such when he says…|LR-8]]), and a cheap model's outline of one thread against the one Zach confirmed; then his answers on engine_lines.md and the proposal's open questions
 
 ## What it is
 Zach, 27 Dec: 'Proposal and trial', after describing a thread as a running record of what was done over time, comprehensive, easy to navigate and kept up automatically. Trial in docs/review/43_threads/.
@@ -25,7 +25,15 @@ started
 ## Linked
 - parent: [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]
 - relates: [[LR-3 A thread has no log of reports|A thread has no log of reports (LR-3)]]
+- under it: [[LR-5 Experiments linked to threads|Experiments linked to threads (LR-5)]] (open)
+- under it: [[LR-6 Gaps flagged in the guide layer|Gaps flagged in the guide layer (LR-6)]] (open)
+- under it: [[LR-7 Reasons asked of Zach and kept as looking-back notes on earlier…|Reasons asked of Zach and kept as looking-back notes on earlier… (LR-7)]] (open)
+- under it: [[LR-8 Ideas Zach is likely to come back to marked as such when he says…|Ideas Zach is likely to come back to marked as such when he says… (LR-8)]] (open)
 
 
 ## Mentioned by
+- [[LR-5 Experiments linked to threads|Experiments linked to threads (LR-5)]]
+- [[LR-6 Gaps flagged in the guide layer|Gaps flagged in the guide layer (LR-6)]]
+- [[LR-7 Reasons asked of Zach and kept as looking-back notes on earlier…|Reasons asked of Zach and kept as looking-back notes on earlier… (LR-7)]]
+- [[LR-8 Ideas Zach is likely to come back to marked as such when he says…|Ideas Zach is likely to come back to marked as such when he says… (LR-8)]]
 - [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]

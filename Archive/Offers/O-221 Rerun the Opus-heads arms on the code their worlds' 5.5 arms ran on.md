@@ -25,3 +25,4 @@ updated: "2026-12-08"
 
 ## Mentioned by
 - [[W-218 Opus-heads arms rerun on the code their worlds' 5.5 arms ran on|Opus-heads arms rerun on the code their worlds' 5.5 arms ran on (W-218)]]
+- [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]

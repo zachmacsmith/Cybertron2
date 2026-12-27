@@ -119,4 +119,4 @@ done: [[DA-25 The second locality queue amends DA-24|DA-25]] items 3, 5a, 5c, 5d
 - [[LA-6 Death and birth|Death and birth (LA-6)]]
 - [[LA-8 Seven of the buildings' owner's operations set one field whose shape…|Seven of the buildings' owner's operations set one field whose shape… (LA-8)]]
 - [[LA-9 Tests set a building's fields straight into the store|Tests set a building's fields straight into the store (LA-9)]]
-- … and 13 more
+- … and 14 more

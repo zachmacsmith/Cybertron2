@@ -20,3 +20,7 @@ started
 
 ## Linked
 - parent: [[W-216 Opus heads, Haiku households|Opus heads, Haiku households (W-216)]]
+
+
+## Mentioned by
+- [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]

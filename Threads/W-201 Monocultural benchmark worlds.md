@@ -73,6 +73,7 @@ exploration proposal written (proposals/monoculture_worlds.md): axes, a 12-world
 - [[W-204 200-day monoculture runs on Fallowmere and the Scattering, the five…|200-day monoculture runs on Fallowmere and the Scattering, the five… (W-204)]]
 - [[W-210 Design the first bicultural world|Design the first bicultural world (W-210)]]
 - [[O-201 Build World 0's maker|Build World 0's maker (O-201)]]
+- [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]
 - [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
 - [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
 - [[A stable engine for comparative runs everything built so far tidied…|A stable engine for comparative runs: everything built so far tidied…]]

@@ -32,6 +32,7 @@ started
 - under it: [[DA-11 World generation is a pipeline of stages|World generation is a pipeline of stages (DA-11)]] (live)
 - under it: [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]] (live)
 - under it: [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|Rewinding or forking a run with an evening or a night's urgent call… (LA-3)]] (open)
+- under it: [[LR-9 Engine lines|Engine lines (LR-9)]] (open)
 - under it: [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - under it: [[OA-4 Design goods with identity|Design goods with identity (OA-4)]] (closed)
 - under it: [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]] (open)
@@ -102,5 +103,5 @@ started
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]]
 - [[WA-5 Levels of abstraction|Levels of abstraction (WA-5)]]
-- … and 33 more
+- … and 35 more
 - *and 2 index or audit notes*

@@ -1,0 +1,24 @@
+---
+id: LR-10
+kind: deferred
+state: open
+updated: "2026-12-27"
+---
+
+# Bugs searched for in runs automatically and regularly, each noted… (LR-10)
+
+*open · critic*
+
+## Later
+Zach, 27 Dec: 'searching runs for bugs (or maybe even randomly selecting models in the world and interviewing them about anything that might seem like bugs ...) with these automatically happening regularly maybe to be stored in some sort of registry'
+
+**Waits on:** whether the first sweep's findings hold up; [[W4-5 How the engine's checks, their worlds, documents and results are…|W4-5]]'s rules over journals
+
+
+## Linked
+- parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+- relates: [[W4-5 How the engine's checks, their worlds, documents and results are…|How the engine's checks, their worlds, documents and results are… (W4-5)]]
+
+
+## Mentioned by
+- [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]

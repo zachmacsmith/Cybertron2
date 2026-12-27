@@ -23,7 +23,11 @@ conversation (24 Dec: "yes build the naming and the experiments table together")
 
 ## Mentioned by
 - [[QE-2 How runs are grouped into experiments|How runs are grouped into experiments (QE-2)]]
+- [[LR-5 Experiments linked to threads|Experiments linked to threads (LR-5)]]
+- [[LR-11 Runs on Hugging Face labelled by what they are for|Runs on Hugging Face labelled by what they are for (LR-11)]]
+- [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]
 - [[A fixed data interface for runs versioned shapes, one read layer…|A fixed data interface for runs: versioned shapes, one read layer…]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
+- [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]
 - [[Export, publish, import|Export, publish, import]]
 - [[The journal|The journal]]
