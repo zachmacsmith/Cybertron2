@@ -13,6 +13,7 @@ Agents' verbs (each one call; see .claude/skills/records/SKILL.md):
   precedent "QUESTION" | precedent Q-n   (how Zach ruled before: tools/records_precedents.py)
   sweep | sweep --finish   (by hand: tools/records_sweep.py)
   returns [--since DATE] | returns --take ANSWERS   (ideas that come back: tools/records_returns.py)
+  bug new|seen|check|confirm|shut | bugs [--version V] | change new|import|release | changes   (tools/records_register.py)
   tree ID | area NAME | find WORDS | surface ID | status [--owner O] [--differ] | brief | digest
   new KIND --title T [--owner O] [--parent P] [--text X] [field=value ...]
   set ID field=value ...  |  link ID EDGE OTHER [--reason R]  |  close ID --by agent|zach|default|relayed [--note N]
@@ -54,11 +55,11 @@ PENDING = os.path.join(GITDIR, "records-pending.json")
 WHOAMI = os.path.join(GITDIR, "records-agent")
 TODAY = dt.date.today()
 
-ID_RE = r"(?:[DF](?:[0-9A-Z]|[A-Z][0-9])|H|[WQLOC](?:[0-9A-Z]|[A-Z][0-9])?)-\d+[a-z]?"     # kind, then the agent's code (DV-1), then a number
+ID_RE = r"(?:[BDEF](?:[0-9A-Z]|[A-Z][0-9])|H|[WQLOC](?:[0-9A-Z]|[A-Z][0-9])?)-\d+[a-z]?"     # kind, then the agent's code (DV-1), then a number
 # Every new id carries the code of the agent that made it (DV-1), so two sessions can never take the same id, whatever branch
 # each works on: W2-1 is 37.2's, QV-3 the c2viz session's, D4-9 37.4's. Ids made before 6 Dec keep their bare form (W-107, Q-63).
 # A session is given its code by its first record (tools/records_agents.py); `records agents` lists them.
-KINDS = {"W": "thread", "Q": "ask", "L": "deferred", "O": "offer", "C": "conflict", "D": "decision", "H": "decision"}
+KINDS = {"W": "thread", "Q": "ask", "L": "deferred", "O": "offer", "C": "conflict", "D": "decision", "H": "decision", "B": "bug", "E": "change"}
 EDGES = ["parent", "waits_on", "blocks", "replaces", "decides", "relates", "bears_on"]   # bears_on: the prospective threads an item will matter to (D2-300)
 BY = ["zach", "agent", "default", "relayed"]
 LIST_FIELDS = set(EDGES) | {"sources", "threads", "describes", "relates_why", "builds"}
@@ -82,7 +83,7 @@ TABLES = [
     ("WORK", "done", ["id", "body", "owner", "done"], "W", lambda it: it["kind"] == "thread" and table_of(it) == "done", -1),
 ]
 VIEW_FILES = {"OPEN": os.path.join(C2, "OPEN.md"), "WORK": os.path.join(C2, "WORK.md"),
-              "DECISIONS": os.path.join(C2, "DECISIONS.md")}
+              "DECISIONS": os.path.join(C2, "DECISIONS.md"), "BUGS": os.path.join(C2, "bugs.md")}   # BUGS: made by records_register
 
 
 # ---------------------------------------------------------------------- the item format
@@ -384,6 +385,8 @@ def migrate():
     seen = set()
     made = []
     for view, path in VIEW_FILES.items():
+        if view == "BUGS":
+            continue
         text = open(path, encoding="utf-8").read()
         lines = text.split("\n")
         tmpl, seq = [], {}
@@ -467,6 +470,9 @@ def _which_table(view, header, first, tmpl):
 
 
 def render_view(view, items) -> str:
+    if view == "BUGS":
+        import records_register
+        return records_register.render_page(items)
     tmpl = open(os.path.join(VIEWS, f"{view}.md"), encoding="utf-8").read()
     for t in TABLES:
         if t[0] != view:
@@ -586,10 +592,18 @@ def render(check=False, sync=False) -> int:
             if check:
                 print(f"{os.path.relpath(path, ROOT)} is out of step with the items (run: python3 tools/records.py render)")
                 bad += 1
+            elif view == "BUGS" and _bugs_by_hand(old):
+                print("bugs.md was edited by hand, and is made from the entries: put the edit in one (bug new, bug seen; its prose is "
+                      "items/_views/BUGS.md), then git checkout docs/cybertron2/bugs.md", file=sys.stderr)
             else:
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(new)
     return bad
+
+
+def _bugs_by_hand(text) -> bool:
+    import records_register
+    return bool(text) and records_register.by_hand(text)
 
 
 # ---------------------------------------------------------------------- pending events and trailers
@@ -1126,7 +1140,7 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
     if builds:
         p["builds"] = sorted(set(p.get("builds", []) + as_list(builds)), key=num)
     render()
-    git("add", "--", os.path.relpath(ITEMS, ROOT), *[os.path.relpath(v, ROOT) for v in VIEW_FILES.values()], *paths,
+    git("add", "--", os.path.relpath(ITEMS, ROOT), *[os.path.relpath(v, ROOT) for v in VIEW_FILES.values() if os.path.exists(v)], *paths,
         *p.get("paths", []))
     staged = [l for l in git("diff", "--cached", "--name-only").split("\n") if l]
     if not staged:
@@ -1328,7 +1342,7 @@ def _land_once(main, ref, picks, to, by_pr, pr) -> str:
                                text=True)
             if r.returncode:
                 raise SystemExit(f"land: records {step} fails on what {main} would hold:\n" + (r.stdout + r.stderr)[-1500:])
-        wgit("add", "--", *views)
+        wgit("add", "--", *[v for v in views if os.path.exists(os.path.join(wt, v))])
         if wgit("diff", "--cached", "--name-only").stdout.strip():
             wgit("commit", "-q", "--no-verify", "--amend", "--no-edit")
         if not by_pr:
@@ -1432,6 +1446,9 @@ def check(strict=False) -> int:
             hard.append(f"{it['id']}: by is {it['by']!r} (one of {BY})")
         if it.get("created", "") >= "2026-11-20" and it["kind"] in ("ask", "deferred", "offer") and not it.get("parent"):
             soft.append(f"{it['id']}: an orphan (no parent thread)")
+        if it["kind"] in ("bug", "change"):
+            import records_register
+            hard += [f"{it['id']}: {p}" for p in records_register.problems(it, items)]
         if it["kind"] == "decision" and it.get("created", "") >= "2026-11-20" and not it.get("area") \
                 and "[no spec]" not in it.get("body", ""):
             soft.append(f"{it['id']}: a decision with no area")
@@ -1561,7 +1578,7 @@ def cmd_vault(web, out) -> int:
         p = os.path.join(out, n)
         shutil.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
     folder = {"thread": "Threads", "ask": "Asks", "offer": "Offers", "deferred": "Later", "conflict": "Conflicts",
-              "decision": "Decisions", "spec": "Spec", "proposal": "Proposals", "note": "Notes"}
+              "decision": "Decisions", "bug": "Bugs", "change": "Changes", "spec": "Spec", "proposal": "Proposals", "note": "Notes"}
     # Documents that mention very many ids are indexes or audits: they are kept, but not listed as "mentioned by".
     index_docs = {d for d, doc in web.docs.items()
                   if len(set(re.findall(r"\b(" + ID_RE + r")\b", doc.get("body", "")))) > 60}
@@ -1869,6 +1886,8 @@ def main(argv=None) -> int:
     s = sub.add_parser("sweep", help="what is new read against what is old, and a one-page report; run by hand")
     s.add_argument("--finish", action="store_true")
     s.add_argument("--dir", default="")
+    import records_register
+    records_register.add_parsers(sub)
     s = sub.add_parser("reply")
     s.add_argument("id")
     s.add_argument("text")
@@ -1943,7 +1962,7 @@ def main(argv=None) -> int:
         sub.add_parser(h)
     a = ap.parse_args(argv)
     r = _run(a)
-    if a.cmd not in ("flags", "render", "check", "scope", "check-commits", "branches", "vault", "export", "migrate", "stopcheck", "commit-check"):
+    if a.cmd not in ("flags", "render", "check", "scope", "change-check", "check-commits", "branches", "vault", "export", "migrate", "stopcheck", "commit-check"):
         import records_flags
         records_flags.news()
     return r
@@ -1951,7 +1970,7 @@ def main(argv=None) -> int:
 
 def _run(a) -> int:
     c = a.cmd
-    if c in ("new", "set", "link", "close", "decide", "commit"):
+    if c in ("new", "set", "link", "close", "decide", "commit", "bug", "change"):
         sync_from_views()
     if c == "migrate":
         migrate()
@@ -2007,6 +2026,9 @@ def _run(a) -> int:
         return {"flags": lambda: F.cmd_flags(a.x, a.all, a.sources), "flag": lambda: F.cmd_flag(a), "reply": lambda: F.cmd_reply(a.id, a.text, a.to),
                 "settle": lambda: F.cmd_end("settle", a.ids, a.why, a.asked), "reject": lambda: F.cmd_end("reject", a.ids, a.why),
                 "group": lambda: F.cmd_group(a.name, a.ids)}[c]()
+    if c in ("bug", "bugs", "change", "changes", "change-check"):
+        import records_register
+        return records_register.run(a)
     if c == "precedent":
         import records_precedents
         return records_precedents.cmd_precedent(a.question, a.n)
