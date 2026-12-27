@@ -2,7 +2,7 @@
 id: Q4-1
 kind: ask
 state: open
-updated: "2026-12-21"
+updated: "2026-12-27"
 ---
 
 # Whether to adopt capability-driven development as the standing process (Q4-1)

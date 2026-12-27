@@ -2,7 +2,7 @@
 id: QV-11
 kind: ask
 state: open
-updated: "2026-12-08"
+updated: "2026-12-27"
 ---
 
 # After the over-fitting audit (QV-11)
@@ -25,6 +25,7 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
+- [[DR-4 Two rules against tuning to pass checks|Two rules against tuning to pass checks (DR-4)]]
 - [[WV-5 An audit for over-fitting|An audit for over-fitting (WV-5)]]
 - [[OV-7 Write a process proposal against over-fitting|Write a process proposal against over-fitting (OV-7)]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
