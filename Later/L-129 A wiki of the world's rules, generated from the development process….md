@@ -26,6 +26,7 @@ a reader's wiki (on the c2viz site) generated from the spec's areas (the decided
 
 ## Mentioned by
 - [[W-66 The design of the records and the workflow|The design of the records and the workflow (W-66)]]
+- [[LE-4 A Wiki tab on the website beside Experiments, Models, Worlds and Runs|A Wiki tab on the website beside Experiments, Models, Worlds and Runs (LE-4)]]
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]]
 - [[Records and workflow how the documents, the scripts and git carry…|Records and workflow: how the documents, the scripts and git carry…]]
 - *and 1 index or audit notes*
