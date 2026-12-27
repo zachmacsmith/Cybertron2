@@ -12,7 +12,7 @@ updated: "2026-12-27"
 ## Later
 
 
-**Waits on:** Zach on proposals/wiki_versions.md (a wiki, changelog, run list and fault list for each benchmark version, his idea of 27 Dec), and his view of the first version in the mock. That version was written from the newest engine, not the ones the published runs used, and says so
+**Waits on:** Zach's view of the 0.1 wiki in the mock, then his word to restart the site build
 
 
 ## Linked

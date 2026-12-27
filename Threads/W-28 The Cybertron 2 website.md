@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · site (c2viz, session "Cybertron website") · touched 27 Dec (today)*
 
-> **Next:** The Society Eval mock (claude.ai artifact WkTyBfoG1REPbPxRUsUGQg, private to Zach) goes on being changed with him before anything is built in the site. 27 Dec: a model playing only household heads is now its own entry with its own tick, sign and tooltip; a draft Wiki tab is in. Waiting: Zach's view of both, whether averages use all repeats, and his word to restart the site build
+> **Next:** The Society Eval mock (claude.ai artifact WkTyBfoG1REPbPxRUsUGQg, private to Zach) goes on being changed with him before anything is built in the site. 27 Dec: the wiki for Society Eval 0.1 is in, with what changed, known faults and runs. Waiting: Zach's view of it, whether averages use all repeats, and his word to restart the site build
 
 ## What it is
 The Cybertron 2 website: home, runs page, run explorer with each day's messages; viewer files on the Hub so it runs with no server (static on Netlify)
