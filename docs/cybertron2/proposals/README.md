@@ -377,6 +377,7 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | [precedents.md](precedents.md) | how Zach has ruled before, with words, reason and weight, for agents that cannot ask; triage of open questions | critic | discussion |
 | [regular_sweeps.md](regular_sweeps.md) | weekly sweeps over old threads and runs, what comes out of them, and the registers builders read | critic | discussion |
 | [bug_register.md](bug_register.md) | each bug one formatted entry, a new kind of record, so tools can search and link them; bugs.md made from them | 37.4 (written by critic) | partly accepted: DR-3, DR-5 |
+| [settings_answered.md](settings_answered.md) | every optional setting answered by every world, and counted; none silently off | critic | partly accepted: DR-6 (how: discussion) |
 | [moments.md](moments.md) | acts that meet resistance, pressing on, and fights decided step by step; adds to within_day_wakes.md | arch (written by critic) | discussion |
 | [engine_lines.md](engine_lines.md) | a frozen engine for benchmark runs beside the one being rebuilt; every version a published run used tagged and runnable; runs labelled by what they are for; the published runs' versions measured | critic, for arch and bench | discussion |
 | [wiki_versions.md](wiki_versions.md) | a wiki for each benchmark version, with a changelog, its runs and its known faults | site | partly accepted: DE-6 |
@@ -537,5 +538,6 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 27 Dec | precedents with a weight; triage of open questions | discussion | [precedents.md](precedents.md) |
 | 27 Dec | regular sweeps, their outcomes, registers | discussion | [regular_sweeps.md](regular_sweeps.md) |
 | 27 Dec | the bug register is entries, not one file | partly accepted: DR-3 (the form open) | [bug_register.md](bug_register.md) |
+| 27 Dec | settings left off are counted and flagged | partly accepted: DR-6 (on by default asked, QR-9) | [settings_answered.md](settings_answered.md) |
 | 27 Dec | a frozen engine line for benchmark runs beside the one being rebuilt | discussion | [engine_lines.md](engine_lines.md) |
 | 27 Dec | a wiki, changelog and fault list for each benchmark version | partly accepted: DE-6 (the numbering); two versions in the mock | [wiki_versions.md](wiki_versions.md) |
