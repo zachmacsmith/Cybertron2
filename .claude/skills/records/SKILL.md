@@ -17,9 +17,11 @@ Every record is a node. Small nodes are **items**, one file each in `docs/cybert
 | D (H, Zach's own) | decision | D2-239 |
 
 **Every new id carries the code of the session that made it (DV-1):** kind letter, session code, number (`W2-4` is 37.2's fourth
-thread). Codes: 37.1 `1`, 37.2 `2`, 37.4 `4`, c2viz `V`, site `E`, stable `S`, lead `Z`, arch `A`, critic `R`, builder `B` (`SESSIONS` in `tools/records.py`). Each
-session numbers only its own series, so ids never clash across sessions or branches. Ids made before 6 Dec keep their bare form
-(`W-107`, `Q-63`). A new session gets a code in `SESSIONS` before it records anything; `records whoami` refuses a session without one.
+thread). A session is given its code by its first record: nothing to edit, nothing to ask for. Each agent numbers only its own series,
+so ids never clash across sessions or branches. Ids made before 6 Dec keep their bare form (`W-107`, `Q-63`).
+`agents` lists every agent, its last commit and thread; `agents R` shows one with the subagents it started. `whoami critic [--role "..."]`
+names you: a role that changes hands keeps its name, and the new agent gets a new code. A subagent's task line is logged and
+**published** with your next `commit`: write it as if public.
 
 Large nodes are **documents**: spec files, proposals and session notes, where they already are.
 
@@ -42,6 +44,10 @@ turn. A question you answered in the turn, an explanation, or a fix that is comm
 | Zach flags or defers something | `new L --title "..." --parent W-n waits_on_text="..." bears_on=W-a,W-b`: tag every prospective thread it will most likely matter to (D2-300) |
 | Zach decides (his own words only) | `decide --rule "the rule, stated as a rule" --area economy/production --quote "his words" --closes Q-n [--replaces D2-k] [--parent W-n] [--proposal proposals/x.md]` |
 | Something resolved that Zach did not settle | `close Q-n --by agent --note "why"`, or `--by default` or `--by relayed`. These are provisional. Never `--by zach` without `--answer "his words"` |
+| Something whoever works on a thread should look at: a question, a likeness to older work, a worry | `flag W-n --line "under 30 words" [--kind question, looks-like, concern or note] [--evidence "the quoted words"] [--about OLDER] [--tier answer, compare or context] [--to critic]`. It is for the agent there, not for Zach; a question only Zach can answer is an ask |
+| A flag on your thread | `flags` lists yours; `reply F-n "..."`; `settle F-n --why "what the record now holds"`; `reject F-n --why "..."` (a rejected pair is not raised again); `settle F-n --asked Q-n --why "..."` once it is put to Zach; `group NAME F-n F-m` pools flags about one thing, and settles as one. Each says how seriously to take it: **answer** (a thread cannot be closed over one), **compare** (open the older one, compare, settle it yourself; not a question for Zach), **context** (background, no reply needed) |
+| New work may be an old idea coming back | `returns` writes a reading task for one agent of the middle model, then `returns --take ANSWERS` raises each match as a flag, a "maybe". Settle it and the two are linked; reject it and it is not raised again |
+| A tidy of the records, by hand after a busy stretch | `sweep` stops at once if nothing is new; else it writes a reading for one agent of the middle model, and `sweep --finish` raises the flags and writes a one-page report in `docs/review/sweeps/`. It closes and corrects nothing. Never put it on a schedule without Zach |
 | Link two nodes | `link X waits_on Y`; `link X relates Y --reason "why"`. Edges: parent, waits_on, blocks, replaces, decides, relates, bears_on |
 | Commit | `commit -m "<what>" [--thread W-n] [--type build] [--builds D2-k W-n] [paths...]`. It stages the records and the paths, writes the type, subject and trailers, and on any branch but main pushes the records (never the code) on to main at once (DE-5; `--no-land` holds them back). Typed `git commit` must carry `Agent:` and `Thread:` in the last paragraph (the hook checks) |
 | Records left on a branch, to main (DR-2, DE-5) | `land`: the branch's record commits that main lacks, their record files only, pushed to main. `commit` does it by itself; this is for commits typed by hand, and for a landing that failed. If the push is refused, or with `--pr`, they go by a records-only pull request that merges itself once `records check` passes. `land --dry` shows what would go. On "does not apply cleanly": merge main into the branch, settle, land again. The brief and the stop check name what is left behind |
@@ -50,16 +56,17 @@ turn. A question you answered in the turn, an explanation, or a fix that is comm
 
 | Call | Shows |
 |---|---|
-| `status [--owner 37.2]` | the live threads with their next steps, asks, provisional closes, branches no thread names. **Every status answer comes from here, not from memory.** |
-| `show <id or path>` | the node in full (a document: its summary, outline, decided lines and open questions), its links one line each, what mentions it, and a "links newer" flag |
-| `ls <id> [--all]` | everything linked, one line each |
+| `status [--owner 37.2] [--differ]` | the live threads, their state worked out (and what the record says where that differs; `--differ` lists only those), next steps, asks, provisional closes, branches no thread names. **Every status answer comes from here, not from memory.** |
+| `open <id, path or hash> [entries, links or full]` | one page on a thread, item, document or single entry: what it is, its state **worked out from what happened**, what is open, its last entries. `entries` lists all, `links` everything tied to it, `full` the whole text. This is also what to hand to another agent |
+| `why <file:line, id or words in the code>` | what led to it: the entry, the thread, the decision, Zach's words |
+| `since [date] [--thread W-n or --all]` | what changed on your threads since you last asked |
+| `precedent "the question"` (or an ask's id) | how Zach ruled on questions like it: weight (rule, ruling, remark), Zach's words, the reason if given, what changed it since and which part, the closest newer rulings. Take a ruling as a default only if you can say why it fits; mark it provisional |
+| `sql ["select ..."]` | anything else, read only: every entry and item as a database. With no query, its tables |
 | `surface <thread> [--closed]` | everything put off for a thread and its child threads: items that bear on it, wait on it, sit under it or name it (D2-300). Run it when work on a thread begins |
 | `tree W-n` | the thread's sub-threads and items |
 | `area <spec area>` | every decision in it, and the open items |
 | `find <words>` | search |
-| `log <id>` | recent commits on the node and its direct links |
 | `digest` | Zach's asks, the most waited-on first. At most about 8, one choice each, with a recommendation and a default |
-| `pack <ids...>` | the context to hand to another agent, a new thread or a subagent. Paste its output into their prompt |
 | `brief` | runs at session start and after each compaction. Read it before working |
 
 ## Rules
@@ -70,7 +77,7 @@ turn. A question you answered in the turn, an explanation, or a fix that is comm
 - **Decisions only on Zach's own statement,** quoted. A "sure" to your recommendation is "default taken" (`--by default`), not a
   decision.
 - **Every new ask, offer and deferral has a parent thread.** Every code change has a thread (D2-237).
-- **Before designing in an area,** run `area <name>` and `show` its documents.
+- **Before designing in an area,** run `area <name>` and `open` its documents.
 - **A promise left in a reply with no record is sent back** by the stop check. Record it, or run `ack "why"` if it is already
   recorded or is not a promise.
-- **Set your session once:** `whoami 37.2`.
+- **If you hold a role, say so once, before your first record:** `whoami critic`. Otherwise you are named after your code.

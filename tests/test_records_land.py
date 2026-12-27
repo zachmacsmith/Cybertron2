@@ -42,11 +42,12 @@ def repo(tmp_path):
     sh(ROOT, "git", "push", "-q", str(origin), f"{head}:refs/heads/main")
     sh(origin, "git", "symbolic-ref", "HEAD", "refs/heads/main")
     sh(tmp_path, "git", "clone", "-q", "-b", "main", str(origin), str(work))
-    for tool in ("tools/records.py", "tools/records_hooks.py"):                    # the tools as they are in this checkout, committed or not
+    for tool in [f"tools/{n}" for n in os.listdir(os.path.join(ROOT, "tools")) if n.startswith("records")]:                    # the tools as they are in this checkout, committed or not
         with open(os.path.join(ROOT, tool)) as f, open(os.path.join(work, tool), "w") as g:
             g.write(f.read())
     if sh(work, "git", "status", "--porcelain").strip():
-        sh(work, "git", "commit", "-q", "-am", "upkeep: the tools under test")
+        sh(work, "git", "add", "tools")
+        sh(work, "git", "commit", "-q", "-m", "upkeep: the tools under test")
         sh(work, "git", "push", "-q", "origin", "main")
     sh(work, "git", "checkout", "-q", "-b", "claude/feature")
     return work
