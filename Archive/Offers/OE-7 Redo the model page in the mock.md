@@ -1,13 +1,13 @@
 ---
 id: OE-7
 kind: offer
-state: open
+state: closed
 updated: "2026-12-27"
 ---
 
 # Redo the model page in the mock (OE-7)
 
-*open · site*
+*closed, by zach · site*
 
 ## The offer
 
@@ -15,6 +15,8 @@ updated: "2026-12-27"
 **Default:** ask Zach
 
 **Default applies on:** 2027-01-10
+
+**Zach's answer:** Honestly, yes I think the model view should be (a) what type of chart (the main ones like people over time, food over time etc.) (b) which worlds. Maybe the list of charts should have the main ones, then you can click on an expander to see other less common ones
 
 
 ## Linked

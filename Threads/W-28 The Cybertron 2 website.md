@@ -39,7 +39,7 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - under it: [[OE-3 Move the list of other experiments off the website's compare page and…|Move the list of other experiments off the website's compare page and… (OE-3)]] (closed)
 - under it: [[OE-4 Take to the overhaul's society part|Take to the overhaul's society part (OE-4)]] (closed)
 - under it: [[OE-6 Build the model page in the mock with little shown at first|Build the model page in the mock with little shown at first (OE-6)]] (closed)
-- under it: [[OE-7 Redo the model page in the mock|Redo the model page in the mock (OE-7)]] (open)
+- under it: [[OE-7 Redo the model page in the mock|Redo the model page in the mock (OE-7)]] (closed)
 - under it: [[QE-1 Whether to republish the older runs' checkpoints in pieces|Whether to republish the older runs' checkpoints in pieces (QE-1)]] (open)
 - under it: [[QE-2 How runs are grouped into experiments|How runs are grouped into experiments (QE-2)]] (closed)
 - under it: [[QE-3 How runs are named|How runs are named (QE-3)]] (closed)
