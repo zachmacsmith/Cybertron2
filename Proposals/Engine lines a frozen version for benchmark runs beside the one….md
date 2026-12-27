@@ -41,7 +41,7 @@ Read from the journals of the 179 published runs that keep one (of 232 folders):
 
 | Line | For | May change |
 |---|---|---|
-| **Frozen** (`society-eval-0.1`) | runs compared with earlier runs | crash fixes and publishing only; anything that changes what people do or see starts a new line |
+| **Frozen** (`society-eval-0.1`) | runs compared with earlier runs | crash fixes and publishing only; a clearer message or a new world is a new 0.x.y; anything that changes how hard a world is starts a new 0.x ([[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|DE-6]]) |
 | **Next** | the restructured engine and all new mechanics | freely; calibrated on test worlds, never compared with the frozen line |
 
 - A known fault in the frozen line stays, and is written in the bug register with the version it was found on. It is fixed on the next line.
