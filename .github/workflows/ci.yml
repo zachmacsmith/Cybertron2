@@ -19,7 +19,41 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  # scope: does this change touch anything a world is played with? If not (records tools, documents), the load check, the bot worlds and
+  #        the engine's tests are left out and the records' own tests run instead (Zach, 27 Dec). Any doubt runs everything.
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      engine: ${{ steps.scope.outputs.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: What the change touches
+        id: scope
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then B="origin/${{ github.base_ref }}";
+          elif [ "${{ github.ref }}" = "refs/heads/main" ] && [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then B="${{ github.event.before }}";
+          else B="origin/main"; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "engine=true" | tee -a "$GITHUB_OUTPUT";
+          else python3 tools/arch_checks.py scope --base "$B" | tee -a "$GITHUB_OUTPUT"; fi
+  records-tests:
+    needs: scope
+    if: needs.scope.outputs.engine == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest pytest-xdist
+      - run: python3 -m pytest -n auto -q -p no:cacheprovider tests/test_records*.py
   checks:
+    needs: scope
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -39,6 +73,7 @@ jobs:
           else B="origin/main"; fi
           echo "base=$B" >> "$GITHUB_OUTPUT"
       - name: Load check (held-out worlds)
+        if: needs.scope.outputs.engine == 'true'
         run: python3 tools/arch_checks.py load | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
       - name: Changes to the checks (report-only)
         if: always()
@@ -47,6 +82,8 @@ jobs:
         if: always()
         run: python3 tools/arch_checks.py compare --base "${{ steps.base.outputs.base }}" | tee -a "$GITHUB_STEP_SUMMARY"
   behaviour:
+    needs: scope
+    if: needs.scope.outputs.engine == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -65,6 +102,8 @@ jobs:
           else B="origin/main"; fi
           python3 tools/arch_checks.py behaviour --base "$B" | tee -a "$GITHUB_STEP_SUMMARY"
   tests:
+    needs: scope
+    if: needs.scope.outputs.engine == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:

@@ -22,6 +22,8 @@ protected (default 1): each subcommand prints Markdown for the run's summary.
   shard --index I --of N
                        the test files of shard I of N, balanced by the seconds measured per file (tests/durations.json), so
                        CI runs the whole suite on every change in N parallel jobs (default 4, revised: builder_review.md §5).
+  scope --base REF     whether a change since REF could alter how a world plays: prints engine=true or engine=false. Only the paths in
+                       APART (records tools and their tests, documents) are known not to; anything else, and any doubt, is true.
 
 Run from the repository root:  python3 tools/arch_checks.py <load|guard|compare> [--base origin/main] [--strict]
 """
@@ -531,6 +533,21 @@ def shard(args) -> int:
     return 0
 
 
+# Paths no world, engine test or picture reads: a change to these alone runs the records' tests and not the engine's (Zach, 27 Dec).
+APART = re.compile(r"^(docs/|\.claude/|tools/records[^/]*\.py$|tests/test_records[^/]*\.py$|\.gitattributes$|(CLAUDE|README)\.md$"
+                   r"|\.github/workflows/records[^/]*\.yml$)")
+
+
+def scope(args) -> int:
+    r = subprocess.run(["git", "diff", "--name-only", "--no-renames", f"{args.base}...HEAD"], cwd=ROOT, capture_output=True, text=True)
+    touching = [p for p in r.stdout.splitlines() if p and not APART.match(p)]
+    engine = bool(r.returncode or not r.stdout.strip() or touching)
+    print(f"engine={'true' if engine else 'false'}")
+    print("could change how a world plays: " + (", ".join(touching[:5]) or "not known, so everything runs") if engine
+          else "records and documents only: the engine's tests are left out", file=sys.stderr)
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -560,9 +577,10 @@ def main() -> int:
     a = sub.add_parser("shard")
     a.add_argument("--index", type=int, required=True)
     a.add_argument("--of", type=int, required=True)
+    sub.add_parser("scope").add_argument("--base", default="origin/main")
     args = ap.parse_args()
     return {"load": load, "guard": guard, "compare": compare, "stranded": stranded, "behaviour": behaviour, "_play": play,
-            "shard": shard}[args.cmd](args)
+            "shard": shard, "scope": scope}[args.cmd](args)
 
 
 if __name__ == "__main__":

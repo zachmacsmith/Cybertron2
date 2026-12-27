@@ -1,6 +1,6 @@
 # The bug register as entries
 
-**Status:** partly accepted: DR-3 (entries, not one file), DR-5 (identifiers, version found in, fixes as entries); the rest scoped here, not decided. Building put off by Zach, 27 Dec
+**Status:** partly accepted: DR-3 (entries, not one file), DR-5 (identifiers, version found in, fixes as entries); the rest is being built as scoped (Zach, 27 Dec: "Hand it over")
 **Owner:** 37.4 (the register, W4-4); written by critic · **Thread:** W4-4
 **Builds on:** `docs/cybertron2/bugs.md` (D4-125), `wiki_versions.md` (site), `engine_lines.md`, `regular_sweeps.md`, LR-10
 
@@ -42,6 +42,7 @@ One file for each change to what the engine does or tells people. It goes in the
 | what | one line in a reader's words |
 | fixes | the bugs, by id: whole, or in part with what is left |
 | guard | the test seen to fail before and pass after, or "none" and why |
+| touches | the tables and functions altered (`engine/data.PHYSICS.farming.rot`), so a script can find a changed value that no entry names. Needed for a number; asked for by site |
 | causes | bugs later traced to it |
 | version | empty until a release fills it in |
 
@@ -103,18 +104,20 @@ A version's changelog is its changes. Its known faults are the bugs it has. A bu
 
 ## 7. Who builds what
 
-| | Who | After |
+| | Who | When |
 |---|---|---|
-| Changes, versions, the release script | site (`wiki_versions.md`) | now, if Zach says so |
-| Bugs, the commands, what is worked out, moving the 40 in | the records build (WR-5) | its pull request 191 is merged |
+| Both kinds of entry (bug, change) in the records tool: ids, commands, checks, what is worked out, the pull-request check; the 40 bugs moved in; `bugs.md` made from them | the records build (WR-5) | next, before placing loose entries |
+| The version registry (one file a version: number, commit, file hashes, old names); the release script; the comparison of tables; the wiki script; 0.1.1's changes written as entries | site (W-28) | registry and scripts now; the entries once the kinds exist |
 
-The two meet at one field, `fixes`. Its form is agreed here first.
+One session edits `tools/records.py`, so the two do not collide. They meet at a change's `version` and `fixes`. Neither puts anything on Hugging Face without Zach's go-ahead.
+0.2.0's list is not made until that version is nearly ready.
 
 ## Open questions
 
-1. Build it now, in this split? (Zach put the building off on 27 Dec, then asked for this scope.)
-2. May an agent confirm a bug? Recommended: yes, named; Zach's word is needed only before a fix.
-3. Must every fix have a guard? Recommended: yes, or a reason why not.
+The recommended answers are taken as defaults while it is built.
+
+1. May an agent confirm a bug? Recommended: yes, named; Zach's word is needed only before a fix.
+2. Must every fix have a guard? Recommended: yes, or a reason why not.
 
 ## Alternatives considered
 
@@ -133,6 +136,7 @@ The two meet at one field, `fixes`. Its form is agreed here first.
 - **27 Dec 2026:** scoped in full at Zach's asking (DR-5): fixes are entries of their own, and whether a bug is fixed is worked out from them. Replaces the typed "fixed", "fixed in" and "stands in".
 - **27 Dec 2026, later:** what counts as a change, after Zach asked if every change can realistically be listed, and suggested grouping by area for big versions.
 - **27 Dec 2026, later:** at Zach's question, the records tried as the source for a past changelog, on 0.1.1.
+- **27 Dec 2026, later:** Zach: "Hand it over". Both kinds of entry go to one builder.
 
 ## Sources
 
