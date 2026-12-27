@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *waiting · critic · touched 27 Dec (today)*
 
-> **Next:** Zach says whether to open the pull request ([[QC-1 Whether to open a pull request for the records and agents tooling|QC-1]]); the sweep is not scheduled. Flag tiers added 27 Dec at Zach's suggestion ('Probably should eb differne tiers for hte flags'): answer, compare, context, each with its instruction printed beside it
+> **Next:** Pull request 191 is open: merge it on Zach's word once its checks pass, then post on the board which commands went. Then the brief's second part: runs linked to threads and the code half of placing loose entries first; model reading after usage resets, 31 Dec 04:00 UTC
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in
@@ -24,9 +24,8 @@ Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the b
 
 ## Linked
 - parent: [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]
-- waits on: [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]]
 - under it: [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
-- under it: [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]] (open)
+- under it: [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]] (closed)
 
 
 ## Mentioned by

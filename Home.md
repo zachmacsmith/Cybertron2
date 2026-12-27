@@ -4,9 +4,8 @@
 
 [The desk](https://claude.ai/artifact/MAn9WhTy6gGjpjcL3duoVm): the same, as a page, refreshed weekly.
 
-## Waiting on you (12)
+## Waiting on you (11)
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]]
-- [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]]
 - [[Q-82 Trying and learning|Trying and learning (Q-82)]]
 - [[Q-78 Whether to build the fishing legibility fixes|Whether to build the fishing legibility fixes (Q-78)]]
 - [[Q-77 Whether to tune how often the river reads spate or flood now|Whether to tune how often the river reads spate or flood now (Q-77)]]
@@ -159,7 +158,7 @@
 
 **critic**
 - [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]  
-  next: Zach says whether to open the pull request (QC-1); the sweep is not scheduled. Flag tiers added 27 Dec at…
+  next: Pull request 191 is open: merge it on Zach's word once its checks pass, then post on the board which commands…
 
 **lead**
 - [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]

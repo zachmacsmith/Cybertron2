@@ -146,13 +146,12 @@
 - [[QA-2 Whether conditions that another system reads|Whether conditions that another system reads (QA-2)]] (open)
 - [[Q4-1 Whether to adopt capability-driven development as the standing process|Whether to adopt capability-driven development as the standing process (Q4-1)]] (open)
 - [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]] (open)
-- [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]] (open)
 - [[QE-1 Whether to republish the older runs' checkpoints in pieces|Whether to republish the older runs' checkpoints in pieces (QE-1)]] (open)
 - [[Q-RR1 Checkpoint at every step, or every day plus the step's changes|Checkpoint at every step, or every day plus the step's changes (Q-RR1)]] (open)
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (174)
+## Closed (175)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-242 Whether a keep rule on 'grain' should hold back beans too|Whether a keep rule on 'grain' should hold back beans too (Q-242)]]
@@ -319,6 +318,7 @@
 - [[QR-2 Whether to enforce anti-overfitting mechanically in commit-check and…|Whether to enforce anti-overfitting mechanically in commit-check and… (QR-2)]]
 - [[QV-2 What share of a backward-built population should be elders|What share of a backward-built population should be elders (QV-2)]]
 - [[Q-1 (Closed 2 Nov|(Closed 2 Nov (Q-1)]]
+- [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]]
 - [[QR-1 Whether to adopt the unified three-layer enforcement architecture|Whether to adopt the unified three-layer enforcement architecture (QR-1)]]
 - [[QV-1 Whether a craft a spouse brings from their birth house, with no…|Whether a craft a spouse brings from their birth house, with no… (QV-1)]]
 - [[Q-K1 Kept for good|Kept for good (Q-K1)]]
