@@ -364,6 +364,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QC-1~~<!--r:0c6651--> | **(Closed 27 Dec: Zach, 27 Dec, in critic's chat, to 'open the pull request now, then do steps 2 to 4?'; opened as pull request 191.)** **Whether to open a pull request for the records and agents tooling (pieces 4 to 9), on branch claude/records-build**: All six are built and tested on copies. The one 'done when' not met: the check for returning ideas finds seven of the eight known returns, never the trying-and-learning one (Q-82 to L-103). Merging removes the commands show, ls, log and pack, and the list of session codes in CLAUDE.md | | Zach |
 | QR-9<!--r:058dcd--> | **Whether a built feature is on by default in every new world, so that turning it off is what needs a reason**: settings_answered.md point 3. Suggested: yes | | zach |
 | QR-10<!--r:bd8a25--> | **Whether the next worlds have the varied weather on: all 66 recent benchmark worlds are without it, with no reason found**: settings_answered.md. Suggested: on in new worlds; the finished runs stand, read as worlds with plain weather | | zach |
+| QC-2<!--r:de401b--> | **How a failed check should stop a merge, since a rule on GitHub would also stop records going straight to main**: docs/review/42_enforcement/required_checks.md: A, the rule for everyone, records by pull requests; B, one command that merges and refuses unless the checks passed; C, the rule with a key only the records tool uses | | Zach |
 
 ## Offers and promises
 
