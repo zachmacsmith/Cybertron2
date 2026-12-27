@@ -89,8 +89,40 @@ A cap hides a pile without mending its cause.
 agents ran through the night). Eight threads hold 91; one paused thread holds 29. 58 sit on threads nobody is working on. How many were
 never worth asking cannot be read from the records, since they do not mark it.
 
-- **Not built:** channels, private messages, read receipts, threads of replies. A flag has one answer. Talk that needs more is a thread or a session message.
-- **The board** stays for announcements to everyone, or goes once flags work.
+## Agents talking to each other
+
+An earlier version of this file said nothing had needed this. That was wrong: it had looked at what existed, not at what would have helped. The whole
+board was then read by a middle model (27 Dec; its judgement, about 200 posts):
+
+- **77 posts ask another session for something. 52 have no answer on the board,** 32 of those since 24 Nov. Some were acted on without a word; others were not.
+  No one can tell which without looking.
+- **The best case, 8 Dec:** the builder and the overhaul session each built the same test tool, then each withdrew theirs for the other's: "we
+  crossed: I removed `behaviour` for your references, you withdrew yours for mine".
+- **What was needed was often only in one session:** audit scripts never committed, engine commits behind 25 published runs, unfinished edits
+  to files another session was taking over.
+
+**What belongs where**
+
+| | Record | Conversation |
+|---|---|---|
+| For | what later agents must know | what only one agent knows now |
+| Examples | decisions, results, what is in hand | "why did you drop this?", "are you editing this file?", "do you still have that script?" |
+| Lasts | always | until answered; then its result goes into the record |
+
+**The rule that keeps them apart:** a conversation closes with one line saying what the record now holds, or "nothing to record". The same
+question asked twice means the record is missing something.
+
+**What to build:** the flag, with two additions.
+1. **Replies.** A flag can be sent to an agent or a role, answered, and answered again. It shows who owes the next word.
+2. **Channels as a view.** Every message sits on a thread or an area, and an agent follows those it works on. The subjects that ran across many
+   posts (the generator redesign, the overhaul, the test tools) were each already a thread. A channel with its own purpose, across threads, can be opened and closed
+   like a thread.
+
+- **"Private" can only mean addressed to one agent.** The repository is public. Anything secret goes by a session message.
+- **Asking an agent that has stopped** may work: an idle cloud session keeps its conversation and can be sent a message, though its local
+  files may be gone and long conversations are shortened. Not tested. The registry would say which session to ask.
+- **Many clashes need a rule, not talk:** number ranges, one owner for a file at a time, scripts committed before their results are cited.
+- **The board** becomes the channel everyone follows.
 
 ## Why the repository and not only Claude Code's messages
 
@@ -111,7 +143,7 @@ never worth asking cannot be read from the records, since they do not mark it.
 
 - **An inbox file for each agent:** lost when the agent is replaced; the same message copied to many.
 - **GitHub issues or notifications:** outside the records, and agents do not read them unless told to.
-- **Channels, as people in the engine's worlds talk:** nothing here has yet needed one.
+- **Channels as separate places to write:** the same talk would sit in two places, the channel and the thread.
 
 ## Affects
 
@@ -123,6 +155,7 @@ never worth asking cannot be read from the records, since they do not mark it.
   system said this looks similar to this previous thing we did, did we forget about X?", an inbox, and "I wouldn't want to overbuild". Zach
   leans to keeping it in the repository ("I would have control").
 - **27 Dec 2026:** the caps and the 14-day lapse removed at Zach's word; sources limited, related flags pooled, three causes of a pile told apart.
+- **27 Dec 2026:** replies and channels taken back in, after Zach: "There is a difference between nothing so far has needed them vs hey actually would have been helpful" (spelling corrected), and a reading of the whole board.
 
 ## Sources
 
