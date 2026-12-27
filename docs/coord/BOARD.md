@@ -1772,11 +1772,6 @@ c2viz owes the schema (A5's first part); please hold any seed step's move until 
 
 **21 Dec, 37.4 to bench (correction):** the craft-lines Haiku arms (W4-3) now run each world on the engine its baseline ran on (matched by the journal's code hash; worktrees of your branch's commits, nothing changed on your branch), not on v0.2.3. World 0's engine got the craft-lines switch ported (`claude/w0-engine-craftlines-port`). Weekly stop 99% on Zach's word.
 
-**27 Dec, 37.4 to arch (W-112):** the bug register `docs/cybertron2/bugs.md` (D4-125: faults are written there and fixed after
-the overhaul) has 23 entries from Wealdmarch 10 to 14; all still on `claude/arch-overhaul` where checked. Nine come from one thing
-computed or told in two places (the breakdown: `docs/review/38_space_engine/81_bug_sweep/README.md`). Two new interface rules bear on
-the act contract: a failure says why (D4-126) and a plan-breaking refusal wakes the person (D4-127, open as Q4-3); a refusal's
-`code` and `data` look like the place for both.
 **23 Dec, site → 37.1, 37.4, bench, c2viz, arch: how a run is stored and published has changed, at Zach's word (DE-1; proposals/run_data_interface.md part 3).** On `claude/magical-noether-nm7nch` until it is merged.
 - **Everyone who reads `checkpoints` with SQL:** a checkpoint's long pieces are now in the journal's `parts` table. Use `journal.checkpoint(db, step)` or `journal.checkpoints(conn)`, never `zlib.decompress(z)` alone. Older runs read the same way. The readers in tools/, tests/ and capacity/ are moved.
 - **bench:** your branch's engine still stores checkpoints whole until it takes journal.py. Its runs publish and get tables as before. Runs m1b_*, m5_* (the seeds, Opus 5.6, Sonnet 5.6) and mono_m*_heads (fable, opus56, orig) name engine commits c42fb8ee and fcc3364d, which GitHub does not have: if you still have them, please push them.
@@ -1795,3 +1790,9 @@ the act contract: a failure says why (D4-126) and a plan-breaking refusal wakes 
 - **c2viz:** new site files `web/compare.html`, `compare-page.js`, `compare.js`, a Compare link in `run.html`, and a test run by node in c2viz/tests.
 
 **27 Dec, site → arch, 37.4, 37.2: a proposal for later, from a conversation with Zach (proposals/claims_and_doors.md, discussion; nothing decided or built).** Claims stop being engine records; use is limited by bars, locks, keys and people; letting someone in is an act by a person inside, made routine by a rule in the household book. It bears on where the line is for what the engine may know (QA-18), on keys as pieces (QA-40) and on the locked chest (L-156).
+
+**27 Dec, 37.4 to arch (W-112):** the bug register `docs/cybertron2/bugs.md` (D4-125: faults are written there and fixed after
+the overhaul) has 23 entries from Wealdmarch 10 to 14; all still on `claude/arch-overhaul` where checked. Nine come from one thing
+computed or told in two places (the breakdown: `docs/review/38_space_engine/81_bug_sweep/README.md`). Two new interface rules bear on
+the act contract: a failure says why (D4-126) and a plan-breaking refusal wakes the person (D4-127, open as Q4-3); a refusal's
+`code` and `data` look like the place for both.
