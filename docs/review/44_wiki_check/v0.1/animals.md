@@ -10,8 +10,6 @@ Each animal needs about one 10 kg bundle of hay a day, or the same in grass. A h
 
 Cows breed only when fed and kept with a bull. Ten cows produce about six surviving calves in the 32-day year of these worlds. Cattle plague kills 45% of the animals that catch it.
 
-> Ten cows produce about seven surviving calves, and cattle plague kills 30% of the animals that catch it.
-
 ## What cattle give
 
 - **Milk:** about 3 kg a day from each cow in milk, more with skill. One person can milk six cows in two hours.
@@ -32,8 +30,6 @@ In these worlds each house with beds starts with six hens. They need no feed and
 ## Hunting
 
 People can stalk, drive game in a group, set snares, net birds or dig out dens. Weapons and practice improve the odds. Hunted animals grow fewer and warier.
-
-> Hunting is easier. A hunter meets animals about 40% more often, and stalking, driving, digging out dens and ordinary hunting each succeed about one and a half times as often. Netting is unchanged.
 
 A red deer yields 33 units of meat, a boar 29 and a hare about one. A hunter carries home about 10 kg, or 25 kg with a pack basket. Boar, wolves and bears can wound or kill a hunter.
 

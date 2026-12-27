@@ -7,7 +7,7 @@ the site.
 
 ## Summary
 
-Each benchmark release gets its own copy of the wiki, frozen with it. A later release adds a new wiki and a changelog. Each version lists the
+Each set of rules that published runs were played on gets its own copy of the wiki, frozen with it. A later release adds a new wiki and a changelog. Each version lists the
 runs played on it and its known faults, so a reader of a run can see which rules it was played under and what may have distorted it.
 
 ## The proposal
@@ -32,13 +32,16 @@ runs played on it and its known faults, so a reader of a run can see which rules
 
 - Society Eval 0.1 spans **two** engines, by the hash of every engine file each run recorded: 00c8cb9b for Worlds 1 and 3 (00c8cb9b and
   008566eb hold the same engine files) and 1c7681be for World 2. Some later runs add only who plays a household's head and a crash fix.
-- The 0.1 pages (`docs/review/44_wiki_check/v0.1/`) were checked against those two, with a note at each place where World 2 differs.
+- The wiki calls them **0.1** (00c8cb9b, Worlds 1 and 3) and **0.1.1** (1c7681be, World 2); pages in `docs/review/44_wiki_check/v0.1/` and
+  `v0.1.1/`. These are the wiki's public numbers, **not** the engine version log's, where v0.1.1 is another engine: 0.1 here is the log's
+  v0.0 and v0.1, and 0.1.1 here is its v0.2.2 (v0.2.1 for Wealdmarch runs 4 and 5).
 - Of 40 faults listed, 33 stand in both engines and 7 only in the engine of Worlds 1 and 3 (one, childhood memories, treats
   models differently: only Haiku models are shown them).
 
 ## Open questions
 
-1. One wiki for each benchmark release (built so), or one for each engine version.
+1. Whether the public numbers and the engine log's are made one series before the next release, and what the benchmark (Society Eval v0.1,
+   which averages over both) is then called.
 
 Answered: the first is made for 0.1 (Zach, 27 Dec: "Yes, make the 0.1 wiki now").
 
@@ -55,6 +58,8 @@ LE-4, L-129, LR-9, W-223, W4-4.
   one row at the top right. No right column: it would narrow the lists for three links.
 - **27 Dec 2026, later:** Zach: the version on its own row above the other three, paged like search results. Built: every version shown up to
   five, then five at a time with a step back and forward at fixed places.
+- **27 Dec 2026, later:** Zach: "Shouldn't we just separate version 0.1 into 0.1 and 0.1.1 for the world 2 version?" Done: one version for
+  each set of rules, no notes on where a world differs, and a real changelog (16 numbers, 5 rules, 7 faults fixed).
 
 ## Sources
 

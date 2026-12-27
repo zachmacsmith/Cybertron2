@@ -10,9 +10,7 @@ Cold mostly works through hunger. In these worlds every winter night is cold, an
 
 ## Age and illness
 
-An adult has a 0.1% chance each night of dying of a sudden illness. Rats around poorly protected stores raise it, and in Worlds 1 and 3 they roughly double or treble it in every home from the first night.
-
-> Rats raise it by about 30% at a typical store. Nobody catches diseases from other people.
+An adult has a 0.1% chance each night of dying of a sudden illness. Rats around food stores raise it, and in practice double or treble it in every home from the first night. Nobody catches diseases from other people.
 
 Old age begins at 64 days in these worlds. An elder's nightly risk starts at 1% and doubles every 40 days, so about one in five die within 20 days.
 
@@ -43,5 +41,3 @@ Burial is optional. A grave takes two units of work in soft ground, four in ston
 The household keeps its houses, stores and land. In these worlds, land the dead person held personally passes to it too.
 
 If the head dies, their named heir takes over. Without one, the eldest grown member leads while the grown members have two days to name someone else. If no grown member is left, there is no head. When the last member dies, the land and houses stay in the household's name, but anyone may claim them.
-
-> When the last member dies, the land and houses belong to nobody, and the first to claim them has them.

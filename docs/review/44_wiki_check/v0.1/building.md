@@ -46,8 +46,6 @@ A new building belongs to its builder, or the household it was built for. Member
 
 Claiming a building or herd that someone else holds is recorded as a dispute, but still gives the claimant every right to it.
 
-> Such a claim gives no rights while the holder lives and keeps it.
-
 ## What shelter does
 
 A person in bed in a sound house needs about one day's food a night, plus more for work done. Sleeping out with no gear raises that by half, and doubles it in the cold, with a 30% chance of waking up starving. In the cold, a house with no fire adds 30%. Sleeping on the floor counts as a damaged house.
