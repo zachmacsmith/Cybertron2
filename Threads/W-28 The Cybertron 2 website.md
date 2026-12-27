@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · site (c2viz, session "Cybertron website") · touched 27 Dec (today)*
 
-> **Next:** The Society Eval mock (claude.ai artifact WkTyBfoG1REPbPxRUsUGQg, private to Zach) goes on being changed with him before anything is built in the site. The engine version registry and the wiki script are built on the branch claude/magical-noether-nm7nch; faults and changes move to entries once [[WR-5 Building the records and agents tooling|WR-5]] has the kinds. Waiting on Zach: a pull request for that code, whether averages use all repeats, and his word to restart the site build
+> **Next:** The Society Eval mock (claude.ai artifact WkTyBfoG1REPbPxRUsUGQg, private to Zach) goes on being changed with him before anything is built in the site. The engine version registry and the wiki script are built on the branch claude/magical-noether-nm7nch. Waiting on Zach: whether the publishing script writes each run's engine version into the run catalogue (proposals/wiki_versions.md §5), a pull request for that code, whether averages use all repeats, and his word to restart the site build
 
 ## What it is
 The Cybertron 2 website: home, runs page, run explorer with each day's messages; viewer files on the Hub so it runs with no server (static on Netlify)
