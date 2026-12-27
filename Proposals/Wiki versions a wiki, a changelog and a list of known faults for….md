@@ -10,8 +10,8 @@ updated: "2026-12-27"
 > a wiki for each benchmark version, with a changelog, its runs and its known faults
 
 
-**Status:** partly accepted: [[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|DE-6]], the numbering (27 Dec 2026); the rest in discussion. The wiki for Society Eval 0.1 is in the mock, with its changes, faults and runs. Nothing is built in
-the site.
+**Status:** partly accepted: [[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|DE-6]] (the numbering), [[DR-5 Every bug has an identifier and says which engine version it was…|DR-5]] (changes and bugs as entries); the version registry and the scripts are built as scoped in `bug_register.md` §7 (Zach,
+27 Dec: "Hand it over"), on site's branch, not on `main`. Nothing is built in the site or put on Hugging Face.
 
 **Owner:** site. The version tags are `engine_lines.md`'s (arch, bench); the fault list is 37.4's (`bugs.md`).
 
@@ -31,22 +31,13 @@ three registries and one folder of pages.
 | Known faults, faults fixed | **the bug register** ([[DR-3 The bug register is a set of formatted entries that tools can search…|DR-3]]) | whoever finds or fixes a bug |
 | Runs and experiments | the run catalogue and experiments table ([[DE-1 A run is stored and published in three layers|DE-1]], [[DE-2 Runs stay in one flat list on the Hub. An experiments table kept in…|DE-2]]) | publishing a run |
 | Lists (acts, crafts, goods, buildings) | the engine's own tables at that version | a script |
-| Explanation pages | `docs/wiki/<version>/`, each claim tied to a line of code | an agent, at a release |
+| Explanation pages | `docs/cybertron2/wiki/<version>/`, each section tied to the code it rests on | an agent, at a release |
 
-### 1. The version registry
+### 1. The version registry (built)
 
-`docs/cybertron2/engine_versions/0.1.1.yaml`, on `main`, in place of the prose log on the benchmark's branch.
-
-| Field | |
-|---|---|
-| version, previous | 0.1.1, 0.1.0. The benchmark is the first two numbers ([[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|DE-6]]) |
-| commit, files | the commit, and a hash of each engine file, so a run is matched by what it recorded |
-| also counts as this | known small differences (a crash fix, who plays a household's head) |
-| old names | the log's v0.2.1 and v0.2.2 |
-| changes | a line each: number (from, to), rule, or fix (the bug's id), in a reader's words, with its decision and commit |
-
-`next.yaml` collects the changes since the last release. **A change to the engine adds its line in the same pull request.** At a release the file
-takes its number. Nobody writes a changelog afterwards from memory.
+`docs/cybertron2/engine_versions/`: one file a version (its README lists the fields), in place of the prose log on the benchmark's branch. A run is matched by the hashes of the
+engine files it recorded. A changelog line is a **change entry** (`bug_register.md` §2), not a line in a shared `next.yaml`; until the records have that kind, 0.1.1's
+37 stand in `changes/0.1.1.yaml` in the entries' own fields. One field is added there, `touches`: the tables and functions a change altered.
 
 ### 2. What the bug register needs for this (for [[DR-3 The bug register is a set of formatted entries that tools can search…|DR-3]]'s form)
 
@@ -55,14 +46,17 @@ takes its number. Nobody writes a changelog afterwards from memory.
 - **For readers:** a plain title, what happens, and what to be careful about when reading results. Engineers' text stays separate.
 - **Only for some models:** yes or no.
 
-### 3. What happens at a release
+### 3. What happens at a release (built, `tools/engine_versions.py`, `tools/wiki.py`)
 
-1. A version file with a number lands on `main`. That starts a workflow, which makes the tag itself (sessions cannot push tags, [[Q-110 The engine-runs-1 tag could not be pushed|Q-110]]).
-2. **By script:** the lists are made from that version's engine, its tables are compared with the version before, and a number that changed with no line
-   in `changes` fails the release.
-3. **By script:** the last version's pages are copied to a new folder, and every claim whose code changed is listed.
-4. **By an agent:** only those claims are read again and rewritten. The release waits until none is left.
-5. The version's wiki is put on the Hub beside the run catalogue, and the list of versions gains a line. The site reads both, so it needs no change.
+1. **By script:** the version's file is written from its commit, and the two engines are compared, every table value and every function. A changed value that no
+   change names fails the check. A changed function that none names is listed.
+2. **By script:** its lists are made from its engine. The last version's pages are carried over, with the sections whose code changed listed in `to_check.yaml`.
+3. **By an agent:** those sections are read again and put right. **The release does not wait for them:** the site is told which are not checked.
+4. When the file lands on `main`, a workflow checks it and makes the tag (sessions cannot push tags, [[Q-110 The engine-runs-1 tag could not be pushed|Q-110]]).
+5. The version's wiki is put on the Hub beside the run catalogue, at Zach's word.
+
+**Tried on 0.1.0 to 0.1.1:** 82 of about 18,000 values and 61 functions differ, and each is now named. It found nine small changes the hand-made changelog had left out. All 11
+sections whose rules changed were listed for reading, among 33 of 64. Not a blind test: the map of sections to code was written knowing what had changed.
 
 ### 4. Old versions stay side by side, not only in git history
 
@@ -74,28 +68,21 @@ takes its number. Nobody writes a changelog afterwards from memory.
 
 ### What stays by hand
 
-The explanation pages, and the words of each change and fault. The comparison of tables sees only numbers kept in tables: in 0.1.1 the hunting chances sat in
-code beside them and were found by reading. The overhaul's registries make this better.
-
-### What was made by hand for 0.1 and moves over
-
-The 0.1.1 changelog becomes the first two version files. The readers' words, versions and sizes of the 40 faults
-(`docs/review/44_wiki_check/v0.1.0/faults.json`, `faults_fixed.json`) go into the bug entries. Seven of those faults have no entry of their own yet.
+The explanation pages, the words of each change and fault, and what each section rests on (`sources.yaml`). The hunting chances, said here before to be out of a
+script's reach, are in tables and are found.
 
 ## What stands today (measured 27 Dec)
 
 - Society Eval 0.1 spans **two** engines, by the hash of every engine file each run recorded: 00c8cb9b for Worlds 1 and 3 (00c8cb9b and
   008566eb hold the same engine files) and 1c7681be for World 2. Some later runs add only who plays a household's head and a crash fix.
-- The wiki calls them **0.1.0** (00c8cb9b, Worlds 1 and 3) and **0.1.1** (1c7681be, World 2); pages in `docs/review/44_wiki_check/v0.1.0/` and
-  `v0.1.1/`. These are the wiki's public numbers, **not** the engine version log's, where v0.1.1 is another engine: 0.1.0 here is the log's
+- The wiki calls them **0.1.0** (00c8cb9b, Worlds 1 and 3) and **0.1.1** (1c7681be, World 2); pages in `docs/cybertron2/wiki/`. These are the wiki's public numbers, **not** the engine version log's, where v0.1.1 is another engine: 0.1.0 here is the log's
   v0.0 and v0.1, and 0.1.1 here is its v0.2.2 (v0.2.1 for Wealdmarch runs 4 and 5).
 - Of 40 faults listed, 33 stand in both engines and 7 only in the engine of Worlds 1 and 3 (one, childhood memories, treats
   models differently: only Haiku models are shown them).
 
 ## Open questions
 
-1. Whether the version registry and the script that makes the wiki from it are built now, or with the site. Recommended: now. They touch neither the engine nor
-   the site, and lines written as changes are made cannot be recovered later. The faults part waits for the bug entries, whose building Zach put off.
+1. When the code goes to `main` (Zach). The tags are made only then.
 2. Putting the wiki files on the Hub needs Zach's go-ahead.
 
 Answered: the numbering ([[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|DE-6]]): benchmark 0.x includes only engines 0.x.y, every world of a benchmark wholly on one engine.
@@ -120,6 +107,8 @@ Answered: the first is made for 0.1 (Zach, 27 Dec: "Yes, make the 0.1 wiki now")
 - **27 Dec 2026, later:** Zach accepted one numbering for benchmarks and engines ([[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|DE-6]]). The first version in the mock is now 0.1.0.
 - **27 Dec 2026, later:** rewritten round shared registries, at Zach's word: a version registry, the bug register, the run catalogue; a wiki made at each
   release; old versions side by side. Not yet decided.
+- **27 Dec 2026, later:** the registry, the comparison, the release and the wiki script built. Brought into line with [[DR-5 Every bug has an identifier and says which engine version it was…|DR-5]]: changes are entries, and a release does
+  not wait for its pages. The mock's wiki is now made by the script.
 
 ## Sources
 
