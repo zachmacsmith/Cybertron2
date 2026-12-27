@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from io import BytesIO
 from pathlib import Path
 
@@ -62,6 +63,23 @@ def git(*a, text=True):
     return subprocess.run(["git", "-C", str(ROOT), *a], check=True, capture_output=True, text=text).stdout
 
 
+def fetched(ref, tries=6) -> str:
+    """Two processes fetching at once shut each other out of git's lock (the tests run side by side), so it is tried again."""
+    for left in reversed(range(tries)):
+        try:
+            git("fetch", "-q", "--depth=1", "origin", ref)
+        except subprocess.CalledProcessError as e:
+            if not left:
+                sys.exit(f"{ref} is not here and could not be fetched: {e.stderr.strip()}")
+            time.sleep(1 + os.getpid() % 5 / 2)
+        try:
+            return git("rev-parse", "--verify", ref + "^{commit}").strip()
+        except subprocess.CalledProcessError:
+            if not left:
+                raise
+    raise AssertionError
+
+
 def tree(ref) -> Path:
     """The code at a version or a commit, in a folder of its own."""
     known = versions()
@@ -69,8 +87,7 @@ def tree(ref) -> Path:
     try:
         sha = git("rev-parse", "--verify", ref + "^{commit}").strip()
     except subprocess.CalledProcessError:               # a checkout without its history: that one commit is fetched
-        git("fetch", "-q", "--depth=1", "origin", ref)
-        sha = git("rev-parse", "--verify", "FETCH_HEAD^{commit}").strip()
+        sha = fetched(ref)
     at = CACHE / sha
     if not at.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
