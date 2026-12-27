@@ -1,0 +1,44 @@
+[
+ {
+  "id": "packages",
+  "title": "The engine as feature packages",
+  "summary": "An inventory and a full specification in one evening. Nothing was built; it was postponed on 20 Nov, to be kept in mind.",
+  "from": "2026-11-01",
+  "to": "2026-11-24"
+ },
+ {
+  "id": "survey",
+  "title": "Reopened: a survey of the engine's patterns",
+  "summary": "Reopened over the prompt that had dropped acts, and over mechanisms built for one special case at a time (Zach, looking back). The whole engine was surveyed and a first target drawn.",
+  "from": "2026-11-24",
+  "to": "2026-12-06"
+ },
+ {
+  "id": "widen",
+  "title": "The design widens",
+  "summary": "From tidying code to what the engine is: world generation, society apart from physics, people enforcing rules, reacting within the day.",
+  "from": "2026-12-06",
+  "to": "2026-12-08 04:00"
+ },
+ {
+  "id": "plan",
+  "title": "Checked from outside, then planned and begun",
+  "summary": "An outside review was checked against the code; the postponement was lifted; old paths were removed and the safety checks built.",
+  "from": "2026-12-08 04:00",
+  "to": "2026-12-09"
+ },
+ {
+  "id": "owners",
+  "title": "Overnight: one owner for each record",
+  "summary": "The work moved to one long branch and left the written plan: herds, bodies, goods, people, buildings and land each got an owner, and the wild became a package.",
+  "from": "2026-12-09",
+  "to": "2026-12-09 17:30"
+ },
+ {
+  "id": "locality",
+  "title": "Redirected twice: one feature, one folder",
+  "summary": "The goal became that an agent changing a feature reads only its folder. A second redirect stopped new carving until the core was untangled. Stopped on 11 Dec for exams, holidays and experiments.",
+  "from": "2026-12-09 17:30",
+  "to": "2027-01-01"
+ }
+]

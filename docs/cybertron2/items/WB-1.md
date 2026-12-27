@@ -7,11 +7,11 @@ state: active
 created: "2026-12-08"
 seq: 130
 parent: ["WR-1"]
-next: watch the first nightly run on main (03:17 UTC); then, after a few code pull requests through the report-only CI, ask Zach about protecting main with required checks and auto-merge on green
+next: "Zach, 27 Dec: a failed check should stop a merge. Order: pull request 138, then the checks green for a while, then protect main (needs Zach's settings on GitHub)"
 notes: "pull request 2 merged 8 Dec with a merge commit (3e5a9173) at Zach's word; CI on it green (about 5.5 min: checks 1 min, behaviour 3 min, shards 3 to 5.5 min)"
 started: 8 Dec
 table: in_progress
-touched: 8 Dec
+touched: 27 Dec
 where: tools/arch_checks.py; .github/workflows/ci.yml; cybertron2/engine/branch.py; docs/review/42_enforcement/builder_review.md
 ---
 **Report-only CI for code: the evening step fix, a ci.yml that runs the tests, the load check on four worlds, the check-edit guard and the hygiene and lint comparisons against the PR's starting commit, with its runtime measured (WR-1, first piece)**

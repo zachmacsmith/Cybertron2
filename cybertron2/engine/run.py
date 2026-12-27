@@ -1356,6 +1356,8 @@ def main(argv=None):
     pb.add_argument("--staging")
     pb.add_argument("--repo")
     pb.add_argument("--push", action="store_true")
+    pb.add_argument("--viewer", action=argparse.BooleanOptionalAction, default=None,
+                    help="the website's files for each run too (default: for runs that have played their planned days)")
     ft = sub.add_parser("fetch")
     ft.add_argument("run_id")
     ft.add_argument("--revision")
@@ -1413,7 +1415,7 @@ def main(argv=None):
         elif args.cmd == "import":
             print(EX.import_(args.src, args.out))
         elif args.cmd == "publish":
-            root = EX.publish(args.runs, args.staging, args.push, args.repo)
+            root = EX.publish(args.runs, args.staging, args.push, args.repo, args.viewer)
             print(f"{'uploaded' if args.push else 'staged (dry run: add --push to upload)'}: {root}")
         else:
             print(EX.fetch(args.run_id, args.out, args.revision, args.repo))

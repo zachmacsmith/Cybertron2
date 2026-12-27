@@ -1,7 +1,8 @@
 # The long tier, once a night on main (WB-1, default 4; WB-4): the whole test suite, the tests marked slow included (tests/slow_tests.txt),
 # the same code under two hash seeds (arch_checks.py determinism), faults planted to prove the checks alive (arch_checks.py selfcheck),
 # records held on a branch and not on main (DR-2 (3): decisions, asks, conflicts, threads), and the branches the records name or do
-# not (D2-238). Report-only: a red run names what broke on main since the night before.
+# not (D2-238). A red `full` names what broke on main since the night before; a red `records-on-main` names the branches holding
+# records main lacks (DE-5), which `records commit` and the stop check should have kept from happening.
 name: nightly
 on:
   schedule:
@@ -37,6 +38,19 @@ jobs:
         run: |
           echo '## Tests (whole suite)' >> "$GITHUB_STEP_SUMMARY"
           grep -E "passed|failed|error" pytest.log | tail -3 >> "$GITHUB_STEP_SUMMARY" || true
-          python3 tools/arch_checks.py stranded >> "$GITHUB_STEP_SUMMARY" || true
           echo '## Branches (D2-238)' >> "$GITHUB_STEP_SUMMARY"
           python3 tools/records.py branches >> "$GITHUB_STEP_SUMMARY" || true
+  records-on-main:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Every branch's records are on main (DR-2, DE-5)
+        run: |
+          set -o pipefail
+          python3 tools/arch_checks.py stranded --strict | tee -a "$GITHUB_STEP_SUMMARY"

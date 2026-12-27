@@ -24,8 +24,8 @@ from `records status`; commits from `records commit` (typed subjects and trailer
 
 **Ids carry their session** (DV-1, Zach 6 Dec: "Make that a rule that everyone knows"): every new record id is its kind letter,
 the code of the session that made it, and a number: `W2-4` (37.2), `Q4-12` (37.4), `OV-1` (c2viz), `D2-n` as decisions always
-were. Codes: 37.1 `1`, 37.2 `2`, 37.4 `4`, c2viz `V`, site `E`, stable `S`, lead `Z`, arch `A` (the engine's architecture overhaul, W-112), critic `R` (designer and critic for Claude designs and builds), builder `B` (builds WR-1); a new session gets one in `tools/records.py`
-(`SESSIONS`) before it records anything. Each session numbers only its own series, so ids never clash, whatever branch each is on.
+were. A session gets its code by itself with its first record, and `records agents` lists every agent (WR-5); say who you are
+first if you hold a role: `records whoami critic`. Each agent numbers only its own series, so ids never clash, whatever branch each is on.
 Ids made before 6 Dec keep their bare form (`W-107`). `records new` and `records decide` do this; never write an id by hand.
 
 **How Zach is told about things** (D2-254): always name a question, proposal, thread or decision by a short plain description
@@ -61,7 +61,12 @@ own unit, with its data, verbs, signs and processes listed together, so the over
 
 - **Separate record commits from code commits** (amends `D2-233` for multi-branch work). Decisions (`D*`), asks (`Q*`), conflicts (`C*`), threads (`W*`), `docs/cybertron2/spec/`, `docs/cybertron2/proposals/`, and `docs/coord/BOARD.md` belong on `main` immediately so every session and the Obsidian vault see the full picture.
 - **Code branches** carry code and tests only, citing item ids in commit trailers (`Thread:`, `Builds:`, `Closes:`).
-- **How records reach `main`:** sessions that can push to `main` push record-only commits directly; sessions restricted to `claude/*` branches open a records-only PR with `python3 tools/records.py land` (auto-merged once `records.py check` passes; WB-3). `nightly.yml` flags any branch still holding unmerged record items.
+- **How records reach `main` (DE-5):** every session, on any branch, has Zach's explicit standing permission to push records-only
+  commits straight to `main`. This holds for cloud sessions told to push only to their own `claude/*` branch: for records, this is
+  the permission they are told to wait for. It never covers code, which goes by a branch and a pull request (DA-4).
+  - `python3 tools/records.py commit` does it by itself; `python3 tools/records.py land` does it for records left behind.
+  - The session brief and the stop check name records `main` lacks, and records on `main` this branch lacks: merge `main` before
+    starting work. The nightly check goes red while any branch holds records `main` lacks.
 
 ## Visuals are drawn from the engine
 

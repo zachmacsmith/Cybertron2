@@ -121,7 +121,7 @@ Rebuilt from the files on 5 Nov (status and owner as each file states them; 37.2
 | [objects_in_world.md](objects_in_world.md) | objects placed in the world | 37.4 | superseded by proposals/things_in_places.md (which extends it ... |
 | [referent_tags.md](referent_tags.md) | Short tags for things one can act on that have no unique name | 37.4 | accepted: D4-68 (2 Nov) |
 | [refusal_messages.md](refusal_messages.md) | What a refusal says | 37.4 | retrospective, accepted: D4-95, D4-96 (2 Nov) |
-| [run_data_interface.md](run_data_interface.md) | A fixed data interface for runs: versioned shapes, one read layer, one published layout | 37.4 | partly accepted: D4-100 (part 1, built at Zach's request; retrospective). Part 2: discussion. |
+| [run_data_interface.md](run_data_interface.md) | A fixed data interface for runs: versioned shapes, one read layer, one published layout | 37.4 | partly accepted: D4-100 (part 1), DE-1 (part 3, built). Part 2: discussion. |
 | [run_tools.md](run_tools.md) | Runs that stop before the weekly limit, and play on | 37.4 | retrospective, accepted: D4-79 (1 Nov) |
 | [search_on_take.md](search_on_take.md) | Taking from a place is a search | 37.4 | retrospective, accepted: D4-70 (2 Nov) |
 | [senses.md](senses.md) | the senses across every system | 37.4 | partly accepted, largely built (swept 5 Nov). Decided: one observer term, the eye for the land (D4-50, D2-91) ... |
@@ -187,6 +187,10 @@ Rebuilt from the files on 5 Nov (status and owner as each file states them; 37.2
 | [overhaul_build_plan.md](overhaul_build_plan.md) | the overhaul's build plan (partly accepted: DA-8): phase 0 the safety net (reference bot runs, prompt snapshots, the property test, CI), phase 1 legacy paths removed (DR-1), phase 2 the joins, then goods with identity, time within a day, reacting within the day | arch | discussion |
 | [stable_engine_for_runs.md](stable_engine_for_runs.md) | the engine as it stands tidied, usable and pinned for comparative runs between models: faults fixed with module tests, no silent failure, other sessions' fixes merged, the records reconciled, a tag | stable (from 37.2) | discussion (24 Nov); scope settled by Zach (Q-101, Q-100); being built on W-111 |
 | [enforcement_redesign.md](enforcement_redesign.md) | record-keeping to enforcement redesign: three-layer CI/hooks architecture (write-time ruff, required path-aware ci-gate PR workflow, deep bot replays/snapshots/nightly), mechanical anti-overfitting guard (DV-4), bot-rendered views on main, diff-only hygiene ratchet, and two-tier ask filter; folds W-65, WA-6, and WV-5 | critic | discussion (8 Dec, thread WR-1). Design only; nothing built. |
+| [wild_split.md](wild_split.md) | the wild split by what calls what: ecology, near, plants, taking, river (with the weir), willow out; four package capabilities first | arch | discussion |
+| [core_events.md](core_events.md) | a death, a birth, plots changing hands and a building raised: each primitive keeps its own record, every other owner answers through after-hooks in an order declared once | arch | discussion |
+| [claims_and_doors.md](claims_and_doors.md) | claims leave the engine and become what people say, mark or write; use limited by bars, locks, keys and people; letting someone in as an act by a person inside, made routine by a standing rule | site wrote it; for arch, 37.4 | discussion (27 Dec), for later |
+| [capability_driven_development.md](capability_driven_development.md) | a card for every mechanic before code (capability, gate, interdependence, measurement and ladder probe, kill criterion, cost); no new mechanics while the existing ones go unused; an admission pipeline, an automatic economy audit and a Haiku regression suite; from the capability audit (38.80) | 37.4 | discussion |
 
 ## Log of ideas and their outcomes
 
@@ -366,6 +370,17 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 23 Oct | Life: partners, children by choice, growing up in rounds, death of old age, inheritance | discussion | [life.md](life.md) |
 | [children.md](children.md) | children only by choice, trying costs work; everything in days; pregnancy's food and the nursing gap; care optional; what a child costs and gives (nearly free when compressed: a cost dial); old age; succession by the household's rules | 37.2 (37.4 owns life) | accepted: D2-138 to D2-152 |
 | [beliefs_and_values.md](beliefs_and_values.md) | customs and values held by people and passed on (to children, by exposure), distinct from know-how; cultural evolution | 37.2 (with 37.3, 37.4) | flagged for later (OPEN L-25) |
+| [test_infrastructure.md](test_infrastructure.md) | where the engine's checks, their worlds, documents and results live: checks grouped by the question they answer, rules read from any run's journal, one job per world, cards and trials beside the feature | 37.4 | discussion (27 Dec 2026). Nothing decided, nothing built. |
+| [threads_as_history.md](threads_as_history.md) | threads as running histories kept up by themselves: entries that never change, groups that can be redone, a generated view of what is true now, ideas followed across threads, handing over to a new agent; a trial on the website thread | critic | discussion |
+| [agents_registry.md](agents_registry.md) | agents that register themselves on their first record, standing roles, subagents logged under their parent, short ways to read a thread, and the repository's main areas | critic | discussion |
+| [thread_flags.md](thread_flags.md) | flags: questions and alerts attached to threads by agents or automated checks, an inbox made from them, and the check that asks what an older thread worried about | critic | discussion |
+| [precedents.md](precedents.md) | how Zach has ruled before, with words, reason and weight, for agents that cannot ask; triage of open questions | critic | discussion |
+| [regular_sweeps.md](regular_sweeps.md) | weekly sweeps over old threads and runs, what comes out of them, and the registers builders read | critic | discussion |
+| [bug_register.md](bug_register.md) | each bug one formatted entry, a new kind of record, so tools can search and link them; bugs.md made from them | 37.4 (written by critic) | partly accepted: DR-3, DR-5 |
+| [settings_answered.md](settings_answered.md) | every optional setting answered by every world, and counted; none silently off | critic | partly accepted: DR-6 (how: discussion) |
+| [moments.md](moments.md) | acts that meet resistance, pressing on, and fights decided step by step; adds to within_day_wakes.md | arch (written by critic) | discussion |
+| [engine_lines.md](engine_lines.md) | a frozen engine for benchmark runs beside the one being rebuilt; every version a published run used tagged and runnable; runs labelled by what they are for; the published runs' versions measured | critic, for arch and bench | discussion |
+| [wiki_versions.md](wiki_versions.md) | a wiki for each benchmark version, with a changelog, its runs and its known faults | site | partly accepted: DE-6 |
 | 23 Oct | Objects placed in the world: leave on a parcel, noticed by anyone, whose they are | discussion (to explore) | [objects_in_world.md](objects_in_world.md) |
 | 23 Oct | Fences, hedges and stone walls as field works that keep beasts in or out | discussion | [fences.md](fences.md) |
 | 23 Oct | The senses: an eye for the land (some have none) and signs of bareness scaled by how bare | partly accepted: D4-50 | [senses.md](senses.md) |
@@ -513,3 +528,16 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 8 Dec | shelter a need, met by a roof; its shortfall a modifier for now, later perhaps acting on the body directly | accepted in part: DA-15 | [architecture_overhaul.md](architecture_overhaul.md) |
 | 8 Dec | time within the day on a general scheduler with clear borders, the day's existing steps moved into it | accepted in part: DA-16 | [time_of_day.md](time_of_day.md) |
 | 8 Dec | society separate from physics; D4-34's line on claims and agreements as records outdated (the split itself still open) | accepted in part: DA-17 | [architecture_society.md](architecture_society.md) |
+| 23 Dec | Runs stored and published in three layers: checkpoints in pieces stored once, tables for questions, chart files and a catalogue for the website | accepted: DE-1 | [run_data_interface.md](run_data_interface.md) |
+| 24 Dec | Comparisons of models: world setups, named sets of them, models chosen when viewing; the website's compare page | accepted: DE-4 | [run_data_interface.md](run_data_interface.md) |
+| 24 Dec | Runs in one flat list, named by the engine from start, world and models, with an id each; an experiments table in the repository groups them | accepted: DE-2, DE-3 | [run_data_interface.md](run_data_interface.md) |
+| 27 Dec | one structure for the engine's checks, their worlds, documents and results; rules read from any run's journal | discussion | [test_infrastructure.md](test_infrastructure.md) |
+| 27 Dec | threads as running histories, captured by code, tidied by a model, explained by agents; trial on the website thread | discussion | [threads_as_history.md](threads_as_history.md) |
+| 27 Dec | agents that register themselves, standing roles, ways in for agents, main areas | discussion | [agents_registry.md](agents_registry.md) |
+| 27 Dec | flags on threads, one inbox, older things compared with new | discussion | [thread_flags.md](thread_flags.md) |
+| 27 Dec | precedents with a weight; triage of open questions | discussion | [precedents.md](precedents.md) |
+| 27 Dec | regular sweeps, their outcomes, registers | discussion | [regular_sweeps.md](regular_sweeps.md) |
+| 27 Dec | the bug register is entries, not one file | partly accepted: DR-3 (the form open) | [bug_register.md](bug_register.md) |
+| 27 Dec | settings left off are counted and flagged | partly accepted: DR-6 (on by default asked, QR-9) | [settings_answered.md](settings_answered.md) |
+| 27 Dec | a frozen engine line for benchmark runs beside the one being rebuilt | discussion | [engine_lines.md](engine_lines.md) |
+| 27 Dec | a wiki, changelog and fault list for each benchmark version | partly accepted: DE-6 (the numbering); two versions in the mock | [wiki_versions.md](wiki_versions.md) |

@@ -1,0 +1,3 @@
+# Append-only logs, one file per agent (WR-5): both sides are kept, and a line twice is read once.
+docs/cybertron2/flags/*.jsonl merge=union
+docs/cybertron2/agents/*.jsonl merge=union

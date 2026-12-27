@@ -21,9 +21,9 @@ def test_items_check_clean():
     assert r.returncode == 0, r.stdout + r.stderr
 
 
-def test_show_reads_a_decision_and_a_spec_file():
-    assert "decision" in run("show", "D2-232").stdout
-    assert "decided:" in run("show", "docs/cybertron2/spec/environment/land.md").stdout
+def test_open_reads_a_decision_and_a_spec_file():
+    assert "decision" in run("open", "D2-232").stdout
+    assert "decided:" in run("open", "docs/cybertron2/spec/environment/land.md").stdout
 
 
 def test_new_ids_carry_the_sessions_code_and_old_ids_still_parse():
@@ -38,17 +38,7 @@ def test_new_ids_carry_the_sessions_code_and_old_ids_still_parse():
     for not_an_id in ("HH10", "BS8", "M1-x", "FI13"):
         assert not re.fullmatch(R.ID_RE, not_an_id)
     assert R.num("W2-4")[0] == "W2" and R.num("W-107")[0] == "W"           # each session its own series
-    assert set(R.SESSIONS.values()) and len(set(R.SESSIONS.values())) == len(R.SESSIONS)   # no two sessions share a code
-    assert all(len(c) == 1 for c in R.SESSIONS.values())
-
-
-def test_a_session_without_a_code_cannot_take_an_id():
-    sys.path.insert(0, os.path.join(ROOT, "tools"))
-    import records as R
-    import pytest
-    with pytest.raises(SystemExit):
-        R.session_code("a session nobody named")
-    assert R.session_code("37.2") == "2"
+    assert R.num("WA2-4")[0] == "WA2" and re.fullmatch(R.ID_RE, "WA2-4")    # codes past one letter (WR-5)
 
 
 def test_a_stale_view_row_never_reverts_a_newer_item_but_a_hand_edit_is_taken_in():

@@ -26,6 +26,8 @@ protected (default 1): each subcommand prints Markdown for the run's summary.
   shard --index I --of N
                        the test files of shard I of N, balanced by the seconds measured per file (tests/durations.json), so
                        CI runs the whole suite on every change in N parallel jobs (default 4, revised: builder_review.md §5).
+  scope --base REF     whether a change since REF could alter how a world plays: prints engine=true or engine=false. Only the paths in
+                       APART (records tools and their tests, documents) are known not to; anything else, and any doubt, is true.
 
 Run from the repository root:  python3 tools/arch_checks.py <load|guard|compare> [--base origin/main] [--strict]
 """
@@ -265,9 +267,15 @@ def item_blobs(ref: str) -> dict:
 
 
 def stranded(args) -> int:
-    main = item_blobs(args.main)
+    main, ever = item_blobs(args.main), set()
+    for ln in git("log", "--no-merges", "--raw", "--no-abbrev", "--no-renames", "--format=", args.main, "--",
+                  "docs/cybertron2/items").splitlines():
+        if ln.startswith(":"):
+            meta, path = ln.split("\t", 1)
+            ever.add((path, meta.split()[3]))
     refs = [r for r in git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin").split()
-            if r not in (args.main, "origin/HEAD", "origin", "origin/vault")]
+            if r not in (args.main, "origin/HEAD", "origin", "origin/vault")
+            and not r.endswith("-records")]                                   # the land tool's copies of another branch's commits
     lines, found = [f"## Records off main (DR-2): items a branch holds that {args.main} does not, or holds differently", ""], 0
     for ref in sorted(refs):
         if subprocess.run(["git", "merge-base", "--is-ancestor", ref, args.main], cwd=ROOT).returncode == 0:
@@ -276,7 +284,8 @@ def stranded(args) -> int:
         new = sorted(p for p in mine if p not in main)
         base = git("merge-base", ref, args.main).strip()
         then = item_blobs(base)
-        moved = sorted(p for p in mine if p in main and mine[p] != main[p] and mine[p] != then.get(p))   # changed on the branch
+        moved = sorted(p for p in mine if p in main and mine[p] != main[p] and mine[p] != then.get(p)     # changed on the branch,
+                       and (p, mine[p]) not in ever)                      # to text main never held (not landed, then moved on)
         if new or moved:
             found += len(new) + len(moved)
             ids = lambda ps: ", ".join(Path(p).stem for p in ps[:12]) + (f" and {len(ps) - 12} more" if len(ps) > 12 else "")
@@ -674,6 +683,21 @@ def shard(args) -> int:
     return 0
 
 
+# Paths no world, engine test or picture reads: a change to these alone runs the records' tests and not the engine's (Zach, 27 Dec).
+APART = re.compile(r"^(docs/|\.claude/|tools/records[^/]*\.py$|tests/test_records[^/]*\.py$|\.gitattributes$|(CLAUDE|README)\.md$"
+                   r"|\.github/workflows/records[^/]*\.yml$)")
+
+
+def scope(args) -> int:
+    r = subprocess.run(["git", "diff", "--name-only", "--no-renames", f"{args.base}...HEAD"], cwd=ROOT, capture_output=True, text=True)
+    touching = [p for p in r.stdout.splitlines() if p and not APART.match(p)]
+    engine = bool(r.returncode or not r.stdout.strip() or touching)
+    print(f"engine={'true' if engine else 'false'}")
+    print("could change how a world plays: " + (", ".join(touching[:5]) or "not known, so everything runs") if engine
+          else "records and documents only: the engine's tests are left out", file=sys.stderr)
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -709,9 +733,10 @@ def main() -> int:
     a = sub.add_parser("shard")
     a.add_argument("--index", type=int, required=True)
     a.add_argument("--of", type=int, required=True)
+    sub.add_parser("scope").add_argument("--base", default="origin/main")
     args = ap.parse_args()
-    return {"load": load, "guard": guard, "compare": compare, "stranded": stranded, "behaviour": behaviour, "determinism": determinism, "selfcheck": selfcheck, "_play": play,
-            "shard": shard}[args.cmd](args)
+    return {"load": load, "guard": guard, "compare": compare, "stranded": stranded, "behaviour": behaviour, "determinism": determinism,
+            "selfcheck": selfcheck, "_play": play, "shard": shard, "scope": scope}[args.cmd](args)
 
 
 if __name__ == "__main__":

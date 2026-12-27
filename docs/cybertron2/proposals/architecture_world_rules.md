@@ -136,6 +136,7 @@ brief and review rules of D2-353).
 
 ## History
 
+- 9 Dec 2026: accepted in part: DA-22 (engine/owners/ keeps only the owners of records the kernel holds for everyone (g).
 - **8 Dec 2026:** written from target.md §3 to §6, §15 (items 3, 6, 9, 10), §16 (items 5, 6, 7), §17 and §19, as part of the
   rewrite of the architecture into current files (OA-8). The yield kinds and the write counts were taken again on main at d2a08834;
   the survey's other copy counts were not.
