@@ -1,13 +1,13 @@
 ---
 id: OE-6
 kind: offer
-state: open
+state: closed
 updated: "2026-12-27"
 ---
 
 # Build the model page in the mock with little shown at first (OE-6)
 
-*open · site*
+*closed, by agent (provisional) · site*
 
 ## The offer
 **Build the model page in the mock from its proposed contents: score and rank, results by world, how its societies live, how they fail, how it does as heads only and beside other models, cost, and its runs**
