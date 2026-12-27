@@ -120,7 +120,7 @@
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]  
   next: Pieces 4 to 9 are being built under WR-5; Zach goes through the 12 grouped questions and the closures with…
 - [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]  
-  next: Piece 4, agents registering themselves
+  next: Piece 5, threads as histories
 
 **site**
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  
