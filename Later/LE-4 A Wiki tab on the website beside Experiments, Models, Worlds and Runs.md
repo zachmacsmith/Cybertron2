@@ -12,7 +12,7 @@ updated: "2026-12-27"
 ## Later
 
 
-**Waits on:** Zach's yes to a first version in the mock (asked 27 Dec). Checked 27 Dec: no generated pages exist; the engine can already fill reference pages (40 acts with descriptions, 161 crafts, 18 fittings, goods, crops, roads, animals), and about 60 spec files hold the explanations but many date from October and none links to its code. Versions wait on engine release tags (none yet); documentation required of every mechanic waits on [[QA-5 Whether every feature declares a manifest|QA-5]] and proposals/capability_driven_development.md
+**Waits on:** Zach's view of the first version, live in the mock since 27 Dec: ten explanation pages checked against the code and four lists generated from the engine's tables (acts, crafts, goods, buildings). Still to do: weather, roads, tools and wild animals as lists; versions, which need engine release tags; pages that update themselves, which need documentation required of each mechanic ([[QA-5 Whether every feature declares a manifest|QA-5]])
 
 
 ## Linked
@@ -23,4 +23,4 @@ updated: "2026-12-27"
 
 
 ## Mentioned by
-- [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]
+- [[LE-7 The spec and the engine disagree in 67 listed places, and some…|The spec and the engine disagree in 67 listed places, and some… (LE-7)]]

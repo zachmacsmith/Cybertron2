@@ -18,7 +18,3 @@ updated: "2026-12-27"
 ## Linked
 - parent: [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]
 - bears on: [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]
-
-
-## Mentioned by
-- [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]

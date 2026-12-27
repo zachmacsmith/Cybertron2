@@ -19,7 +19,3 @@ updated: "2026-12-27"
 - parent: [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]
 - bears on: [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]
 - bears on: [[W-112 Priority thread b|Priority thread b (W-112)]]
-
-
-## Mentioned by
-- [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]

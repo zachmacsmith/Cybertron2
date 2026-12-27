@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · site (c2viz, session "Cybertron website") · touched 27 Dec (today)*
 
-> **Next:** The Society Eval mock (claude.ai artifact WkTyBfoG1REPbPxRUsUGQg, private to Zach) goes on being changed with him before anything is built in the real site. The model page is now two choices, as he asked (27 Dec): which chart, and which worlds. Waiting on Zach: his view of it, and the expanded left side of a run. Flagged for later: [[LE-2 Better views of each world on the website's Worlds tab|LE-2]] (worlds), [[LE-3 Comparing runs on the website|LE-3]] (comparing runs), [[LE-4 A Wiki tab on the website beside Experiments, Models, Worlds and Runs|LE-4]] (wiki), [[LE-5 A better Models tab and page for each model on the website|LE-5]] (models), [[LE-6 Experiments and new chart types reaching the website from the Hub…|LE-6]] (experiments and chart types from the Hub alone).
+> **Next:** The Society Eval mock (claude.ai artifact WkTyBfoG1REPbPxRUsUGQg, private to Zach) goes on being changed with him before anything is built in the site. 27 Dec: a model playing only household heads is now its own entry with its own tick, sign and tooltip; a draft Wiki tab is in. Waiting: Zach's view of both, whether averages use all repeats, and his word to restart the site build
 
 ## What it is
 The Cybertron 2 website: home, runs page, run explorer with each day's messages; viewer files on the Hub so it runs with no server (static on Netlify)
@@ -55,6 +55,7 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - [[QE-2 How runs are grouped into experiments|How runs are grouped into experiments (QE-2)]]
 - [[QE-3 How runs are named|How runs are named (QE-3)]]
 - [[QE-4 Whether model comparisons are built from three layers instead of…|Whether model comparisons are built from three layers instead of… (QE-4)]]
+- [[QE-5 Private answers in the morning's talk mostly never reach the person…|Private answers in the morning's talk mostly never reach the person… (QE-5)]]
 - [[W-28b Build brief 4b written|Build brief 4b written (W-28b)]]
 - [[L-129 A wiki of the world's rules, generated from the development process…|A wiki of the world's rules, generated from the development process… (L-129)]]
 - [[LE-2 Better views of each world on the website's Worlds tab|Better views of each world on the website's Worlds tab (LE-2)]]
@@ -62,6 +63,7 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - [[LE-4 A Wiki tab on the website beside Experiments, Models, Worlds and Runs|A Wiki tab on the website beside Experiments, Models, Worlds and Runs (LE-4)]]
 - [[LE-5 A better Models tab and page for each model on the website|A better Models tab and page for each model on the website (LE-5)]]
 - [[LE-6 Experiments and new chart types reaching the website from the Hub…|Experiments and new chart types reaching the website from the Hub… (LE-6)]]
+- [[LE-7 The spec and the engine disagree in 67 listed places, and some…|The spec and the engine disagree in 67 listed places, and some… (LE-7)]]
 - [[OE-1 Extend proposalsrun_data_interface.md|Extend proposals/run_data_interface.md (OE-1)]]
 - [[OE-2 Publish bench's population ceiling with each world setup, alongside…|Publish bench's population ceiling with each world setup, alongside… (OE-2)]]
 - [[OE-3 Move the list of other experiments off the website's compare page and…|Move the list of other experiments off the website's compare page and… (OE-3)]]
