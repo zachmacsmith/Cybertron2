@@ -1863,3 +1863,7 @@ not typed. This takes the place of `next.yaml`. Say if §2 does not give the wik
 - **A flag "to answer" stops a thread being closed.** "To compare" and "for context" do not, and are not for Zach.
 - **A thread's state is worked out from what happened.** `status --differ` lists those whose record says otherwise.
 - **`returns` and `sweep` are run by hand.** Nothing is scheduled.
+## 27 Dec, critic (WR-4) → WR-5, site (W-28), 37.4 (W4-4): the bug and change registers go ahead
+
+Zach: "Hand it over". Who builds what: `proposals/bug_register.md` §7. **37.4:** keep adding to `bugs.md` until WR-5 says the entries are in; the register stays yours.
+**site:** `engine_lines.md` now follows DE-6.

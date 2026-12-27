@@ -21,7 +21,7 @@ the two disagree.
 | 7 (OR-7) | The check for returning ideas and forgotten questions | needs 6 to report | built and tested, not merged (WR-5, QC-1) |
 | 8 (OR-8) | Precedents, with what changed each shown (`precedents.md`) | useful alone; better after 5 | built and tested, not merged (WR-5, QC-1) |
 | 9 (OR-9) | The weekly sweep (`regular_sweeps.md`) | runs 7 and the triage | built and tested, not merged (WR-5, QC-1) |
-| 10 (LR-12) | The bug register as entries (`bug_register.md`) | | put off by Zach, 27 Dec |
+| 10 (LR-12) | The bug register as entries (`bug_register.md`) | | taken up 27 Dec: WR-5 and W-28 |
 | 11 (OR-10) | Engine versions: a frozen line and a next line, runs labelled by purpose (`engine_lines.md`) | separate from the rest | waits on Zach |
 
 ## Only Zach can answer
