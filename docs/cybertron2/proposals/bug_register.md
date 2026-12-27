@@ -42,6 +42,7 @@ One file for each change to what the engine does or tells people. It goes in the
 | what | one line in a reader's words |
 | fixes | the bugs, by id: whole, or in part with what is left |
 | guard | the test seen to fail before and pass after, or "none" and why |
+| touches | the tables and functions altered (`engine/data.PHYSICS.farming.rot`), so a script can find a changed value that no entry names. Needed for a number; asked for by site |
 | causes | bugs later traced to it |
 | version | empty until a release fills it in |
 

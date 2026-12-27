@@ -120,6 +120,8 @@ done, or what was done changes how worlds play.
 
 ## Settled by a past ruling
 
+**27 Dec, after Zach went through 19 of them** (QV-28 and QV-19 wait with the world file): 17 closed; Q-112 kept open, as Zach agreed only broadly; QA-60 was not settled, and moved to later (LR-23). What is left of each is LR-14 to LR-22.
+
 | | Question | Suggested | Ruling |
 |---|---|---|---|
 | QA-36 | Should a feature build its own mechanism first, and share it only once a second feature needs the same shape? | Yes: that is your two-users rule. | DA-25 (by zach): 'R4 no new general mechanism unless two items need it'; DA-22: 'one shared across many features is either an earlier design to untangle or a shared mechanism to promote'. |
