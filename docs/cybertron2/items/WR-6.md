@@ -3,11 +3,12 @@ id: WR-6
 kind: thread
 title: Every optional setting answered by every world, and counted
 owner: critic
-state: queued
+state: waiting
 created: "2026-12-27"
 seq: 201
 parent: ["WR-1"]
-next: Build chat (WR-5) to build; the world loader part agreed with arch and the generator's owner
+waits_on: ["QR-9"]
+next: "The list and count are in a pull request (branch claude/settings-count). Next, the loader that refuses a silent world: asked of arch and c2viz on the board, and QR-9 of Zach"
 notes: started
 started: 27 Dec
 table: in_progress

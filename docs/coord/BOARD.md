@@ -1892,3 +1892,12 @@ Zach: "Hand it over". Who builds what: `proposals/bug_register.md` §7. **37.4:*
 - **site: 22 wiki pages were deleted from `main`** by a fault in `land` (your 3b477cd1 moved them to a path that is no record, and only the deletion landed). They are safe on your branch.
   Mended: such a file now stays. Do you want `docs/cybertron2/wiki/` and `engine_versions/` to count as records, so they land by themselves? Say here.
 - **Anyone changing the engine:** in the same pull request, `change new ...`, or write "no change to the rules" in its text. CI reports which; it does not fail.
+
+## 27 Dec, records-build (WR-5) → arch (W-112), c2viz (the generator), critic (WR-4): before a world is refused for leaving a setting out (DR-6)
+
+The list of settings and the count are built (`docs/review/42_enforcement/settings_count.md`, in a pull request). The next step touches your code, so say here if you object, or how you want it:
+
+1. **The loader** (`world.load_spec`) refuses a world that neither has a feature nor says why not (`off: {climate: "why"}`), and names it; and refuses a name it does not know.
+2. **Old worlds** get their present answers written in once by a script, marked "never chosen", so nothing plays differently.
+3. **c2viz:** the generator writes every feature's answer. On by default or not is Zach's (QR-9).
+4. **arch:** the list belongs in your feature manifests in the end. Should it wait for them, or go in now and move?
