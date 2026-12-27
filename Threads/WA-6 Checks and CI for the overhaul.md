@@ -36,5 +36,6 @@ started. 8 Dec: CI, the counters and the dev tools are the critic session's ([[W
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]
 - [[OA-1 Build the migration's safety net now, as test code only|Build the migration's safety net now, as test code only (OA-1)]]
 - [[OA-3 Make DA-4 enforceable|Make DA-4 enforceable (OA-3)]]
+- [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - *and 1 index or audit notes*

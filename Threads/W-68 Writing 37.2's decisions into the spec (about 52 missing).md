@@ -36,4 +36,5 @@ started
 - [[L-61 D4-97's parts in 37.2's files|D4-97's parts in 37.2's files (L-61)]]
 - [[L-101 Compile the generator into specworldgeneration.md|Compile the generator into spec/world/generation.md (L-101)]]
 - [[L-115 Dried fish in the economy spec|Dried fish in the economy spec (L-115)]]
+- [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - *and 1 index or audit notes*

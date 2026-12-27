@@ -21,4 +21,5 @@ Zach, 27 Dec: 'regular test worlds for calibration etc, which are different from
 
 
 ## Mentioned by
+- [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]

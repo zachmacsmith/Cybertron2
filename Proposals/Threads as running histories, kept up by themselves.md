@@ -121,6 +121,44 @@ nothing on one side naming the other. So:
   threads.
 - **A plan that is left is an entry:** when work departs from its written plan, the entry says so and why.
 
+### The layers (27 Dec)
+
+| Layer | Holds | Written by | Can it change? |
+|---|---|---|---|
+| 1. Sources | commits, run journals, documents, conversations | the work itself | never |
+| 2. Entries | one dated event each: who, what kind, one line, a pointer to its source. Zach's words and later explanations are entries too, with the period they are about | code; agents add a note | only added to |
+| 3. Things and links | threads, ideas, decisions, questions, runs, agents, and typed links between them, each with a reason and "confirmed" or "maybe" | agents confirm; models suggest | yes, and each change is itself an entry |
+| 4. Shape | which entries make a phase, which threads sit in an area | a model, corrected by people | redone freely |
+| 5. Readings | outlines, what is true now, warnings | a model | thrown away and rebuilt |
+
+- **Each layer is made from those below it and cites them.** A sentence in a reading names its entries; an entry names its source.
+- **A reading says which entries it had seen,** so the tool can say "nine entries newer than this outline".
+- **A reading never becomes a fact by itself.** A person or agent confirms it, and the confirmation is an entry.
+- **State is worked out, not typed.** Active means something happened lately; waiting means its question is still open; done is an entry.
+  Typed state is why at least 23 of 76 unfinished threads are wrong today (docs/review/43_threads/outdated_threads.md).
+
+### Tools that use the layers (27 Dec)
+
+Searching by word uses none of the structure. These do:
+
+| Tool | Answers |
+|---|---|
+| `open X`, with a depth | one line, outline, phases, entries, source: zoom in only where needed |
+| `why X` | X is a line of code, a rule or a world's setting: back to the commit, the thread, the decision and Zach's words |
+| `since` | what changed in what I care about since I last looked |
+| `before X` | I am about to change X: the decisions that bind it, who else is on it, what was tried and failed |
+| `trace X` | an idea wherever it turned up, "maybe" links marked |
+| `asof X date` | what was believed then, for reading an old choice fairly |
+| `gaps` | runs with no result, decisions never built, questions answered but still open, stale readings |
+| `ask "..."` | a cheap model reads and answers in a few lines, with entries cited; the asking agent's own context stays small |
+| `sql` | anything else: all of it in one local database file, rebuilt when needed, with full-text search |
+
+- **Checked:** of 109 random lines of engine code, 91 come from a commit naming a record, 80 lead to a decision and 56 to Zach's words. The
+  last two lean on a loose step (from a thread to up to three of its decisions), so read them as upper figures.
+- **Weak spot:** links other than parent are few (81 "relates", 16 "replaces", 23 "waits on" over 575 decisions), so `before` and `trace` wait
+  on the returning-idea matching.
+- **Start with four:** `open`, `why`, `since`, `sql`. Agents forget tools they rarely need; the rest are added when their lack is felt.
+
 ### Reading it
 
 - `thread [[W-28 The Cybertron 2 website|W-28]]`: groups, one line each; then one group; then one entry in full.
@@ -173,6 +211,7 @@ spec/process/how_we_work.md; tools/records.py (`pack`, `log`, `show`); the recor
 - **27 Dec 2026:** Zach confirmed the trigger guessed for the overhaul and gave the reasons for its pause, the fishing thread's and the
   benchmark branch's growth. Added: experiments, gaps, looking-back notes, marking ideas.
 - **27 Dec 2026:** both model tests run; the shortlist by words dropped, and who writes what settled as a recommendation.
+- **27 Dec 2026:** five layers named, state worked out from entries, and tools that use the structure, after Zach: "Is grep etc. really it".
 
 ## Sources
 

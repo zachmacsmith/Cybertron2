@@ -32,5 +32,6 @@ built 8 Dec (tools/arch_checks.py behaviour), removed the same day for arch's st
 - [[LR-4 The behaviour check compares against the merge base of --base and…|The behaviour check compares against the merge base of --base and… (LR-4)]]
 - [[OB-4 Build the builder's share of neon's invariant-testing proposal|Build the builder's share of neon's invariant-testing proposal (OB-4)]]
 - [[OB-5 Cut the behaviour job back to about 3 minutes|Cut the behaviour job back to about 3 minutes (OB-5)]]
+- [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
 - *and 1 index or audit notes*

@@ -22,4 +22,5 @@ Zach, 27 Dec: 'when I run experiments, which would then also link the reason, th
 
 
 ## Mentioned by
+- [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]

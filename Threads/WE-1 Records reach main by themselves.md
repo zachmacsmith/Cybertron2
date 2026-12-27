@@ -29,3 +29,4 @@ started
 ## Mentioned by
 - [[DE-5 Records reach main as they are made|Records reach main as they are made (DE-5)]]
 - [[OE-5 On Zach's word|On Zach's word (OE-5)]]
+- [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]

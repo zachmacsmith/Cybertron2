@@ -26,5 +26,6 @@ done 21 Dec: five area audits (food, making, people and interface, extensions, p
 ## Mentioned by
 - [[Q4-1 Whether to adopt capability-driven development as the standing process|Whether to adopt capability-driven development as the standing process (Q4-1)]]
 - [[Q4-2 One engine before any card or test|One engine before any card or test (Q4-2)]]
+- [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[Capability-driven development a card for every mechanic, a pipeline…|Capability-driven development: a card for every mechanic, a pipeline…]]
 - [[E. The admission pipeline what exists, what is missing, the smallest…|E. The admission pipeline: what exists, what is missing, the smallest…]]
