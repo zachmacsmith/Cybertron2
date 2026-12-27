@@ -127,6 +127,7 @@
 - [[QV-3 Whether the generator's roads should cost the grade along the way|Whether the generator's roads should cost the grade along the way (QV-3)]] (open)
 - [[Q4-2 One engine before any card or test|One engine before any card or test (Q4-2)]] (open)
 - [[QA-2 Whether conditions that another system reads|Whether conditions that another system reads (QA-2)]] (open)
+- [[QC-2 How a failed check should stop a merge, since a rule on GitHub would…|How a failed check should stop a merge, since a rule on GitHub would… (QC-2)]] (open)
 - [[Q4-1 Whether to adopt capability-driven development as the standing process|Whether to adopt capability-driven development as the standing process (Q4-1)]] (open)
 - [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]] (open)
 - [[QE-1 Whether to republish the older runs' checkpoints in pieces|Whether to republish the older runs' checkpoints in pieces (QE-1)]] (open)

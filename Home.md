@@ -4,7 +4,7 @@
 
 [The desk](https://claude.ai/artifact/MAn9WhTy6gGjpjcL3duoVm): the same, as a page, refreshed weekly.
 
-## Waiting on you (10)
+## Waiting on you (11)
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]]
 - [[Q-82 Trying and learning|Trying and learning (Q-82)]]
 - [[Q-78 Whether to build the fishing legibility fixes|Whether to build the fishing legibility fixes (Q-78)]]
@@ -15,6 +15,7 @@
 - [[Q-47 Where the economy stops for now|Where the economy stops for now (Q-47)]]
 - [[Q-45 The generation redesign|The generation redesign (Q-45)]]
 - [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]]
+- [[QC-2 How a failed check should stop a merge, since a rule on GitHub would…|How a failed check should stop a merge, since a rule on GitHub would… (QC-2)]]
 
 ## To confirm or revisit
 - [[C-2 (Closed 2 Nov|(Closed 2 Nov (C-2)]]: closed by agent
