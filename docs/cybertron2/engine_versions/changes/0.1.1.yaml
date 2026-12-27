@@ -1,0 +1,413 @@
+# What engine 0.1.1 changed from 0.1.0, in the fields of a change entry (proposals/bug_register.md §2). `touches` names what changed in the
+# engine's tables and functions (engine_versions.py compare). `fixes` names each fault by its title until bugs have identifiers.
+- kind: number
+  part: births
+  size: headline
+  label: Chance of a child in a night, one unit of work each
+  from: 31%
+  to: 57%
+  what: Chance of a child in a night, one unit of work each
+  touches:
+  - engine/data.LIFE.conceive
+  commits:
+  - 112c08b87
+- kind: number
+  part: births
+  size: headline
+  label: Chance of a child in a night, three units each
+  from: 62%
+  to: 86%
+  what: Chance of a child in a night, three units each
+  touches:
+  - engine/data.LIFE.conceive
+  commits:
+  - 112c08b87
+- kind: number
+  part: farming
+  size: headline
+  label: Harvest from a plot of grain, unbroken ground
+  from: 48 kg
+  to: 64 kg
+  what: Harvest from a plot of grain, unbroken ground
+  touches:
+  - engine/data.PHYSICS.farming.ratio
+  commits:
+  - 75944e289
+- kind: number
+  part: farming
+  size: headline
+  label: Harvest from a plot of grain, broken ground
+  from: 72 kg
+  to: 88 kg
+  what: Harvest from a plot of grain, broken ground
+  touches:
+  - engine/data.PHYSICS.farming.ratio
+  commits:
+  - 75944e289
+- kind: number
+  part: farming
+  size: headline
+  label: Most that weeding adds
+  from: 50%
+  to: 100%
+  what: Most that weeding adds
+  touches:
+  - engine/data.PHYSICS.farming.weed_max
+  - engine/data.PHYSICS.farming.weed_tau
+  commits:
+  - 75944e289
+- kind: number
+  part: farming
+  size: headline
+  label: Ripe crop lost each day after two days
+  from: 25%
+  to: 20%
+  what: Ripe crop lost each day after two days
+  touches:
+  - engine/data.PHYSICS.farming.rot
+  commits:
+  - 75944e289
+- kind: number
+  part: farming
+  size: headline
+  label: Extra harvest from a master farmer
+  from: 20%
+  to: 35%
+  what: Extra harvest from a master farmer
+  touches:
+  - engine/data.PHYSICS.master_yield
+  commits:
+  - 75944e289
+- kind: number
+  part: farming
+  size: headline
+  label: Best soil that dung can reach, against average
+  from: '1.15'
+  to: '1.3'
+  what: Best soil that dung can reach, against average
+  touches:
+  - engine/data.PHYSICS.farming.manure
+  commits:
+  - 75944e289
+- kind: number
+  part: gathering
+  size: headline
+  label: Wild food gathered for the same work
+  from: '1'
+  to: 1.5 times
+  what: Wild food gathered for the same work
+  touches:
+  - engine/data.TECHNIQUES.forage.yield
+  - engine/data.TECHNIQUES.gather wild food.yield
+  commits:
+  - 75944e289
+- kind: number
+  part: hunting
+  size: headline
+  label: Chance of meeting animals on a hunt
+  from: '1'
+  to: about 1.4 times
+  what: Chance of meeting animals on a hunt
+  touches:
+  - wild/kinds.HUNT.meet
+  commits:
+  - 75944e289
+- kind: number
+  part: hunting
+  size: headline
+  label: Chance of a kill, ordinary hunting
+  from: '1'
+  to: 1.6 times
+  what: Chance of a kill, ordinary hunting
+  touches:
+  - wild/methods.METHODS
+  - wild/methods.TAKE_BASE
+  - engine/data.TECHNIQUES.*.take_base
+  commits:
+  - 75944e289
+- kind: number
+  part: fishing
+  size: headline
+  label: Fish taken by a first weir
+  from: 30%
+  to: 20%
+  what: Fish taken by a first weir
+  touches:
+  - engine/data.WATER_WORKS.weir
+  commits:
+  - 75944e289
+- kind: number
+  part: food
+  size: headline
+  label: Lightly smoked fish or meat, nights until half is gone
+  from: '2.4'
+  to: '3.1'
+  what: Lightly smoked fish or meat, nights until half is gone
+  touches:
+  - engine/data.ITEMS.hot-smoked *
+  - engine/data.KEEP_DAYS.hot-smoked *
+  commits:
+  - 75944e289
+- kind: number
+  part: animals
+  size: headline
+  label: Calves born for each cow in a year
+  from: '0.7'
+  to: '0.8'
+  what: Calves born for each cow in a year
+  touches:
+  - engine/data.PHYSICS.cattle.births
+  commits:
+  - 75944e289
+- kind: number
+  part: animals
+  size: headline
+  label: Cattle killed by plague once ill
+  from: 45%
+  to: 30%
+  what: Cattle killed by plague once ill
+  touches:
+  - wild/kinds.DISEASES.murrain.mortality
+  commits:
+  - 75944e289
+- kind: number
+  part: illness
+  size: headline
+  label: Sudden illness from rats, at a typical home
+  from: about 2 to 3 times
+  to: about 1.3 times
+  what: Sudden illness from rats, at a typical home
+  touches:
+  - engine/stores.ILLNESS.rats
+  commits:
+  - e04fc5882
+- kind: rule
+  part: knowledge
+  size: headline
+  what: Everyone starts out knowing every household, where it lives and which people it belongs to.
+  touches:
+  - engine/households_known
+  - engine/perceive:seed_knowledge
+  commits:
+  - a7b93b054
+  decision: D5-32
+- kind: rule
+  part: knowledge
+  size: headline
+  what: A child born in the run knows the households its mother knew.
+  touches:
+  - engine/households_known:inherit
+  - engine/world:p_born
+  commits:
+  - a7b93b054
+  decision: D5-32
+- kind: rule
+  part: property
+  size: headline
+  what: When a household dies out, what it held is free for anyone to claim.
+  touches:
+  - engine/life:on_death
+  - engine/verbs:_claim
+  commits:
+  - 42e2ad788
+  decision: D5-20
+- kind: message
+  part: travel
+  size: headline
+  what: The list of acts says how much a person can carry, and what a basket or handcart adds.
+  touches:
+  - engine/verbs.VERB.travel
+  - engine/verbs._IFACE.travel
+  - engine/verbs:_tell_carry_on_the_road
+  - engine/verbs:_and_or
+  - engine/data:_tell_carry
+  - engine/data.TECHNIQUES.pack.does
+  - engine/data.TECHNIQUES.creel.does
+  - engine/data.TECHNIQUES.handcart.does
+  commits:
+  - a49a2096b
+  decision: D5-2
+- kind: rule
+  part: players
+  size: headline
+  what: A world can give household heads one model and everyone else another. In World 2 only the heads are played
+    by the model being compared, and everyone else is Haiku 5.5.
+  touches:
+  - engine/life:seat_models
+  - engine/life:dawn
+  - engine/life:come_of_age
+  - engine/run:settings_line
+  commits:
+  - e2b66a254
+  - 170105ee5
+  - 7ead95650
+- kind: fix
+  part: births
+  size: headline
+  what: They are now given their mother's.
+  touches:
+  - engine/memory:inherit_goal
+  - engine/memory:is_goal
+  fixes:
+  - Children born in a run grow up without a goal
+  commits:
+  - bae7aca7e
+- kind: fix
+  part: farming
+  size: headline
+  what: Bare ground is now broken first, and a growing crop only when asked.
+  touches:
+  - engine/farm:_break
+  - engine/farm:_sow
+  - engine/farm:_sow_why
+  - engine/farm:act
+  - 'engine/data.TECHNIQUES.method: turn under'
+  - engine/data.MODIFIERS
+  fixes:
+  - Ploughing a sown field destroys the crop
+  commits:
+  - d21c09b85
+  - 54ea1b853
+- kind: fix
+  part: illness
+  size: headline
+  what: The scale now fits the number of rats these worlds have.
+  touches:
+  - engine/stores.ILLNESS.rats
+  fixes:
+  - Rats cause sudden illness at full strength in every home
+  commits:
+  - e04fc5882
+- kind: fix
+  part: property
+  size: headline
+  what: It now gives none while they hold it.
+  touches: []
+  fixes:
+  - Claiming someone's house or herd gives full rights to it
+  commits:
+  - 42e2ad788
+- kind: fix
+  part: food
+  size: headline
+  what: The rule is now named.
+  touches:
+  - engine/night:_meal_record
+  - engine/night:_kept_words
+  - engine/night:_shared_off_words
+  - engine/night:even_shares
+  - engine/night:meal_lines
+  - engine/book:meal
+  fixes:
+  - Hungry people are not told a household rule kept the food back
+  commits:
+  - ecc4efde1
+  - 9e49bd396
+- kind: fix
+  part: food
+  size: headline
+  what: It now counts all kinds together.
+  touches:
+  - engine/book:_floor_of
+  - engine/book:held
+  - engine/book:holding
+  fixes:
+  - A rule to keep some food back keeps too much
+  commits:
+  - 2a8e87795
+- kind: fix
+  part: travel
+  size: headline
+  what: They can now put things down and leave that day.
+  touches:
+  - engine/run.LIGHTEN
+  - engine/run:lighten_acts
+  - engine/prompt:lighten_prompt
+  fixes:
+  - Overloaded travellers can never set out
+  commits:
+  - e3ac74730
+- kind: message
+  part: memory
+  size: detail
+  what: What a person keeps for good is called "your long-term memories" in what they read. It was "kept for good".
+  touches:
+  - engine/memory.KEPT_ASK
+  - engine/memory:kept_request
+  - engine/memory:seed_line
+  - engine/prompt:_memory_sections
+  commits:
+  - 9c0016eb2
+- kind: message
+  part: food
+  size: detail
+  what: The lines about smoking food say that hanging it lights and tends that night's fire.
+  touches:
+  - engine/data.TECHNIQUES.smoke *.does
+  - engine/data.TECHNIQUES.hard cure *.does
+  - engine/process.TECHNIQUES.*.does
+  - engine/process._HC_DOES
+  - engine/process._KS_DOES
+  commits:
+  - 158f56233
+- kind: message
+  part: fishing
+  size: detail
+  what: The line about mending gear names what can be mended, and what has to be made again.
+  touches:
+  - engine/data.TECHNIQUES.mend gear.hint
+  - engine/gear:register_techniques
+  commits:
+  - 158f56233
+- kind: message
+  part: travel
+  size: detail
+  what: Someone arriving at a place is no longer counted among the people already there.
+  touches:
+  - engine/here:Here.overview
+  - engine/layout:overview
+  commits:
+  - d72ac82bf
+- kind: message
+  part: fishing
+  size: detail
+  what: Trying to build a weir where one stands now says how to add to it.
+  touches:
+  - engine/verbs:_monument
+  commits:
+  - 2c2473fac
+- kind: message
+  part: building
+  size: detail
+  what: The woodshed is said to be fitted inside a building.
+  touches: []
+  commits:
+  - 84f03eac0
+- kind: fix
+  part: fishing
+  size: detail
+  what: Taking something no longer takes a trap that belongs to nobody by mistake.
+  touches:
+  - engine/things:find
+  commits:
+  - 23213887c
+- kind: rule
+  part: animals
+  size: detail
+  what: A world can place a beaver lodge, heronry or rookery by hand.
+  touches:
+  - engine/wild:_seed_sites
+  - wild/switches:sites_placed
+  commits:
+  - 5349a3c2b
+- kind: fix
+  part: property
+  size: detail
+  what: 'Two crashes: giving something on behalf of a person one works for, and being refused for want of a tool
+    that lies in a pile or cart.'
+  touches:
+  - engine/verbs:_give
+  - engine/knowledge:shortfall
+  commits:
+  - 0ac02b0f0
+  - 1c7681be5

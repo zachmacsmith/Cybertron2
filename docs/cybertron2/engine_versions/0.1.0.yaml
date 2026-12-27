@@ -1,0 +1,103 @@
+date: '2026-11-25'
+commit: 00c8cb9b6dba9134864a278323c435115bc85e2e
+old_names:
+- v0.0
+- v0.1
+worlds:
+- 1
+- 3
+headline: the first version
+summary: This is the first version, so there is no earlier one to compare it with.
+lists_world: cybertron2/specs/mono/mono_m5_haiku55.yaml
+also:
+  cybertron2/engine/run.py:
+  - hash: 61f92ee5c1b94b1c
+    why: household heads can be played by a different model
+  cybertron2/engine/life.py:
+  - hash: 2fd72c3cdd8f8402
+    why: household heads can be played by a different model
+  cybertron2/engine/verbs.py:
+  - hash: 2cf60337a211a92f
+    why: 'a crash fixed: giving for a person one works for'
+files:
+  cybertron2/engine/__init__.py: 0a0bdf7266b0e58f
+  cybertron2/engine/__main__.py: c26b4e9d2e06a905
+  cybertron2/engine/agreements.py: a6cfa78b17232069
+  cybertron2/engine/api.py: c01e766252a406f5
+  cybertron2/engine/book.py: 4000cd5f9be65475
+  cybertron2/engine/bots_livelihood.py: 47626e5c443582fd
+  cybertron2/engine/branch.py: f598a162a007a379
+  cybertron2/engine/buildings.py: 87b97206181519ac
+  cybertron2/engine/capacity.py: dffc8ac463a8ac3c
+  cybertron2/engine/chronicle.py: c87ef75c3c8e143c
+  cybertron2/engine/climate.py: b20e6610c16ee113
+  cybertron2/engine/clocks.py: d2cd7da05d190cbb
+  cybertron2/engine/converse.py: 895e421b88119aef
+  cybertron2/engine/core.py: b2aedef95ebebcef
+  cybertron2/engine/data.py: 15f36c57ce71e1da
+  cybertron2/engine/environment.py: b901eb209427858b
+  cybertron2/engine/evening.py: ff56882eee80cf6f
+  cybertron2/engine/exchange.py: 581115d502bd4e9a
+  cybertron2/engine/farm.py: b62b5c5ca577320c
+  cybertron2/engine/forests.py: 709f3ec35eca2be5
+  cybertron2/engine/founders.py: 9342a185ea91a4c4
+  cybertron2/engine/fuse.py: af8aa2f67868e805
+  cybertron2/engine/gear.py: 8e24811be270e2ac
+  cybertron2/engine/generate.py: 2ac479617fe853b6
+  cybertron2/engine/herds.py: 81978d30ad9e7884
+  cybertron2/engine/here.py: 27e5cff2606b6545
+  cybertron2/engine/iface.py: 9ec3686ca8cdffed
+  cybertron2/engine/journal.py: d5eaf82d298ad958
+  cybertron2/engine/keeping.py: 2212ce04035d9e4c
+  cybertron2/engine/knowledge.py: 0a141a02b8a5e8f6
+  cybertron2/engine/labour.py: 443e4ea2f1f85060
+  cybertron2/engine/layout.py: a995cefaac14b131
+  cybertron2/engine/learning.py: cf18273456bdc3af
+  cybertron2/engine/life.py: 301d7d11808a56c2
+  cybertron2/engine/livelihoods.py: 06c1ca76eecc7170
+  cybertron2/engine/lore.py: 0b4e00d6b4facabe
+  cybertron2/engine/memory.py: 0b9a8f227fe3acee
+  cybertron2/engine/modifiers.py: cd73935d65589e04
+  cybertron2/engine/needs.py: 920c6b7b6dabbcbb
+  cybertron2/engine/night.py: 290cd3f93b42ee74
+  cybertron2/engine/outcomes.py: f3c309129b5d9604
+  cybertron2/engine/packs.py: 7728173270e14c34
+  cybertron2/engine/parties.py: 28e82aa845165e28
+  cybertron2/engine/perceive.py: 6968db019df24feb
+  cybertron2/engine/placed.py: 6a4cf2c5a0a3c912
+  cybertron2/engine/process.py: c27fc509bd751450
+  cybertron2/engine/prompt.py: 1804f6efbd1216db
+  cybertron2/engine/renewal.py: e7318a388eb56e5d
+  cybertron2/engine/roads.py: c5782497790ec70a
+  cybertron2/engine/run.py: 5c45db2cb0a0655c
+  cybertron2/engine/schema.py: 610a3c96c4d5405c
+  cybertron2/engine/settle.py: 321041b1f87e35d4
+  cybertron2/engine/shapes.py: dfc8d906c75bfb56
+  cybertron2/engine/signs.py: 65f8083d04cc8695
+  cybertron2/engine/stores.py: 17829ceea4bb0734
+  cybertron2/engine/strips.py: 8eef8a601dda97b1
+  cybertron2/engine/tags.py: 3ccef5bfca1c5a7f
+  cybertron2/engine/things.py: 7ffc5a2d32022b43
+  cybertron2/engine/variants.py: 398f0e322e7baa5b
+  cybertron2/engine/verbs.py: 18891b69f279cfc3
+  cybertron2/engine/view.py: f8d52e5e41e9e832
+  cybertron2/engine/views.py: 22b298001e8a31e3
+  cybertron2/engine/waters.py: c6af7e0facfe6955
+  cybertron2/engine/wear.py: 82116b2d7625701f
+  cybertron2/engine/wild.py: 42d4aeb0967000a8
+  cybertron2/engine/world.py: ca68d141fc4f2b6d
+  cybertron2/engine/yields.py: 837f956ae772c6cb
+  cybertron2/wild/__init__.py: 2bd6e5a69c1d6752
+  cybertron2/wild/areas.py: adc564e4207c0bb9
+  cybertron2/wild/diseases.py: 1141c84e052dea6f
+  cybertron2/wild/ecology.py: 8ade9b7f30cb231f
+  cybertron2/wild/gear.py: 8d7e3ec418d98af7
+  cybertron2/wild/kinds.py: 3cb12f53618098fb
+  cybertron2/wild/loads.py: 8e3f52136737cba9
+  cybertron2/wild/methods.py: 41c00d9ab33b3ef4
+  cybertron2/wild/plants.py: ccaa1bf0a657f380
+  cybertron2/wild/river.py: bdf49e177ae193e7
+  cybertron2/wild/runs.py: bc1dedb18a776a27
+  cybertron2/wild/switches.py: fddf21d9678d4518
+  cybertron2/wild/water.py: 63853f86e979f843
+  cybertron2/wild/willow.py: a38b89123f94ee6d
