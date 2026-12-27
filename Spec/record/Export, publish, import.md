@@ -55,7 +55,7 @@ continued from any committed step.
 - **Comparisons of models** ([[DE-4 Model comparisons are built in three layers|DE-4]]): the same table holds `setups` (a world, who the model plays, each model's runs; a two-people run is keyed by
   both peoples' models) and `sets` (setups compared to a day, with the runs that count named). Runs are added by hand. The check refuses a run
   filed under models that did not play it. `docs/cybertron2/ceilings.json` holds the most person-days each world's founders could live. All
-  are published in `charts/experiments.json`; the website's `compare.html` scores and draws them (`c2viz/site/web/compare.js`): repeats are
+  are published in `charts/experiments.json`; where the website scores them, repeats are
   averaged, then peoples, then worlds, by the geometric mean (missed meals by the plain mean).
 - **Experiments** ([[DE-2 Runs stay in one flat list on the Hub. An experiments table kept in…|DE-2]]): `docs/cybertron2/experiments.yaml` names each experiment, its question, status and runs, as arms, references, pilots or
   void with the reason; published as `charts/experiments.json`. A run may be in several, and one in none shows as unsorted. A run started
