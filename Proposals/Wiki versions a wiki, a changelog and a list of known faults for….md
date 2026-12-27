@@ -52,6 +52,11 @@ engine files it recorded. A changelog line is a **change entry** (`bug_register.
    change names fails the check. A changed function that none names is listed.
 2. **By script:** its lists are made from its engine. The last version's pages are carried over, with the sections whose code changed listed in `to_check.yaml`.
 3. **By an agent:** those sections are read again and put right. **The release does not wait for them:** the site is told which are not checked.
+   - **Who:** the agent that changes the engine writes the change's line, in the same pull request. The pages are written at a release by another agent, not by each builder: pages
+     written piece by piece drift, and one release holds many builders' work.
+   - **From what:** the code at that version decides. The changes, with their commits and decisions, say where to look and why. The spec and the records are not enough: they say what was
+     decided, and the engine differed from them in places (`docs/review/44_wiki_check/spec_v_code.md`).
+   - **Checked** by an agent that did not write it, reading each claim against the code, as was done for 0.1.
 4. When the file lands on `main`, a workflow checks it and makes the tag (sessions cannot push tags, [[Q-110 The engine-runs-1 tag could not be pushed|Q-110]]).
 5. The version's wiki is put on the Hub beside the run catalogue, at Zach's word.
 
