@@ -15,12 +15,12 @@ the two disagree.
 
 | | Piece | Why there | State |
 |---|---|---|---|
-| 4 (OR-4) | Agents register themselves; every record and commit names its agent; subagents logged (`agents_registry.md`) | the rest need to know who did what | built and tested, not merged (WR-5, QC-1) |
-| 5 (OR-5) | Threads as histories: entries for every thread, state worked out from them; `open`, `why`, `since`, `sql` (`threads_as_history.md`) | the base the checks read | built and tested, not merged (WR-5, QC-1) |
-| 6 (OR-6) | Flags on threads, with replies and channels (`thread_flags.md`) | gives the checks somewhere to put what they find | built and tested, not merged (WR-5, QC-1) |
-| 7 (OR-7) | The check for returning ideas and forgotten questions | needs 6 to report | built and tested, not merged (WR-5, QC-1) |
-| 8 (OR-8) | Precedents, with what changed each shown (`precedents.md`) | useful alone; better after 5 | built and tested, not merged (WR-5, QC-1) |
-| 9 (OR-9) | The weekly sweep (`regular_sweeps.md`) | runs 7 and the triage | built and tested, not merged (WR-5, QC-1) |
+| 4 (OR-4) | Agents register themselves; every record and commit names its agent; subagents logged (`agents_registry.md`) | the rest need to know who did what | merged 27 Dec, pull request 191 |
+| 5 (OR-5) | Threads as histories: entries for every thread, state worked out from them; `open`, `why`, `since`, `sql` (`threads_as_history.md`) | the base the checks read | merged 27 Dec, pull request 191 |
+| 6 (OR-6) | Flags on threads, with replies and channels (`thread_flags.md`) | gives the checks somewhere to put what they find | merged 27 Dec, pull request 191 |
+| 7 (OR-7) | The check for returning ideas and forgotten questions | needs 6 to report | merged 27 Dec, pull request 191 |
+| 8 (OR-8) | Precedents, with what changed each shown (`precedents.md`) | useful alone; better after 5 | merged 27 Dec, pull request 191 |
+| 9 (OR-9) | The weekly sweep (`regular_sweeps.md`) | runs 7 and the triage | merged 27 Dec, pull request 191 |
 | 10 (LR-12) | The bug register as entries (`bug_register.md`) | | taken up 27 Dec: WR-5 and W-28 |
 | 11 (OR-10) | Engine versions: a frozen line and a next line, runs labelled by purpose (`engine_lines.md`) | separate from the rest | waits on Zach |
 
