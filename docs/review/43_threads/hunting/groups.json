@@ -1,0 +1,72 @@
+[
+ {
+  "id": "hunt",
+  "title": "Hunting made worth learning",
+  "summary": "Trips away from home were cut out to be their own thing; hunting was then recalibrated so that a master earns far more than a beginner.",
+  "from": "2026-11-01",
+  "to": "2026-11-16"
+ },
+ {
+  "id": "river",
+  "title": "The river: runs, weirs, mills and salt",
+  "summary": "The river brief was revised and accepted, then its weir, traps and keeping of fish settled one decision at a time.",
+  "from": "2026-11-16",
+  "to": "2026-11-20"
+ },
+ {
+  "id": "starve",
+  "title": "Can a village live off fishing alone?",
+  "summary": "A runs-only world in three arms was played by models. The best-equipped village lived; the other two barely fished and starved.",
+  "from": "2026-11-20",
+  "to": "2026-11-21"
+ },
+ {
+  "id": "gather",
+  "title": "Why they did not fish, and everything gathered into one thread",
+  "summary": "The river's signs were audited; then signs, gear, cord, withies and hunting were joined into one thread, because calibrating one alone made no sense.",
+  "from": "2026-11-21",
+  "to": "2026-11-22"
+ },
+ {
+  "id": "spread",
+  "title": "The design spreads",
+  "summary": "In a day it took in clocks, smoking, stores, household rules, learning, building time, tanning and timber; agents wrote nine notes overnight and left about 100 questions.",
+  "from": "2026-11-22",
+  "to": "2026-11-22 18:30"
+ },
+ {
+  "id": "specs",
+  "title": "One design in eleven parts",
+  "summary": "The physical basis was decided, then eleven linked specifications and an integration review.",
+  "from": "2026-11-22 18:30",
+  "to": "2026-11-23 05:55"
+ },
+ {
+  "id": "build",
+  "title": "Four build stages in a day",
+  "summary": "The basis, gear and taking, keeping and stores, then the new prompt and river signs, each merged in turn.",
+  "from": "2026-11-23 05:55",
+  "to": "2026-11-23 17:35"
+ },
+ {
+  "id": "live",
+  "title": "Live run 1 and its fixes",
+  "summary": "People tended traps, preserved fish and acted on the river's signs. The first new-prompt arm was stopped for faults in how acts were read, fixed and rerun.",
+  "from": "2026-11-23 17:35",
+  "to": "2026-11-23 23:25"
+ },
+ {
+  "id": "more",
+  "title": "Building on while faults surface",
+  "summary": "Livelihood lines were merged, stage 5 begun and the waters studied across many worlds; then the new prompt was found to have dropped acts people needed.",
+  "from": "2026-11-23 23:25",
+  "to": "2026-11-24 05:15"
+ },
+ {
+  "id": "freeze",
+  "title": "New content frozen; a stable engine first",
+  "summary": "The remaining stages stopped behind a stable engine for comparing models, which took over the fault list.",
+  "from": "2026-11-24 05:15",
+  "to": "2027-01-01"
+ }
+]
