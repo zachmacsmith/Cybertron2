@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · site (c2viz, session "Cybertron website") · touched 27 Dec (today)*
 
-> **Next:** The Society Eval mock (claude.ai artifact WkTyBfoG1REPbPxRUsUGQg, private to Zach) goes on being changed with him before anything is built in the site. Waiting: his yes to the numbering (benchmark 0.x holds engines 0.x.y, the first written 0.1.0), whether averages use all repeats, and his word to restart the site build
+> **Next:** The Society Eval mock (claude.ai artifact WkTyBfoG1REPbPxRUsUGQg, private to Zach) goes on being changed with him before anything is built in the site. Benchmarks and engines share one numbering ([[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|DE-6]]). Waiting: whether averages use all repeats, and his word to restart the site build
 
 ## What it is
 The Cybertron 2 website: home, runs page, run explorer with each day's messages; viewer files on the Hub so it runs with no server (static on Netlify)
@@ -29,6 +29,7 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - under it: [[DE-2 Runs stay in one flat list on the Hub. An experiments table kept in…|Runs stay in one flat list on the Hub. An experiments table kept in… (DE-2)]] (live)
 - under it: [[DE-3 The engine names a run from its start|The engine names a run from its start (DE-3)]] (live)
 - under it: [[DE-4 Model comparisons are built in three layers|Model comparisons are built in three layers (DE-4)]] (live)
+- under it: [[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|One numbering for benchmarks and engines. A benchmark is numbered 0.x… (DE-6)]] (live)
 - under it: [[LE-2 Better views of each world on the website's Worlds tab|Better views of each world on the website's Worlds tab (LE-2)]] (open)
 - under it: [[LE-3 Comparing runs on the website|Comparing runs on the website (LE-3)]] (open)
 - under it: [[LE-4 A Wiki tab on the website beside Experiments, Models, Worlds and Runs|A Wiki tab on the website beside Experiments, Models, Worlds and Runs (LE-4)]] (open)
@@ -52,6 +53,7 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - [[DE-2 Runs stay in one flat list on the Hub. An experiments table kept in…|Runs stay in one flat list on the Hub. An experiments table kept in… (DE-2)]]
 - [[DE-3 The engine names a run from its start|The engine names a run from its start (DE-3)]]
 - [[DE-4 Model comparisons are built in three layers|Model comparisons are built in three layers (DE-4)]]
+- [[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|One numbering for benchmarks and engines. A benchmark is numbered 0.x… (DE-6)]]
 - [[QE-1 Whether to republish the older runs' checkpoints in pieces|Whether to republish the older runs' checkpoints in pieces (QE-1)]]
 - [[QE-2 How runs are grouped into experiments|How runs are grouped into experiments (QE-2)]]
 - [[QE-3 How runs are named|How runs are named (QE-3)]]

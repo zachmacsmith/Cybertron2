@@ -42,18 +42,17 @@ runs played on it and its known faults, so a reader of a run can see which rules
 
 - Society Eval 0.1 spans **two** engines, by the hash of every engine file each run recorded: 00c8cb9b for Worlds 1 and 3 (00c8cb9b and
   008566eb hold the same engine files) and 1c7681be for World 2. Some later runs add only who plays a household's head and a crash fix.
-- The wiki calls them **0.1** (00c8cb9b, Worlds 1 and 3) and **0.1.1** (1c7681be, World 2); pages in `docs/review/44_wiki_check/v0.1/` and
-  `v0.1.1/`. These are the wiki's public numbers, **not** the engine version log's, where v0.1.1 is another engine: 0.1 here is the log's
+- The wiki calls them **0.1.0** (00c8cb9b, Worlds 1 and 3) and **0.1.1** (1c7681be, World 2); pages in `docs/review/44_wiki_check/v0.1.0/` and
+  `v0.1.1/`. These are the wiki's public numbers, **not** the engine version log's, where v0.1.1 is another engine: 0.1.0 here is the log's
   v0.0 and v0.1, and 0.1.1 here is its v0.2.2 (v0.2.1 for Wealdmarch runs 4 and 5).
 - Of 40 faults listed, 33 stand in both engines and 7 only in the engine of Worlds 1 and 3 (one, childhood memories, treats
   models differently: only Haiku models are shown them).
 
 ## Open questions
 
-1. Numbering. Zach's suggestion (27 Dec): the benchmark stays 0.1, and benchmark 0.x includes only engines 0.x.y. Recommended with two
-   additions, waiting for his yes: the first rules version is written 0.1.0, so that "0.1" alone always means the benchmark; and within one
-   benchmark every world is played wholly on one engine. A change that alters how hard a world is then starts a new 0.x. The engine log takes
-   the same numbers from the next release.
+None.
+
+Answered: the numbering ([[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|DE-6]]): benchmark 0.x includes only engines 0.x.y, every world of a benchmark wholly on one engine.
 
 Answered: the first is made for 0.1 (Zach, 27 Dec: "Yes, make the 0.1 wiki now").
 
@@ -63,6 +62,7 @@ Answered: the first is made for 0.1 (Zach, 27 Dec: "Yes, make the 0.1 wiki now")
 
 ## History
 
+- 27 Dec 2026: accepted in part: [[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|DE-6]] (One numbering for benchmarks and engines. A benchmark is numbered 0.x and includ).
 - **27 Dec 2026:** written from Zach's description, after the first wiki was put in the mock.
 - **27 Dec 2026, later:** Zach: "I imagine I would have future sets. Yes, make the 0.1 wiki now". Built in the mock: one data file a version, a
   picker that appears with a second version, addresses that name the version, and a link from each run to its own version's rules and faults.
