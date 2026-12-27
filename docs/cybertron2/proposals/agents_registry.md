@@ -72,8 +72,11 @@ Different jobs need different ways in:
 
 - **Size is the main fault today.** On the engine overhaul, `tree` prints 8,383 words, `surface` 6,070, `pack` 3,036. Every command should stay
   under about 400 words and end with how to see more.
+- **Better tools than searching by word** are in `threads_as_history.md`, "Tools that use the layers"; folders are the floor under them.
 - **Real folders rather than a `cd` of our own.** Agents already know the file commands. The folders are made from the records when needed
   and not committed, so they cannot go stale in git or conflict.
+
+**Messages and alerts:** `thread_flags.md`.
 
 ## 5. The main areas of the repository
 
@@ -92,6 +95,20 @@ The 75 unfinished threads, sorted by hand, one area each. The top of the tree to
 - **Testing and the records are mixed today:** both sit under one thread (WR-1). They should be two.
 - **Prompts and what agents are told has no area.** It set off the pause in fishing and the overhaul, and sits scattered.
 - An area is a fixed shelf, not a thread: it never finishes. A thread has one home area and may link to others.
+
+### The threads about the process of building
+
+By "main metathreads" Zach meant these: "threads about the process of building itself, and not just the thing we are building".
+
+| Process | Threads | Where it is |
+|---|---|---|
+| Records and history | WR-1, W-65, WR-3, WE-1 | two old parents out of date; WR-3 and WE-1 current |
+| Managing agents | WR-4, LR-2 | proposal only |
+| Checking code: CI, nightly, replays | WB-1, WB-2, WB-4, WA-6 | running; pull request 138, which found four faults, open since 9 Dec |
+| Finding bugs, automatic worlds | W4-4, W4-5, LR-10 | current; waits on Zach (Q4-4) |
+| Engine versions and comparable runs | W-111, W-223 (bench's branch only), `engine_lines.md` | in two places that do not know of each other |
+| Experiments: planned, run, labelled, kept | DE-2, L-147, LR-5, LR-11 | decided in part; no thread of its own |
+| How design is done: from idea to spec to build | W4-2, W-68, W-63, W-113 | quiet; waits on Zach |
 
 ## Order
 
@@ -122,6 +139,7 @@ The 75 unfinished threads, sorted by hand, one area each. The top of the tree to
 - **27 Dec 2026:** written from Zach's note: "maybe an agent can register itself with a single commit, and so we have a registry of
   agents that are working on the repo (which automatically sorts out all the records id stuff etc) and then different agents can have
   designated roles, like the reviewer etc." (spelling corrected), and Zach's two questions, on managing agents and on interfaces.
+- **27 Dec 2026:** the process threads listed apart from the areas of the thing being built.
 
 ## Sources
 
