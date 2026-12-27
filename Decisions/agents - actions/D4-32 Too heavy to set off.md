@@ -20,6 +20,7 @@ M1's bare refusal "leave something behind"
 
 
 ## Mentioned by
+- [[D4-127 A refusal that breaks the rest of a person's plan for the day, so…|A refusal that breaks the rest of a person's plan for the day, so… (D4-127)]]
 - [[Forays going out from the village and coming back|Forays: going out from the village and coming back]]
 - [[Proposal objects placed in the world|Proposal: objects placed in the world]]
 - [[Proposal things left in places, and who finds them|Proposal: things left in places, and who finds them]]

@@ -1,0 +1,20 @@
+---
+id: D4-126
+kind: decision
+state: live
+updated: "2026-12-27"
+---
+
+# When an act fails or does not do what the person meant, what they are… (D4-126)
+
+*live · 27 Dec · spec: agents/prompts*
+
+## The rule
+**When an act fails or does not do what the person meant, what they are told says why, in the world's terms (what was missing, what got in the way), so they can work out what to do differently; it explains, it does not prescribe. This holds for the interface and the rules' mechanics, not for knowledge people are meant to find out for themselves.**
+
+## Where it came from
+conversation (27 Dec: "I think a core design tenet should be if they make a mistake, something should point them in the right direction so they can at least try and figure out how to do it? Not for everything (because there is some things people have to KNOW how to do / figure out etc.) but in general more for like interface things. This doesn't have to be telling them what to do, but contextualising why something didn't work e.g 'the fire didn't light because the rain was too strong so more wood would have been needed' or something like 'you went to sleep in the house but all the beds were taken'.")
+
+
+## Linked
+- parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]

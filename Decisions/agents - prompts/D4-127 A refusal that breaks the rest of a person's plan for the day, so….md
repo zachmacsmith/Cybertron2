@@ -1,0 +1,24 @@
+---
+id: D4-127
+kind: decision
+state: live
+updated: "2026-12-27"
+---
+
+# A refusal that breaks the rest of a person's plan for the day, so… (D4-127)
+
+*live · 27 Dec · spec: agents/prompts*
+
+## The rule
+**A refusal that breaks the rest of a person's plan for the day, so that later acts lose their point, wakes the person to change the plan before the day goes on, as a refused departure for too heavy a load already does ([[D4-32 Too heavy to set off|D4-32]]); which refusals do so is to be decided.**
+
+## Where it came from
+conversation (27 Dec: "I also want to add so more of the refusals of types where it would be obvious straight away should wake the model up again so they can change their plan e.g Maud went to pick up a pile and then leave a location, but it rejected because there were multiple piles and didn't know which one, but they still ended up leaving, so they left without taking anything which completely messed up the reason for them going there in the first place. This sort of thing shouldn't really happen?")
+
+
+## Linked
+- parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]]
