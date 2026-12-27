@@ -7,8 +7,8 @@ state: active
 created: "2026-12-27"
 seq: 188
 parent: ["WR-4"]
-next: Piece 6, flags on threads
-notes: "27 Dec: pieces 4 and 5 built on claude/records-build, not merged. 5: every commit and item is an entry, rebuilt in about 2 seconds, 205 threads, none empty; state worked out catches all 23 threads known to be outdated but differs from the record on 63 of 89, mostly 'active' where nothing has happened; open, why, since, sql replace show, ls, log, pack; 35 of 50 random engine lines lead to a decision. Left out: phases and summaries by a model, looking-back notes, commits before 20 Nov that name no thread"
+next: Piece 7, the check for returning ideas
+notes: "27 Dec: pieces 4 to 6 built on claude/records-build, not merged. 6: flags kept as events, one append-only file per agent, so two agents never conflict; raise, reply, settle, reject, group; first on opening a thread, one line after any command; a thread cannot be closed over an open flag. Left out: channels of their own, waking an idle agent, moving the board"
 started: 27 Dec
 table: in_progress
 touched: 27 Dec
