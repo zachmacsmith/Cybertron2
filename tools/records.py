@@ -1228,6 +1228,16 @@ def on_main_ever(ref, *paths) -> set:
     return out
 
 
+def moved_out(c) -> set:
+    """The record files a commit moves to a path that is no record: the new half stays on the branch, so the old one stays on main
+    (22 wiki pages were once deleted from main this way, 27 Dec)."""
+    rows = [x.split("\t") for x in git("diff-tree", "-r", "-M", "--diff-filter=R", "--name-status", "--no-commit-id", c).split("\n") if x]
+    moved = {old for _, old, new in rows if is_record_path(old) and not is_record_path(new)}
+    how = [x.split("\t") for x in git("diff-tree", "-r", "--no-renames", "--name-status", "--no-commit-id", c).split("\n") if x]
+    names = {os.path.basename(f) for h, f in how if h == "A" and not is_record_path(f)}                # moved and rewritten: known by its name
+    return moved | {f for h, f in how if h == "D" and is_record_path(f) and os.path.basename(f) in names}
+
+
 def unlanded(ref="origin/main", head="HEAD") -> list:
     """The commits of `head` with records `ref` has never held, oldest first: (sha, their record files, their other files)."""
     log = git("log", "--no-merges", "--reverse", "--topo-order", "--raw", "--no-abbrev", "--no-renames", "--format=@%H",
@@ -1249,9 +1259,10 @@ def unlanded(ref="origin/main", head="HEAD") -> list:
     for c, files in commits:
         if c in landed:
             continue
-        rec = [f for f, _ in files if is_record_path(f)]
+        stays = moved_out(c) if any(not b.strip("0") and is_record_path(f) for f, b in files) else set()
+        rec = [f for f, _ in files if is_record_path(f) and f not in stays]
         if any(f not in views and ((f in now) if not blob.strip("0") else (f, blob) not in ever)
-               for f, blob in files if is_record_path(f)):
+               for f, blob in files if f in rec):
             out.append((c, rec, [f for f, _ in files if f not in rec]))
     return out
 
@@ -1275,6 +1286,10 @@ def cmd_land(main="main", to=None, by_pr=False, pr=True, dry=False) -> int:
                       + (f"  (its record files only; {len(other)} other left here)" if other else ""))
             return 0
         was = git("rev-parse", ref).strip()
+        kept = sorted({f for c, _, _ in picks for f in moved_out(c)})
+        if kept:
+            print(f"{len(kept)} file(s) stay on {main} as they are: they move to a path that is no record, and that half waits for its pull request: "
+                  + ", ".join(kept[:3]) + (" ..." if len(kept) > 3 else ""))
         done = _land_once(main, ref, picks, to, by_pr, pr)
         if done:
             print(done)
