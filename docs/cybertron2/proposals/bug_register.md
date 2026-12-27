@@ -57,7 +57,10 @@ about needs none: the pull request says "no change to the rules", and the behavi
 - **A system replaced whole** is one headline, "how it works now", with a link to its wiki page. Its small differences are not listed one by one.
 
 **The first big one is 0.2.0.** From 0.1.1 to the overhaul's branch is 274 commits to the engine, most of them moving code (27 Dec). Changes there were not written as entries, so
-its list is made once, afterwards: the commits that say they change behaviour, the tables compared by script, the features new since, and an agent's reading of each part. It says on its face
+its list is made once, afterwards: the commits that say they change behaviour, the tables compared by script, the features new since, and an agent's reading of each part. **Can the
+records alone give it? Tried on 0.1.1** (27 Dec), whose changelog was made by reading the code: all 5 rules, all 7 fixed faults and all 16 numbers are named (some as the setting behind them, not the effect a reader sees) in commit messages and decisions, with
+the reason, and about eight more small changes that the changelog leaves out. Not a blind test (the answers were known), and 0.1.1 had 27 commits and a kept log; the overhaul has ten times as many and was
+written up for its builders. So: the records for what and why, the code compared to catch what they miss, and where the two disagree the code is right. It says on its face
 that it was put together afterwards and may miss things. From then on entries are made as work is done.
 
 ## 3. What is worked out
@@ -129,6 +132,7 @@ The two meet at one field, `fixes`. Its form is agreed here first.
 - **27 Dec 2026:** three fields added for the wiki made from this register (`wiki_versions.md` §2, site): stands in, for readers, only for. Its 40 checked faults can move in.
 - **27 Dec 2026:** scoped in full at Zach's asking (DR-5): fixes are entries of their own, and whether a bug is fixed is worked out from them. Replaces the typed "fixed", "fixed in" and "stands in".
 - **27 Dec 2026, later:** what counts as a change, after Zach asked if every change can realistically be listed, and suggested grouping by area for big versions.
+- **27 Dec 2026, later:** at Zach's question, the records tried as the source for a past changelog, on 0.1.1.
 
 ## Sources
 
