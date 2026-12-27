@@ -19,6 +19,46 @@ started
 
 
 ## Linked
+- under it: [[BC-1 A father is told of a birth he was not there for|A father is told of a birth he was not there for (BC-1)]] (open)
+- under it: [[BC-2 A fire in the open is accepted on a dry night's fuel, then silently…|A fire in the open is accepted on a dry night's fuel, then silently… (BC-2)]] (open)
+- under it: [[BC-3 A fire in the open does not warm someone with no tent or bedroll|A fire in the open does not warm someone with no tent or bedroll (BC-3)]] (open)
+- under it: [[BC-4 Here today leaves out the people one is dealing with|"Here today" leaves out the people one is dealing with (BC-4)]] (open)
+- under it: [[BC-5 A refused act does not stop the acts that depended on it|A refused act does not stop the acts that depended on it (BC-5)]] (open)
+- under it: [[BC-6 A member who chooses to sleep at home sleeps outdoors when the beds…|A member who chooses to sleep at home sleeps outdoors when the beds… (BC-6)]] (open)
+- under it: [[BC-7 Households are not told reliably that a child has grown, and caring…|Households are not told reliably that a child has grown, and caring… (BC-7)]] (open)
+- under it: [[BC-8 A mended house still shows a fresh crack beside is sound|A mended house still shows "a fresh crack" beside "is sound" (BC-8)]] (open)
+- under it: [[BC-9 Hunting parties never form|Hunting parties never form (BC-9)]] (open)
+- under it: [[BC-10 Every household head is shown other households' rule breaches|Every household head is shown other households' rule breaches (BC-10)]] (open)
+- under it: [[BC-11 A herded herd stops trampling but the sign still says it is trampling|A herded herd stops trampling but the sign still says it is trampling (BC-11)]] (open)
+- under it: [[BC-12 Deaths by beasts, poison, childbirth and the road make no death event|Deaths by beasts, poison, childbirth and the road make no death event (BC-12)]] (open)
+- under it: [[BC-13 Killed on the day's first act, one is found dead at home, unhurt|Killed on the day's first act, one is found dead at home, unhurt (BC-13)]] (open)
+- under it: [[BC-14 The dead keep running their standing rules, and can die twice|The dead keep running their standing rules, and can die twice (BC-14)]] (open)
+- under it: [[BC-15 Moving goods out of a house store costs a unit, though the act list…|Moving goods out of a house store costs a unit, though the act list… (BC-15)]] (open)
+- under it: [[BC-16 A refused move to store explains it falsely|A refused move to store explains it falsely (BC-16)]] (open)
+- under it: [[BC-17 Resending the plan at talk time adds the household's rules a second…|Resending the plan at talk time adds the household's rules a second… (BC-17)]] (open)
+- under it: [[BC-18 Not done by the rules does not say whose act failed|"Not done by the rules" does not say whose act failed (BC-18)]] (open)
+- under it: [[BC-19 make snares tends the household's line instead|"make snares" tends the household's line instead (BC-19)]] (open)
+- under it: [[BC-20 Raw building ids are printed to people|Raw building ids are printed to people (BC-20)]] (open)
+- under it: [[BC-21 An empty pin|An empty pin (BC-21)]] (open)
+- under it: [[BC-22 The partner line outlives the partner's death|The partner line outlives the partner's death (BC-22)]] (open)
+- under it: [[BC-23 The weight limit is checked when the journey is chosen, not at…|The weight limit is checked when the journey is chosen, not at… (BC-23)]] (open)
+- under it: [[BC-24 A private answer given in the morning's talk mostly never reaches the…|A private answer given in the morning's talk mostly never reaches the… (BC-24)]] (open)
+- under it: [[BC-25 People at home do not know the hearth lights itself|People at home do not know the hearth lights itself (BC-25)]] (open)
+- under it: [[BC-26 The evening does not say how many private messages are left|The evening does not say how many private messages are left (BC-26)]] (open)
+- under it: [[BC-27 A thief can be named to the household by accident|A thief can be named to the household by accident (BC-27)]] (open)
+- under it: [[BC-28 Childhood memories are not shown to most models|Childhood memories are not shown to most models (BC-28)]] (open)
+- under it: [[BC-29 The stated odds of making things differ from the real odds|The stated odds of making things differ from the real odds (BC-29)]] (open)
+- under it: [[BC-30 Children cannot be sent to gather wild food|Children cannot be sent to gather wild food (BC-30)]] (open)
+- under it: [[BC-31 Winter stalls for cattle are poorly explained|Winter stalls for cattle are poorly explained (BC-31)]] (open)
+- under it: [[BC-32 The sound of straying animals mentions hedges that do not exist|The sound of straying animals mentions hedges that do not exist (BC-32)]] (open)
+- under it: [[BC-33 Several result messages are clumsily worded|Several result messages are clumsily worded (BC-33)]] (open)
+- under it: [[BC-34 Children born in a run grow up without a goal|Children born in a run grow up without a goal (BC-34)]] (open)
+- under it: [[BC-35 Ploughing a sown field destroys the crop|Ploughing a sown field destroys the crop (BC-35)]] (open)
+- under it: [[BC-36 Rats cause sudden illness at full strength in every home|Rats cause sudden illness at full strength in every home (BC-36)]] (open)
+- under it: [[BC-37 Claiming someone's house or herd gives full rights to it|Claiming someone's house or herd gives full rights to it (BC-37)]] (open)
+- under it: [[BC-38 Hungry people are not told a household rule kept the food back|Hungry people are not told a household rule kept the food back (BC-38)]] (open)
+- under it: [[BC-39 A rule to keep some food back keeps too much|A rule to keep some food back keeps too much (BC-39)]] (open)
+- under it: [[BC-40 Overloaded travellers can never set out|Overloaded travellers can never set out (BC-40)]] (open)
 - under it: [[D4-125 A fault found in the engine or its interface is written into the bug…|A fault found in the engine or its interface is written into the bug… (D4-125)]] (live)
 - under it: [[D4-126 When an act fails or does not do what the person meant, what they are…|When an act fails or does not do what the person meant, what they are… (D4-126)]] (live)
 - under it: [[D4-127 A refusal that breaks the rest of a person's plan for the day, so…|A refusal that breaks the rest of a person's plan for the day, so… (D4-127)]] (live)
@@ -38,8 +78,36 @@ started
 - [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]]
 - [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]]
 - [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]]
-- [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
-- [[The bug register as entries|The bug register as entries]]
-- [[Regular sweeps tidying old threads, and the lists they fill|Regular sweeps: tidying old threads, and the lists they fill]]
-- [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]
-- [[Wiki versions a wiki, a changelog and a list of known faults for…|Wiki versions: a wiki, a changelog and a list of known faults for…]]
+- [[BC-1 A father is told of a birth he was not there for|A father is told of a birth he was not there for (BC-1)]]
+- [[BC-2 A fire in the open is accepted on a dry night's fuel, then silently…|A fire in the open is accepted on a dry night's fuel, then silently… (BC-2)]]
+- [[BC-3 A fire in the open does not warm someone with no tent or bedroll|A fire in the open does not warm someone with no tent or bedroll (BC-3)]]
+- [[BC-4 Here today leaves out the people one is dealing with|"Here today" leaves out the people one is dealing with (BC-4)]]
+- [[BC-5 A refused act does not stop the acts that depended on it|A refused act does not stop the acts that depended on it (BC-5)]]
+- [[BC-6 A member who chooses to sleep at home sleeps outdoors when the beds…|A member who chooses to sleep at home sleeps outdoors when the beds… (BC-6)]]
+- [[BC-7 Households are not told reliably that a child has grown, and caring…|Households are not told reliably that a child has grown, and caring… (BC-7)]]
+- [[BC-8 A mended house still shows a fresh crack beside is sound|A mended house still shows "a fresh crack" beside "is sound" (BC-8)]]
+- [[BC-9 Hunting parties never form|Hunting parties never form (BC-9)]]
+- [[BC-10 Every household head is shown other households' rule breaches|Every household head is shown other households' rule breaches (BC-10)]]
+- [[BC-11 A herded herd stops trampling but the sign still says it is trampling|A herded herd stops trampling but the sign still says it is trampling (BC-11)]]
+- [[BC-12 Deaths by beasts, poison, childbirth and the road make no death event|Deaths by beasts, poison, childbirth and the road make no death event (BC-12)]]
+- [[BC-13 Killed on the day's first act, one is found dead at home, unhurt|Killed on the day's first act, one is found dead at home, unhurt (BC-13)]]
+- [[BC-14 The dead keep running their standing rules, and can die twice|The dead keep running their standing rules, and can die twice (BC-14)]]
+- [[BC-15 Moving goods out of a house store costs a unit, though the act list…|Moving goods out of a house store costs a unit, though the act list… (BC-15)]]
+- [[BC-16 A refused move to store explains it falsely|A refused move to store explains it falsely (BC-16)]]
+- [[BC-17 Resending the plan at talk time adds the household's rules a second…|Resending the plan at talk time adds the household's rules a second… (BC-17)]]
+- [[BC-18 Not done by the rules does not say whose act failed|"Not done by the rules" does not say whose act failed (BC-18)]]
+- [[BC-19 make snares tends the household's line instead|"make snares" tends the household's line instead (BC-19)]]
+- [[BC-20 Raw building ids are printed to people|Raw building ids are printed to people (BC-20)]]
+- [[BC-21 An empty pin|An empty pin (BC-21)]]
+- [[BC-22 The partner line outlives the partner's death|The partner line outlives the partner's death (BC-22)]]
+- [[BC-23 The weight limit is checked when the journey is chosen, not at…|The weight limit is checked when the journey is chosen, not at… (BC-23)]]
+- [[BC-24 A private answer given in the morning's talk mostly never reaches the…|A private answer given in the morning's talk mostly never reaches the… (BC-24)]]
+- [[BC-25 People at home do not know the hearth lights itself|People at home do not know the hearth lights itself (BC-25)]]
+- [[BC-26 The evening does not say how many private messages are left|The evening does not say how many private messages are left (BC-26)]]
+- [[BC-27 A thief can be named to the household by accident|A thief can be named to the household by accident (BC-27)]]
+- [[BC-28 Childhood memories are not shown to most models|Childhood memories are not shown to most models (BC-28)]]
+- [[BC-29 The stated odds of making things differ from the real odds|The stated odds of making things differ from the real odds (BC-29)]]
+- [[BC-30 Children cannot be sent to gather wild food|Children cannot be sent to gather wild food (BC-30)]]
+- [[BC-31 Winter stalls for cattle are poorly explained|Winter stalls for cattle are poorly explained (BC-31)]]
+- [[BC-32 The sound of straying animals mentions hedges that do not exist|The sound of straying animals mentions hedges that do not exist (BC-32)]]
+- … and 13 more

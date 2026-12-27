@@ -21,5 +21,9 @@ conversation (27 Dec: "I think a core design tenet should be if they make a mist
 
 
 ## Mentioned by
+- [[BC-2 A fire in the open is accepted on a dry night's fuel, then silently…|A fire in the open is accepted on a dry night's fuel, then silently… (BC-2)]]
+- [[BC-6 A member who chooses to sleep at home sleeps outdoors when the beds…|A member who chooses to sleep at home sleeps outdoors when the beds… (BC-6)]]
+- [[BC-7 Households are not told reliably that a child has grown, and caring…|Households are not told reliably that a child has grown, and caring… (BC-7)]]
+- [[BC-9 Hunting parties never form|Hunting parties never form (BC-9)]]
 - [[Moments acts that meet resistance, and fights decided step by step|Moments: acts that meet resistance, and fights decided step by step]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]

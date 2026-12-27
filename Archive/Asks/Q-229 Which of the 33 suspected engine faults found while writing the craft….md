@@ -21,4 +21,5 @@ proposals/craft_lines/suspected_faults.md, with each craft's evidence in craft_l
 
 ## Mentioned by
 - [[W-205 Every craft's lines by familiarity|Every craft's lines by familiarity (W-205)]]
+- [[BC-29 The stated odds of making things differ from the real odds|The stated odds of making things differ from the real odds (BC-29)]]
 - [[The bug register as entries|The bug register as entries]]

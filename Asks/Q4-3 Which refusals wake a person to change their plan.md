@@ -26,4 +26,5 @@ updated: "2026-12-27"
 ## Mentioned by
 - [[QA-41 When an act names no piece of an identity good|When an act names no piece of an identity good (QA-41)]]
 - [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+- [[BC-5 A refused act does not stop the acts that depended on it|A refused act does not stop the acts that depended on it (BC-5)]]
 - [[Moments acts that meet resistance, and fights decided step by step|Moments: acts that meet resistance, and fights decided step by step]]

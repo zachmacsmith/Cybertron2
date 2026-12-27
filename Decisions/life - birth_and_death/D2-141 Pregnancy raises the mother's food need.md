@@ -17,6 +17,7 @@ children.md
 
 
 ## Mentioned by
+- [[BC-1 A father is told of a birth he was not there for|A father is told of a birth he was not there for (BC-1)]]
 - [[Proposal children as a choice, counted in days (costs, care, growing…|Proposal: children as a choice, counted in days (costs, care, growing…]]
 - [[Proposal life (partners, children, growing up, death, inheritance)|Proposal: life (partners, children, growing up, death, inheritance)]]
 - [[Birth and death partners, children, growing up, old age, succession|Birth and death: partners, children, growing up, old age, succession]]

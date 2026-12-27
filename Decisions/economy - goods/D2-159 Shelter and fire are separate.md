@@ -22,6 +22,7 @@ a fire per person in the open; one fire warming any number
 ## Mentioned by
 - [[Q-24 Built for the building package|Built for the building package (Q-24)]]
 - [[L-44 D4-93 (one room, one fire|D4-93 (one room, one fire (L-44)]]
+- [[BC-3 A fire in the open does not warm someone with no tent or bedroll|A fire in the open does not warm someone with no tent or bedroll (BC-3)]]
 - [[What can happen to buildings and fittings, by weather and use…|What can happen to buildings and fittings, by weather and use…]]
 - [[Proposal how buildings fit the other systems (before Package E is…|Proposal: how buildings fit the other systems (before Package E is…]]
 - [[Levels of fire, and camps built out (flagged for later)|Levels of fire, and camps built out (flagged for later)]]

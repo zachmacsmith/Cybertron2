@@ -22,6 +22,7 @@ night.py's rule that members sleep at home whatever the beds
 ## Mentioned by
 - [[D4-86 Beds (D2-165), the defaults confirmed|Beds (D2-165), the defaults confirmed (D4-86)]]
 - [[Q-24 Built for the building package|Built for the building package (Q-24)]]
+- [[BC-6 A member who chooses to sleep at home sleeps outdoors when the beds…|A member who chooses to sleep at home sleeps outdoors when the beds… (BC-6)]]
 - [[Proposal how buildings fit the other systems (before Package E is…|Proposal: how buildings fit the other systems (before Package E is…]]
 - [[Proposal shelter|Proposal: shelter]]
 - [[Buildings|Buildings]]
