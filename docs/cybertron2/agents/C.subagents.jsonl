@@ -1,1 +1,6 @@
 {"id": "C.1", "date": "2026-12-27", "task": "Registry logging test subagent", "type": "Explore", "model": "small", "threads": ["WR-5"], "key": "9e1e19d8da"}
+{"id": "C.2", "date": "2026-12-27", "task": "Match new work to older notes", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "75b502c20e"}
+{"id": "C.3", "date": "2026-12-27", "task": "Match new work to older notes, second run", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "186852a048"}
+{"id": "C.4", "date": "2026-12-27", "task": "Match new work to older notes, batch of 40", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "797cd8e279"}
+{"id": "C.5", "date": "2026-12-27", "task": "Trial sweep reading on a copy", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "43b39c425f"}
+{"id": "C.6", "date": "2026-12-27", "task": "Match new work to older notes, first batch", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "1f076d225a"}

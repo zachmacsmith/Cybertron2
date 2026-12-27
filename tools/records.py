@@ -10,6 +10,9 @@ they have one, else derived (title from the first heading, summary from the prop
 Agents' verbs (each one call; see .claude/skills/records/SKILL.md):
   open X [entries|links|full] | why X | since [DATE] | sql [QUERY]   (threads as histories: tools/records_threads.py)
   flags [X] | flag W-n --line ... | reply F ... | settle F --why ... | reject F --why ... | group NAME F...   (tools/records_flags.py)
+  precedent "QUESTION" | precedent Q-n   (how Zach ruled before: tools/records_precedents.py)
+  sweep | sweep --finish   (by hand: tools/records_sweep.py)
+  returns [--since DATE] | returns --take ANSWERS   (ideas that come back: tools/records_returns.py)
   tree ID | area NAME | find WORDS | surface ID | status [--owner O] [--differ] | brief | digest
   new KIND --title T [--owner O] [--parent P] [--text X] [field=value ...]
   set ID field=value ...  |  link ID EDGE OTHER [--reason R]  |  close ID --by agent|zach|default|relayed [--note N]
@@ -936,6 +939,8 @@ def cmd_set(i, pairs):
     kv = _kv(pairs)
     if kv.get("by") == "zach" and not kv.get("answer") and not it.get("answer"):
         raise SystemExit("by=zach needs Zach's own words: add answer=\"...\" (D2-236)")
+    if kv.get("weight") and not kv.get("weight_words"):
+        raise SystemExit("only Zach raises a precedent's weight: add weight_words=\"...\", his own words")
     it.update(kv)
     if it["kind"] == "thread" and kv.get("state") and is_closed(it):
         _no_open_flags(i)
@@ -1854,6 +1859,16 @@ def main(argv=None) -> int:
     s.add_argument("--kind", default="question")
     for f in ("evidence", "about", "to", "group", "file", "source"):
         s.add_argument("--" + f, default="")
+    s = sub.add_parser("returns", help="new work against older notes: writes a model's task, then --take its answers as flags")
+    s.add_argument("--since", default="")
+    s.add_argument("--dir", default="")
+    s.add_argument("--take", default="")
+    s = sub.add_parser("precedent", help="how Zach ruled on questions like this one")
+    s.add_argument("question")
+    s.add_argument("-n", type=int, default=3)
+    s = sub.add_parser("sweep", help="what is new read against what is old, and a one-page report; run by hand")
+    s.add_argument("--finish", action="store_true")
+    s.add_argument("--dir", default="")
     s = sub.add_parser("reply")
     s.add_argument("id")
     s.add_argument("text")
@@ -1992,6 +2007,15 @@ def _run(a) -> int:
         return {"flags": lambda: F.cmd_flags(a.x, a.all, a.sources), "flag": lambda: F.cmd_flag(a), "reply": lambda: F.cmd_reply(a.id, a.text, a.to),
                 "settle": lambda: F.cmd_end("settle", a.ids, a.why, a.asked), "reject": lambda: F.cmd_end("reject", a.ids, a.why),
                 "group": lambda: F.cmd_group(a.name, a.ids)}[c]()
+    if c == "precedent":
+        import records_precedents
+        return records_precedents.cmd_precedent(a.question, a.n)
+    if c == "sweep":
+        import records_sweep
+        return records_sweep.cmd_sweep(a.dir, a.finish)
+    if c == "returns":
+        import records_returns
+        return records_returns.cmd_returns(a.since, a.dir, a.take)
     if c in ("open", "why", "since", "sql"):
         import records_threads as T
         return {"open": lambda: T.cmd_open(a.id, a.depth), "why": lambda: T.cmd_why(a.x), "since": lambda: T.cmd_since(a.when, a.thread, a.all),
