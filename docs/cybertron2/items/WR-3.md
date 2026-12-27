@@ -8,7 +8,7 @@ created: "2026-12-27"
 seq: 186
 parent: ["WR-1"]
 relates: ["LR-3"]
-next: "Zach: look over the 22 suggested links between old ideas and later work that no record holds, and whether to build the first part (catching returning ideas, and entries for every thread)"
+next: "Zach: the five layers and the first four tools (open, why, since, sql); whether to close or correct the 23 outdated threads (docs/review/43_threads/outdated_threads.md)"
 notes: started
 relates_why: ["LR-3: LR-3 asked for a dated log on each thread; this proposal takes it up"]
 started: 27 Dec

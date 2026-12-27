@@ -8,6 +8,7 @@
   folder, `groups.json`: the grouping and its summaries, by a model, so possibly wrong.
 - [ideas_that_came_back.md](ideas_that_came_back.md): seven ideas that were noted, returned from other work, and became something.
 - [model_tests/](model_tests/README.md): whether cheaper models can catch returning ideas and write the outlines.
+- [outdated_threads.md](outdated_threads.md): which unfinished threads are out of date, and how.
 
 ## What the website's rebuild gave
 
