@@ -32,4 +32,5 @@ started
 ## Mentioned by
 - [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[Precedents how Zach has ruled before, for agents that cannot ask|Precedents: how Zach has ruled before, for agents that cannot ask]]
+- [[Regular sweeps tidying old threads, and the lists they fill|Regular sweeps: tidying old threads, and the lists they fill]]
 - [[Flags questions and alerts attached to threads, and one inbox for…|Flags: questions and alerts attached to threads, and one inbox for…]]
