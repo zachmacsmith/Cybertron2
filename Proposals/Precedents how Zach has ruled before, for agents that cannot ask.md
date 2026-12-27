@@ -37,6 +37,18 @@ looks for the nearest case and takes it as its default, saying so. A passing rem
 | Weight | see below |
 | Since then | followed, bent or reversed, with links |
 
+## What is shown with every precedent
+
+Zach, 27 Dec: each time a ruling is shown, it should say how old it is and how much has happened since. Tested the same day (docs/review/43_threads/ruling_age.md):
+
+> **[[D2-274 One book of standing rules per household and per person covers both…|D2-274]]** · ruled 22 Nov, 35 days ago · **CHANGED IN PART by [[D2-337 Standing rules are written in a stated grammar the prompt gives in…|D2-337]] (how rules are written)**
+> Newer rulings closest to it: three, one line each, with dates
+> Why it fits this question: (the agent fills this in)
+
+- **Whether it was changed, and which part,** comes first and is never cut short.
+- **The closest newer rulings in words** helped the middle model most. **Age alone** made it doubt sound rulings too, and is shown for context only.
+- **Neither mended a ruling used on the wrong question,** so the agent must say why it fits.
+
 ## The main risk: an offhand comment treated as law
 
 Raised by Zach. So every entry has a weight, and starts at the lowest its words allow:
@@ -83,7 +95,8 @@ The decision and ask items in `tools/records.py`; `spec/process/how_we_work.md`;
 
 - **27 Dec 2026:** written from Zach's idea of "a record of how I ruled on past questions", with "the specific outcome and quoting my reasoning".
 - **27 Dec 2026:** "do past rulings clash?" added by Zach; the triage approved for the open questions.
-- **27 Dec 2026:** the triage run on 173 questions (docs/review/43_threads/triage_27dec.md): 45 are really Zach's, 32 of them live, in 12 groups. One reader leaned on a replaced decision, so a precedent must show what replaced it.
+- **27 Dec 2026:** the triage run on 173 questions (docs/review/43_threads/triage_27dec.md): 45 are really Zach's, 32 of them live, in 12 groups. One reader leaned on a decision since changed in part.
+- **27 Dec 2026:** what is shown with each precedent, after Zach's idea of showing age, and a test of it.
 
 ## Sources
 
