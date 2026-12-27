@@ -7,7 +7,7 @@ state: active
 created: "2026-12-08"
 seq: 130
 parent: ["WR-1"]
-next: "Running on every code change and nightly. Left: whether a failed check may stop a merge (protecting main), Zach's to say"
+next: "Zach, 27 Dec: a failed check should stop a merge. Order: pull request 138, then the checks green for a while, then protect main (needs Zach's settings on GitHub)"
 notes: "pull request 2 merged 8 Dec with a merge commit (3e5a9173) at Zach's word; CI on it green (about 5.5 min: checks 1 min, behaviour 3 min, shards 3 to 5.5 min)"
 started: 8 Dec
 table: in_progress

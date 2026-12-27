@@ -78,6 +78,13 @@ jobs:
       - name: Changes to the checks (report-only)
         if: always()
         run: python3 tools/arch_checks.py guard --base "${{ steps.base.outputs.base }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: An engine change says what it changed (report-only; DR-5)
+        if: always() && github.event_name == 'pull_request' && needs.scope.outputs.engine == 'true'
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
+          python3 tools/records.py change-check --base "${{ steps.base.outputs.base }}" --body "$RUNNER_TEMP/body.md" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Hygiene and ruff against the merge base (report-only)
         if: always()
         run: python3 tools/arch_checks.py compare --base "${{ steps.base.outputs.base }}" | tee -a "$GITHUB_STEP_SUMMARY"

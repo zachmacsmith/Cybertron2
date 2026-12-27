@@ -213,6 +213,7 @@ def build(c):
     for i, it in items.items():
         for e in R.EDGES:
             links += [(i, e, o) for o in R.as_list(it.get(e))]
+        links += [(i, "fixes", b) for b in R.as_list(it.get("fixes"))]
         up = [i] if it.get("kind") == "thread" else [p for p in R.as_list(it.get("parent")) if p[:1] == "W"]
         day = str(it.get("created") or R.iso(str(it.get("started", ""))) or R.iso(str(it.get("date", ""))) or "")
         ents.append((i, day, (up or [""])[0], "decision" if it.get("kind") == "decision" else it.get("kind", ""), R.title_of(it), "", "item",
@@ -449,6 +450,11 @@ def _open_item(c, i) -> int:
     kind, title, state, owner, by, created, body, fields, branch = c.execute(
         "select kind, title, state, owner, by, created, body, fields, branch from items where id=?", (i,)).fetchone()
     f = json.loads(fields)
+    if kind in ("bug", "change"):
+        import records_register
+        here = R.load_items()
+        if i in here:
+            return cap(records_register.page(i, here), f"More: open {i} full | links")
     out = [f"{cut(title, 300)} ({i})", f"  {kind}, {state}" + (f" by {by}" if by else "") + f"; {owner}" + (f"; made {created}" if created else "")
            + (f"; only on the branch {branch}" if branch else "")]
     rest = R._body_md({"body": body, "title": title})

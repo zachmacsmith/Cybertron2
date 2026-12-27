@@ -68,6 +68,10 @@ decision, or the rule it was first written in. A new process decision is added h
 - DR-3: The bug register is a set of formatted entries that tools can search and filter, not one Markdown file; the exact form is open (proposals/bug_register.md)
 - DR-4: Two rules against tuning to pass checks: (1) a check is changed only with a stated reason why the check is wrong; otherwise its failure is recorded as a fault in the model. (2) A constant is set against a range of worlds or real data, with its basis written beside it; one set so that a single world passes is recorded as a placeholder
 - DR-5: Every bug has an identifier and says which engine version it was found in. A fix is an entry of its own that names the bug it fixes, so a version's changelog says exactly which bugs were fixed in it
+- DR-6: Every optional setting of the engine is counted and flagged: a world that leaves one off never does so silently
+- DR-7: A new feature is on by default in every new world; turning one off is what needs a reason
+- DR-8: The engine keeps one list of every optional setting, and a switch not on it fails the checks; every world answers each one, on, or off with a reason, or it does not load; each run says before it starts and on its page what it was played without; how many worlds and runs use each is counted, and one no recent world uses is flagged; a switch kept only so old worlds behave as before is removed
+- DR-9: A pull request is merged by one command, which refuses unless every check passed on its newest commit; agents merge no other way. No rule is set on GitHub, so records still go straight to main
 
 ## Sources
 
