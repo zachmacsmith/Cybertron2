@@ -28,6 +28,7 @@ updated: "2026-11-22"
 - [[QA-20 Whether time within a day goes into the target and its build order as…|Whether time within a day goes into the target and its build order as… (QA-20)]]
 - [[L-107 Tallow's real uses|Tallow's real uses (L-107)]]
 - [[Forays going out from the village and coming back|Forays: going out from the village and coming back]]
+- [[Flags questions and alerts attached to threads, and one inbox for…|Flags: questions and alerts attached to threads, and one inbox for…]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[02zv the wild layer consolidated core engine changes, content…|02zv: the wild layer consolidated: core engine changes, content…]]
 - [[By-products, multistage chains, substitutes, and how the ladders meet…|By-products, multistage chains, substitutes, and how the ladders meet…]]

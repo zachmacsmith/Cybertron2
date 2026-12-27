@@ -36,4 +36,5 @@ inventory written (five files); the proposal revised into a design specification
 - [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]]
 - [[L-165 Unfinished things generalised|Unfinished things generalised (L-165)]]
 - [[The engine as a small core and feature packages design specification|The engine as a small core and feature packages: design specification]]
+- [[Flags questions and alerts attached to threads, and one inbox for…|Flags: questions and alerts attached to threads, and one inbox for…]]
 - *and 2 index or audit notes*

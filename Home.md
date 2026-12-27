@@ -118,7 +118,7 @@
 - [[WR-3 Threads as running histories|Threads as running histories (WR-3)]]  
   next: Zach: the five layers and the first four tools (open, why, since, sql); whether to close or correct the 23…
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]  
-  next: Zach: whether to build the registry first; the areas; whether agents may start agents
+  next: Zach: whether the trial's three forgotten questions are worth being told (proposals/thread_flags.md); whether…
 
 **site**
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  
