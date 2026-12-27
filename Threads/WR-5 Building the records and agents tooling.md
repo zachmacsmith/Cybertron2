@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · critic · touched 27 Dec (today)*
 
-> **Next:** Pull request 193 waits on Zach's word to merge: the bug and change registers (Zach, 27 Dec: 'Start registers now'), 40 bugs moved in, and a fix to land, which had deleted 22 of site's wiki pages from main (safe on its branch). Once merged: tell the sessions on the board to add bugs as entries; settle with [[W-28 The Cybertron 2 website|W-28]] whether wiki/ and engine_versions/ are records. Then runs linked to threads and loose entries
+> **Next:** Pull request 193 merged 27 Dec (registers; land mended), told on the board. Now, at Zach's yes of 27 Dec: pull request 138 brought up to date ([[WB-4 Direct-proof checks from neon's invariant proposal|WB-4]]; merging stays Zach's), then which checks should stop a merge and Zach's steps for it ([[WB-1 Report-only CI for code|WB-1]]), then settings worlds leave off ([[WR-6 Every optional setting answered by every world, and counted|WR-6]]) and code no world runs ([[WR-7 Code that no world ever runs, listed every night|WR-7]]). After those: runs linked to threads, loose entries, outlines
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in

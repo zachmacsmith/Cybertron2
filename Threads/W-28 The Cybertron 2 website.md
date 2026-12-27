@@ -60,7 +60,6 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - [[QE-4 Whether model comparisons are built from three layers instead of…|Whether model comparisons are built from three layers instead of… (QE-4)]]
 - [[QE-5 Private answers in the morning's talk mostly never reach the person…|Private answers in the morning's talk mostly never reach the person… (QE-5)]]
 - [[W-28b Build brief 4b written|Build brief 4b written (W-28b)]]
-- [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
 - [[L-129 A wiki of the world's rules, generated from the development process…|A wiki of the world's rules, generated from the development process… (L-129)]]
 - [[LE-2 Better views of each world on the website's Worlds tab|Better views of each world on the website's Worlds tab (LE-2)]]
 - [[LE-3 Comparing runs on the website|Comparing runs on the website (LE-3)]]
