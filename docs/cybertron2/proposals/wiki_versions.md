@@ -42,6 +42,11 @@ engine files it recorded. A changelog line is a **change entry** (`bug_register.
    change names fails the check. A changed function that none names is listed.
 2. **By script:** its lists are made from its engine. The last version's pages are carried over, with the sections whose code changed listed in `to_check.yaml`.
 3. **By an agent:** those sections are read again and put right. **The release does not wait for them:** the site is told which are not checked.
+   - **Who:** the agent that changes the engine writes the change's line, in the same pull request. The pages are written at a release by another agent, not by each builder: pages
+     written piece by piece drift, and one release holds many builders' work.
+   - **From what:** the code at that version decides. The changes, with their commits and decisions, say where to look and why. The spec and the records are not enough: they say what was
+     decided, and the engine differed from them in places (`docs/review/44_wiki_check/spec_v_code.md`).
+   - **Checked** by an agent that did not write it, reading each claim against the code, as was done for 0.1.
 4. When the file lands on `main`, a workflow checks it and makes the tag (sessions cannot push tags, Q-110).
 5. The version's wiki is put on the Hub beside the run catalogue, at Zach's word.
 
@@ -55,6 +60,16 @@ sections whose rules changed were listed for reading, among 33 of 64. Not a blin
 - **Pages and lists are frozen** at release, corrections apart. **Faults and runs are not copied into the folder:** they are read afresh each time the
   file is made, so a bug found next year shows in 0.1.0 by itself.
 - Made again when the bug register or the run catalogue changes, by the same workflow.
+
+### 5. How a run finds its version (proposed, not built)
+
+- **The version is worked out when the run catalogue is made, not typed by the run.** Every published run already holds a hash of each of its engine's files. The publishing script matches them
+  to the registry and writes `engine.version` on the run's line in `charts/catalog.json`. No run's own files change, so every old run gets its version at once.
+- **A run's own number is not trusted:** 19 runs of 20 days or more say 0.1.2, 0.2.1 or 0.2.2 in the old log's numbering (27 Dec).
+- **A run on no numbered version** says so, with its commit, and has no wiki link. Of 96 published runs of 20 days or more, 51 match 0.1.0 or 0.1.1; 45 are on 25 other states of the engine,
+  mostly tests. No versions are made for those.
+- The site then links a run to `wiki/<version>`, and the wiki lists its runs from the catalogue alone.
+- Later: a run meant for a benchmark is refused at its start if its engine is not a numbered version (`engine_lines.md`).
 
 ### What stays by hand
 
@@ -99,6 +114,7 @@ LE-4, L-129, LR-9, W-223, W4-4, DR-3 (three fields), Q-110.
   release; old versions side by side. Not yet decided.
 - **27 Dec 2026, later:** the registry, the comparison, the release and the wiki script built. Brought into line with DR-5: changes are entries, and a release does
   not wait for its pages. The mock's wiki is now made by the script.
+- **27 Dec 2026, later:** §5 added at Zach's question: how each run on Hugging Face finds its version.
 
 ## Sources
 
