@@ -448,7 +448,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~OE-2~~<!--r:7146c6--> | **(Closed 24 Dec: Built with the compare page (DE-4): docs/cybertron2/ceilings.json, published in charts/experiments.json.)** **Publish bench's population ceiling with each world setup, alongside the sets file (QE-4), so the website can draw the headline chart's share of the maximum possible person-days** | ask Zach | 2027-01-07 | site |
 | ~~OE-3~~<!--r:f5f823--> | **(Closed 25 Dec: The list is off the compare page; the runs page is left as it is.)** **Move the list of other experiments off the website's compare page and use it to group or filter the runs page** | ask Zach | 2027-01-07 | site |
 | ~~OE-4~~<!--r:a3be58--> | **(Closed 27 Dec: Written up at Zach's word (27 Dec) as proposals/claims_and_doors.md, attached to the society layer (WA-4) as LE-1; the board post tells arch, 37.4 and 37.2.)** **Log as an open question for the engine: a newcomer is told exactly who holds every plot and building in a place, disputes included (prompt._holders, farm.held_words), while the holding spec says beliefs about claims come from being told, seeing or reading** | ask Zach | 2027-01-03 | site |
-| OE-5<!--r:e9a617--> | **Put this branch's records on main by a records-only pull request, so other sessions see the proposal on claims, doors and keys (LE-1)** | ask Zach | 2027-01-03 | site |
+| ~~OE-5~~<!--r:6dc799--> | **(Closed 27 Dec: Zach said to build it (27 Dec); DE-5, WE-1.)** **Put this branch's records on main by a records-only pull request, so other sessions see the proposal on claims, doors and keys (LE-1)** | ask Zach | 2027-01-03 | site |
 
 ## Flagged for later (deferred)
 
