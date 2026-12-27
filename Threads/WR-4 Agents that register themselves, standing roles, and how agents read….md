@@ -36,7 +36,7 @@ started
 - under it: [[OR-8 Build precedents|Build precedents (OR-8)]] (accepted)
 - under it: [[OR-9 Build the weekly sweep over old threads and runs|Build the weekly sweep over old threads and runs (OR-9)]] (accepted)
 - under it: [[OR-11 Second part of the records tooling|Second part of the records tooling (OR-11)]] (open)
-- under it: [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]] (waiting)
+- under it: [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]] (active)
 
 
 ## Mentioned by

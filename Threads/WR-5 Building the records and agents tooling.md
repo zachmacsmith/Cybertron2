@@ -1,15 +1,15 @@
 ---
 id: WR-5
 kind: thread
-state: waiting
+state: active
 updated: "2026-12-27"
 ---
 
 # Building the records and agents tooling (WR-5)
 
-*waiting · critic · touched 27 Dec (today)*
+*active · critic · touched 27 Dec (today)*
 
-> **Next:** Pull requests 191 and 192 merged 27 Dec. Waits on Zach's word to start (suggested: once usage resets, 31 Dec 04:00 UTC). First the bug and change registers (proposals/bug_register.md, section 7; critic relays Zach's 'Hand it over', 27 Dec), agreeing the version and fixes fields with [[W-28 The Cybertron 2 website|W-28]] on the board; then the brief's second part, runs linked to threads and loose entries
+> **Next:** Pull request 193 waits on Zach's word to merge: the bug and change registers (Zach, 27 Dec: 'Start registers now'), 40 bugs moved in, and a fix to land, which had deleted 22 of site's wiki pages from main (safe on its branch). Once merged: tell the sessions on the board to add bugs as entries; settle with [[W-28 The Cybertron 2 website|W-28]] whether wiki/ and engine_versions/ are records. Then runs linked to threads and loose entries
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in
