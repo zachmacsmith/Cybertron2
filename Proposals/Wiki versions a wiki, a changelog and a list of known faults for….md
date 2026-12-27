@@ -50,8 +50,10 @@ runs played on it and its known faults, so a reader of a run can see which rules
 
 ## Open questions
 
-1. Whether the public numbers and the engine log's are made one series before the next release, and what the benchmark (Society Eval v0.1,
-   which averages over both) is then called.
+1. Numbering. Zach's suggestion (27 Dec): the benchmark stays 0.1, and benchmark 0.x includes only engines 0.x.y. Recommended with two
+   additions, waiting for his yes: the first rules version is written 0.1.0, so that "0.1" alone always means the benchmark; and within one
+   benchmark every world is played wholly on one engine. A change that alters how hard a world is then starts a new 0.x. The engine log takes
+   the same numbers from the next release.
 
 Answered: the first is made for 0.1 (Zach, 27 Dec: "Yes, make the 0.1 wiki now").
 

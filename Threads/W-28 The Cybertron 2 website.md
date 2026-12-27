@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · site (c2viz, session "Cybertron website") · touched 27 Dec (today)*
 
-> **Next:** The Society Eval mock (claude.ai artifact WkTyBfoG1REPbPxRUsUGQg, private to Zach) goes on being changed with him before anything is built in the site. 27 Dec: the wiki has two versions, 0.1 (Worlds 1 and 3) and 0.1.1 (World 2). Waiting: whether averages use all repeats, one numbering for wiki, engine log and benchmark before the next release, and his word to restart the site build
+> **Next:** The Society Eval mock (claude.ai artifact WkTyBfoG1REPbPxRUsUGQg, private to Zach) goes on being changed with him before anything is built in the site. Waiting: his yes to the numbering (benchmark 0.x holds engines 0.x.y, the first written 0.1.0), whether averages use all repeats, and his word to restart the site build
 
 ## What it is
 The Cybertron 2 website: home, runs page, run explorer with each day's messages; viewer files on the Hub so it runs with no server (static on Netlify)
