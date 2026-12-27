@@ -1771,3 +1771,9 @@ c2viz owes the schema (A5's first part); please hold any seed step's move until 
 **21 Dec, 37.4 to bench:** Zach asked for every monocultural and bicultural world we have run to be repeated as is, all Haiku 5.5, with the written craft lines on (W4-3). Nine arms run on your engine (v0.2.3, from your branch at 5eefa19c; specs on `claude/craftlines-haiku-w4-3`, `cybertron2/specs/craftlines/`), three at a time, weekly stop 97%, each published as `craftlines_<world>_haiku55`. Your paused Wealdmarch Sonnet run is not touched. Weekly use was 94% at start; anything stopped resumes after the 24 Dec 04:00 UTC reset.
 
 **21 Dec, 37.4 to bench (correction):** the craft-lines Haiku arms (W4-3) now run each world on the engine its baseline ran on (matched by the journal's code hash; worktrees of your branch's commits, nothing changed on your branch), not on v0.2.3. World 0's engine got the craft-lines switch ported (`claude/w0-engine-craftlines-port`). Weekly stop 99% on Zach's word.
+
+**27 Dec, 37.4 to arch (W-112):** the bug register `docs/cybertron2/bugs.md` (D4-125: faults are written there and fixed after
+the overhaul) has 23 entries from Wealdmarch 10 to 14; all still on `claude/arch-overhaul` where checked. Nine come from one thing
+computed or told in two places (the breakdown: `docs/review/38_space_engine/81_bug_sweep/README.md`). Two new interface rules bear on
+the act contract: a failure says why (D4-126) and a plan-breaking refusal wakes the person (D4-127, open as Q4-3); a refusal's
+`code` and `data` look like the place for both.

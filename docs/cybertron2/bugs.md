@@ -109,6 +109,133 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 - **Fix idea:** as Q4-3 settles; and for an ambiguous target, a refusal that names the choices ("there are two piles of timber
   here: Hugh's by the door and the common pile").
 
+### 6. A member who chooses to sleep at home sleeps outdoors when the beds are full (engine; confirmed)
+
+- **What happens:** the fallback onto the home's floor when its beds are taken covers only members who named no sleeping place. One who names their own house and finds no free bed is left outdoors, with no line saying why; a housemate who said nothing gets the floor.
+- **Evidence:** all five runs: of the mornings reading "You slept out", those where the person had chosen their own home: 58 of 288 (run 10), 202 of 352 (11), 150 of 265 (12), 198 of 365 (13), 80 of 144 (14). `docs/review/38_space_engine/81_bug_sweep/findings/sonnet_runs.md` §1.
+- **Code:** `night.py:375-433` (`sleeping_places`): a chosen sleeper skips the first loop, so never enters `homeless`, and the floor fallback reads `homeless` only.
+- **Why a fault:** D2-165 puts members with no bed on their home's floor; choosing that home should not take it away. Breaks D4-126 too (no reason given). A large share of the cold nights, and the hunger after them, come from this.
+
+### 7. Households are not told reliably that a child has grown, and caring for the youth is refused with a wrong reason (interface; confirmed)
+
+- **What happens:** the "X is grown now, a youth" event reaches carers only if they happen to notice it; the child's lines simply leave the message. Carers go on caring for weeks, and are refused with "there is no child called X here", which reads as "not here".
+- **Evidence:** three readers found it apart. About 1,500 to 1,700 care acts on youths across the five runs, the longest 78 days after; 368 of 516 carer and child pairs, and 74% of those concerned, never had the line. A parent in another household (run 11, Simon) cared for his grown children for three weeks, decided the other house was barred, and dismissed a true report. `docs/review/38_space_engine/81_bug_sweep/findings/refusals.md` §1, `haiku_players.md` §1, `sonnet_runs.md` §2-3.
+- **Code:** `life.py:208` (the event: no dawn delivery, no `about`); `verbs.py:3145-3149` (the refusal's reason).
+- **Why a fault:** D4-126: the reason is wrong (the person is here; they are no longer a child).
+
+### 8. A mended house still shows "a fresh crack" beside "is sound" (interface; confirmed)
+
+- **What happens:** repairing does not clear the record of the break, and the crack sign reads that record, not the building's level, so for up to two days after the mending one message says both. The daily line of what changed does not report a change between the upper levels, so no one is told it was mended, and housemates queue to mend it again.
+- **Evidence:** 2,449 morning messages across the five runs carry both; Haiku planned the refused repair in 17% of them, Sonnet and Opus in 8%. `docs/review/38_space_engine/81_bug_sweep/findings/sonnet_runs.md` §4, `haiku_players.md` §3, `refusals.md` §2.
+- **Code:** `verbs.py:2990-3024` (`_repair`); `signs.py:518-525` (`BROKE`, lingering `age <= 2`).
+
+### 9. Hunting parties never form: companions on a hunt are silently dropped (engine; confirmed)
+
+- **What happens:** people ask for company with `{"do": "hunt the wild", "with": ...}`; the party code knows only `"do": "gather"` and is handed the plans before act names are normalised, so everyone hunts alone and drives that need a crew are refused.
+- **Evidence:** acts with `with` on a hunt in the decisions: 219 (run 10), 98 (11), 346 (12), 89 (13), 31 (14), more for stalking and drives; one "You set out ... with" line in all five runs. Run 10, Baldwin (Opus), day 21: the drives were refused "even though the others said they had joined". `docs/review/38_space_engine/81_bug_sweep/findings/opus_runs.md` §1.
+- **Code:** `run.py:1062-1070` (`HP.resolve(w, plans)` on the raw acts); `parties.py:20-30` (`hunting`: `do == "gather"` only).
+- **Why a fault:** every cooperative hunt in these runs was a solo hunt; D4-126 too (the `with` vanishes without a word).
+
+### 10. Every household head is shown other households' rule breaches (engine; confirmed)
+
+- **What happens:** a breach of a household's rule is recorded without the household, and the line is shown to any head.
+- **Evidence:** run 10, days 8 to 16: heads read "Against the household's rule 1: Hugh's own rule takes the grain ..." about a Fielding; Richard (Reeve) saved it as "a strange note". `docs/review/38_space_engine/81_bug_sweep/findings/opus_runs.md` §3.
+- **Code:** `book.py:1205` (`_against`: no household); `book.py:1541` (`if head or ...`; the missed lines just above do check the household).
+
+### 11. A herded herd stops trampling but the sign still says it is trampling (report; confirmed)
+
+- **What happens:** herding a herd skips its whole wandering step, trampling included; the "are in the barley, trampling the young barley" sign does not ask whether it is held.
+- **Evidence:** run 14: the Fieldings herded and fenced for days against damage that had stopped after the first night. `docs/review/38_space_engine/81_bug_sweep/findings/haiku_players.md` §2.
+- **Code:** `herds.py:152-156` (`wander` returns when `held`; `trample` is called from it, line 189); `signs.py:248-252` (`ASTRAY`).
+
+### 12. Deaths by beasts, poison, childbirth and the road make no death event (engine; confirmed)
+
+- **What happens:** starvation and the night's deaths write a `death` event that those present notice; the deaths in `wild.py`, `life.py` (childbirth) and `roads.py` apply `die` and nothing else, so nobody present is told.
+- **Evidence:** run 11: 17 such deaths. `docs/review/38_space_engine/81_bug_sweep/findings/physics.md` §3.
+- **Code:** `world.py:925` (`p_die` writes no event); without one: `wild.py:675, 1738, 2549`, `life.py:453, 456`, `roads.py:294`; with one: `night.py:182-186`, `life.py:490-493, 530-533`.
+- **Why a fault:** the same thing (a death) is told by some paths and not others; one event from the primitive would make them agree.
+
+### 13. Killed on the day's first act, one is found dead at home, unhurt; and a beast can feed on a body indoors (engine; likely)
+
+- **What happens:** a bear lying up by its kill can kill a person as the act begins, which returns before the day's work is recorded; the body is then laid in the person's house as a death abed. Bodies are open to beasts whether indoors or not, so a brown bear fed on a body in Hayward House and lay up there.
+- **Evidence:** 6 of 13 bear and mushroom deaths whose place shows were laid at home; run 11, days 29 to 34, a bear cached a body in Hayward House, 27 "At Hayward House, a brown bear rose ..." lines to 11 people, and 7 deaths to bears on days 32 to 34 (the link of each death to this cache is inferred). `docs/review/38_space_engine/81_bug_sweep/findings/physics.md` §1-2.
+- **Code:** `verbs.py:896-901` (`cache_meet` returns before `worked` is set); `things.py:38-44` (`house_at_death` reads `worked`); `wild._dead_at`, `things.open_dead` (no indoor check; not read by me).
+
+### 14. The dead keep running their standing rules, and can die twice (engine; likely)
+
+- **What happens:** household and own rules run for a person who died earlier that day; two people died a second time, leaving two bodies.
+- **Evidence:** run 11 Agnes, run 13 Joan. `docs/review/38_space_engine/81_bug_sweep/findings/physics.md` §6.
+- **Code:** `book.py:1424-1440` (`_run` checks units, place and the rule, not `alive`).
+
+### 15. Moving goods out of a house store costs a unit, though the act list shows move at no cost (interface; likely)
+
+- **What happens:** a move out of a store is charged as taking (deliberately, W-102), while the table that gives the acts' costs gives `move` 0.
+- **Evidence:** about 450 such moves. `docs/review/38_space_engine/81_bug_sweep/findings/refusals.md` §4.
+- **Code:** `verbs.py:30` (`"move": ... "cost": 0`); `verbs.py:324-326` (out of a store: `VERB["take"]["cost"]`). Whether the menu prints the 0 is not checked.
+
+### 16. A refused move to store explains it falsely: "work done for your household puts what it gives straight into its store" (interface; confirmed)
+
+- **What happens:** the parenthesis is added to any refused move to store when some store holds the good; work goes to the worker's hands unless `for` names the household.
+- **Evidence:** run 10, Isolde (Opus), day 56: learned it as true and added `"for": "my household"` to every hunt, which then seemed to confirm it. `docs/review/38_space_engine/81_bug_sweep/findings/opus_runs.md` §4.
+- **Code:** `verbs.py:2225-2231`.
+
+### 17. Resending the plan at talk time adds the household's rules a second time (engine; likely)
+
+- **What happens:** the talk prompt says the whole plan given again replaces the one before; acts are replaced, rules are appended with new numbers.
+- **Evidence:** 17 identical same-day rule sets in run 12, 9 in run 10; run 12, Osbert, day 1: "Rule 1: at least 6 hen ..." and "Rule 2" alike. `docs/review/38_space_engine/81_bug_sweep/findings/opus_runs.md` §6.
+- **Code:** `prompt.py:988-990` (the promise); `book.py` near 896 (the append; not read by me).
+
+### 18. "Not done by the rules" does not say whose act failed (interface; likely)
+
+- **What happens:** a household rule run for a member who is away fails where they are, and the head reads the reason with no name: "there is no place called 'South Wood' here", while standing where South Wood is.
+- **Evidence:** run 10, Henry dropped a working firewood rule because it "keeps being refused". `docs/review/38_space_engine/81_bug_sweep/findings/opus_runs.md` §5, `refusals.md` §8.
+- **Code:** `book.py:1536-1539`.
+
+### 19. "make snares" tends the household's line instead (interface; likely)
+
+- **What happens:** snares are listed under both making and setting; a set technique named alone tends one's standing line (u2 §3), so a request to make snares takes the catch.
+- **Evidence:** run 10, day 28: Ellen, asked to make snares, took 2 hares from Godfrey's line, and Godfrey found it empty. `docs/review/38_space_engine/81_bug_sweep/findings/opus_runs.md` §2.
+- **Code:** `placed.py:393-402` (`named_alone`).
+
+### 20. Raw building ids are printed to people (report; likely)
+
+- **What happens:** "As you last saw them" is built with an empty map of names, so it falls back to the id ("reed_house, 3 days ago: ...").
+- **Evidence:** 2,741 messages across the five runs. `docs/review/38_space_engine/81_bug_sweep/findings/refusals.md` §5.
+- **Code:** `view.py:218-221` (`PC.beliefs_lines(..., {})`).
+
+### 21. An empty pin (`"pin": "[]"` or `[]`) is read as a note's name (engine; confirmed)
+
+- **What happens:** the empty case catches none, null and empty quotes, not an empty list, so it is refused "you have no note called '[]'".
+- **Evidence:** 1,088 Haiku replies, none from Sonnet or Opus. `docs/review/38_space_engine/81_bug_sweep/findings/haiku_players.md` §5.
+- **Code:** `perceive.py:835-851`.
+
+### 22. The partner line outlives the partner's death (interface; likely)
+
+- **What happens:** "Your partner: X." is cleared only by a perceived death event; finding or burying the body does not clear it (and see 12: many deaths make no event).
+- **Evidence:** `docs/review/38_space_engine/81_bug_sweep/findings/physics.md` §4.
+- **Code:** `perceive.py:655-659`.
+
+### 23. The weight limit is checked when the journey is chosen, not at departure (engine; likely)
+
+- **What happens:** goods received later that day are carried off over the limit.
+- **Evidence:** 47 of 620 departures over the limit, one at 117.7 of 10; 29 of them had been given goods that day. `docs/review/38_space_engine/81_bug_sweep/findings/physics.md` §5.
+- **Code:** not read by me.
+
+### Smaller, not yet checked against the code
+
+From the readers' accounts (`docs/review/38_space_engine/81_bug_sweep/findings/`): nothing says the hearth at home lights itself,
+and Haiku uses `fire` indoors hundreds of times a run (`haiku_players.md` §4, `refusals.md` §6); byre stalls are never explained
+(`opus_runs.md` §7); the evening invites a private word when the day's allowance is spent and never gives the count
+(`refusals.md` §7, `opus_runs.md` §8); "a infant" in the death line, milk on a herd with only a bull, names like "Godiva's child
+42" (`physics.md`); "You put 19 ... (0 went in)", goods in hand over the printed weight limit, repeated result lines and amounts
+near zero printed as "0" (`refusals.md`, `sonnet_runs.md`); the sound "the crack of hedges" read as a gap in a hedge
+(`haiku_players.md` §6).
+
+### Design questions the sweep raised (not faults)
+
+- Everyone takes the same shared job: many mend one house or bury one body (953 of the repair refusals, 337 of 409 burial
+  refusals), all refused correctly; who claims a shared task is a design call (`refusals.md` §3).
+
 ### Not bugs (kept so they are not found again)
 
 - **"Your offer O2253 is already open" after "You offered O2253"** (Wealdmarch 10, day 8, Ranulf): his plan and his talk reply both
@@ -122,5 +249,9 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
   lines promise failure odds that gathering and field work never roll, hunting weapons and dip nets never wear (Q-229).
 - The fishing bugs the live runs exposed (Q-79), the lamprey's run size (Q-106), wording bugs in household names and meal lines
   (L-178).
+
+Entries 6 to 23 come from the sweep of Wealdmarch 10 to 14 (`docs/review/38_space_engine/81_bug_sweep/`), checked against the
+code at 1c7681be: *confirmed* where the code was read and the journal shows it, *likely* where a reader traced it and the code
+was read only in part.
 
 Current as of 27 Dec 2026.
