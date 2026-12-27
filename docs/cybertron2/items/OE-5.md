@@ -1,7 +1,7 @@
 ---
 id: OE-5
 kind: offer
-title: "On Zach's word: push this branch's records straight to main (records land --push-main), do so for each new record, and write into CLAUDE.md his standing permission for every session to push records-only commits to main, in place of the pull-request route for sessions held to a claude/ branch; ask the bench session to land its 86 item files"
+title: "On Zach's word: make records reach main without anyone remembering: (1) CLAUDE.md gives every session his standing permission to push records-only commits to main; (2) records commit lands them on main by itself; (3) the stop check and the session brief name any records main lacks, and the nightly check turns red instead of only writing it in its summary; (4) land this branch's backlog; (5) message the bench session directly, since its branch lacks the rule and the land tool, to take them and land its 86 item files"
 owner: site
 state: open
 created: "2026-12-27"
