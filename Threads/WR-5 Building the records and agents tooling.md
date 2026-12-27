@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · critic · touched 27 Dec (today)*
 
-> **Next:** Waiting on Zach's word to merge: pull requests 138 (brought up to date), 196 (all-checks, and one command that merges, [[DR-9 A pull request is merged by one command, which refuses unless every…|DR-9]]) and 197 (settings and unreached code counted). Then the loader of [[WR-6 Every optional setting answered by every world, and counted|WR-6]] once arch and c2viz answer; runs linked to threads, loose entries, outlines
+> **Next:** NOT merged, waiting on Zach in the build chat: pull request 138 (green, six bot worlds unchanged), 196 (all-checks and the merge command) and 197 (settings and unreached code), both still running their checks. Zach said 'Yes, merge when green' in critic's chat; auto mode did not accept that from another chat, so Zach says it here. MERGED 27 Dec: 191, 192, 193. Second part, loose entries, measured: of 1,576 commits on no thread, 1,564 are from October and November, most from before threads were kept, so 'no thread' is the answer for them; code places a commit rightly 94% of the time when it is sure, but reaches only 45 of these. The 549 loose decisions, asks and notes: code is right about half the time (54% on 388 with a known thread), so not built; they need a model, after 31 Dec. Next: runs linked to threads, once the version registry (pull request 194, site) is on main
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in
