@@ -9,6 +9,7 @@ they have one, else derived (title from the first heading, summary from the prop
 
 Agents' verbs (each one call; see .claude/skills/records/SKILL.md):
   open X [entries|links|full] | why X | since [DATE] | sql [QUERY]   (threads as histories: tools/records_threads.py)
+  flags [X] | flag W-n --line ... | reply F ... | settle F --why ... | reject F --why ... | group NAME F...   (tools/records_flags.py)
   tree ID | area NAME | find WORDS | surface ID | status [--owner O] [--differ] | brief | digest
   new KIND --title T [--owner O] [--parent P] [--text X] [field=value ...]
   set ID field=value ...  |  link ID EDGE OTHER [--reason R]  |  close ID --by agent|zach|default|relayed [--note N]
@@ -50,7 +51,7 @@ PENDING = os.path.join(GITDIR, "records-pending.json")
 WHOAMI = os.path.join(GITDIR, "records-agent")
 TODAY = dt.date.today()
 
-ID_RE = r"(?:D(?:[0-9A-Z]|[A-Z][0-9])|H|[WQLOC](?:[0-9A-Z]|[A-Z][0-9])?)-\d+[a-z]?"     # kind, then the agent's code (DV-1), then a number
+ID_RE = r"(?:[DF](?:[0-9A-Z]|[A-Z][0-9])|H|[WQLOC](?:[0-9A-Z]|[A-Z][0-9])?)-\d+[a-z]?"     # kind, then the agent's code (DV-1), then a number
 # Every new id carries the code of the agent that made it (DV-1), so two sessions can never take the same id, whatever branch
 # each works on: W2-1 is 37.2's, QV-3 the c2viz session's, D4-9 37.4's. Ids made before 6 Dec keep their bare form (W-107, Q-63).
 # A session is given its code by its first record (tools/records_agents.py); `records agents` lists them.
@@ -798,6 +799,10 @@ def cmd_brief(web):
           "`records commit` (skill: .claude/skills/records). A promise or offer in a reply needs a record (stop check).")
     for line in main_news():
         print(line)
+    import records_flags
+    flags = records_flags.pooled(records_flags.for_me(records_flags.load()))
+    if flags:
+        print(f"flags for you ({len(flags)}; records flags):\n" + "\n".join(flags[:5]))
     live = [it for it in web.items.values() if it["kind"] == "thread" and not is_closed(it)]
     mine = [it for it in live if me and it.get("owner", "").startswith(me)]
     for st in ("active", "waiting"):
@@ -932,6 +937,8 @@ def cmd_set(i, pairs):
     if kv.get("by") == "zach" and not kv.get("answer") and not it.get("answer"):
         raise SystemExit("by=zach needs Zach's own words: add answer=\"...\" (D2-236)")
     it.update(kv)
+    if it["kind"] == "thread" and kv.get("state") and is_closed(it):
+        _no_open_flags(i)
     if it["kind"] == "thread":
         it["touched"] = TODAY.strftime("%-d %b")
         if kv.get("state"):
@@ -963,6 +970,14 @@ def cmd_link(i, edge, other, reason):
     return 0
 
 
+def _no_open_flags(i):
+    """The one place a flag blocks: a thread is not done while a flag on it is unanswered (WR-5)."""
+    import records_flags
+    left = records_flags.blocking(i)
+    if left:
+        raise SystemExit(f"{i} has open flags: {', '.join(left)}. Read them (records flags {i}), then settle or reject each with a reason")
+
+
 def cmd_close(i, by, note_text, state=None, answer=None):
     items = load_items()
     if i not in items:
@@ -978,6 +993,7 @@ def cmd_close(i, by, note_text, state=None, answer=None):
         if kids:
             raise SystemExit(f"{i} has open children: {', '.join(kids)}. Move each (set X parent=W-n), close it, "
                              f"or mark it (set X revisit=\"reason\") first (D2-236)")
+        _no_open_flags(i)
         it["state"] = state or "done"
         it["done"] = f"{state or 'done'} {TODAY.strftime('%-d %b')}" + (f": {note_text}" if note_text else "")
         it["table"] = "done"
@@ -1158,7 +1174,7 @@ def _attribution(agent: str = "") -> list:
 
 # ---------------------------------------------------------------------- land (WB-3; DR-2 (2); DE-5)
 # What a records-only pull request may hold: records-automerge.yml merges one that touches nothing else (`records scope`).
-RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|spec|proposals|guides)/|docs/cybertron2/(OPEN|WORK|DECISIONS|README|bugs)\.md$"
+RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides)/|docs/cybertron2/(OPEN|WORK|DECISIONS|README|bugs)\.md$"
                        r"|docs/coord/BOARD\.md$|docs/review/)")
 
 
@@ -1260,7 +1276,7 @@ def _land_once(main, ref, picks, to, by_pr, pr) -> str:
     attrs = os.path.join(tmp, "attributes")
     views = [os.path.relpath(v, ROOT) for v in VIEW_FILES.values()]
     with open(attrs, "w") as f:                       # the board is append-only: keep both sides; the views are rendered after
-        f.write("docs/coord/BOARD.md merge=union\n" + "".join(f"{v} merge=keep\n" for v in views))
+        f.write("docs/coord/BOARD.md merge=union\ndocs/cybertron2/flags/*.jsonl merge=union\n" + "".join(f"{v} merge=keep\n" for v in views))
     cfg = ["-c", f"core.attributesFile={attrs}", "-c", "merge.keep.driver=true", "-c", "merge.keep.name=keep ours"]
 
     def wgit(*a, check=True):
@@ -1828,6 +1844,29 @@ def main(argv=None) -> int:
     s = sub.add_parser("surface")
     s.add_argument("ids", nargs="+")
     s.add_argument("--closed", action="store_true")
+    s = sub.add_parser("flags", help="the flags for you; or on a thread, or one in full")
+    s.add_argument("x", nargs="?", default="")
+    s.add_argument("--all", action="store_true")
+    s.add_argument("--sources", action="store_true")
+    s = sub.add_parser("flag", help="a line on a thread (or to an agent) that must be looked at")
+    s.add_argument("on")
+    s.add_argument("--line", required=True)
+    s.add_argument("--kind", default="question")
+    for f in ("evidence", "about", "to", "group", "file", "source"):
+        s.add_argument("--" + f, default="")
+    s = sub.add_parser("reply")
+    s.add_argument("id")
+    s.add_argument("text")
+    s.add_argument("--to", default="")
+    for name in ("settle", "reject"):
+        s = sub.add_parser(name, help="a flag, several, or a whole group")
+        s.add_argument("ids", nargs="+")
+        s.add_argument("--why", required=True)
+        if name == "settle":
+            s.add_argument("--asked", default="", help="the ask that now puts it to Zach")
+    s = sub.add_parser("group", help="pool flags about one thing")
+    s.add_argument("name")
+    s.add_argument("ids", nargs="+")
     s = sub.add_parser("new")
     s.add_argument("kind")
     s.add_argument("--title", required=True)
@@ -1888,6 +1927,14 @@ def main(argv=None) -> int:
     for h in ("stopcheck", "commit-check"):
         sub.add_parser(h)
     a = ap.parse_args(argv)
+    r = _run(a)
+    if a.cmd not in ("flags", "render", "check", "scope", "check-commits", "branches", "vault", "export", "migrate", "stopcheck", "commit-check"):
+        import records_flags
+        records_flags.news()
+    return r
+
+
+def _run(a) -> int:
     c = a.cmd
     if c in ("new", "set", "link", "close", "decide", "commit"):
         sync_from_views()
@@ -1940,6 +1987,11 @@ def main(argv=None) -> int:
     if c == "commit-check":
         from records_hooks import commit_check
         return commit_check()
+    if c in ("flags", "flag", "reply", "settle", "reject", "group"):
+        import records_flags as F
+        return {"flags": lambda: F.cmd_flags(a.x, a.all, a.sources), "flag": lambda: F.cmd_flag(a), "reply": lambda: F.cmd_reply(a.id, a.text, a.to),
+                "settle": lambda: F.cmd_end("settle", a.ids, a.why, a.asked), "reject": lambda: F.cmd_end("reject", a.ids, a.why),
+                "group": lambda: F.cmd_group(a.name, a.ids)}[c]()
     if c in ("open", "why", "since", "sql"):
         import records_threads as T
         return {"open": lambda: T.cmd_open(a.id, a.depth), "why": lambda: T.cmd_why(a.x), "since": lambda: T.cmd_since(a.when, a.thread, a.all),

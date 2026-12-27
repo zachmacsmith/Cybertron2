@@ -19,7 +19,6 @@ import os
 import re
 import sqlite3
 import subprocess
-import sys
 
 import records as R
 
@@ -44,6 +43,8 @@ create table items(id text primary key, kind text, title text, state text, owner
 create table links(src text, edge text, dst text);
 create table threads(id text primary key, title text, owner text, typed text, state text, why text, first text, last text,
                      entries int, next text);
+create table flags(id text primary key, on_id text, about text, kind text, line text, evidence text, source text, by text, recipient text,
+                   state text, why text, owes text, grp text, at text);
 create virtual table search using fts5(id, kind, title, text);
 """
 FIELDS = """entries: one row per thing that happened. id is a commit's first 8 characters or an item's id; type is build, fix, check, design,
@@ -52,14 +53,16 @@ entry_threads: every thread an entry is on.   files: how is A, M or D.   changes
 items: every item on any branch; branch is empty for those here; fields is the whole head as JSON (json_extract(fields,'$.source'))
 links: src, edge, dst (parent, waits_on, relates, decides, replaces, ...)
 threads: typed is the state written, state the one worked out, why its reason
+flags: on_id is the thread, owes who has the next word, source the check that raised it, grp the group it is pooled in
 search: full text over entries and items: select id, title from search where search match 'tallow'"""
 
 
 # ---------------------------------------------------------------------- building
 def _stamp() -> str:
-    st = [os.stat(os.path.join(R.ITEMS, n)) for n in os.listdir(R.ITEMS)]
+    d = os.path.join(R.ROOT, "docs", "cybertron2", "flags")
+    st = [os.stat(os.path.join(f, n)) for f in (R.ITEMS, d) if os.path.isdir(f) for n in os.listdir(f)]
     import hashlib
-    raw = R.git("for-each-ref") + R.git("rev-parse", "HEAD") + str(R.TODAY) + str((len(st), max(s.st_mtime_ns for s in st))) \
+    raw = R.git("for-each-ref") + R.git("rev-parse", "HEAD") + str(R.TODAY) + str((len(st), sum(s.st_size for s in st), max(s.st_mtime_ns for s in st))) \
         + str(os.path.getmtime(os.path.abspath(__file__)))
     return hashlib.sha1(raw.encode()).hexdigest()
 
@@ -226,6 +229,10 @@ def build(c):
         for i, it in items.items()])
     c.executemany("insert into search values(?,?,?,?)", [(e[0], e[3], e[4], e[5]) for e in ents if e[6] != "item"]
                   + [(i, it.get("kind", ""), R.title_of(it), it.get("body", "") + " " + str(it.get("source", ""))) for i, it in items.items()])
+    import records_flags
+    c.executemany("insert into flags values(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
+        tuple(f[k] for k in ("id", "on", "about", "kind", "line", "evidence", "source", "by", "to", "state", "why", "owes", "group", "at"))
+        for f in records_flags.load().values()])
     c.executescript("create index a on entry_threads(thread); create index b on files(path); create index d on changes(item);"
                     "create index e on files(entry); create index f on entry_threads(entry);")
     # the threads: also those only a commit names
@@ -335,6 +342,8 @@ def resolve(c, x) -> tuple:
         return "thread", x
     if c.execute("select 1 from items where id=?", (x,)).fetchone():
         return "item", x
+    if c.execute("select 1 from flags where id=?", (x,)).fetchone():
+        return "flag", x
     if re.fullmatch(r"[0-9a-f]{7,40}", x):
         r = c.execute("select id from entries where commits like ? or id like ?", (f'%"{x[:8]}%', x[:8] + "%")).fetchone()
         if r:
@@ -349,6 +358,9 @@ def cmd_open(x, depth="page") -> int:
     if not what:
         print(f"{x}: not found. By words: records find {x}")
         return 1
+    if what == "flag":
+        import records_flags
+        return records_flags.cmd_flags(i)
     if depth == "links":
         return cap([f"  {e:<10}{d}  {cut(_title(c, d), 90)}" for e, d in c.execute("select edge, dst from links where src=?", (i,))]
                    + [f"  {e + ' of':<13}{s}  {cut(_title(c, s), 90)}" for s, e in c.execute("select src, edge from links where dst=? order by src", (i,))]
@@ -389,6 +401,8 @@ def _open_thread(c, i) -> int:
     out = [f"{cut(title, 200)} ({i}), {owner}",
            f"  {state}: {why}" + (f"  [the record says {typed}]" if differs(typed, state) else "")
            + (f"  [only on the branch {r[0]}]" if r[0] else "")]
+    import records_flags
+    out[1:1] = records_flags.on_thread(i)
     body = R._body_md({"body": r[1], "title": title})
     if body:
         out.append("  what: " + cut(body, 280))
