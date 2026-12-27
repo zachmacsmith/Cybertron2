@@ -64,7 +64,7 @@ continued from any committed step.
   `charts/catalog.json`, a line a run: id, start, parent, who played in words (`cast`, for a title), world, seed, models by role, engine, outcome, and the runs it compares with (`repeats`, `swaps`,
   `references`).
 - **Publish:**
-  - both kinds of table, the analysis tables, the chart file with its catalogue line, and the dataset card;
+  - both kinds of table, the analysis tables, the chart file with its catalogue line, and the dataset's README, made from what is published (totals, benchmark, engine versions, experiments; no list of runs);
   - through the privacy gate (this machine's session, container, account and organisation ids and the account email replaced and
     then scanned for, as `cybertron2/publish_hf.py` and cybertron 1's publisher do);
   - only with `--push`;

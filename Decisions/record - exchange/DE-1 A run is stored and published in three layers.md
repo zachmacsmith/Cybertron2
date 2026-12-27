@@ -22,7 +22,6 @@ conversation (23 Dec: "Yes implement those updates")
 
 
 ## Mentioned by
-- [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]
 - [[LE-2 Better views of each world on the website's Worlds tab|Better views of each world on the website's Worlds tab (LE-2)]]
 - [[OE-1 Extend proposalsrun_data_interface.md|Extend proposals/run_data_interface.md (OE-1)]]
 - [[A fixed data interface for runs versioned shapes, one read layer…|A fixed data interface for runs: versioned shapes, one read layer…]]
