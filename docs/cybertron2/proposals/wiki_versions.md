@@ -1,6 +1,7 @@
 # Wiki versions: a wiki, a changelog and a list of known faults for each benchmark version
 
-**Status:** discussion (27 Dec 2026). A first wiki, of one version, is in the Society Eval mock. Nothing else is built.
+**Status:** discussion (27 Dec 2026). The wiki for Society Eval 0.1 is in the mock, with its changes, faults and runs. Nothing is built in
+the site.
 
 **Owner:** site. The version tags are `engine_lines.md`'s (arch, bench); the fault list is 37.4's (`bugs.md`).
 
@@ -29,17 +30,17 @@ runs played on it and its known faults, so a reader of a run can see which rules
 
 ## What stands today (measured 27 Dec)
 
-- Society Eval 0.1 spans three engines, one a world: v0.0 (the Scattering), v0.1 (Fallowmere) and v0.2.x (Wealdmarch). One wiki can cover
-  them, with a note where a world differs.
-- Between v0.0 (00c8cb9b) and v0.2.2 (1c7681be), nine crafts, two goods and a few physics settings differ in number, and one way of
-  working is added; so a tables changelog is short and can be made by script.
-- The first wiki in the mock was written from `main` (5542d5a4, 24 Dec), **not** from those engines. Its pages must be checked against
-  them before it can be called 0.1's.
+- Society Eval 0.1 spans **two** engines, by the hash of every engine file each run recorded: 00c8cb9b for Worlds 1 and 3 (00c8cb9b and
+  008566eb hold the same engine files) and 1c7681be for World 2. Some later runs add only who plays a household's head and a crash fix.
+- The 0.1 pages (`docs/review/44_wiki_check/v0.1/`) were checked against those two, with a note at each place where World 2 differs.
+- Of 40 faults listed, 33 stand in both engines and 7 only in the engine of Worlds 1 and 3 (one, childhood memories, treats
+  models differently: only Haiku models are shown them).
 
 ## Open questions
 
-1. One wiki for each benchmark release (recommended), or one for each engine version.
-2. Whether the first is made for 0.1, the version the published results come from (recommended), or waits for 0.2.
+1. One wiki for each benchmark release (built so), or one for each engine version.
+
+Answered: the first is made for 0.1 (Zach, 27 Dec: "Yes, make the 0.1 wiki now").
 
 ## Affects
 
@@ -48,6 +49,8 @@ LE-4, L-129, LR-9, W-223, W4-4.
 ## History
 
 - **27 Dec 2026:** written from Zach's description, after the first wiki was put in the mock.
+- **27 Dec 2026, later:** Zach: "I imagine I would have future sets. Yes, make the 0.1 wiki now". Built in the mock: one data file a version, a
+  picker that appears with a second version, addresses that name the version, and a link from each run to its own version's rules and faults.
 
 ## Sources
 

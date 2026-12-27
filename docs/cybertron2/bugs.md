@@ -253,6 +253,18 @@ in practice Haiku (`life.py:190`, `prompt.py:673`); people are told making works
 capable, where the code uses 55% and 80% for most crafts and 35% and 65% for the hardest (compare Q-229); a head's order to
 forage does nothing for children where wild food is on, as the craft that replaced it is not open to them.
 
+### Which engines of Society Eval 0.1 each stands in (27 Dec)
+
+Every entry above was read in both engines the 0.1 runs used (00c8cb9b for Worlds 1 and 3, 1c7681be for World 2): entries 1 to 24 and nine
+of the smaller ones stand in both, with file and line for each in `docs/review/44_wiki_check/v0.1/faults.json`. Seen since in runs: 13, 14,
+17, 20 and 23, and childhood memories shown to Haiku models only (0 of 1,440 morning messages in m5_opus56, 857 of 7,494 in a World 2 run).
+
+Only in Worlds 1 and 3, fixed before World 2 and not registered until now (`faults_fixed.json` there): people born in a run never given the
+goal (0 of 225 memory openings in m5_opus56, against 335 of 335 for founders; D5-22); a plough or hoe digs in a standing crop beside bare
+ground (D5-24, D5-29); an overloaded traveller's "go" misread, so none set out (0 of 108; 0 of 26 in m5_opus56); a claim on another's
+building or herd gives full rights (D5-20); "keep at least N" over several goods keeps N of each; a hungry person not told which rule kept
+food back; rats' sudden illness at its cap in every home (D5-15).
+
 ### Design questions the sweep raised (not faults)
 
 - Everyone takes the same shared job: many mend one house or bury one body (953 of the repair refusals, 337 of 409 burial
