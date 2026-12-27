@@ -459,8 +459,8 @@ def _open_item(c, i) -> int:
             out.append(f"  {k.replace('_', ' ')}: {cut(f[k], 400)}")
     for e, d in c.execute("select edge, dst from links where src=? limit 8", (i,)):
         out.append(f"  {e}: {cut(_title(c, d), 90)} ({d})")
-    for s, e in c.execute("select src, edge from links where dst=? and edge!='relates' limit 6", (i,)):
-        out.append(f"  {e.replace('_', ' ')} (of {s}): {cut(_title(c, s), 90)}")
+    for s, e in c.execute("select src, edge from links where dst=? and (edge!='relates' or ?='deferred') limit 6", (i, kind)):
+        out.append(f"  {'taken up by' if e == 'relates' else e.replace('_', ' ') + ' of'}: {cut(_title(c, s), 90)} ({s})")
     n = c.execute("select count(*) from entries where placed!='item' and names(line || ' ' || text, ?)", (i,)).fetchone()[0]
     return cap(out, f"{n} commits name it. More: open {i} full | links; why {i}")
 

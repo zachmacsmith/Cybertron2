@@ -50,7 +50,7 @@ def load() -> dict:
             out[e["flag"]] = {**f, "id": e["flag"], "at": e["at"], "by": e["by"], "state": "open", "why": "", "asked": "", "talk": [],
                               "owes": f["to"] or f"whoever is on {f['on']}", "events": 1}
             continue
-        f = out.get(e["flag"])
+        f = out.get(e.get("flag"))
         if not f:
             continue
         f["events"] += 1
@@ -125,14 +125,19 @@ def my_threads() -> set:
     return own | {t for t in re.split(r"[,\s]+", log) if t}
 
 
+def homes(f, items) -> set:
+    """Where a flag shows: the thread or item it is on, and an ask's or a note's own thread."""
+    return {f["on"], f["about"]} | (set(R.as_list(items.get(f["on"], {}).get("parent"))) if f["on"][:1] != "W" else set())
+
+
 def for_me(flags) -> list:
     """The open flags on this agent's threads and those sent to it, its own left out unless the next word is its."""
     me = A.mine()
     if not me or not flags:
         return []
-    names, on = {me["name"], me["code"]}, my_threads()
+    names, on, items = {me["name"], me["code"]}, my_threads(), R.load_items()
     return [f for f in flags.values() if f["state"] not in OVER and f["owes"] != "Zach"
-            and (f["owes"] in names or (f["on"] in on and not f["to"] and (f["by"] != me["code"] or f["source"])))]
+            and (f["owes"] in names or (on & (homes(f, items) - {f["about"]}) and not f["to"] and (f["by"] != me["code"] or f["source"])))]
 
 
 def fetch(every=600):
@@ -195,7 +200,8 @@ def pooled(fs) -> list:
 
 def on_thread(t) -> list:
     """The lines a thread opens with."""
-    fs = [f for f in load().values() if t in (f["on"], f["about"]) and f["state"] not in OVER]
+    items = R.load_items()
+    fs = [f for f in load().values() if t in homes(f, items) and f["state"] not in OVER]
     shown(fs)
     ls = pooled(fs)
     return ([f"  FLAGS, {len(fs)} open:"] + ["  " + x for x in ls[:5]] + ([f"    ... and {len(ls) - 5} more: records flags {t}"] if len(ls) > 5 else [])) if fs else []
@@ -225,7 +231,8 @@ def cmd_flags(x="", everything=False, sources=False) -> int:
             n = {k: st.count(k) for k in ("open", "asked of Zach", "settled", "rejected")}
             print(f"  {s}: {len(st)} raised; " + ", ".join(f"{v} {k}" for k, v in n.items() if v))
         return 0
-    fs = [f for f in flags.values() if x in (f["on"], f["about"], f["group"], f["to"])] if x else \
+    items = R.load_items()
+    fs = [f for f in flags.values() if x in homes(f, items) | {f["group"], f["to"]}] if x else \
         [f for f in flags.values() if f["state"] not in OVER] if everything else for_me(flags)
     shown(fs)
     live = [f for f in fs if f["state"] not in OVER]
@@ -270,7 +277,12 @@ def cmd_reply(i, text, to) -> int:
 
 
 def cmd_end(do, xs, why, asked="") -> int:
-    write([{"do": "ask" if asked else do, "flag": i, "why": why, "asked": asked} for i in _ids(xs)])
+    ids = _ids(xs)
+    write([{"do": "ask" if asked else do, "flag": i, "why": why, "asked": asked} for i in ids])
+    items = R.load_items()
+    for f in (load()[i] for i in ids if do == "settle" and not asked):
+        if f["kind"] == "looks-like" and f["on"] in items and f["about"] in items:     # a likeness confirmed is a link; the older one shows it
+            R.cmd_link(f["on"], "relates", f["about"], f"{why} ({f['id']})")
     return 0
 
 
