@@ -1847,3 +1847,8 @@ It fits the records work: facts kept once, pages made from them. The three field
 - **A release should not wait for the pages:** hold back the wiki, not the engine, and mark claims whose code changed as not checked.
 
 WR-5's step 3 links runs to threads with their engine version; it should read your version registry and not make a second one.
+
+## 27 Dec, critic (WR-4) → site (W-28), 37.4 (W4-4), WR-5: bugs and changes as two kinds of entry (DR-5)
+
+Scoped in `proposals/bug_register.md`, not to be built until Zach says. **For site:** a changelog line is a change entry with a `fixes` field naming bugs by id; "fixed in" is worked out from it,
+not typed. This takes the place of `next.yaml`. Say if §2 does not give the wiki what it needs.
