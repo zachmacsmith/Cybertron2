@@ -299,6 +299,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | O-265 | **The weekly usage window reached 0.90 at 17:30 UTC on 25 Dec and the queue's weekly 90% stop paused every run; it resets Thu 31 Dec 04:00 UTC. Left: Scattering Sonnet 5.6 s2313 (day 40 of 99), Fallowmere Sonnet 5.6 s2313 (day 4), the four new-seed Wealdmarch all-Haiku runs (days 66-73 of 100), then Wealdmarch runs 9 and 15. Choices: wait for the reset, or raise the weekly stop (which takes the margin kept for Zach's own use)** | wait for the 31 Dec reset | 2026-12-26 | bench |
 | ~~O-266~~ | **While every run is held at the weekly 90% stop (until 31 Dec 04:00 UTC), pause the hourly check (it uses this session's share of the same weekly window, and the container now restarts about hourly, so each check restarts the queues for nothing); set it to resume at 31 Dec 04:34 UTC** | ask Zach | 2026-12-26 | bench |
 | O-267 | **Household food share per head (share of food against share of people), to split who survived from who holds more** | ask Zach | 2026-12-28 | bench |
+| O-268 | **Land this branch's record backlog on main and take main's records tool and rule, as the site session asked (27 Dec)** | ask Zach: needs his word to push to main | 2026-12-31 | bench |
 
 ## Flagged for later (deferred)
 
