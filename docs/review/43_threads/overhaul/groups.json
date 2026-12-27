@@ -9,7 +9,7 @@
  {
   "id": "survey",
   "title": "Reopened: a survey of the engine's patterns",
-  "summary": "The hunting build showed how easily hand-written special cases break things. The whole engine was surveyed and a first target drawn.",
+  "summary": "Reopened over the prompt that had dropped acts, and over mechanisms built for one special case at a time (Zach, looking back). The whole engine was surveyed and a first target drawn.",
   "from": "2026-11-24",
   "to": "2026-12-06"
  },
@@ -37,7 +37,7 @@
  {
   "id": "locality",
   "title": "Redirected twice: one feature, one folder",
-  "summary": "The goal became that an agent changing a feature reads only its folder. A second redirect stopped new carving until the core was untangled. Stopped at Zach's word on 11 Dec.",
+  "summary": "The goal became that an agent changing a feature reads only its folder. A second redirect stopped new carving until the core was untangled. Stopped on 11 Dec for exams, holidays and experiments, not for a fault in it.",
   "from": "2026-12-09 17:30",
   "to": "2027-01-01"
  }

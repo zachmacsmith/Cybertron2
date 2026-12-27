@@ -8,6 +8,7 @@
 
 <name> is a key of threads.json (website, hunting, overhaul, benchmark): the thread ids it gathers, the paths that place a commit
 with no thread, and `not`, words that mark a commit as another thread's although it carries one of these ids (ids once clashed).
+notes.json holds reasons given later, each with the date it is about and the date it was said.
 What happened (entries) is kept apart from how it is grouped (groups.json, by a model, so it can be redone).
 """
 import json, os, re, subprocess, sys
@@ -87,6 +88,10 @@ def build():
             ents.append(dict(when=i["created"], type=names[i["kind"]], line=f"{r.short_title(i)} ({i['id']}, {i.get('state')})", placed="item",
                              other_thread="", commits=[], text=i.get("body", "").strip(), files=[f"I docs/cybertron2/items/{i['id']}.md"], links=links))
     at = lambda e: e["when"] if len(e["when"]) > 10 else e["when"] + " 23:59"   # an item has only its day
+    notes = os.path.join(DIR, "notes.json")                     # looking back: said later, kept beside what it explains, never instead of it
+    for x in json.load(open(notes)) if os.path.exists(notes) else []:
+        ents.append(dict(when=x["about"], type="looking back", line=x["note"], placed="note", other_thread="", commits=[], files=[],
+                         text=f"{x['by']}, {x['said']}, looking back"))
     ents.sort(key=at)
     groups = json.load(open(os.path.join(DIR, "groups.json")))
     for n, e in enumerate(ents, 1):
@@ -110,7 +115,7 @@ def build():
 
 
 def row(e):
-    return f"- {e['n']}. {e['when'][5:]} {'~' if e['placed'] == 'files' else ''}**{e['type']}** {e['line'][:170]}" + (f" [{e['other_thread']}]" if e["other_thread"] else "")
+    return f"- {e['n']}. {e['when'][5:]} {'~' if e['placed'] == 'files' else ''}**{e['type']}** {e['line'][:170] if e['placed'] != 'note' else e['line'] + ' (' + e['text'] + ')'}" + (f" [{e['other_thread']}]" if e["other_thread"] else "")
 
 
 def main(a):
