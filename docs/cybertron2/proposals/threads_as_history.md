@@ -82,6 +82,16 @@ The right one was in the first four for 4, in the first ten for 8. The two misse
 changed vocabulary altogether; matching by meaning, or against each idea's whole history, is the next thing to try. Whether the model's
 step rejects the other nine well is not tested, and matters more: false links would make the web useless.
 
+### Where threads touch
+
+Three larger threads rebuilt on 27 Dec turned out to be one story, and two of them had changed the same engine files on two branches with
+nothing on one side naming the other. So:
+
+- **A thread's page shows what it touched:** the threads that opened from it, stopped it, or changed the same files at the same time.
+- **Code finds overlap,** since it needs no judgement: two unmerged branches changing the same files raise a possible clash on both
+  threads.
+- **A plan that is left is an entry:** when work departs from its written plan, the entry says so and why.
+
 ### Reading it
 
 - `thread W-28`: groups, one line each; then one group; then one entry in full.
@@ -130,6 +140,7 @@ spec/process/how_we_work.md; tools/records.py (`pack`, `log`, `show`); the recor
   clash, then that it is for handing work to new agents. Trial built the same day.
 - **27 Dec 2026:** the outline matched Zach's memory, and the ideas found were the ones he would have named. Added at his questions: the
   guide layer, and catching returning ideas, with a first test of the shortlist.
+- **27 Dec 2026:** three messier threads rebuilt at Zach's ask; "Where threads touch" added from what they showed.
 
 ## Sources
 
