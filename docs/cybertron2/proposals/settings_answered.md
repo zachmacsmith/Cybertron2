@@ -1,6 +1,6 @@
 # Every optional setting is answered by every world, never silently left off
 
-**Status:** partly accepted: DR-6 (27 Dec 2026: that it is counted and flagged); how, discussion. Nothing built. **Owner:** critic; builder WR-5's session. **Thread:** WR-6.
+**Status:** accepted: DR-6, DR-7, DR-8 (27 Dec 2026). Nothing built. **Owner:** critic; builder WR-5's session. **Thread:** WR-6.
 
 ## Summary
 
@@ -23,7 +23,7 @@ Limits: this counts files, not runs, and finds settings by how the code reads th
 
 1. **One list of settings**, each with what it does, since when, its thread and what a world loses without it. A new switch not on the list fails the checks.
 2. **A world answers each one:** on, or off with a reason. A world that leaves one out does not load, and the message names it. A name the engine does not know is refused too, so a misspelt setting is not lost.
-3. **On by default for new worlds.** The generator writes every setting on; turning one off is what takes the reason. (Asked, QR-9.)
+3. **On by default for new worlds.** The generator writes every setting on; turning one off is what takes the reason. (DR-7.) A comparison already under way keeps the settings it began with (critic's reading, said to Zach with the question).
 4. **Said where it is seen:** before a run starts, in its record and on its page: "played without: varied weather (reason)".
 5. **Counted:** how many worlds and how many runs use each setting; one that no recent world uses is flagged on its thread, in the weekly sweep.
 6. **Fewer switches.** Where a new version replaces an old one, the old one goes (DR-1) and the switch with it. A switch stays only for something a world may really lack, or a comparison being run.
@@ -41,5 +41,8 @@ Old world files get their present answers written in once by a script, marked "n
 
 ## History
 
+- 27 Dec 2026: accepted in part: DR-8 (The engine keeps one list of every optional setting, and a switch not on it fail).
+- 27 Dec 2026: accepted in part: DR-7 (A new feature is on by default in every new world; turning one off is what needs).
 - 27 Dec 2026: accepted in part: DR-6 (Every optional setting of the engine is counted and flagged: a world that leaves).
 - 27 Dec 2026: written at Zach's word: "I feel like I keep building things and then agents make the default for it to be off and then worlds just silently don't implement it."
+- 27 Dec 2026: accepted by Zach: "I agree with your 1-5, all are good. New features on by default in every new world." New worlds have the varied weather on by the same rule (QR-10).
