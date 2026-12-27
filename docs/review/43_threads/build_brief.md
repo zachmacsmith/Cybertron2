@@ -46,3 +46,24 @@ Merging to `main`, opening a pull request, and switching on any schedule are not
 - Weights: rule, ruling, remark; everything starts at the lowest its words allow.
 
 Take these, say so, and make each easy to change.
+
+## Second part (27 Dec): from a base to histories that say why
+
+Critic put this plan to Zach, ending "Should I send the build chat that plan: open the pull request now, then do steps 2 to 4?" Zach: "yes". Step 1 as put to Zach was "Merge this base, so new work
+starts landing on threads properly".
+
+Measured on the branch: 5,702 entries, of which 2,126 (37%) are on no thread; all 205 threads have entries; no link to a published run; no written outlines.
+
+| | Step | Done when |
+|---|---|---|
+| 1 | Open the pull request (answers QC-1); merge when its checks pass, as DA-4 says | on `main`; the other sessions told on the board which commands went (`show`, `ls`, `log`, `pack`) and what replaces them |
+| 2 | Place the loose entries | code first (files, dates, neighbours, branch), a model only for what is left; each placement marked a guess, with what made it, and undoable; a sample of 50 checked by hand and the share right reported; "belongs to no thread" is an allowed answer |
+| 3 | Link runs to threads | each published run is an entry on the thread it served, with its date, world, engine version, models and purpose (benchmark, calibration, test) where the record says; unknown is written as unknown |
+| 4 | Written outlines, and reasons | below |
+
+**Step 4.** The middle model writes an outline for a thread: phases, turning points, why. It is labelled as a model's reading that may be wrong, stored apart from the entries, lists the entries it read,
+and `open` shows how many are newer. Each reason points to the entry that gives it; where none does, it says "reason not recorded" and never supplies one. Pausing a thread or changing its direction asks the
+agent for the reason. Missing reasons for past threads are listed for Zach, whose answers are kept as recalled later, not as records of the time. Start with five active threads and
+show Zach one before doing more. The website thread's outline (in this folder) is the one Zach checked against memory: use it as the test.
+
+**Limits:** the week's usage resets 31 Dec 04:00 UTC, so do steps 1 and 3 and the code half of 2 first, and leave the bulk of the model reading until then. The first part's rules still hold. Nothing is scheduled.

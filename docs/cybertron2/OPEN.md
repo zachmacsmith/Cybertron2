@@ -466,6 +466,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | OR-9<!--r:4c0725--> | **Build the weekly sweep over old threads and runs**: Offered to Zach 27 Dec; proposals/regular_sweeps.md. Number 9 in docs/review/43_threads/offered.md | wait for Zach's go | | critic |
 | OR-10<!--r:afb4da--> | **Set up the two engine lines, frozen and next, with runs labelled by purpose**: Offered to Zach 27 Dec; proposals/engine_lines.md. Number 11 in docs/review/43_threads/offered.md | wait for Zach's go | | critic |
 | OC-1<!--r:ff50c6--> | **Test the returning-ideas check on returns it was not tuned on, named by Zach**: Offered 27 Dec. The check was partly fitted to its eight known returns: the line on broad 'major' ideas was aimed at the missed L-106. Zach is also asked which of eight unjudged matches are real: W-72 and L-114, W-81 and L-114, W-80 and L-137, LE-1 and L-173, LE-1 and L-70, W-75 and L-103, W4-3 and L-204, W-234 and L-206. One middle-model reading, about 90,000 tokens, after usage resets on 31 Dec | wait for Zach to name the returns | | records-build |
+| OR-11<!--r:089df8--> | **Second part of the records tooling: place the loose entries, link runs to threads, written outlines with reasons**: Offered and agreed 27 Dec (Zach: 'yes'); the brief is docs/review/43_threads/build_brief.md, second part; built under WR-5 | agreed; being built | | critic |
 
 ## Flagged for later (deferred)
 
