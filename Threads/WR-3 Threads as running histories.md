@@ -32,8 +32,10 @@ started
 
 
 ## Mentioned by
+- [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]
 - [[LR-5 Experiments linked to threads|Experiments linked to threads (LR-5)]]
 - [[LR-6 Gaps flagged in the guide layer|Gaps flagged in the guide layer (LR-6)]]
 - [[LR-7 Reasons asked of Zach and kept as looking-back notes on earlier…|Reasons asked of Zach and kept as looking-back notes on earlier… (LR-7)]]
 - [[LR-8 Ideas Zach is likely to come back to marked as such when he says…|Ideas Zach is likely to come back to marked as such when he says… (LR-8)]]
+- [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]

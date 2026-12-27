@@ -17,5 +17,6 @@ conversation (22 Nov: "conversation (22 Nov: "Stop adding the claude session lin
 
 
 ## Mentioned by
+- [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - *and 1 index or audit notes*

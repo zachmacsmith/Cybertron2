@@ -32,7 +32,7 @@
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 
-## Active threads (38)
+## Active threads (39)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -117,6 +117,8 @@
   next: Zach to review enforcement_redesign.md and its four open questions (QR-1 to QR-4); arch (WA-6) and c2viz…
 - [[WR-3 Threads as running histories|Threads as running histories (WR-3)]]  
   next: Zach: look over the 22 suggested links between old ideas and later work that no record holds, and whether to…
+- [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]  
+  next: Zach: whether to build the registry first; the areas; whether agents may start agents
 
 **site**
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  

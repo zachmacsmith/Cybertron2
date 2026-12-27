@@ -1,0 +1,33 @@
+---
+id: WR-4
+kind: thread
+state: active
+updated: "2026-12-27"
+---
+
+# Agents that register themselves, standing roles, and how agents read… (WR-4)
+
+*active · critic · touched 27 Dec (today)*
+
+> **Next:** Zach: whether to build the registry first; the areas; whether agents may start agents
+
+## What it is
+Zach, 27 Dec, from a note to himself: an agent registers itself, ids sort themselves out, agents hold roles (reviewer, bug finder), subagents are logged under it; plus the main ways agents interact with threads, and the repository's main areas
+
+## Done so far, and what is left
+started
+
+## Where
+- `proposals/agents_registry.md`
+
+
+## Linked
+- parent: [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]
+- relates: [[DV-1 Every new record id|Every new record id (DV-1)]]
+- relates: [[LR-2 The records tooling's session registry|The records tooling's session registry (LR-2)]]
+- relates: [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]]
+- relates: [[WR-3 Threads as running histories|Threads as running histories (WR-3)]]
+
+
+## Mentioned by
+- [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]

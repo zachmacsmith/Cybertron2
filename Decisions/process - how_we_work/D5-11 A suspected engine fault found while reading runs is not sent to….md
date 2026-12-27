@@ -32,6 +32,7 @@ conversation (28 Nov: "Can you stop instantly sending everything to stable to fi
 - [[Q-246 Whether a slaughter should let one name which beast|Whether a slaughter should let one name which beast (Q-246)]]
 - [[W-209 Two arms on a cut-down Fallowmere|Two arms on a cut-down Fallowmere (W-209)]]
 - [[O-215 Fix the plough and hoe to break unbroken ground before turning a…|Fix the plough and hoe to break unbroken ground before turning a… (O-215)]]
+- [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[Each craft's lines by familiarity|Each craft's lines by familiarity]]
 - [[Suspected engine faults found while writing the craft lines (W-205…|Suspected engine faults found while writing the craft lines (W-205…]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
