@@ -47,12 +47,28 @@ One file for each change to what the engine does or tells people. It goes in the
 | Field | |
 |---|---|
 | line | frozen or next (`engine_lines.md`). A fix put in both is two changes, naming the same bug |
-| kind | number (from, to), rule, message, fix, or "no change to the rules" |
+| kind | number (from, to), rule, message or fix |
+| part, size | the engine part; headline or detail |
 | what | one line in a reader's words |
 | fixes | the bugs, by id: whole, or in part with what is left |
 | guard | the test seen to fail before and pass after, or "none" and why |
 | causes | bugs later traced to it |
 | version | empty until a release fills it in |
+
+### What counts as a change
+
+Not every edit. **An entry is made only when a run could go differently or a person be told something different:** a number, a rule, an act, a message, a fix. Moving code
+about needs none: the pull request says "no change to the rules", and the behaviour check shows it.
+
+- **One entry for one thing a reader would notice,** however many commits made it. Commits point to the entry.
+- **Each has a part** (fire, farming, births ...), the same list as bugs use, **and a size:** headline or detail.
+- **A version's page has three depths:** a paragraph on what is different, by an agent; the headlines under each part; every detail, folded away.
+- **A new 0.x also says what cannot be compared** with the version before.
+- **A system replaced whole** is one headline, "how it works now", with a link to its wiki page. Its small differences are not listed one by one.
+
+**The first big one is 0.2.0.** From 0.1.1 to the overhaul's branch is 274 commits to the engine, most of them moving code (27 Dec). Changes there were not written as entries, so
+its list is made once, afterwards: the commits that say they change behaviour, the tables compared by script, the features new since, and an agent's reading of each part. It says on its face
+that it was put together afterwards and may miss things. From then on entries are made as work is done.
 
 ## 3. What is worked out
 
@@ -82,7 +98,7 @@ A version's changelog is its changes. Its known faults are the bugs it has. A bu
 - `bug seen B4-12 --run R2 --day 3` · `bug check B4-12 --version 0.1.0 --yes run.py:705`
 - `bugs [--version 0.1.1] [--part fire] [--open]` · `open B4-12`
 - `change new "what" --fixes B4-12 --line next --guard tests/...`
-- **A pull request that touches the engine's files and adds no change fails.**
+- **A pull request that touches the engine's files needs a change entry, or the line "no change to the rules"** with the behaviour check agreeing.
 
 ## 6. What moves in
 
@@ -122,6 +138,7 @@ The two meet at one field, `fixes`. Its form is agreed here first.
 - **27 Dec 2026:** written from Zach's note ([[DR-3 The bug register is a set of formatted entries that tools can search…|DR-3]]).
 - **27 Dec 2026:** three fields added for the wiki made from this register (`wiki_versions.md` §2, site): stands in, for readers, only for. Its 40 checked faults can move in.
 - **27 Dec 2026:** scoped in full at Zach's asking ([[DR-5 Every bug has an identifier and says which engine version it was…|DR-5]]): fixes are entries of their own, and whether a bug is fixed is worked out from them. Replaces the typed "fixed", "fixed in" and "stands in".
+- **27 Dec 2026, later:** what counts as a change, after Zach asked if every change can realistically be listed, and suggested grouping by area for big versions.
 
 ## Sources
 
