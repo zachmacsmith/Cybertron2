@@ -43,7 +43,10 @@ One file in `docs/cybertron2/items/`, beside threads and decisions, with an id t
 | found by | an agent, a sweep, a test world, an interview |
 | breaks | the decision or data it contradicts |
 | guard | the check that now catches it, or none |
+| stands in | for each engine version with published runs: yes, no or not checked, with the line of code read |
 | fixed in | commit and engine version |
+| for readers | a plain title, what happens, and what to be careful of in results (the wiki shows this, not the engineers' text) |
+| only for | the models it affects, if not all |
 | links | same cause as, duplicate of, thread |
 
 Below the fields, the text as now: what happens, why it is a fault, the fix idea.
@@ -81,6 +84,7 @@ each of them again. Its cost: a change to `tools/records.py`, so a branch and pu
 ## History
 
 - **27 Dec 2026:** written from Zach's note ([[DR-3 The bug register is a set of formatted entries that tools can search…|DR-3]]).
+- **27 Dec 2026:** three fields added for the wiki made from this register (`wiki_versions.md` §2, site): stands in, for readers, only for. Its 40 checked faults can move in.
 
 ## Sources
 
