@@ -1,0 +1,23 @@
+{"id": "R.1", "date": "2026-12-27", "task": "Handover test: rebuilt thread", "type": "general-purpose", "model": "middle", "threads": ["W4-4"], "key": "a4c38fb614"}
+{"id": "R.2", "date": "2026-12-27", "task": "Handover test: current records", "type": "general-purpose", "model": "middle", "threads": ["W4-4"], "key": "9dcdfac919"}
+{"id": "R.3", "date": "2026-12-27", "task": "Fishing outline, stronger model", "type": "general-purpose", "model": "middle", "threads": ["W4-4"], "key": "a80b5c1c9e"}
+{"id": "R.4", "date": "2026-12-27", "task": "Returning ideas, part 3", "type": "general-purpose", "model": "small", "threads": ["W4-4"], "key": "c8c7e111c2"}
+{"id": "R.5", "date": "2026-12-27", "task": "Returning ideas, part 2", "type": "general-purpose", "model": "small", "threads": ["W4-4"], "key": "d02b9450e9"}
+{"id": "R.6", "date": "2026-12-27", "task": "Fishing outline, cheap model", "type": "general-purpose", "model": "small", "threads": ["W4-4"], "key": "9e1978960c"}
+{"id": "R.7", "date": "2026-12-27", "task": "Returning ideas, stronger model", "type": "general-purpose", "model": "middle", "threads": ["W4-4"], "key": "96e41181e0"}
+{"id": "R.8", "date": "2026-12-27", "task": "Website outline, cheap model", "type": "general-purpose", "model": "small", "threads": ["W4-4"], "key": "a10ff5260e"}
+{"id": "R.9", "date": "2026-12-27", "task": "Returning ideas, part 1", "type": "general-purpose", "model": "small", "threads": ["W4-4"], "key": "12a6630076"}
+{"id": "R.10", "date": "2026-12-27", "task": "Check Claude Code agent facilities", "type": "claude-code-guide", "model": "small", "threads": ["W4-4"], "key": "d13eaddc06"}
+{"id": "R.11", "date": "2026-12-27", "task": "Forgotten-concerns check, three pairs", "type": "general-purpose", "model": "middle", "threads": ["W4-4"], "key": "2b1296244a"}
+{"id": "R.12", "date": "2026-12-27", "task": "Read the board for agent-to-agent needs", "type": "general-purpose", "model": "middle", "threads": ["W4-4"], "key": "37803463b0"}
+{"id": "R.13", "date": "2026-12-27", "task": "Triage engine questions, second half", "type": "general-purpose", "model": "middle", "threads": ["W4-4"], "key": "ff56d1a1e3"}
+{"id": "R.14", "date": "2026-12-27", "task": "Triage remaining questions", "type": "general-purpose", "model": "middle", "threads": ["W4-4"], "key": "ccc208d8a2"}
+{"id": "R.15", "date": "2026-12-27", "task": "Triage engine questions, first half", "type": "general-purpose", "model": "middle", "threads": ["W4-4"], "key": "bebfaeaf9e"}
+{"id": "R.16", "date": "2026-12-27", "task": "Triage world-making questions", "type": "general-purpose", "model": "middle", "threads": ["W4-4"], "key": "c478049f34"}
+{"id": "R.17", "date": "2026-12-27", "task": "Triage run and benchmark questions", "type": "general-purpose", "model": "middle", "threads": ["W4-4"], "key": "dbbfbc6a99"}
+{"id": "R.18", "date": "2026-12-27", "task": "Rulings test B, middle model", "type": "general-purpose", "model": "middle", "threads": ["W4-4"], "key": "612b0f6582"}
+{"id": "R.19", "date": "2026-12-27", "task": "Rulings test A, middle model", "type": "general-purpose", "model": "middle", "threads": ["W4-4"], "key": "0d7b646243"}
+{"id": "R.20", "date": "2026-12-27", "task": "Rulings test C, middle model", "type": "general-purpose", "model": "middle", "threads": ["W4-4"], "key": "10b630f6ab"}
+{"id": "R.21", "date": "2026-12-27", "task": "Rulings test A, small model", "type": "general-purpose", "model": "small", "threads": ["W4-4"], "key": "2956421bc6"}
+{"id": "R.22", "date": "2026-12-27", "task": "Rulings test B, small model", "type": "general-purpose", "model": "small", "threads": ["W4-4"], "key": "7488f7e5ae"}
+{"id": "R.23", "date": "2026-12-27", "task": "Rulings test C, small model", "type": "general-purpose", "model": "small", "threads": ["W4-4"], "key": "3ff5415ed4"}
