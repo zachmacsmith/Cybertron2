@@ -55,7 +55,7 @@ started
 - under it: [[QA-37 Whether the engine gets one diagnostics stream|Whether the engine gets one diagnostics stream (QA-37)]] (open)
 - under it: [[QA-38 Whether a person's mind is written and read only through one memory…|Whether a person's mind is written and read only through one memory… (QA-38)]] (open)
 - under it: [[QA-39 Whether the experiment becomes its own layer|Whether the experiment becomes its own layer (QA-39)]] (open)
-- under it: [[QE-5 Private answers in the morning's talk mostly never reach the person…|Private answers in the morning's talk mostly never reach the person… (QE-5)]] (open)
+- under it: [[QE-5 Private answers in the morning's talk mostly never reach the person…|Private answers in the morning's talk mostly never reach the person… (QE-5)]] (closed)
 - under it: [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]] (active)
 - under it: [[WA-1 Goods with identity|Goods with identity (WA-1)]] (active)
 - under it: [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]] (queued)

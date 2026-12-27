@@ -21,4 +21,5 @@ conversation (27 Dec: "Can we create a running collection of bugs, where I docum
 
 
 ## Mentioned by
+- [[QE-5 Private answers in the morning's talk mostly never reach the person…|Private answers in the morning's talk mostly never reach the person… (QE-5)]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]

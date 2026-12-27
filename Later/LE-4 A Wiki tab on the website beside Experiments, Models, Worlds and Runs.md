@@ -12,7 +12,7 @@ updated: "2026-12-27"
 ## Later
 
 
-**Waits on:** Zach's view of the first version, live in the mock since 27 Dec: ten explanation pages checked against the code and four lists generated from the engine's tables (acts, crafts, goods, buildings). Still to do: weather, roads, tools and wild animals as lists; versions, which need engine release tags; pages that update themselves, which need documentation required of each mechanic ([[QA-5 Whether every feature declares a manifest|QA-5]])
+**Waits on:** Zach on proposals/wiki_versions.md (a wiki, changelog, run list and fault list for each benchmark version, his idea of 27 Dec), and his view of the first version in the mock. That version was written from the newest engine, not the ones the published runs used, and says so
 
 
 ## Linked
@@ -24,3 +24,4 @@ updated: "2026-12-27"
 
 ## Mentioned by
 - [[LE-7 The spec and the engine disagree in 67 listed places, and some…|The spec and the engine disagree in 67 listed places, and some… (LE-7)]]
+- [[Wiki versions a wiki, a changelog and a list of known faults for…|Wiki versions: a wiki, a changelog and a list of known faults for…]]
