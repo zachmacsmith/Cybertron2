@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · critic · touched 27 Dec (today)*
 
-> **Next:** Zach confirmed the website outline and the returning ideas (27 Dec). Next, on his word: test the returning-idea check on all later-items with a cheap model, then his answers to the proposal's four open questions
+> **Next:** Zach compares three more rebuilt threads (fishing and hunting, the engine's rework, the population benchmark) with his memory; then the test of the returning-idea check on all later-items with a cheap model (Zach: yes, next)
 
 ## What it is
 Zach, 27 Dec: 'Proposal and trial', after describing a thread as a running record of what was done over time, comprehensive, easy to navigate and kept up automatically. Trial in docs/review/43_threads/.
