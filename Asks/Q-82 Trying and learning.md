@@ -15,6 +15,7 @@ Proposal docs/cybertron2/proposals/trying_and_learning.md (22 Nov), from learnin
 
 ## Linked
 - parent: [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]]
+- relates: [[L-103 Crafting and discovering new things|Crafting and discovering new things (L-103)]]
 - relates: [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]]
 - bears on: [[W-78 Design wave part 4, the people|Design wave part 4, the people (W-78)]]
 - bears on: [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]]

@@ -2,7 +2,7 @@
 id: W-105
 kind: thread
 state: done
-updated: "2026-11-24"
+updated: "2026-12-27"
 ---
 
 # The founders' seeded lines for every built livelihood (W-105)
@@ -20,6 +20,7 @@ done 24 Nov: merged 0a679adc: every built livelihood's founders' lines read from
 
 ## Linked
 - parent: [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]]
+- relates: [[L-141 How much seeded memory each livelihood starts with|How much seeded memory each livelihood starts with (L-141)]]
 
 
 ## Mentioned by
@@ -37,7 +38,6 @@ done 24 Nov: merged 0a679adc: every built livelihood's founders' lines read from
 - [[W-82 The building clock's first stage read with bots|The building clock's first stage read with bots (W-82)]]
 - [[W-83 Design wave part 2, materials and making|Design wave part 2, materials and making (W-83)]]
 - [[W-84 Behaviour steered by defaults, examples and wording|Behaviour steered by defaults, examples and wording (W-84)]]
-- [[W-85 The wave's integrated design|The wave's integrated design (W-85)]]
 - [[L-183 The gate check checks only building holdings|The gate check checks only building holdings (L-183)]]
 - [[Brief the founders' seeded lines for every built livelihood (thread…|Brief: the founders' seeded lines for every built livelihood (thread…]]
 - [[Report the founders' seeded lines for every built livelihood (thread…|Report: the founders' seeded lines for every built livelihood (thread…]]

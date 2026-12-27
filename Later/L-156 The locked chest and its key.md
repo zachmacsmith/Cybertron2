@@ -20,6 +20,7 @@ Zach, 22 Nov: we can defer this to later; not necessary for this build. Designed
 
 
 ## Mentioned by
+- [[WA-1 Goods with identity|Goods with identity (WA-1)]]
 - [[LE-1 Claims leave the engine and become what people say, mark or write|Claims leave the engine and become what people say, mark or write (LE-1)]]
 - [[Claims as culture, and use limited by doors, keys and people|Claims as culture, and use limited by doors, keys and people]]
 - [[Stores in the book of standing rules where goods go, where they are…|Stores in the book of standing rules: where goods go, where they are…]]

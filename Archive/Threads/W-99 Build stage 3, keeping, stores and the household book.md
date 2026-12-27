@@ -2,7 +2,7 @@
 id: W-99
 kind: thread
 state: done
-updated: "2026-11-23"
+updated: "2026-12-27"
 ---
 
 # Build stage 3, keeping, stores and the household book (W-99)
@@ -25,6 +25,8 @@ done 23 Nov: built and merged: u4, u5, u6; 814 passed, 2 skipped; report stage3_
 
 ## Linked
 - parent: [[W-85 The wave's integrated design|The wave's integrated design (W-85)]]
+- relates: [[L-142 Fallbacks as a person's standing setting|Fallbacks as a person's standing setting (L-142)]]
+- relates: [[L-151 A household as a shared book of standing rules people subscribe to|A household as a shared book of standing rules people subscribe to (L-151)]]
 
 
 ## Mentioned by

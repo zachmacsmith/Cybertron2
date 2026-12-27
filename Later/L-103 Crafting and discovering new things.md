@@ -25,6 +25,7 @@ updated: "2026-11-22"
 
 
 ## Mentioned by
+- [[Q-82 Trying and learning|Trying and learning (Q-82)]]
 - [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]]
 - [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
 - [[LR-16 Starting knowledge that differs more between people, a limit on what…|Starting knowledge that differs more between people, a limit on what… (LR-16)]]

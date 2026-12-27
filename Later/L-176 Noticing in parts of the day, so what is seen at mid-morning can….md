@@ -21,6 +21,8 @@ sign_timing.md gap 1; Zach 23 Nov: signs seen during the day should reach people
 
 
 ## Mentioned by
+- [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
+- [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]

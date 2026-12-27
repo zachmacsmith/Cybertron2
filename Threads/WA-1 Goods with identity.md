@@ -2,7 +2,7 @@
 id: WA-1
 kind: thread
 state: active
-updated: "2026-12-08"
+updated: "2026-12-27"
 ---
 
 # Goods with identity (WA-1)
@@ -20,6 +20,7 @@ started
 
 ## Linked
 - parent: [[W-112 Priority thread b|Priority thread b (W-112)]]
+- relates: [[L-156 The locked chest and its key|The locked chest and its key (L-156)]]
 - under it: [[LA-2 Gear's wear is lost at death|Gear's wear is lost at death (LA-2)]] (open)
 - under it: [[LA-5 Gear's piece primitives|Gear's piece primitives (LA-5)]] (open)
 - under it: [[LR-22 The older separate wear tracking replaced when goods become pieces|The older separate wear tracking replaced when goods become pieces (LR-22)]] (open)

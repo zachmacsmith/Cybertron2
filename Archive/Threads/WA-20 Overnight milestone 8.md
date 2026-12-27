@@ -2,7 +2,7 @@
 id: WA-20
 kind: thread
 state: done
-updated: "2026-12-09"
+updated: "2026-12-27"
 ---
 
 # Overnight milestone 8 (WA-20)
@@ -21,6 +21,7 @@ done 9 Dec: milestone 8 done; the batches whose CI runs were cancelled checked l
 ## Linked
 - parent: [[WA-12 Overnight run of 9 to 10 Dec on the restructure|Overnight run of 9 to 10 Dec on the restructure (WA-12)]]
 - waits on: [[WA-19 Overnight milestone 7|Overnight milestone 7 (WA-19)]]
+- relates: [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]]
 - under it: [[OA-17 CI gives each branch push its own run|CI gives each branch push its own run (OA-17)]] (closed)
 
 

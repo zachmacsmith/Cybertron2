@@ -24,6 +24,7 @@ done 27 Dec: stopped by Zach 24 Nov; all five runs published as they stood
 
 ## Linked
 - parent: [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]
+- relates: [[L-104 MAJOR the descendants benchmark|MAJOR: the descendants benchmark (L-104)]]
 - under it: [[D5-2 The prompt's interface shows every act a person can take, each with a…|The prompt's interface shows every act a person can take, each with a… (D5-2)]] (live)
 - under it: [[D5-3 A pinned, tagged kept line|A pinned, tagged kept line (D5-3)]] (live)
 - under it: [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]] (closed)

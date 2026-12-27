@@ -127,7 +127,6 @@
 - [[QV-3 Whether the generator's roads should cost the grade along the way|Whether the generator's roads should cost the grade along the way (QV-3)]] (open)
 - [[Q4-2 One engine before any card or test|One engine before any card or test (Q4-2)]] (open)
 - [[QA-2 Whether conditions that another system reads|Whether conditions that another system reads (QA-2)]] (open)
-- [[QC-2 How a failed check should stop a merge, since a rule on GitHub would…|How a failed check should stop a merge, since a rule on GitHub would… (QC-2)]] (open)
 - [[Q4-1 Whether to adopt capability-driven development as the standing process|Whether to adopt capability-driven development as the standing process (Q4-1)]] (open)
 - [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]] (open)
 - [[QE-1 Whether to republish the older runs' checkpoints in pieces|Whether to republish the older runs' checkpoints in pieces (QE-1)]] (open)
@@ -135,7 +134,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (194)
+## Closed (195)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-244 A death line reads 'Elias, a infant, died in the night'|A death line reads 'Elias, a infant, died in the night' (Q-244)]]
@@ -317,6 +316,7 @@
 - [[QE-3 How runs are named|How runs are named (QE-3)]]
 - [[QR-3 Whether to finish the bot-rendered views rule|Whether to finish the bot-rendered views rule (QR-3)]]
 - [[Q-2 (Deferred 2 Nov, D4-97|(Deferred 2 Nov, D4-97 (Q-2)]]
+- [[QC-2 How a failed check should stop a merge, since a rule on GitHub would…|How a failed check should stop a merge, since a rule on GitHub would… (QC-2)]]
 - [[QE-2 How runs are grouped into experiments|How runs are grouped into experiments (QE-2)]]
 - [[QR-2 Whether to enforce anti-overfitting mechanically in commit-check and…|Whether to enforce anti-overfitting mechanically in commit-check and… (QR-2)]]
 - [[QV-2 What share of a backward-built population should be elders|What share of a backward-built population should be elders (QV-2)]]

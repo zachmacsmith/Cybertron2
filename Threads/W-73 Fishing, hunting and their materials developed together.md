@@ -1,15 +1,15 @@
 ---
 id: W-73
 kind: thread
-state: waiting
-updated: "2026-11-23"
+state: paused
+updated: "2026-12-27"
 ---
 
 # Fishing, hunting and their materials developed together (W-73)
 
-*waiting · 37.2 · touched 23 Nov (34 days ago)*
+*paused · 37.2 · touched 27 Dec (today)*
 
-> **Next:** the build: [[W-105 The founders' seeded lines for every built livelihood|W-105]] (the livelihoods' lines), [[W-106 Stage 5 of the wave, works|W-106]] (stage 5), [[W-107 Stage 5b of the wave, the gaps closed|W-107]] (stage 5b), then live run 2 ([[D2-345 Zach's go for stage 5|D2-345]])
+> **Next:** Paused (Zach, 27 Dec). [[W-105 The founders' seeded lines for every built livelihood|W-105]] is done; [[W-106 Stage 5 of the wave, works|W-106]] and [[W-107 Stage 5b of the wave, the gaps closed|W-107]] (stages 5 and 5b) are paused; then live run 2 ([[D2-345 Zach's go for stage 5|D2-345]])
 
 ## What it is
 Zach, 21 Nov: the next thing is to bring these together into one thread developed together: recalibrating the fishing and hunting signs and mechanisms alongside the relevant parts of the economy and resources, withies and cords included, exploring the techniques, capital, each resource and the small relevant capital and supply chains, because calibrating does not make sense without this; send agents to explore the levels, granularities, ladders, supply chains and developmental processes of techniques, tools and capital for hunting and fishing and the missing resources (cord, withies and the others benched); the larger economic web for reference, and extra research. Gathers: signs of the river ([[W-72 Signs of the river|W-72]]), the fishing bugs ([[Q-79 Whether to fix the fishing bugs the live runs exposed|Q-79]]), the hunting and resources build ([[L-111 The hunting and resources build, a soon follow-up|L-111]]), the shallows stock for hand fishing, fowling split from fish nets, gear costs. Research notes in docs/review/37_growth/02zzzh_hunt_fish/.
@@ -72,7 +72,7 @@ started
 - under it: [[W-82 The building clock's first stage read with bots|The building clock's first stage read with bots (W-82)]] (done)
 - under it: [[W-83 Design wave part 2, materials and making|Design wave part 2, materials and making (W-83)]] (done)
 - under it: [[W-84 Behaviour steered by defaults, examples and wording|Behaviour steered by defaults, examples and wording (W-84)]] (waiting)
-- under it: [[W-85 The wave's integrated design|The wave's integrated design (W-85)]] (active)
+- under it: [[W-85 The wave's integrated design|The wave's integrated design (W-85)]] (paused)
 - under it: [[W-105 The founders' seeded lines for every built livelihood|The founders' seeded lines for every built livelihood (W-105)]] (done)
 - under it: [[W-106 Stage 5 of the wave, works|Stage 5 of the wave, works (W-106)]] (paused)
 - under it: [[W-107 Stage 5b of the wave, the gaps closed|Stage 5b of the wave, the gaps closed (W-107)]] (paused)
@@ -101,6 +101,7 @@ started
 - [[D2-295 Each depth of cure is its own good|Each depth of cure is its own good (D2-295)]]
 - [[D2-296 Fallbacks are assignable by the household's standing rules|Fallbacks are assignable by the household's standing rules (D2-296)]]
 - [[D2-313 For this wave|For this wave (D2-313)]]
+- [[DR-9 A pull request is merged by one command, which refuses unless every…|A pull request is merged by one command, which refuses unless every… (DR-9)]]
 - [[Q-79 Whether to fix the fishing bugs the live runs exposed|Whether to fix the fishing bugs the live runs exposed (Q-79)]]
 - [[Q-80 Whether acts on owned things default to one's own|Whether acts on owned things default to one's own (Q-80)]]
 - [[Q-83 Whether the smoke racks hold a real hut's load|Whether the smoke racks hold a real hut's load (Q-83)]]
@@ -111,13 +112,12 @@ started
 - [[Q-94 Whether a head at the 20-line cap lets a base line go before the gate…|Whether a head at the 20-line cap lets a base line go before the gate… (Q-94)]]
 - [[Q-95 Whether a capable second-living trader gets the capable trader lines|Whether a capable second-living trader gets the capable trader lines (Q-95)]]
 - [[Q-96 Whether the drop step for a second living should cut its lines only…|Whether the drop step for a second living should cut its lines only… (Q-96)]]
+- [[QC-2 How a failed check should stop a merge, since a rule on GitHub would…|How a failed check should stop a merge, since a rule on GitHub would… (QC-2)]]
+- [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]
 - [[W-67 Extending the wildlife economy|Extending the wildlife economy (W-67)]]
 - [[W-72 Signs of the river|Signs of the river (W-72)]]
 - [[W-74 The crafts and techniques design evaluated|The crafts and techniques design evaluated (W-74)]]
 - [[W-76 The timber economy|The timber economy (W-76)]]
 - [[W-77 Design wave part 1, the physical basis|Design wave part 1, the physical basis (W-77)]]
-- [[W-78 Design wave part 4, the people|Design wave part 4, the people (W-78)]]
-- [[W-79 Design wave, conflicts and consistency|Design wave, conflicts and consistency (W-79)]]
-- [[W-80 Design wave part 3a, keeping|Design wave part 3a, keeping (W-80)]]
-- … and 56 more
+- … and 61 more
 - *and 8 index or audit notes*

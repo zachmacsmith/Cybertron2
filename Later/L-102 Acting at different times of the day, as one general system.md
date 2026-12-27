@@ -26,6 +26,8 @@ updated: "2026-11-22"
 
 ## Mentioned by
 - [[QA-20 Whether time within a day goes into the target and its build order as…|Whether time within a day goes into the target and its build order as… (QA-20)]]
+- [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
+- [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]
 - [[L-107 Tallow's real uses|Tallow's real uses (L-107)]]
 - [[Forays going out from the village and coming back|Forays: going out from the village and coming back]]
 - [[Flags questions and alerts attached to threads, and one inbox for…|Flags: questions and alerts attached to threads, and one inbox for…]]

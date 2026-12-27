@@ -34,13 +34,11 @@
 - [[OV-6 Seed each water body's resident fish at a world's making in the wild…|Seed each water body's resident fish at a world's making in the wild… (OV-6)]] (open)
 - [[O-5 Reconcile the audits into the records|Reconcile the audits into the records (O-5)]] (open)
 - [[OB-5 Cut the behaviour job back to about 3 minutes|Cut the behaviour job back to about 3 minutes (OB-5)]] (open)
-- [[OR-3 Add the 22 missing links between old ideas and later work, as maybe|Add the 22 missing links between old ideas and later work, as maybe (OR-3)]] (open)
 - [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
-- [[OR-2 Correct the 23 outdated threads|Correct the 23 outdated threads (OR-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
 
-## Closed (59)
+## Closed (61)
 - [[O-221 Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on|Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on (O-221)]]
 - [[O-220 Run all-Haiku 5.5 controls of Fallowmere|Run all-Haiku 5.5 controls of Fallowmere (O-220)]]
 - [[O-218 Publish the finished runs not yet on Hugging Face|Publish the finished runs not yet on Hugging Face (O-218)]]
@@ -90,10 +88,12 @@
 - [[OA-3 Make DA-4 enforceable|Make DA-4 enforceable (OA-3)]]
 - [[OB-3 Build records commit opening and auto-merging records-only pull…|Build records commit opening and auto-merging records-only pull… (OB-3)]]
 - [[OE-3 Move the list of other experiments off the website's compare page and…|Move the list of other experiments off the website's compare page and… (OE-3)]]
+- [[OR-3 Add the 22 missing links between old ideas and later work, as maybe|Add the 22 missing links between old ideas and later work, as maybe (OR-3)]]
 - [[OV-3 c2viz give the wild ground close up and the hill pasture round the…|c2viz: give the wild ground close up and the hill pasture round the… (OV-3)]]
 - [[O-2 Make the eleven bulk processes take up to their batch|Make the eleven bulk processes take up to their batch (O-2)]]
 - [[OB-2 Split pull request 2|Split pull request 2 (OB-2)]]
 - [[OE-2 Publish bench's population ceiling with each world setup, alongside…|Publish bench's population ceiling with each world setup, alongside… (OE-2)]]
+- [[OR-2 Correct the 23 outdated threads|Correct the 23 outdated threads (OR-2)]]
 - [[OV-2 Bring the c2viz map up to the pinned engine|Bring the c2viz map up to the pinned engine (OV-2)]]
 - [[OA-1 Build the migration's safety net now, as test code only|Build the migration's safety net now, as test code only (OA-1)]]
 - [[OB-1 Open two pull requests to main once WB-1's CI run is green|Open two pull requests to main once WB-1's CI run is green (OB-1)]]

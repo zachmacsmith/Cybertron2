@@ -2,7 +2,7 @@
 id: WA-4
 kind: thread
 state: queued
-updated: "2026-12-08"
+updated: "2026-12-27"
 ---
 
 # The society layer and what the engine may know about a society (WA-4)
@@ -21,6 +21,9 @@ started
 ## Linked
 - parent: [[W-112 Priority thread b|Priority thread b (W-112)]]
 - relates: [[DA-5 People enforce|People enforce (DA-5)]]
+- relates: [[L-106 MAJOR what the engine remembers and settles for agents, and…|MAJOR: what the engine remembers and settles for agents, and… (L-106)]]
+- relates: [[L-173 Rules as the grammar of norms|Rules as the grammar of norms (L-173)]]
+- relates: [[L-174 Remove the engine's automatic detection and telling of breaches and…|Remove the engine's automatic detection and telling of breaches and… (L-174)]]
 - under it: [[CA-1 specworldholding.md|spec/world/holding.md (CA-1)]] (open)
 - under it: [[CA-3 speccorearchitecture.md|spec/core/architecture.md (CA-3)]] (open)
 - under it: [[DA-17 Society is separate from physics|Society is separate from physics (DA-17)]] (live)

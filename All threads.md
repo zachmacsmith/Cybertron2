@@ -26,10 +26,10 @@
 - [[W-88 The coast and the sea|The coast and the sea (W-88)]] (benched)
 - [[W-87 Health, fatigue and illness|Health, fatigue and illness (W-87)]] (benched)
 - [[W-86 Households generalised into institutions and laws|Households generalised into institutions and laws (W-86)]] (benched)
-- [[W-85 The wave's integrated design|The wave's integrated design (W-85)]] (active)
+- [[W-85 The wave's integrated design|The wave's integrated design (W-85)]] (paused)
 - [[W-84 Behaviour steered by defaults, examples and wording|Behaviour steered by defaults, examples and wording (W-84)]] (waiting)
 - [[W-76 The timber economy|The timber economy (W-76)]] (queued)
-- [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]] (waiting)
+- [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]] (paused)
 - [[W-72 Signs of the river|Signs of the river (W-72)]] (waiting)
 - [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]] (waiting)
 - [[W-69 Nutrition worlds|Nutrition worlds (W-69)]] (active)
@@ -44,7 +44,6 @@
 - [[W-54 The twelve calibration worlds and an audit of the generator across…|The twelve calibration worlds and an audit of the generator across… (W-54)]] (active)
 - [[W-51 Testing the weather across dry, cold, coastal and mountain worlds…|Testing the weather across dry, cold, coastal and mountain worlds… (W-51)]] (active)
 - [[W-49 Environment systems|Environment systems (W-49)]] (waiting)
-- [[W-43 The engine as feature packages|The engine as feature packages (W-43)]] (waiting)
 - [[W-39 The economy's web of dependence and how far it should reach|The economy's web of dependence and how far it should reach (W-39)]] (waiting)
 - [[W-34 Worlds for the peoples benchmark|Worlds for the peoples benchmark (W-34)]] (waiting)
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]] (active)
@@ -86,7 +85,7 @@
 - [[WE-1 Records reach main by themselves|Records reach main by themselves (WE-1)]] (active)
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]] (active)
 
-## Closed (105)
+## Closed (106)
 - [[W-219 Fallowmere with each household head on Fable 5.2 and the rest on…|Fallowmere with each household head on Fable 5.2 and the rest on… (W-219)]]
 - [[W-218 Opus-heads arms rerun on the code their worlds' 5.5 arms ran on|Opus-heads arms rerun on the code their worlds' 5.5 arms ran on (W-218)]]
 - [[W-217 All-Haiku 5.5 controls of Fallowmere|All-Haiku 5.5 controls of Fallowmere (W-217)]]
@@ -133,6 +132,7 @@
 - [[W-46 Do agents in the runs form new partnerships, pair up when grown, or…|Do agents in the runs form new partnerships, pair up when grown, or… (W-46)]]
 - [[W-45 Brief 5 revised from the economy research|Brief 5 revised from the economy research (W-45)]]
 - [[W-44 The missing domains and a linking pass|The missing domains and a linking pass (W-44)]]
+- [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]
 - [[W-42 Where to draw the border for now|Where to draw the border for now (W-42)]]
 - [[W-41 An interactive visual of the economy research|An interactive visual of the economy research (W-41)]]
 - [[W-40 Economy research, hunter-gatherers to the 21st-century urban economy|Economy research, hunter-gatherers to the 21st-century urban economy (W-40)]]

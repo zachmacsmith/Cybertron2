@@ -1,7 +1,7 @@
 ---
 id: docs/cybertron2/proposals/enforcement_redesign.md
 kind: proposal
-updated: "2026-12-08"
+updated: "2026-12-27"
 ---
 # Record-keeping to enforcement redesign: from post-hoc auditability to in-the-moment gates
 
@@ -121,6 +121,7 @@ Moving enforcement from post-hoc prose and bookkeeping to **in-the-moment mechan
 
 ## History
 
+- 27 Dec 2026: accepted in part: [[DR-9 A pull request is merged by one command, which refuses unless every…|DR-9]] (A pull request is merged by one command, which refuses unless every check passed).
 - **8 Dec 2026:** Proposed by `critic` (`R`) at Zach's ask to open the record-keeping → enforcement redesign as umbrella thread `[[WR-1 Record-keeping to enforcement redesign|WR-1]]`, folding `[[W-65 The records system|W-65]]` (on `main`) and coordinating the folding of `[[WA-6 Checks and CI for the overhaul|WA-6]]` (`arch`) and `[[WV-5 An audit for over-fitting|WV-5]]` (`c2viz`). Forensic audit of hooks, GitHub Actions, `WORK.md` chore trends, and active `claude/*` branches recorded in `docs/review/42_enforcement/design.md`. Asks `[[QR-1 Whether to adopt the unified three-layer enforcement architecture|QR-1]]` to `[[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|QR-4]]` opened. Nothing built.
 
 ## Sources

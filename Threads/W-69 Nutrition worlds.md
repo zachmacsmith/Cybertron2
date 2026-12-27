@@ -43,7 +43,7 @@ updated: "2026-11-22"
 - under it: [[Q-78 Whether to build the fishing legibility fixes|Whether to build the fishing legibility fixes (Q-78)]] (open)
 - under it: [[Q-79 Whether to fix the fishing bugs the live runs exposed|Whether to fix the fishing bugs the live runs exposed (Q-79)]] (closed)
 - under it: [[W-72 Signs of the river|Signs of the river (W-72)]] (waiting)
-- under it: [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]] (waiting)
+- under it: [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]] (paused)
 
 
 ## Mentioned by

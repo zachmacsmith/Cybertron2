@@ -56,4 +56,4 @@
 - [[H-6 Foraging is the degenerate case|Foraging is the degenerate case (H-6)]]
 
 ## Open here
-- [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]] (waiting)
+- [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]] (paused)

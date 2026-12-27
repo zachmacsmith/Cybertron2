@@ -2,7 +2,7 @@
 id: W-110
 kind: thread
 state: active
-updated: "2026-11-24"
+updated: "2026-12-27"
 ---
 
 # The engine's design patterns surveyed against the whole engine and… (W-110)
@@ -20,6 +20,7 @@ started
 
 ## Linked
 - parent: [[W-112 Priority thread b|Priority thread b (W-112)]]
+- relates: [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]]
 - under it: [[D2-354 The architecture is a healthy balance, not a strict one|The architecture is a healthy balance, not a strict one (D2-354)]] (live)
 
 

@@ -4,7 +4,7 @@
 
 > Every rule Zach has set about how the work is done, in one place (D2-253): how things are recorded and tracked, how he is asked and shown things, how code, commits and branches go, what may be built or run without him, where documents go. Each line cites its decision, or the rule it was first writte
 
-## Decided (48)
+## Decided (49)
 - [[D2-232 The records as items|The records as items (D2-232)]]
 - [[D2-233 One tool for the records|One tool for the records (D2-233)]]
 - [[D2-234 Documents in the web|Documents in the web (D2-234)]]
@@ -47,6 +47,7 @@
 - [[DR-6 Every optional setting of the engine is counted and flagged|Every optional setting of the engine is counted and flagged (DR-6)]]
 - [[DR-7 A new feature is on by default in every new world|A new feature is on by default in every new world (DR-7)]]
 - [[DR-8 The engine keeps one list of every optional setting, and a switch not…|The engine keeps one list of every optional setting, and a switch not… (DR-8)]]
+- [[DR-9 A pull request is merged by one command, which refuses unless every…|A pull request is merged by one command, which refuses unless every… (DR-9)]]
 - [[DV-1 Every new record id|Every new record id (DV-1)]]
 - [[DV-4 A failed check is evidence|A failed check is evidence (DV-4)]]
 - [[DV-6 All generator code|All generator code (DV-6)]]
@@ -60,8 +61,8 @@
 - [[LR-1 Jobs written several times whose copies disagree, each to be made one…|Jobs written several times whose copies disagree, each to be made one… (LR-1)]] (open)
 - [[Q-67 Confirm three rules the sessions follow without your own words behind…|Confirm three rules the sessions follow without your own words behind… (Q-67)]] (open)
 - [[QA-40 Whether goods with identity is built as proposed|Whether goods with identity is built as proposed (QA-40)]] (open)
-- [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]] (waiting)
-- [[W-85 The wave's integrated design|The wave's integrated design (W-85)]] (active)
+- [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]] (paused)
+- [[W-85 The wave's integrated design|The wave's integrated design (W-85)]] (paused)
 - [[W-112 Priority thread b|Priority thread b (W-112)]] (paused)
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]] (active)
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]] (active)

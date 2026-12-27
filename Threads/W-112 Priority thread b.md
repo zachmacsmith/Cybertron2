@@ -22,6 +22,7 @@ started
 
 
 ## Linked
+- relates: [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]]
 - under it: [[CA-2 The generator redesign's proposal|The generator redesign's proposal (CA-2)]] (closed)
 - under it: [[DA-1 World generation is a pipeline of stages, each adding to one world…|World generation is a pipeline of stages, each adding to one world… (DA-1)]] (replaced)
 - under it: [[DA-2 Analyses (the capacity model, the gate check) hold no physics of…|Analyses (the capacity model, the gate check) hold no physics of… (DA-2)]] (live)
@@ -99,12 +100,12 @@ started
 - [[QE-5 Private answers in the morning's talk mostly never reach the person…|Private answers in the morning's talk mostly never reach the person… (QE-5)]]
 - [[W-14 Claims and ownership by physics, part 2|Claims and ownership by physics, part 2 (W-14)]]
 - [[W-16 The engine overhaul|The engine overhaul (W-16)]]
+- [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]
 - [[W-103 Signs and what people can know of the state of things|Signs and what people can know of the state of things (W-103)]]
 - [[W-108 The waters calibrated across many generated environments|The waters calibrated across many generated environments (W-108)]]
 - [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]]
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]
-- [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]]
-- … and 44 more
+- … and 45 more
 - *and 3 index or audit notes*

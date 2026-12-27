@@ -25,6 +25,7 @@ updated: "2026-11-22"
 
 
 ## Mentioned by
+- [[WV-4 The land generator redesigned, scoped|The land generator redesigned, scoped (WV-4)]]
 - [[Proposal environments, ecosystems and how they cluster|Proposal: environments, ecosystems and how they cluster]]
 - [[The engine overhaul the process model, its calibration, and the…|The engine overhaul: the process model, its calibration, and the…]]
 - [[Proposal the hidden state of places and things (shared variables…|Proposal: the hidden state of places and things (shared variables…]]

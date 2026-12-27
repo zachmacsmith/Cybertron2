@@ -2,7 +2,7 @@
 id: WA-2
 kind: thread
 state: active
-updated: "2026-12-08"
+updated: "2026-12-27"
 ---
 
 # Time within a day as a spine seam (WA-2)
@@ -19,6 +19,8 @@ started
 
 
 ## Linked
+- relates: [[L-102 Acting at different times of the day, as one general system|Acting at different times of the day, as one general system (L-102)]]
+- relates: [[L-176 Noticing in parts of the day, so what is seen at mid-morning can…|Noticing in parts of the day, so what is seen at mid-morning can… (L-176)]]
 - relates: [[W-94 Timed actions|Timed actions (W-94)]]
 - bears on: [[W-112 Priority thread b|Priority thread b (W-112)]]
 - under it: [[DA-7 Within a day|Within a day (DA-7)]] (live)

@@ -2,7 +2,7 @@
 id: W-81
 kind: thread
 state: done
-updated: "2026-11-23"
+updated: "2026-12-27"
 ---
 
 # Design wave part 3b, taking (W-81)
@@ -23,6 +23,7 @@ done 23 Nov: the design part is carried into the integrated design set (proposal
 
 ## Linked
 - parent: [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]]
+- relates: [[L-111 The hunting and resources build, a soon follow-up|The hunting and resources build, a soon follow-up (L-111)]]
 
 
 ## Mentioned by

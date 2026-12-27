@@ -1,15 +1,15 @@
 ---
 id: W-85
 kind: thread
-state: active
-updated: "2026-11-23"
+state: paused
+updated: "2026-12-27"
 ---
 
 # The wave's integrated design (W-85)
 
-*active · 37.2 · touched 23 Nov (34 days ago)*
+*paused · 37.2 · touched 27 Dec (today)*
 
-> **Next:** the build continues under [[W-105 The founders' seeded lines for every built livelihood|W-105]] to [[W-107 Stage 5b of the wave, the gaps closed|W-107]]; live run 2 after stage 5b
+> **Next:** Paused with [[W-73 Fishing, hunting and their materials developed together|W-73]] (Zach, 27 Dec): the design is written; what is left of its build is [[W-106 Stage 5 of the wave, works|W-106]] and [[W-107 Stage 5b of the wave, the gaps closed|W-107]]
 
 ## What it is
 Zach, 23 Nov: 'Has all of the design been written up into one complete spec? ... One outline the overall architecture and purpose shape of all the changes and how they fit together and maybe with the different sections or linked specs for the break down of specific implementation details, data etc'. In docs/cybertron2/proposals/w73_design/. The basis answered first ([[D2-288 Bulk goods are counted in handling units of a stated weight and every…|D2-288]] to [[D2-295 Each depth of cure is its own good|D2-295]]).
@@ -129,5 +129,5 @@ started
 - [[D2-337 Standing rules are written in a stated grammar the prompt gives in…|Standing rules are written in a stated grammar the prompt gives in… (D2-337)]]
 - [[D2-338 The household book has named sets as a primitive|The household book has named sets as a primitive (D2-338)]]
 - [[D2-339 The household book's grammar|The household book's grammar (D2-339)]]
-- … and 50 more
+- … and 55 more
 - *and 5 index or audit notes*

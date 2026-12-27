@@ -30,6 +30,7 @@ updated: "2026-11-22"
 - [[W-34 Worlds for the peoples benchmark|Worlds for the peoples benchmark (W-34)]]
 - [[W-34b Worlds for the population benchmark, the peoples variant|Worlds for the population benchmark, the peoples variant (W-34b)]]
 - [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]
+- [[W-202 World 0 live runs|World 0 live runs (W-202)]]
 - [[A benchmark by living descendants, on a ladder of worlds|A benchmark by living descendants, on a ladder of worlds]]
 - [[The world keeps the land it runs on|The world keeps the land it runs on]]
 - [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]

@@ -81,6 +81,7 @@ decision, or the rule it was first written in. A new process decision is added h
 - [[DR-6 Every optional setting of the engine is counted and flagged|DR-6]]: Every optional setting of the engine is counted and flagged: a world that leaves one off never does so silently
 - [[DR-7 A new feature is on by default in every new world|DR-7]]: A new feature is on by default in every new world; turning one off is what needs a reason
 - [[DR-8 The engine keeps one list of every optional setting, and a switch not…|DR-8]]: The engine keeps one list of every optional setting, and a switch not on it fails the checks; every world answers each one, on, or off with a reason, or it does not load; each run says before it starts and on its page what it was played without; how many worlds and runs use each is counted, and one no recent world uses is flagged; a switch kept only so old worlds behave as before is removed
+- [[DR-9 A pull request is merged by one command, which refuses unless every…|DR-9]]: A pull request is merged by one command, which refuses unless every check passed on its newest commit; agents merge no other way. No rule is set on GitHub, so records still go straight to main
 
 ## Sources
 

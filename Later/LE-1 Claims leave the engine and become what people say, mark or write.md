@@ -17,7 +17,9 @@ updated: "2026-12-27"
 
 ## Linked
 - parent: [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]]
+- relates: [[L-106 MAJOR what the engine remembers and settles for agents, and…|MAJOR: what the engine remembers and settles for agents, and… (L-106)]]
 - relates: [[L-156 The locked chest and its key|The locked chest and its key (L-156)]]
+- relates: [[L-174 Remove the engine's automatic detection and telling of breaches and…|Remove the engine's automatic detection and telling of breaches and… (L-174)]]
 - relates: [[QA-18 Where the line is for what the engine may know about a society|Where the line is for what the engine may know about a society (QA-18)]]
 - relates: [[QA-40 Whether goods with identity is built as proposed|Whether goods with identity is built as proposed (QA-40)]]
 - bears on: [[W-86 Households generalised into institutions and laws|Households generalised into institutions and laws (W-86)]]

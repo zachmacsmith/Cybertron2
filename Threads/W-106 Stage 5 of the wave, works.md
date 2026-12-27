@@ -29,6 +29,7 @@ started
 - [[D2-357 D2-306 as meant|D2-306 as meant (D2-357)]]
 - [[Q-97 Hollinford without leather|Hollinford without leather (Q-97)]]
 - [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]]
+- [[W-85 The wave's integrated design|The wave's integrated design (W-85)]]
 - [[L-153 Clearing a plot at a time|Clearing a plot at a time (L-153)]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[A stable engine for comparative runs everything built so far tidied…|A stable engine for comparative runs: everything built so far tidied…]]
