@@ -12,7 +12,7 @@ updated: "2026-12-27"
 ## Later
 
 
-**Waits on:** mechanics being required to carry their documentation (proposals/capability_driven_development.md, a card for every mechanic) and engine release tags; the generated wiki itself is [[L-129 A wiki of the world's rules, generated from the development process…|L-129]]
+**Waits on:** Zach's yes to a first version in the mock (asked 27 Dec). Checked 27 Dec: no generated pages exist; the engine can already fill reference pages (40 acts with descriptions, 161 crafts, 18 fittings, goods, crops, roads, animals), and about 60 spec files hold the explanations but many date from October and none links to its code. Versions wait on engine release tags (none yet); documentation required of every mechanic waits on [[QA-5 Whether every feature declares a manifest|QA-5]] and proposals/capability_driven_development.md
 
 
 ## Linked
