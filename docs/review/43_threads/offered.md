@@ -7,7 +7,7 @@ the two disagree.
 
 | | Offer | State |
 |---|---|---|
-| 1 (OR-1) | Close the 24 dead questions and the 21 settled by past rulings (`triage_27dec.md`) | waits on Zach |
+| 1 (OR-1) | Close the 24 dead questions and the 21 settled by past rulings (`triage_27dec.md`) | the dead ones closed 27 Dec (23; the world file one left open); the settled ones wait on Zach |
 | 2 (OR-2) | Correct the 23 outdated threads (`outdated_threads.md`) | waits on Zach |
 | 3 (OR-3) | Add the 22 missing links between old ideas and later work, as "maybe" (`model_tests/`) | waits on Zach |
 

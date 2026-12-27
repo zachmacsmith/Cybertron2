@@ -89,6 +89,8 @@ done, or what was done changes how worlds play.
 
 ## Dead
 
+**Closed 27 Dec with Zach's yes, all but QV-24** (the world file, left open until the restructure).
+
 | | Question | Why |
 |---|---|---|
 | QA-12 | Should a feature's records be reachable only through its public operations, enforced automatically? | DA-24 (by zach): 'one public interface module (enforced by a syntax-tree ratchet)... outside code imports only its interface, reads none of its records'; DA-20: 'Writes from outside the owner are banned now.' |
