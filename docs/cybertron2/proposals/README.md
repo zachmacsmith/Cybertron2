@@ -374,6 +374,7 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | [threads_as_history.md](threads_as_history.md) | threads as running histories kept up by themselves: entries that never change, groups that can be redone, a generated view of what is true now, ideas followed across threads, handing over to a new agent; a trial on the website thread | critic | discussion |
 | [agents_registry.md](agents_registry.md) | agents that register themselves on their first record, standing roles, subagents logged under their parent, short ways to read a thread, and the repository's main areas | critic | discussion |
 | [thread_flags.md](thread_flags.md) | flags: questions and alerts attached to threads by agents or automated checks, an inbox made from them, and the check that asks what an older thread worried about | critic | discussion |
+| [precedents.md](precedents.md) | how Zach has ruled before, with words, reason and weight, for agents that cannot ask; triage of open questions | critic | discussion |
 | [engine_lines.md](engine_lines.md) | a frozen engine for benchmark runs beside the one being rebuilt; every version a published run used tagged and runnable; runs labelled by what they are for; the published runs' versions measured | critic, for arch and bench | discussion |
 | 23 Oct | Objects placed in the world: leave on a parcel, noticed by anyone, whose they are | discussion (to explore) | [objects_in_world.md](objects_in_world.md) |
 | 23 Oct | Fences, hedges and stone walls as field works that keep beasts in or out | discussion | [fences.md](fences.md) |
@@ -529,4 +530,5 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 27 Dec | threads as running histories, captured by code, tidied by a model, explained by agents; trial on the website thread | discussion | [threads_as_history.md](threads_as_history.md) |
 | 27 Dec | agents that register themselves, standing roles, ways in for agents, main areas | discussion | [agents_registry.md](agents_registry.md) |
 | 27 Dec | flags on threads, one inbox, older things compared with new | discussion | [thread_flags.md](thread_flags.md) |
+| 27 Dec | precedents with a weight; triage of open questions | discussion | [precedents.md](precedents.md) |
 | 27 Dec | a frozen engine line for benchmark runs beside the one being rebuilt | discussion | [engine_lines.md](engine_lines.md) |
