@@ -22,4 +22,4 @@ free-form subjects
 ## Mentioned by
 - [[Q-63 A commit schema|A commit schema (Q-63)]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
+- *and 1 index or audit notes*

@@ -40,7 +40,6 @@ conversation (20 Nov: "This is still postponed but I think we should flag it so 
 - [[U4. Processing containers lots that become the next good over nights|U4. Processing containers: lots that become the next good over nights]]
 - [[U8. Signs and senses the river's signs with their leads, keeping's…|U8. Signs and senses: the river's signs with their leads, keeping's…]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[The water fixes the weir by position and material, gear sharing a…|The water fixes: the weir by position and material, gear sharing a…]]
 - [[The building clock what pricing lasting things on the year clock…|The building clock: what pricing lasting things on the year clock…]]
 - [[Crafts and techniques what the design meant to be, how it held up…|Crafts and techniques: what the design meant to be, how it held up…]]
@@ -62,5 +61,6 @@ conversation (20 Nov: "This is still postponed but I think we should flag it so 
 - [[00 The frame for the design package (shared conventions)|00: The frame for the design package (shared conventions)]]
 - [[03 The orchestrator the stage contract, keys, cache, repair…|03: The orchestrator: the stage contract, keys, cache, repair…]]
 - [[05 The society the stages holdings, people, and livelihoods with…|05: The society: the stages holdings, people, and livelihoods with…]]
-- … and 5 more
-- *and 6 index or audit notes*
+- [[06 The ecology stage at day 0, and the engine's side load as a…|06: The ecology stage at day 0, and the engine's side: load as a…]]
+- … and 4 more
+- *and 7 index or audit notes*

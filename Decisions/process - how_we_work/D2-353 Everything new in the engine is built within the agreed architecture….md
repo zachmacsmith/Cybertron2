@@ -28,7 +28,6 @@ conversation (24 Nov: "building new things should be disciplined within these pa
 - [[Minds what a person sees and how they reply|Minds: what a person sees and how they reply]]
 - [[How the engine is built|How the engine is built]]
 - [[The world rules|The world rules]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[Brief the interface from one registry (thread W-109)|Brief: the interface from one registry (thread W-109)]]
 - [[W-109 the interface from one registry report (24 Nov 2026, session…|W-109: the interface from one registry: report (24 Nov 2026, session…]]
 - [[Survey A the world's physics against the patterns (W-110)|Survey A: the world's physics against the patterns (W-110)]]
@@ -36,4 +35,4 @@ conversation (24 Nov: "building new things should be disciplined within these pa
 - [[Survey D senses and interface, against the patterns hypothesis…|Survey D: senses and interface, against the patterns hypothesis…]]
 - [[Brief the engine's design patterns surveyed (thread W-110)|Brief: the engine's design patterns surveyed (thread W-110)]]
 - [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

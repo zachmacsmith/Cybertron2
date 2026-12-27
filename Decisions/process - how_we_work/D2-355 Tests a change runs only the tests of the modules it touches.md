@@ -22,7 +22,6 @@ conversation (24 Nov: "Yes write that up I've been asking you to stop running th
 - [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[A stable engine for comparative runs everything built so far tidied…|A stable engine for comparative runs: everything built so far tidied…]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[Brief the interface from one registry (thread W-109)|Brief: the interface from one registry (thread W-109)]]
 - [[W-109 the interface from one registry report (24 Nov 2026, session…|W-109: the interface from one registry: report (24 Nov 2026, session…]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

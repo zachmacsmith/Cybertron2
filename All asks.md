@@ -114,10 +114,8 @@
 - [[QA-11 Whether the programme's contracts are expressed as row schemas…|Whether the programme's contracts are expressed as row schemas… (QA-11)]] (open)
 - [[QV-11 After the over-fitting audit|After the over-fitting audit (QV-11)]] (open)
 - [[QA-10 Whether society is its own thin part between the world rules and the…|Whether society is its own thin part between the world rules and the… (QA-10)]] (open)
-- [[QR-10 Whether the next worlds have the varied weather on|Whether the next worlds have the varied weather on (QR-10)]] (open)
 - [[QV-10 Whether every person is meant to set wicker traps at known once a…|Whether every person is meant to set wicker traps at known once a… (QV-10)]] (open)
 - [[Q-9 37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k|37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k (Q-9)]] (open)
-- [[QR-9 Whether a built feature is on by default in every new world, so that…|Whether a built feature is on by default in every new world, so that… (QR-9)]] (open)
 - [[QA-8 Whether the players and readers keep two contracts|Whether the players and readers keep two contracts (QA-8)]] (open)
 - [[QV-8 Whether a place is stated by its livelihoods|Whether a place is stated by its livelihoods (QV-8)]] (open)
 - [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|Whether the generator may shape the land, near where it is wanted, to… (QV-7)]] (open)
@@ -136,7 +134,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (192)
+## Closed (194)
 - [[Q-247 Opus heads and Haiku households in Fallowmere andor the Scattering|Opus heads and Haiku households in Fallowmere and/or the Scattering (Q-247)]]
 - [[Q-245 Whether to fix take's matching|Whether to fix take's matching (Q-245)]]
 - [[Q-244 A death line reads 'Elias, a infant, died in the night'|A death line reads 'Elias, a infant, died in the night' (Q-244)]]
@@ -293,7 +291,9 @@
 - [[QA-12 Whether to record as a rule|Whether to record as a rule (QA-12)]]
 - [[Q-11 Who holds a plot|Who holds a plot (Q-11)]]
 - [[Q-10 (Closed 2 Nov|(Closed 2 Nov (Q-10)]]
+- [[QR-10 Whether the next worlds have the varied weather on|Whether the next worlds have the varied weather on (QR-10)]]
 - [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]]
+- [[QR-9 Whether a built feature is on by default in every new world, so that…|Whether a built feature is on by default in every new world, so that… (QR-9)]]
 - [[QV-9 The build order of the fill-and-repair generator|The build order of the fill-and-repair generator (QV-9)]]
 - [[Q-8 (Closed 2 Nov|(Closed 2 Nov (Q-8)]]
 - [[QR-8 Whether moving features into packages first|Whether moving features into packages first (QR-8)]]

@@ -1,13 +1,13 @@
 ---
 id: QR-10
 kind: ask
-state: open
+state: closed
 updated: "2026-12-27"
 ---
 
 # Whether the next worlds have the varied weather on (QR-10)
 
-*open · zach*
+*closed, by agent (provisional) · zach*
 
 ## The question
 settings_answered.md. Suggested: on in new worlds; the finished runs stand, read as worlds with plain weather
@@ -15,3 +15,7 @@ settings_answered.md. Suggested: on in new worlds; the finished runs stand, read
 
 ## Linked
 - parent: [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]]
+
+
+## Mentioned by
+- [[Every optional setting is answered by every world, never silently…|Every optional setting is answered by every world, never silently…]]

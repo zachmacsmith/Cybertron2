@@ -1,16 +1,18 @@
 ---
 id: QR-9
 kind: ask
-state: open
+state: closed
 updated: "2026-12-27"
 ---
 
 # Whether a built feature is on by default in every new world, so that… (QR-9)
 
-*open · zach*
+*closed, by zach · zach*
 
 ## The question
 settings_answered.md point 3. Suggested: yes
+
+**Zach's answer:** I agree with your 1-5, all are good. New features on by default in every new world. (spelling corrected)
 
 
 ## Linked
@@ -18,4 +20,4 @@ settings_answered.md point 3. Suggested: yes
 
 
 ## Mentioned by
-- [[Every optional setting is answered by every world, never silently…|Every optional setting is answered by every world, never silently…]]
+- [[DR-7 A new feature is on by default in every new world|A new feature is on by default in every new world (DR-7)]]

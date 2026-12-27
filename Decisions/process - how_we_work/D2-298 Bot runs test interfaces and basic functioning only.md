@@ -34,7 +34,6 @@ conversation (22 Nov: "Stop overcorrecting on bot runs they can test basic inter
 - [[U4. Processing containers lots that become the next good over nights|U4. Processing containers: lots that become the next good over nights]]
 - [[U5. Stores and containers a space and what is in it, each removing…|U5. Stores and containers: a space and what is in it, each removing…]]
 - [[U6. The household book where goods go, what is kept, first, eaten…|U6. The household book: where goods go, what is kept, first, eaten…]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[Brief the interface from one registry (thread W-109)|Brief: the interface from one registry (thread W-109)]]
 - [[Brief the founders' seeded lines for every built livelihood (thread…|Brief: the founders' seeded lines for every built livelihood (thread…]]
 - [[Live run 1 the rebuilt fishing world against the old prompt and the…|Live run 1: the rebuilt fishing world against the old prompt and the…]]
@@ -49,4 +48,4 @@ conversation (22 Nov: "Stop overcorrecting on bot runs they can test basic inter
 - [[Brief the waters calibrated across many generated environments…|Brief: the waters calibrated across many generated environments…]]
 - [[Survey B making, taking and keeping (W-110, agent B)|Survey B: making, taking and keeping (W-110, agent B)]]
 - [[E. The admission pipeline what exists, what is missing, the smallest…|E. The admission pipeline: what exists, what is missing, the smallest…]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

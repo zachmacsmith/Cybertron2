@@ -34,6 +34,5 @@ conversation (8 Dec: "8 Dec: "Yes I replaced the postponement" (answering [[QA-3
 - [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[How the engine is built|How the engine is built]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[Second review of the world format's schema §6, the target shape|Second review of the world format's schema: §6, the target shape]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

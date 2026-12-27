@@ -26,6 +26,6 @@ conversation (23 Nov: "when the live run finishes I would publish it to hugging 
 - [[D5-27 Every run played by models is published to the Hugging Face dataset…|Every run played by models is published to the Hugging Face dataset… (D5-27)]]
 - [[W-101 Live run 1 two sets of small runs|Live run 1: two sets of small runs (W-101)]]
 - [[The build plan|The build plan]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[Live run 1 the plan (D2-333, D2-334, D2-335)|Live run 1: the plan (D2-333, D2-334, D2-335)]]
 - [[Stage 4 of the fishing, hunting and materials wave signs, people and…|Stage 4 of the fishing, hunting and materials wave: signs, people and…]]
+- *and 1 index or audit notes*

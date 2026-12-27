@@ -22,4 +22,4 @@ conversation (27 Dec: "Build this.")
 
 ## Mentioned by
 - [[OE-5 On Zach's word|On Zach's word (OE-5)]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
+- *and 1 index or audit notes*

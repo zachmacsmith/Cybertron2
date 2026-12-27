@@ -29,7 +29,7 @@ conversation (8 Dec: "Go. And all of the generator code is now assigned to you o
 - [[Proposal the world format and its schema|Proposal: the world format and its schema]]
 - [[The systems around the engine|The systems around the engine]]
 - [[The world record's shape and its version|The world record's shape and its version]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[07 The build plan (short)|07: The build plan (short)]]
 - [[world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…|world_schema.md as it stood before the rewrite of 9 Dec (drafts 1 to…]]
 - [[Independent review of proposalsworld_schema.md (the world format's…|Independent review of `proposals/world_schema.md` (the world format's…]]
+- *and 1 index or audit notes*

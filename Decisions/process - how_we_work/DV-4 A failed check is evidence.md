@@ -32,7 +32,6 @@ conversation (8 Dec: "it needs more curiosity: if a check fails don't immediatel
 - [[Proposal the range tool what worlds a statement makes, read over…|Proposal: the range tool: what worlds a statement makes, read over…]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[00 The frame for the design package (shared conventions)|00: The frame for the design package (shared conventions)]]
 - [[01 The world format the built world on disk, field by field|01: The world format: the built world on disk, field by field]]
 - [[02 The statement the one file an author writes to ask for a world|02: The statement: the one file an author writes to ask for a world]]
@@ -45,4 +44,4 @@ conversation (8 Dec: "it needs more curiosity: if a check fails don't immediatel
 - [[09 The integrator's answer to the critique (08)|09: The integrator's answer to the critique (08)]]
 - [[03 (Opus) failures that trace, or may trace, to how a world is…|03 (Opus): failures that trace, or may trace, to how a world is…]]
 - [[E. The admission pipeline what exists, what is missing, the smallest…|E. The admission pipeline: what exists, what is missing, the smallest…]]
-- *and 3 index or audit notes*
+- *and 4 index or audit notes*

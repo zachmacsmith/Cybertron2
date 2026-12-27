@@ -34,5 +34,4 @@ target.md §21 redesign 1, corrected by the proposal (gear's pieces already exis
 - [[Claims as culture, and use limited by doors, keys and people|Claims as culture, and use limited by doors, keys and people]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[The kernel|The kernel]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

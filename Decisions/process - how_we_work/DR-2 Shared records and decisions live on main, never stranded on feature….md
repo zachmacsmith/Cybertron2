@@ -28,5 +28,4 @@ conversation (8 Dec: "should decisions and record-keeping prob not live on their
 - [[Q4-2 One engine before any card or test|One engine before any card or test (Q4-2)]]
 - [[WB-3 records land|records land (WB-3)]]
 - [[OV-12 Open a records-only pull request from claudeeloquent-cori-2382wu to…|Open a records-only pull request from claude/eloquent-cori-2382wu to… (OV-12)]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

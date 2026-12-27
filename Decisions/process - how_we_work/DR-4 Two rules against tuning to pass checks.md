@@ -25,4 +25,4 @@ conversation (27 Dec: "27 Dec, on the two rules put to Zach from the over-fittin
 
 ## Mentioned by
 - [[QV-11 After the over-fitting audit|After the over-fitting audit (QV-11)]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
+- *and 1 index or audit notes*

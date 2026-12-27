@@ -51,7 +51,6 @@ started
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[The kernel|The kernel]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[08 Independent design critique of the generator redesign package…|08: Independent design critique of the generator redesign package…]]
 - [[09 The integrator's answer to the critique (08)|09: The integrator's answer to the critique (08)]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

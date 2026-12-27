@@ -29,4 +29,4 @@ conversation (9 Dec: "PAUSED: Design work on goods with identity, society and wi
 - [[LR-23 Which unused or little-used engine features to delete|Which unused or little-used engine features to delete (LR-23)]]
 - [[Moments acts that meet resistance, and fights decided step by step|Moments: acts that meet resistance, and fights decided step by step]]
 - [[The kernel|The kernel]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
+- *and 1 index or audit notes*

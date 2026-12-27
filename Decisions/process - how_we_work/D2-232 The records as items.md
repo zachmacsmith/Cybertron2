@@ -43,5 +43,4 @@ the hand-kept tables as the store
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Records and workflow how the documents, the scripts and git carry…|Records and workflow: how the documents, the scripts and git carry…]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

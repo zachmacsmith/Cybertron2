@@ -29,5 +29,4 @@ updated: "2026-12-27"
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[Time within a day|Time within a day]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

@@ -24,5 +24,4 @@ conversation (20 Nov: "No obsidian should not be making an obsidian vault zip, I
 - [[Q-61 What was started and left, and the mechanisms to catch it|What was started and left, and the mechanisms to catch it (Q-61)]]
 - [[W-65 The records system|The records system (W-65)]]
 - [[Records and workflow how the documents, the scripts and git carry…|Records and workflow: how the documents, the scripts and git carry…]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

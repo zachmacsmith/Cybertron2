@@ -23,4 +23,4 @@ conversation (27 Dec: "Can we create a running collection of bugs, where I docum
 ## Mentioned by
 - [[DR-3 The bug register is a set of formatted entries that tools can search…|The bug register is a set of formatted entries that tools can search… (DR-3)]]
 - [[The bug register as entries|The bug register as entries]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
+- *and 1 index or audit notes*

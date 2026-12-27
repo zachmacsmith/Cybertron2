@@ -37,4 +37,4 @@ conversation (28 Nov: "Can you stop instantly sending everything to stable to fi
 - [[Each craft's lines by familiarity|Each craft's lines by familiarity]]
 - [[Suspected engine faults found while writing the craft lines (W-205…|Suspected engine faults found while writing the craft lines (W-205…]]
 - [[Regular sweeps tidying old threads, and the lists they fill|Regular sweeps: tidying old threads, and the lists they fill]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
+- *and 1 index or audit notes*

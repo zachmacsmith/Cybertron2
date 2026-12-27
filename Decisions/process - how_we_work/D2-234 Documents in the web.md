@@ -19,4 +19,4 @@ proposals/records_and_workflow.md §9, §12, §13; conversation (20 Nov, ask 3: 
 ## Mentioned by
 - [[W-65 The records system|The records system (W-65)]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
+- *and 1 index or audit notes*

@@ -34,6 +34,5 @@ conversation (7 Dec: "Zach, 7 Dec: "yes, make that the rule for code" (of contra
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[09 The integrator's answer to the critique (08)|09: The integrator's answer to the critique (08)]]
-- *and 2 index or audit notes*
+- *and 3 index or audit notes*

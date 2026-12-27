@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *queued · critic · touched 27 Dec (today)*
 
-> **Next:** Build chat ([[WR-5 Building the records and agents tooling|WR-5]]) to build; the world loader part agreed with arch and the generator's owner
+> **Next:** Agreed in full ([[DR-6 Every optional setting of the engine is counted and flagged|DR-6]], [[DR-7 A new feature is on by default in every new world|DR-7]], [[DR-8 The engine keeps one list of every optional setting, and a switch not…|DR-8]]). Build chat ([[WR-5 Building the records and agents tooling|WR-5]]): the list and the count first; then the loader, agreed with arch and the generator's owner
 
 ## Done so far, and what is left
 started
@@ -18,12 +18,16 @@ started
 ## Linked
 - parent: [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]
 - under it: [[DR-6 Every optional setting of the engine is counted and flagged|Every optional setting of the engine is counted and flagged (DR-6)]] (live)
-- under it: [[QR-9 Whether a built feature is on by default in every new world, so that…|Whether a built feature is on by default in every new world, so that… (QR-9)]] (open)
-- under it: [[QR-10 Whether the next worlds have the varied weather on|Whether the next worlds have the varied weather on (QR-10)]] (open)
+- under it: [[DR-7 A new feature is on by default in every new world|A new feature is on by default in every new world (DR-7)]] (live)
+- under it: [[DR-8 The engine keeps one list of every optional setting, and a switch not…|The engine keeps one list of every optional setting, and a switch not… (DR-8)]] (live)
+- under it: [[QR-9 Whether a built feature is on by default in every new world, so that…|Whether a built feature is on by default in every new world, so that… (QR-9)]] (closed)
+- under it: [[QR-10 Whether the next worlds have the varied weather on|Whether the next worlds have the varied weather on (QR-10)]] (closed)
 
 
 ## Mentioned by
 - [[DR-6 Every optional setting of the engine is counted and flagged|Every optional setting of the engine is counted and flagged (DR-6)]]
+- [[DR-7 A new feature is on by default in every new world|A new feature is on by default in every new world (DR-7)]]
+- [[DR-8 The engine keeps one list of every optional setting, and a switch not…|The engine keeps one list of every optional setting, and a switch not… (DR-8)]]
 - [[QR-9 Whether a built feature is on by default in every new world, so that…|Whether a built feature is on by default in every new world, so that… (QR-9)]]
 - [[QR-10 Whether the next worlds have the varied weather on|Whether the next worlds have the varied weather on (QR-10)]]
 - [[Every optional setting is answered by every world, never silently…|Every optional setting is answered by every world, never silently…]]

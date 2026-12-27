@@ -18,5 +18,4 @@ proposals/records_and_workflow.md §14; conversation (20 Nov, ask 5: "5. yes. An
 
 ## Mentioned by
 - [[Precedents how Zach has ruled before, for agents that cannot ask|Precedents: how Zach has ruled before, for agents that cannot ask]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*

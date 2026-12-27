@@ -23,5 +23,4 @@ proposals/records_and_workflow.md §4, §6; conversation (20 Nov, ask 8: "Yes th
 - [[Records and workflow how the documents, the scripts and git carry…|Records and workflow: how the documents, the scripts and git carry…]]
 - [[Flags questions and alerts attached to threads, and one inbox for…|Flags: questions and alerts attached to threads, and one inbox for…]]
 - [[The integration review (23 Nov 2026)|The integration review (23 Nov 2026)]]
-- [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
-- *and 1 index or audit notes*
+- *and 2 index or audit notes*
