@@ -517,4 +517,5 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 8 Dec | time within the day on a general scheduler with clear borders, the day's existing steps moved into it | accepted in part: DA-16 | [time_of_day.md](time_of_day.md) |
 | 8 Dec | society separate from physics; D4-34's line on claims and agreements as records outdated (the split itself still open) | accepted in part: DA-17 | [architecture_society.md](architecture_society.md) |
 | 23 Dec | Runs stored and published in three layers: checkpoints in pieces stored once, tables for questions, chart files and a catalogue for the website | accepted: DE-1 | [run_data_interface.md](run_data_interface.md) |
+| 24 Dec | Comparisons of models: world setups, named sets of them, models chosen when viewing; the website's compare page | accepted: DE-4 | [run_data_interface.md](run_data_interface.md) |
 | 24 Dec | Runs in one flat list, named by the engine from start, world and models, with an id each; an experiments table in the repository groups them | accepted: DE-2, DE-3 | [run_data_interface.md](run_data_interface.md) |

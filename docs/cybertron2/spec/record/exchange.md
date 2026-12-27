@@ -19,6 +19,7 @@ continued from any committed step.
 - DE-1: A run is stored and published in three layers: the record (the journal, each repeated piece of a checkpoint stored once and rebuilt to the byte, with the engine code the run had where main lacks it), tables for questions (runs/<run>/tables/), and small chart files with a catalogue of runs for the website (charts/); the last two are built when a run is published and can be rebuilt from the record at any time
 - DE-2: Runs stay in one flat list on the Hub. An experiments table kept in the repository names each experiment, its question, and its runs with their arm and role; a run may be in several; it is published beside the run catalogue for the website to group by, and a run in none shows as unsorted
 - DE-3: The engine names a run from its start (UTC, to the second), its world and its models (20261224-131104_fallowmere_opus56); each run has a unique id made at its start, and publishing refuses a name already on the Hub under another id; a fork or continuation is a new run that names its parent; runs from before keep their names
+- DE-4: Model comparisons are built in three layers: a world setup (one world, who the model plays, its days, and the runs each model has there, a two-people run keyed by both peoples' models); a named set of setups, which fixes the runs that count (Society Eval v0.1 is the first); and the models, chosen when viewing. A model is pooled only with a scoreable run in every world shown. The population ceiling of a world's founders is published with its setups, and the website's compare page reads it all from the Hub
 
 ## Mechanics
 
@@ -40,6 +41,11 @@ continued from any committed step.
 - **Which run it is** (DE-3): `run_id` in the journal's meta, made at the start and kept through every resume. A rewind, fork or continuation
   gets its own, and names its parent. A run from before ids is known by the moment its first step began.
   - Publishing a run again as it goes on replaces it; publishing another run under a name that is taken stops before anything goes up.
+- **Comparisons of models** (DE-4): the same table holds `setups` (a world, who the model plays, each model's runs; a two-people run is keyed by
+  both peoples' models) and `sets` (setups compared to a day, with the runs that count named). Runs are added by hand. The check refuses a run
+  filed under models that did not play it. `docs/cybertron2/ceilings.json` holds the most person-days each world's founders could live. All
+  are published in `charts/experiments.json`; the website's `compare.html` scores and draws them (`c2viz/site/web/compare.js`): repeats are
+  averaged, then peoples, then worlds, by the geometric mean (missed meals by the plain mean).
 - **Experiments** (DE-2): `docs/cybertron2/experiments.yaml` names each experiment, its question, status and runs, as arms, references, pilots or
   void with the reason; published as `charts/experiments.json`. A run may be in several, and one in none shows as unsorted. A run started
   with `--experiment ID --arm ARM` says so itself (`declared` in the catalogue) until the table lists it; where they differ, the table wins.
@@ -89,4 +95,4 @@ None beyond journal.md.
 proposals/run_record.md §6; cybertron 1: `cybertron/export.py`, `publish.py`, `fetch.py`, docs/data_format.md,
 `site/lib/cybertron-data.js`.
 
-*Current as of 24 Dec 2026: D1-1, D1-3, D1-4, D1-5, DE-1, DE-2, DE-3.*
+*Current as of 24 Dec 2026: D1-1, D1-3, D1-4, D1-5, DE-1, DE-2, DE-3, DE-4.*

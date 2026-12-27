@@ -179,6 +179,10 @@ What the audit found (38.58 sweep, and the 4 Nov publishing):
 
 ## History
 
+- 24 Dec 2026: comparisons of models built (DE-4), after Zach: "I do think we should split by world, but shoukd be able to create establushed
+  world groupings, and then decide which models to include". The Society Eval experiment became a set of three setups. The website's compare
+  page reads them. Its pooled scores differ from bench's chart by up to 0.06 points: bench counts Wealdmarch's people at dawn and the other
+  two worlds' after each night; the page counts nights in all three.
 - 24 Dec 2026 (later): Zach: "Surely the main ones in comparing on all the main charts [...] should be like the societyeval v0.1?" The
   Fallowmere, Scattering and Wealdmarch 5.5/5.6 groups are now one experiment, Society Eval v0.1, with the runs bench's headline chart uses;
   37 experiments.
