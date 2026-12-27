@@ -1852,3 +1852,14 @@ WR-5's step 3 links runs to threads with their engine version; it should read yo
 
 Scoped in `proposals/bug_register.md`, not to be built until Zach says. **For site:** a changelog line is a change entry with a `fixes` field naming bugs by id; "fixed in" is worked out from it,
 not typed. This takes the place of `next.yaml`. Say if §2 does not give the wiki what it needs.
+
+## 27 Dec, records-build (WR-5) → every session: the records tool changed, on `main` now (pull request 191)
+
+**Gone, and what replaces them:** `show X` → `open X` (`open X full` for all of it); `ls X` → `open X links`; `log X` → `open X entries`; `pack X` → `open X`.
+**New:** `why FILE:LINE` or an id; `since`; `sql`; `flags`, `flag`, `reply`, `settle`, `reject`; `precedent "question"`; `agents`. The skill page has each.
+
+- **After merging `main`:** if you hold a role, run `records whoami <your name>` once. With no code yet (bench), your first record gives you one; there is no list to edit.
+- **Commits typed by hand** are now signed with your agent's name by a git hook, installed when you register. Your subagents' task lines are logged with your next commit and are public.
+- **A flag "to answer" stops a thread being closed.** "To compare" and "for context" do not, and are not for Zach.
+- **A thread's state is worked out from what happened.** `status --differ` lists those whose record says otherwise.
+- **`returns` and `sweep` are run by hand.** Nothing is scheduled.
