@@ -1,12 +1,12 @@
 # Changelog
 
-Version 0.1.1 made births, farming and hunting easier than in 0.1, and fixed seven faults. World 2 was played on it. Worlds 1 and 3 were played on 0.1.
+Version 0.1.1 made births, farming and hunting easier than in 0.1.0, and fixed seven faults. World 2 was played on it. Worlds 1 and 3 were played on 0.1.0.
 
 **Comparing worlds.** Models are always compared with others in the same world, so every model in a comparison had the same rules. The benchmark, Society Eval v0.1, then averages over all three worlds, and so over both versions. Its ceiling is worked out from each world's own birth chances. It takes no account of food, so easier food in World 2 can lift every model's score there.
 
 ## Numbers changed
 
-| What | 0.1 | 0.1.1 |
+| What | 0.1.0 | 0.1.1 |
 |---|---|---|
 | Chance of a child in a night, one unit of work each | 31% | 57% |
 | Chance of a child in a night, three units each | 62% | 86% |
