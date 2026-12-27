@@ -122,7 +122,7 @@ The proposal fixes five contracts, each with a version number. Nothing reads aro
    The catalogue works out which runs compare: one world, the same models (`repeats`), two peoples' models exchanged (`swaps`), all Haiku
    (`references`).
 
-Left open: whether to republish the older runs' checkpoints in pieces (it would free most of the 54 GB, but rewrites the record of every run);
+Left open: whether to republish the older runs' checkpoints in pieces (the current files would shrink from about 54 GB; the old ones stay in the dataset's git history, so it can be undone, and storage is freed only if they are purged, which cannot);
 the diary itself, which the engine keeps whole though it reads only the last day; the website's charts page; beliefs, which no table holds.
 
 ## Why
