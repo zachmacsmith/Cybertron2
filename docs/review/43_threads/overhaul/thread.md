@@ -498,7 +498,7 @@ The work moved to one long branch and left the written plan: herds, bodies, good
 
 ## Redirected twice: one feature, one folder (2026-12-09 to 2026-12-27, 489 entries)
 
-The goal became that an agent changing a feature reads only its folder. A second redirect stopped new carving until the core was untangled. Stopped on 11 Dec for exams, holidays and experiments, not for a fault in it.
+The goal became that an agent changing a feature reads only its folder. A second redirect stopped new carving until the core was untangled. Stopped on 11 Dec for exams, holidays and experiments.
 
 - 470. 12-09 17:31 **check** The river test reads the runs module under engine/features/
 - 471. 12-09 17:33 **build** Life answers a death from its manifest (person.died)
@@ -985,7 +985,7 @@ The goal became that an agent changing a feature reads only its folder. A second
 - 952. 12-10 **ask** The six demonstration behaviour changes (QA-98, open)
 - 953. 12-10 **ask** Gear's carve: the defaults the lane took (QA-99, open)
 - 954. 12-11 00:18 **talk** paused at Zach's word; hourly wake-up disabled
-- 955. 12-11 **looking back** Why it stopped: exams, then holidays and different priorities; usage since then has gone to experiments. Not a judgement on the work. (Zach, 2026-12-27, looking back)
+- 955. 12-11 **looking back** Why it stopped: exams, then holidays and different priorities; usage since then has gone to experiments. (Zach, 2026-12-27, looking back)
 - 956. 12-27 01:46 **talk** Proposal for later: claims as culture; doors, keys and a let-in rule
 - 957. 12-27 **later** Claims leave the engine and become what people say, mark or write (LE-1, open)
 - 958. 12-27 **later** Engine lines (LR-9, open)
