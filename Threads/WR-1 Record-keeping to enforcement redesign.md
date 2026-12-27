@@ -30,6 +30,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - under it: [[QR-3 Whether to finish the bot-rendered views rule|Whether to finish the bot-rendered views rule (QR-3)]] (closed)
 - under it: [[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|Whether to convert hygiene.py into a diff-only CI ratchet (QR-4)]] (closed)
 - under it: [[W-65 The records system|The records system (W-65)]] (active)
+- under it: [[W4-5 How the engine's checks, their worlds, documents and results are…|How the engine's checks, their worlds, documents and results are… (W4-5)]] (active)
 - under it: [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
 - under it: [[WB-2 The replay safety net|The replay safety net (WB-2)]] (active)
 - under it: [[WB-3 records land|records land (WB-3)]] (done)
@@ -43,6 +44,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - [[QR-3 Whether to finish the bot-rendered views rule|Whether to finish the bot-rendered views rule (QR-3)]]
 - [[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|Whether to convert hygiene.py into a diff-only CI ratchet (QR-4)]]
 - [[W-65 The records system|The records system (W-65)]]
+- [[W4-5 How the engine's checks, their worlds, documents and results are…|How the engine's checks, their worlds, documents and results are… (W4-5)]]
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]]
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]]
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]]
@@ -56,5 +58,6 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
+- [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[08 Independent design critique of the generator redesign package…|08: Independent design critique of the generator redesign package…]]
 - *and 2 index or audit notes*

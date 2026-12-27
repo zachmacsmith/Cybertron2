@@ -24,5 +24,6 @@ conversation (23 Dec: "Yes implement those updates")
 ## Mentioned by
 - [[OE-1 Extend proposalsrun_data_interface.md|Extend proposals/run_data_interface.md (OE-1)]]
 - [[A fixed data interface for runs versioned shapes, one read layer…|A fixed data interface for runs: versioned shapes, one read layer…]]
+- [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[Export, publish, import|Export, publish, import]]
 - [[The journal|The journal]]

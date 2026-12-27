@@ -24,3 +24,4 @@ built 9 Dec: adversarial privacy test, run invariants (every-step resume, checkp
 
 ## Mentioned by
 - [[OB-4 Build the builder's share of neon's invariant-testing proposal|Build the builder's share of neon's invariant-testing proposal (OB-4)]]
+- [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]

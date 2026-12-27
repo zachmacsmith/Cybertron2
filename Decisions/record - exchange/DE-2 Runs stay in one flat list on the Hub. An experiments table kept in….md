@@ -24,5 +24,6 @@ conversation (24 Dec: "yes build the naming and the experiments table together")
 ## Mentioned by
 - [[QE-2 How runs are grouped into experiments|How runs are grouped into experiments (QE-2)]]
 - [[A fixed data interface for runs versioned shapes, one read layer…|A fixed data interface for runs: versioned shapes, one read layer…]]
+- [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[Export, publish, import|Export, publish, import]]
 - [[The journal|The journal]]

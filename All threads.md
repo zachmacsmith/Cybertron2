@@ -70,6 +70,7 @@
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]] (active)
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]] (benched)
 - [[WV-6 The generator redesign|The generator redesign (WV-6)]] (active)
+- [[W4-5 How the engine's checks, their worlds, documents and results are…|How the engine's checks, their worlds, documents and results are… (W4-5)]] (active)
 - [[WA-5 Levels of abstraction|Levels of abstraction (WA-5)]] (queued)
 - [[WV-5 An audit for over-fitting|An audit for over-fitting (WV-5)]] (paused)
 - [[W4-4 The engine bug register|The engine bug register (W4-4)]] (active)

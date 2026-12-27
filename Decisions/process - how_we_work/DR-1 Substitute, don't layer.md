@@ -35,6 +35,7 @@ conversation (8 Dec: "It doesn't matter that much if the worlds are 'byte-identi
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[Claims as culture, and use limited by doors, keys and people|Claims as culture, and use limited by doors, keys and people]]
 - [[Proposal the range tool what worlds a statement makes, read over…|Proposal: the range tool: what worlds a statement makes, read over…]]
+- [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[Proposal the world format and its schema|Proposal: the world format and its schema]]
 - [[The run harness|The run harness]]
 - [[How the engine is built|How the engine is built]]

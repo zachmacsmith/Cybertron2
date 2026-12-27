@@ -30,6 +30,7 @@ conversation (8 Dec: "it needs more curiosity: if a check fails don't immediatel
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Proposal failures as evidence, and building kept apart from judging…|Proposal: failures as evidence, and building kept apart from judging…]]
 - [[Proposal the range tool what worlds a statement makes, read over…|Proposal: the range tool: what worlds a statement makes, read over…]]
+- [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[How we work the process and its mechanisms|How we work: the process and its mechanisms]]
 - [[00 The frame for the design package (shared conventions)|00: The frame for the design package (shared conventions)]]

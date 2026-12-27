@@ -1,7 +1,7 @@
 ---
 id: docs/cybertron2/proposals/capability_driven_development.md
 kind: proposal
-updated: "2026-12-21"
+updated: "2026-12-27"
 ---
 # Capability-driven development: a card for every mechanic, a pipeline to admit it, a regression suite
 
@@ -113,6 +113,8 @@ next step ([[W-76 The timber economy|W-76]], [[W-88 The coast and the sea|W-88]]
 ## History
 
 - 21 Dec 2026: drafted by 37.4 after the capability audit (38.80), from Zach's statement of the approach that day.
+- 27 Dec 2026: where the parts live is now proposed in [test_infrastructure.md](test_infrastructure.md) ([[W4-5 How the engine's checks, their worlds, documents and results are…|W4-5]]). It would change item 2: a
+  card is a file beside the mechanic's code, not a record kind, so CI can read it. Open with that proposal ([[Q4-4 Whether to adopt one structure for the engine's checks, their worlds…|Q4-4]]).
 
 ## Sources
 

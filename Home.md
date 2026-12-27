@@ -32,7 +32,7 @@
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 
-## Active threads (36)
+## Active threads (37)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -67,6 +67,8 @@
   next: Zach: the six grouped decisions
 - [[W4-4 The engine bug register|The engine bug register (W4-4)]]  
   next: Zach reads the register (entries 6 to 23) and the breakdown by cause; Q4-3 (which refusals wake a person)…
+- [[W4-5 How the engine's checks, their worlds, documents and results are…|How the engine's checks, their worlds, documents and results are… (W4-5)]]  
+  next: Zach: whether to adopt the structure and start with the world list and the first journal rules (Q4-4)
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  

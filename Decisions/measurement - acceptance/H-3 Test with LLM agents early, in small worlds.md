@@ -20,5 +20,6 @@ Test with LLM agents early, in small worlds; scripted bots only as smoke tests
 
 
 ## Mentioned by
+- [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[Acceptance how the engine is tested|Acceptance: how the engine is tested]]
 - *and 1 index or audit notes*
