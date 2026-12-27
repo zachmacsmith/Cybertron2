@@ -37,7 +37,7 @@ what happened. Values are JSON; repeated texts are stored once; the file is SQLi
 
 | Table | Columns (all JSON values as text) |
 |---|---|
-| `meta` | key, value: provenance, spec, seed, schema version, log format |
+| `meta` | key, value: the run's id (DE-3), what it is for (DE-2), provenance, spec, seed, schema version, log format |
 | `data` | table name, frozen content |
 | `segments` | id, kind (start, resume, rewind, fork, continue), first step, code sha, parent {run, step}, responders per agent |
 | `steps` | step key, attempt, status (open, committed, aborted), started, ended, checkpoint sha |
@@ -72,4 +72,4 @@ Nothing of the journal. An agent's context is a view of it (views.md).
 
 proposals/run_record.md §2, §8; review 39.01 §2, §5; cybertron 1: `cybertron/provenance.py`, `settings.py`.
 
-*Current as of 23 Dec 2026: D1-1, D1-4, D1-5, DE-1.*
+*Current as of 24 Dec 2026: D1-1, D1-4, D1-5, DE-1, DE-2, DE-3.*

@@ -179,6 +179,11 @@ What the audit found (38.58 sweep, and the 4 Nov publishing):
 
 ## History
 
+- 24 Dec 2026: part 3 extended and built (DE-2, DE-3; Zach: "yes build the naming and the experiments table together"): the engine names runs
+  and gives each an id (naming.py), publishing refuses a taken name, and docs/cybertron2/experiments.yaml groups all 221 published runs into
+  39 experiments, drafted from the write-ups by the site session and waiting on Zach's corrections.
+- 24 Dec 2026: accepted in part: DE-3 (The engine names a run from its start (UTC, to the second), its world and its mo).
+- 24 Dec 2026: accepted in part: DE-2 (Runs stay in one flat list on the Hub. An experiments table kept in the reposito).
 - 23 Dec: part 3 built (DE-1; Zach: "Yes implement those updates", after a comparison of what is published with the whole world state): checkpoints in
   pieces, the code kept with a run, tables and chart files. Part 2's items 2 (`acts`, and the read interface) and 4 (one layout) are partly
   answered by it; open question 3 (deltas between checkpoints) is answered by the pieces.
