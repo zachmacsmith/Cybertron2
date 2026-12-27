@@ -1,0 +1,1 @@
+{"at": "2026-12-27T05:29:02.885816Z", "by": "C", "do": "raise", "flag": "FC-1", "kind": "note", "on": "WR-5", "line": "The registry built here does what this later-note asks for; yours to close once it is merged.", "evidence": "LR-2: 'Move it to a records file with a records register <session> <code> command that refuses a code already taken'", "about": "LR-2", "to": "critic"}
