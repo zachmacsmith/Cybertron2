@@ -12,9 +12,10 @@ KNOWN = {"0.1.0": {"headline": "the first"}, "0.1.1": {"headline": "the second"}
 
 def test_the_card_counts_what_is_there():
     text = CD.card(RUNS, X, 7, KNOWN)
-    for line in ("| Runs | 7 |", "| With a full journal | 3 |", "| Days lived, all agents | 3,000 |", "| Cost of model calls | $4 |", "| Latest run started | 2026-12-03 |",
+    for line in ("| Runs | 7 |", "| With a full journal | 3 |", "| Days lived, all agents | 3,000 |", "| Latest run started | 2026-12-03 |",
                  "| Vale | Household heads of one people | Opus | 1 | 0.1.0 |", "| The first | 2 |", "| The second | 0 |", "| Not numbered | Test engines | 1 |", "| T \\| x | Q? | 2 |"):
         assert line in text or line.lstrip("| ") in text, line
+    assert "$" not in text                                                     # no cost: the runs are played on a subscription (Zach, 27 Dec)
     assert "Empty area" not in text and text.startswith("---\nlicense")
 
 

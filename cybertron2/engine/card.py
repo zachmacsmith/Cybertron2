@@ -133,9 +133,8 @@ def card(runs: list, X: dict, folders: int, known=None) -> str:
     known = VN.versions() if known is None else known
     by, total = {r["name"]: r for r in runs}, lambda k: sum(r.get(k) or 0 for r in runs)
     facts = [["Runs", f"{folders:,}"], ["With a full journal", f"{len(runs):,}"], ["Experiments", len(X.get("experiments") or ())],
-             ["Days lived, all agents", f"{total('person_days'):,}"], ["Cost of model calls", f"${total('cost_usd'):,.0f}"],
-             ["Latest run started", max((r.get("started") or "")[:10] for r in runs) if runs else "none"]]
-    return (HEAD + "\n" + _table(["In all", ""], facts) + "\nDays and cost count only runs with a full journal.\n"
+             ["Days lived, all agents", f"{total('person_days'):,}"], ["Latest run started", max((r.get("started") or "")[:10] for r in runs) if runs else "none"]]
+    return (HEAD + "\n" + _table(["In all", ""], facts) + "\nDays lived count only runs with a full journal.\n"
             + _benchmarks(X, by) + _engines(runs, known) + _experiments(X) + FILES)
 
 
