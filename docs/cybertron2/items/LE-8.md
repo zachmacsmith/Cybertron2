@@ -7,7 +7,7 @@ state: open
 created: "2026-12-27"
 seq: 202
 parent: ["W-28"]
-bears_on: ["LE-2"]
+bears_on: ["LE-5"]
 table: deferred
 waits_on_text: a good automated way for models to search runs and find such moments; then Zach's go
 ---
