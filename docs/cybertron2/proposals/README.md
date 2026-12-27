@@ -537,4 +537,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 27 Dec | regular sweeps, their outcomes, registers | discussion | [regular_sweeps.md](regular_sweeps.md) |
 | 27 Dec | the bug register is entries, not one file | partly accepted: DR-3 (the form open) | [bug_register.md](bug_register.md) |
 | 27 Dec | a frozen engine line for benchmark runs beside the one being rebuilt | discussion | [engine_lines.md](engine_lines.md) |
-| 27 Dec | a wiki, changelog and fault list for each benchmark version | discussion | [wiki_versions.md](wiki_versions.md) |
+| 27 Dec | a wiki, changelog and fault list for each benchmark version | discussion; 0.1 made in the mock at Zach's word | [wiki_versions.md](wiki_versions.md) |
