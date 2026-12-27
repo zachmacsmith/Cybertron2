@@ -76,6 +76,8 @@ Different jobs need different ways in:
 - **Real folders rather than a `cd` of our own.** Agents already know the file commands. The folders are made from the records when needed
   and not committed, so they cannot go stale in git or conflict.
 
+**Messages and alerts:** `thread_flags.md`.
+
 ## 5. The main areas of the repository
 
 The 75 unfinished threads, sorted by hand, one area each. The top of the tree today is 100 threads with no parent, 33 of them unfinished.
