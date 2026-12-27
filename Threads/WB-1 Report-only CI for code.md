@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 *active · builder · touched 27 Dec (today)*
 
-> **Next:** Running on every code change and nightly. Left: whether a failed check may stop a merge (protecting main), Zach's to say
+> **Next:** Zach, 27 Dec: a failed check should stop a merge. Order: pull request 138, then the checks green for a while, then protect main (needs Zach's settings on GitHub)
 
 ## What it is
 Report-only CI for code: the evening step fix, a ci.yml that runs the tests, the load check on four worlds, the check-edit guard and the hygiene and lint comparisons against the PR's starting commit, with its runtime measured ([[WR-1 Record-keeping to enforcement redesign|WR-1]], first piece)

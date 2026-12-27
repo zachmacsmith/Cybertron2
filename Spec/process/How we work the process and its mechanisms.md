@@ -78,6 +78,7 @@ decision, or the rule it was first written in. A new process decision is added h
 - [[DR-3 The bug register is a set of formatted entries that tools can search…|DR-3]]: The bug register is a set of formatted entries that tools can search and filter, not one Markdown file; the exact form is open (proposals/bug_register.md)
 - [[DR-4 Two rules against tuning to pass checks|DR-4]]: Two rules against tuning to pass checks: (1) a check is changed only with a stated reason why the check is wrong; otherwise its failure is recorded as a fault in the model. (2) A constant is set against a range of worlds or real data, with its basis written beside it; one set so that a single world passes is recorded as a placeholder
 - [[DR-5 Every bug has an identifier and says which engine version it was…|DR-5]]: Every bug has an identifier and says which engine version it was found in. A fix is an entry of its own that names the bug it fixes, so a version's changelog says exactly which bugs were fixed in it
+- [[DR-6 Every optional setting of the engine is counted and flagged|DR-6]]: Every optional setting of the engine is counted and flagged: a world that leaves one off never does so silently
 
 ## Sources
 

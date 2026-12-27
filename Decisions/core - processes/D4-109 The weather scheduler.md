@@ -31,6 +31,7 @@ the drawn spells of [[D2-69 The scheduler's layers|D2-69]] (a run of a type is n
 - [[The hunt over time, and what briefs 1 to 3 left build brief 4|The hunt over time, and what briefs 1 to 3 left: build brief 4]]
 - [[Proposal ecology designed from the node outward|Proposal: ecology designed from the node outward]]
 - [[River and water the runs, the weir, the mill, salt and what lives by…|River and water: the runs, the weir, the mill, salt and what lives by…]]
+- [[Every optional setting is answered by every world, never silently…|Every optional setting is answered by every world, never silently…]]
 - [[Damage to shelter in levels, by structure and weather; camps as…|Damage to shelter in levels, by structure and weather; camps as…]]
 - [[Proposal the weather scheduler (eras, years, daily types, weather…|Proposal: the weather scheduler (eras, years, daily types, weather…]]
 - [[Raiders, displacement and set works what every village meets|Raiders, displacement and set works: what every village meets]]

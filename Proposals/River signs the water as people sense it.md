@@ -315,7 +315,7 @@ sowing crafts leave the list on their own.
 #### 4.4 The crafts' sentences, by familiarity ([[D2-251 Every technique, fitting and thing to build says what it does and why…|D2-251]])
 
 [[D2-251 Every technique, fitting and thing to build says what it does and why…|D2-251]] decided one pattern for every technique (a sentence for one who has heard of it, what it gives back for a rough idea, the
-specifics for one who knows it); it is built under [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] (37.4 with Zach). The water's content, to go in when the pattern is built:
+specifics for one who knows it); it is built under [[W-70 What everyone knows, and how many verbs there are|W-70]] (37.4 with Zach). The water's content, to go in when the pattern is built:
 
 | Craft | Heard of it | A rough idea | Knows it |
 |---|---|---|---|
@@ -378,7 +378,7 @@ it whole.
 | 9 | A rung for "one who fishes" from a rough idea up, and the weir reading as the trap (`reads_as`) | engine/perceive.py (`practised`), engine/data.py | 37.4 |
 | 10 | The remembered years and the trade line (§4.2, §4.3) | engine/generate.py, engine/wild.py (the history's yearly tally) | 37.2 |
 | 11 | The runs world's people (no farming trade, the fallback example) as 02zzy's item 5 | specs/make_nutrition_runs.py | 37.2 |
-| 12 | The crafts' sentences (§4.4) when [[D2-251 Every technique, fitting and thing to build says what it does and why…|D2-251]]'s pattern is built | engine/data.py, wild/methods.py | [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] (37.4 with Zach); content 37.2 |
+| 12 | The crafts' sentences (§4.4) when [[D2-251 Every technique, fitting and thing to build says what it does and why…|D2-251]]'s pattern is built | engine/data.py, wild/methods.py | [[W-70 What everyone knows, and how many verbs there are|W-70]] (37.4 with Zach); content 37.2 |
 
 Tests: one per bundle (the guide's checklist step 5: near certain at the water in daylight, rarer next door and from the Street,
 fog lowering sight and not sound, the dawn rows the morning of, the bands), the results' two axes, the lore's text against a world
@@ -457,7 +457,7 @@ step 4).
 - **Spec:** information/signs.md (the river's bundles, the dawn rows), information/noticing.md (dawn events graded by `knows`),
   the water's spec under environment/ (the river record, `river_now`); knowledge/lore (the runs lore, the cap on lore lines).
 - **OPEN:** closes [[L-114 The river high or in spate as a sign|L-114]] (the river high or in spate as a sign) if question 2 is answered yes; widens [[Q-78 Whether to build the fishing legibility fixes|Q-78]] (the fishing legibility
-  fixes); relates to [[Q-77 Whether to tune how often the river reads spate or flood now|Q-77]] (how often the river reads spate or flood), [[Q-73 Whether salting fish and meat stays at 4 kg a unit of work|Q-73]] (salting's rate), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]] ([[D2-251 Every technique, fitting and thing to build says what it does and why…|D2-251]]'s ladder).
+  fixes); relates to [[Q-77 Whether to tune how often the river reads spate or flood now|Q-77]] (how often the river reads spate or flood), [[Q-73 Whether salting fish and meat stays at 4 kg a unit of work|Q-73]] (salting's rate), [[W-70 What everyone knows, and how many verbs there are|W-70]] ([[D2-251 Every technique, fitting and thing to build says what it does and why…|D2-251]]'s ladder).
 - **docs/engine_gaps.md:** a moon (the eels' dark nights); a flood over the land ([[W-49 Environment systems|W-49]]).
 - **guides/senses.md:** the river under "Known gaps" until built; the bundle tables as a second worked example.
 - **Code:** §7.
@@ -485,7 +485,7 @@ step 4).
   02zzz_live_runs_world.md, 02zzw_water_fixes.md.
 - docs/cybertron2/guides/senses.md; proposals/river_and_water.md (brief 5), signs_pass_17nov.md, feature_packages.md §5, §9.
 - DECISIONS [[D2-209 Brief 5 (river and water) is built|D2-209]], [[D2-210 The weir in sections, capped, with upkeep by the river|D2-210]], [[D2-213 A set trap holds at most about 3 food a night|D2-213]], [[D2-215 The weir's runs the river's level, then re-measure|D2-215]], [[D2-218 Set traps in high water|D2-218]], [[D2-231 The runs world's runs on set nights|D2-231]], [[D2-244 The engine's reworking into feature packages|D2-244]], [[D2-251 Every technique, fitting and thing to build says what it does and why…|D2-251]], [[D2-258 The food values are put on one physical basis|D2-258]]; [[D4-48 A state shows itself as a bundle of signs, not one line|D4-48]], [[D4-53 Every sign and every event is noticed by the one noticing rule|D4-53]], [[D4-71 A slaughter shows itself|D4-71]], [[D4-74 Events and their aftermath show themselves as bundles|D4-74]], [[D4-75 Every perceived line about the world comes from the one noticing rule|D4-75]], [[D4-105 Sowing windows are lore, not rules|D4-105]].
-- OPEN [[L-114 The river high or in spate as a sign|L-114]], [[Q-73 Whether salting fish and meat stays at 4 kg a unit of work|Q-73]], [[Q-77 Whether to tune how often the river reads spate or flood now|Q-77]], [[Q-78 Whether to build the fishing legibility fixes|Q-78]]; WORK [[W-49 Environment systems|W-49]], [[W-69 Nutrition worlds|W-69]], [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]], [[W-72 Signs of the river|W-72]].
+- OPEN [[L-114 The river high or in spate as a sign|L-114]], [[Q-73 Whether salting fish and meat stays at 4 kg a unit of work|Q-73]], [[Q-77 Whether to tune how often the river reads spate or flood now|Q-77]], [[Q-78 Whether to build the fishing legibility fixes|Q-78]]; WORK [[W-49 Environment systems|W-49]], [[W-69 Nutrition worlds|W-69]], [[W-70 What everyone knows, and how many verbs there are|W-70]], [[W-72 Signs of the river|W-72]].
 - Code: engine/signs.py, engine/perceive.py, engine/things.py, engine/knowledge.py, engine/verbs.py, engine/wild.py, engine/lore.py,
   engine/memory.py, engine/generate.py, engine/prompt.py, engine/data.py; wild/kinds.py, wild/runs.py, wild/gear.py, wild/methods.py.
 - The live runs: scratchpad `live/runs_{low,medium,high}/`.

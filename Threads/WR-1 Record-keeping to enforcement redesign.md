@@ -25,6 +25,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 ## Linked
 - under it: [[LR-2 The records tooling's session registry|The records tooling's session registry (LR-2)]] (closed)
 - under it: [[LR-3 A thread has no log of reports|A thread has no log of reports (LR-3)]] (open)
+- under it: [[LR-24 A change to the rules checked by a fresh agent that does not see the…|A change to the rules checked by a fresh agent that does not see the… (LR-24)]] (open)
 - under it: [[QR-1 Whether to adopt the unified three-layer enforcement architecture|Whether to adopt the unified three-layer enforcement architecture (QR-1)]] (closed)
 - under it: [[QR-2 Whether to enforce anti-overfitting mechanically in commit-check and…|Whether to enforce anti-overfitting mechanically in commit-check and… (QR-2)]] (closed)
 - under it: [[QR-3 Whether to finish the bot-rendered views rule|Whether to finish the bot-rendered views rule (QR-3)]] (closed)
@@ -37,6 +38,8 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - under it: [[WB-4 Direct-proof checks from neon's invariant proposal|Direct-proof checks from neon's invariant proposal (WB-4)]] (queued)
 - under it: [[WR-3 Threads as running histories|Threads as running histories (WR-3)]] (active)
 - under it: [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]] (active)
+- under it: [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]] (queued)
+- under it: [[WR-7 Code that no world ever runs, listed every night|Code that no world ever runs, listed every night (WR-7)]] (queued)
 
 
 ## Mentioned by
@@ -55,8 +58,11 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - [[WR-2 A review of the engine's overhaul against its design and build plan|A review of the engine's overhaul against its design and build plan (WR-2)]]
 - [[WR-3 Threads as running histories|Threads as running histories (WR-3)]]
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]
+- [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]]
+- [[WR-7 Code that no world ever runs, listed every night|Code that no world ever runs, listed every night (WR-7)]]
 - [[LR-2 The records tooling's session registry|The records tooling's session registry (LR-2)]]
 - [[LR-3 A thread has no log of reports|A thread has no log of reports (LR-3)]]
+- [[LR-24 A change to the rules checked by a fresh agent that does not see the…|A change to the rules checked by a fresh agent that does not see the… (LR-24)]]
 - [[CR-1 Package cut and gate placement conflict between generator redesign|Package cut and gate placement conflict between generator redesign (CR-1)]]
 - [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]

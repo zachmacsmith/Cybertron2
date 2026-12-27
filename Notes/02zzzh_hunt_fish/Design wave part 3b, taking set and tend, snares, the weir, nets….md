@@ -720,7 +720,7 @@ Each stands alone. Ids in brackets are existing records; new ones are to be file
 
 3. **Record your yes to the thing as the target, own by default, as a decision** ([[Q-80 Whether acts on owned things default to one's own|Q-80]]; acts_on_owned_things.md). It sits in the
    ask's notes, not in DECISIONS, and the proposal reads "discussion". Options: record it now with question 2's answer; or hold it
-   for the verbs and archetypes build ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]). Recommended: record now; three proposals and two design parts rest on it. Blocks:
+   for the verbs and archetypes build ([[W-70 What everyone knows, and how many verbs there are|W-70]]). Recommended: record now; three proposals and two design parts rest on it. Blocks:
    nothing to design; the records' truth.
 
 4. **Gear in hand to set** (to file; [[D2-264 The fishing, hunting and materials network|D2-264]] made gear a thing with a life). Set lays traps, snares, a net or a line one holds, and is
@@ -774,7 +774,7 @@ Each stands alone. Ids in brackets are existing records; new ones are to be file
 
 14. **"Today you could" by one's own livelihood first** (to file; 37.4's prompt). The list is the first ten crafts in table order; a
     fisher in the runs world is shown felling, sowing and fencing and none of their fishing. Options: (a) a phase-1 fix: the
-    household's crafts first, then by level, before the cap; (b) wait for part 4's "What you can do" section ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]). Recommended: (a)
+    household's crafts first, then by level, before the cap; (b) wait for part 4's "What you can do" section ([[W-70 What everyone knows, and how many verbs there are|W-70]]). Recommended: (a)
     now, as a bug; it touches no design. Blocks: any reading of "agents rarely fished" in the next runs.
 
 ---

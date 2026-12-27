@@ -24,7 +24,7 @@ updated: "2026-11-22"
 
 ## Linked
 - bears on: [[W-86 Households generalised into institutions and laws|Households generalised into institutions and laws (W-86)]]
-- bears on: [[W-70 Verbs and livelihood archetypes, before the engine rework|Verbs and livelihood archetypes, before the engine rework (W-70)]]
+- bears on: [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]]
 
 
 ## Mentioned by

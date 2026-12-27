@@ -17,12 +17,12 @@ conversation (20 Nov: "I think different techniques / things to build should com
 
 
 ## Linked
-- parent: [[W-70 Verbs and livelihood archetypes, before the engine rework|Verbs and livelihood archetypes, before the engine rework (W-70)]]
+- parent: [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]]
 
 
 ## Mentioned by
 - [[Q-69 The basis for food and work|The basis for food and work (Q-69)]]
-- [[W-70 Verbs and livelihood archetypes, before the engine rework|Verbs and livelihood archetypes, before the engine rework (W-70)]]
+- [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]]
 - [[River signs the water as people sense it|River signs: the water as people sense it]]
 - [[Trying and learning crafts by difficulty, failures that teach…|Trying and learning: crafts by difficulty, failures that teach…]]
 - [[U3. Materials and making the chains, the made things in kilograms…|U3. Materials and making: the chains, the made things in kilograms…]]

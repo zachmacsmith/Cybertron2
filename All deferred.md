@@ -136,6 +136,7 @@
 - [[L-26 Care's effects beyond survival|Care's effects beyond survival (L-26)]] (open)
 - [[L-25 Beliefs, values and customs|Beliefs, values and customs (L-25)]] (open)
 - [[L-24 Fences on the borders between parcels|Fences on the borders between parcels (L-24)]] (open)
+- [[LR-24 A change to the rules checked by a fresh agent that does not see the…|A change to the rules checked by a fresh agent that does not see the… (LR-24)]] (open)
 - [[L-23 Water as a need, and the land's hidden state|Water as a need, and the land's hidden state (L-23)]] (open)
 - [[LR-23 Which unused or little-used engine features to delete|Which unused or little-used engine features to delete (LR-23)]] (open)
 - [[L-22 Raiders and other outside agents arriving with goals|Raiders and other outside agents arriving with goals (L-22)]] (open)

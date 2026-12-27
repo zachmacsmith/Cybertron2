@@ -2,14 +2,14 @@
 id: WB-4
 kind: thread
 state: queued
-updated: "2026-12-09"
+updated: "2026-12-27"
 ---
 
 # Direct-proof checks from neon's invariant proposal (WB-4)
 
-*queued · builder · touched 9 Dec (18 days ago)*
+*queued · builder · touched 27 Dec (today)*
 
-> **Next:** pull request 138 waits for CI and Zach's merge; then watch the first nightly with determinism and selfcheck
+> **Next:** Zach, 27 Dec: pull request 138 to be landed. Bring it up to date with main (it conflicts), checks green, then his merge
 
 ## What it is
 Direct-proof checks from neon's invariant proposal (builder's share): hash-seed determinism and two worlds interleaved, crash and resume at every step, prompt length in the behaviour report, an adversarial privacy-scan test, a nightly fault-injection self-check

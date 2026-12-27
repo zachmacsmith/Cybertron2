@@ -13,7 +13,7 @@ updated: "2026-11-23"
 **Status:** discussion (22 Nov 2026). Nothing decided, nothing built.
 **Owner:** 37.2 (the crafts' data: classes, failure lessons, sentences); the knowledge core (`engine/knowledge.py`, `verbs.py`,
 `perceive.py`, memory) is 37.4's, named on any merge. **Related:** knowledge in their own words ([[Q-81 Knowledge in their own words|Q-81]]), the crafts evaluation ([[W-74 The crafts and techniques design evaluated|W-74]]),
-recipes shown ([[D2-263 A craft a person knows at capable or known shows, where they look|D2-263]]), the livelihood archetypes ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]).
+recipes shown ([[D2-263 A craft a person knows at capable or known shows, where they look|D2-263]]), the livelihood archetypes ([[W-70 What everyone knows, and how many verbs there are|W-70]]).
 
 ## Summary
 
@@ -138,12 +138,12 @@ some mix from birth tho idk if that would be too much?" Proposed, kept small:
 - **Inherited aptitude** (a baseline per dimension from a mix of the parents and chance) is an experiment knob, off by default: it
   adds variance that makes runs harder to read, craft ability is mostly learnt, and transfer through practice already gives families
   their trades through who teaches whom.
-- A real rebuild: every craft row needs a curve shape, capability points and a profile; best done with the archetypes rework ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]).
+- A real rebuild: every craft row needs a curve shape, capability points and a profile; best done with the archetypes rework ([[W-70 What everyone knows, and how many verbs there are|W-70]]).
 
 ### 9. Each craft's row carries
 
 class (or curve shape), capability points, a profile across the underlying skills; what skill acts on; its lessons with their lines (2 to 3 drafted per craft in learning_times.md); a "what it does" sentence
-([[D2-251 Every technique, fitting and thing to build says what it does and why…|D2-251]]'s ladder); its inputs and batch ([[D2-263 A craft a person knows at capable or known shows, where they look|D2-263]], [[D2-247 A process of bulk goods has a most it takes at once, not a least|D2-247]]). About 130 rows, best written with the archetypes rework ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]), which
+([[D2-251 Every technique, fitting and thing to build says what it does and why…|D2-251]]'s ladder); its inputs and batch ([[D2-263 A craft a person knows at capable or known shows, where they look|D2-263]], [[D2-247 A process of bulk goods has a most it takes at once, not a least|D2-247]]). About 130 rows, best written with the archetypes rework ([[W-70 What everyone knows, and how many verbs there are|W-70]]), which
 touches every row.
 
 ## Why

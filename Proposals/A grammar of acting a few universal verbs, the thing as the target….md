@@ -12,7 +12,7 @@ updated: "2026-12-08"
 
 **Status:** exploration (22 Nov 2026). Nothing decided, nothing built.
 **Owner:** 37.2 (this exploration); the verbs and their registry are 37.4's (proposals/verbs.md, verb_modifiers.md). **Related:** the
-verb list (OPEN [[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Q-27]]), the verbs and livelihood archetypes ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]], [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|D2-243]]), acts on owned things (acts_on_owned_things.md, [[Q-80 Whether acts on owned things default to one's own|Q-80]]),
+verb list (OPEN [[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Q-27]]), the verbs and livelihood archetypes ([[W-70 What everyone knows, and how many verbs there are|W-70]], [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|D2-243]]), acts on owned things (acts_on_owned_things.md, [[Q-80 Whether acts on owned things default to one's own|Q-80]]),
 knowledge in their own words ([[Q-81 Knowledge in their own words|Q-81]]), the crafts evaluation ([[W-74 The crafts and techniques design evaluated|W-74]]).
 
 ## Summary
@@ -61,7 +61,7 @@ say a verb just to say a technique what is the verb actually doing?"
 1. The shapes: which eight to ten?
 2. Naming the technique alone, the verb only when ambiguous?
 3. The social acts folded into offer, let, join and speak?
-4. Decided with the verb list ([[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Q-27]]) and the archetypes rework ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]), as one build ([[D2-266 Knowledge in their own words|D2-266]])?
+4. Decided with the verb list ([[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Q-27]]) and the archetypes rework ([[W-70 What everyone knows, and how many verbs there are|W-70]]), as one build ([[D2-266 Knowledge in their own words|D2-266]])?
 
 ## History
 

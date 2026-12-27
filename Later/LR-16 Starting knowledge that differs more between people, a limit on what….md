@@ -19,8 +19,9 @@ Zach, 27 Dec (spelling corrected): 'this should be managed by starting knowledge
 - parent: [[W-111 Priority thread a|Priority thread a (W-111)]]
 - relates: [[L-103 Crafting and discovering new things|Crafting and discovering new things (L-103)]]
 - relates: [[Q-82 Trying and learning|Trying and learning (Q-82)]]
+- relates: [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]]
 
 
 ## Mentioned by
 - [[Q-102 The interface's size|The interface's size (Q-102)]]
-- [[W-70 Verbs and livelihood archetypes, before the engine rework|Verbs and livelihood archetypes, before the engine rework (W-70)]]
+- [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]]

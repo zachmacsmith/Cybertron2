@@ -435,7 +435,7 @@ before they are needed. A household that has not cut withies and spun cord by la
 - **The materials:** the willow's rods long and leafless (winter, ready to cut); the nettles tall and going to seed; the flax
   yellowing (ready to pull); the retting's stink and, downstream, dead fish; willow browsed by beasts; a net going rotten; a trap
   worn at the throat.
-- **Lore by livelihood** ([[L-141 How much seeded memory each livelihood starts with|L-141]], with the archetypes [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]): a fisher's year (when the runs come, what a glut takes, what keeps it),
+- **Lore by livelihood** ([[L-141 How much seeded memory each livelihood starts with|L-141]], with the archetypes [[W-70 What everyone knows, and how many verbs there are|W-70]]): a fisher's year (when the runs come, what a glut takes, what keeps it),
   a fowler's winter, a hunter's seasons, a flax-grower's calendar, the scale of each method, at the length farmers get; the
   farmers' own lore line mended (cut today at the 25-word cap).
 - **Each craft's sentence** with its scale and its materials, at three levels of familiarity ([[D2-251 Every technique, fitting and thing to build says what it does and why…|D2-251]]).
@@ -455,7 +455,7 @@ before they are needed. A household that has not cut withies and spun cord by la
 | peat | fuel tied to bog land; real and useful | next step ([[L-146 Peat as fuel where there is bog|L-146]]) |
 | barrels | a second buyer for withies, a cooper, salting in bulk | next step |
 | boats (coracle, logboat) | open lakes, fowling and transport | next step, with the seine |
-| dogs, ferrets, hawks; the bow | kept beasts and a deep chain | later ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]], kept beasts) |
+| dogs, ferrets, hawks; the bow | kept beasts and a deep chain | later ([[W-70 What everyone knows, and how many verbs there are|W-70]], kept beasts) |
 | parks, warrens, dovecotes, fish ponds, decoy ponds | keeping instead of catching; land taken from the common | later |
 | hemp (as distinct from flax), plying, the rope walk, the spinning wheel | the same good by a more specialised path | later, if rope matters |
 

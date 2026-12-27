@@ -9,7 +9,7 @@ updated: "2026-11-22"
 
 
 22 Nov 2026, 37.2 (subagent). A session note for knowledge in their own words ([[Q-81 Knowledge in their own words|Q-81]], proposals/knowledge_in_their_own_words.md
-§6, [[D2-266 Knowledge in their own words|D2-266]]), the livelihood archetypes ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]], [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|D2-243]]) and how much seeded memory each livelihood starts with ([[L-141 How much seeded memory each livelihood starts with|L-141]]). No code
+§6, [[D2-266 Knowledge in their own words|D2-266]]), the livelihood archetypes ([[W-70 What everyone knows, and how many verbs there are|W-70]], [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|D2-243]]) and how much seeded memory each livelihood starts with ([[L-141 How much seeded memory each livelihood starts with|L-141]]). No code
 changed; nothing decided.
 
 Zach (22 Nov): "Why not get an agent on this alongside the different archetypes/livelihoods which should have which skills /
@@ -186,7 +186,7 @@ the world's own state at the start, so it is true where it is seeded.
 | B3 | "Fresh meat, fish, milk and greens go off within days, fastest in the hand; grain, beans and nuts keep a season in a store. Dried, smoked or salted, they keep months. Raw food feeds about half what cooked does." | ITEMS `spoil`, DECAY, `house_spoil`; the food table's raw values |
 | B4 | "A wood, a water or a heath gives less the more it is worked, and comes back when it is rested; game grows wary where it is hunted. Young growth cut comes again; dead wood gathered does not." | the stocks' renewal (RESOURCES), wild wariness; `cut` against `firewood` pools |
 | B5 | "A grown person eats about one food a night, more after a hard day or a night in the cold. A household of {n} wants about {m} meals to see a winter through, and more if the frost comes early." | PHYSICS `ration`, `labour`; the household's size and the season length |
-| B6 | "Our household eats from one store and keeps one hearth. Other houses hold their own land, beasts and stores and live by other crafts than ours: what we lack, a neighbour may make, and what they lack, we may." | holdings and claims; the households' archetypes ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]) |
+| B6 | "Our household eats from one store and keeps one hearth. Other houses hold their own land, beasts and stores and live by other crafts than ours: what we lack, a neighbour may make, and what they lack, we may." | holdings and claims; the households' archetypes ([[W-70 What everyone knows, and how many verbs there are|W-70]]) |
 | B7 | "Heavy rain raises the rivers and a flood carries off what is set in them; a hard frost kills tender crops; the bear and the wolf come to a kill left lying in the open." | `WATER_WORKS.trap.wreck`; farming `frost_loss`; wild kinds' carcass targets |
 | B8 | "What I know of a craft I got by watching, by trying and failing, and by being taught; a day beside one who knows is worth many tries alone. What I do not teach my children dies with me." | the knowledge paths (watch, explain, teach, practice, [[D4-33 Seeded knowledge of other lines' crafts is awareness, not skill|D4-33]]); the last clause is the default of the first cultural strand (Part 3) |
 

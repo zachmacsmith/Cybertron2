@@ -12,7 +12,7 @@ updated: "2026-11-23"
 
 **Status:** discussion (22 Nov 2026). Nothing decided, nothing built.
 **Owner:** 37.2 (the content: lore, seeded knowledge, the worlds); the prompt, memory and knowledge core are 37.4's, named on any
-merge. **Related:** the verbs and livelihood archetypes ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]], [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|D2-243]]), the verb list ([[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Q-27]]), how much seeded memory each livelihood
+merge. **Related:** the verbs and livelihood archetypes ([[W-70 What everyone knows, and how many verbs there are|W-70]], [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|D2-243]]), the verb list ([[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Q-27]]), how much seeded memory each livelihood
 starts with ([[L-141 How much seeded memory each livelihood starts with|L-141]]), the crafts evaluation ([[W-74 The crafts and techniques design evaluated|W-74]]), the fishing and hunting network ([[W-73 Fishing, hunting and their materials developed together|W-73]]).
 
 ## Summary
@@ -71,7 +71,7 @@ layer or is learnt.
 - **Verbs follow knowledge and stage:** a child does not see writing on monuments or founding a household; a verb appears when one
   can do it.
 - **Lore,** such as when the eels run, which foods keep, when to sow rye, what a hard winter needs: seeded as starting memories in
-  the person's own voice, by household and livelihood ([[L-141 How much seeded memory each livelihood starts with|L-141]], [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]), each line read from the engine's own state (the run windows,
+  the person's own voice, by household and livelihood ([[L-141 How much seeded memory each livelihood starts with|L-141]], [[W-70 What everyone knows, and how many verbs there are|W-70]]), each line read from the engine's own state (the run windows,
   the crop calendar, the stocks) so that it is never false at the start.
 - **Uses of goods** known by familiarity: one's own livelihood's goods and their uses; others' only by name.
 
@@ -110,7 +110,7 @@ dies with you unless taught). Each line is read from the engine's own state wher
 calendar, the stocks), so it is true at the start; its length is set by the kept places (§3).
 
 **Common sets by practice:** beside the base everyone shares, each practice has its own common set, and a founder starts with the
-set of what they practise (their livelihood archetype, [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]; how much each starts with, [[L-141 How much seeded memory each livelihood starts with|L-141]]). Examples:
+set of what they practise (their livelihood archetype, [[W-70 What everyone knows, and how many verbs there are|W-70]]; how much each starts with, [[L-141 How much seeded memory each livelihood starts with|L-141]]). Examples:
 - **fishers:** when the runs come and how long they last; which gear takes what (traps and the weir in a run, hands only in the
   shallows); how to keep a glut (smoke, salt) and what it needs; where withies and cord come from;
 - **farmers:** the crops' calendar (when to sow wheat and rye, beans), what the soil needs, the harvest and its keeping;
@@ -167,7 +167,7 @@ lore line is cut at the 25-word cap; nothing practical has ever been passed to a
 3. Attention as the one mechanism of observation, with `watch` as its costly form?
 4. Verbs shown by knowledge and stage?
 5. A told-knowledge arm beside every learnt-knowledge experiment?
-6. Built with the verbs and archetypes rework ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]) and the verb list ([[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Q-27]]), or before it?
+6. Built with the verbs and archetypes rework ([[W-70 What everyone knows, and how many verbs there are|W-70]]) and the verb list ([[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Q-27]]), or before it?
 7. The founders' common starting knowledge: which lines, and which cultural variants (if any) to run first?
 
 ## Affects

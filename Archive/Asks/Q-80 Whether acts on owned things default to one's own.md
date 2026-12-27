@@ -20,7 +20,7 @@ Found 21 Nov: things.find picks the most recently known thing matching a place o
 ## Linked
 - parent: [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]]
 - bears on: [[W-14 Claims and ownership by physics, part 2|Claims and ownership by physics, part 2 (W-14)]]
-- bears on: [[W-70 Verbs and livelihood archetypes, before the engine rework|Verbs and livelihood archetypes, before the engine rework (W-70)]]
+- bears on: [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]]
 
 
 ## Mentioned by

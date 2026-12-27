@@ -8,7 +8,7 @@ updated: "2026-11-22"
 *note · `docs/review/37_growth/02zzzh_hunt_fish/household_skills.md`*
 
 
-22 Nov 2026, 37.2 (subagent). A session note for the livelihood archetypes ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]], [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|D2-243]]), knowledge in their own words ([[Q-81 Knowledge in their own words|Q-81]],
+22 Nov 2026, 37.2 (subagent). A session note for the livelihood archetypes ([[W-70 What everyone knows, and how many verbs there are|W-70]], [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|D2-243]]), knowledge in their own words ([[Q-81 Knowledge in their own words|Q-81]],
 [[D2-266 Knowledge in their own words|D2-266]]) and the founders' starting knowledge (founders_knowledge.md, answered in [[D2-268 The founders' starting knowledge|D2-268]]). No code changed; nothing decided.
 
 **Zach (22 Nov):** "design archetypes / distributions of household skills: eg a house can have 1-2 core livelihoods / trades, with

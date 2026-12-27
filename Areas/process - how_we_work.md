@@ -4,7 +4,7 @@
 
 > Every rule Zach has set about how the work is done, in one place (D2-253): how things are recorded and tracked, how he is asked and shown things, how code, commits and branches go, what may be built or run without him, where documents go. Each line cites its decision, or the rule it was first writte
 
-## Decided (45)
+## Decided (46)
 - [[D2-232 The records as items|The records as items (D2-232)]]
 - [[D2-233 One tool for the records|One tool for the records (D2-233)]]
 - [[D2-234 Documents in the web|Documents in the web (D2-234)]]
@@ -44,6 +44,7 @@
 - [[DR-3 The bug register is a set of formatted entries that tools can search…|The bug register is a set of formatted entries that tools can search… (DR-3)]]
 - [[DR-4 Two rules against tuning to pass checks|Two rules against tuning to pass checks (DR-4)]]
 - [[DR-5 Every bug has an identifier and says which engine version it was…|Every bug has an identifier and says which engine version it was… (DR-5)]]
+- [[DR-6 Every optional setting of the engine is counted and flagged|Every optional setting of the engine is counted and flagged (DR-6)]]
 - [[DV-1 Every new record id|Every new record id (DV-1)]]
 - [[DV-4 A failed check is evidence|A failed check is evidence (DV-4)]]
 - [[DV-6 All generator code|All generator code (DV-6)]]

@@ -2,7 +2,7 @@
 id: Q-82
 kind: ask
 state: open
-updated: "2026-11-22"
+updated: "2026-12-27"
 ---
 
 # Trying and learning (Q-82)
@@ -14,14 +14,15 @@ Proposal docs/cybertron2/proposals/trying_and_learning.md (22 Nov), from learnin
 
 
 ## Linked
-- parent: [[W-70 Verbs and livelihood archetypes, before the engine rework|Verbs and livelihood archetypes, before the engine rework (W-70)]]
+- parent: [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]]
+- relates: [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]]
 - bears on: [[W-78 Design wave part 4, the people|Design wave part 4, the people (W-78)]]
-- bears on: [[W-70 Verbs and livelihood archetypes, before the engine rework|Verbs and livelihood archetypes, before the engine rework (W-70)]]
+- bears on: [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]]
 
 
 ## Mentioned by
 - [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]]
-- [[W-70 Verbs and livelihood archetypes, before the engine rework|Verbs and livelihood archetypes, before the engine rework (W-70)]]
+- [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]]
 - [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
 - [[LR-16 Starting knowledge that differs more between people, a limit on what…|Starting knowledge that differs more between people, a limit on what… (LR-16)]]
 - [[The build plan|The build plan]]

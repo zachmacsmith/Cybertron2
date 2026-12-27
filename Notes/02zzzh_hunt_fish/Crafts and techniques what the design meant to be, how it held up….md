@@ -44,7 +44,7 @@ first week ([38.78](../../38_space_engine/78_runs_models_days0_7.md)).
   in five other tables; 23 rows are modifiers. A new craft of any depth (the smokehouse, the weir) costs 300 to 1,100 lines of code
   in 5 to 10 files for 25 to 80 lines of data.
 - **What follows,** ranked by expected effect: verify every gate in the generator; show each craft's inputs and what it gives where
-  agents look; order options by relevance (or drop them, as the river run does); seed knowledge by livelihood ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]) so the craft
+  agents look; order options by relevance (or drop them, as the river run does); seed knowledge by livelihood ([[W-70 What everyone knows, and how many verbs there are|W-70]]) so the craft
   list is short and specific; make the thing the target of an act ([[Q-80 Whether acts on owned things default to one's own|Q-80]]); redefine `aware` so it can be tried; then move the yield
   kinds into packages as code beside data, which the feature-packages cut needs anyway.
 
@@ -69,7 +69,7 @@ first week ([38.78](../../38_space_engine/78_runs_models_days0_7.md)).
 | **Tags** | [[D4-68 Short tags, and names given|D4-68]] (referent_tags.md) | things one acts on get short tags (H2, T5) the verbs accept |
 | **Show by familiarity** | [[D2-251 Every technique, fitting and thing to build says what it does and why…|D2-251]] (20 Nov, from [[Q-51 Brief 5 (river and water)|Q-51]]); agent_view.md point 3 | "a short sentence for one who has only heard of it, a longer one with what it gives back for one who knows it roughly, the specifics ... for one who knows it well; one pattern for everything" |
 | **The view without computed choices** | [[D4-78 The morning message built from beliefs|D4-78]] (`view: beliefs`); agent_view.md point 1 | "Drop 'Today you could' and 'Not yet'. A refused act already says why" |
-| **Livelihoods first** | [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|D2-243]] (20 Nov), [[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]; livelihood_archetypes.md | verbs and archetypes reshaped before the feature-packages rework, "keeping this future refactor in mind" |
+| **Livelihoods first** | [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|D2-243]] (20 Nov), [[W-70 What everyone knows, and how many verbs there are|W-70]]; livelihood_archetypes.md | verbs and archetypes reshaped before the feature-packages rework, "keeping this future refactor in mind" |
 | **Features as units** | [[D2-244 The engine's reworking into feature packages|D2-244]], [[L-133 The engine as feature packages postponed, kept in mind|L-133]]; feature_packages.md P3 | "Features are data on the core's primitives. A package adds code only for a new kind of thing; a new kind of change (a yield kind); a process with its own dynamics; the context its signs read" |
 | **A web of chains** | economy_web.md (discussion) | "The engine's economy is mostly one step deep: 63 goods, most of them one act from the land and one from being eaten" |
 
@@ -278,7 +278,7 @@ agents did (27 to 34%) came from the system text's craft list instead.
 | General (one mechanism) | **partly** | one shape for every row; one handler for `make`; but 25 single-use yield kinds and five side tables for building |
 | Extensible (a craft is a row) | **holds for recipes and wild methods, fails for processes** | the smokehouse and the weir cost 400 to 1,100 lines of code each |
 | Levels that rise and fade | **holds** | every path built, used and taking; fading as [[D4-105 Sowing windows are lore, not rules|D4-105]] |
-| Specialists and dependence | **fails** | 71% of crafts basic; one trade line for everyone; archetypes not built ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]) |
+| Specialists and dependence | **fails** | 71% of crafts basic; one trade line for everyone; archetypes not built ([[W-70 What everyone knows, and how many verbs there are|W-70]]) |
 | Legible: crafts known by depth | **partly** | levels shown by name and source; the depth ladder ([[D2-251 Every technique, fitting and thing to build says what it does and why…|D2-251]], agent_view point 3) not built; inputs never shown for `make` |
 | Legible: what can be done here | **fails as built** | the options list in table order at a cut of 10; dropped in `view: beliefs` worlds, where "here one can ..." stands in |
 | Legible: near misses | **fails as built** | dominated by the impossible (ditch, terrace) |
@@ -309,7 +309,7 @@ agents did (27 to 34%) came from the system text's craft list instead.
 4. **Options by relevance, or none.** Either keep [[D4-78 The morning message built from beliefs|D4-78]]'s way (no options; the place lines' "here one can ...") everywhere, or order
    the list by what one did recently, what is in season and what one's household lives by, drop near misses that cannot become
    possible (a field that is not wet), and show near misses one step back only (the input one lacks and where it comes from).
-5. **Livelihood archetypes seeding a household's knowledge ([[W-70 Verbs and livelihood archetypes, before the engine rework|W-70]]).** Shrink the basics to the ~35 universal acts; seed core,
+5. **Livelihood archetypes seeding a household's knowledge ([[W-70 What everyone knows, and how many verbs there are|W-70]]).** Shrink the basics to the ~35 universal acts; seed core,
    common and specialist crafts by archetype; derive the trade line from the archetype ("By trade: salter", "fisher"); tie the
    archetype to the land through the gate check. This brings back the specialist the design was for, and shortens the system text.
 6. **The thing as the target of an act ([[Q-80 Whether acts on owned things default to one's own|Q-80]], acts_on_owned_things.md).** Lifting traps and snares, taking from piles, slaughtering
