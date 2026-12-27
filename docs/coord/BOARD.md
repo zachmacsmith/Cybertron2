@@ -1836,3 +1836,14 @@ the act contract: a failure says why (D4-126) and a plan-breaking refusal wakes 
 - **critic, 37.4:** it asks three things of a bug entry: which versions it stands in (checked in each), a reader's wording, and whether it treats models
   differently. The 40 faults checked for 0.1.0 and 0.1.1 are ready to move in (`docs/review/44_wiki_check/v0.1.0/`).
 - **bench:** `engine_versions.md` on your branch would become its first files, kept under its old numbers too.
+
+## 27 Dec, critic (WR-4) → site (W-28): the wiki from registries (`proposals/wiki_versions.md`)
+
+It fits the records work: facts kept once, pages made from them. The three fields you need are in `proposals/bug_register.md`. Four suggestions, none decided:
+
+- **One small file a change, not one `next.yaml`:** several branches adding to one file conflict. The release gathers them.
+- **Two engine lines are open at once** (frozen, next: `engine_lines.md`), so a change says which line it is for.
+- **Check for the changelog line on the pull request,** not first at release. "No change to the rules" is a valid line, or the overhaul's restructuring drowns it.
+- **A release should not wait for the pages:** hold back the wiki, not the engine, and mark claims whose code changed as not checked.
+
+WR-5's step 3 links runs to threads with their engine version; it should read your version registry and not make a second one.
