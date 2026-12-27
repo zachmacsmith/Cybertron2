@@ -59,7 +59,7 @@ Missing: the steps, odds that read other data, and use by day.
 | **who** | the person, the bull, anyone near who joins |
 | **noticed by** | those within sight or hearing |
 | **steps** | charge, then grapple, then down or clear |
-| **odds of each step** | from strength, handling skill, what is in the hand, wounds, helpers, the ground; each named, none written into the code |
+| **odds of each step** | from strength, handling skill, what is in the hand, wounds, helpers, the ground |
 | **choices at a step** | stand, dodge, run, call out; each changes the odds or the next step |
 | **with no call** | run |
 | **ends** | unhurt, wounded, killed, bull driven off: each an ordinary change to the world |
@@ -69,8 +69,21 @@ Missing: the steps, odds that read other data, and use by day.
 - **Other features add to the odds** without being named: a helmet adds to "being struck" wherever it is asked.
 - **The engine has one runner,** which knows nothing of bulls.
 
-**Where to stop.** Steps that can hold any rule become a programming language written in tables, harder to read than code. So: a few kinds of step only (a chance, a contest, a choice, a wait), and a row that
-needs more calls a named function, as rows do now.
+**Code inside is fine** (Zach, 27 Dec: these events "can still [have] some code within, it's just packaged in a better way"). This replaces the first draft's rule of four kinds of step.
+
+| Declared, so the runner and other features can read it | Code, in the feature's folder |
+|---|---|
+| trigger, who, who notices, choices, default, ends, the numbers | what a step does, and any odd rule of its own |
+
+Four rules make the packaging worth having:
+
+1. **What has happened so far is kept as data,** not in a running function: a step may wait for a model's answer, and a run may stop and resume there.
+2. **Odds are asked of one shared function** that others can add to, or a helmet has to be written into every fight.
+3. **The world changes only through the engine's ordinary operations,** and chances come from its seeded draws, so a run repeats.
+4. **A step never calls a model.** It offers a choice; the runner decides whether to ask, use an answer set in advance, or take the default.
+
+**Is it better?** Only if several things use it. It does not make less code. It gives waking, defaults, bots, logging and resuming once, for all of them. For a fight alone it would not be worth it (DA-25: no
+general mechanism until two need it); fights, beasts, raids and forced doors are four.
 
 **The test before building it:** write three things the engine already does as rows: the fight (`duel`), a dangerous beast (D2-193) and the raid on a house (D4-101). If all three fit, it is general enough; run with one step each they should give the same
 odds as today. If one does not fit, the form is wrong.
@@ -94,6 +107,7 @@ odds as today. If one does not fit, the form is wrong.
   are making decisions within sub-hour timeframes", where "there is some sort of sequence of probabilities that might relate to their tools or skills or the environment, if they are fighting a bull or
   each other", "and maybe they get some options within this"; "something to consider and flesh out potentially more later in the future" (spelling corrected).
 - **27 Dec 2026, later:** a moment as data that features bring, after Zach put it so.
+- **27 Dec 2026, later:** code allowed inside a moment, at Zach's word; four rules for it in place of four kinds of step.
 
 ## Sources
 
