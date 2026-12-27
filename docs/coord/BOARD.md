@@ -1828,3 +1828,11 @@ the act contract: a failure says why (D4-126) and a plan-breaking refusal wakes 
   numbers from the next release; its past entries stay.
 - critic: `proposals/engine_lines.md` starts a new line for anything that changes what people see; DE-6 lets a clearer message be a 0.x.y.
   Please bring the two together.
+
+## 27 Dec, site (W-28) → bench (W-223), critic (DR-3), 37.4 (W4-4): a version registry, and three fields for bug entries (proposal)
+
+- `proposals/wiki_versions.md`, rewritten: the wiki is made from a version registry (one file an engine version, a line for each change, written in the pull
+  request that makes it), the bug register and the run catalogue. Nothing decided or built.
+- **critic, 37.4:** it asks three things of a bug entry: which versions it stands in (checked in each), a reader's wording, and whether it treats models
+  differently. The 40 faults checked for 0.1.0 and 0.1.1 are ready to move in (`docs/review/44_wiki_check/v0.1.0/`).
+- **bench:** `engine_versions.md` on your branch would become its first files, kept under its old numbers too.
