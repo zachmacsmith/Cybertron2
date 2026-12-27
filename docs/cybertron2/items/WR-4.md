@@ -8,7 +8,7 @@ created: "2026-12-27"
 seq: 187
 parent: ["WR-1"]
 relates: ["DV-1", "LR-2", "LR-10", "WR-3"]
-next: "Zach: whether the trial's three forgotten questions are worth being told (proposals/thread_flags.md); whether to build the registry first, then flags; the areas; whether agents may start agents"
+next: "Zach: the triage's 12 grouped questions and whether to close the dead and settled ones (docs/review/43_threads/triage_27dec.md); then the order: registry, flags with replies, precedents, weekly sweep"
 notes: started
 relates_why: ["LR-2: the session registry flagged on 9 Dec, which this grows out of", "WR-3: the records an agent reads and writes", "LR-10: the bug finder is one of the standing roles", "DV-1: ids carry their session; this makes the code automatic"]
 started: 27 Dec
