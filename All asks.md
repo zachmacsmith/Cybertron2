@@ -119,6 +119,7 @@
 - [[QA-8 Whether the players and readers keep two contracts|Whether the players and readers keep two contracts (QA-8)]] (open)
 - [[QV-8 Whether a place is stated by its livelihoods|Whether a place is stated by its livelihoods (QV-8)]] (open)
 - [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|Whether the generator may shape the land, near where it is wanted, to… (QV-7)]] (open)
+- [[QE-6 Whether to put the new site's extra files on Hugging Face|Whether to put the new site's extra files on Hugging Face (QE-6)]] (open)
 - [[QA-5 Whether every feature declares a manifest|Whether every feature declares a manifest (QA-5)]] (open)
 - [[QV-5 Whether the generator should keep each parcel in one piece|Whether the generator should keep each parcel in one piece (QV-5)]] (open)
 - [[Q4-4 Whether to adopt one structure for the engine's checks, their worlds…|Whether to adopt one structure for the engine's checks, their worlds… (Q4-4)]] (open)
