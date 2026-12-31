@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Agents that register themselves, standing roles, and how agents read… (WR-4)
 
-*active · critic · touched 27 Dec (today)*
+*active · critic · touched 27 Dec (4 days ago)*
 
 > **Next:** Zach on the rest of the triage: the grouped questions, then the 62 with a suggested answer (docs/review/43_threads/triage_27dec.md); the second part of the build goes on under [[WR-5 Building the records and agents tooling|WR-5]]
 

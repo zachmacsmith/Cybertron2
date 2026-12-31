@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Direct-proof checks from neon's invariant proposal (WB-4)
 
-*queued · builder · touched 27 Dec (today)*
+*queued · builder · touched 27 Dec (4 days ago)*
 
 > **Next:** Zach, 27 Dec: pull request 138 to be landed. Bring it up to date with main (it conflicts), checks green, then his merge
 

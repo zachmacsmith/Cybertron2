@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Monocultural benchmark worlds (W-201)
 
-*active · bench · touched 27 Dec (today)*
+*active · bench · touched 27 Dec (4 days ago)*
 
 > **Next:** World 0 was built and run in November, then set aside (Fallowmere is the benchmark world). Left: the open questions gathered here from its runs
 

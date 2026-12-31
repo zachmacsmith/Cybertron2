@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Two arms on a cut-down Fallowmere (W-209)
 
-*done, by zach · bench · touched 28 Nov (29 days ago)*
+*done, by zach · bench · touched 28 Nov (33 days ago)*
 
 > **Next:** 28 Nov: both arms at day 30, read in docs/review/39_monoculture/craftcmp_reading.md; main may now be merged in (the rat fix is for future runs); repeat on Zach's word ([[O-213 Repeat the craft-lines comparison to measure chance|O-213]])
 

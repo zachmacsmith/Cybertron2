@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Code that no world ever runs, listed every night (WR-7)
 
-*waiting · critic · touched 27 Dec (today)*
+*waiting · critic · touched 27 Dec (4 days ago)*
 
 > **Next:** Built, in the same pull request as [[WR-6 Every optional setting answered by every world, and counted|WR-6]]; runs nightly once merged
 

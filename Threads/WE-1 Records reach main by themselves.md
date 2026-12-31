@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Records reach main by themselves (WE-1)
 
-*active · site · touched 27 Dec (today)*
+*active · site · touched 27 Dec (4 days ago)*
 
 > **Next:** The bench session lands its 86 items (messaged 27 Dec); the nightly check stays red until it and 37.4's two craft-lines branches (craftlines-haiku-w4-3, w0-engine-craftlines-port) are settled
 

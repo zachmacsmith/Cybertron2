@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # The overhaul's build plan (WA-7)
 
-*paused · arch · touched 27 Dec (today)*
+*paused · arch · touched 27 Dec (4 days ago)*
 
 > **Next:** Paused with the overhaul: stopped at Zach's word, 11 Dec. On return: bring the plan up to date with what [[WA-21 The locality queue|WA-21]] has built; asks [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|QA-45]], [[QA-47 Whether the world's spreading systems|QA-47]], [[QA-48 What a person's unmet heat does once heat is a need of its own|QA-48]], [[QA-50 37.2's other live items|QA-50]]
 

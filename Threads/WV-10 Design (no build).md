@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Design (no build) (WV-10)
 
-*waiting · c2viz · touched 27 Dec (today)*
+*waiting · c2viz · touched 27 Dec (4 days ago)*
 
 > **Next:** Design written (proposals/sites_and_pins.md); nothing built. Zach, 27 Dec: 'I still want to come back to' the generator threads, with the restructure: [[QV-20 The design for sites as data, land shaped by pinned places and one…|QV-20]], [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|QV-7]]
 

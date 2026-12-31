@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Building the records and agents tooling (WR-5)
 
-*active · critic · touched 27 Dec (today)*
+*active · critic · touched 27 Dec (4 days ago)*
 
 > **Next:** NOT merged, waiting on Zach in the build chat: pull request 138 (green, six bot worlds unchanged), 196 (all-checks and the merge command) and 197 (settings and unreached code), both still running their checks. Zach said 'Yes, merge when green' in critic's chat; auto mode did not accept that from another chat, so Zach says it here. MERGED 27 Dec: 191, 192, 193. Second part, loose entries, measured: of 1,576 commits on no thread, 1,564 are from October and November, most from before threads were kept, so 'no thread' is the answer for them; code places a commit rightly 94% of the time when it is sure, but reaches only 45 of these. The 549 loose decisions, asks and notes: code is right about half the time (54% on 388 with a known thread), so not built; they need a model, after 31 Dec. Next: runs linked to threads, once the version registry (pull request 194, site) is on main
 

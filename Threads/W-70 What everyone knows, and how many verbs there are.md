@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # What everyone knows, and how many verbs there are (W-70)
 
-*waiting · 37.4 (with Zach) · touched 27 Dec (today)*
+*waiting · 37.4 (with Zach) · touched 27 Dec (4 days ago)*
 
 > **Next:** An open question of Zach's to come back to (27 Dec). The livelihoods are built. Left: cut down what everyone knows (107 of 161 crafts are marked known to all), the verb list (40, about 22 to 24 proposed), and what is gathered here: trying and learning ([[Q-82 Trying and learning|Q-82]]), seeded memory ([[L-141 How much seeded memory each livelihood starts with|L-141]]), knowledge that differs between people ([[LR-16 Starting knowledge that differs more between people, a limit on what…|LR-16]])
 

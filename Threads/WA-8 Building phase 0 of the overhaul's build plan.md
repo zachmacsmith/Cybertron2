@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Building phase 0 of the overhaul's build plan (WA-8)
 
-*waiting · arch · touched 27 Dec (today)*
+*waiting · arch · touched 27 Dec (4 days ago)*
 
 > **Next:** Its steps are merged (pull requests 82 and 84, 8 Dec). Left: asks [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|QA-32]], [[QA-33 Whether simple crafts should start lower now every world learns by…|QA-33]], [[QA-44 How the 33 worlds without the wild layer|QA-44]], then close
 

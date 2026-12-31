@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Report-only CI for code (WB-1)
 
-*active · builder · touched 27 Dec (today)*
+*active · builder · touched 27 Dec (4 days ago)*
 
 > **Next:** Zach, 27 Dec: a failed check should stop a merge. Order: pull request 138, then the checks green for a while, then protect main (needs Zach's settings on GitHub)
 

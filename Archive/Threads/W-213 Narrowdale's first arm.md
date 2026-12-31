@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Narrowdale's first arm (W-213)
 
-*done, by zach · bench · touched 29 Nov (28 days ago)*
+*done, by zach · bench · touched 29 Nov (32 days ago)*
 
 > **Next:** Stopped 29 Nov (arm 1 after day 28, arm 2 after day 27) and published to Hugging Face the same day ([[D5-27 Every run played by models is published to the Hugging Face dataset…|D5-27]]); read at the stop; continue only on Zach's word
 

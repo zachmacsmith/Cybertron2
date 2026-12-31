@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # The Cybertron 2 website (W-28)
 
-*active · site (c2viz, session "Cybertron website") · touched 27 Dec (today)*
+*active · site (c2viz, session "Cybertron website") · touched 27 Dec (4 days ago)*
 
 > **Next:** Pull request 194 is merged (run storage, naming, publishing, experiments, version registry, wiki). 195 (the dataset's README, in Zach's own words and with no cost) merges on Zach's yes once its checks pass; then 'tables --versions' and 'card --push' on the Hub. The home page's titles and subtitles in Zach's own wording are proposed to him, from his essay and projects page; the mock is unchanged until he says yes. Then the text of the scheduled task that writes wiki pages at a release, for him to add on the web; 0.1.1's changes entered in the register (change import). Also open: whether averages use all repeats; mocking up comparing runs; his word to restart the site build
 
