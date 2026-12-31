@@ -7,13 +7,12 @@ import copy
 import io
 import json
 import sqlite3
-import zlib
 
 import numpy as np
 import pytest
 import yaml
 
-from cybertron2.engine import knowledge as KN, night as N, packs as PK, run as R, signs as SG, verbs as V, wild as WL
+from cybertron2.engine import journal as JN, knowledge as KN, night as N, packs as PK, run as R, signs as SG, verbs as V, wild as WL
 from cybertron2.engine.data import CROPS, TECHNIQUES
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import Refused, World
@@ -249,7 +248,7 @@ def _digest(path, tmp):
     with contextlib.redirect_stdout(io.StringIO()):
         R.run(path, tmp, days=3, bots=True)
     con = sqlite3.connect(str(tmp / "run.db"))
-    steps = [(s, json.loads(zlib.decompress(z))["world"]) for s, z in con.execute("SELECT step, z FROM checkpoints ORDER BY rowid")]
+    steps = [(s, cp["world"]) for s, _, cp in JN.checkpoints(con)]
     con.close()
     return load, json.dumps(steps, sort_keys=True)
 

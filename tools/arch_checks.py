@@ -321,16 +321,16 @@ def play(args) -> int:
     import hashlib
     import sqlite3
     import zlib
-    from cybertron2.engine import run as R
+    from cybertron2.engine import journal as JN, run as R
     out = Path(args.out)
     bots = {"true": True, "runs": "runs"}[args.bots]
     with contextlib.redirect_stdout(io.StringIO()):
         R.run(args.spec, out, days=args.days, bots=bots)
     con = sqlite3.connect(str(out / "run.db"))
     steps, final = {}, None
-    for step, z in con.execute("SELECT s.step, c.z FROM steps s JOIN checkpoints c ON c.step = s.step AND c.attempt = s.attempt "
-                               "WHERE s.status = 'committed' ORDER BY s.rowid"):
-        final = json.loads(zlib.decompress(z))["world"]
+    # through checkpoint(), which every engine this may play has: the merge base's journal can be older than this tree's
+    for step, attempt in con.execute("SELECT step, attempt FROM steps WHERE status = 'committed' ORDER BY rowid"):
+        final = JN.checkpoint(out / "run.db", step, attempt)["world"]
         steps[step] = hashlib.sha256(canonical(final).encode()).hexdigest()[:16]
     counts = collections.Counter(f"event {k}" for (k,) in con.execute("SELECT kind FROM events"))
     blobs = dict(con.execute("SELECT sha, z FROM blobs"))

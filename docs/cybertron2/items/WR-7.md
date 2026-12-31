@@ -3,11 +3,11 @@ id: WR-7
 kind: thread
 title: Code that no world ever runs, listed every night
 owner: critic
-state: queued
+state: waiting
 created: "2026-12-27"
 seq: 202
 parent: ["WR-1"]
-next: Build chat (WR-5) to build
+next: Built, in the same pull request as WR-6; runs nightly once merged
 notes: started
 started: 27 Dec
 table: in_progress
