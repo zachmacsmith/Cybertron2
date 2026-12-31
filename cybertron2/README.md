@@ -5,13 +5,15 @@ A multi-agent LLM society engine on a graph of places. Design, decisions and rec
 ## Run it
 
 ```
-python -m cybertron2.engine run WORLD.yaml --out runs/cybertron2/<name> [--days N] [--bots [POLICY]]
-python -m cybertron2.engine replay runs/cybertron2/<name>
+python -m cybertron2.engine run WORLD.yaml [--dir runs] [--experiment ID --arm ARM] [--days N] [--bots [POLICY]]
+python -m cybertron2.engine replay runs/<name>
 python -m cybertron2.engine publish RUN... [--push]
 ```
 
 - Models are called through `claude -p` on the subscription (`LLM_BACKEND=claude_code`, the default) or the API
   (`LLM_BACKEND=api`).
+- The engine names the run and prints where it is: `runs/20261224-131104_fallowmere_opus56` (start in UTC, world, models). A world file's
+  `world:` is the place name used; `--experiment` is an id in [docs/cybertron2/experiments.yaml](../docs/cybertron2/experiments.yaml).
 - `--bots` replaces every model with a scripted bot; `--bots POLICY` uses a livelihood's competent bots (`engine/bots_livelihood.py`).
   A smoke test and a check of the engine, not evidence about behaviour.
 - `publish` writes runs to the Hugging Face dataset `zachmacsmith/cybertron2-runs`. It redacts this machine's ids, runs the privacy

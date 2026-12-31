@@ -76,6 +76,7 @@ spec/record/; `engine_versions.md` (on the benchmark's branch); the bug register
 ## History
 
 - **27 Dec 2026:** written from Zach's remarks while comparing rebuilt threads with his memory; the runs' versions measured the same day.
+- 27 Dec 2026: Zach asked whether this links with the new engine version registry. It does: the registry (W-28, pull request 194) gives each version a file, a tag and the match from a run to its version, which is most of part 2. Left here: naming one version as the frozen line, the one command that runs an old version, and a purpose word on each run. To discuss later, at Zach's word.
 
 ## Sources
 

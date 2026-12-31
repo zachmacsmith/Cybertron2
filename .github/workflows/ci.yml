@@ -139,3 +139,18 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           sed -n '/slowest 15 durations/,/^=/p' pytest.log | head -30 >> "$GITHUB_STEP_SUMMARY" || true
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+  # all-checks: the one name a rule on main can require (WB-1). The others will not do: a job left out by scope never reports under its own
+  #             name when it is a matrix, and a rule waiting for it would wait for ever. Left out is fine; failed or cancelled is not.
+  all-checks:
+    needs: [scope, records-tests, checks, behaviour, tests]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Nothing failed
+        env:
+          BAD: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS"
+          test "$BAD" = "false"

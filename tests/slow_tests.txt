@@ -8,3 +8,4 @@ tests/test_cybertron2_wild_raiders.py::test_a_turned_raider_goes_to_the_next_fie
 tests/test_cybertron2_wild_carcass.py::test_society_bodies_left_unburied_draw_scavengers_where_buried_ones_do_not  # 68 s
 tests/test_cybertron2_wild_calibrate.py::test_a_wattle_house_wears_in_frost_and_a_gale_can_hole_it  # 64 s
 tests/test_cybertron2_wild_raiders.py::test_society_a_watched_field_sends_the_loss_next_door  # 64 s
+tests/test_run_invariants.py::test_eelmouth_paused_after_any_step_and_resumed_ends_the_same  # 16 cases, about 250 s (WB-4)

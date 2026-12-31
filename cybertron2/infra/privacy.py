@@ -9,9 +9,10 @@ and the text of every parquet table (all columns, nested ones as JSON):
   Claude Code account files (~/.claude.json, $CLAUDE_CONFIG_DIR/.claude.json, and any .claude.json inside the runs being
   published or the tree being audited, archives included), $CLAUDE_CODE_USER_EMAIL, and a user denylist: comma-separated
   values in $CYBERTRON_PRIVATE_STRINGS and/or one value per line in the file named by $CYBERTRON_PRIVATE_FILE;
-- secrets: Anthropic keys (sk-ant-), Hugging Face tokens, GitHub tokens (ghp_, gho_, github_pat_), Authorization: Bearer
+- secrets: Anthropic keys (sk-ant-), Hugging Face tokens, GitHub tokens (ghp_, gho_, ghs_, ghu_, ghr_, github_pat_), Authorization: Bearer
   headers, AWS access key ids;
-- claude.ai session URLs, and absolute home or root paths (/root/, /home/<user>/, /Users/<user>/) that _scrub should have removed;
+- claude.ai session URLs, and absolute home or root paths (/root/, /home/<user>/, /Users/<user>/, C:\\Users\\<user>\\) that _scrub
+  should have removed;
 - files that are never published at all (publish.NEVER: checkpoints, pickles, claude_sessions, .claude*, credentials, keys).
 
 A hit is reported as file (and archive member / table column), kind and a short context in which every private value, secret
@@ -41,7 +42,7 @@ ACCOUNT_KEYS = {"emailaddress": "account email", "email": "account email", "acco
 SECRETS = [
     ("anthropic key", re.compile(r"sk-ant-[A-Za-z0-9_\-]{8,}")),
     ("hf token", re.compile(r"(?<![A-Za-z0-9])hf_[A-Za-z0-9]{30,}")),
-    ("github token", re.compile(r"(?<![A-Za-z0-9])(?:gh[po]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})")),
+    ("github token", re.compile(r"(?<![A-Za-z0-9])(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})")),
     ("bearer authorization", re.compile(r"(?i)authorization[\"']?\s*[:=]\s*[\"']?\s*bearer\s+[A-Za-z0-9._~+/=\-]{8,}")),
     ("aws access key", re.compile(r"(?<![A-Z0-9])AKIA[0-9A-Z]{16}(?![A-Z0-9])")),
     ("claude session url", re.compile(r"claude\.ai/code/session_[A-Za-z0-9_\-]*")),
@@ -49,6 +50,7 @@ SECRETS = [
 PATHS = [
     ("root path", re.compile(r"(?<![\w.~\-])/root/")),
     ("home path", re.compile(r"(?<![\w.~\-])/(?:home|Users)/[^/\s\"'<>]+/")),
+    ("home path", re.compile(r"(?i)(?<![\w])[a-z]:\\+(?:Users|Documents and Settings)\\+[^\\\s\"'<>]+\\+")),   # Windows (WB-4)
 ]
 SECRET_KINDS = {k for k, _ in SECRETS}
 PATH_KINDS = {k for k, _ in PATHS}
@@ -207,6 +209,7 @@ def redact(text: str, priv: Private) -> str:
     for s, e, kind in sorted(spans, reverse=True):
         out = out[:s] + f"[{kind.upper()}]" + out[e:]
     out = re.sub(r"/(home|Users)/[^/\s\"'<>]+/", r"/\1/<user>/", out)
+    out = re.sub(r"(?i)([a-z]:\\+(?:Users|Documents and Settings)\\+)[^\\\s\"'<>]+", r"\1<user>", out)
     return out
 
 
