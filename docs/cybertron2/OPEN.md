@@ -365,6 +365,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QR-9~~<!--r:9be0a9--> | **(Closed 27 Dec: DR-7.)** **Whether a built feature is on by default in every new world, so that turning it off is what needs a reason**: settings_answered.md point 3. Suggested: yes | | zach |
 | ~~QR-10~~<!--r:1970e0--> | **(Closed 27 Dec: follows from DR-7: the varied weather is a built feature, so new worlds have it on; the finished runs stand, read as worlds with plain weather.)** **Whether the next worlds have the varied weather on: all 66 recent benchmark worlds are without it, with no reason found**: settings_answered.md. Suggested: on in new worlds; the finished runs stand, read as worlds with plain weather | | zach |
 | ~~QC-2~~<!--r:d0ec7d--> | **(Closed 27 Dec: DR-9.)** **How a failed check should stop a merge, since a rule on GitHub would also stop records going straight to main**: docs/review/42_enforcement/required_checks.md: A, the rule for everyone, records by pull requests; B, one command that merges and refuses unless the checks passed; C, the rule with a key only the records tool uses | | Zach |
+| QE-6<!--r:e581ab--> | **Whether to put the new site's extra files on Hugging Face**: Asked 31 Dec: one combined file of every run's daily numbers (about 300 KB as sent), then small files for each run's transcript, profile, holdings and senses (about 80-160 a run) and the map's stored layout. Additions only; nothing existing changes. | | site |
 
 ## Offers and promises
 
