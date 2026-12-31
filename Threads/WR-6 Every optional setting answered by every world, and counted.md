@@ -9,7 +9,7 @@ updated: "2026-12-31"
 
 *active · critic · touched 31 Dec (today)*
 
-> **Next:** Pull request 197 (the list and the count) needs one setting name settled against main, then merges (Zach's word, 31 Dec). Then the loader and the generator's answers, asked of arch and c2viz first
+> **Next:** The list and the count are on main (pull request 197). Next, the loader and the generator's answers ([[DR-7 A new feature is on by default in every new world|DR-7]], [[DR-8 The engine keeps one list of every optional setting, and a switch not…|DR-8]]): asked of arch and c2viz first
 
 ## Done so far, and what is left
 started
@@ -30,5 +30,4 @@ started
 - [[DR-8 The engine keeps one list of every optional setting, and a switch not…|The engine keeps one list of every optional setting, and a switch not… (DR-8)]]
 - [[QR-9 Whether a built feature is on by default in every new world, so that…|Whether a built feature is on by default in every new world, so that… (QR-9)]]
 - [[QR-10 Whether the next worlds have the varied weather on|Whether the next worlds have the varied weather on (QR-10)]]
-- [[WR-7 Code that no world ever runs, listed every night|Code that no world ever runs, listed every night (WR-7)]]
 - [[Every optional setting is answered by every world, never silently…|Every optional setting is answered by every world, never silently…]]
