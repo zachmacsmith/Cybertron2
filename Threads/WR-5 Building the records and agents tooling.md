@@ -9,7 +9,7 @@ updated: "2026-12-31"
 
 *active · critic · touched 31 Dec (today)*
 
-> **Next:** MERGED: 191, 192, 193, 138, 196 (the last two by critic on Zach's word, 31 Dec). OPEN: 197 (settings and unreached code; brought up to date, checks running) and 198 (record commits no longer restart code checks, FE-1), both on Zach's 'merge when green' through critic. In hand: published runs linked to threads, from the experiments table and the version registry. Then loose decisions and notes by a model, and one outline to show Zach
+> **Next:** MERGED: 191, 192, 193, 138, 196 (the last two by critic on Zach's word, 31 Dec). GREEN, waiting to be merged: 197 (settings and unreached code) and 198 (record commits no longer restart code checks; tried live on itself and it works; settle FE-1 once it is on main). BUILT, not pushed, waits for 198 to leave the branch: 232 published runs linked to threads (127 by the record, 4 by a guess, 101 from before threads were kept), and written histories with quoted reasons; the website's is with Zach (31 Dec), no other is made until he answers. After his word: four more histories, about 95,000 tokens each, and the 550 loose decisions, asks and notes placed by a model, estimated 250,000
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in
