@@ -26,8 +26,9 @@ def test_the_card_stands_with_nothing_known():
 def test_the_card_goes_up_with_the_tables_and_never_holds_them_back(tmp_path, monkeypatch):
     import types
 
-    import huggingface_hub as hub
-
+    import pytest
+    hub = pytest.importorskip("huggingface_hub")                               # publishing's own library: the checks run without it
+    pytest.importorskip("pyarrow")
     from cybertron2.engine import tables as TB
     (tmp_path / "old.json").write_text('{"runs": []}')
     sent = []
