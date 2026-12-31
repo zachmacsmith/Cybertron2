@@ -48,7 +48,8 @@ create table flags(id text primary key, on_id text, about text, kind text, line 
 create virtual table search using fts5(id, kind, title, text);
 """
 FIELDS = """entries: one row per thing that happened. id is a commit's first 8 characters or an item's id; type is build, fix, check, design,
-  decision, run, record, upkeep, or for items thread, ask, offer, deferred, conflict; placed is trailer, subject, files (a guess), item or none
+  decision, run, record, upkeep, for items thread, ask, offer, deferred, conflict,
+  and for a run on the Hub published run (its id is its name); placed is trailer, subject, files (a guess), item, run, run guessed or none
 entry_threads: every thread an entry is on.   files: how is A, M or D.   changes: what a commit set in an item (state, next, by)
 items: every item on any branch; branch is empty for those here; fields is the whole head as JSON (json_extract(fields,'$.source'))
 links: src, edge, dst (parent, waits_on, relates, decides, replaces, ...)
@@ -62,6 +63,8 @@ def _stamp() -> str:
     d = os.path.join(R.ROOT, "docs", "cybertron2", "flags")
     st = [os.stat(os.path.join(f, n)) for f in (R.ITEMS, d) if os.path.isdir(f) for n in os.listdir(f)]
     import hashlib
+    import records_runs
+    st += [os.stat(f) for f in records_runs.FILES if os.path.exists(f)]
     raw = R.git("for-each-ref") + R.git("rev-parse", "HEAD") + str(R.TODAY) + str((len(st), sum(s.st_size for s in st), max(s.st_mtime_ns for s in st))) \
         + str(os.path.getmtime(os.path.abspath(__file__)))
     return hashlib.sha1(raw.encode()).hexdigest()
@@ -219,6 +222,9 @@ def build(c):
         ents.append((i, day, (up or [""])[0], "decision" if it.get("kind") == "decision" else it.get("kind", ""), R.title_of(it), "", "item",
                      it.get("owner", ""), int(not it["_branch"]), "[]"))
         et += [(i, t) for t in up]
+    import records_runs
+    es, ts = records_runs.entries()
+    ents, et = ents + es, et + ts
     c.executemany("insert into entries values(?,?,?,?,?,?,?,?,?,?)", ents)
     c.executemany("insert into entry_threads values(?,?)", et)
     c.executemany("insert into files values(?,?,?)", fl)
@@ -239,10 +245,10 @@ def build(c):
     # the threads: also those only a commit names
     names = {t for _, t in et} | {i for i, it in items.items() if it.get("kind") == "thread"}
     first_last = {t: (a, b, n) for t, a, b, n in c.execute(
-        "select t.thread, min(e.at), max(e.at), count(*) from entry_threads t join entries e on e.id=t.entry group by 1")}
+        "select t.thread, min(nullif(e.at, '')), max(e.at), count(*) from entry_threads t join entries e on e.id=t.entry group by 1")}
     # its last work: what it opened, a commit naming it and no other, not a bulk edit
     work = {t: w for t, w in c.execute("select t.thread, max(e.at) from entry_threads t join entries e on e.id=t.entry "
-                                       "where e.placed!='item' and e.type!='upkeep' group by 1")}
+                                       "where e.placed!='item' and e.type not in ('upkeep', 'published run') group by 1")}
     closed_at = {i: a for i, a in c.execute("select item, max(at) from changes where field='state' and value in "
                                             "('done','closed','dropped') group by 1")}
     rowsT, got, under = [], {}, {}
@@ -331,7 +337,7 @@ def cut(s, n) -> str:
 def row(e, n=130) -> str:
     """id, when, type, line; ~ marks a placing that was guessed."""
     i, at, typ, line, placed = e
-    return f"  {at[5:10]} {i:<9}{'~' if placed == 'files' else ''}{typ}: {cut(line, n)}"
+    return f"  {at[5:10]} {i:<9}{'~' if placed in ('files', 'run guessed') else ''}{typ}: {cut(line, n)}"
 
 
 ROW = "e.id, e.at, e.type, e.line, e.placed"
@@ -349,6 +355,8 @@ def resolve(c, x) -> tuple:
         r = c.execute("select id from entries where commits like ? or id like ?", (f'%"{x[:8]}%', x[:8] + "%")).fetchone()
         if r:
             return "entry", r[0]
+    if c.execute("select 1 from entries where id=? and type='published run'", (x,)).fetchone():
+        return "run", x
     d = R._doc_key(x, R.load_docs()) or (x if x in R.load_docs() else None)
     return ("doc", d) if d else ("", x)
 
@@ -362,6 +370,9 @@ def cmd_open(x, depth="page") -> int:
     if what == "flag":
         import records_flags
         return records_flags.cmd_flags(i)
+    if what == "run":
+        import records_runs
+        return cap(records_runs.page(i), "")
     if depth == "links":
         return cap([f"  {e:<10}{d}  {cut(_title(c, d), 90)}" for e, d in c.execute("select edge, dst from links where src=?", (i,))]
                    + [f"  {e + ' of':<13}{s}  {cut(_title(c, s), 90)}" for s, e in c.execute("select src, edge from links where dst=? order by src", (i,))]
@@ -424,6 +435,9 @@ def _open_thread(c, i) -> int:
     if dec:
         out.append(f"  decided ({len(dec)}): " + "; ".join(f"{cut(d[1], 80)} ({d[0]})" for d in dec[:3]) + (" ..." if len(dec) > 3 else ""))
     es = c.execute(f"select {ROW} from entries e join entry_threads t on t.entry=e.id where t.thread=? and e.id!=? order by e.at", (i, i)).fetchall()
+    pub = [e[0] for e in es if e[2] == "published run"]
+    if pub:
+        out.append(f"  published runs ({len(pub)}): {', '.join(pub[:3])}{' ...' if len(pub) > 3 else ''}; what each was: runs {i}")
     st = stretches(es)
     if len(st) > 1:
         out.append(f"  history: {n} entries, {first[:10]} to {last[:10]}")
@@ -467,7 +481,7 @@ def _open_item(c, i) -> int:
         out.append(f"  {e}: {cut(_title(c, d), 90)} ({d})")
     for s, e in c.execute("select src, edge from links where dst=? and (edge!='relates' or ?='deferred') limit 6", (i, kind)):
         out.append(f"  {'taken up by' if e == 'relates' else e.replace('_', ' ') + ' of'}: {cut(_title(c, s), 90)} ({s})")
-    n = c.execute("select count(*) from entries where placed!='item' and names(line || ' ' || text, ?)", (i,)).fetchone()[0]
+    n = c.execute("select count(*) from entries where placed!='item' and type!='published run' and names(line || ' ' || text, ?)", (i,)).fetchone()[0]
     return cap(out, f"{n} commits name it. More: open {i} full | links; why {i}")
 
 

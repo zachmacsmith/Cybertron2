@@ -1194,7 +1194,7 @@ def _attribution(agent: str = "") -> list:
 
 # ---------------------------------------------------------------------- land (WB-3; DR-2 (2); DE-5)
 # What a records-only pull request may hold: records-automerge.yml merges one that touches nothing else (`records scope`).
-RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides)/|docs/cybertron2/(OPEN|WORK|DECISIONS|README|bugs)\.md$"
+RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json)$"
                        r"|docs/coord/BOARD\.md$|docs/review/)")
 
 
@@ -1913,6 +1913,9 @@ def main(argv=None) -> int:
     s.add_argument("when", nargs="?", default="")
     s.add_argument("--thread", default="")
     s.add_argument("--all", action="store_true")
+    s = sub.add_parser("runs", help="the published runs and the threads they were made for")
+    s.add_argument("thread", nargs="?", default="")
+    s.add_argument("--refresh", action="store_true", help="read them again from the Hub")
     sub.add_parser("sql", help="the records as a database, read only").add_argument("query", nargs="?", default="")
     sub.add_parser("tree").add_argument("id")
     sub.add_parser("area").add_argument("name")
@@ -2103,6 +2106,9 @@ def _run(a) -> int:
     if c == "returns":
         import records_returns
         return records_returns.cmd_returns(a.since, a.dir, a.take)
+    if c == "runs":
+        import records_runs
+        return records_runs.cmd_runs(a.thread, a.refresh)
     if c in ("open", "why", "since", "sql"):
         import records_threads as T
         return {"open": lambda: T.cmd_open(a.id, a.depth), "why": lambda: T.cmd_why(a.x), "since": lambda: T.cmd_since(a.when, a.thread, a.all),
