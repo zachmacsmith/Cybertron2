@@ -84,7 +84,7 @@ def test_publish_redacts_this_machines_ids_and_the_gate_checks(model_run, tmp_pa
     assert EX.scan(EX.export(run, tmp_path / "raw"), [SECRET])            # unredacted, the gate would refuse
     monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", SECRET)
     root = EX.publish([run], staging=tmp_path / "stage")
-    assert (root / run.name / "journal" / "responses.parquet").exists() and (root / "README.md").exists()
+    assert (root / run.name / "journal" / "responses.parquet").exists()
     assert EX.scan(root, [SECRET]) == []
 
 

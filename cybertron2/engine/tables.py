@@ -484,6 +484,8 @@ def put_up(repo: str, out: Path, entries, names: list, message=None) -> None:
     instead be a function from the lines there to all the lines."""
     from huggingface_hub import HfApi, hf_hub_download
     from huggingface_hub.errors import EntryNotFoundError, HfHubHTTPError
+
+    from cybertron2.engine import card as CD
     api = HfApi()
     for i in range(8):
         sha = api.dataset_info(repo).sha
@@ -493,9 +495,15 @@ def put_up(repo: str, out: Path, entries, names: list, message=None) -> None:
             old = []
         there = {x["name"]: x for x in old}
         write_catalog(out, entries(there) if callable(entries) else there | entries)
+        front = []
+        try:
+            (out / "README.md").write_text(CD.now(repo, sha, json.loads((out / CHARTS / "catalog.json").read_text())["runs"]))
+            front = ["README.md"]
+        except Exception as e:                                              # noqa: BLE001 (the front page never holds back a run's data)
+            print(f"the dataset's front page was not written: {type(e).__name__}: {e}\n  try again: python -m cybertron2.engine card --push", flush=True)
         try:
             api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(out), parent_commit=sha, commit_message=message or f"tables and charts ({len(names)} runs: {', '.join(names)[:120]})",
-                              allow_patterns=[f"{FOLDER}/{n}/tables/*" for n in names] + [f"{CHARTS}/{n}.json" for n in names] + [f"{CHARTS}/catalog.json"])
+                              allow_patterns=[f"{FOLDER}/{n}/tables/*" for n in names] + [f"{CHARTS}/{n}.json" for n in names] + [f"{CHARTS}/catalog.json", *front])
             return
         except HfHubHTTPError as e:
             if getattr(e.response, "status_code", None) not in (409, 412) or i == 7:
