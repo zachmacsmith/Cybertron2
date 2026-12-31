@@ -8,6 +8,7 @@
   stale VERSION              the wiki's sections whose code changed since the version before
 """
 import argparse
+import fcntl
 import fnmatch
 import functools
 import hashlib
@@ -17,7 +18,6 @@ import subprocess
 import sys
 import tarfile
 import tempfile
-import time
 from io import BytesIO
 from pathlib import Path
 
@@ -59,21 +59,19 @@ def git(*a, text=True):
     return subprocess.run(["git", "-C", str(ROOT), *a], check=True, capture_output=True, text=text).stdout
 
 
-def fetched(ref, tries=6) -> str:
-    """Two processes fetching at once shut each other out of git's lock (the tests run side by side), so it is tried again."""
-    for left in reversed(range(tries)):
+def fetched(ref) -> str:
+    """One process fetches at a time: git allows one shallow fetch in a repository at once, and the tests run side by side."""
+    with open(Path(tempfile.gettempdir()) / f"fetch-{hashlib.sha256(str(ROOT).encode()).hexdigest()[:12]}.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            return git("rev-parse", "--verify", ref + "^{commit}").strip()              # another process fetched it meanwhile
+        except subprocess.CalledProcessError:
+            pass
         try:
             git("fetch", "-q", "--depth=1", "origin", ref)
         except subprocess.CalledProcessError as e:
-            if not left:
-                sys.exit(f"{ref} is not here and could not be fetched: {e.stderr.strip()}")
-            time.sleep(1 + os.getpid() % 5 / 2)
-        try:
-            return git("rev-parse", "--verify", ref + "^{commit}").strip()
-        except subprocess.CalledProcessError:
-            if not left:
-                raise
-    raise AssertionError
+            sys.exit(f"{ref} is not here and could not be fetched: {e.stderr.strip()}")
+        return git("rev-parse", "--verify", ref + "^{commit}").strip()
 
 
 def tree(ref) -> Path:

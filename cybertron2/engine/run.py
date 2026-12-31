@@ -1373,6 +1373,9 @@ def main(argv=None):
     tb.add_argument("--versions", action="store_true", help="only work out each published run's engine version again, in the catalogue")
     tb.add_argument("--repo")
     tb.add_argument("--jobs", type=int, default=3)
+    cd = sub.add_parser("card", help="the dataset's front page, worked out from what is published")
+    cd.add_argument("--push", action="store_true", help="put it up")
+    cd.add_argument("--repo")
     xp = sub.add_parser("experiments", help="check docs/cybertron2/experiments.yaml against the published runs, and list those in none")
     xp.add_argument("--push", action="store_true", help="publish it for the website")
     xp.add_argument("--repo")
@@ -1448,6 +1451,9 @@ def main(argv=None):
             TB.versions(args.out, args.repo)
         else:
             TB.backfill(args.runs or None, args.out, args.force, args.repo, args.jobs)
+    elif args.cmd == "card":
+        from cybertron2.engine import card as CD
+        CD.main(args.push, args.repo)
     elif args.cmd == "experiments":
         from cybertron2.engine import experiments as XP
         return XP.main(args.push, args.repo)
