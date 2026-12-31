@@ -66,6 +66,9 @@ def number(rows, known=None) -> None:
 
 def fill(rows, base, keep=None) -> list:
     """The mark for lines from before it was kept, read from each run's own record at `base` (the dataset's address). The names filled."""
+    todo = [r for r in rows if not (r.get("engine") or {}).get("files")]
+    if not todo:
+        return []
     import pyarrow.parquet as pq
 
     def get(run, tries=5):
@@ -87,7 +90,7 @@ def fill(rows, base, keep=None) -> list:
             at.parent.mkdir(parents=True, exist_ok=True)
             at.write_text(prov)
         return mark(json.loads(at.read_text()).get("modules"))
-    todo = [r for r in rows if not (r.get("engine") or {}).get("files")]
+
     with ThreadPoolExecutor(6) as pool:
         for r, m in zip(todo, pool.map(one, todo), strict=True):
             r.setdefault("engine", {})["files"] = m

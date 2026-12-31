@@ -14,16 +14,16 @@
   const C = 2;                                                                                   // the grid the ways are found on (px)
   const COST = { built: 1, pasture: 1.6, meadow: 1.6, field: 9, forest: 5, scrub: 3.5, rock: 7, water: 400, wild: 1.8 };
   const EDGE = { field: 1.25, pasture: 1.2, meadow: 1.2, forest: 1.6, scrub: 1.6, rock: 3, built: 1, water: 400 };
-  function heapPush(h, k, v) { h.push([k, v]); let i = h.length - 1; while (i) { const p = (i - 1) >> 1; if (h[p][0] <= h[i][0]) break; [h[p], h[i]] = [h[i], h[p]]; i = p; } }
-  function heapPop(h) { const top = h[0], last = h.pop(); if (h.length) { h[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i;
-    if (l < h.length && h[l][0] < h[m][0]) m = l; if (r < h.length && h[r][0] < h[m][0]) m = r; if (m === i) break; [h[m], h[i]] = [h[i], h[m]]; i = m; } } return top; }
   const N8 = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.4142], [1, -1, 1.4142], [-1, 1, 1.4142], [-1, -1, 1.4142]];
-  function reach(cost, gw, gh, src) {
-    const dist = new Float64Array(gw * gh).fill(Infinity), prev = new Int32Array(gw * gh).fill(-1), h = [];
-    dist[src] = 0; heapPush(h, 0, src);
-    while (h.length) { const [d, i] = heapPop(h); if (d > dist[i]) continue; const x = i % gw, y = (i / gw) | 0;
+  function reach(cost, gw, gh, src) {                                                            // a heap of two plain lists: keys and what they are for
+    const dist = new Float64Array(gw * gh).fill(Infinity), prev = new Int32Array(gw * gh).fill(-1), K = [], Q = [];
+    const push = (k, v) => { let i = K.length; K.push(k); Q.push(v); while (i) { const p = (i - 1) >> 1; if (K[p] <= k) break; K[i] = K[p]; Q[i] = Q[p]; i = p; } K[i] = k; Q[i] = v; };
+    dist[src] = 0; push(0, src);
+    while (K.length) { const d = K[0], i = Q[0], k = K.pop(), v = Q.pop(), n = K.length;
+      if (n) { let at = 0; for (;;) { const l = 2 * at + 1, r = l + 1; let m = at, mk = k; if (l < n && K[l] < mk) { m = l; mk = K[l]; } if (r < n && K[r] < mk) m = r; if (m === at) break; K[at] = K[m]; Q[at] = Q[m]; at = m; } K[at] = k; Q[at] = v; }
+      if (d > dist[i]) continue; const x = i % gw, y = (i / gw) | 0;
       for (const [dx, dy, l] of N8) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= gw || yy >= gh) continue; const j = yy * gw + xx;
-        const nd = d + l * 0.5 * (cost[i] + cost[j]); if (nd < dist[j]) { dist[j] = nd; prev[j] = i; heapPush(h, nd, j); } } }
+        const nd = d + l * 0.5 * (cost[i] + cost[j]); if (nd < dist[j]) { dist[j] = nd; prev[j] = i; push(nd, j); } } }
     return { dist, prev };
   }
   const walk = (prev, to) => { const out = [to]; while (prev[out[out.length - 1]] >= 0) out.push(prev[out[out.length - 1]]); return out.reverse(); };

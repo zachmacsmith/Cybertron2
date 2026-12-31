@@ -99,13 +99,13 @@
     // the fields: height, forest, wet, and the kind of wild land
     const E = new Float32Array(W * H), F = new Float32Array(W * H), Wt = new Float32Array(W * H), kind = new Uint8Array(W * H);
     const nA = noise(M.seed ^ 31), nB = noise(M.seed ^ 37), nC = noise(M.seed ^ 41), nU = noise(M.seed ^ 43);
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    for (let y = 0; y < H; y++) { const row = A.filter((q) => (y - q[1]) ** 2 <= 25 * q[2] * q[2]); for (let x = 0; x < W; x++) {   // only the anchors that reach this row
       let sw = 0.12, se = 0.12 * 0.3, sf = 0.12 * 0.15, sx = 0.12 * 0.1;
-      for (const [ax, ay, sg, e, fo, we] of A) { const dd = (x - ax) ** 2 + (y - ay) ** 2; if (dd > 25 * sg * sg) continue; const w = Math.exp(-dd / (2 * sg * sg)); sw += w; se += w * e; sf += w * fo; sx += w * we; }
+      for (const [ax, ay, sg, e, fo, we] of row) { const dd = (x - ax) ** 2 + (y - ay) ** 2; if (dd > 25 * sg * sg) continue; const w = Math.exp(-dd / (2 * sg * sg)); sw += w; se += w * e; sf += w * fo; sx += w * we; }
       let e = se / sw + (nA(x / 70, y / 70, 3) - 0.5) * 0.14 + (nU(x / 170, y / 170, 2) - 0.5) * 0.34;
       if (e > 0.6) e += (1 - Math.abs(nB(x / 16, y / 16, 3) * 2 - 1) - 0.5) * 0.3 * Math.min(1, (e - 0.6) / 0.3);   // ridged peaks
       const i = y * W + x; E[i] = e; F[i] = sf / sw + (nC(x / 40, y / 40, 2) - 0.5) * 0.5; Wt[i] = sx / sw + (nC(x / 30 + 9, y / 30, 2) - 0.5) * 0.3;
-    }
+    } }
     for (const n of nids) { const r = rad(n), [px, py] = pos[n];                                 // a place stands level on its own ground
       for (let y = Math.max(0, py - r * 1.4 | 0); y < Math.min(H, py + r * 1.4); y++) for (let x = Math.max(0, px - r * 1.4 | 0); x < Math.min(W, px + r * 1.4); x++) {
         const dd = Math.hypot(x - px, y - py) * (0.8 + 0.4 * nA(x / 25 + 3, y / 25, 2)), t = Math.max(0, Math.min(1, (r * 1.35 - dd) / (r * 0.4))); if (t <= 0) continue; const i = y * W + x, sm = t * t * (3 - 2 * t); E[i] = E[i] * (1 - sm) + nodeE[n] * sm; } }
@@ -113,9 +113,10 @@
     for (let i = 0; i < W * H; i++) { const e = E[i]; level[i] = levelOf(e); kind[i] = e > 0.78 ? 2 : e > 0.56 ? 1 : (Wt[i] > 0.55 && e < 0.35) ? 3 : 0; }
     // territories and the parcels of each place at its spot
     const n1 = noise(M.seed ^ 11), cellNode = new Int16Array(W * H).fill(-1), cellPar = new Int16Array(W * H).fill(-1);
+    const PX = nids.map((n) => pos[n][0]), PY = nids.map((n) => pos[n][1]), RD = nids.map(rad);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const jx = x + (n1(x / 40, y / 40, 3) - .5) * 80, jy = y + (n1(x / 40 + 7, y / 40, 3) - .5) * 80; let best = -1, bd = 1e18;
-      for (let i = 0; i < nids.length; i++) { const dd = ((jx - pos[nids[i]][0]) ** 2 + (jy - pos[nids[i]][1]) ** 2) / (rad(nids[i]) + 40); if (dd < bd) { bd = dd; best = i; } }
+      for (let i = 0; i < nids.length; i++) { const dd = ((jx - PX[i]) ** 2 + (jy - PY[i]) ** 2) / (RD[i] + 40); if (dd < bd) { bd = dd; best = i; } }
       cellNode[y * W + x] = best;
       const n = nids[best], g = G[n], lx = Math.round(g.mid[0] + (x - pos[n][0]) / f), ly = Math.round(g.mid[1] + (y - pos[n][1]) / f);
       if (lx >= 0 && ly >= 0 && lx < g.W && ly < g.H) cellPar[y * W + x] = g.REG[ly * g.W + lx];
@@ -160,7 +161,7 @@
     const tint = new Uint32Array(W * H), rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
     const base = nids.map((n) => rgb(BIOMES[M.nodes[n].biome].grass[0][0]));
     for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) { let sw = 0, r = 0, g = 0, b = 0;
-      nids.forEach((n, k) => { const sg = rad(n) + 90, w = Math.exp(-((x - pos[n][0]) ** 2 + (y - pos[n][1]) ** 2) / (2 * sg * sg)) + 1e-6; sw += w; r += w * base[k][0]; g += w * base[k][1]; b += w * base[k][2]; });
+      for (let k = 0; k < nids.length; k++) { const sg = RD[k] + 90, w = Math.exp(-((x - PX[k]) ** 2 + (y - PY[k]) ** 2) / (2 * sg * sg)) + 1e-6, c = base[k]; sw += w; r += w * c[0]; g += w * c[1]; b += w * c[2]; }
       tint[y * W + x] = (Math.round(r / sw) << 16) | (Math.round(g / sw) << 8) | Math.round(b / sw); }
     const wood = new Uint8Array(W * H), nW = noise(M.seed ^ 2);                                  // woods: masses where the land is wooded
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; wood[i] = nW(x / 30, y / 30, 3) < 0.2 + F[i] * 0.55 ? 1 : 0; }

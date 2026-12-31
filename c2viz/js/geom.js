@@ -86,25 +86,30 @@
       if (!F) return dx * dx + dy * dy - wt[i];
       const a = Math.abs((dx * F[0] + dy * F[1]) / F[2]), b = Math.abs((-dx * F[1] + dy * F[0]) * F[2]), q = F[3];
       return q === 2 ? a * a + b * b - wt[i] : Math.pow(Math.pow(a, q) + Math.pow(b, q), 2 / q) - wt[i]; };
+    // a floor under pdist that costs almost nothing: the plain distance, shrunk by the most the parcel's shape can shrink it (its lobes; its stretch;
+    // for the rounder shapes, that the longer side alone is at least half the square of both). A parcel whose floor is no better than what is found is passed over
+    const SX = Float64Array.from(site, (p) => p[0]), SY = Float64Array.from(site, (p) => p[1]);
+    const least = Float64Array.from(pids, (p, i) => { const F = frame[i], A = lobe[i] ? LOBE[ST.parcels[p].cover] : 0; return 0.999 / (1 + A) ** 2 / (F ? F[2] * F[2] * (F[3] === 2 ? 1 : 2) : 1); });
     const which = (x, y) => {
-      let k0 = 0, b = 1e18; for (let i = 0; i < n; i++) { const v = pdist(i, x, y); if (v < b) { b = v; k0 = i; } }
+      let k0 = 0, b = 1e18; for (let i = 0; i < n; i++) { const ex = x - SX[i], ey = y - SY[i]; if ((ex * ex + ey * ey) * least[i] - wt[i] >= b) continue; const v = pdist(i, x, y); if (v < b) { b = v; k0 = i; } }
       const A = JIT[ST.parcels[pids[k0]]?.cover] ?? 5;
       const jx = x + (jit(x / 22, y / 22, 3) - .5) * 2 * A, jy = y + (jit(x / 22 + 40, y / 22, 3) - .5) * 2 * A;
       let k = -1, v1 = 1e18, k2 = -1, v2 = 1e18;
-      for (let i = 0; i < n; i++) { const v = pdist(i, jx, jy); if (v < v1) { v2 = v1; k2 = k; v1 = v; k = i; } else if (v < v2) { v2 = v; k2 = i; } }
+      for (let i = 0; i < n; i++) { const ex = jx - SX[i], ey = jy - SY[i]; if ((ex * ex + ey * ey) * least[i] - wt[i] >= v2) continue; const v = pdist(i, jx, jy); if (v < v1) { v2 = v1; k2 = k; v1 = v; k = i; } else if (v < v2) { v2 = v; k2 = i; } }
       if (k < 0 || v1 > 0) return -1;                                                          // in no parcel: wild ground
       if (k2 >= 0 && v2 < 0 && !adj[k].has(k2) && (v2 - v1) < 7 * Math.hypot(site[k][0] - site[k2][0], site[k][1] - site[k2][1])) return -1;   // not neighbours: a strip between
       return k;
     };
     // fit each parcel's ground to its size (a few rounds on a coarse grid)
     // (damped: neighbours trade ground, so full steps swing a small parcel between all and nothing and it ends on whichever side)
-    for (let it = 0; it < 40; it++) {
+    const kept = V.layout && V.layout[nid];                      // published with the run: the ground as laid out once (pairs: which parcel, how many pixels), so no reader's browser works it out
+    if (!kept) for (let it = 0; it < 40; it++) {
       const area = new Float64Array(n);
       for (let y = 1; y < H; y += 4) for (let x = 1; x < W; x += 4) { const k = which(x, y); if (k >= 0) area[k] += 16; }
       const step = 0.5 * Math.pow(0.95, it);
       for (let i = 0; i < n; i++) wt[i] *= Math.max(0.8, Math.min(1.3, Math.pow((size[i] * UNIT) / Math.max(30, area[i]), step)));
     }
-    const REG = new Int16Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) REG[y * W + x] = which(x, y);
+    const REG = new Int16Array(W * H); if (kept) { let i = 0; for (let k = 0; k < kept.length; k += 2) { REG.fill(kept[k], i, i + kept[k + 1]); i += kept[k + 1]; } } else for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) REG[y * W + x] = which(x, y);
     const area = pids.map(() => []); for (let i = 0; i < W * H; i++) if (REG[i] >= 0) area[REG[i]].push([i % W, (i / W) | 0]);
     const centre = area.map((a, i) => { if (!a.length) return site[i].slice(); let sx = 0, sy = 0; for (const [x, y] of a) { sx += x; sy += y; } return [sx / a.length, sy / a.length]; });
     const reg = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? -2 : REG[(y | 0) * W + (x | 0)];
