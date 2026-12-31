@@ -54,3 +54,20 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/arch_checks.py stranded --strict | tee -a "$GITHUB_STEP_SUMMARY"
+  # What is built and not used: engine code no test world reaches (WR-7), and the features worlds leave off (WR-6, DR-6). A list, never red for what is on it.
+  unused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev,viz]"
+      - name: Features worlds leave off
+        run: |
+          echo '## Features, by family of worlds' >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/world_settings.py count | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Engine code no test world reaches
+        run: python3 tools/unreached.py | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
