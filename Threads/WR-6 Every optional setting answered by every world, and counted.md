@@ -1,15 +1,15 @@
 ---
 id: WR-6
 kind: thread
-state: queued
-updated: "2026-12-27"
+state: active
+updated: "2026-12-31"
 ---
 
 # Every optional setting answered by every world, and counted (WR-6)
 
-*queued · critic · touched 27 Dec (4 days ago)*
+*active · critic · touched 31 Dec (today)*
 
-> **Next:** The list and the count are in pull request 197. Next, the loader and the generator's answers ([[DR-7 A new feature is on by default in every new world|DR-7]], [[DR-8 The engine keeps one list of every optional setting, and a switch not…|DR-8]]): asked of arch and c2viz on the board first
+> **Next:** Pull request 197 (the list and the count) needs one setting name settled against main, then merges (Zach's word, 31 Dec). Then the loader and the generator's answers, asked of arch and c2viz first
 
 ## Done so far, and what is left
 started

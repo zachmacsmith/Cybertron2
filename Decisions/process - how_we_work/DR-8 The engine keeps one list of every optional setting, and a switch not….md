@@ -21,6 +21,5 @@ conversation (27 Dec: "I agree with your 1-5, all are good. New features on by d
 
 
 ## Mentioned by
-- [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]]
 - [[Every optional setting is answered by every world, never silently…|Every optional setting is answered by every world, never silently…]]
 - *and 1 index or audit notes*

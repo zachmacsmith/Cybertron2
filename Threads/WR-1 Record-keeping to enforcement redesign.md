@@ -35,10 +35,10 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - under it: [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
 - under it: [[WB-2 The replay safety net|The replay safety net (WB-2)]] (active)
 - under it: [[WB-3 records land|records land (WB-3)]] (done)
-- under it: [[WB-4 Direct-proof checks from neon's invariant proposal|Direct-proof checks from neon's invariant proposal (WB-4)]] (queued)
+- under it: [[WB-4 Direct-proof checks from neon's invariant proposal|Direct-proof checks from neon's invariant proposal (WB-4)]] (done)
 - under it: [[WR-3 Threads as running histories|Threads as running histories (WR-3)]] (active)
 - under it: [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]] (active)
-- under it: [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]] (queued)
+- under it: [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]] (active)
 - under it: [[WR-7 Code that no world ever runs, listed every night|Code that no world ever runs, listed every night (WR-7)]] (waiting)
 
 

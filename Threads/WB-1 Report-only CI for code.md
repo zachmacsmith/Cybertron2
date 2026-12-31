@@ -2,14 +2,14 @@
 id: WB-1
 kind: thread
 state: active
-updated: "2026-12-27"
+updated: "2026-12-31"
 ---
 
 # Report-only CI for code (WB-1)
 
-*active · builder · touched 27 Dec (4 days ago)*
+*active · builder · touched 31 Dec (today)*
 
-> **Next:** Zach, 27 Dec: a failed check should stop a merge. Order: pull request 138, then the checks green for a while, then protect main (needs Zach's settings on GitHub)
+> **Next:** all-checks and the merge command are on main (pull request 196, 31 Dec). The nightly check is red for bench's records not on main, which waits on Zach
 
 ## What it is
 Report-only CI for code: the evening step fix, a ci.yml that runs the tests, the load check on four worlds, the check-edit guard and the hygiene and lint comparisons against the PR's starting commit, with its runtime measured ([[WR-1 Record-keeping to enforcement redesign|WR-1]], first piece)

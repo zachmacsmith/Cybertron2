@@ -62,7 +62,7 @@
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]] (paused)
 - [[WR-7 Code that no world ever runs, listed every night|Code that no world ever runs, listed every night (WR-7)]] (waiting)
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]] (benched)
-- [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]] (queued)
+- [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]] (active)
 - [[WV-6 The generator redesign|The generator redesign (WV-6)]] (active)
 - [[W4-5 How the engine's checks, their worlds, documents and results are…|How the engine's checks, their worlds, documents and results are… (W4-5)]] (active)
 - [[WA-5 Levels of abstraction|Levels of abstraction (WA-5)]] (queued)
@@ -70,7 +70,6 @@
 - [[WV-5 An audit for over-fitting|An audit for over-fitting (WV-5)]] (paused)
 - [[W4-4 The engine bug register|The engine bug register (W4-4)]] (active)
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]] (queued)
-- [[WB-4 Direct-proof checks from neon's invariant proposal|Direct-proof checks from neon's invariant proposal (WB-4)]] (queued)
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]] (active)
 - [[WV-4 The land generator redesigned, scoped|The land generator redesigned, scoped (WV-4)]] (paused)
 - [[W4-3 The benchmark worlds again, all Haiku, with the written craft lines on|The benchmark worlds again, all Haiku, with the written craft lines on (W4-3)]] (waiting)
@@ -85,7 +84,7 @@
 - [[WE-1 Records reach main by themselves|Records reach main by themselves (WE-1)]] (active)
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]] (active)
 
-## Closed (106)
+## Closed (107)
 - [[W-219 Fallowmere with each household head on Fable 5.2 and the rest on…|Fallowmere with each household head on Fable 5.2 and the rest on… (W-219)]]
 - [[W-218 Opus-heads arms rerun on the code their worlds' 5.5 arms ran on|Opus-heads arms rerun on the code their worlds' 5.5 arms ran on (W-218)]]
 - [[W-217 All-Haiku 5.5 controls of Fallowmere|All-Haiku 5.5 controls of Fallowmere (W-217)]]
@@ -184,6 +183,7 @@
 - [[W-6 Merging the wild layer into main|Merging the wild layer into main (W-6)]]
 - [[W-5 37.2's own hygiene items|37.2's own hygiene items (W-5)]]
 - [[W-4 wild_behaviour.md v3|wild_behaviour.md v3 (W-4)]]
+- [[WB-4 Direct-proof checks from neon's invariant proposal|Direct-proof checks from neon's invariant proposal (WB-4)]]
 - [[W-3 Records restructure|Records restructure (W-3)]]
 - [[WB-3 records land|records land (WB-3)]]
 - [[W-2 Build briefs 2 and 3, the 20 dry test arms, the spring live run|Build briefs 2 and 3, the 20 dry test arms, the spring live run (W-2)]]
