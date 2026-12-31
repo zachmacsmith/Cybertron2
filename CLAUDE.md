@@ -128,9 +128,9 @@ Full rules: `docs/cybertron2/README.md`.
 - **Code lands on main only through a short-lived branch and a pull request** (DA-4, Zach 7 Dec: "yes, make that the rule for
   code"). This covers `cybertron2/`, `c2viz/`, `tests/`, `tools/` and `pyproject.toml`.
   - One piece of work per branch, lasting days, not weeks.
-  - Rebase it onto main, and merge when its CI checks pass, with the area's owner named.
+  - Bring it up to date with main, name the area's owner, and merge it on Zach's word with `python3 tools/records.py merge N --said "his words"`:
+    it refuses unless the checks passed on the newest commit. Merge no other way (DR-9).
   - An unfinished feature is merged dark, behind its pack switched off.
-  - Until the CI job exists, merge after running the touched modules' tests (D2-355).
   - Records and documents keep going straight to main.
 - Small commits; `git pull --rebase` before every push. On a conflict in a shared log or index, keep both sides.
 - Work logs record work, not decisions. Board posts stay short and cite decision numbers and file paths.

@@ -3,7 +3,7 @@
     export RUN... --out DIR          DIR/<run>/journal/<table>.parquet (lossless, one to one with run.db), views/<table>.parquet
                                      (for analysis and a site), manifest.json (row counts and checksums), run.json
     import DIR --out RUN             rebuilds run.db exactly from the journal tables (checked against the manifest)
-    publish RUN... [--push]          stages the export under runs/ with the dataset card, through the privacy
+    publish RUN... [--push]          stages the export under runs/, through the privacy
                                      gate (this machine's session, container, account and organisation ids and the account email
                                      replaced, then every text and every compressed blob scanned); uploads only with --push
     fetch RUN_ID [--revision R] --out RUN   downloads a published run (pinned to a dataset revision) and imports it
@@ -28,36 +28,9 @@ SQL_TYPES = {"TEXT": "string", "INTEGER": "int64", "REAL": "float64", "BLOB": "b
 ID_VARS = ("CLAUDE_CODE_SESSION_ID", "CLAUDE_CODE_REMOTE_SESSION_ID", "CLAUDE_CODE_CONTAINER_ID", "CLAUDE_CODE_ACCOUNT_UUID",
            "CLAUDE_CODE_ORGANIZATION_UUID", "CLAUDE_CODE_USER_EMAIL")
 COMPRESSED = {("blobs", "z"), ("checkpoints", "z"), ("parts", "z")}
-# The files of a run from before the journal, and the dataset's card with a line per known run.
+# The files of a run from before the journal.
 PRE_JOURNAL_FILES = ("run.json", "turns.jsonl", "rounds.jsonl", "days.jsonl", "perception.jsonl", "memory.jsonl", "state.json")   # those a run has   # (moved from the first prototype's publish_hf.py, 8 Dec)
 
-CARD = """# Cybertron 2 runs: index
-
-**These runs come from an experimental engine and are not comparable with the Cybertron 1 runs in zachmacsmith/charter-runs.** cybertron2 is a rewrite
-in progress: the world is a graph of places, agents act only where they are, and they see only their own place (everything else
-is a dated belief). Its physics, prompts and output format differ from the main engine's, it has no institutions or laws yet, and
-nothing here is in `catalog.parquet` or the site. Treat each run as a probe of the mechanics, not a measurement.
-
-Code and write-ups: https://github.com/zachmacsmith/Cybertron2 (`cybertron2/` and `docs/review/38_space_engine/`).
-
-## Runs
-
-One flat list, a folder a run. `charts/catalog.json` (at the dataset's root) lists each run with a journal: when it started, its world, who
-played, its engine and how it went; `charts/experiments.json` says which experiment each run belongs to, and as which arm.
-
-## Files in each run folder
-
-- `run.json`: the spec, each agent's model and its system prompt.
-- `turns.jsonl`: one line per agent and round: the turn prompt it saw, its reply (`why`: a few sentences on why it chose its actions;
-  `actions`, `say`, `tell`, `note`), what each action did, usage.
-- `rounds.jsonl` (older runs) or `days.jsonl`: one line per round or day: meals, shelter, deaths, the cold, fires, births.
-- `perception.jsonl` and `memory.jsonl` (newer runs): what each agent noticed each day, and the memories each wrote itself.
-- `state.json`: the final state, with every agent's knowledge store (what it saw where, and when).
-- `report.md`: the generated summary.
-
-Models were called through Claude Code (`claude -p`). The 5.5 models return no thinking text there, so `why` is the only view of
-their intentions.
-"""
 
 def _pa():
     import pyarrow as pa
@@ -249,17 +222,6 @@ def publish(runs, staging=None, push=False, repo=None, viewer=None) -> Path:
                     for s in private:
                         text = text.replace(s, "<redacted>")
                     (root / r.name / f).write_text(text)
-    card = CARD + """
-## Runs with a journal (newer)
-
-`<run>/journal/*.parquet` are the run's journal tables, one to one with its `run.db` (spec/record/journal.md): `python -m
-cybertron2.engine fetch <run>` downloads and rebuilds it as a local run that can be replayed, viewed, forked and continued.
-`<run>/views/*.parquet` are tables for analysis: people_days, holdings, buildings, parcels, claims, messages, calls, layout, frames.
-`<run>/tables/*.parquet` are more tables for analysis (index.json there says what each holds): people, nights, meals, goods, acts, skills,
-households, rules, trades, happenings, houses, diaries. `charts/<run>.json` is a run in numbers a day, small enough to load many at once;
-`charts/catalog.json` lists every run with its world, models by role, engine and outcome, and the runs it compares with.
-"""
-    (root / "README.md").write_text(card)
     hits = scan(root, private) if private else []
     if hits:
         raise SystemExit(f"privacy gate: private strings found in {hits[:5]}: nothing uploaded")
