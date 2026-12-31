@@ -435,6 +435,10 @@ def _open_thread(c, i) -> int:
     if dec:
         out.append(f"  decided ({len(dec)}): " + "; ".join(f"{cut(d[1], 80)} ({d[0]})" for d in dec[:3]) + (" ..." if len(dec) > 3 else ""))
     es = c.execute(f"select {ROW} from entries e join entry_threads t on t.entry=e.id where t.thread=? and e.id!=? order by e.at", (i, i)).fetchall()
+    import records_outline
+    told = records_outline.standing(i, [e[0] for e in es])
+    if told:
+        out.append(f"  {told}")
     pub = [e[0] for e in es if e[2] == "published run"]
     if pub:
         out.append(f"  published runs ({len(pub)}): {', '.join(pub[:3])}{' ...' if len(pub) > 3 else ''}; what each was: runs {i}")

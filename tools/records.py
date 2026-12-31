@@ -1194,7 +1194,7 @@ def _attribution(agent: str = "") -> list:
 
 # ---------------------------------------------------------------------- land (WB-3; DR-2 (2); DE-5)
 # What a records-only pull request may hold: records-automerge.yml merges one that touches nothing else (`records scope`).
-RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json)$"
+RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides|outlines)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json)$"
                        r"|docs/coord/BOARD\.md$|docs/review/)")
 
 
@@ -1942,6 +1942,10 @@ def main(argv=None) -> int:
     s.add_argument("--since", default="")
     s.add_argument("--dir", default="")
     s.add_argument("--take", default="")
+    s = sub.add_parser("outline", help="a thread's history in phases with reasons: writes a model's task, then --take keeps its answer, checked")
+    s.add_argument("thread")
+    s.add_argument("--dir", default="")
+    s.add_argument("--take", default="")
     s = sub.add_parser("precedent", help="how Zach ruled on questions like this one")
     s.add_argument("question")
     s.add_argument("-n", type=int, default=3)
@@ -2106,6 +2110,9 @@ def _run(a) -> int:
     if c == "returns":
         import records_returns
         return records_returns.cmd_returns(a.since, a.dir, a.take)
+    if c == "outline":
+        import records_outline
+        return records_outline.cmd_outline(a.thread, a.dir, a.take)
     if c == "runs":
         import records_runs
         return records_runs.cmd_runs(a.thread, a.refresh)
