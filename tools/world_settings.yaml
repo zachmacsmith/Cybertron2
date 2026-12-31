@@ -45,6 +45,7 @@ content:
   things: things lying about at the start
   tree: the families' forebears, for names
   weather: single days' weather set by hand
+  world: the world's own name, which its runs are named after
   wild: which wild kinds are where, and which are switched off
 run:
   bot_livelihood: how test bots live
