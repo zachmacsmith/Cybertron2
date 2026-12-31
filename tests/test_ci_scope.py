@@ -40,3 +40,23 @@ def test_one_engine_file_among_records_runs_everything_and_so_does_doubt(tmp_pat
     assert scope("base") == "engine=false" and scope("no-such-ref") == "engine=true"
     save("cybertron2/a.py")
     assert scope("base") == "engine=true"
+
+
+def run(i, status="completed", conclusion="success"):
+    return {"id": i, "status": status, "conclusion": conclusion}
+
+
+@pytest.mark.parametrize("paths, runs, want", [
+    (["docs/cybertron2/items/W-1.md"], [run(7)], 7), (["docs/a.md", "CLAUDE.md"], [run(7, "in_progress", None)], 7),
+    (["docs/a.md"], [run(7, conclusion="failure")], 7),                            # a failure is carried too: records do not mend it
+    (["docs/a.md"], [run(7, conclusion="cancelled")], None), (["docs/a.md"], [], None), ([], [run(7)], None),
+    (["docs/a.md"], [run(7), run(9, "queued", None)], 9),
+    (["docs/a.md", "tools/records.py"], [run(7)], None), (["cybertron2/engine/a.py"], [run(7)], None)])
+def test_a_push_of_documents_alone_takes_the_verdict_before_it(paths, runs, want):
+    assert A.carried(paths, runs) == want
+
+
+@pytest.mark.parametrize("conclusion, code", [("success", 0), ("failure", 1), ("cancelled", 1)])
+def test_a_carried_verdict_is_the_one_given(monkeypatch, conclusion, code):
+    monkeypatch.setattr(A, "_api", lambda p: {"status": "completed", "conclusion": conclusion, "html_url": "u"})
+    assert A.carry(type("args", (), {"wait": "7"})) == code
