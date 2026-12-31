@@ -227,7 +227,7 @@ def node_summary(world: dict, cells) -> dict:
         terr = [p.get("terrain") for p in n["parcels"].values()]
         out[nid] = {"name": n.get("name"), "kind": "village" if nid.startswith("s") else "other", "elevation": n.get("elevation"),
                     "rain_mm": n.get("rain_mm"), "xy": n.get("xy"), "sea km": round(float(cells["c"][m].min()), 1) if m.any() else None,
-                    "terrain": max(set(terr), key=terr.count) if terr else None,
+                    "terrain": max(sorted(set(terr)), key=terr.count) if terr else None,
                     "mean temp C": round(float(cells["temp"][m].mean()), 2) if m.any() else None}
     return out
 
