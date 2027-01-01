@@ -378,6 +378,7 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | [regular_sweeps.md](regular_sweeps.md) | weekly sweeps over old threads and runs, what comes out of them, and the registers builders read | critic | discussion |
 | [bug_register.md](bug_register.md) | each bug one formatted entry, a new kind of record, so tools can search and link them; bugs.md made from them | 37.4 (written by critic) | partly accepted: DR-3, DR-5 |
 | [bug_leads.md](bug_leads.md) | what the checks find, kept as leads, sorted into the bug register by one agent and looked into by another | 37.4 (written up by critic) | discussion |
+| [mechanic_trials.md](mechanic_trials.md) | small worlds that force one mechanic, at four levels, so a failure is placed in the mechanic, the page or the model; other automated tests | 37.4 | discussion |
 | [settings_answered.md](settings_answered.md) | every optional setting answered by every world, and counted; none silently off | critic | accepted: DR-6, DR-7, DR-8 |
 | [moments.md](moments.md) | acts that meet resistance, pressing on, and fights decided step by step; adds to within_day_wakes.md | arch (written by critic) | discussion |
 | [engine_lines.md](engine_lines.md) | a frozen engine for benchmark runs beside the one being rebuilt; every version a published run used tagged and runnable; runs labelled by what they are for; the published runs' versions measured | critic, for arch and bench | discussion |

@@ -29,7 +29,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (36)
+### Standing (43)
 
 **Animals**
 
@@ -57,6 +57,14 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 - A fire in the open does not warm someone with no tent or bedroll (BC-3; engine, confirmed, some; has it: 0.1.0, 0.1.1)
 - People at home do not know the hearth lights itself (BC-25; interface, confirmed, small; has it: 0.1.0, 0.1.1)
 
+**Fishing**
+
+- On day 1 the people named as working a weir are refused: you work no weir here (B4-10; engine, suspected, small; has it: 0.1.1; not checked: 0.1.0)
+
+**Food**
+
+- One member sleeping without a fire makes the whole household's food count as raw, and everyone at home is put on short rations (B4-4; engine, suspected, some; has it: 0.1.1; not checked: 0.1.0)
+
 **Gathering**
 
 - Children cannot be sent to gather wild food (BC-30; engine, suspected, small; has it: 0.1.0, 0.1.1)
@@ -81,6 +89,8 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Memory**
 
+- A person whose model changes loses the memory they wrote, most often on becoming head (B4-5; engine, suspected, large; has it: 0.1.1; not checked: 0.1.0)
+- A memory over its limit is cut off and the person is not told (B4-6; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
 - Childhood memories are not shown to most models (BC-28; engine, confirmed, some; has it: 0.1.0, 0.1.1)
 - An empty pin (`"pin": "[]"` or `[]`) is read as a note's name (BC-21; engine, confirmed, small; has it: 0.1.0, 0.1.1)
 
@@ -100,12 +110,15 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Talk**
 
+- A person's fourth private message in one reply is dropped without a word (B4-9; engine, suspected, large; has it: 0.1.1; not checked: 0.1.0)
 - A private answer given in the morning's talk mostly never reaches the person who asked (BC-24; engine, confirmed, large; has it: 0.1.0, 0.1.1)
 - "Here today" leaves out the people one is dealing with (BC-4; interface, confirmed, some; has it: 0.1.0, 0.1.1)
+- Spoken and private words past 600 letters are cut off without a word (B4-7; interface, suspected, small; has it: 0.1.0; probably has it: 0.1.1)
 - The evening does not say how many private messages are left (BC-26; interface, confirmed, small; has it: 0.1.0, 0.1.1)
 
 **Travel**
 
+- Someone given goods on the day they set off is never told of it (B4-8; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
 - The weight limit is checked when the journey is chosen, not at departure (BC-23; engine, confirmed, small; has it: 0.1.0, 0.1.1)
 
 **Work**
@@ -170,4 +183,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:2861e44839-->
+<!--made:cb00be483a-->
