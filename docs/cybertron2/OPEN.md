@@ -533,7 +533,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~O-266~~<!--r:6b4495--> | **While every run is held at the weekly 90% stop (until 31 Dec 04:00 UTC), pause the hourly check (it uses this session's share of the same weekly window, and the container now restarts about hourly, so each check restarts the queues for nothing); set it to resume at 31 Dec 04:34 UTC** | ask Zach | 2026-12-26 | bench |
 | O-267<!--r:db5d97--> | **Household food share per head (share of food against share of people), to split who survived from who holds more** | ask Zach | 2026-12-28 | bench |
 | ~~O-268~~<!--r:88c9d9--> | **(Closed 1 Jan: landed 1 Jan by critic: records, proposals and rules; docs/review/39_monoculture and 40_bicultural (750 files, 62 MB) are still on the branch only.)** **Land this branch's record backlog on main and take main's records tool and rule, as the site session asked (27 Dec)** | ask Zach: needs his word to push to main | 2026-12-31 | bench |
-| OR-12<!--r:fed2a5--> | **Leads from the checks, an agent that sorts them into the bug register, and one that builds up evidence on each bug**: Zach's idea, 1 Jan; docs/cybertron2/proposals/bug_leads.md. First step: leads from the run rules, grouped and matched to known bugs | | | critic |
+| ~~OR-12~~<!--r:10fc15--> | **(Closed 1 Jan: now thread WR-9, with the testing session.)** **Leads from the checks, an agent that sorts them into the bug register, and one that builds up evidence on each bug**: Zach's idea, 1 Jan; docs/cybertron2/proposals/bug_leads.md. First step: leads from the run rules, grouped and matched to known bugs | | | critic |
 
 ## Flagged for later (deferred)
 

@@ -1,14 +1,29 @@
 # Leads: what the checks find, sorted into the bug register by an agent, and the register's evidence built up over time
 
 **Status:** discussion (1 Jan 2027). Nothing built.
-**Owner:** critic wrote it up from Zach's idea; the register and the run rules are 37.4's (W4-4, W4-5).
-**Thread:** W4-4. **Builds on:** `bug_register.md`, `test_infrastructure.md` (the run rules), `regular_sweeps.md`, LR-10.
+**Owner:** 37.4, the testing session (Zach, 1 Jan: "This looks like infra for the testing agent"); critic wrote it up.
+**Thread:** WR-9, under the checks and their results (W4-5), beside the bug register (W4-4). **Builds on:** `bug_register.md`, `test_infrastructure.md` (the run rules), `regular_sweeps.md`, LR-10.
+
+## In Zach's words (1 Jan; spelling corrected)
+
+> Could part of the bug registry system be like a "possible leads" of different types / tiers that is automatically populated by things like the nightly full checks and the invariant checks on runs when they publish that I am exploring as well right now? Then I could have one agent that gets periodically woken up to check all these leads, and either put them under existing known bugs, open new potential bugs, or resolve as false positive which can itself be signal about if some of the checks aren't working? We could also have this agent (or a similar one) periodically wake up to check the bug registry and explore runs / code to find evidence for bugs, giving logged evidence for it or against / what seems to be causing it etc? Then this bug log is like a little information store for when building the next engine version that can draw upon them all
+
+And on the worry that finding would outrun fixing:
+
+> I just have building paused right now but when it continues it's fine if we find a lot of bugs. Finding too many bugs is inherently a better state than having not found them.
+
+**What he asks for:**
+1. Possible leads as part of the register, of different types or tiers.
+2. Filled by themselves, from the nightly full checks and from the invariant checks on each run when it is published.
+3. An agent woken from time to time that puts each lead under a known bug, opens a new possible bug, or settles it as a false positive.
+4. False positives read as a sign that a check may not be working.
+5. This agent, or one like it, woken from time to time to go through the register and look in runs and code for evidence for or against each bug, and its cause, and log it.
+6. The whole as a store to draw on when the next engine version is built.
+7. No holding back on finding: many bugs found is the better state.
+
+Everything below is critic's design for these, to be questioned, not his decision.
 
 ## Summary
-
-Zach, 1 Jan: part of the register could be "possible leads", filled by the nightly checks and by the rules read over each run as it is published. One agent, woken from time to
-time, puts each under a known bug, opens a new possible bug, or settles it as a false alarm, which says something about the check. The same agent or another goes through the
-register and looks in runs and code for evidence for and against each bug and its cause. The register is then a store of what is known when the next engine version is built.
 
 Three layers: **lead** (a check saw something; made by code, costs nothing) → **bug** (something is thought wrong; opened by an agent) → **evidence** (dated entries on the bug,
 for, against, and on its cause).
@@ -105,7 +120,7 @@ in silence": one fix in one place, not three), and a list of what the new versio
 
 ## Risks
 
-- **Finding outruns fixing.** 43 bugs stand and fixes wait for the overhaul. More finding helps only if it is ordered by what matters, hence the investigator's order.
+- **A long register is not a fault** (Zach, above). The investigator's order is only about what its time goes on first; it is never a reason to look less or to leave a bug out.
 - **Each rule sees only what someone thought to ask.** Interviews and plain reading stay needed for the rest.
 
 ## Affects
@@ -115,7 +130,8 @@ in silence": one fix in one place, not three), and a list of what the new versio
 ## History
 
 - **1 Jan 2027:** written from Zach's message.
+- **1 Jan 2027, later:** handed to the testing session with Zach's words and asks at the top; finding faster than fixing no longer counted as a risk, at his word.
 
 ## Sources
 
-Zach's message of 1 Jan; `docs/review/38_space_engine/82_journal_rules.md`.
+Zach's two messages of 1 Jan; `docs/review/38_space_engine/82_journal_rules.md`.
