@@ -622,7 +622,7 @@ def p_set_wild(w, path, value):
     if value is None:
         d.pop(path[-1], None)
     else:
-        d[path[-1]] = value
+        d[path[-1]] = copy.deepcopy(value)     # the state's own record, never the caller's (a log entry held it too: WB-4)
     return value
 
 

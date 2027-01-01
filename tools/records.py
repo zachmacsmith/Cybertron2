@@ -19,6 +19,7 @@ Agents' verbs (each one call; see .claude/skills/records/SKILL.md):
   set ID field=value ...  |  link ID EDGE OTHER [--reason R]  |  close ID --by agent|zach|default|relayed [--note N]
   decide --rule R --area spec/AREA.md --quote Q [--closes Q-n ...] [--replaces D-n] [--parent W-n] [--proposal FILE]
   commit -m SUBJECT [--type T] [--thread W-n] [PATH ...]   (stages the records and PATHs, writes the trailers)
+  merge N --said "Zach's words"   (a pull request, refused unless its checks passed: DR-9)
   render [--check] | check [--strict] | migrate | whoami [NAME] | agents [CODE]
 Hooks: brief (SessionStart), commit-check (PreToolUse on git commit), stopcheck (Stop).
 Stdlib only.
@@ -1410,6 +1411,49 @@ def _land_settled(wt, wgit, picks, rest, views) -> list:
     return shas
 
 
+def merge_blocks(pr, runs) -> list:
+    """Why a pull request may not be merged now: all-checks must have passed on its newest commit (DR-9)."""
+    out = []
+    if pr.get("state") != "open":
+        out.append(f"it is {'merged' if pr.get('merged') else pr.get('state')} already")
+    if pr.get("draft"):
+        out.append("it is a draft")
+    if pr.get("mergeable") is not True:
+        out.append("it conflicts with main: bring it up to date" if pr.get("mergeable") is False
+                   else "GitHub has not worked out yet whether it conflicts: try again in a minute")
+    if not any(r["name"] == "all-checks" for r in runs):
+        out.append("all-checks has not run on its newest commit" + (": merge main into it, which holds that check" if runs else ", nor has anything else"))
+    bad = [f"{r['name']} {r['conclusion'] or r['status']}" for r in runs if r["status"] != "completed" or r["conclusion"] not in ("success", "skipped", "neutral")]
+    if bad:
+        out.append("not passed: " + ", ".join(sorted(set(bad))))
+    return out
+
+
+def cmd_merge(n, said, thread) -> int:
+    """Merge a pull request, and only when its checks have passed on its newest commit: the one way agents merge (DR-9; WB-1). Whether it is to
+    be merged at all is Zach's word, given here."""
+    def api(path, *a):
+        r = subprocess.run(["gh", "api", f"repos/{_repo_slug()}/{path}", *a], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(f"merge: GitHub said: {(r.stderr or r.stdout).strip()[:300]}")
+        return json.loads(r.stdout)
+    pr = api(f"pulls/{n}")
+    sha = pr["head"]["sha"]
+    stop = merge_blocks(pr, api(f"commits/{sha}/check-runs?per_page=100")["check_runs"])
+    if stop:
+        raise SystemExit(f"merge: pull request {n} stays open: " + "; ".join(stop))
+    m = re.search(r"\b(W[0-9A-Z]{0,2}-\d+)\b", thread or pr["title"])
+    if not m:
+        raise SystemExit("merge: name its thread (--thread W-n): its title has none")
+    import records_agents
+    me = records_agents.mine() or records_agents.register()
+    body = f"Zach: \"{said}\"\n\n" + "\n".join(trailers(me["name"], [m.group(1)], {}, me["code"]) + ([ATTRIBUTION] if ATTRIBUTION else []))
+    got = api(f"pulls/{n}/merge", "-X", "PUT", "-f", f"sha={sha}", "-f", "merge_method=merge", "-f",
+              f"commit_title=build {m.group(1)}: {pr['title'][:120]} (pull request {n})", "-f", f"commit_message={body}")
+    print(f"merged pull request {n} as {got['sha'][:9]}")
+    return 0
+
+
 def land_after_commit() -> None:
     """A commit's records go on to main at once (DE-5). A failure is said and left to the stop check; the commit stands."""
     if git("rev-parse", "--abbrev-ref", "HEAD").strip() == "main" or not git("remote").strip():
@@ -1960,6 +2004,10 @@ def main(argv=None) -> int:
     s.add_argument("--to", help="with --pr, the branch it comes from; default <this branch>-records")
     s.add_argument("--no-pr", action="store_true", help="with --pr, push the branch and open none")
     s.add_argument("--dry", action="store_true")
+    s = sub.add_parser("merge", help="a pull request, only once its checks have passed (DR-9)")
+    s.add_argument("number", type=int)
+    s.add_argument("--said", required=True, help="Zach's words that it be merged")
+    s.add_argument("--thread", default="")
     sub.add_parser("scope", help="files changed since BASE that are not records").add_argument("base")
     sub.add_parser("render").add_argument("--check", action="store_true")
     sub.add_parser("check").add_argument("--strict", action="store_true")
@@ -2022,6 +2070,8 @@ def _run(a) -> int:
         return r
     if c == "land":
         return cmd_land(a.main, a.to, a.pr or a.no_pr, not a.no_pr, a.dry)
+    if c == "merge":
+        return cmd_merge(a.number, a.said, a.thread)
     if c == "scope":
         return cmd_scope(a.base)
     if c == "check-commits":

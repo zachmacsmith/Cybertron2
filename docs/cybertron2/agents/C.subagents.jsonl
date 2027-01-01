@@ -4,3 +4,5 @@
 {"id": "C.4", "date": "2026-12-27", "task": "Match new work to older notes, batch of 40", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "797cd8e279"}
 {"id": "C.5", "date": "2026-12-27", "task": "Trial sweep reading on a copy", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "43b39c425f"}
 {"id": "C.6", "date": "2026-12-27", "task": "Match new work to older notes, first batch", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "1f076d225a"}
+{"id": "C.7", "date": "2026-12-31", "task": "Write website thread outline", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "f230e31464"}
+{"id": "C.8", "date": "2026-12-31", "task": "Write website thread outline again", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "395cc43236"}
