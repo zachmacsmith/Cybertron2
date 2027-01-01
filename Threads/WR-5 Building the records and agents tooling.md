@@ -9,7 +9,7 @@ updated: "2027-01-01"
 
 *active · critic · touched 1 Jan (365 days ago)*
 
-> **Next:** MERGED: 191, 192, 193, 138, 196, 197, 198. On the branch claude/records-build, no pull request yet (Zach's word wanted): 232 published runs linked to threads, and written histories with quoted reasons; the website's is with Zach, no other is made until he answers. After his word: four more histories, about 95,000 tokens each, and the 550 loose decisions, asks and notes placed by a model, estimated 250,000. [[WR-6 Every optional setting answered by every world, and counted|WR-6]]'s loader waits for arch and c2viz to answer the board post of 27 Dec; [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|OC-1]] waits for returns Zach names
+> **Next:** MERGED: 191, 192, 193, 138, 196, 197, 198, 199, 201, 203. Waits on Zach: whether the website's written history (docs/cybertron2/outlines/[[W-28 The Cybertron 2 website|W-28]].md, sent 31 Dec and again 1 Jan) is good enough to repeat; then four more, about 95,000 tokens each, and the 550 loose decisions, asks and notes placed by a model, estimated 250,000. Also waiting: [[WR-6 Every optional setting answered by every world, and counted|WR-6]]'s loader on arch and c2viz; [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|OC-1]] on returns Zach names
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in
