@@ -226,7 +226,7 @@ def build(c):
     for i, it in items.items():
         for e in R.EDGES:
             links += [(i, e, o) for o in R.as_list(it.get(e))]
-        links += [(i, e, b) for e in ("fixes", "fulfils") for b in R.as_list(it.get(e))]
+        links += [(i, "fixes", b) for b in R.as_list(it.get("fixes"))]
         up = [i] if it.get("kind") == "thread" else [p for p in R.as_list(it.get("parent")) if p[:1] == "W"]
         by_guess = not up and it.get("kind") != "thread" and guess.get(i)
         up = [by_guess] if by_guess else up
@@ -511,10 +511,6 @@ def _open_item(c, i) -> int:
         out.append(f"  {e}: {cut(_title(c, d), 90)} ({d})")
     for s, e in c.execute("select src, edge from links where dst=? and (edge!='relates' or ?='deferred') limit 6", (i, kind)):
         out.append(f"  {'taken up by' if e == 'relates' else e.replace('_', ' ') + ' of'}: {cut(_title(c, s), 90)} ({s})")
-    import records_pins
-    want = records_pins.wanted(i, R.load_items())
-    if want:
-        out.append(f"  {want}")
     if kind in ("offer", "deferred", "ask"):
         import records_now
         on = records_now.next_of(i)

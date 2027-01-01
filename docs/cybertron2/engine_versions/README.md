@@ -20,9 +20,6 @@ benchmark's branch used others for the same engines: `old_names` gives them.
 
 ## A new version
 
-A version planned in the records (`python3 tools/records.py version`; the order is `docs/cybertron2/planned_versions.json`) is released there first: `records version release NAME --number 0.2.0`. It refuses
-while something Zach pinned to it is neither built, moved nor dropped, and gives the number to the changes made for it. Then:
-
 1. `python3 tools/engine_versions.py release 0.1.2 --commit <sha>` writes its file and lists every value that changed with no change naming it.
 2. Fill in `worlds`, `headline`, `summary`; name what is left. `check` passes when each changed value is named. Changed functions are listed too, but do not fail it.
 3. `python3 tools/wiki.py lists 0.1.2` and `start 0.1.2`: its lists, its pages carried over, and `to_check.yaml`, the sections to read again.
