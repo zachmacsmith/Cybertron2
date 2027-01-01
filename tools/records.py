@@ -819,7 +819,7 @@ def cmd_brief(web):
         print(line)
     import records_hooks
     for t in records_hooks.missed():
-        print(f"! Your context was summarised before {t}'s step was written. While the summary is fresh: python3 tools/records.py step {t}")
+        print(f"! Your context was summarised before {t}'s chapter was written. While the summary is fresh: python3 tools/records.py chapter {t}")
     import records_flags
     flags = records_flags.pooled(records_flags.for_me(records_flags.load()))
     if flags:
@@ -1061,6 +1061,8 @@ def cmd_decide(rule, area, quote, closes, replaces, parent, proposal, series=Non
             ri["state"] = "replaced"
             ri["body"] = ri.get("body", "") + f" (replaced by {i})"
             write_item(ri)
+    import records_overruled
+    records_overruled.mark_named(i)
     if area:
         sp = area if area.endswith(".md") else os.path.join("docs/cybertron2/spec", area + ".md")
         sp = os.path.join(ROOT, sp) if not os.path.isabs(sp) else sp
@@ -2065,8 +2067,8 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("open", help="a thread, item, document or entry: one page, more on demand")
     s.add_argument("id")
-    s.add_argument("depth", nargs="?", default="page", choices=["page", "steps", "step", "entries", "threads", "links", "full"])
-    s.add_argument("rest", nargs="*", help="after step: its number, then entries; after steps: full; after entries: all")
+    s.add_argument("depth", nargs="?", default="page", choices=["page", "chapters", "chapter", "now", "entries", "threads", "links", "full"])
+    s.add_argument("rest", nargs="*", help="after chapter: its number, then entries; after chapters: full; after entries: all")
     sub.add_parser("why", help="FILE:LINE, a file, an id or words in the code: what led to it").add_argument("x")
     s = sub.add_parser("since", help="what changed on your threads since you last asked")
     s.add_argument("when", nargs="?", default="")
@@ -2101,15 +2103,24 @@ def main(argv=None) -> int:
     s.add_argument("--since", default="")
     s.add_argument("--dir", default="")
     s.add_argument("--take", default="")
-    s = sub.add_parser("history", help="a thread's history in steps, begun or taken on: writes a model's task, then --take checks its answer")
+    s = sub.add_parser("history", help="a thread's history in chapters, begun or taken on: writes a model's task, then --take checks its answer")
     s.add_argument("thread")
     s.add_argument("--dir", default="")
     s.add_argument("--take", default="")
-    s = sub.add_parser("step", help="the step your thread is in: what is written, what is new, and the form; with FILE, takes it")
+    s = sub.add_parser("chapter", help="the chapter your thread is in: what is written, what is new, and the form; with FILE, takes it")
     s.add_argument("thread")
     s.add_argument("file", nargs="?", default="", help="the JSON, or - for what is piped in")
     s.add_argument("--same", action="store_true", help="nothing worth adding")
-    s.add_argument("--mend", type=int, default=0, metavar="K", help="say step K again, as its reader was lost")
+    s.add_argument("--mend", type=int, default=0, metavar="K", help="say chapter K again, as its reader was lost")
+    s.add_argument("--merge", default="", metavar="I-J", help="make one of the last two or three, which turned out to have one purpose")
+    s = sub.add_parser("overruled", help="new decisions against every older one: writes a model's task, then --take its answers as flags")
+    s.add_argument("--since", default="")
+    s.add_argument("--dir", default="")
+    s.add_argument("--take", default="")
+    s = sub.add_parser("replaced", help="a decision no longer holds, or a part of it does not, because of a later one")
+    s.add_argument("old")
+    s.add_argument("--by", required=True)
+    s.add_argument("--part", default="", help="what no longer holds, when the rest does")
     s = sub.add_parser("place", help="commits filed on the wrong thread, or on none, put on theirs")
     s.add_argument("entries", nargs="+")
     s.add_argument("--on", required=True)
@@ -2284,9 +2295,12 @@ def _run(a) -> int:
     if c == "returns":
         import records_returns
         return records_returns.cmd_returns(a.since, a.dir, a.take)
-    if c in ("history", "step", "place"):
+    if c in ("overruled", "replaced"):
+        import records_overruled as V
+        return V.cmd_overruled(a.since, a.dir, a.take) if c == "overruled" else V.mark(a.old, a.by, a.part) or 0
+    if c in ("history", "chapter", "place"):
         import records_history as Y
-        return {"history": lambda: Y.cmd_history(a.thread, a.dir, a.take), "step": lambda: Y.cmd_step(a.thread, a.file, a.same, a.mend),
+        return {"history": lambda: Y.cmd_history(a.thread, a.dir, a.take), "chapter": lambda: Y.cmd_chapter(a.thread, a.file, a.same, a.mend, a.merge),
                 "place": lambda: Y.cmd_place(a.entries, a.on, a.why)}[c]()
     if c == "runs":
         import records_runs

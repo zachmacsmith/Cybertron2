@@ -380,7 +380,7 @@ def cmd_open(x, depth="page", rest=()) -> int:
     if what == "run":
         import records_runs
         return cap(records_runs.page(i), "")
-    if depth in ("steps", "step", "threads"):
+    if depth in ("chapters", "chapter", "now", "threads"):
         if what != "thread":
             print(f"{x} is no thread: only a thread has {depth}")
             return 1
@@ -463,7 +463,7 @@ def _open_thread(c, i) -> int:
             out.append(f"    {s[0][1][5:10]} to {s[-1][1][5:10]} ({kinds}): from \"{cut(s[0][3], 60)}\" to \"{cut(s[-1][3], 60)}\"")
     out.append("  last entries:")
     out += [row(e, 95) for e in reversed(es[-6:])]
-    return cap(out, f"More: open {i} entries | steps | threads | links | full; open <entry id>; since --thread {i}")
+    return cap(out, f"More: open {i} entries | now | chapters | threads | links | full; open <entry id>; since --thread {i}")
 
 
 def stretches(es, gap=4) -> list:
@@ -488,6 +488,11 @@ def _open_item(c, i) -> int:
             return cap(records_register.page(i, here), f"More: open {i} full | links")
     out = [f"{cut(title, 300)} ({i})", f"  {kind}, {state}" + (f" by {by}" if by else "") + f"; {owner}" + (f"; made {created}" if created else "")
            + (f"; only on the branch {branch}" if branch else "")]
+    if kind == "decision":
+        import records_overruled
+        stands = records_overruled.overruled_by({i: {"kind": kind, "state": state, "body": body}}).get(i)
+        if stands:
+            out.append(f"  ! {'NO LONGER HOLDS' if state == 'replaced' else 'HOLDS IN PART'}: {stands}")
     rest = R._body_md({"body": body, "title": title})
     if rest and rest != title:
         out.append("  " + cut(rest, 900))

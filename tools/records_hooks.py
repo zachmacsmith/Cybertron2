@@ -9,7 +9,7 @@ commit-check  (PreToolUse on Bash `git commit`) Refuse a commit whose message la
               typed `upkeep`), names a thread that is not an item, or puts the trailers outside the last paragraph.
               `records commit` writes the trailers itself and is let through.
 before-summary       (PreCompact) The agent's context is about to be summarised, and what it knows of why goes with it. If it has worked on a thread since that
-              thread's step was last written, hold the summary back and say so, until it has written (`records step`) or had eight chances. Only a summary
+              thread's chapter was last written, hold the summary back and say so, until it has written (`records chapter`) or had eight chances. Only a summary
               the program starts by itself: one a person asks for goes ahead, and so does one that cannot wait (the program overrules the hook).
 before-summary-tell  (PostToolUse) PreCompact cannot speak to the agent: this does, once, after its next tool call.
 All fail open: anything they cannot read lets the action go ahead.
@@ -282,7 +282,7 @@ def before_summary() -> int:
             was = {"session": was["session"], "missed": was["threads"]}
         json.dump(was, open(_held_path(), "w", encoding="utf-8"))
         if not go:
-            print(json.dumps({"decision": "block", "reason": f"{', '.join(was['threads'])}: the step under way is to be written first (records step)"}))
+            print(json.dumps({"decision": "block", "reason": f"{', '.join(was['threads'])}: the chapter under way is to be written first (records chapter)"}))
     except (Exception, SystemExit):                                                   # noqa: BLE001  the hook fails open (D2-285)
         pass
     return 0
@@ -295,16 +295,16 @@ def before_summary_tell() -> int:
     was["told"] = True
     json.dump(was, open(_held_path(), "w", encoding="utf-8"))
     ts = was["threads"]
-    say = (f"Your context is about to be summarised, and what you know of why things were done goes with it. The summary is being held back for a few steps so that you can write it down. "
-           f"Do this next, before going on: run `python3 tools/records.py step {ts[0]}`" + (f", and the same for {ts[1]}" if len(ts) > 1 else "")
-           + ". It shows what is written of the step that thread is in, what is new since, and the form. If the work has moved on to another purpose, end that step there and begin the next. "
-           f"If nothing is worth adding, `--same`. Then `python3 tools/records.py commit --type record --thread {ts[0]} -m \"its step written\"`, and carry on with what you were doing.")
+    say = (f"Your context is about to be summarised, and what you know of why things were done goes with it. The summary is being held back for a few chapters so that you can write it down. "
+           f"Do this next, before going on: run `python3 tools/records.py chapter {ts[0]}`" + (f", and the same for {ts[1]}" if len(ts) > 1 else "")
+           + ". It shows what is written of the chapter that thread is in, what is new since, and the form. If the work has moved on to another purpose, end that chapter there and begin the next. "
+           f"If nothing is worth adding, `--same`. Then `python3 tools/records.py commit --type record --thread {ts[0]} -m \"its chapter written\"`, and carry on with what you were doing.")
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": say}}))
     return 0
 
 
 def written(t):
-    """A thread's step has been written: the summary need not wait for it."""
+    """A thread's chapter has been written: the summary need not wait for it."""
     was = _held()
     for f in ("threads", "missed"):
         if t in was.get(f, []):
@@ -313,7 +313,7 @@ def written(t):
 
 
 def missed() -> list:
-    """For the brief after a summary: the threads whose step was not written before it."""
+    """For the brief after a summary: the threads whose chapter was not written before it."""
     return _held().get("missed") or []
 
 
