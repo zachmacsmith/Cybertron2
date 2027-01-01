@@ -817,6 +817,9 @@ def cmd_brief(web):
           "`records commit` (skill: .claude/skills/records). A promise or offer in a reply needs a record (stop check).")
     for line in main_news():
         print(line)
+    import records_hooks
+    for t in records_hooks.missed():
+        print(f"! Your context was summarised before {t}'s chapter was written. While the summary is fresh: python3 tools/records.py chapter {t}")
     import records_flags
     flags = records_flags.pooled(records_flags.for_me(records_flags.load()))
     if flags:
@@ -1058,6 +1061,8 @@ def cmd_decide(rule, area, quote, closes, replaces, parent, proposal, series=Non
             ri["state"] = "replaced"
             ri["body"] = ri.get("body", "") + f" (replaced by {i})"
             write_item(ri)
+    import records_overruled
+    records_overruled.mark_named(i)
     if area:
         sp = area if area.endswith(".md") else os.path.join("docs/cybertron2/spec", area + ".md")
         sp = os.path.join(ROOT, sp) if not os.path.isabs(sp) else sp
@@ -1141,8 +1146,14 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
     if builds:
         p["builds"] = sorted(set(p.get("builds", []) + as_list(builds)), key=num)
     render()
-    git("add", "--", os.path.relpath(ITEMS, ROOT), *[os.path.relpath(v, ROOT) for v in VIEW_FILES.values() if os.path.exists(v)], *paths,
-        *p.get("paths", []))
+    want = [os.path.relpath(ITEMS, ROOT), *[os.path.relpath(v, ROOT) for v in VIEW_FILES.values() if os.path.exists(v)], *paths, *p.get("paths", [])]
+    gone = [f for f in want if not os.path.exists(os.path.join(ROOT, f))]
+    unknown = [f for f in gone if f in paths and not git("ls-files", "--", f).strip() and not git("ls-tree", "-r", "HEAD", "--", f).strip()]
+    if unknown:                                               # git add does nothing at all when one path is unknown, and nobody was told
+        raise SystemExit(f"commit: no such file: {', '.join(unknown)}")
+    git("add", "--", *[f for f in want if f not in gone], check=True)
+    for f in gone:                                            # taken away: staged already, or now
+        git("rm", "-r", "-q", "--cached", "--ignore-unmatch", "--", f, check=True)
     staged = [l for l in git("diff", "--cached", "--name-only", "--no-renames").split("\n") if l]
     if not staged:
         raise SystemExit("nothing staged")
@@ -1184,6 +1195,8 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
             pass
     if rec and landed:
         bring_up(rec)
+    import records_history
+    records_history.say_due(threads)
     return 0
 
 
@@ -1318,7 +1331,7 @@ def _attribution(agent: str = "") -> list:
 
 # ---------------------------------------------------------------------- land (WB-3; DR-2 (2); DE-5)
 # What a records-only pull request may hold: records-automerge.yml merges one that touches nothing else (`records scope`).
-RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides|outlines)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json)$"
+RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides|histories)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json)$"
                        r"|docs/coord/BOARD\.md$|docs/review/)")
 
 
@@ -1466,7 +1479,7 @@ def _land_once(main, ref, picks, to, by_pr, pr, straight=False) -> str:
     attrs = os.path.join(tmp, "attributes")
     views = [os.path.relpath(v, ROOT) for v in VIEW_FILES.values()]
     with open(attrs, "w") as f:                       # the board is append-only: keep both sides; the views are rendered after
-        f.write("docs/coord/BOARD.md merge=union\ndocs/cybertron2/flags/*.jsonl merge=union\n" + "".join(f"{v} merge=keep\n" for v in views))
+        f.write("docs/coord/BOARD.md merge=union\ndocs/cybertron2/flags/*.jsonl merge=union\ndocs/cybertron2/histories/*.jsonl merge=union\n" + "".join(f"{v} merge=keep\n" for v in views))
     cfg = ["-c", f"core.attributesFile={attrs}", "-c", "merge.keep.driver=true", "-c", "merge.keep.name=keep ours"]
 
     def wgit(*a, check=True):
@@ -2054,7 +2067,8 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("open", help="a thread, item, document or entry: one page, more on demand")
     s.add_argument("id")
-    s.add_argument("depth", nargs="?", default="page", choices=["page", "entries", "links", "full"])
+    s.add_argument("depth", nargs="?", default="page", choices=["page", "chapters", "chapter", "now", "entries", "threads", "links", "full"])
+    s.add_argument("rest", nargs="*", help="after chapter: its number, then entries; after chapters: full; after entries: all")
     sub.add_parser("why", help="FILE:LINE, a file, an id or words in the code: what led to it").add_argument("x")
     s = sub.add_parser("since", help="what changed on your threads since you last asked")
     s.add_argument("when", nargs="?", default="")
@@ -2089,10 +2103,28 @@ def main(argv=None) -> int:
     s.add_argument("--since", default="")
     s.add_argument("--dir", default="")
     s.add_argument("--take", default="")
-    s = sub.add_parser("outline", help="a thread's history in phases with reasons: writes a model's task, then --take keeps its answer, checked")
+    s = sub.add_parser("history", help="a thread's history in chapters, begun or taken on: writes a model's task, then --take checks its answer")
     s.add_argument("thread")
     s.add_argument("--dir", default="")
     s.add_argument("--take", default="")
+    s = sub.add_parser("chapter", help="the chapter your thread is in: what is written, what is new, and the form; with FILE, takes it")
+    s.add_argument("thread")
+    s.add_argument("file", nargs="?", default="", help="the JSON, or - for what is piped in")
+    s.add_argument("--same", action="store_true", help="nothing worth adding")
+    s.add_argument("--mend", type=int, default=0, metavar="K", help="say chapter K again, as its reader was lost")
+    s.add_argument("--merge", default="", metavar="I-J", help="make one of the last two or three, which turned out to have one purpose")
+    s = sub.add_parser("overruled", help="new decisions against every older one: writes a model's task, then --take its answers as flags")
+    s.add_argument("--since", default="")
+    s.add_argument("--dir", default="")
+    s.add_argument("--take", default="")
+    s = sub.add_parser("replaced", help="a decision no longer holds, or a part of it does not, because of a later one")
+    s.add_argument("old")
+    s.add_argument("--by", required=True)
+    s.add_argument("--part", default="", help="what no longer holds, when the rest does")
+    s = sub.add_parser("place", help="commits filed on the wrong thread, or on none, put on theirs")
+    s.add_argument("entries", nargs="+")
+    s.add_argument("--on", required=True)
+    s.add_argument("--why", required=True)
     s = sub.add_parser("precedent", help="how Zach ruled on questions like this one")
     s.add_argument("question")
     s.add_argument("-n", type=int, default=3)
@@ -2140,7 +2172,7 @@ def main(argv=None) -> int:
     s.add_argument("--area")
     s.add_argument("--quote", required=True)
     s.add_argument("--closes", nargs="*")
-    s.add_argument("--replaces")
+    s.add_argument("--replaces", help="the decision it does away with (D2-5), or the part of one, with its id: \"D2-5's limit of three\"; it is marked at once")
     s.add_argument("--parent")
     s.add_argument("--proposal")
     s.add_argument("--series")
@@ -2263,15 +2295,19 @@ def _run(a) -> int:
     if c == "returns":
         import records_returns
         return records_returns.cmd_returns(a.since, a.dir, a.take)
-    if c == "outline":
-        import records_outline
-        return records_outline.cmd_outline(a.thread, a.dir, a.take)
+    if c in ("overruled", "replaced"):
+        import records_overruled as V
+        return V.cmd_overruled(a.since, a.dir, a.take) if c == "overruled" else V.mark(a.old, a.by, a.part) or 0
+    if c in ("history", "chapter", "place"):
+        import records_history as Y
+        return {"history": lambda: Y.cmd_history(a.thread, a.dir, a.take), "chapter": lambda: Y.cmd_chapter(a.thread, a.file, a.same, a.mend, a.merge),
+                "place": lambda: Y.cmd_place(a.entries, a.on, a.why)}[c]()
     if c == "runs":
         import records_runs
         return records_runs.cmd_runs(a.thread, a.refresh)
     if c in ("open", "why", "since", "sql"):
         import records_threads as T
-        return {"open": lambda: T.cmd_open(a.id, a.depth), "why": lambda: T.cmd_why(a.x), "since": lambda: T.cmd_since(a.when, a.thread, a.all),
+        return {"open": lambda: T.cmd_open(a.id, a.depth, a.rest), "why": lambda: T.cmd_why(a.x), "since": lambda: T.cmd_since(a.when, a.thread, a.all),
                 "sql": lambda: T.cmd_sql(a.query)}[c]()
     web = Web()
     if c == "tree":

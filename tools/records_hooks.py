@@ -8,7 +8,11 @@ stopcheck     (Stop hook) If the reply that is ending makes a promise or an offe
 commit-check  (PreToolUse on Bash `git commit`) Refuse a commit whose message lacks the trailers (Agent, Thread; or a subject
               typed `upkeep`), names a thread that is not an item, or puts the trailers outside the last paragraph.
               `records commit` writes the trailers itself and is let through.
-Both fail open: anything they cannot read lets the action go ahead.
+before-summary       (PreCompact) The agent's context is about to be summarised, and what it knows of why goes with it. If it has worked on a thread since that
+              thread's chapter was last written, hold the summary back and say so, until it has written (`records chapter`) or had eight chances. Only a summary
+              the program starts by itself: one a person asks for goes ahead, and so does one that cannot wait (the program overrules the hook).
+before-summary-tell  (PostToolUse) PreCompact cannot speak to the agent: this does, once, after its next tool call.
+All fail open: anything they cannot read lets the action go ahead.
 """
 from __future__ import annotations
 
@@ -168,7 +172,7 @@ def _message_of(cmd: str):
         return None
     msgs = []
     for k, p in enumerate(parts):
-        if p in ("-m", "--message") and k + 1 < len(parts):
+        if re.fullmatch(r"-[a-z]*m|--message", p) and k + 1 < len(parts):
             msgs.append(parts[k + 1])
         elif p.startswith("--message="):
             msgs.append(p.split("=", 1)[1])
@@ -181,13 +185,20 @@ def _deny(reason):
     return 0
 
 
+def _commits(cmd) -> bool:
+    """Whether a shell command runs `git commit`: as a command, not as words in a script or a file it writes (which stopped such work eight times, 1 Jan)."""
+    bare = re.sub(r"<<-?\s*(['\"]?)(\w+)\1([^\n]*)\n.*?(?:\n\s*\2[ \t]*(?=\n|$)|$)", r" \3", cmd, flags=re.S)
+    bare = re.sub(r"'[^']*'", "''", bare)
+    return bool(re.search(r"(?:^|[;&|(\n]|\bthen\b|\bdo\b)\s*(?:\w+=\S*\s+)*git\b(?:\s+-\S+(?:\s+[^\s;&|-]\S*)?)*\s+commit\b", bare))
+
+
 def commit_check() -> int:
     try:
         hook = json.load(sys.stdin)
     except ValueError:
         return 0
     cmd = (hook.get("tool_input") or {}).get("command", "")
-    if not re.search(r"\bgit\b[^|;&]*\bcommit\b", cmd) or "records.py commit" in cmd:
+    if not _commits(cmd) or "records.py commit" in cmd:
         return 0
     if not os.path.isdir(os.path.join(C2, "items")):
         return 0
@@ -235,5 +246,76 @@ def commit_check() -> int:
     return 0
 
 
+# ---------------------------------------------------------------------- before the context is summarised (WR-5; Zach, 1 Jan)
+CHANCES = 8
+
+
+def _held_path() -> str:
+    import subprocess
+    d = subprocess.run(["git", "rev-parse", "--git-dir"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return os.path.join(ROOT, d, "records-summary.json")
+
+
+def _held() -> dict:
+    try:
+        return json.load(open(_held_path(), encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def before_summary() -> int:
+    try:
+        hook = json.load(sys.stdin)
+        if hook.get("trigger") != "auto" or hook.get("agent_id"):                     # a person's own /compact, and a subagent's, go ahead
+            return 0
+        was = _held()
+        if was.get("session") != hook.get("session_id") or "threads" not in was:
+            sys.path.insert(0, HERE)
+            import records_agents
+            import records_history
+            import records_threads
+            me = (records_agents.mine() or {}).get("name")
+            was = {"session": hook.get("session_id"), "threads": records_history.wanting(records_threads.db(), me) if me else [], "tries": 0, "told": False}
+        was["tries"] += 1
+        go = not was["threads"] or was["tries"] > CHANCES
+        if go:                                                                        # the next summary asks afresh; what was missed is said in the brief
+            was = {"session": was["session"], "missed": was["threads"]}
+        json.dump(was, open(_held_path(), "w", encoding="utf-8"))
+        if not go:
+            print(json.dumps({"decision": "block", "reason": f"{', '.join(was['threads'])}: the chapter under way is to be written first (records chapter)"}))
+    except (Exception, SystemExit):                                                   # noqa: BLE001  the hook fails open (D2-285)
+        pass
+    return 0
+
+
+def before_summary_tell() -> int:
+    was = _held()
+    if not was.get("threads") or was.get("told"):
+        return 0
+    was["told"] = True
+    json.dump(was, open(_held_path(), "w", encoding="utf-8"))
+    ts = was["threads"]
+    say = (f"Your context is about to be summarised, and what you know of why things were done goes with it. The summary is being held back for a few chapters so that you can write it down. "
+           f"Do this next, before going on: run `python3 tools/records.py chapter {ts[0]}`" + (f", and the same for {ts[1]}" if len(ts) > 1 else "")
+           + ". It shows what is written of the chapter that thread is in, what is new since, and the form. If the work has moved on to another purpose, end that chapter there and begin the next. "
+           f"If nothing is worth adding, `--same`. Then `python3 tools/records.py commit --type record --thread {ts[0]} -m \"its chapter written\"`, and carry on with what you were doing.")
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": say}}))
+    return 0
+
+
+def written(t):
+    """A thread's chapter has been written: the summary need not wait for it."""
+    was = _held()
+    for f in ("threads", "missed"):
+        if t in was.get(f, []):
+            was[f] = [x for x in was[f] if x != t]
+            json.dump(was, open(_held_path(), "w", encoding="utf-8"))
+
+
+def missed() -> list:
+    """For the brief after a summary: the threads whose chapter was not written before it."""
+    return _held().get("missed") or []
+
+
 if __name__ == "__main__":
-    sys.exit({"stopcheck": stopcheck, "commit-check": commit_check}[sys.argv[1]]())
+    sys.exit({"before-summary": before_summary, "before-summary-tell": before_summary_tell, "stopcheck": stopcheck, "commit-check": commit_check}[sys.argv[1]]())
