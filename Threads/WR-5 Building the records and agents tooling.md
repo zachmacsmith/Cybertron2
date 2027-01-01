@@ -9,7 +9,7 @@ updated: "2027-01-01"
 
 *active · critic · touched 1 Jan (365 days ago)*
 
-> **Next:** Merge the branch claude/records-build on Zach's word ([[QC-3 Whether to merge the records tooling on clauderecords-build|QC-3]]); then the sweep as he chooses ([[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|QC-4]]), and the critic's suggested pins for the overhaul ([[DR-10 The next engine version is the overhaul, its bug fixes, and redesigns…|DR-10]]), each waiting for Zach's yes. After that: a fresh agent given only the now page says what it would do next and must not do (docs/cybertron2/proposals/now_view.md)
+> **Next:** Merge pull request 208, the pins to engine versions, on Zach's word ([[QC-5 Whether to merge pull request 208|QC-5]]); then the sweep as he chooses ([[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|QC-4]]), and the critic's suggested pins for the overhaul ([[DR-10 The next engine version is the overhaul, its bug fixes, and redesigns…|DR-10]]), each waiting for Zach's yes. After that: a fresh agent given only the now page says what it would do next and must not do (docs/cybertron2/proposals/now_view.md)
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in
@@ -31,12 +31,14 @@ Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the b
 - under it: [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]] (closed)
 - under it: [[QC-3 Whether to merge the records tooling on clauderecords-build|Whether to merge the records tooling on claude/records-build (QC-3)]] (accepted)
 - under it: [[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|Whether the sweep of the records runs weekly by itself, or when the… (QC-4)]] (open)
+- under it: [[QC-5 Whether to merge pull request 208|Whether to merge pull request 208 (QC-5)]] (open)
 
 
 ## Mentioned by
 - [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]]
 - [[QC-3 Whether to merge the records tooling on clauderecords-build|Whether to merge the records tooling on claude/records-build (QC-3)]]
 - [[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|Whether the sweep of the records runs weekly by itself, or when the… (QC-4)]]
+- [[QC-5 Whether to merge pull request 208|Whether to merge pull request 208 (QC-5)]]
 - [[W-65 The records system|The records system (W-65)]]
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]
 - [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]]
@@ -55,3 +57,4 @@ Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the b
 - [[The bug register as entries|The bug register as entries]]
 - [[The now view what is true of a thread, and of the project, at this…|The "now" view: what is true of a thread, and of the project, at this…]]
 - [[Every optional setting is answered by every world, never silently…|Every optional setting is answered by every world, never silently…]]
+- [[Version lists what Zach wants in the next engine version, pinned…|Version lists: what Zach wants in the next engine version, pinned…]]

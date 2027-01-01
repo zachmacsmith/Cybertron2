@@ -134,6 +134,7 @@
 - [[Q4-7 What counts as a fair reason in a mechanic trial, and which mechanics…|What counts as a fair reason in a mechanic trial, and which mechanics… (Q4-7)]] (open)
 - [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|Whether the generator may shape the land, near where it is wanted, to… (QV-7)]] (open)
 - [[QA-5 Whether every feature declares a manifest|Whether every feature declares a manifest (QA-5)]] (open)
+- [[QC-5 Whether to merge pull request 208|Whether to merge pull request 208 (QC-5)]] (open)
 - [[QV-5 Whether the generator should keep each parcel in one piece|Whether the generator should keep each parcel in one piece (QV-5)]] (open)
 - [[QA-4 Whether the overdue promotions|Whether the overdue promotions (QA-4)]] (open)
 - [[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|Whether the sweep of the records runs weekly by itself, or when the… (QC-4)]] (open)

@@ -19,7 +19,3 @@ updated: "2027-01-01"
 
 ## Linked
 - parent: [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
-
-
-## Mentioned by
-- [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]

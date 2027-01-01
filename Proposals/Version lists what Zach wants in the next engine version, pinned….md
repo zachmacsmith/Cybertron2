@@ -10,7 +10,7 @@ updated: "2027-01-01"
 > what Zach wants in the next engine version, pinned to it, and either built, moved on or dropped
 
 
-**Status:** accepted: [[DR-10 The next engine version is the overhaul, its bug fixes, and redesigns…|DR-10]], [[DR-11 What Zach wants in an engine version is pinned to it, as an existing…|DR-11]] (1 Jan 2027). Sent to the build chat; not built.
+**Status:** accepted: [[DR-10 The next engine version is the overhaul, its bug fixes, and redesigns…|DR-10]], [[DR-11 What Zach wants in an engine version is pinned to it, as an existing…|DR-11]] (1 Jan 2027). Built in pull request 208, not merged.
 **Owner:** critic · **Thread:** [[WR-3 Threads as running histories|WR-3]]. **Builds on:** `bug_register.md` (bugs and changes), the version registry ([[W-28 The Cybertron 2 website|W-28]]), `engine_lines.md`, `now_view.md`.
 
 ## In Zach's words (1 Jan; spelling corrected)
@@ -113,6 +113,12 @@ The layer is small: one field, one view, three acts (pin, move, drop) and a chec
 
 - **1 Jan 2027:** written from Zach's message.
 - **1 Jan 2027, later:** accepted and scoped for building; versions made an order of names, numbered at release, at his question.
+- **1 Jan 2027, night:** built ([[WR-5 Building the records and agents tooling|WR-5]], pull request 208), with these departures from the text above:
+  - The order is kept in `docs/cybertron2/planned_versions.json`, not `engine_versions/planned.yaml`: that folder reaches `main` only by pull request and starts the release job, and the records run without PyYAML.
+  - Only a change on the `next` line makes a pin *in*: a fix on the frozen line does not fix the engine the planned versions are made from. And not while newer code naming the record is still on a branch.
+  - For a redesign, only what was decided since it was pinned counts as *designed*: the old design has its decisions too.
+  - A proposal is a record's own only if its head names the record, or the record names the file.
+  - `--design` leaves fixes out. Code with no commit for more than 14 days says so. Only the next version can be released, and what was suggested for it passes to the one after.
 
 ## Sources
 
