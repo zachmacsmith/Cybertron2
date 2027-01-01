@@ -5,12 +5,12 @@ updated: "2027-01-01"
 ---
 # Leads: what the checks find, sorted into the bug register by an agent, and the register's evidence built up over time
 
-*proposal · discussion · `docs/cybertron2/proposals/bug_leads.md`*
+*proposal · partly accepted: D4-130, D4-131 · `docs/cybertron2/proposals/bug_leads.md`*
 
 > what the checks find, kept as leads, sorted into the bug register by one agent and looked into by another
 
 
-**Status:** discussion (1 Jan 2027). Nothing built.
+**Status:** partly accepted: [[D4-130 What the checks find is kept as leads, built as 37.4's ten changes to…|D4-130]] (37.4's ten changes), [[D4-131 When a bug is marked as fixed, every check whose failures led to it…|D4-131]] (a fixed bug's checks are run again). Leads, verdicts and the recheck are built on the branch `claude/blind-rules`; the sorter is being tried; the nightly job is written and not merged; the investigator is not built.
 **Owner:** 37.4, the testing session (Zach, 1 Jan: "This looks like infra for the testing agent"); critic wrote it up.
 **Thread:** [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|WR-9]], under the checks and their results ([[W4-5 How the engine's checks, their worlds, documents and results are…|W4-5]]), beside the bug register ([[W4-4 The engine bug register|W4-4]]). **Builds on:** `bug_register.md`, `test_infrastructure.md` (the run rules), `regular_sweeps.md`, [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|LR-10]].
 
@@ -170,8 +170,9 @@ the tiny world as best evidence all stand.
 - 1 Jan 2027: accepted in part: [[D4-130 What the checks find is kept as leads, built as 37.4's ten changes to…|D4-130]] (What the checks find is kept as leads, built as 37.4's ten changes to the design).
 - **1 Jan 2027:** written from Zach's message.
 - **1 Jan 2027, later:** handed to the testing session with Zach's words and asks at the top; finding faster than fixing no longer counted as a risk, at his word.
-
 - **1 Jan 2027, later still:** taken on by 37.4, who adds ten changes for Zach to decide; the design above is left as critic wrote it.
+- **1 Jan 2027, evening:** built on `claude/blind-rules` ([[D4-130 What the checks find is kept as leads, built as 37.4's ten changes to…|D4-130]], [[D4-131 When a bug is marked as fixed, every check whose failures led to it…|D4-131]]): `python3 -m checks leads`, with what the rules found in `docs/cybertron2/leads/runs/`, verdicts in `verdicts.yaml` and what waits in
+  its `README.md`. `leads new` reads published runs not read yet; `leads bug ID RUN` runs a bug's checks again and says still there, gone, or cannot tell (too few cases to expect it).
 
 ## Sources
 

@@ -19,7 +19,7 @@ updated: "2026-12-27"
 Two kinds of entry. A **bug** says what is wrong and where it was seen. A **change** says what was done to the engine and names the bugs it fixes. Everything else,
 whether a bug is fixed, which versions have it, a version's changelog, is worked out from these two and never typed.
 
-## 1. A bug (`B4-12`)
+## 1. A bug (`[[B4-12 Carrying on a half-built weir by the act that began it is refused…|B4-12]]`)
 
 One file in `docs/cybertron2/items/`. The id carries its session, so two agents never clash.
 
@@ -99,9 +99,9 @@ A version's changelog is its changes. Its known faults are the bugs it has. A bu
 ## 5. What agents type
 
 - `bug new "title" --run R --day 8 --part births`: version and commit filled in from the run.
-- `bug seen B4-12 --run R2 --day 3` · `bug check B4-12 --version 0.1.0 --yes run.py:705`
-- `bugs [--version 0.1.1] [--part fire] [--open]` · `open B4-12`
-- `change new "what" --fixes B4-12 --line next --guard tests/...`
+- `bug seen [[B4-12 Carrying on a half-built weir by the act that began it is refused…|B4-12]] --run R2 --day 3` · `bug check [[B4-12 Carrying on a half-built weir by the act that began it is refused…|B4-12]] --version 0.1.0 --yes run.py:705`
+- `bugs [--version 0.1.1] [--part fire] [--open]` · `open [[B4-12 Carrying on a half-built weir by the act that began it is refused…|B4-12]]`
+- `change new "what" --fixes [[B4-12 Carrying on a half-built weir by the act that began it is refused…|B4-12]] --line next --guard tests/...`
 - **A pull request that touches the engine's files needs a change entry, or the line "no change to the rules"** with the behaviour check agreeing.
 
 ## 6. What moves in

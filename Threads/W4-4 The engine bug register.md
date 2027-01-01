@@ -29,6 +29,11 @@ started
 - under it: [[B4-8 Someone given goods on the day they set off is never told of it|Someone given goods on the day they set off is never told of it (B4-8)]] (open)
 - under it: [[B4-9 A person's fourth private message in one reply is dropped without a…|A person's fourth private message in one reply is dropped without a… (B4-9)]] (open)
 - under it: [[B4-10 On day 1 the people named as working a weir are refused|On day 1 the people named as working a weir are refused (B4-10)]] (open)
+- under it: [[B4-11 A weir has a store like a house's, with no limit, and people use it…|A weir has a store like a house's, with no limit, and people use it… (B4-11)]] (open)
+- under it: [[B4-12 Carrying on a half-built weir by the act that began it is refused…|Carrying on a half-built weir by the act that began it is refused… (B4-12)]] (open)
+- under it: [[B4-13 What a builder knows of a weir's cost is a small river's|What a builder knows of a weir's cost is a small river's (B4-13)]] (open)
+- under it: [[B4-14 One who knows how to build a weir is not told that it wants a crew|One who knows how to build a weir is not told that it wants a crew (B4-14)]] (open)
+- under it: [[B4-15 Two people are told different amounts for the same weir, and not why|Two people are told different amounts for the same weir, and not why (B4-15)]] (open)
 - under it: [[BC-1 A father is told of a birth he was not there for|A father is told of a birth he was not there for (BC-1)]] (open)
 - under it: [[BC-2 A fire in the open is accepted on a dry night's fuel, then silently…|A fire in the open is accepted on a dry night's fuel, then silently… (BC-2)]] (open)
 - under it: [[BC-3 A fire in the open does not warm someone with no tent or bedroll|A fire in the open does not warm someone with no tent or bedroll (BC-3)]] (open)
@@ -103,6 +108,11 @@ started
 - [[B4-8 Someone given goods on the day they set off is never told of it|Someone given goods on the day they set off is never told of it (B4-8)]]
 - [[B4-9 A person's fourth private message in one reply is dropped without a…|A person's fourth private message in one reply is dropped without a… (B4-9)]]
 - [[B4-10 On day 1 the people named as working a weir are refused|On day 1 the people named as working a weir are refused (B4-10)]]
+- [[B4-11 A weir has a store like a house's, with no limit, and people use it…|A weir has a store like a house's, with no limit, and people use it… (B4-11)]]
+- [[B4-12 Carrying on a half-built weir by the act that began it is refused…|Carrying on a half-built weir by the act that began it is refused… (B4-12)]]
+- [[B4-13 What a builder knows of a weir's cost is a small river's|What a builder knows of a weir's cost is a small river's (B4-13)]]
+- [[B4-14 One who knows how to build a weir is not told that it wants a crew|One who knows how to build a weir is not told that it wants a crew (B4-14)]]
+- [[B4-15 Two people are told different amounts for the same weir, and not why|Two people are told different amounts for the same weir, and not why (B4-15)]]
 - [[BC-1 A father is told of a birth he was not there for|A father is told of a birth he was not there for (BC-1)]]
 - [[BC-2 A fire in the open is accepted on a dry night's fuel, then silently…|A fire in the open is accepted on a dry night's fuel, then silently… (BC-2)]]
 - [[BC-3 A fire in the open does not warm someone with no tent or bedroll|A fire in the open does not warm someone with no tent or bedroll (BC-3)]]
@@ -117,9 +127,4 @@ started
 - [[BC-12 Deaths by beasts, poison, childbirth and the road make no death event|Deaths by beasts, poison, childbirth and the road make no death event (BC-12)]]
 - [[BC-13 Killed on the day's first act, one is found dead at home, unhurt|Killed on the day's first act, one is found dead at home, unhurt (BC-13)]]
 - [[BC-14 The dead keep running their standing rules, and can die twice|The dead keep running their standing rules, and can die twice (BC-14)]]
-- [[BC-15 Moving goods out of a house store costs a unit, though the act list…|Moving goods out of a house store costs a unit, though the act list… (BC-15)]]
-- [[BC-16 A refused move to store explains it falsely|A refused move to store explains it falsely (BC-16)]]
-- [[BC-17 Resending the plan at talk time adds the household's rules a second…|Resending the plan at talk time adds the household's rules a second… (BC-17)]]
-- [[BC-18 Not done by the rules does not say whose act failed|"Not done by the rules" does not say whose act failed (BC-18)]]
-- [[BC-19 make snares tends the household's line instead|"make snares" tends the household's line instead (BC-19)]]
-- … and 27 more
+- … and 32 more
