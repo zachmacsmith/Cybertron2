@@ -131,7 +131,6 @@
 - [[QE-6 Whether to put the new site's extra files on Hugging Face|Whether to put the new site's extra files on Hugging Face (QE-6)]] (open)
 - [[QA-5 Whether every feature declares a manifest|Whether every feature declares a manifest (QA-5)]] (open)
 - [[QV-5 Whether the generator should keep each parcel in one piece|Whether the generator should keep each parcel in one piece (QV-5)]] (open)
-- [[Q4-4 Whether to adopt one structure for the engine's checks, their worlds…|Whether to adopt one structure for the engine's checks, their worlds… (Q4-4)]] (open)
 - [[QA-4 Whether the overdue promotions|Whether the overdue promotions (QA-4)]] (open)
 - [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]] (open)
 - [[QV-3 Whether the generator's roads should cost the grade along the way|Whether the generator's roads should cost the grade along the way (QV-3)]] (open)
@@ -144,7 +143,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (200)
+## Closed (201)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -323,6 +322,7 @@
 - [[QE-5 Private answers in the morning's talk mostly never reach the person…|Private answers in the morning's talk mostly never reach the person… (QE-5)]]
 - [[QR-5 Whether commits on the overhaul branch that claim only to move code…|Whether commits on the overhaul branch that claim only to move code… (QR-5)]]
 - [[Q-4 (Closed 2 Nov|(Closed 2 Nov (Q-4)]]
+- [[Q4-4 Whether to adopt one structure for the engine's checks, their worlds…|Whether to adopt one structure for the engine's checks, their worlds… (Q4-4)]]
 - [[QE-4 Whether model comparisons are built from three layers instead of…|Whether model comparisons are built from three layers instead of… (QE-4)]]
 - [[QR-4 Whether to convert hygiene.py into a diff-only CI ratchet|Whether to convert hygiene.py into a diff-only CI ratchet (QR-4)]]
 - [[QV-4 The close-up's scale|The close-up's scale (QV-4)]]

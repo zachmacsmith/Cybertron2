@@ -2,7 +2,7 @@
 id: Q4-3
 kind: ask
 state: open
-updated: "2026-12-27"
+updated: "2027-01-01"
 ---
 
 # Which refusals wake a person to change their plan (Q4-3)
@@ -12,11 +12,9 @@ updated: "2026-12-27"
 ## The question
 
 
-**Recommended:** wake on a refusal when a later act in the same plan leans on it (setting off after a take or a make, giving what was to be made, working a field one could not reach), and on an ambiguous target the engine can name (which pile, which building); at most one re-ask a person a day, showing the refusal, its reason and the rest of the plan; other refusals keep being reported the next morning
+**Recommended:** each type of refusal declares whether it wakes the person, by its nature: it does when a person there would see at once that it had failed, or when the interface needs more from them to be sure what they meant (which pile); others are told as now
 
-**Default:** as recommended, built on the overhaul's code
-
-**Default applies on:** 2027-01-10
+**Default:** none: Zach comes back to it
 
 
 ## Linked

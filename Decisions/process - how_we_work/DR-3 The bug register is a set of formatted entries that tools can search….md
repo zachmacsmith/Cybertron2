@@ -24,5 +24,6 @@ conversation (27 Dec: "27 Dec: "note on the bug register (which is a thing I thi
 ## Mentioned by
 - [[DR-5 Every bug has an identifier and says which engine version it was…|Every bug has an identifier and says which engine version it was… (DR-5)]]
 - [[The bug register as entries|The bug register as entries]]
+- [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[Wiki versions a wiki, a changelog and a list of known faults for…|Wiki versions: a wiki, a changelog and a list of known faults for…]]
 - *and 1 index or audit notes*

@@ -23,5 +23,6 @@ conversation (27 Dec: "27 Dec: "every bug found should list what engine version 
 
 ## Mentioned by
 - [[The bug register as entries|The bug register as entries]]
+- [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[Wiki versions a wiki, a changelog and a list of known faults for…|Wiki versions: a wiki, a changelog and a list of known faults for…]]
 - *and 1 index or audit notes*
