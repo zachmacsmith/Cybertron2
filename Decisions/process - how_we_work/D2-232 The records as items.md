@@ -2,7 +2,7 @@
 id: D2-232
 kind: decision
 state: live
-updated: "2026-11-22"
+updated: "2027-01-01"
 ---
 
 # The records as items (D2-232)
@@ -10,7 +10,7 @@ updated: "2026-11-22"
 *live · 20 Nov · spec: [[process - how_we_work|process/how_we_work]]*
 
 ## The rule
-[no spec]: asks, threads, offers, deferrals and decisions each one markdown file with a flat header; OPEN, WORK, DECISIONS and the proposals index rendered views, never edited by hand; ids flat (W-n, Q-n, L-n, O-n, D2-n) with a parent link, written plain
+[no spec]: asks, threads, offers, deferrals and decisions each one markdown file with a flat header; OPEN, WORK, DECISIONS and the proposals index rendered views, never edited by hand; ids flat (W-n, Q-n, L-n, O-n, D2-n) with a parent link, written plain (partly replaced by [[DV-1 Every new record id|DV-1]]: New ids are no longer flat kind-number; they carry the making session's code.)
 
 ## Where it came from
 proposals/records_and_workflow.md §3, §9; conversation (20 Nov, the digest's ask 1: "1. yes")

@@ -2,7 +2,7 @@
 id: DA-4
 kind: decision
 state: live
-updated: "2026-12-07"
+updated: "2027-01-01"
 ---
 
 # Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on… (DA-4)
@@ -10,7 +10,7 @@ updated: "2026-12-07"
 *live · 7 Dec · spec: [[process - how_we_work|process/how_we_work]]*
 
 ## The rule
-**Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on main only through a short-lived branch (one piece of work, days not weeks) and a pull request, rebased onto main and merged when its CI checks pass, with the area's owner named; an unfinished feature is merged dark, behind its pack switched off; records and documents keep going straight to main. Until the CI job and the required checks exist, a pull request is merged after the session runs the touched modules' tests ([[D2-355 Tests a change runs only the tests of the modules it touches|D2-355]]).**
+**Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on main only through a short-lived branch (one piece of work, days not weeks) and a pull request, rebased onto main and merged when its CI checks pass, with the area's owner named; an unfinished feature is merged dark, behind its pack switched off; records and documents keep going straight to main. Until the CI job and the required checks exist, a pull request is merged after the session runs the touched modules' tests ([[D2-355 Tests a change runs only the tests of the modules it touches|D2-355]]).** (partly replaced by [[DR-9 A pull request is merged by one command, which refuses unless every…|DR-9]]: A pull request may no longer be merged on locally run tests alone.)
 
 ## Where it came from
 conversation (7 Dec: "Zach, 7 Dec: "yes, make that the rule for code" (of contracts.md §9, after "maybe we shouldn't always be pushing to main tho, but developing new features in their branches and then merging in when ready?")")

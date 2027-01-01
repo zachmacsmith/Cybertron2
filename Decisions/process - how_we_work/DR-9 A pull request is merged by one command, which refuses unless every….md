@@ -22,6 +22,7 @@ conversation (27 Dec: "1, 2, 3 sure. (27 Dec, to: the single merge command that 
 
 
 ## Mentioned by
+- [[DA-4 Code (cybertron2, c2viz, tests, tools, pyproject.toml) lands on…|Code (cybertron2/, c2viz/, tests/, tools/, pyproject.toml) lands on… (DA-4)]]
 - [[QC-2 How a failed check should stop a merge, since a rule on GitHub would…|How a failed check should stop a merge, since a rule on GitHub would… (QC-2)]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]

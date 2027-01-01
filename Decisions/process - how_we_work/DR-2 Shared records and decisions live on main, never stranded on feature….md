@@ -24,6 +24,7 @@ conversation (8 Dec: "should decisions and record-keeping prob not live on their
 
 
 ## Mentioned by
+- [[D2-233 One tool for the records|One tool for the records (D2-233)]]
 - [[DE-5 Records reach main as they are made|Records reach main as they are made (DE-5)]]
 - [[Q4-2 One engine before any card or test|One engine before any card or test (Q4-2)]]
 - [[WB-3 records land|records land (WB-3)]]

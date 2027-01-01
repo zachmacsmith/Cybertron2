@@ -21,6 +21,7 @@ conversation (6 Dec: "Why can IDs clash at all? Can we not make it so that all I
 
 
 ## Mentioned by
+- [[D2-232 The records as items|The records as items (D2-232)]]
 - [[DV-2 A craft a person brought by marriage from their birth house|A craft a person brought by marriage from their birth house (DV-2)]]
 - [[DV-4 A failed check is evidence|A failed check is evidence (DV-4)]]
 - [[Q-214 Ids collide between sessions on separate branches|Ids collide between sessions on separate branches (Q-214)]]
