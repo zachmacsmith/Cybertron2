@@ -73,7 +73,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pytest pytest-xdist
+      - run: pip install pytest pytest-xdist pyyaml
       - run: python3 -m pytest -n auto -q -p no:cacheprovider tests/test_records*.py
   checks:
     needs: scope
