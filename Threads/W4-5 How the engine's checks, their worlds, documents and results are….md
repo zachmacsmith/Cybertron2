@@ -51,6 +51,7 @@ steps 1 and 2 built and tried on eleven runs: 7 of 9 found again, three new smal
 - [[Capability-driven development a card for every mechanic, a pipeline…|Capability-driven development: a card for every mechanic, a pipeline…]]
 - [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]
 - [[Mechanic trials small worlds that force one mechanic, and place a…|Mechanic trials: small worlds that force one mechanic, and place a…]]
+- [[The now view what is true of a thread, and of the project, at this…|The "now" view: what is true of a thread, and of the project, at this…]]
 - [[Regular sweeps tidying old threads, and the lists they fill|Regular sweeps: tidying old threads, and the lists they fill]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[82. The world list and the first journal rules what they found|82. The world list and the first journal rules: what they found]]

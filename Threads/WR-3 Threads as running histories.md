@@ -34,6 +34,7 @@ started
 - under it: [[OR-5 Build threads as histories|Build threads as histories (OR-5)]] (accepted)
 - under it: [[OR-7 Build the check for returning ideas and forgotten questions|Build the check for returning ideas and forgotten questions (OR-7)]] (accepted)
 - under it: [[OR-10 Set up the two engine lines, frozen and next, with runs labelled by…|Set up the two engine lines, frozen and next, with runs labelled by… (OR-10)]] (open)
+- under it: [[OR-13 Rebuild the now view|Rebuild the now view (OR-13)]] (open)
 
 
 ## Mentioned by
@@ -48,6 +49,8 @@ started
 - [[OR-5 Build threads as histories|Build threads as histories (OR-5)]]
 - [[OR-7 Build the check for returning ideas and forgotten questions|Build the check for returning ideas and forgotten questions (OR-7)]]
 - [[OR-10 Set up the two engine lines, frozen and next, with runs labelled by…|Set up the two engine lines, frozen and next, with runs labelled by… (OR-10)]]
+- [[OR-13 Rebuild the now view|Rebuild the now view (OR-13)]]
 - [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
+- [[The now view what is true of a thread, and of the project, at this…|The "now" view: what is true of a thread, and of the project, at this…]]
 - [[Flags questions and alerts attached to threads, and one inbox for…|Flags: questions and alerts attached to threads, and one inbox for…]]
 - [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]

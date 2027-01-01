@@ -21,3 +21,7 @@ updated: "2027-01-01"
 
 ## Linked
 - parent: [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
+
+
+## Mentioned by
+- [[The now view what is true of a thread, and of the project, at this…|The "now" view: what is true of a thread, and of the project, at this…]]
