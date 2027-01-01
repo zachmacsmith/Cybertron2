@@ -139,6 +139,7 @@ Counts are of acts asked for, not done, and are rough: a word such as "snares" c
 
 - 1 Jan 2027: accepted in part: D4-136 (The trials' results are kept: one line a try, by engine version, with the runs t).
 - **2 Jan 2027:** written at Zach's asking, with the list made from the engine's tables and the acts of eleven runs.
+- **1 Jan 2027:** the list is in `checks/mechanics.yaml` with a test that every craft and act is in exactly one (pull request 206). Default taken: Zach said "go and build the stuff to test" and did not answer on the grain (Q4-10).
 
 ## Sources
 

@@ -29,7 +29,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (49)
+### Standing (50)
 
 **Animals**
 
@@ -93,14 +93,15 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Memory**
 
-- A person whose model changes loses the memory they wrote, most often on becoming head (B4-5; engine, suspected, large; has it: 0.1.1; not checked: 0.1.0)
+- A person whose model changes loses the memory they wrote, most often on becoming head (B4-5; engine, confirmed, large; has it: 0.1.1; not checked: 0.1.0)
 - A memory over its limit is cut off and the person is not told (B4-6; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
+- A Haiku villager's memory of a stretch is cut at 150 words, mid-sentence, and they are not told (B4-17; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
 - Childhood memories are not shown to most models (BC-28; engine, confirmed, some; has it: 0.1.0, 0.1.1)
 - An empty pin (`"pin": "[]"` or `[]`) is read as a note's name (BC-21; engine, confirmed, small; has it: 0.1.0, 0.1.1)
 
 **Players**
 
-- A morning stopped and resumed can lose private words and skip people's talk, and be left marked aborted (B4-16; engine, suspected, small; has it: 0.1.1; not checked: 0.1.0)
+- When the disk is full a run plays on with rows missing from its record, and the count of failures is wiped (B4-16; engine, confirmed, small; has it: 0.1.1; not checked: 0.1.0)
 
 **Property**
 
@@ -192,4 +193,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:36b01b30f7-->
+<!--made:e76a556ff0-->

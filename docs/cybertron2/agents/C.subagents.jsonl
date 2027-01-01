@@ -17,3 +17,13 @@
 {"id": "C.17", "date": "2027-01-01", "task": "Judge decision pairs, unseen set", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "6229511f42"}
 {"id": "C.18", "date": "2027-01-01", "task": "Regroup the website's chapters", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "571417f1b2"}
 {"id": "C.19", "date": "2027-01-01", "task": "Read the merged chapter cold", "type": "claude", "model": "small", "threads": ["WR-5"], "key": "95625a2ce8"}
+{"id": "C.20", "date": "2027-01-01", "task": "Sweep: decisions against older ones", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "095270b3ac"}
+{"id": "C.21", "date": "2027-01-01", "task": "Sweep: ideas and open questions", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "07dd7d0d3a"}
+{"id": "C.22", "date": "2027-01-01", "task": "Place the open loose notes", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "1e8a2fcbca"}
+{"id": "C.23", "date": "2027-01-01", "task": "Read a thread's history cold", "type": "general-purpose", "model": "small", "threads": ["WR-5"], "key": "764a5d722f"}
+{"id": "C.24", "date": "2027-01-01", "task": "Answer questions on a thread, with chapters, again", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "5227f99e65"}
+{"id": "C.25", "date": "2027-01-01", "task": "Answer questions on a thread, entries only", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "6887722bc1"}
+{"id": "C.26", "date": "2027-01-01", "task": "Answer questions on a thread, with chapters", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "bda585ec49"}
+{"id": "C.27", "date": "2027-01-01", "task": "Answer questions on a thread, entries only, again", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "066456018f"}
+{"id": "C.28", "date": "2027-01-01", "task": "Check December decisions against older ones, 2", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "40f076709a"}
+{"id": "C.29", "date": "2027-01-01", "task": "Check December decisions against older ones, 1", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "1247493a47"}
