@@ -76,9 +76,10 @@ def _err(w, *a):
 
 
 def test_a_decision_that_names_what_it_replaces_marks_it_as_it_is_recorded(w):
-    new = rec(w, E, "decide", "--rule", "Villages have a mill between two. Replaces DZ-1's mill in each.", "--quote", "one between two").split("\n")[-1]
-    page = rec(w, E, "open", "DZ-1")
-    assert f"HOLDS IN PART: partly replaced by {new}: DZ-1's mill in each" in page.split("\n")[2]
+    new = rec(w, E, "decide", "--rule", "Villages have a mill between two", "--quote", "one between two", "--replaces", "DZ-1's mill in each").split("\n")[-1]
+    assert f"HOLDS IN PART: partly replaced by {new}: DZ-1's mill in each" in rec(w, E, "open", "DZ-1").split("\n")[2]
+    out = rec(w, E, "decide", "--rule", "Clay is dug by hand. This does not replace DZ-3, and replaces DZ-9's spade.", "--quote", "by hand")
+    assert "speaks of replacing DZ-3" in out and "HOLDS" not in rec(w, E, "open", "DZ-3")              # a sentence is not a designation: shown, not marked
     whole = rec(w, E, "decide", "--rule", "Bread is baked in the village oven", "--quote", "one oven", "--replaces", "DZ-2").split("\n")[-1]
     assert f"NO LONGER HOLDS: replaced by {whole}" in rec(w, E, "open", "DZ-2")
     rec(w, E, "decide", "--rule", "Ovens are built by two", "--quote", "two", "--replaces", "one pair of hands, which was replaced by DZ-4")

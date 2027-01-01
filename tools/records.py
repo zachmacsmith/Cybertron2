@@ -2172,7 +2172,7 @@ def main(argv=None) -> int:
     s.add_argument("--area")
     s.add_argument("--quote", required=True)
     s.add_argument("--closes", nargs="*")
-    s.add_argument("--replaces")
+    s.add_argument("--replaces", help="the decision it does away with (D2-5), or the part of one, with its id: \"D2-5's limit of three\"; it is marked at once")
     s.add_argument("--parent")
     s.add_argument("--proposal")
     s.add_argument("--series")

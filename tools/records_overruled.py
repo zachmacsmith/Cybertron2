@@ -120,12 +120,15 @@ def clause(text, o) -> str:
     return " ".join(re.sub(r"^(?:This )?[Rr]eplaces ", "", got).split()[:30])
 
 
-def mark_named(i) -> list:
-    """A decision just recorded: the older ones its own words name as replaced are marked at once. No question, and no model."""
-    got = said(R.load_items(), [i])
-    for m in got:
+def mark_named(i) -> None:
+    """A decision just recorded: what its agent named as replaced (`--replaces`) is marked. A sentence of the rule that only speaks of replacing one is not proof ("does not
+    replace D2-5" says so too): then the command that marks it is shown, and the agent goes on or runs it."""
+    items = R.load_items()
+    field = said({**items, i: {**items[i], "body": ""}}, [i])
+    for m in field:
         mark(m["old"], i, "" if m["how"] == "whole" else m["no_longer"])
-    return got
+    for m in said(R.load_items(), [i]):
+        print(f"Its text speaks of replacing {m['old']}, which is not marked. If it does: python3 tools/records.py replaced {m['old']} --by {i} [--part \"what no longer holds\"]")
 
 
 def said(items, new) -> list:
