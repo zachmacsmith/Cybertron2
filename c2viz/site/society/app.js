@@ -1374,14 +1374,16 @@ const mapPen = () => XM.pen ||= (async () => {
 })();
 function exMap() {
   const host = $("#xmap"), { D, d, f } = EXV, who = f.p, x = who ? D.pd[who][d] : null, L = f.k === "m" ? [...new Set(f.list.map((q) => q.l || (q.p ? D.pd[q.p][d]?.at : null)))] : [], node = XM.look !== undefined ? XM.look || null : f.k === "m" ? L.length === 1 && L[0] || null : f.k === "l" ? f.l : who ? x?.at || null : f.k === "e" ? f.e.at : f.h ? Object.entries(famIn(f.h, d).reduce((o, n) => { const a = D.pd[n][d].at; if (a) o[a] = (o[a] || 0) + 1; return o; }, {})).sort((a, b) => b[1] - a[1])[0]?.[0] || null : null;
-  if (!host.firstChild) { host.innerHTML = `<div class="mp" tabindex="0" aria-label="The map. Arrow keys move it"><div class="st"><canvas></canvas></div><p class="none ld">Drawing the map. The first picture can take ten seconds or so.</p></div><div class="mb"><button type="button" class="wd" data-look="">The whole world</button><button type="button" data-a="day"></button><button type="button" data-a="days"></button><span></span><button type="button" data-a="-" aria-label="Zoom out">−</button><button type="button" data-a="+" aria-label="Zoom in">+</button></div><div class="mt"></div>`; XM.at = null; mapHands(host); }
+  if (!host.firstChild) { host.innerHTML = `<div class="mp" tabindex="0" aria-label="The map. Arrow keys move it"><div class="st"><canvas></canvas></div><p class="none ld" role="status">${HOP}Drawing the map</p></div><div class="mb"><button type="button" class="wd" data-look="">The whole world</button><button type="button" data-a="day"></button><button type="button" data-a="days"></button><span></span><button type="button" data-a="-" aria-label="Zoom out">−</button><button type="button" data-a="+" aria-label="Zoom in">+</button></div><div class="mt"></div>`; XM.at = null; mapHands(host); }
   if (XM.node !== node || XM.day !== d) { if (XM.run !== "day" || XM.node !== node) { XM.t = null; if (XM.run === "day") XM.run = null; } } XM.node = node; XM.day = d;
   const wd = host.querySelector(".wd"); wd.style.display = node ? "" : "none"; mapButtons(); mapDraw();
 }
+// the logo's three boxes, hopping in turn: over the whole map before its first picture, small in the corner when one is being redrawn
+const HOP = '<span class="hop" aria-hidden="true"><i></i><i></i><i></i></span>';
 const mapButtons = () => { const b = (a) => $(`#xmap [data-a="${a}"]`); if (!b("day")) return; b("day").textContent = XM.run === "day" ? "Pause" : "Play this day"; b("day").style.display = XM.node ? "" : "none"; b("days").textContent = XM.run === "days" ? "Pause" : "Play the days"; };
 async function mapDraw() {
   if (XM.busy) { XM.again = true; return; } XM.busy = true; XM.again = false; const { node, day, t } = XM, hid = hides();
-  const slow = setTimeout(() => { const l = $("#xmap .ld"); if (l && l.hidden) { l.hidden = false; l.textContent = "Drawing…"; } }, 400);      // the picture before stays up meanwhile
+  const slow = setTimeout(() => { const l = $("#xmap .ld"); if (l && l.hidden) { l.hidden = false; l.innerHTML = HOP + "Drawing"; } }, 400);      // the picture before stays up meanwhile
   try { const cv = document.createElement("canvas"), r = await mapPic(cv, node, day, t), host = $("#xmap"); if (host) mapShow(host, cv, r, node, day); }
   catch (e) { const l = $("#xmap .ld"); if (l) { l.hidden = false; l.textContent = `The map could not be drawn: ${e.message}`; } }
   clearTimeout(slow); XM.busy = false; const was = [node, day, t, hid].join("/"); if (XM.again && [XM.node, XM.day, XM.t, hides()].join("/") !== was) mapDraw(); else if (XM.again) { const l = $("#xmap .ld"); if (l && $("#xmap").dataset.at) l.hidden = true; mapMarks(); }
