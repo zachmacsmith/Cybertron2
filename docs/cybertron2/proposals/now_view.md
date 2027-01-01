@@ -10,7 +10,7 @@ Zach, 1 Jan: "can we review the 'now' view. How does it work? Consider what woul
 And later, on a first design in which the agent at work wrote where things stand: "I don't really think most of this should be an agent written thing because it will always be changing, but more about the information viewed, no? Otherwise every
 single action an agent does would have to update their current state" (spelling corrected).
 
-So: **now is a view and holds nothing.** Agents record events, as they do already: a question opened, a decision, a merge. Now is worked out from those each time it is looked at, so it cannot be out of date with them. The typed "next" line goes.
+So: **now is a view and holds nothing.** Agents record events, as they do already: a question opened, a decision, a merge. Now is worked out from those each time it is looked at, so it cannot be out of date with them. The typed "next" line stays, as a dated note and not as a state (Zach, below).
 
 ## What it shows today
 
@@ -54,7 +54,14 @@ So: **now is a view and holds nothing.** Agents record events, as they do alread
 | **Binds** | live decisions under it, those touching the files in flight first |
 | **Lately** | the last entries |
 
-**In place of "next": an item.** A next step worth keeping is opened when it is thought of and closed when done. That is an event, written once; nothing has to be kept up to date. What is not worth an item is not worth recording.
+**The next note stays** (Zach, 1 Jan: "I actually do think keeping the current next note is probably good context. do we keep the past history of next notes so we can see what was considered to be the next steps in the past"). It is read as *what the agent thought came next, on that
+day*, so it is never wrong, only old:
+- shown last, in full, with its date and how many entries came since. It decides nothing: what waits and what is left come from items.
+- written when the plan changes or the agent stops, not after each act.
+
+**Its past is kept already.** Each version is in git, and the records' database has 896 over 135 threads since 20 Nov (the website's has 97). No command shows them but `sql`. To add: `open W-28 plans`, each change of plan with its date and what became of it:
+- **done**, **dropped** or **unknown**. Code says done or dropped only where the note names an item that has since closed; the rest is unknown until the agent writes the history step, which should say what was planned and left, and why.
+- most versions are one plan reworded. Code joins those that share most of their words.
 
 **What no event holds,** such as "half-way through, the second test fails and I think it is the clock", is a **handover note**: one dated entry, when an agent stops or before its context is summarised. It is never updated. Now shows the last one only while it is
 newer than the work after it.
@@ -91,7 +98,7 @@ How it got here is the history's, which is written, because the past does not ch
 
 ## Order
 
-1. The thread's view, by code, beside the old one on three threads; then the 79 typed next lines turned into items once, or dropped, and the field removed.
+1. The thread's view, by code, beside the old one on three threads; then the past plans.
 2. The project page, tried on Zach for a few days.
 3. The test: a fresh agent given only the view says what it would do next and what it must not do.
 
@@ -103,17 +110,18 @@ How it got here is the history's, which is written, because the past does not ch
 ## Alternatives considered
 
 - **The agent at work writes where things stand** (this file's first version). It changes with every act, so it is either always being written or wrong. Turned down by Zach, above.
-- **Keep the typed `next`.** The same fault in small: 11 were older than the work after them.
+- **Drop the typed `next`** (this file's second version). Zach keeps it: its fault was being shown as true now, with no date.
 - **Take it from the history's last step.** That says what happened, and grows; now must shrink.
 
 ## Affects
 
-`tools/records_threads.py` (`open`), `status`, `digest`, the `next` field on threads, the records skill.
+`tools/records_threads.py` (`open`), `status`, `digest`, the records skill.
 
 ## History
 
 - **1 Jan 2027:** written from Zach's question.
 - **1 Jan 2027, later:** now is only a view, at Zach's correction; the written standing and next are gone, and the view was tried by script on the live threads.
+- **1 Jan 2027, later still:** the next note kept, dated, with its past versions shown, at Zach's word.
 
 ## Sources
 

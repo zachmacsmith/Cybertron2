@@ -137,6 +137,7 @@ Counts are of acts asked for, not done, and are rough: a word such as "snares" c
 
 ## History
 
+- 1 Jan 2027: accepted in part: D4-136 (The trials' results are kept: one line a try, by engine version, with the runs t).
 - **2 Jan 2027:** written at Zach's asking, with the list made from the engine's tables and the acts of eleven runs.
 
 ## Sources
