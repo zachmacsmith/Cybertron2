@@ -380,6 +380,7 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | [bug_register.md](bug_register.md) | each bug one formatted entry, a new kind of record, so tools can search and link them; bugs.md made from them | 37.4 (written by critic) | partly accepted: DR-3, DR-5 |
 | [bug_leads.md](bug_leads.md) | what the checks find, kept as leads, sorted into the bug register by one agent and looked into by another | 37.4 (written up by critic) | partly accepted: D4-130, D4-131 |
 | [now_view.md](now_view.md) | what is true of a thread, and of the whole project, at this moment: what is shown, what is missing | critic | sent to be built (OR-13) |
+| [version_lists.md](version_lists.md) | what Zach wants in the next engine version, pinned to it, and either built, moved on or dropped | critic | discussion |
 | [mechanics.md](mechanics.md) | what a mechanic is, what each must have, a first list of 68, and the kinds of world that test them | 37.4 | discussion |
 | [mechanic_trials.md](mechanic_trials.md) | small worlds that force one mechanic, at four levels, so a failure is placed in the mechanic, the page or the model; other automated tests | 37.4 | discussion |
 | [settings_answered.md](settings_answered.md) | every optional setting answered by every world, and counted; none silently off | critic | accepted: DR-6, DR-7, DR-8 |
