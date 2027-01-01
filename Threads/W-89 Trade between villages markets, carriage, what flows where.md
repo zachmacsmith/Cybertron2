@@ -35,4 +35,5 @@ started
 - [[C-4 Letters and channels|Letters and channels (C-4)]]
 - [[C-6 Danger on the road|Danger on the road (C-6)]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]
+- [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - *and 3 index or audit notes*

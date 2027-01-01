@@ -28,6 +28,7 @@ Nodes stay fixed pieces of geography (never re-drawn: claims, memories, seats an
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
 - [[Proposal the landscape generator (a world under the graph)|Proposal: the landscape generator (a world under the graph)]]
 - [[Proposal the economics of information|Proposal: the economics of information]]
+- [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Records and workflow how the documents, the scripts and git carry…|Records and workflow: how the documents, the scripts and git carry…]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[02zh build brief for 37.4 the building package|02zh: build brief for 37.4: the building package]]

@@ -49,6 +49,7 @@ the old engine's holder field enforced by the engine
 - [[Households and dwellings membership, use and home are data that…|Households and dwellings: membership, use and home are data that…]]
 - [[Proposal law in cybertron2|Proposal: law in cybertron2]]
 - [[Proposal livestock|Proposal: livestock]]
+- [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Proposal objects placed in the world|Proposal: objects placed in the world]]
 - [[Proposal shelter|Proposal: shelter]]
 - [[Proposal things left in places, and who finds them|Proposal: things left in places, and who finds them]]
@@ -59,6 +60,5 @@ the old engine's holder field enforced by the engine
 - [[Society and the engine|Society and the engine]]
 - [[Livestock|Livestock]]
 - [[Production foraging, farming and tools|Production: foraging, farming and tools]]
-- [[Transport|Transport]]
-- … and 23 more
+- … and 24 more
 - *and 2 index or audit notes*

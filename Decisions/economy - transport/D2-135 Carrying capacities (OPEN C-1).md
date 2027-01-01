@@ -24,6 +24,7 @@ review 02u
 - [[C-1 Carrying capacity|Carrying capacity (C-1)]]
 - [[Proposal the economy plan for cybertron2|Proposal: the economy plan for cybertron2]]
 - [[The engine overhaul the process model, its calibration, and the…|The engine overhaul: the process model, its calibration, and the…]]
+- [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Proposal transport and lodging|Proposal: transport and lodging]]
 - [[Transport|Transport]]
 - [[02t the next region world, designed from dependence and checked with…|02t: the next region world, designed from dependence and checked with…]]

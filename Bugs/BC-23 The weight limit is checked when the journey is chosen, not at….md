@@ -20,4 +20,5 @@ updated: "2027-01-01"
 
 
 ## Mentioned by
+- [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[82. The world list and the first journal rules what they found|82. The world list and the first journal rules: what they found]]

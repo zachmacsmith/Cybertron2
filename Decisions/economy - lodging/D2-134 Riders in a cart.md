@@ -17,5 +17,6 @@ proposals/transport_and_lodging.md
 
 
 ## Mentioned by
+- [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Lodging hosts and inns|Lodging: hosts and inns]]
 - [[Transport|Transport]]
