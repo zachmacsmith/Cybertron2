@@ -14,6 +14,7 @@ reader_care: Some nights in the open, and some of the cold and extra hunger that
 reader_seen: In the five World 2 runs where it was counted, 688 of 1,414 mornings after a night outdoors followed a choice to sleep at home. The share ran from 20% to 57% by run.
 reader_title: Choosing to sleep at home can leave a person outdoors
 reader_what: When a house has too few beds, members who say nothing sleep on its floor. A member who says they will sleep at home, and finds no free bed, is put outdoors instead. They are not told why.
+seen: [{"run": "wealdmarch_4_ash-heads-fable52_reed-heads-opus55", "day": "16", "who": "Wat", "version": "0.1.1", "commit": "2a8e87795d27", "note": "journal rule: 104 in this run", "on": "2027-01-01"}, {"run": "m5_opus56_s2312", "day": "9", "who": "Hob", "version": "0.1.0", "commit": "3672813beec4", "note": "journal rule: 6 in this run", "on": "2027-01-01"}]
 size: large
 sources: ["docs/review/44_wiki_check/v0.1.0/faults.json"]
 sure: confirmed

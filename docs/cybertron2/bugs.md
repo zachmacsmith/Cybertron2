@@ -29,7 +29,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (33)
+### Standing (36)
 
 **Animals**
 
@@ -43,6 +43,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 **Building**
 
 - A member who chooses to sleep at home sleeps outdoors when the beds are full (BC-6; engine, confirmed, large; has it: 0.1.0, 0.1.1)
+- A guest who finds no bed sleeps outdoors and is not told why (B4-2; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
 - A mended house still shows "a fresh crack" beside "is sound" (BC-8; interface, confirmed, some; has it: 0.1.0, 0.1.1)
 
 **Death**
@@ -109,7 +110,9 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Work**
 
+- An act planned after the day's units are used up is dropped without a word (B4-1; engine, suspected, some; has it: 0.1.1; not checked: 0.1.0)
 - A refused act does not stop the acts that depended on it (BC-5; interface, suspected, some; has it: 0.1.0, 0.1.1)
+- Company named for work or a walk is dropped without a word (B4-3; interface, suspected, small; has it: 0.1.1; not checked: 0.1.0)
 - Several result messages are clumsily worded (BC-33; report, confirmed, small; has it: 0.1.0, 0.1.1)
 
 ### Gone from the newest version of its line (7)
@@ -167,4 +170,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:55dbfd62e6-->
+<!--made:2861e44839-->
