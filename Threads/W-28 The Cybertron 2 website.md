@@ -68,7 +68,6 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - [[QE-7 Whether to replace the charts and tables of four runs that were…|Whether to replace the charts and tables of four runs that were… (QE-7)]]
 - [[QE-8 Whether to list the runs published on 25 Dec that no table, chart or…|Whether to list the runs published on 25 Dec that no table, chart or… (QE-8)]]
 - [[W-28b Build brief 4b written|Build brief 4b written (W-28b)]]
-- [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
 - [[L-129 A wiki of the world's rules, generated from the development process…|A wiki of the world's rules, generated from the development process… (L-129)]]
 - [[LE-2 Better views of each world on the website's Worlds tab|Better views of each world on the website's Worlds tab (LE-2)]]
 - [[LE-3 Comparing runs on the website|Comparing runs on the website (LE-3)]]

@@ -56,12 +56,11 @@
 - [[OV-6 Seed each water body's resident fish at a world's making in the wild…|Seed each water body's resident fish at a world's making in the wild… (OV-6)]] (open)
 - [[O-5 Reconcile the audits into the records|Reconcile the audits into the records (O-5)]] (open)
 - [[OB-5 Cut the behaviour job back to about 3 minutes|Cut the behaviour job back to about 3 minutes (OB-5)]] (open)
-- [[OC-3 Make the histories cheap to keep up|Make the histories cheap to keep up (OC-3)]] (open)
 - [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
 
-## Closed (87)
+## Closed (88)
 - [[O-268 Land this branch's record backlog on main and take main's records…|Land this branch's record backlog on main and take main's records… (O-268)]]
 - [[O-266 While every run is held at the weekly 90% stop|While every run is held at the weekly 90% stop (O-266)]]
 - [[O-263 Fallowmere Sonnet 5.5 seed 2313 could not be restored|Fallowmere Sonnet 5.5 seed 2313 could not be restored (O-263)]]
@@ -135,6 +134,7 @@
 - [[O-3 Build the switches that turn a food source off in a world|Build the switches that turn a food source off in a world (O-3)]]
 - [[OA-3 Make DA-4 enforceable|Make DA-4 enforceable (OA-3)]]
 - [[OB-3 Build records commit opening and auto-merging records-only pull…|Build records commit opening and auto-merging records-only pull… (OB-3)]]
+- [[OC-3 Make the histories cheap to keep up|Make the histories cheap to keep up (OC-3)]]
 - [[OE-3 Move the list of other experiments off the website's compare page and…|Move the list of other experiments off the website's compare page and… (OE-3)]]
 - [[OR-3 Add the 22 missing links between old ideas and later work, as maybe|Add the 22 missing links between old ideas and later work, as maybe (OR-3)]]
 - [[OV-3 c2viz give the wild ground close up and the hill pasture round the…|c2viz: give the wild ground close up and the hill pasture round the… (OV-3)]]

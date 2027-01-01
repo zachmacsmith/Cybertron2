@@ -9,7 +9,7 @@ updated: "2027-01-01"
 
 *active · critic · touched 1 Jan (365 days ago)*
 
-> **Next:** Histories in two layers built and tried on the website thread (docs/cybertron2/histories/[[W-28 The Cybertron 2 website|W-28]].md); code on the branch claude/records-build, no pull request yet. Waits on Zach: whether that history is clear and true; then whether other threads are begun (30 hold 30 entries or more; about 375,000 tokens for the first, most of it each agent's own start-up; an update is two agents). Then the 550 loose decisions, asks and notes. Also waiting: [[WR-6 Every optional setting answered by every world, and counted|WR-6]]'s loader on arch and c2viz; [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|OC-1]] on returns Zach names
+> **Next:** Histories are written by the agent at work as it goes, and its context is not summarised before it has (Zach, 1 Jan); tried end to end with a real agent in a scratch copy. On the branch claude/records-build, no pull request yet: Zach's word. Waits on him too: whether the website's history is clear and true. Then the 550 loose decisions, asks and notes. Also waiting: [[WR-6 Every optional setting answered by every world, and counted|WR-6]]'s loader on arch and c2viz; [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|OC-1]] on returns Zach names
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in
@@ -26,7 +26,7 @@ Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the b
 - parent: [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]
 - under it: [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
 - under it: [[OC-2 Fix what is wrong with the website's written history and write it…|Fix what is wrong with the website's written history and write it… (OC-2)]] (closed)
-- under it: [[OC-3 Make the histories cheap to keep up|Make the histories cheap to keep up (OC-3)]] (open)
+- under it: [[OC-3 Make the histories cheap to keep up|Make the histories cheap to keep up (OC-3)]] (closed)
 - under it: [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]] (closed)
 
 

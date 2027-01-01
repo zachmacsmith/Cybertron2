@@ -1,13 +1,13 @@
 ---
 id: OC-3
 kind: offer
-state: open
+state: closed
 updated: "2027-01-01"
 ---
 
 # Make the histories cheap to keep up (OC-3)
 
-*open · records-build*
+*closed, by zach · records-build*
 
 ## The offer
 
@@ -15,6 +15,8 @@ updated: "2027-01-01"
 **Default:** ask Zach
 
 **Default applies on:** 2027-01-08
+
+**Zach's answer:** I agree with writing as we go (1 Jan); also asked: triggered before the context is summarised
 
 
 ## Linked
