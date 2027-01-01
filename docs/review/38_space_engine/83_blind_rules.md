@@ -32,7 +32,8 @@ another model. Comparisons of heads by model carry it.
 
 ## Not explained
 
-- A building falls two or three levels in one night with no cause named: 17, 8 runs (Fisher House, day 14, in six Wealdmarches). The wiki says one.
+- *Corrected 1 Jan, later:* the 17 buildings that fell two or three levels in a night are explained. Serious damage takes one to three levels by design and a fire leaves a house holed; the rule and the
+  wiki ("one step") were both wrong. The rule now allows for it.
 - Robert (m1b_sonnet55, five nights) told food was shared out evenly with 4 kg of beans left. The grain beside it was kept back by a rule he
   was not told of (as BC-38); the beans are not explained.
 - Matthew's open agreement not shown on two days; three private words another person was shown.
@@ -57,25 +58,26 @@ Every rule has a **state**. `trusted`: its hits have been read by hand, and it c
 | Rule | State | Looked at | Breaks now |
 |---|---|---|---|
 | goods, load, dead, death told, one place, bed asked, company asked, inner names, others' rules, held twice | trusted | not counted yet | see `82_journal_rules.md` |
-| age | trial | 1,838 | 0 |
-| birth | trial | 479 | 0 |
-| hunger count | trial | 47,417 | 0 |
-| cause of death | trial | 740 | 0 |
-| fire | trial | 22,617 | 0 |
-| building | trial | 3,148 | 17, unexplained |
-| herds | trial | 5,246 | 0 |
+| age | trusted | 1,838 | 0 |
+| birth | trusted | 479 | 0 |
+| hunger count | trusted | 47,417 | 0 |
+| cause of death | trusted | 740 | 0 |
+| fire | trusted | 22,617 | 0 |
+| building | trusted | 3,148 | 0 (17 were the rule's own mistake) |
+| herds | trusted | 5,246 | 0 |
 | head | trial | 270; ten runs cannot be checked | 0 |
 | milk | trial | 5,426 | 21 |
-| carried told; hunger told | trial | 42,601 each | 0 |
-| store told | trial | 35,114 | 0 |
-| company told | trial | 58,230 | 0 |
-| private word | trial | 66,756 | 17,208 (B4-7, B4-9, BC-24; 3 unexplained) |
-| memory kept | trial | 13,791 | 808 (B4-5, B4-6) |
-| no goods in hand | trial | 1,436 | 0 |
-| hungry beside food | trial | 1,019 | 6 (B4-4; Robert) |
-| gift told | trial | 3,699 | 129 (B4-8; 8 in the evening not read) |
+| carried told; hunger told | trusted | 42,601 each | 0 |
+| store told | trusted | 35,114 | 0 |
+| company told | trusted | 58,230 | 0 |
+| private word | trusted | 66,756 | 17,208 (B4-7, B4-9, BC-24; 3 unexplained) |
+| memory kept | trusted | 13,791 | 808 (B4-5, B4-6) |
+| no goods in hand | trusted | 1,436 | 0 |
+| hungry beside food | trusted | 1,019 | 6 (B4-4; Robert) |
+| gift told | trusted | 3,699 | 129 (B4-8; 8 in the evening not read) |
+| store in a monument | trusted | see leads | 24 in two Wealdmarches (B4-11: every weir has a store like a house's) |
 | debt told | trial | 1,236 | 2, unexplained |
-| trade | trial | 793 | 0 |
+| trade | trusted | 793 | 0 |
 
 **Written by the readers and not built**, with the reason:
 - *Needs what the journal does not keep:* labour spent against labour told; what each act cost; where a body lies; the odds of noticing.

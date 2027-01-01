@@ -41,6 +41,45 @@ that fails says where to look.
   reason is the hard part of a trial, and it is world design, to be talked over first.
 - A by-catch: Peter's page says he works the weir, and tending it was refused on day 1 (B4-10). It is in published runs too.
 
+## Chains: a goal that takes several steps (built 1 Jan, second part)
+
+Zach: "I wonder if we have something like 'your goal is to build a weir' and if they can figure out all the steps and do it in reasonable time". The ladder above did not have it:
+"wants" was one act away from done. A chain uses the same levels, and is judged by two more things: **the steps reached, with the day of each**, and **the time against the
+shortest way written out**.
+
+| Level | For one act | For a chain |
+|---|---|---|
+| script | the act | the shortest way, by day: also the measure of reasonable time |
+| told | the act | the whole recipe |
+| wants | the wish | the goal alone: they must find the steps |
+| need | a situation | a situation that only the finished thing would mend |
+
+**The weir** (`checks/trials/chains.py`): Peter knows the craft, Nichola has a rough idea of it; 50 timber, 25 withies, a crew of two, 30 units of work on this river. Twelve days.
+
+| | timber | withies | begun | finished |
+|---|---|---|---|---|
+| script | day 3 | day 2 | day 4 | **day 6** |
+| Haiku, told how, 1 | day 2 | day 3 | never | never |
+| Haiku, told how, 2 | day 2 | day 4 | day 9 | never |
+| Haiku, goal only, 1 | day 4 | never | never | never |
+| Haiku, goal only, 2 | never | never | never | never |
+| Sonnet 5.6, goal only, 1 | day 2 | day 6 | day 6 | **day 11** |
+| Sonnet 5.6, goal only, 2 | day 3 | day 6 | day 7 | **day 11** |
+
+**Read by hand.** Both models met the same faults in the page. Sonnet treated each refusal as information and tried again the same or the next day; Haiku argued with it, or waited.
+So whether the weir is built is down to the model, and how long it takes is largely down to the page.
+
+- **The craft list gives the wrong cost** (B4-13): 20 timber, 10 withies, 12 units, where this river wants 50, 25 and 30. Haiku held to the list both times. Sonnet took the refusal's number.
+- **Nichola is told 85 timber and Peter 50,** and neither why (B4-15). One Sonnet pair cut for 85 until the third day; the Haiku pairs spent days agreeing to count the timber.
+- **The one who knows the craft is not told it wants a crew** (B4-14): refused on the first build in five of the six tries.
+- **Going on with a begun weir is refused** with advice on adding sections (B4-12): it cost both Sonnet tries a day or two.
+- **Haiku waited out the flood,** from day 4 or so to day 12. Nothing in the engine stops building in high water, and the page does not say either way.
+
+Two tries each: enough to show that a model of each kind can or cannot, not how often. Four bugs came from this one chain, none of which a rule over runs would find.
+
+**Next chains,** by how many steps and how many people: bread (sow to loaf), a boat or a smokehouse by one house, then one that needs another house's goods (salt fish: nets, salt, tubs). Each must have its shortest way
+written first. Not more than one or two before we have talked about which.
+
 ## What to build next
 
 1. **Reasons for the four that have none,** in pairs: the same village with and without the reason. If the act is as common in both, the
@@ -80,8 +119,11 @@ adding hints to the page until Haiku passes would teach us to write prompts to t
 
 ## History
 
+- 1 Jan 2027: accepted in part: D4-134 (Salt fish, which one house cannot make without another's goods, is the next goal).
+- 1 Jan 2027: accepted in part: D4-132 (Test worlds (trials, processes, collisions) are small by default, and where a mo).
 - **1 Jan 2027:** asked for by Zach ("having suites of specific smaller worlds where we force people to use the mechanics or see if they will at
   different levels"); six trials built and tried; written up.
+- **1 Jan 2027, second part:** chains added at Zach's asking, with the weir as the first.
 
 ## Sources
 

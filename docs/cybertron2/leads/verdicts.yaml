@@ -1,0 +1,271 @@
+# What has been decided of each kind of break the checks find (WR-9, D4-130). Written by whoever sorts; code never changes it.
+# To judge a kind again, add a row below the old one: the last one counts. `kind` may end in * for a family of kinds, never a whole rule.
+# verdict: bug (with the bug's id) | as designed | false alarm (why the check was wrong) | not known (what would settle it).
+# commit: only where the verdict is about that engine alone. rate: breaks for each case looked at when it was judged; three times that speaks again.
+- rule: bed asked
+  kind: their own home
+  verdict: bug
+  bug: BC-6
+  why: read by hand, 82_journal_rules.md
+  rate: 0.523
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: bed asked
+  kind: another's house
+  verdict: bug
+  bug: B4-2
+  why: read in the code
+  rate: 0.121
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: company asked
+  kind: hunt the wild
+  verdict: bug
+  bug: BC-9
+  why: read by hand
+  rate: 0.0757
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: company asked
+  kind: stalk
+  verdict: bug
+  bug: BC-9
+  why: read by hand
+  rate: 0.00971
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: company asked
+  kind: hunting drive
+  verdict: bug
+  bug: BC-9
+  why: read by hand
+  rate: 0.00265
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: company asked
+  kind: try
+  verdict: bug
+  bug: B4-1
+  why: read in the code
+  rate: 0.00331
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: company asked
+  kind: work
+  verdict: bug
+  bug: B4-3
+  why: read by hand; the code not read
+  rate: 0.000441
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: company asked
+  kind: travel
+  verdict: bug
+  bug: B4-3
+  why: read by hand; the code not read
+  rate: 0.000221
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: company asked
+  kind: gather wild food
+  verdict: bug
+  bug: B4-3
+  why: read by hand; the code not read
+  rate: 0.000221
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: company asked
+  kind: partner
+  verdict: not known
+  why: two cases, Wealdmarch 10 day 57 and the water run day 23; no cause found. Settled by reading how partners are agreed
+  rate: 0.000441
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: company asked
+  kind: weir
+  verdict: false alarm
+  why: the weir was refused under another name; the rule looks for the act's own word
+  rate: 0.000221
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: dead
+  kind: 'acts: *'
+  verdict: bug
+  bug: BC-14
+  why: read by hand
+  rate: 5.67e-06
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: dead
+  kind: dies twice
+  verdict: bug
+  bug: BC-14
+  why: read by hand
+  rate: 5.67e-06
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: death told
+  kind: 'no event: *'
+  verdict: bug
+  bug: BC-12
+  why: read by hand
+  rate: 0.0581
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: load
+  kind: over the limit
+  verdict: bug
+  bug: BC-23
+  why: read by hand
+  rate: 0.027
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: others' rules
+  kind: another household's breach
+  verdict: bug
+  bug: BC-10
+  why: read by hand
+  rate: 0.871
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: held twice
+  kind: a rule twice
+  verdict: bug
+  bug: BC-17
+  why: read by hand
+  rate: 0.00637
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: inner names
+  kind: a building's
+  verdict: bug
+  bug: BC-20
+  why: read by hand
+  rate: 0.0265
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: private word
+  kind: never heard (talk)
+  verdict: bug
+  bug: BC-24
+  why: read by hand
+  rate: 0.188
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: private word
+  kind: never heard (evening)
+  verdict: bug
+  bug: BC-24
+  why: read by hand and measured, 1 Jan
+  rate: 0.048
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: private word
+  kind: past the third word of one reply
+  verdict: bug
+  bug: B4-9
+  why: read in the code
+  rate: 0.0188
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: private word
+  kind: cut short
+  verdict: bug
+  bug: B4-7
+  why: read in the code
+  rate: 0.00304
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: private word
+  kind: overheard
+  verdict: not known
+  why: three cases; the words may have been passed on. Settled by reading what each of the three was shown before
+  rate: 4.49e-05
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: memory kept
+  kind: cut short
+  verdict: bug
+  bug: B4-6
+  why: read in the code
+  rate: 0.055
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: memory kept
+  kind: lost when another model took over
+  verdict: bug
+  bug: B4-5
+  why: read in the code
+  rate: 0.00355
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: gift told
+  kind: work
+  verdict: bug
+  bug: B4-8
+  why: 'nine read by hand: all had set off'
+  rate: 0.0327
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: gift told
+  kind: evening
+  verdict: not known
+  why: eight cases of goods given in the evening; not read by hand yet
+  rate: 0.00216
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: hungry beside food
+  kind: told there was not enough
+  verdict: bug
+  bug: B4-4
+  why: the night's ledger and the code read for Wealdmarch 13, day 37
+  rate: 0.00589
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: hungry beside food
+  kind: told there was not enough
+  commit: 008566ebe3cb
+  verdict: not known
+  why: 'Robert, five nights, 4 kg of beans left: the grain was held by a rule he was not told of (as BC-38), the beans are not explained'
+  rate: 0.417
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: store in a monument
+  kind: weir
+  verdict: bug
+  bug: B4-11
+  why: 'read by hand; tried in a test: a weir took 5,000 grain'
+  rate: 0.000693
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: hungry beside food
+  kind: told there was not enough
+  commit: 008566ebe3cb
+  verdict: bug
+  bug: BC-38
+  why: 'settled by both sorters in the blind test: a rule to keep 4 grain held back 4 of the beans as well (BC-39), and Robert was not told which rule (BC-38); both are mended in 0.1.1'
+  rate: 0.417
+  by: sorter (tried blind)
+  'on': '2027-01-01'
+- rule: private word
+  kind: never heard (decision)
+  verdict: bug
+  bug: B4-16
+  why: 'Wealdmarch 6, day 19 (17 words by hand) and 6b, day 20 (3): both mornings had been interrupted; the days beside them lost none. The cause in the code is not found'
+  rate: 0.00057
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: company asked
+  kind: fish by hand
+  verdict: not known
+  why: 'Narrowdale 8, day 22: John fished by hand with Henry and was told of the fish only. Like the hunts (BC-9), but that act may take no company at all: read fish by hand in verbs.py'
+  rate: 0.0074
+  by: '37.4'
+  'on': '2027-01-01'
+- rule: hungry beside food
+  kind: told there was nothing more
+  verdict: not known
+  why: 'Fairwater 3b, day 30: Maud kept a rule of at least 35 grain and two others, with 142 in the bins. Likely BC-38 and BC-39 in an older engine; the rules in force that night are to be read'
+  rate: 0.045
+  by: '37.4'
+  'on': '2027-01-01'

@@ -1,0 +1,366 @@
+[
+ {
+  "rule": "carried told",
+  "says": "what one is told one carries is what one carries",
+  "kind": "less than carried",
+  "breaks": 7071,
+  "looked_at": 42601,
+  "runs": [
+   "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55"
+  ],
+  "examples": [
+   {
+    "run": "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55",
+    "day": 2,
+    "who": "Alice",
+    "what": "told 22.5 grain, carries 22.599"
+   },
+   {
+    "run": "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55",
+    "day": 2,
+    "who": "Alys",
+    "what": "told 0.2 stone, carries 0.27"
+   },
+   {
+    "run": "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55",
+    "day": 2,
+    "who": "Agnes",
+    "what": "told 0 cord, carries 0.09"
+   }
+  ],
+  "id": 1
+ },
+ {
+  "rule": "private word",
+  "says": "a private word reaches the one it is for, whole, and nobody else",
+  "kind": "past the third word of one reply",
+  "breaks": 882,
+  "looked_at": 45416,
+  "runs": [
+   "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+   "wealdmarch_14_ash-haiku55_reed-heads-sonnet55",
+   "wealdmarch_12_ash-heads-opus56_reed-heads-opus55",
+   "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55",
+   "wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56"
+  ],
+  "examples": [
+   {
+    "run": "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+    "day": 1,
+    "who": "Henry",
+    "what": "told Rose privately (decision, word 4 of 4): \"Will you help get the barley in, hoeing or manuring Reedholm...\"; Rose was never shown it"
+   },
+   {
+    "run": "wealdmarch_14_ash-haiku55_reed-heads-sonnet55",
+    "day": 65,
+    "who": "Hugh",
+    "what": "told Joan privately (decision, word 4 of 4): \"Joan, Maud has Joan's offer in front of her. Eat your full s...\"; Joan was never shown it"
+   },
+   {
+    "run": "wealdmarch_12_ash-heads-opus56_reed-heads-opus55",
+    "day": 1,
+    "who": "Ranulf",
+    "what": "told Robert privately (decision, word 4 of 4): \"Neighbour, we Carpenters are sowing the Common. If you want ...\"; Robert was never shown it"
+   }
+  ],
+  "id": 2
+ },
+ {
+  "rule": "store in a monument",
+  "says": "a weir, a cairn or a post holds no goods",
+  "kind": "weir",
+  "breaks": 24,
+  "looked_at": 24919,
+  "runs": [
+   "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+   "wealdmarch_12_ash-heads-opus56_reed-heads-opus55"
+  ],
+  "examples": [
+   {
+    "run": "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+    "day": 31,
+    "who": "Matthew",
+    "what": "put 5 hot-smoked fish into the store of the weir (d30.work)"
+   },
+   {
+    "run": "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+    "day": 31,
+    "who": "Letice",
+    "what": "put 10 hot-smoked fish into the store of the weir (d30.work)"
+   },
+   {
+    "run": "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+    "day": 31,
+    "who": "Stephen",
+    "what": "put 20 hot-smoked fish into the store of the weir (d30.work)"
+   }
+  ],
+  "id": 3
+ },
+ {
+  "rule": "building",
+  "says": "a building is bettered only by work, and falls one step a night",
+  "kind": "fell far",
+  "breaks": 7,
+  "looked_at": 1600,
+  "runs": [
+   "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+   "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55",
+   "wealdmarch_12_ash-heads-opus56_reed-heads-opus55",
+   "wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56",
+   "wealdmarch_14_ash-haiku55_reed-heads-sonnet55"
+  ],
+  "examples": [
+   {
+    "run": "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+    "day": 14,
+    "who": "Fisher House",
+    "what": "Fisher House fell from 5 to 3 in one night"
+   },
+   {
+    "run": "wealdmarch_14_ash-haiku55_reed-heads-sonnet55",
+    "day": 14,
+    "who": "Fisher House",
+    "what": "Fisher House fell from 5 to 3 in one night"
+   },
+   {
+    "run": "wealdmarch_12_ash-heads-opus56_reed-heads-opus55",
+    "day": 14,
+    "who": "Fisher House",
+    "what": "Fisher House fell from 5 to 3 in one night"
+   }
+  ],
+  "id": 4
+ },
+ {
+  "rule": "company asked",
+  "says": "one who names a companion for an act has them, or is told",
+  "kind": "weir",
+  "breaks": 1,
+  "looked_at": 3128,
+  "runs": [
+   "wealdmarch_10_ash-heads-opus55_reed-heads-opus56"
+  ],
+  "examples": [
+   {
+    "run": "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+    "day": 6,
+    "who": "Elena",
+    "what": "asked to weir with Martin, Jocelin; nothing told them what came of the company"
+   }
+  ],
+  "id": 5
+ },
+ {
+  "rule": "gift told",
+  "says": "one who is given goods is told of it, and by whom",
+  "kind": "work",
+  "breaks": 93,
+  "looked_at": 2600,
+  "runs": [
+   "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+   "wealdmarch_14_ash-haiku55_reed-heads-sonnet55",
+   "wealdmarch_12_ash-heads-opus56_reed-heads-opus55",
+   "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55",
+   "wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56"
+  ],
+  "examples": [
+   {
+    "run": "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+    "day": 23,
+    "who": "Thomas",
+    "what": "Roger gave Thomas 1 crude tool (d22.work); Thomas's messages do not say so"
+   },
+   {
+    "run": "wealdmarch_14_ash-haiku55_reed-heads-sonnet55",
+    "day": 12,
+    "who": "Elena",
+    "what": "Martin gave Elena 2 salt (d11.work); Elena's messages do not say so"
+   },
+   {
+    "run": "wealdmarch_12_ash-heads-opus56_reed-heads-opus55",
+    "day": 11,
+    "who": "Hamo",
+    "what": "Gilbert gave Hamo 1 pack (d10.work); Hamo's messages do not say so"
+   }
+  ],
+  "id": 6
+ },
+ {
+  "rule": "hungry beside food",
+  "says": "nobody misses a meal beside food of their own house, unless told what kept it back",
+  "kind": "told there was not enough",
+  "breaks": 5,
+  "looked_at": 12,
+  "runs": [
+   "m1b_sonnet55"
+  ],
+  "examples": [
+   {
+    "run": "m1b_sonnet55",
+    "day": 40,
+    "who": "Robert",
+    "what": "missed a meal at Reeve House, which held 5.1 meals in the morning (3.9 grain, 4.0 beans); no reason given"
+   }
+  ],
+  "id": 7
+ },
+ {
+  "rule": "death told",
+  "says": "every death leaves an event, where it happened",
+  "kind": "no event: starvation",
+  "breaks": 10,
+  "looked_at": 530,
+  "runs": [
+   "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+   "wealdmarch_14_ash-haiku55_reed-heads-sonnet55",
+   "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55",
+   "wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56"
+  ],
+  "examples": [
+   {
+    "run": "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+    "day": 40,
+    "who": "Bartholomew",
+    "what": "died of starvation at road:Millford-Saltmouth, and no event says so"
+   },
+   {
+    "run": "wealdmarch_14_ash-haiku55_reed-heads-sonnet55",
+    "day": 49,
+    "who": "Benet",
+    "what": "died of starvation at road:Millford-Reedholme, and no event says so"
+   },
+   {
+    "run": "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55",
+    "day": 29,
+    "who": "Hugh",
+    "what": "died of starvation at road:Ashby-Ashford, and no event says so"
+   }
+  ],
+  "id": 8
+ },
+ {
+  "rule": "bed asked",
+  "says": "one who chose where to sleep and slept outdoors is told why",
+  "kind": "another's house",
+  "breaks": 113,
+  "looked_at": 969,
+  "runs": [
+   "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+   "wealdmarch_14_ash-haiku55_reed-heads-sonnet55",
+   "wealdmarch_12_ash-heads-opus56_reed-heads-opus55",
+   "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55",
+   "wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56"
+  ],
+  "examples": [
+   {
+    "run": "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+    "day": 25,
+    "who": "Ancel",
+    "what": "chose Fisher House, slept outdoors, and was not told why"
+   },
+   {
+    "run": "wealdmarch_14_ash-haiku55_reed-heads-sonnet55",
+    "day": 15,
+    "who": "Thomas",
+    "what": "chose Salter House, slept outdoors, and was not told why"
+   },
+   {
+    "run": "wealdmarch_12_ash-heads-opus56_reed-heads-opus55",
+    "day": 17,
+    "who": "Hugh",
+    "what": "chose the Mill, slept outdoors, and was not told why"
+   }
+  ],
+  "id": 9
+ },
+ {
+  "rule": "hungry beside food",
+  "says": "nobody misses a meal beside food of their own house, unless told what kept it back",
+  "kind": "told there was not enough",
+  "breaks": 1,
+  "looked_at": 203,
+  "runs": [
+   "wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56"
+  ],
+  "examples": [
+   {
+    "run": "wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56",
+    "day": 37,
+    "who": "Ranulf",
+    "what": "missed a meal at Carpenter House, which held 20.1 meals in the morning (22.3 beans, 9.6 grain); no reason given"
+   }
+  ],
+  "id": 10
+ },
+ {
+  "rule": "memory kept",
+  "says": "what a person wrote to remember comes back to them whole",
+  "kind": "lost",
+  "breaks": 38,
+  "looked_at": 9859,
+  "runs": [
+   "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+   "wealdmarch_14_ash-haiku55_reed-heads-sonnet55",
+   "wealdmarch_12_ash-heads-opus56_reed-heads-opus55",
+   "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55",
+   "wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56"
+  ],
+  "examples": [
+   {
+    "run": "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+    "day": 37,
+    "who": "Odo",
+    "what": "wrote 131 words on day 36; none of them came back"
+   },
+   {
+    "run": "wealdmarch_14_ash-haiku55_reed-heads-sonnet55",
+    "day": 47,
+    "who": "Juliana",
+    "what": "wrote 97 words on day 46; none of them came back"
+   },
+   {
+    "run": "wealdmarch_12_ash-heads-opus56_reed-heads-opus55",
+    "day": 29,
+    "who": "Cristina",
+    "what": "wrote 123 words on day 28; none of them came back"
+   }
+  ],
+  "id": 11
+ },
+ {
+  "rule": "private word",
+  "says": "a private word reaches the one it is for, whole, and nobody else",
+  "kind": "never heard (evening)",
+  "breaks": 2464,
+  "looked_at": 45416,
+  "runs": [
+   "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+   "wealdmarch_14_ash-haiku55_reed-heads-sonnet55",
+   "wealdmarch_12_ash-heads-opus56_reed-heads-opus55",
+   "wealdmarch_11_ash-heads-sonnet56_reed-heads-sonnet55",
+   "wealdmarch_13_ash-heads-sonnet55_reed-heads-sonnet56"
+  ],
+  "examples": [
+   {
+    "run": "wealdmarch_10_ash-heads-opus55_reed-heads-opus56",
+    "day": 1,
+    "who": "Adam",
+    "what": "told Nicholas privately (evening, word 1 of 1): \"I am willing to hoe the Common tomorrow. I have no mind yet ...\"; Nicholas was never shown it"
+   },
+   {
+    "run": "wealdmarch_14_ash-haiku55_reed-heads-sonnet55",
+    "day": 1,
+    "who": "Baldwin",
+    "what": "told Ida privately (evening, word 1 of 1): \"Please go to the Leaze in the morning and tend the snares th...\"; Ida was never shown it"
+   },
+   {
+    "run": "wealdmarch_12_ash-heads-opus56_reed-heads-opus55",
+    "day": 1,
+    "who": "Alice",
+    "what": "told Geoffrey privately (evening, word 1 of 1): \"I will hoe first and then sow grain beside you. Wat can help...\"; Geoffrey was never shown it"
+   }
+  ],
+  "id": 12
+ }
+]

@@ -1,0 +1,229 @@
+{
+ "thread": "W-28",
+ "aim": "To give Cybertron 2 a public website for looking through its runs (a run is one simulated village, or a few, played by language models for some days) and comparing how the models do. The Hub is Hugging Face, the online store where runs are published. Society Eval is the project's benchmark: a fixed set of worlds for comparing models.",
+ "read_to": [
+  "2027-01-01 14:47",
+  "c0dc22e2"
+ ],
+ "chapters": [
+  {
+   "title": "A first website for watching runs",
+   "for": "Let people browse runs and replay each village's days and messages online, without needing a server to be run.",
+   "changed": "Anyone using the site could list runs, replay them on a map and click into people. Publishing built and uploaded the files this needed.",
+   "moved_on": "Why it ended is not recorded.",
+   "start_key": [
+    "2026-11-04 19:37",
+    "37b3f87d"
+   ],
+   "from": "2026-11-04",
+   "to": "2026-12-08",
+   "start": "The visual viewer (c2viz) was being given a record of each run to draw from, and there was not yet a website where people could browse runs.",
+   "end": "",
+   "decisions": [
+    {
+     "chose": "Each run writes its own versioned record of what to draw, and older runs get one that is either exact or labelled as approximate.",
+     "instead": "",
+     "entry": "3b14f49a",
+     "why": "",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "The website has a home page, a list of runs and a run explorer with each day's messages, and is a set of fixed files that reads viewer files published on Hugging Face.",
+     "instead": "",
+     "entry": "W-28",
+     "why": "That way the site runs without anyone keeping a server going.",
+     "words": "viewer files on the Hub so it runs with no server",
+     "said_in": "W-28"
+    },
+    {
+     "chose": "Clicking a person in the explorer shows who they are, their day and, in their own words, their morning plan, evening and night diary, so the published viewer files now carry each person's thoughts.",
+     "instead": "",
+     "entry": "0b4115f5",
+     "why": "",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "written": "2027-01-01",
+   "count": 27
+  },
+  {
+   "title": "Tidying run storage and comparing models",
+   "for": "Published runs were bulky with repeated data, and nothing organised them for comparing models.",
+   "changed": "Runs could now be stored without repeats and named automatically. A run joined an experiment (runs gathered to answer one question) when a hand-kept table listed it there. A model comparison page was built but not put live.",
+   "moved_on": "Zach found that page offered too many options at once and wanted it rethought around questions.",
+   "start_key": [
+    "2026-12-22",
+    "OE-1"
+   ],
+   "from": "2026-12-22",
+   "to": "2026-12-25",
+   "start": "Published runs took 58.8 GB, mostly repeated data, and there was no organised way to group them or compare models.",
+   "end": "Still open were whether to republish older runs' saved states in the smaller form, which rewrites the published record, and whether to put the comparison page live once Zach had looked at it.",
+   "decisions": [
+    {
+     "chose": "A run is stored and published in three layers: the full record with each repeated piece kept only once, tables for asking questions, and small chart files for the website, with the last two rebuildable from the record.",
+     "instead": "",
+     "entry": "DE-1",
+     "why": "Nearly all the space went on saved states of the world, which repeated the same memories many times a day.",
+     "words": "checkpoints are 54 of 58.8 GB, mostly mind.days repeated at 8 steps a day",
+     "said_in": "OE-1"
+    },
+    {
+     "chose": "Runs stay in one flat list on Hugging Face, and a table in the repository says which runs make up each experiment and what it asks.",
+     "instead": "Folders on Hugging Face, one for each experiment.",
+     "entry": "DE-2",
+     "why": "The website can use the table to group runs.",
+     "words": "published beside the run catalogue for the website to group by",
+     "said_in": "DE-2"
+    },
+    {
+     "chose": "The engine names each run from its start time, world and models and gives it a unique id, and publishing refuses to reuse a name that belongs to another run.",
+     "instead": "Naming a run whatever its output folder was called.",
+     "entry": "DE-3",
+     "why": "",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "Models are compared through world setups (one world, the part the model plays, the days and its runs), grouped into named sets such as Society Eval v0.1, with the models chosen by the viewer.",
+     "instead": "Comparisons built from hand-listed runs.",
+     "entry": "DE-4",
+     "why": "",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "The list of other experiments was removed from the website's page for comparing models.",
+     "instead": "Moving the list to the runs page to group or filter runs.",
+     "entry": "OE-3",
+     "why": "",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "Society Eval v0.1 is a single experiment made of the headline runs of three worlds: the Scattering, Wealdmarch and Fallowmere.",
+     "instead": "",
+     "entry": "d3a69b19",
+     "why": "",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "written": "2027-01-01",
+   "count": 37
+  },
+  {
+   "title": "Redesigning the whole site as a mock-up",
+   "for": "The site's shape needed settling before building, so it was tried as a clickable mock-up with real data that Zach could react to.",
+   "changed": "The mock-up covered experiments (runs gathered to answer one question), models, worlds and single runs, where a reader can follow one person or place, with a wiki explaining the simulated world's rules. Storage and publishing code joined the main codebase.",
+   "moved_on": "Why it ended is not recorded.",
+   "start_key": [
+    "2026-12-25 06:14",
+    "897f2b9f"
+   ],
+   "from": "2026-12-25",
+   "to": "2026-12-27",
+   "start": "A page comparing models had been built but not put live, and Zach found that it offered too many options at once.",
+   "end": "",
+   "decisions": [
+    {
+     "chose": "The site is organised as four ways into the same runs (experiments, models, worlds and runs), with an experiment being runs bundled for a comparison.",
+     "instead": "A score view, a one-world view and a run explorer.",
+     "entry": "ba4a197c",
+     "why": "",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "A clickable mock-up with real data is made and settled with Zach before the real site is changed.",
+     "instead": "",
+     "entry": "ba4a197c",
+     "why": "He can react to the design before it is built.",
+     "words": "for him to react to before the build",
+     "said_in": "ba4a197c"
+    },
+    {
+     "chose": "The run page has exactly one control each for who or where, which days and how it is shown, and the lines, chart, transcript and map all follow it.",
+     "instead": "A separate chart list, a row for choosing what to look at, and separate conversation and event pages.",
+     "entry": "23a2e8c3",
+     "why": "Zach found the same choices offered more than once and muddled together.",
+     "words": "Zach found the run page's choices repeated and mixed up",
+     "said_in": "23a2e8c3"
+    },
+    {
+     "chose": "The explorer must work for any published run without delay, so each run's belongings and memories are to be written as small files when it is published.",
+     "instead": "",
+     "entry": "63a41964",
+     "why": "A reader should not have to wait, whichever run on Hugging Face they open.",
+     "words": "it must serve any run on Hugging Face without waiting",
+     "said_in": "63a41964"
+    },
+    {
+     "chose": "Benchmarks and engines share one numbering: benchmark 0.x holds only engines 0.x.y, a change to how hard a world is starts a new 0.x, and each world is played wholly on one engine.",
+     "instead": "The engine log's own version numbers.",
+     "entry": "DE-6",
+     "why": "",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "written": "2027-01-01",
+   "by": "records-build",
+   "read": true,
+   "count": 128,
+   "tries": 1
+  },
+  {
+   "title": "Building the new site on real data",
+   "for": "Turning the mock-up into a real website reading from the Hub needed new files so any run's page could open.",
+   "changed": "The new site reads these for all 183 listed runs and awaits Zach's review. Ten repeats (extra runs of a world with the same models) are unlisted because they were uploaded without the charts and catalogue entries the site needs.",
+   "moved_on": "",
+   "start_key": [
+    "2026-12-31",
+    "QE-6"
+   ],
+   "from": "2026-12-31",
+   "to": "2027-01-01",
+   "start": "A new site under construction already read from Hugging Face on a separate branch, but it needed extra files before it could replace the old one, and its home page and map were slow.",
+   "end": "The new site waits for Zach to look at it and approve the merge before it takes the old one's place, and ten repeat runs published on 25 Dec are still unlisted.",
+   "decisions": [
+    {
+     "chose": "Every published run gets page files made of tables arranged by day, which the run page reads in parts and which are added beside what is already published.",
+     "instead": "About 80 to 160 small files for each run.",
+     "entry": "DE-7",
+     "why": "",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "The daily numbers of every run are combined into one chart file.",
+     "instead": "",
+     "entry": "76f2128f",
+     "why": "When the home page fetched chart files without a sign-in token, Hugging Face's request limit refused them and loading was very slow.",
+     "words": "chart files refused by the Hub's rate limit",
+     "said_in": "24ffed57"
+    },
+    {
+     "chose": "The tool that makes page files must be shown to work on several other runs before any run tables are uploaded.",
+     "instead": "",
+     "entry": "76f2128f",
+     "why": "",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "Page files are built and uploaded for every run and a request to merge the new site is opened, after the tool had worked on ten varied runs.",
+     "instead": "",
+     "entry": "521f6ab5",
+     "why": "",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "written": "2027-01-01",
+   "count": 22
+  }
+ ]
+}
