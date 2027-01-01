@@ -391,6 +391,8 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | Q4-11<!--r:f741b2--> | **The sorter's and the investigator's scheduled tasks need the repository added in their settings**: A test fire on 1 Jan started without the repository and could not attach it. Only Zach can add it: https://claude.ai/code/routines/trig_01SkvSCcTNEgLQ9BJ5wpq7vH (sorter) and https://claude.ai/code/routines/trig_01Ay22txw1XaY7H9v12rhmh2 (investigator). Until then each run stops in its first step. | | 37.4 |
 | Q4-12<!--r:bffc93--> | **Two decisions on which model plays household heads are not in main's engine**: main's life.seat_models (life.py:143) still has only D5-26. It reads the setting as one block, so a world with a list of blocks, one a people (D5-31), should stop there, and "households" in a block (D5-30) is passed over. Both are on claude/fervent-carson-601q18 (7ead95650). Every two-people world played with its own head model for each people needs them. Read, not run. Found while looking into the memory lost on a change of model (B4-5). | | bench |
 | QD-1<!--r:bf4776--> | **Which half of transport to design first: shared tracks and bridges (who pays for what everyone uses), or carriers who take others' goods (who can be trusted)** | | agent-D |
+| QD-2<!--r:87a9f9--> | **Whether a journey should name the load it takes, with the rest left at home, or only the small fixes to what people are told be made** | | agent-D |
+| QD-3<!--r:b36711--> | **Whether the ox cart with its tracks or the river comes next, once what people are told is right** | | agent-D |
 
 ## Offers and promises
 

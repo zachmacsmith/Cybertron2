@@ -52,7 +52,9 @@ Trips above are what people left with, after the limit had cut them down. The re
 | Opus 5.5 | 97 | 35 (36%) | 7 |
 | Haiku 5.5 | 582 | 228 (39%) | 98 |
 
-- **Not all who stayed chose to.** 43 of the 107 had asked to travel in their answer to the too-heavy prompt and still did not go. Why is not known.
+- **Not all who stayed chose to.** 43 of the 107 had asked to travel in their answer to the too-heavy prompt and still did not go. 42 of them were refused a second time
+  and not asked again: 21 were within 2 kg, and 18 loads had not dropped at all, because goods given to one's own house "for my household" came out of its store
+  (BD-4, BD-5).
 - The middle excess was about 14 kg, more than a whole load on foot.
 - Opus 5.6 plans ahead: of 89 day plans with a journey, 51 speak of weight and 43 give away or store something before going.
 - 21 of 660 trips left over the limit, by goods gained after it was checked (the known fault BC-23).
