@@ -25,6 +25,7 @@ updated: "2026-11-22"
 
 
 ## Mentioned by
+- [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
 - [[L-53 Transport and traders, built out|Transport and traders, built out (L-53)]]
 - [[The dependence ladder (OPEN L-50)|The dependence ladder (OPEN L-50)]]
 - [[A benchmark by living descendants, on a ladder of worlds|A benchmark by living descendants, on a ladder of worlds]]

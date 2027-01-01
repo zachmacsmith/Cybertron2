@@ -25,6 +25,7 @@ updated: "2026-11-22"
 
 
 ## Mentioned by
+- [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
 - [[L-52 The carrying burden is an incomplete measure|The carrying burden is an incomplete measure (L-52)]]
 - [[The dependence ladder (OPEN L-50)|The dependence ladder (OPEN L-50)]]
 - [[Proposal the economy plan for cybertron2|Proposal: the economy plan for cybertron2]]

@@ -26,6 +26,7 @@ Building on landmarks: bridges, ferries, huts at a pass, wells, waystations, tol
 
 ## Mentioned by
 - [[D2-108 Building on landmarks later|Building on landmarks later (D2-108)]]
+- [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
 - [[The engine overhaul the process model, its calibration, and the…|The engine overhaul: the process model, its calibration, and the…]]
 - [[Proposal the layout of a road (stretches and landmarks)|Proposal: the layout of a road (stretches and landmarks)]]
 - [[Proposal transport and lodging|Proposal: transport and lodging]]

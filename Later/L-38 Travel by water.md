@@ -25,6 +25,7 @@ updated: "2026-11-22"
 
 
 ## Mentioned by
+- [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
 - [[Proposal environments, ecosystems and how they cluster|Proposal: environments, ecosystems and how they cluster]]
 - [[The engine overhaul the process model, its calibration, and the…|The engine overhaul: the process model, its calibration, and the…]]
 - [[Proposal the generator, stage 1 (a spec for review before it is…|Proposal: the generator, stage 1 (a spec for review before it is…]]

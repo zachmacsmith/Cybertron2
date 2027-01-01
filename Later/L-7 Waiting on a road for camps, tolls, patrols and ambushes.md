@@ -25,6 +25,7 @@ Waiting on a road for camps, tolls, patrols and ambushes (bandits)
 
 
 ## Mentioned by
+- [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
 - [[Proposal meetings on the road (travellers, lost herds, ambushes)|Proposal: meetings on the road (travellers, lost herds, ambushes)]]
 - [[Roads stretches, landmarks, crossing and meetings|Roads: stretches, landmarks, crossing and meetings]]
 - [[04 Land, features, climate and settlement (the land and place layers)|04: Land, features, climate and settlement (the land and place layers)]]
