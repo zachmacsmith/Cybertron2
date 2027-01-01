@@ -14,6 +14,7 @@ Agents' verbs (each one call; see .claude/skills/records/SKILL.md):
   sweep | sweep --finish   (by hand: tools/records_sweep.py)
   returns [--since DATE] | returns --take ANSWERS   (ideas that come back: tools/records_returns.py)
   bug new|seen|check|confirm|shut | bugs [--version V] | change new|import|release | changes   (tools/records_register.py)
+  pin ID --for next|after|later | version [NAME] | version new|release NAME                         (tools/records_pins.py)
   tree ID | area NAME | find WORDS | surface ID | status [--owner O] [--differ] | brief | digest
   new KIND --title T [--owner O] [--parent P] [--text X] [field=value ...]
   set ID field=value ...  |  link ID EDGE OTHER [--reason R]  |  close ID --by agent|zach|default|relayed [--note N]
@@ -1340,7 +1341,7 @@ def _attribution(agent: str = "") -> list:
 
 # ---------------------------------------------------------------------- land (WB-3; DR-2 (2); DE-5)
 # What a records-only pull request may hold: records-automerge.yml merges one that touches nothing else (`records scope`).
-RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides|histories|leads)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json)$"
+RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides|histories|leads)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json|planned_versions\.json)$"
                        r"|docs/coord/BOARD\.md$|docs/review/)")
 
 
@@ -1680,6 +1681,8 @@ def check(strict=False) -> int:
         if it["kind"] == "decision" and it.get("created", "") >= "2026-11-20" and not it.get("area") \
                 and "[no spec]" not in it.get("body", ""):
             soft.append(f"{it['id']}: a decision with no area")
+    import records_pins
+    hard += records_pins.problems(items)
     for f in hard:
         print("ERROR " + f)
     for f in soft:
@@ -2145,6 +2148,8 @@ def main(argv=None) -> int:
     s.add_argument("--dir", default="")
     import records_register
     records_register.add_parsers(sub)
+    import records_pins
+    records_pins.add_parsers(sub)
     s.add_argument("--due", action="store_true", help="only say whether enough is new to be worth it")
     s = sub.add_parser("reply")
     s.add_argument("id")
@@ -2296,6 +2301,9 @@ def _run(a) -> int:
         return {"flags": lambda: F.cmd_flags(a.x, a.all, a.sources), "flag": lambda: F.cmd_flag(a), "reply": lambda: F.cmd_reply(a.id, a.text, a.to),
                 "settle": lambda: F.cmd_end("settle", a.ids, a.why, a.asked), "reject": lambda: F.cmd_end("reject", a.ids, a.why),
                 "group": lambda: F.cmd_group(a.name, a.ids)}[c]()
+    if c in ("pin", "version"):
+        import records_pins
+        return records_pins.run(a)
     if c in ("bug", "bugs", "change", "changes", "change-check"):
         import records_register
         return records_register.run(a)
