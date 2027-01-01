@@ -9,7 +9,7 @@ updated: "2027-01-01"
 
 *active · site (c2viz, session "Cybertron website") · touched 1 Jan (365 days ago)*
 
-> **Next:** Waiting on Zach ([[QE-6 Whether to put the new site's extra files on Hugging Face|QE-6]]): the combined charts file on the Hub, and a local test on one run of a few table files arranged by day, read in parts by the browser, instead of 80-160 small files a run (revised 1 Jan; small files only if the tables are clearly slower). Then the general builder, the map's stored layout, and a pull request with Zach's word. The new site (c2viz/site/society, built under new/) works from the Hub on the branch.
+> **Next:** Waiting on Zach ([[QE-6 Whether to put the new site's extra files on Hugging Face|QE-6]]): tables arranged by day recommended for the run page (proposals/site_run_files.md, built and timed on two runs), and the combined charts file. Then the general builder on a third run, the map's stored layout, and a pull request with Zach's word. The new site is on the branch under new/.
 
 ## What it is
 The Cybertron 2 website: home, runs page, run explorer with each day's messages; viewer files on the Hub so it runs with no server (static on Netlify)
@@ -80,6 +80,7 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - [[OR-10 Set up the two engine lines, frozen and next, with runs labelled by…|Set up the two engine lines, frozen and next, with runs labelled by… (OR-10)]]
 - [[The bug register as entries|The bug register as entries]]
 - [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]
+- [[The run page's files on the Hub tables arranged by day, rather than…|The run page's files on the Hub: tables arranged by day, rather than…]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]
 - [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]
 - *and 3 index or audit notes*
