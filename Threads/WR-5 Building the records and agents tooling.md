@@ -9,7 +9,7 @@ updated: "2027-01-01"
 
 *active · critic · touched 1 Jan (365 days ago)*
 
-> **Next:** MERGED: 191, 192, 193, 138, 196, 197, 198, 199, 201, 203. Waits on Zach: whether the website's written history (docs/cybertron2/outlines/[[W-28 The Cybertron 2 website|W-28]].md, sent 31 Dec and again 1 Jan) is good enough to repeat; then four more, about 95,000 tokens each, and the 550 loose decisions, asks and notes placed by a model, estimated 250,000. Also waiting: [[WR-6 Every optional setting answered by every world, and counted|WR-6]]'s loader on arch and c2viz; [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|OC-1]] on returns Zach names
+> **Next:** Building: histories in two layers, kept up by themselves (Zach, 1 Jan: yes), tried on the website thread ([[W-28 The Cybertron 2 website|W-28]]) first; other threads are not begun until he has read that one. Then the 550 loose decisions, asks and notes, estimated 250,000 tokens. Also waiting: [[WR-6 Every optional setting answered by every world, and counted|WR-6]]'s loader on arch and c2viz; [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|OC-1]] on returns Zach names
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in
@@ -25,7 +25,7 @@ Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the b
 ## Linked
 - parent: [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]
 - under it: [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
-- under it: [[OC-2 Fix what is wrong with the website's written history and write it…|Fix what is wrong with the website's written history and write it… (OC-2)]] (open)
+- under it: [[OC-2 Fix what is wrong with the website's written history and write it…|Fix what is wrong with the website's written history and write it… (OC-2)]] (closed)
 - under it: [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]] (closed)
 
 

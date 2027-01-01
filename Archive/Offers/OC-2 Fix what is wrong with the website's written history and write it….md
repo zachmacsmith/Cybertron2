@@ -1,13 +1,13 @@
 ---
 id: OC-2
 kind: offer
-state: open
+state: closed
 updated: "2027-01-01"
 ---
 
 # Fix what is wrong with the website's written history and write it… (OC-2)
 
-*open · records-build*
+*closed, by zach · records-build*
 
 ## The offer
 
@@ -17,6 +17,8 @@ updated: "2027-01-01"
 **Default:** ask Zach
 
 **Default applies on:** 2027-01-08
+
+**Zach's answer:** Yes
 
 
 ## Linked
