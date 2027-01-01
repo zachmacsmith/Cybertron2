@@ -2,7 +2,7 @@
 id: BC-24
 kind: bug
 state: open
-updated: "2026-12-27"
+updated: "2027-01-01"
 ---
 
 # A private answer given in the morning's talk mostly never reaches the… (BC-24)
@@ -26,3 +26,7 @@ updated: "2026-12-27"
 
 ## Linked
 - parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[83. Twenty rules written blind from the wiki what they found, and…|83. Twenty rules written blind from the wiki: what they found, and…]]

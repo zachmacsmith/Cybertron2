@@ -28,4 +28,5 @@ Zach, 27 Dec: 'searching runs for bugs (or maybe even randomly selecting models 
 - [[Leads what the checks find, sorted into the bug register by an…|Leads: what the checks find, sorted into the bug register by an…]]
 - [[The bug register as entries|The bug register as entries]]
 - [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]
+- [[Mechanic trials small worlds that force one mechanic, and place a…|Mechanic trials: small worlds that force one mechanic, and place a…]]
 - [[Regular sweeps tidying old threads, and the lists they fill|Regular sweeps: tidying old threads, and the lists they fill]]

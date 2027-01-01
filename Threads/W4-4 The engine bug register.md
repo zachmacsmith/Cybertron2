@@ -22,6 +22,13 @@ started
 - under it: [[B4-1 An act planned after the day's units are used up is dropped without a…|An act planned after the day's units are used up is dropped without a… (B4-1)]] (open)
 - under it: [[B4-2 A guest who finds no bed sleeps outdoors and is not told why|A guest who finds no bed sleeps outdoors and is not told why (B4-2)]] (open)
 - under it: [[B4-3 Company named for work or a walk is dropped without a word|Company named for work or a walk is dropped without a word (B4-3)]] (open)
+- under it: [[B4-4 One member sleeping without a fire makes the whole household's food…|One member sleeping without a fire makes the whole household's food… (B4-4)]] (open)
+- under it: [[B4-5 A person whose model changes loses the memory they wrote, most often…|A person whose model changes loses the memory they wrote, most often… (B4-5)]] (open)
+- under it: [[B4-6 A memory over its limit is cut off and the person is not told|A memory over its limit is cut off and the person is not told (B4-6)]] (open)
+- under it: [[B4-7 Spoken and private words past 600 letters are cut off without a word|Spoken and private words past 600 letters are cut off without a word (B4-7)]] (open)
+- under it: [[B4-8 Someone given goods on the day they set off is never told of it|Someone given goods on the day they set off is never told of it (B4-8)]] (open)
+- under it: [[B4-9 A person's fourth private message in one reply is dropped without a…|A person's fourth private message in one reply is dropped without a… (B4-9)]] (open)
+- under it: [[B4-10 On day 1 the people named as working a weir are refused|On day 1 the people named as working a weir are refused (B4-10)]] (open)
 - under it: [[BC-1 A father is told of a birth he was not there for|A father is told of a birth he was not there for (BC-1)]] (open)
 - under it: [[BC-2 A fire in the open is accepted on a dry night's fuel, then silently…|A fire in the open is accepted on a dry night's fuel, then silently… (BC-2)]] (open)
 - under it: [[BC-3 A fire in the open does not warm someone with no tent or bedroll|A fire in the open does not warm someone with no tent or bedroll (BC-3)]] (open)
@@ -89,6 +96,13 @@ started
 - [[B4-1 An act planned after the day's units are used up is dropped without a…|An act planned after the day's units are used up is dropped without a… (B4-1)]]
 - [[B4-2 A guest who finds no bed sleeps outdoors and is not told why|A guest who finds no bed sleeps outdoors and is not told why (B4-2)]]
 - [[B4-3 Company named for work or a walk is dropped without a word|Company named for work or a walk is dropped without a word (B4-3)]]
+- [[B4-4 One member sleeping without a fire makes the whole household's food…|One member sleeping without a fire makes the whole household's food… (B4-4)]]
+- [[B4-5 A person whose model changes loses the memory they wrote, most often…|A person whose model changes loses the memory they wrote, most often… (B4-5)]]
+- [[B4-6 A memory over its limit is cut off and the person is not told|A memory over its limit is cut off and the person is not told (B4-6)]]
+- [[B4-7 Spoken and private words past 600 letters are cut off without a word|Spoken and private words past 600 letters are cut off without a word (B4-7)]]
+- [[B4-8 Someone given goods on the day they set off is never told of it|Someone given goods on the day they set off is never told of it (B4-8)]]
+- [[B4-9 A person's fourth private message in one reply is dropped without a…|A person's fourth private message in one reply is dropped without a… (B4-9)]]
+- [[B4-10 On day 1 the people named as working a weir are refused|On day 1 the people named as working a weir are refused (B4-10)]]
 - [[BC-1 A father is told of a birth he was not there for|A father is told of a birth he was not there for (BC-1)]]
 - [[BC-2 A fire in the open is accepted on a dry night's fuel, then silently…|A fire in the open is accepted on a dry night's fuel, then silently… (BC-2)]]
 - [[BC-3 A fire in the open does not warm someone with no tent or bedroll|A fire in the open does not warm someone with no tent or bedroll (BC-3)]]
@@ -108,11 +122,4 @@ started
 - [[BC-17 Resending the plan at talk time adds the household's rules a second…|Resending the plan at talk time adds the household's rules a second… (BC-17)]]
 - [[BC-18 Not done by the rules does not say whose act failed|"Not done by the rules" does not say whose act failed (BC-18)]]
 - [[BC-19 make snares tends the household's line instead|"make snares" tends the household's line instead (BC-19)]]
-- [[BC-20 Raw building ids are printed to people|Raw building ids are printed to people (BC-20)]]
-- [[BC-21 An empty pin|An empty pin (BC-21)]]
-- [[BC-22 The partner line outlives the partner's death|The partner line outlives the partner's death (BC-22)]]
-- [[BC-23 The weight limit is checked when the journey is chosen, not at…|The weight limit is checked when the journey is chosen, not at… (BC-23)]]
-- [[BC-24 A private answer given in the morning's talk mostly never reaches the…|A private answer given in the morning's talk mostly never reaches the… (BC-24)]]
-- [[BC-25 People at home do not know the hearth lights itself|People at home do not know the hearth lights itself (BC-25)]]
-- [[BC-26 The evening does not say how many private messages are left|The evening does not say how many private messages are left (BC-26)]]
-- … and 20 more
+- … and 27 more

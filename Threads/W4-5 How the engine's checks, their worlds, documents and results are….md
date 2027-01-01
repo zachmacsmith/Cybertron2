@@ -27,13 +27,17 @@ steps 1 and 2 built and tried on eleven runs: 7 of 9 found again, three new smal
 - under it: [[LR-11 Runs on Hugging Face labelled by what they are for|Runs on Hugging Face labelled by what they are for (LR-11)]] (open)
 - under it: [[Q4-4 Whether to adopt one structure for the engine's checks, their worlds…|Whether to adopt one structure for the engine's checks, their worlds… (Q4-4)]] (closed)
 - under it: [[Q4-5 Whether the first journal rules earned going on|Whether the first journal rules earned going on (Q4-5)]] (open)
-- under it: [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]] (queued)
+- under it: [[W4-6 More invariants for a run's journal, written blind from the wiki and…|More invariants for a run's journal, written blind from the wiki and… (W4-6)]] (active)
+- under it: [[W4-7 Small worlds that test one mechanic at several levels, so a failure…|Small worlds that test one mechanic at several levels, so a failure… (W4-7)]] (active)
+- under it: [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]] (active)
 
 
 ## Mentioned by
 - [[D4-128 The checks start with two steps, then stop to be judged|The checks start with two steps, then stop to be judged (D4-128)]]
 - [[Q4-4 Whether to adopt one structure for the engine's checks, their worlds…|Whether to adopt one structure for the engine's checks, their worlds… (Q4-4)]]
 - [[Q4-5 Whether the first journal rules earned going on|Whether the first journal rules earned going on (Q4-5)]]
+- [[W4-6 More invariants for a run's journal, written blind from the wiki and…|More invariants for a run's journal, written blind from the wiki and… (W4-6)]]
+- [[W4-7 Small worlds that test one mechanic at several levels, so a failure…|Small worlds that test one mechanic at several levels, so a failure… (W4-7)]]
 - [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]]
 - [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]]
 - [[LR-11 Runs on Hugging Face labelled by what they are for|Runs on Hugging Face labelled by what they are for (LR-11)]]
@@ -46,6 +50,7 @@ steps 1 and 2 built and tried on eleven runs: 7 of 9 found again, three new smal
 - [[The bug register as entries|The bug register as entries]]
 - [[Capability-driven development a card for every mechanic, a pipeline…|Capability-driven development: a card for every mechanic, a pipeline…]]
 - [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]
+- [[Mechanic trials small worlds that force one mechanic, and place a…|Mechanic trials: small worlds that force one mechanic, and place a…]]
 - [[Regular sweeps tidying old threads, and the lists they fill|Regular sweeps: tidying old threads, and the lists they fill]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[82. The world list and the first journal rules what they found|82. The world list and the first journal rules: what they found]]
