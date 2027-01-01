@@ -61,3 +61,19 @@ def test_only_trusted_rules_make_leads(monkeypatch):
     assert got["commit"] == "a" * 12 and [f["rule"] for f in got["found"]] == ["goods"] and "milk" not in got["looked"]
     monkeypatch.setitem(L.R.STATE, "goods", "trial")
     assert not L.read("r")["found"]
+
+
+def test_the_nightly_reads_new_runs_first_and_one_that_fails_stops_nothing(monkeypatch, tmp_path):
+    (tmp_path / "older.txt").write_text("long_ago\n")
+    L.save({**run("stale"), "rules": "before"}, tmp_path)
+    L.save({**run("fresh"), "rules": L.stamp()}, tmp_path)
+    monkeypatch.setattr(L, "published", lambda: ["bad", "fresh", "good", "long_ago", "stale", "zzz"])
+    monkeypatch.setattr(L, "fetch", lambda r, d: r)
+
+    def read(r, only=None):
+        if r == "bad":
+            raise OSError("no journal")
+        return {**run(r), "rules": L.stamp()}
+    monkeypatch.setattr(L, "read", read)
+    done, left, failed = L.read_new(tmp_path, most=3)
+    assert done == ["good", "zzz"] and left == ["stale"] and list(failed) == ["bad"]

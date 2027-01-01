@@ -2,6 +2,7 @@
 
 python3 -m checks leads read RUN...          read runs' journals; one file a run in docs/cybertron2/leads/runs/, written again whenever a rule changes
 python3 -m checks leads                      the page docs/cybertron2/leads/README.md, and what waits for a verdict
+python3 -m checks leads new [--most N]        read the published runs not read yet, or read by older rules (the nightly job)
 python3 -m checks leads bug ID RUN...        the checks whose failures led to this bug, run again on these runs (give it runs of the fixed version)
 
 A lead is one rule and one kind of break at one commit, never a single hit. Nothing here decides anything: the verdicts are written by
@@ -67,6 +68,49 @@ def save(r, here=HERE) -> Path:
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n")
     return p
+
+
+TREE = "https://huggingface.co/api/datasets/zachmacsmith/cybertron2-runs/tree/main/runs?limit=1000"
+
+
+def published() -> list:
+    """The runs in the data set, from its public listing."""
+    import re
+    import urllib.request
+    out, url = [], TREE
+    while url:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "checks"}), timeout=60) as r:
+            out += [x["path"].split("/")[-1] for x in json.load(r) if x.get("type") == "directory"]
+            m = re.search(r'<([^>]+)>; rel="next"', r.headers.get("Link") or "")
+            url = m.group(1) if m else None
+    return sorted(out)
+
+
+def fetch(run, to) -> Path:
+    """A published run's record, downloaded."""
+    from huggingface_hub import snapshot_download
+    at = snapshot_download(repo_id="zachmacsmith/cybertron2-runs", repo_type="dataset", local_dir=str(to), token=False,
+                           allow_patterns=[f"runs/{run}/journal/*", f"runs/{run}/run.json"])
+    return Path(at) / "runs" / run
+
+
+def read_new(here=HERE, most=20) -> tuple:
+    """Published runs with no findings here, then those read by older rules, one at a time: (read, left for next time, failed {run: why}).
+    Runs named in older.txt were published before the leads began, and are read only when asked for."""
+    import tempfile
+    have = {p.stem: json.loads(p.read_text())["rules"] for p in (here / "runs").glob("*.json")}
+    old = set((here / "older.txt").read_text().split()) if (here / "older.txt").exists() else set()
+    names = published()
+    todo = [r for r in names if r not in have and r not in old] + [r for r in names if r in have and have[r] != stamp()]
+    done, failed = [], {}
+    for run in todo[:most]:
+        with tempfile.TemporaryDirectory() as d:
+            try:
+                save(read(fetch(run, d)), here)
+                done.append(run)
+            except Exception as e:                      # noqa: BLE001 (one run that cannot be read does not stop the rest: it is named)
+                failed[run] = f"{type(e).__name__}: {str(e)[:120]}"
+    return done, todo[most:], failed
 
 
 # ---------------------------------------------------------------------- verdicts
@@ -229,6 +273,11 @@ def main(args) -> int:
         with ProcessPoolExecutor(4) as ex:
             for r in ex.map(read, args.rest):
                 print(save(r, here))
+    if args.what == "new":
+        done, left, failed = read_new(here, args.most)
+        print(f"read {len(done)}: {', '.join(done) or 'none'}" + (f"; {len(left)} left for next time" if left else ""))
+        for r, why in failed.items():
+            print(f"could not read {r}: {why}")
     reads = [json.loads(p.read_text()) for p in sorted((here / "runs").glob("*.json"))]
     old = [r["run"] for r in reads if r["rules"] != stamp()]
     if old:

@@ -2,7 +2,7 @@
 python3 -m checks worlds [--measure] [--days N]                                every world has one job; what each exercises
 python3 -m checks trials [NAME ...] [--levels script told wants need] [--models M ...] [--times N] [--out DIR] [--json FILE]
                                                                                one mechanic each, and the level at which it fails
-python3 -m checks leads [read RUN... | bug ID RUN...]                           what the rules found, grouped, and what waits for a verdict"""
+python3 -m checks leads [read RUN... | new | bug ID RUN...]                      what the rules found, grouped, and what waits for a verdict"""
 import argparse
 import dataclasses
 import json
@@ -56,7 +56,8 @@ def main() -> int:
     a.add_argument("--out")
     a.add_argument("--json")
     a = s.add_parser("leads")
-    a.add_argument("what", nargs="?", choices=["read", "bug"])
+    a.add_argument("what", nargs="?", choices=["read", "new", "bug"])
+    a.add_argument("--most", type=int, default=20)
     a.add_argument("rest", nargs="*")
     a.add_argument("--dir")
     args = p.parse_args()
