@@ -230,7 +230,7 @@ def build(c):
                      it.get("owner", ""), int(not it["_branch"]), "[]"))
         et += [(i, t) for t in up]
     import records_runs
-    es, ts = (a + b for a, b in zip(records_runs.entries(), records_history.turn_entries(), strict=True))
+    es, ts = records_runs.entries()
     ents, et = ents + es, et + ts
     c.executemany("insert into entries values(?,?,?,?,?,?,?,?,?,?)", ents)
     c.executemany("insert into entry_threads values(?,?)", et)

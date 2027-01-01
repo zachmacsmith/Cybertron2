@@ -1,5 +1,7 @@
 """A thread's history in steps (WR-5): begun, written inside, read cold, mended, kept, and taken on without what was finished being touched. The models are
 played by what they would answer. On a clone of a scratch repository; no network."""
+import datetime as dt
+import itertools
 import json
 import os
 import subprocess
@@ -61,7 +63,7 @@ def begun(w, d):
 
 def test_a_history_is_begun_read_and_kept(w, tmp_path):
     out = begun(w, tmp_path)
-    assert "2 steps, 2 of them written now; 1 decisions, 1 with their reason; a new reader could follow every step" in out
+    assert "2 steps, 1 decisions, 1 with their reason; a new reader could follow every step" in out
     page = rec(w, E, "open", "W-7", "steps")
     assert "1. Step from 1" in page and "still under way" in page and "Why:" not in page
     one = rec(w, E, "open", "W-7", "step", "1")
@@ -70,7 +72,7 @@ def test_a_history_is_begun_read_and_kept(w, tmp_path):
     assert "history, 2 steps" in rec(w, E, "open", "W-7") and "has steps 1 to 2" in rec(w, E, "open", "W-7", "step", "9", check=False)
     text = (w / "docs/cybertron2/histories/W-7.md").read_text()
     assert "## In a minute" in text and "may be wrong" in text
-    assert "up to date" in history(w, tmp_path / "b")
+    assert "every step that has ended has been read" in history(w, tmp_path / "b")
 
 
 def test_a_reader_who_is_lost_sends_it_back_once_and_then_it_is_marked(w, tmp_path):
@@ -79,36 +81,116 @@ def test_a_reader_who_is_lost_sends_it_back_once_and_then_it_is_marked(w, tmp_pa
     answer(w, tmp_path, {"steps": [{"step": k, "start": "", "decisions": [], "end": ""} for k in (1, 2)]})
     assert "lost at: wick" in answer(w, tmp_path, heard(1, 2, s1=["wick"]))
     assert "lost at: wick" in (tmp_path / "task.md").read_text()
-    assert "reader that has not seen them" in answer(w, tmp_path, {"aim": "Light.", "steps": [{"step": 1, **STEP, "title": "Mended"}]})
+    assert "a reader that has seen none of the work" in answer(w, tmp_path, {"aim": "Light.", "steps": [{"step": 1, **STEP, "title": "Mended"}]})
     out = answer(w, tmp_path, heard(1, 2, s1=["wick"]))
     assert "still unclear to a new reader: step 1" in out and "1. Mended" in rec(w, E, "open", "W-7", "steps") and "marked unclear" in rec(w, E, "open", "W-7", "steps")
     assert "unclear to a new reader in step 1" in rec(w, E, "flags", "W-7")
 
 
-def test_it_goes_on_from_the_last_step_and_leaves_the_others_alone(w, tmp_path):
-    begun(w, tmp_path)
-    before = json.loads((w / "docs/cybertron2/histories/W-7.json").read_text())
-    rec(w, E, "commit", "--type", "record", "--thread", "W-7", "-m", "kept")
-    assert Y.load is not None and "is due" not in rec(w, E, "commit", "--type", "check", "--thread", "W-7", "-m", "x", "--body", "Cause: a", _code(w, "a"))
-    rec(w, E, "turn", "W-7", "Selling candles", "--why", "there are more candles than the hall needs")
-    assert "W-7's history is due: the thread has turned" in rec(w, E, "commit", "--type", "record", "--thread", "W-7", "-m", "turned")
-    d = tmp_path / "on"
-    history(w, d)
-    es = (d / "entries.txt").read_text().strip().split("\n")
-    assert "change 10 " not in es[0] and any("TURN: Selling candles" in x for x in es)               # only what follows the last finished step
-    n = next(k for k, x in enumerate(es, 1) if "TURN:" in x)
-    new = [{**s, "start": "", "decisions": [choice(n, "too many", "more candles than the hall needs")] if k else [], "end": ""} for k, s in enumerate(steps(1, n))]
-    answer(w, d, {"aim": "Light.", "steps": new})
-    assert (d / "ask.txt").read_text() == "Steps 2, 3\n"
-    answer(w, d, heard(2, 3))
-    after = json.loads((w / "docs/cybertron2/histories/W-7.json").read_text())
-    assert len(after["steps"]) == 3 and after["steps"][0] == before["steps"][0]
-    assert "more candles than the hall needs" in rec(w, E, "open", "W-7", "step", "3")
+NOW = {"title": "Lighting the hall", "for": "The hall was dark.", "changed": "People can see.", "decisions": [{"chose": "Candles are used.", "instead": "Oil.", "why": "oil is dear", "entry": ""}]}
 
 
-def _code(w, name):
-    (w / f"cybertron2/{name}.py").write_text("x = 1\n")
-    return f"cybertron2/{name}.py"
+def step(w, a, *more, check=True):
+    (w / ".git/s.json").write_text(json.dumps(a))
+    r = subprocess.run([sys.executable, "tools/records.py", "step", "W-7", ".git/s.json", *more], cwd=w, env=E, capture_output=True, text=True)
+    assert not check or r.returncode == 0, r.stdout + r.stderr
+    return r.stdout + r.stderr
+
+
+MINUTE = itertools.count(1)
+
+
+def work(w, n, what="change"):
+    """Commits by the agent at work, a minute apart."""
+    for k in range(n):
+        at = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=600 - next(MINUTE))).strftime("%Y-%m-%dT%H:%M:00Z")
+        (w / f"cybertron2/{what}{k}.py").write_text(f"x = '{what}{k}'\n")
+        rec(w, {**E, "GIT_AUTHOR_DATE": at, "GIT_COMMITTER_DATE": at}, "commit", "--type", "build", "--thread", "W-7", "-m", f"{what} {k}", f"cybertron2/{what}{k}.py")
+
+
+def kept(w):
+    return json.loads((w / "docs/cybertron2/histories/W-7.json").read_text())
+
+
+def test_the_agent_at_work_begins_goes_on_and_ends_a_step(w):
+    work(w, 3)
+    form = rec(w, E, "step", "W-7")
+    assert "has no history yet" in form and "You were there" in form and "Write this as JSON" in form
+    assert "needs `aim`" in step(w, {"now": NOW}, check=False)
+    assert "step 1 written" in step(w, {"aim": "Light.", "now": NOW})
+    assert "earlier entries are not told here" in rec(w, E, "open", "W-7", "steps")                  # an old thread's past is not made up
+    work(w, 2, "more")
+    form = rec(w, E, "step", "W-7")
+    assert "Candles are used. Why: oil is dear" in form and "more 1" in form and "change 2" not in form
+    first = sh(w, "git", "rev-parse", "HEAD")
+    out = step(w, {"now": {"decisions": []}, "ended": "There are more candles than the hall needs.", "next": {"title": "Selling candles", "for": "There is a surplus.", "from": first}})
+    assert "step 1 written, and step 2 begun: Selling candles" in out
+    h = kept(w)
+    assert [s["title"] for s in h["steps"]] == ["Lighting the hall", "Selling candles"] and len(h["steps"][0]["decisions"]) == 1
+    assert "more 1" in rec(w, E, "open", "W-7", "step", "2", "entries") and "more 1" not in rec(w, E, "open", "W-7", "step", "1", "entries")
+    assert "nobody has read it cold" in rec(w, E, "commit", "--type", "record", "--thread", "W-7", "-m", "kept")
+    before = h["steps"][0]
+    step(w, {"now": {"changed": "Half are sold.", "decisions": []}})
+    assert kept(w)["steps"][0] == before                                                           # what has ended is not written again
+
+
+def test_a_step_its_agent_wrote_is_read_cold_and_said_again_once(w, tmp_path):
+    work(w, 3)
+    step(w, {"aim": "Light.", "now": NOW, "ended": "Done.", "next": {"title": "Selling", "for": "A surplus."}})
+    history(w, tmp_path)
+    assert (tmp_path / "ask.txt").read_text() == "Steps 1\n"
+    out = answer(w, tmp_path, heard(1, s1=["wick"]))
+    assert "not clear" in out and "--mend 1" in out and "unclear" not in kept(w)["steps"][0]
+    step(w, {"changed": "People can see at night."}, "--mend", "1")
+    history(w, tmp_path)
+    answer(w, tmp_path, heard(1))
+    assert kept(w)["steps"][0]["read"] is True and "People can see at night." in rec(w, E, "open", "W-7", "steps")
+    assert "every step that has ended has been read" in history(w, tmp_path)
+
+
+def test_a_step_is_sent_back_when_too_much_or_not_there(w):
+    work(w, 3)
+    many = [{"chose": f"Choice {k}.", "why": ""} for k in range(6)]
+    assert "at most 5" in step(w, {"aim": "x", "now": {**NOW, "decisions": many}}, check=False)
+    assert "is no entry of W-7" in step(w, {"aim": "x", "now": {**NOW, "decisions": [{"chose": "a", "why": "", "entry": "abcdef12"}]}}, check=False)
+    assert "needs a title" in step(w, {"aim": "x", "now": NOW, "ended": "Done.", "next": {}}, check=False)
+    assert not (w / "docs/cybertron2/histories/W-7.json").exists()
+    step(w, {"aim": "x", "now": {**NOW, "from": "start"}})
+    assert "not told here" not in rec(w, E, "open", "W-7", "steps")
+
+
+# ---------------------------------------------------------------------- before the context is summarised
+def hook(w, what, **kw):
+    r = subprocess.run([sys.executable, "tools/records_hooks.py", what], cwd=w, env=E, capture_output=True, text=True, input=json.dumps({"session_id": "a", "trigger": "auto", **kw}))
+    assert r.returncode == 0, r.stderr
+    return json.loads(r.stdout) if r.stdout.strip() else {}
+
+
+def test_a_summary_waits_until_the_step_is_written(w):
+    work(w, 3)
+    assert hook(w, "before-summary")["decision"] == "block"
+    say = hook(w, "before-summary-tell")["hookSpecificOutput"]["additionalContext"]
+    assert "records.py step W-7" in say and hook(w, "before-summary-tell") == {}                      # said once
+    assert hook(w, "before-summary")["decision"] == "block"
+    step(w, {"aim": "Light.", "now": NOW})
+    assert hook(w, "before-summary") == {} and "was summarised before" not in rec(w, E, "brief")
+    assert hook(w, "before-summary") == {}                                                           # nothing new since
+    work(w, 3, "later")
+    assert hook(w, "before-summary")["decision"] == "block"
+    rec(w, E, "step", "W-7", "--same")
+    assert hook(w, "before-summary") == {}
+
+
+def test_a_summary_is_not_held_for_ever_nor_when_it_need_not_be(w):
+    assert hook(w, "before-summary") == {}                                                           # no work of its own
+    work(w, 3)
+    assert hook(w, "before-summary", trigger="manual") == {} and hook(w, "before-summary", agent_id="x") == {}
+    assert [bool(hook(w, "before-summary")) for _ in range(9)] == [True] * 8 + [False]
+    assert "summarised before W-7's step was written" in rec(w, E, "brief")
+    step(w, {"aim": "Light.", "now": NOW})
+    assert "summarised before" not in rec(w, E, "brief")
+    r = subprocess.run([sys.executable, "tools/records_hooks.py", "before-summary"], cwd=w, env=E, capture_output=True, text=True, input="not json")
+    assert r.returncode == 0 and r.stdout == ""
 
 
 @pytest.mark.parametrize("a, says", [

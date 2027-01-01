@@ -817,6 +817,9 @@ def cmd_brief(web):
           "`records commit` (skill: .claude/skills/records). A promise or offer in a reply needs a record (stop check).")
     for line in main_news():
         print(line)
+    import records_hooks
+    for t in records_hooks.missed():
+        print(f"! Your context was summarised before {t}'s step was written. While the summary is fresh: python3 tools/records.py step {t}")
     import records_flags
     flags = records_flags.pooled(records_flags.for_me(records_flags.load()))
     if flags:
@@ -2102,10 +2105,11 @@ def main(argv=None) -> int:
     s.add_argument("thread")
     s.add_argument("--dir", default="")
     s.add_argument("--take", default="")
-    s = sub.add_parser("turn", help="this thread now does something else: say what, and why")
+    s = sub.add_parser("step", help="the step your thread is in: what is written, what is new, and the form; with FILE, takes it")
     s.add_argument("thread")
-    s.add_argument("now")
-    s.add_argument("--why", required=True)
+    s.add_argument("file", nargs="?", default="", help="the JSON, or - for what is piped in")
+    s.add_argument("--same", action="store_true", help="nothing worth adding")
+    s.add_argument("--mend", type=int, default=0, metavar="K", help="say step K again, as its reader was lost")
     s = sub.add_parser("place", help="commits filed on the wrong thread, or on none, put on theirs")
     s.add_argument("entries", nargs="+")
     s.add_argument("--on", required=True)
@@ -2280,9 +2284,9 @@ def _run(a) -> int:
     if c == "returns":
         import records_returns
         return records_returns.cmd_returns(a.since, a.dir, a.take)
-    if c in ("history", "turn", "place"):
+    if c in ("history", "step", "place"):
         import records_history as Y
-        return {"history": lambda: Y.cmd_history(a.thread, a.dir, a.take), "turn": lambda: Y.cmd_turn(a.thread, a.now, a.why),
+        return {"history": lambda: Y.cmd_history(a.thread, a.dir, a.take), "step": lambda: Y.cmd_step(a.thread, a.file, a.same, a.mend),
                 "place": lambda: Y.cmd_place(a.entries, a.on, a.why)}[c]()
     if c == "runs":
         import records_runs
