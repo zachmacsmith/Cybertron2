@@ -44,6 +44,7 @@ def head(run) -> dict:
 
     from c2viz.build import bundle
     H = json.loads((run.at / "viewer" / "head.json").read_text())
+    H["meta"]["source"] = run.name                                              # (older builds wrote the folder it was read from, on whose machine)
     if not shutil.which("node"):
         return H
     js = bundle()

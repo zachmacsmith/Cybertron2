@@ -39,7 +39,7 @@ def up(repo: str, out: Path, names: list, private: list) -> None:
     from huggingface_hub import HfApi
 
     from cybertron2.engine import exchange as EX
-    hits = [h for n in names for h in EX.scan(Path(out) / "runs" / n / "site", private)] if private else []
+    hits = [h for n in names for h in EX.scan(Path(out) / "runs" / n / "site", [*private, "/Users/", "/home/"])]
     if hits:
         raise RuntimeError(f"privacy gate: private strings found in {hits[:5]}: no page files uploaded")
     HfApi().upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(out), allow_patterns=[f"runs/{n}/site/**" for n in names],

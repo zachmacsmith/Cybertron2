@@ -732,6 +732,7 @@ const exHash = (d, f, v = EXV.view, m = EXV.m) => `#run-${slug(EXRUN)}/${v}${v =
 function EXPLORE(path) {
   const R0 = EXRUN; Promise.all([getEx("core")]).then(([D]) => {
     if (R0 !== EXRUN || !decodeURIComponent(location.hash).startsWith(`#run-${slug(EXRUN)}`)) return;
+    for (const p of Object.values(D.people)) p.par = p.par?.filter((q) => D.people[q]);          // parents who were never in the run are not followed
     EXV.D = D; let seg = path.split("/").filter(Boolean); if (seg[0] === "family") seg.unshift("charts"); EXV.view = XVIEWS.some(([k]) => k === seg[0]) ? seg.shift() : seg.length ? "transcript" : "charts"; if (EXV.view === "charts" && (BARE.test(seg[0]) || XNAMES[seg[0]])) EXV.m = seg.shift(); if (EXV.m === "score" && !D.gp || EXV.m === "heads" && !multiM()) EXV.m = "food"; if ($(".xp.ex")?.dataset.run !== EXRUN) exShell(D);
     // with no day named, the day most people died
     if (!seg.length) { const n = D.days.map((_, i) => D.ev.filter((e) => e.d === i && e.k === "death").length); seg = [`day-${(EXV.d ?? n.indexOf(Math.max(...n))) + 1}`]; }
