@@ -79,7 +79,7 @@ be better seeded as inherited knowledge and/or (b) be better signalled in the in
   of hay (10 kg) a night where there is no grass; the too-heavy prompt said 10 in all 3 cases where the day's plan had been to lead an ox (100).
 - **The harness is a barrier:** 12 kg, over the limit on foot, so fetching an ox from another village needs a pack or a cart first. Several households in run
   12 spent days on this.
-- **Use:** 4 trips with an ox in the two runs (18 in all 19 Wealdmarch runs), all by people of ox-keeping farms or those fetching for them.
+- **Use:** 3 trips with an ox in the two runs (18 in all 19 Wealdmarch runs).
 
 ## Related
 
