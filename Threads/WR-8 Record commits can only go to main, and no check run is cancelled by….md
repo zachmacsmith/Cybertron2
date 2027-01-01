@@ -1,15 +1,15 @@
 ---
 id: WR-8
 kind: thread
-state: queued
+state: active
 updated: "2027-01-01"
 ---
 
 # Record commits can only go to main, and no check run is cancelled by… (WR-8)
 
-*queued · critic · touched 1 Jan (365 days ago)*
+*active · critic · touched 1 Jan (365 days ago)*
 
-> **Next:** Build chat ([[WR-5 Building the records and agents tooling|WR-5]]) to build, in a pull request of its own; merging waits on Zach
+> **Next:** Built, in pull request 201, its checks running; merging waits on Zach. Once merged: each open branch takes main's tools to get the hooks; bench's and the craft-lines branch conflict with main in the engine, so they keep the old tools until they merge main
 
 ## What it is
 Zach, 1 Jan: 'is it possible to make it just not possible to try and push records commits to a branch that is not main? It refuses and says to put on main? And can it be done so prs / commits stop cancelling the checks on previous ones?' Plan
