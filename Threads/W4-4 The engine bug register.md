@@ -35,6 +35,7 @@ started
 - under it: [[B4-14 One who knows how to build a weir is not told that it wants a crew|One who knows how to build a weir is not told that it wants a crew (B4-14)]] (open)
 - under it: [[B4-15 Two people are told different amounts for the same weir, and not why|Two people are told different amounts for the same weir, and not why (B4-15)]] (open)
 - under it: [[B4-16 A morning stopped and resumed can lose private words and skip…|A morning stopped and resumed can lose private words and skip… (B4-16)]] (open)
+- under it: [[B4-17 A Haiku villager's memory of a stretch is cut at 150 words…|A Haiku villager's memory of a stretch is cut at 150 words… (B4-17)]] (open)
 - under it: [[BC-1 A father is told of a birth he was not there for|A father is told of a birth he was not there for (BC-1)]] (open)
 - under it: [[BC-2 A fire in the open is accepted on a dry night's fuel, then silently…|A fire in the open is accepted on a dry night's fuel, then silently… (BC-2)]] (open)
 - under it: [[BC-3 A fire in the open does not warm someone with no tent or bedroll|A fire in the open does not warm someone with no tent or bedroll (BC-3)]] (open)
@@ -115,6 +116,7 @@ started
 - [[B4-14 One who knows how to build a weir is not told that it wants a crew|One who knows how to build a weir is not told that it wants a crew (B4-14)]]
 - [[B4-15 Two people are told different amounts for the same weir, and not why|Two people are told different amounts for the same weir, and not why (B4-15)]]
 - [[B4-16 A morning stopped and resumed can lose private words and skip…|A morning stopped and resumed can lose private words and skip… (B4-16)]]
+- [[B4-17 A Haiku villager's memory of a stretch is cut at 150 words…|A Haiku villager's memory of a stretch is cut at 150 words… (B4-17)]]
 - [[BC-1 A father is told of a birth he was not there for|A father is told of a birth he was not there for (BC-1)]]
 - [[BC-2 A fire in the open is accepted on a dry night's fuel, then silently…|A fire in the open is accepted on a dry night's fuel, then silently… (BC-2)]]
 - [[BC-3 A fire in the open does not warm someone with no tent or bedroll|A fire in the open does not warm someone with no tent or bedroll (BC-3)]]
@@ -127,5 +129,4 @@ started
 - [[BC-10 Every household head is shown other households' rule breaches|Every household head is shown other households' rule breaches (BC-10)]]
 - [[BC-11 A herded herd stops trampling but the sign still says it is trampling|A herded herd stops trampling but the sign still says it is trampling (BC-11)]]
 - [[BC-12 Deaths by beasts, poison, childbirth and the road make no death event|Deaths by beasts, poison, childbirth and the road make no death event (BC-12)]]
-- [[BC-13 Killed on the day's first act, one is found dead at home, unhurt|Killed on the day's first act, one is found dead at home, unhurt (BC-13)]]
-- … and 33 more
+- … and 34 more

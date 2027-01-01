@@ -18,4 +18,5 @@ The limit is named when the memory is asked for. A text more than 15% over it is
 
 
 ## Mentioned by
+- [[B4-17 A Haiku villager's memory of a stretch is cut at 150 words…|A Haiku villager's memory of a stretch is cut at 150 words… (B4-17)]]
 - [[83. Twenty rules written blind from the wiki what they found, and…|83. Twenty rules written blind from the wiki: what they found, and…]]
