@@ -1177,7 +1177,161 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
         return subject + ("\n\n" + body if body else "") + "\n\n" + "\n".join(trailers(agent, threads, events or {"builds": p.get("builds")}, card["code"]) + att)
     marked = [f for f in rec if os.path.exists(os.path.join(ROOT, f)) and re.search(rb"^(<<<<<<<|>>>>>>>) ", open(os.path.join(ROOT, f), "rb").read(), re.M)]
     if marked:
-        raise SystemExit(f"commit: two versions are still in {', '.join(marked)}: settle the lines between RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides|histories|leads)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json)$"
+        raise SystemExit(f"commit: two versions are still in {', '.join(marked)}: settle the lines between <<<<<<< and >>>>>>>")
+    for_code = text(code, {} if rec else p) if code else ""                                    # refused, if it is, before anything is sent
+    landed = True
+    if rec:
+        git("reset", "-q", "--", *rec)
+        landed = _straight_to_main(rec, text(rec, p or {"threads": threads}))
+    if code:
+        r = subprocess.run(["git", "commit", "-q", "-F", "-"], cwd=ROOT, input=for_code, text=True, capture_output=True)
+        if r.returncode:
+            raise SystemExit(r.stderr + r.stdout)
+        print(git("log", "--oneline", "-1").strip() + (" (the code, here)" if rec else ""))
+    if landed:
+        try:
+            os.remove(PENDING)
+        except OSError:
+            pass
+    if rec and landed:
+        bring_up(rec)
+    import records_history
+    records_history.say_due(threads)
+    return 0
+
+
+def _straight_to_main(rec, text) -> bool:
+    """The record files as they stand in this checkout, as one commit on main (WR-8): this branch gets no commit of them. Whether main took it."""
+    import tempfile
+    git("fetch", "-q", "origin", "main", check=True)
+    if unlanded():                                                                             # those a branch held from before go first
+        cmd_land()
+    with tempfile.TemporaryDirectory() as tmp:
+        def g(*a, stdin=None):
+            r = subprocess.run(["git", *a], cwd=ROOT, env={**os.environ, "GIT_INDEX_FILE": os.path.join(tmp, "index")}, input=stdin, capture_output=True, text=True)
+            if r.returncode:
+                raise SystemExit(f"commit: git {a[0]}: {r.stderr.strip()}")
+            return r.stdout.strip()
+        g("read-tree", "HEAD")
+        g("add", "-A", "--", *rec)
+        c = g("commit-tree", g("write-tree"), "-p", "HEAD", "-F", "-", stdin=text)             # on no branch: what is played onto main
+    for _ in range(8):
+        was = git("rev-parse", "origin/main").strip()
+        try:
+            done = _land_once("main", "origin/main", [(c, rec, [])], None, False, True, straight=True)
+        except Clash as e:                                                                     # main's text taken here, and both sides written into the files
+            bring_up(rec)
+            for f, t in e.args[1].items():
+                os.makedirs(os.path.dirname(os.path.join(ROOT, f)), exist_ok=True)
+                open(os.path.join(ROOT, f), "wb").write(t)
+            raise SystemExit(f"commit: main has changed the same lines of {', '.join(e.args[0])}. Nothing was committed. Both versions are in the file, between "
+                             "<<<<<<< (main's) and >>>>>>> (yours): settle them, and run the same command again.") from None
+        git("fetch", "-q", "origin", "main", check=True)
+        if done:
+            print(git("log", "-1", "--format=%h %s", "origin/main").strip() if done.startswith("landed") else "", done, sep="\n")
+            return True
+        if git("rev-parse", "origin/main").strip() == was:                                     # refused, not overtaken
+            print(_land_once("main", "origin/main", [(c, rec, [])], None, True, True, straight=True)
+                  + "\nThe push to main was refused, so they go by that pull request. Until it is merged your edits stay in the files here, uncommitted")
+            return False
+    raise SystemExit("commit: main kept moving. Nothing was committed and your edits are in the files: run it again")
+
+
+def bring_up(rec=()) -> None:
+    """This checkout given the records main now has. Main is merged when it brings documents alone; when it would bring code, only the records are
+    taken, as main has them, so that a branch held to one engine, or a run being played here, never has its code changed by a record."""
+    held = [f for f in rec if git("ls-tree", "HEAD", "--", f).strip()]
+    if held:
+        git("checkout", "-q", "HEAD", "--", *held)
+    for f in rec:
+        if f not in held and os.path.exists(os.path.join(ROOT, f)):
+            os.remove(os.path.join(ROOT, f))
+    brings = [f for f in git("diff", "--name-only", "HEAD...origin/main").split("\n") if f]
+    if all(f.startswith("docs/") for f in brings):
+        r = subprocess.run(["git", "merge", "-q", "--no-edit", "origin/main"], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode == 0:
+            return
+        subprocess.run(["git", "merge", "--abort"], cwd=ROOT, capture_output=True)
+    take_records(rec)
+
+
+def take_records(also=()) -> list:
+    """The records as main has them, in one commit here; not those changed in this checkout and not committed, nor those a commit here has and main
+    never had."""
+    ever = on_main_ever("origin/main", "docs")
+    mine = {p: m.split()[2] for m, p in (x.split("\t", 1) for x in git("ls-tree", "-r", "HEAD", "--", "docs").split("\n") if x)}
+    dirty = {x[3:] for x in git("status", "--porcelain", "--no-renames", "--", "docs").split("\n") if x}
+    fs = [f for f in git("diff", "--name-only", "--no-renames", "HEAD", "origin/main", "--", "docs").split("\n")
+          if f and (MAIN_ONLY.match(f) or f in also) and f not in dirty and (f not in mine or (f, mine[f]) in ever)]
+    there = set(git("ls-tree", "-r", "--name-only", "origin/main", "--", "docs").split("\n"))
+    for k in range(0, len(fs), 200):
+        some = [f for f in fs[k:k + 200] if f in there]
+        gone = [f for f in fs[k:k + 200] if f not in there]
+        if some:
+            git("checkout", "-q", "origin/main", "--", *some, check=True)
+        if gone:
+            git("rm", "-q", "--", *gone, check=True)
+    if fs:
+        text = f"upkeep: the records as main has them ({git('rev-parse', '--short=9', 'origin/main').strip()})\n\n" + "\n".join([f"Agent: {agent_name()}"] + ([ATTRIBUTION] if ATTRIBUTION else []))
+        r = subprocess.run(["git", "commit", "-q", "--only", "--pathspec-from-file=-", "-m", text], cwd=ROOT, input="\n".join(fs), capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit("records: main has your records, but this checkout could not take them: " + (r.stderr or r.stdout))
+    return fs
+
+
+def cmd_sync(alone=False) -> int:
+    """Main merged into this branch, its records as main has them wherever the two clash (a record is only ever written on main, so main's is the newer);
+    --alone: the records without the code."""
+    git("fetch", "-q", "origin", "main", check=True)
+    if alone:
+        print(f"{len(take_records())} record file(s) taken as main has them")
+        return 0
+    ever = on_main_ever("origin/main", "docs")
+    mine = {p: m.split()[2] for m, p in (x.split("\t", 1) for x in git("ls-tree", "-r", "HEAD", "--", "docs").split("\n") if x)}
+    r = subprocess.run(["git", "merge", "--no-commit", "--no-ff", "origin/main"], cwd=ROOT, capture_output=True, text=True)
+    if not git("rev-parse", "-q", "--verify", "MERGE_HEAD").strip():
+        print((r.stdout + r.stderr).strip())
+        return r.returncode
+    there = set(git("ls-tree", "-r", "--name-only", "origin/main", "--", "docs").split("\n"))
+    for f in git("diff", "--name-only", "--no-renames", "origin/main", "--", "docs").split("\n"):
+        if f and MAIN_ONLY.match(f) and (f not in mine or (f, mine[f]) in ever):
+            git(*(("checkout", "origin/main", "--", f) if f in there else ("rm", "-q", "-f", "--", f)), check=True)
+    left = [f for f in git("diff", "--name-only", "--diff-filter=U").split("\n") if f]
+    if left:
+        print("merged but for these, to settle by hand, then git add and git commit: " + ", ".join(left))
+        return 1
+    git("commit", "-q", "--no-edit", check=True)
+    print("main merged: " + git("log", "-1", "--format=%h").strip())
+    return 0
+
+
+def _check_commit_problem(subject, body):
+    """A change to a check goes alone, typed `check`, with its cause (WB-2; tools/arch_checks.py)."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("arch_checks", os.path.join(ROOT, "tools", "arch_checks.py"))
+        ac = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ac)
+    except (OSError, ImportError, SyntaxError):
+        return None
+    return ac.check_commit_problem(subject, body)
+
+
+def _attribution(agent: str = "") -> list:
+    """The Co-Authored-By line of the last commit by this agent, so the trailers sit in one block with it. No session link (Zach,
+    22 Nov: stop adding the Claude session lines)."""
+    if agent == "critic":
+        return []
+    args = ["log", "-1", "--format=%(trailers:key=Co-Authored-By)"]
+    if agent:
+        args += ["--grep", f"^Agent: {agent}$"]
+    out = git(*args).strip()
+    return [l for l in out.split("\n") if l]
+
+
+# ---------------------------------------------------------------------- land (WB-3; DR-2 (2); DE-5)
+# What a records-only pull request may hold: records-automerge.yml merges one that touches nothing else (`records scope`).
+RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides|histories|leads)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json)$"
                        r"|docs/coord/BOARD\.md$|docs/review/)")
 
 
