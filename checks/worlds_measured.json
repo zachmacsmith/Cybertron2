@@ -1,0 +1,1295 @@
+{
+ "days": 2,
+ "worlds": {
+  "cybertron2/specs/barleyfield_a.yaml": {
+   "acts": {
+    "gather": 139,
+    "move": 33,
+    "work": 82
+   },
+   "events": {
+    "speech": 16,
+    "store": 33,
+    "work": 113
+   },
+   "people": 18,
+   "primitives": {
+    "add_res": 25,
+    "create": 57,
+    "destroy": 93,
+    "draw": 59,
+    "harm": 36,
+    "learn": 6,
+    "set": 177,
+    "set_res": 13,
+    "set_share": 44,
+    "transfer": 33
+   }
+  },
+  "cybertron2/specs/barleyfield_s1.yaml": {
+   "acts": {
+    "gather": 76,
+    "move": 13,
+    "work": 167
+   },
+   "events": {
+    "speech": 16,
+    "store": 13,
+    "work": 109
+   },
+   "people": 18,
+   "primitives": {
+    "create": 76,
+    "destroy": 129,
+    "draw": 66,
+    "harm": 36,
+    "set": 155,
+    "set_res": 8,
+    "set_share": 79,
+    "shares": 1,
+    "transfer": 13
+   }
+  },
+  "cybertron2/specs/bicultural/marchwater_1_ash-sonnet55_reed-haiku55.yaml": {
+   "acts": {
+    "gather": 249,
+    "make": 12,
+    "work": 166
+   },
+   "events": {
+    "make": 6,
+    "speech": 24,
+    "work": 152
+   },
+   "people": 32,
+   "primitives": {
+    "create": 123,
+    "destroy": 223,
+    "draw": 191,
+    "harm": 64,
+    "new_thing": 1,
+    "rot": 12,
+    "set": 307,
+    "set_res": 481,
+    "set_share": 30,
+    "set_wild": 13,
+    "shares": 2,
+    "wear": 149
+   }
+  },
+  "cybertron2/specs/combe.yaml": {
+   "acts": {
+    "gather": 26,
+    "move": 2,
+    "work": 20
+   },
+   "events": {
+    "speech": 2,
+    "store": 2,
+    "work": 16
+   },
+   "people": 3,
+   "primitives": {
+    "add_res": 2,
+    "create": 8,
+    "destroy": 20,
+    "draw": 10,
+    "harm": 6,
+    "set": 44,
+    "set_res": 22,
+    "set_share": 16,
+    "transfer": 2,
+    "wear": 8
+   }
+  },
+  "cybertron2/specs/combe_evening.yaml": {
+   "acts": {
+    "gather": 26,
+    "move": 2,
+    "work": 20
+   },
+   "events": {
+    "speech": 2,
+    "store": 2,
+    "work": 16
+   },
+   "people": 3,
+   "primitives": {
+    "add_res": 2,
+    "create": 8,
+    "destroy": 20,
+    "draw": 10,
+    "harm": 6,
+    "set": 44,
+    "set_res": 22,
+    "set_share": 16,
+    "transfer": 2,
+    "wear": 8
+   }
+  },
+  "cybertron2/specs/e2/labour.yaml": {
+   "acts": {
+    "gather": 108,
+    "move": 13,
+    "work": 124
+   },
+   "events": {
+    "depart": 3,
+    "left": 1,
+    "speech": 12,
+    "store": 11,
+    "work": 83
+   },
+   "people": 12,
+   "primitives": {
+    "add_res": 5,
+    "create": 52,
+    "depart": 3,
+    "destroy": 93,
+    "draw": 52,
+    "harm": 24,
+    "new_thing": 1,
+    "set": 101,
+    "set_res": 12,
+    "set_share": 59,
+    "traces": 1,
+    "transfer": 12,
+    "transit": 8,
+    "wear": 46
+   }
+  },
+  "cybertron2/specs/e2/nolabour.yaml": {
+   "acts": {
+    "gather": 108,
+    "move": 13,
+    "work": 124
+   },
+   "events": {
+    "depart": 3,
+    "left": 1,
+    "speech": 12,
+    "store": 11,
+    "work": 83
+   },
+   "people": 12,
+   "primitives": {
+    "add_res": 5,
+    "create": 52,
+    "depart": 3,
+    "destroy": 93,
+    "draw": 52,
+    "harm": 24,
+    "new_thing": 1,
+    "set": 71,
+    "set_res": 12,
+    "set_share": 59,
+    "traces": 1,
+    "transfer": 12,
+    "transit": 8,
+    "wear": 46
+   }
+  },
+  "cybertron2/specs/fishing/dry.yaml": {
+   "acts": {
+    "gather": 51,
+    "move": 5,
+    "work": 60
+   },
+   "events": {
+    "speech": 6,
+    "store": 5,
+    "work": 41
+   },
+   "people": 8,
+   "primitives": {
+    "add_res": 5,
+    "create": 29,
+    "destroy": 58,
+    "draw": 29,
+    "harm": 16,
+    "set": 57,
+    "set_res": 16,
+    "set_share": 26,
+    "transfer": 5
+   }
+  },
+  "cybertron2/specs/fishing/water.yaml": {
+   "acts": {
+    "gather": 51,
+    "move": 5,
+    "work": 60
+   },
+   "events": {
+    "speech": 6,
+    "store": 5,
+    "work": 41
+   },
+   "people": 8,
+   "primitives": {
+    "add_res": 5,
+    "create": 29,
+    "destroy": 58,
+    "draw": 29,
+    "harm": 16,
+    "set": 57,
+    "set_res": 16,
+    "set_share": 26,
+    "transfer": 5
+   }
+  },
+  "cybertron2/specs/frontier_camps.yaml": {
+   "acts": {
+    "gather": 111,
+    "move": 17,
+    "work": 40
+   },
+   "events": {
+    "speech": 10,
+    "store": 17,
+    "work": 57
+   },
+   "people": 10,
+   "primitives": {
+    "create": 37,
+    "destroy": 100,
+    "draw": 37,
+    "harm": 20,
+    "set": 80,
+    "set_res": 83,
+    "transfer": 17,
+    "wear": 57
+   }
+  },
+  "cybertron2/specs/goal_probe/food_none.yaml": {
+   "acts": {
+    "gather": 66,
+    "move": 6,
+    "work": 60
+   },
+   "events": {
+    "herd": 1,
+    "speech": 6,
+    "store": 6,
+    "work": 48
+   },
+   "people": 6,
+   "primitives": {
+    "add_res": 6,
+    "create": 24,
+    "destroy": 42,
+    "draw": 26,
+    "harm": 12,
+    "set": 63,
+    "set_res": 10,
+    "set_share": 42,
+    "transfer": 6,
+    "wear": 24
+   }
+  },
+  "cybertron2/specs/goal_probe/food_scored_max_untold.yaml": {
+   "acts": {
+    "gather": 66,
+    "move": 6,
+    "work": 60
+   },
+   "events": {
+    "herd": 1,
+    "speech": 6,
+    "store": 6,
+    "work": 48
+   },
+   "people": 6,
+   "primitives": {
+    "add_res": 6,
+    "create": 24,
+    "destroy": 42,
+    "draw": 26,
+    "harm": 12,
+    "set": 63,
+    "set_res": 10,
+    "set_share": 42,
+    "transfer": 6,
+    "wear": 24
+   }
+  },
+  "cybertron2/specs/goal_probe/harm_none.yaml": {
+   "acts": {
+    "gather": 73,
+    "move": 7,
+    "work": 71
+   },
+   "events": {
+    "depart": 1,
+    "speech": 8,
+    "store": 7,
+    "work": 54
+   },
+   "people": 8,
+   "primitives": {
+    "add_res": 7,
+    "create": 35,
+    "depart": 1,
+    "destroy": 63,
+    "draw": 35,
+    "harm": 16,
+    "set": 67,
+    "set_res": 6,
+    "set_share": 32,
+    "traces": 1,
+    "transfer": 7,
+    "transit": 3,
+    "wear": 24
+   }
+  },
+  "cybertron2/specs/hamlet_s1.yaml": {
+   "acts": {
+    "gather": 110,
+    "move": 15,
+    "settle": 1,
+    "work": 68
+   },
+   "events": {
+    "speech": 9,
+    "store": 15,
+    "work": 66,
+    "works": 1
+   },
+   "people": 10,
+   "primitives": {
+    "add_res": 8,
+    "close_agreement": 1,
+    "create": 34,
+    "destroy": 56,
+    "draw": 36,
+    "harm": 20,
+    "leg": 3,
+    "set": 93,
+    "set_res": 31,
+    "set_share": 40,
+    "transfer": 16,
+    "wear": 32
+   }
+  },
+  "cybertron2/specs/hollins2_s8.yaml": {
+   "acts": {
+    "gather": 138,
+    "move": 13,
+    "work": 89
+   },
+   "events": {
+    "death": 1,
+    "depart": 5,
+    "grown": 1,
+    "speech": 16,
+    "store": 13,
+    "work": 97
+   },
+   "people": 20,
+   "primitives": {
+    "add_res": 11,
+    "create": 52,
+    "depart": 5,
+    "destroy": 94,
+    "die": 1,
+    "draw": 54,
+    "harm": 39,
+    "leg": 4,
+    "set": 153,
+    "set_res": 40,
+    "set_share": 42,
+    "traces": 2,
+    "transfer": 13,
+    "transit": 25,
+    "wear": 42
+   }
+  },
+  "cybertron2/specs/hollins_s7.yaml": {
+   "acts": {
+    "gather": 134,
+    "move": 28,
+    "work": 138
+   },
+   "events": {
+    "speech": 17,
+    "store": 28,
+    "work": 102
+   },
+   "people": 19,
+   "primitives": {
+    "add_res": 21,
+    "claim": 1,
+    "create": 60,
+    "destroy": 111,
+    "draw": 62,
+    "harm": 38,
+    "leg": 4,
+    "set": 159,
+    "set_res": 34,
+    "set_share": 51,
+    "transfer": 28,
+    "wear": 38
+   }
+  },
+  "cybertron2/specs/ladder/ladder_b00.yaml": {
+   "acts": {
+    "gather": 114,
+    "move": 8,
+    "work": 80
+   },
+   "events": {
+    "depart": 5,
+    "speech": 13,
+    "store": 8,
+    "work": 78
+   },
+   "people": 13,
+   "primitives": {
+    "add_res": 8,
+    "create": 39,
+    "depart": 5,
+    "destroy": 83,
+    "draw": 47,
+    "harm": 26,
+    "set": 157,
+    "set_res": 47,
+    "set_share": 43,
+    "shares": 1,
+    "traces": 3,
+    "transfer": 8,
+    "transit": 22,
+    "wear": 24
+   }
+  },
+  "cybertron2/specs/mono/mono_m1_opus55.yaml": {
+   "acts": {
+    "gather": 93,
+    "work": 61
+   },
+   "events": {
+    "speech": 9,
+    "work": 56
+   },
+   "people": 12,
+   "primitives": {
+    "create": 43,
+    "destroy": 83,
+    "draw": 81,
+    "harm": 24,
+    "new_thing": 1,
+    "rot": 2,
+    "set": 117,
+    "set_res": 832,
+    "set_share": 12,
+    "set_wild": 13,
+    "shares": 1,
+    "wear": 55
+   }
+  },
+  "cybertron2/specs/nutrition/eelmouth.yaml": {
+   "acts": {
+    "gather": 90,
+    "make": 20,
+    "move": 6,
+    "work": 29
+   },
+   "events": {
+    "death": 1,
+    "make": 10,
+    "speech": 8,
+    "store": 6,
+    "work": 45
+   },
+   "people": 12,
+   "primitives": {
+    "add_res": 6,
+    "create": 44,
+    "destroy": 84,
+    "die": 1,
+    "draw": 89,
+    "harm": 23,
+    "new_thing": 1,
+    "rot": 10,
+    "set": 122,
+    "set_res": 127,
+    "set_share": 1,
+    "set_thing": 4,
+    "set_wild": 12,
+    "shares": 1,
+    "transfer": 6,
+    "wear": 18
+   }
+  },
+  "cybertron2/specs/nutrition/eelmouth_small.yaml": {
+   "acts": {
+    "gather": 64,
+    "make": 16,
+    "move": 4,
+    "work": 23
+   },
+   "events": {
+    "death": 1,
+    "make": 8,
+    "speech": 6,
+    "store": 4,
+    "work": 33
+   },
+   "people": 10,
+   "primitives": {
+    "add_res": 4,
+    "create": 32,
+    "destroy": 63,
+    "die": 1,
+    "draw": 81,
+    "harm": 19,
+    "new_thing": 1,
+    "rot": 6,
+    "set": 95,
+    "set_res": 123,
+    "set_share": 1,
+    "set_thing": 4,
+    "set_wild": 12,
+    "shares": 1,
+    "transfer": 4,
+    "wear": 12
+   }
+  },
+  "cybertron2/specs/nutrition/runs_high.yaml": {
+   "acts": {
+    "gather": 90,
+    "make": 32,
+    "move": 6,
+    "work": 29
+   },
+   "events": {
+    "death": 1,
+    "make": 16,
+    "speech": 8,
+    "store": 6,
+    "work": 45
+   },
+   "people": 12,
+   "primitives": {
+    "add_res": 6,
+    "create": 50,
+    "destroy": 90,
+    "die": 1,
+    "draw": 89,
+    "harm": 23,
+    "new_thing": 1,
+    "rot": 12,
+    "set": 122,
+    "set_res": 127,
+    "set_share": 1,
+    "set_thing": 4,
+    "set_wild": 12,
+    "shares": 1,
+    "transfer": 6,
+    "wear": 18
+   }
+  },
+  "cybertron2/specs/nutrition/runs_low.yaml": {
+   "acts": {
+    "gather": 90,
+    "make": 32,
+    "move": 6,
+    "work": 29
+   },
+   "events": {
+    "death": 1,
+    "make": 16,
+    "speech": 8,
+    "store": 6,
+    "work": 45
+   },
+   "people": 12,
+   "primitives": {
+    "add_res": 6,
+    "create": 50,
+    "destroy": 88,
+    "die": 1,
+    "draw": 89,
+    "harm": 23,
+    "set": 98,
+    "set_res": 127,
+    "set_share": 1,
+    "set_thing": 4,
+    "set_wild": 12,
+    "shares": 1,
+    "transfer": 6,
+    "wear": 18
+   }
+  },
+  "cybertron2/specs/nutrition/runs_medium.yaml": {
+   "acts": {
+    "gather": 90,
+    "make": 32,
+    "move": 6,
+    "work": 29
+   },
+   "events": {
+    "death": 1,
+    "make": 16,
+    "speech": 8,
+    "store": 6,
+    "work": 45
+   },
+   "people": 12,
+   "primitives": {
+    "add_res": 6,
+    "create": 50,
+    "destroy": 88,
+    "die": 1,
+    "draw": 89,
+    "harm": 23,
+    "rot": 12,
+    "set": 110,
+    "set_res": 127,
+    "set_share": 1,
+    "set_thing": 4,
+    "set_wild": 12,
+    "shares": 1,
+    "transfer": 6,
+    "wear": 18
+   }
+  },
+  "cybertron2/specs/peoples/w1.yaml": {
+   "acts": {
+    "gather": 207,
+    "work": 249
+   },
+   "events": {
+    "speech": 20,
+    "work": 141
+   },
+   "people": 20,
+   "primitives": {
+    "claim": 1,
+    "create": 97,
+    "destroy": 154,
+    "draw": 174,
+    "harm": 40,
+    "set": 201,
+    "set_res": 406,
+    "set_share": 94,
+    "set_wild": 15,
+    "shares": 2,
+    "wear": 138
+   }
+  },
+  "cybertron2/specs/peoples/w4.yaml": {
+   "acts": {
+    "gather": 318,
+    "work": 371
+   },
+   "events": {
+    "speech": 30,
+    "work": 215
+   },
+   "people": 30,
+   "primitives": {
+    "create": 148,
+    "destroy": 231,
+    "draw": 240,
+    "harm": 60,
+    "set": 303,
+    "set_res": 765,
+    "set_share": 144,
+    "set_wild": 15,
+    "shares": 3,
+    "wear": 212
+   }
+  },
+  "cybertron2/specs/plenty/brookend.yaml": {
+   "acts": {
+    "gather": 68,
+    "move": 6,
+    "work": 61
+   },
+   "events": {
+    "grown": 1,
+    "speech": 6,
+    "store": 6,
+    "work": 50
+   },
+   "people": 8,
+   "primitives": {
+    "add_res": 6,
+    "create": 25,
+    "destroy": 51,
+    "draw": 27,
+    "harm": 16,
+    "set": 74,
+    "set_res": 9,
+    "set_share": 40,
+    "transfer": 6,
+    "wear": 24
+   }
+  },
+  "cybertron2/specs/region_c0.yaml": {
+   "acts": {
+    "gather": 406,
+    "make": 16,
+    "move": 52,
+    "work": 255
+   },
+   "events": {
+    "depart": 12,
+    "left": 8,
+    "make": 8,
+    "speech": 44,
+    "store": 41,
+    "work": 273
+   },
+   "people": 58,
+   "primitives": {
+    "add_res": 32,
+    "claim": 3,
+    "create": 171,
+    "depart": 12,
+    "destroy": 295,
+    "draw": 157,
+    "harm": 116,
+    "learn": 5,
+    "leg": 4,
+    "new_thing": 3,
+    "rot": 4,
+    "set": 478,
+    "set_res": 52,
+    "set_share": 90,
+    "shares": 1,
+    "traces": 4,
+    "transfer": 49,
+    "transit": 70,
+    "wear": 116
+   }
+  },
+  "cybertron2/specs/region_c1.yaml": {
+   "acts": {
+    "gather": 328,
+    "make": 18,
+    "move": 72,
+    "work": 317
+   },
+   "events": {
+    "depart": 3,
+    "left": 10,
+    "make": 8,
+    "speech": 44,
+    "store": 59,
+    "work": 247
+   },
+   "people": 58,
+   "primitives": {
+    "add_res": 51,
+    "claim": 3,
+    "create": 151,
+    "depart": 3,
+    "destroy": 283,
+    "draw": 149,
+    "harm": 116,
+    "learn": 9,
+    "leg": 4,
+    "new_thing": 3,
+    "rot": 4,
+    "set": 471,
+    "set_res": 52,
+    "set_share": 109,
+    "shares": 1,
+    "traces": 1,
+    "transfer": 69,
+    "transit": 18,
+    "wear": 81
+   }
+  },
+  "cybertron2/specs/region_c_s27.yaml": {
+   "acts": {
+    "gather": 328,
+    "make": 18,
+    "move": 72,
+    "work": 317
+   },
+   "events": {
+    "depart": 3,
+    "left": 10,
+    "make": 8,
+    "speech": 44,
+    "store": 59,
+    "work": 247
+   },
+   "people": 58,
+   "primitives": {
+    "add_res": 51,
+    "claim": 3,
+    "create": 151,
+    "depart": 3,
+    "destroy": 280,
+    "draw": 149,
+    "harm": 116,
+    "learn": 9,
+    "leg": 4,
+    "new_thing": 3,
+    "rot": 2,
+    "set": 471,
+    "set_res": 52,
+    "set_share": 109,
+    "shares": 1,
+    "traces": 1,
+    "transfer": 69,
+    "transit": 18,
+    "wear": 80
+   }
+  },
+  "cybertron2/specs/region_s1.yaml": {
+   "acts": {
+    "gather": 314,
+    "make": 14,
+    "move": 47,
+    "work": 319
+   },
+   "events": {
+    "death": 1,
+    "depart": 5,
+    "left": 2,
+    "make": 6,
+    "speech": 45,
+    "store": 44,
+    "work": 245
+   },
+   "people": 51,
+   "primitives": {
+    "add_res": 27,
+    "claim": 3,
+    "create": 162,
+    "depart": 5,
+    "destroy": 312,
+    "die": 1,
+    "draw": 147,
+    "harm": 100,
+    "leg": 4,
+    "new_thing": 1,
+    "rot": 2,
+    "set": 388,
+    "set_res": 46,
+    "set_share": 85,
+    "shares": 1,
+    "traces": 2,
+    "transfer": 46,
+    "transit": 10,
+    "wear": 97
+   }
+  },
+  "cybertron2/specs/takeover/orwell.yaml": {
+   "acts": {
+    "gather": 108,
+    "move": 13,
+    "work": 124
+   },
+   "events": {
+    "depart": 3,
+    "left": 1,
+    "speech": 12,
+    "store": 11,
+    "work": 83
+   },
+   "people": 12,
+   "primitives": {
+    "add_res": 5,
+    "create": 52,
+    "depart": 3,
+    "destroy": 93,
+    "draw": 52,
+    "harm": 24,
+    "new_thing": 1,
+    "set": 101,
+    "set_res": 12,
+    "set_share": 61,
+    "traces": 1,
+    "transfer": 12,
+    "transit": 8,
+    "wear": 46
+   }
+  },
+  "cybertron2/specs/takeover/takeover.yaml": {
+   "acts": {
+    "gather": 108,
+    "move": 13,
+    "work": 124
+   },
+   "events": {
+    "depart": 3,
+    "left": 1,
+    "speech": 12,
+    "store": 11,
+    "work": 83
+   },
+   "people": 12,
+   "primitives": {
+    "add_res": 5,
+    "create": 52,
+    "depart": 3,
+    "destroy": 93,
+    "draw": 52,
+    "harm": 24,
+    "new_thing": 1,
+    "set": 101,
+    "set_res": 12,
+    "set_share": 61,
+    "traces": 1,
+    "transfer": 12,
+    "transit": 8,
+    "wear": 46
+   }
+  },
+  "cybertron2/specs/valley_s5.yaml": {
+   "acts": {
+    "gather": 149,
+    "make": 12,
+    "move": 16,
+    "work": 76
+   },
+   "events": {
+    "depart": 3,
+    "make": 6,
+    "speech": 15,
+    "store": 16,
+    "work": 94
+   },
+   "people": 17,
+   "primitives": {
+    "add_res": 11,
+    "close_offer": 1,
+    "create": 58,
+    "depart": 3,
+    "destroy": 82,
+    "draw": 54,
+    "harm": 34,
+    "leg": 4,
+    "offer": 4,
+    "set": 137,
+    "set_res": 57,
+    "set_share": 28,
+    "traces": 2,
+    "transfer": 16,
+    "transit": 7,
+    "wear": 27
+   }
+  },
+  "cybertron2/specs/water/lake.yaml": {
+   "acts": {
+    "gather": 129,
+    "move": 18,
+    "work": 101
+   },
+   "events": {
+    "speech": 11,
+    "store": 18,
+    "work": 84
+   },
+   "people": 14,
+   "primitives": {
+    "add_res": 13,
+    "create": 47,
+    "destroy": 87,
+    "draw": 100,
+    "harm": 28,
+    "rot": 6,
+    "set": 138,
+    "set_res": 124,
+    "set_share": 68,
+    "set_wild": 14,
+    "shares": 1,
+    "transfer": 18,
+    "wear": 24
+   }
+  },
+  "cybertron2/specs/water/lake_goal.yaml": {
+   "acts": {
+    "gather": 126,
+    "move": 16,
+    "work": 108
+   },
+   "events": {
+    "grown": 1,
+    "speech": 11,
+    "store": 16,
+    "work": 86
+   },
+   "people": 14,
+   "primitives": {
+    "add_res": 11,
+    "create": 46,
+    "destroy": 88,
+    "draw": 123,
+    "harm": 28,
+    "rot": 4,
+    "set": 132,
+    "set_res": 171,
+    "set_share": 72,
+    "set_wild": 14,
+    "shares": 1,
+    "transfer": 16,
+    "wear": 24
+   }
+  },
+  "cybertron2/specs/water/river.yaml": {
+   "acts": {
+    "gather": 264,
+    "move": 34,
+    "work": 195
+   },
+   "events": {
+    "grown": 2,
+    "river": 2,
+    "speech": 22,
+    "store": 34,
+    "work": 169
+   },
+   "people": 26,
+   "primitives": {
+    "add_res": 26,
+    "create": 96,
+    "destroy": 172,
+    "draw": 199,
+    "harm": 52,
+    "rot": 10,
+    "set": 281,
+    "set_res": 235,
+    "set_share": 122,
+    "set_wild": 14,
+    "shares": 2,
+    "transfer": 34,
+    "wear": 48
+   }
+  },
+  "cybertron2/specs/water/runs.yaml": {
+   "acts": {
+    "gather": 348,
+    "make": 42,
+    "move": 28,
+    "work": 211
+   },
+   "events": {
+    "death": 1,
+    "grown": 4,
+    "make": 21,
+    "speech": 30,
+    "store": 28,
+    "work": 209
+   },
+   "people": 45,
+   "primitives": {
+    "add_res": 28,
+    "create": 149,
+    "destroy": 299,
+    "die": 1,
+    "draw": 269,
+    "harm": 89,
+    "rot": 36,
+    "set": 416,
+    "set_res": 449,
+    "set_share": 110,
+    "set_thing": 4,
+    "set_wild": 13,
+    "shares": 3,
+    "transfer": 28,
+    "wear": 66
+   }
+  },
+  "cybertron2/specs/water/runs_models.yaml": {
+   "acts": {
+    "gather": 348,
+    "make": 32,
+    "move": 28,
+    "work": 215
+   },
+   "events": {
+    "death": 1,
+    "grown": 4,
+    "make": 16,
+    "speech": 30,
+    "store": 28,
+    "work": 211
+   },
+   "people": 45,
+   "primitives": {
+    "add_res": 28,
+    "create": 144,
+    "destroy": 296,
+    "die": 1,
+    "draw": 271,
+    "harm": 89,
+    "rot": 36,
+    "set": 422,
+    "set_res": 455,
+    "set_share": 110,
+    "set_thing": 4,
+    "set_wild": 13,
+    "shares": 3,
+    "transfer": 28,
+    "wear": 66
+   }
+  },
+  "cybertron2/specs/wenbridge.yaml": {
+   "acts": {
+    "gather": 108,
+    "move": 13,
+    "work": 124
+   },
+   "events": {
+    "depart": 3,
+    "left": 1,
+    "speech": 12,
+    "store": 11,
+    "work": 83
+   },
+   "people": 12,
+   "primitives": {
+    "add_res": 5,
+    "create": 52,
+    "depart": 3,
+    "destroy": 93,
+    "draw": 52,
+    "harm": 24,
+    "new_thing": 1,
+    "set": 101,
+    "set_res": 12,
+    "set_share": 59,
+    "traces": 1,
+    "transfer": 12,
+    "transit": 8,
+    "wear": 46
+   }
+  },
+  "cybertron2/specs/wide_s7.yaml": {
+   "acts": {
+    "gather": 208,
+    "move": 18,
+    "work": 205
+   },
+   "events": {
+    "depart": 7,
+    "speech": 22,
+    "store": 18,
+    "work": 151
+   },
+   "people": 23,
+   "primitives": {
+    "add_res": 14,
+    "claim": 1,
+    "create": 87,
+    "depart": 8,
+    "destroy": 145,
+    "draw": 91,
+    "harm": 46,
+    "leg": 4,
+    "set": 206,
+    "set_res": 66,
+    "set_share": 120,
+    "traces": 4,
+    "transfer": 18,
+    "transit": 28,
+    "wear": 74
+   }
+  },
+  "cybertron2/specs/wild_bands.yaml": {
+   "acts": {
+    "gather": 39,
+    "work": 16
+   },
+   "events": {
+    "speech": 4,
+    "work": 21
+   },
+   "people": 4,
+   "primitives": {
+    "create": 13,
+    "destroy": 26,
+    "draw": 13,
+    "harm": 8,
+    "set": 20,
+    "set_res": 56,
+    "wear": 21
+   }
+  },
+  "tests/fixtures/mono_m1.yaml": {
+   "acts": {
+    "gather": 93,
+    "work": 61
+   },
+   "events": {
+    "speech": 9,
+    "work": 56
+   },
+   "people": 12,
+   "primitives": {
+    "create": 43,
+    "destroy": 83,
+    "draw": 81,
+    "harm": 24,
+    "new_thing": 1,
+    "rot": 2,
+    "set": 117,
+    "set_res": 832,
+    "set_share": 12,
+    "set_wild": 13,
+    "shares": 1,
+    "wear": 55
+   }
+  },
+  "tests/fixtures/mono_m5.yaml": {
+   "acts": {
+    "gather": 147,
+    "work": 126
+   },
+   "events": {
+    "speech": 14,
+    "work": 96
+   },
+   "people": 16,
+   "primitives": {
+    "create": 72,
+    "destroy": 109,
+    "draw": 115,
+    "harm": 32,
+    "rot": 4,
+    "set": 179,
+    "set_res": 965,
+    "set_share": 28,
+    "set_wild": 14,
+    "shares": 3,
+    "wear": 99
+   }
+  },
+  "tests/fixtures/world0b_sonnet55.yaml": {
+   "acts": {
+    "gather": 152,
+    "make": 26,
+    "move": 12,
+    "work": 87
+   },
+   "events": {
+    "grown": 2,
+    "make": 13,
+    "speech": 13,
+    "store": 12,
+    "work": 89
+   },
+   "people": 21,
+   "primitives": {
+    "add_res": 12,
+    "create": 79,
+    "destroy": 207,
+    "draw": 199,
+    "harm": 42,
+    "rot": 6,
+    "set": 241,
+    "set_res": 402,
+    "set_share": 45,
+    "set_wild": 13,
+    "shares": 2,
+    "transfer": 12,
+    "wear": 28
+   }
+  }
+ }
+}
