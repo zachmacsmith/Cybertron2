@@ -47,6 +47,7 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - under it: [[QE-3 How runs are named|How runs are named (QE-3)]] (closed)
 - under it: [[QE-4 Whether model comparisons are built from three layers instead of…|Whether model comparisons are built from three layers instead of… (QE-4)]] (closed)
 - under it: [[QE-6 Whether to put the new site's extra files on Hugging Face|Whether to put the new site's extra files on Hugging Face (QE-6)]] (open)
+- under it: [[QE-7 Whether to replace the charts and tables of four runs that were…|Whether to replace the charts and tables of four runs that were… (QE-7)]] (open)
 
 
 ## Mentioned by
@@ -61,6 +62,7 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - [[QE-4 Whether model comparisons are built from three layers instead of…|Whether model comparisons are built from three layers instead of… (QE-4)]]
 - [[QE-5 Private answers in the morning's talk mostly never reach the person…|Private answers in the morning's talk mostly never reach the person… (QE-5)]]
 - [[QE-6 Whether to put the new site's extra files on Hugging Face|Whether to put the new site's extra files on Hugging Face (QE-6)]]
+- [[QE-7 Whether to replace the charts and tables of four runs that were…|Whether to replace the charts and tables of four runs that were… (QE-7)]]
 - [[W-28b Build brief 4b written|Build brief 4b written (W-28b)]]
 - [[L-129 A wiki of the world's rules, generated from the development process…|A wiki of the world's rules, generated from the development process… (L-129)]]
 - [[LE-2 Better views of each world on the website's Worlds tab|Better views of each world on the website's Worlds tab (LE-2)]]
