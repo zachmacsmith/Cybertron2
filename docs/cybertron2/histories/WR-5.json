@@ -2,10 +2,10 @@
  "thread": "WR-5",
  "aim": "Tools that let many AI agents work on one project without losing what was decided or why. A record is a short file for one decision, question, offer or thread; a thread is one line of work with everything done on it.",
  "read_to": [
-  "2027-01-01 18:01",
-  "6be2c472"
+  "2027-01-01 18:15",
+  "3954c80e"
  ],
- "steps": [
+ "chapters": [
   {
    "title": "A shared memory for the agents",
    "for": "Agents did not know who else was at work, records got lost on side branches, and nobody could ask what a thread had done or why.",
@@ -44,7 +44,7 @@
   {
    "title": "Histories a person can follow",
    "for": "A thread could list everything done on it, but the list did not tell anyone what had happened or why. Zach wanted written histories that do.",
-   "changed": "A history now has one paragraph for each stretch of work and, beneath it, what was decided. Published runs are linked to the thread they were made for. The website's history is the first, and waits for Zach's view.",
+   "changed": "A thread is now read as chapters, each a stretch of work with one purpose, and one page says what holds today. Agents write their own chapter before their context is lost. Published runs are linked to the thread they were made for.",
    "moved_on": "",
    "start_key": [
     "2026-12-31 22:53",
@@ -54,15 +54,15 @@
    "to": "2027-01-01",
    "decisions": [
     {
-     "chose": "A history has two layers: the shifts in a paragraph each, and the decisions inside each step.",
+     "chose": "A history has two layers: the shifts in a paragraph each, and the decisions inside each chapter.",
      "instead": "One outline that covered every entry in order.",
      "entry": "OC-2",
-     "why": "Zach could not tell from the outline what each step was: it told small choices and work, because the writer had been told to cover everything.",
+     "why": "Zach could not tell from the outline what each chapter was: it told small choices and work, because the writer had been told to cover everything.",
      "words": "",
      "said_in": ""
     },
     {
-     "chose": "The agent at work writes its own step, once, when the step ends.",
+     "chose": "The agent at work writes its own chapter, once, when the chapter ends.",
      "instead": "New agents reading the thread again after every thirty entries.",
      "entry": "OC-3",
      "why": "New agents cost about 375,000 tokens for one thread, mostly spent learning what the agent at work already knew, and they could not know reasons nobody had written down.",
@@ -70,7 +70,7 @@
      "said_in": ""
     },
     {
-     "chose": "An agent's context is not summarised until it has written its step, or had eight chances to.",
+     "chose": "An agent's context is not summarised until it has written its chapter, or had eight chances to.",
      "instead": "Asking after a count of entries.",
      "entry": "6be2c472",
      "why": "Zach saw that the summary is the moment the reasons are lost.",
@@ -78,17 +78,25 @@
      "said_in": ""
     },
     {
-     "chose": "A model that has seen none of the work reads each finished step, and what it cannot follow goes back once.",
+     "chose": "A model that has seen none of the work reads each finished chapter, and what it cannot follow goes back once.",
      "instead": "Checking only that the facts and quotes were real.",
      "entry": "b67c53ee",
      "why": "The first outline passed every check on facts and was still unclear to Zach.",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "A decision that overrules an earlier one marks it from its own words, and a model looks afterwards for those nobody named.",
+     "instead": "Asking at every record what it replaces.",
+     "entry": "OC-4",
+     "why": "Zach did not want every record slowed down. The model alone found only about a third of the overruled decisions it was tested on, so it is a second look, not the way it is done.",
      "words": "",
      "said_in": ""
     }
    ],
    "by": "records-build",
    "written": "2027-01-01",
-   "count": 25
+   "count": 31
   }
  ],
  "before": 0

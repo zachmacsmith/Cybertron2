@@ -5,7 +5,7 @@
   "2027-01-01 14:47",
   "c0dc22e2"
  ],
- "steps": [
+ "chapters": [
   {
    "title": "A first website for watching runs",
    "for": "Let people browse runs and replay each village's days and messages online, without needing a server to be run.",
@@ -17,7 +17,6 @@
    ],
    "from": "2026-11-04",
    "to": "2026-12-08",
-   "count": 27,
    "start": "The visual viewer (c2viz) was being given a record of each run to draw from, and there was not yet a website where people could browse runs.",
    "end": "",
    "decisions": [
@@ -46,7 +45,8 @@
      "said_in": ""
     }
    ],
-   "written": "2027-01-01"
+   "written": "2027-01-01",
+   "count": 27
   },
   {
    "title": "Tidying run storage and comparing models",
@@ -59,7 +59,6 @@
    ],
    "from": "2026-12-22",
    "to": "2026-12-25",
-   "count": 37,
    "start": "Published runs took 58.8 GB, mostly repeated data, and there was no organised way to group them or compare models.",
    "end": "Still open were whether to republish older runs' saved states in the smaller form, which rewrites the published record, and whether to put the comparison page live once Zach had looked at it.",
    "decisions": [
@@ -112,31 +111,23 @@
      "said_in": ""
     }
    ],
-   "written": "2027-01-01"
+   "written": "2027-01-01",
+   "count": 37
   },
   {
    "title": "Redesigning the whole site as a mock-up",
-   "for": "The site's shape needed settling before building, so it was tried as a clickable mock-up with real data, private to Zach.",
-   "changed": "The mock-up had chart-led pages for experiments, models, worlds and runs, and said what each experiment was for.",
-   "moved_on": "Why it ended is not recorded; work turned next to exploring what happened inside one run, which the mock-up did not yet show.",
+   "for": "The site's shape needed settling before building, so it was tried as a clickable mock-up with real data that Zach could react to.",
+   "changed": "The mock-up covered experiments (runs gathered to answer one question), models, worlds and single runs, where a reader can follow one person or place, with a wiki explaining the simulated world's rules. Storage and publishing code joined the main codebase.",
+   "moved_on": "Why it ended is not recorded.",
    "start_key": [
     "2026-12-25 06:14",
     "897f2b9f"
    ],
    "from": "2026-12-25",
-   "to": "2026-12-25",
-   "count": 30,
+   "to": "2026-12-27",
    "start": "A page comparing models had been built but not put live, and Zach found that it offered too many options at once.",
-   "end": "Left open were how a reader should explore what happened inside one run, and whether new repeat runs should join the charts by themselves.",
+   "end": "",
    "decisions": [
-    {
-     "chose": "The comparison page is to be redesigned around the questions a reader starts from, and is not put live meanwhile.",
-     "instead": "",
-     "entry": "897f2b9f",
-     "why": "The page put too many choices in front of the reader at once.",
-     "words": "Zach finds the compare page has too many options at once",
-     "said_in": "897f2b9f"
-    },
     {
      "chose": "The site is organised as four ways into the same runs (experiments, models, worlds and runs), with an experiment being runs bundled for a comparison.",
      "instead": "A score view, a one-world view and a run explorer.",
@@ -154,126 +145,12 @@
      "said_in": "ba4a197c"
     },
     {
-     "chose": "Wherever runs have days, the reader can narrow the chart to a span of days, and scores, costs and ranks are worked out again from those days alone.",
-     "instead": "",
-     "entry": "0ffd9bfc",
-     "why": "",
-     "words": "",
-     "said_in": ""
-    },
-    {
-     "chose": "All experiments sit in one dated list, and each with published runs gets a page of charts from one shared layout.",
-     "instead": "",
-     "entry": "6dcf0fab",
-     "why": "",
-     "words": "",
-     "said_in": ""
-    },
-    {
-     "chose": "Each experiment says in plain words what it was for, and only essays Zach wrote are linked, never the agents' own write-ups.",
-     "instead": "",
-     "entry": "4c6bd1db",
-     "why": "",
-     "words": "",
-     "said_in": ""
-    },
-    {
-     "chose": "Experiment pages were redrawn to split results by household and model and to show repeated runs together with their spread.",
-     "instead": "",
-     "entry": "2c3c45fd",
-     "why": "Five reviewers had checked every chart against the question its experiment was asking.",
-     "words": "after five reviewers compared every chart with its question",
-     "said_in": "2c3c45fd"
-    },
-    {
-     "chose": "Building the design into the real site was paused.",
-     "instead": "",
-     "entry": "0bbde6f1",
-     "why": "Zach had notes still to give, including on things the old site had that the mock-up lacked.",
-     "words": "for his notes on hovering, world pictures and what the old site had that the mock lacks",
-     "said_in": "0bbde6f1"
-    },
-    {
-     "chose": "Each world is shown by a map beside three numbers that set it apart, and is marked as having one, two or several peoples.",
-     "instead": "Landscape pictures of each world.",
-     "entry": "5aa8bccf",
-     "why": "These are the three kinds of world Zach is aiming to make.",
-     "words": "those are my three types of world that I'm targeting",
-     "said_in": "5aa8bccf"
-    }
-   ],
-   "written": "2027-01-01"
-  },
-  {
-   "title": "Working out how to explore one run",
-   "for": "A reader needed to examine one person, place or event and see why things happened.",
-   "changed": "The mock-up gained a run page with charts, a transcript, a map and profiles. A person's memory there is notes they rewrite every few days, plus some lines kept permanently. Two peoples (groups of villagers each aiming to outnumber the other) could be compared.",
-   "moved_on": "Why it ended is not recorded.",
-   "start_key": [
-    "2026-12-25 08:58",
-    "766bc113"
-   ],
-   "from": "2026-12-25",
-   "to": "2026-12-26",
-   "count": 39,
-   "start": "The mock-up covered experiments, models, worlds and runs, but how to explore what happened inside one run was still an open question.",
-   "end": "The real site build stayed paused, the fuller left-hand page introducing places, households and people was not built, and making the new files for runs already published awaited Zach's go-ahead.",
-   "decisions": [
-    {
-     "chose": "The run explorer puts one thing in front (everyone, a person, a place, an event, a private talk or a word search) with related things one click away, under a line of the run's days.",
-     "instead": "A single page built around one person's day.",
-     "entry": "912d10b0",
-     "why": "Zach's sense was that a reader is always looking at some particular thing.",
-     "words": "at any moment one looks at something specific",
-     "said_in": "766bc113"
-    },
-    {
-     "chose": "A run is one page seen three ways (charts, a readable transcript and the map), keeping the same day and subject when switching.",
-     "instead": "",
-     "entry": "8a5f3123",
-     "why": "",
-     "words": "",
-     "said_in": ""
-    },
-    {
-     "chose": "Making every run openable was put off so that the design could keep being worked on with the one run in the mock-up.",
-     "instead": "Starting the real site build and making explorer files for every run.",
-     "entry": "98fd8b21",
-     "why": "",
-     "words": "",
-     "said_in": ""
-    },
-    {
      "chose": "The run page has exactly one control each for who or where, which days and how it is shown, and the lines, chart, transcript and map all follow it.",
      "instead": "A separate chart list, a row for choosing what to look at, and separate conversation and event pages.",
      "entry": "23a2e8c3",
      "why": "Zach found the same choices offered more than once and muddled together.",
      "words": "Zach found the run page's choices repeated and mixed up",
      "said_in": "23a2e8c3"
-    },
-    {
-     "chose": "Up to six people, households or places can be picked and compared at once, with the whole village shown in grey as a reference.",
-     "instead": "",
-     "entry": "b49d228b",
-     "why": "",
-     "words": "",
-     "said_in": ""
-    },
-    {
-     "chose": "Measures that compare runs or models go on the benchmark and world pages, not in the viewer for a single run.",
-     "instead": "",
-     "entry": "56c47cab",
-     "why": "",
-     "words": "",
-     "said_in": ""
-    },
-    {
-     "chose": "A run with two peoples treats them as rival sides, with each side's numbers, what passes between them and the twin run with the models swapped.",
-     "instead": "",
-     "entry": "d6ec96df",
-     "why": "In such a run the two peoples are competing with each other.",
-     "words": "in a two-people run the peoples are rival sides",
-     "said_in": "d6ec96df"
     },
     {
      "chose": "The explorer must work for any published run without delay, so each run's belongings and memories are to be written as small files when it is published.",
@@ -284,105 +161,19 @@
      "said_in": "63a41964"
     },
     {
-     "chose": "A fourth view, Profile, shows how a person, household or place stood on the chosen day, including memory and belongings.",
-     "instead": "",
-     "entry": "926ec0e2",
-     "why": "",
-     "words": "",
-     "said_in": ""
-    }
-   ],
-   "written": "2027-01-01"
-  },
-  {
-   "title": "Model pages, a wiki and merging code",
-   "for": "The mock-up still lacked a proper page about each model and a wiki explaining the simulated world's rules.",
-   "changed": "It gained both. Benchmark versions are now numbered 0.x and engine (simulation program) versions 0.x.y: x changes when worlds get harder or easier, y for fixes or new worlds. The storage, publishing and wiki code joined the main codebase.",
-   "moved_on": "Why it ended is not recorded.",
-   "start_key": [
-    "2026-12-27",
-    "DE-6"
-   ],
-   "from": "2026-12-27",
-   "to": "2026-12-27",
-   "count": 59,
-   "start": "The mock-up still had no settled page for a single model and no wiki, and the new storage and publishing code was not yet in the main codebase.",
-   "end": "Left waiting on Zach were merging the dataset front page change, the proposed home page wording, whether averages use all repeat runs and when to restart the site build.",
-   "decisions": [
-    {
      "chose": "Benchmarks and engines share one numbering: benchmark 0.x holds only engines 0.x.y, a change to how hard a world is starts a new 0.x, and each world is played wholly on one engine.",
      "instead": "The engine log's own version numbers.",
      "entry": "DE-6",
      "why": "",
      "words": "",
      "said_in": ""
-    },
-    {
-     "chose": "Showing interesting events from each model's runs on its page was put off.",
-     "instead": "",
-     "entry": "LE-8",
-     "why": "It depends on models being good enough at searching through runs to find such events automatically.",
-     "words": "since it needs good automated finding by models searching through the runs",
-     "said_in": "LE-8"
-    },
-    {
-     "chose": "The model page was cut to one line of score and rank, one main chart and four questions, with every run listed at the end and cost left to the comparisons.",
-     "instead": "A longer page also covering cost and comparisons with other models.",
-     "entry": "OE-6",
-     "why": "",
-     "words": "",
-     "said_in": ""
-    },
-    {
-     "chose": "The model page became two choices, which chart to see and which worlds to include.",
-     "instead": "The page built around one chart and four questions.",
-     "entry": "ded639ac",
-     "why": "",
-     "words": "",
-     "said_in": ""
-    },
-    {
-     "chose": "A model that plays only the household heads is listed as its own entry, separate from the same model playing everyone.",
-     "instead": "",
-     "entry": "47c47134",
-     "why": "",
-     "words": "",
-     "said_in": ""
-    },
-    {
-     "chose": "Each engine version is checked and tagged automatically when it reaches the main codebase.",
-     "instead": "",
-     "entry": "279658f2",
-     "why": "Otherwise a version number could be given to changes that were never written down.",
-     "words": "a version could be given a number with changes nobody wrote down",
-     "said_in": "279658f2"
-    },
-    {
-     "chose": "The wiki is generated from the register of engine versions, the list of known faults, the engine and the runs.",
-     "instead": "",
-     "entry": "6b163a16",
-     "why": "",
-     "words": "",
-     "said_in": ""
-    },
-    {
-     "chose": "The old site's model comparison page was left out of the code being merged.",
-     "instead": "",
-     "entry": "480a5b9e",
-     "why": "The Society Eval redesign takes its place.",
-     "words": "the Society Eval redesign replaces it",
-     "said_in": "480a5b9e"
-    },
-    {
-     "chose": "The front page of the Hugging Face dataset is written by the publishing code from what is actually published.",
-     "instead": "A page written by hand.",
-     "entry": "3ca43954",
-     "why": "The hand-written page had fallen far behind, listing only a fraction of the runs.",
-     "words": "it lists 55 of 232 run folders, written by hand early Nov",
-     "said_in": "8fd81af3"
     }
    ],
-   "written": "2027-01-01"
+   "written": "2027-01-01",
+   "by": "records-build",
+   "read": true,
+   "count": 128,
+   "tries": 1
   },
   {
    "title": "Building the new site on real data",
@@ -395,7 +186,6 @@
    ],
    "from": "2026-12-31",
    "to": "2027-01-01",
-   "count": 22,
    "start": "A new site under construction already read from Hugging Face on a separate branch, but it needed extra files before it could replace the old one, and its home page and map were slow.",
    "end": "The new site waits for Zach to look at it and approve the merge before it takes the old one's place, and ten repeat runs published on 25 Dec are still unlisted.",
    "decisions": [
@@ -432,7 +222,8 @@
      "said_in": ""
     }
    ],
-   "written": "2027-01-01"
+   "written": "2027-01-01",
+   "count": 22
   }
  ]
 }
