@@ -138,7 +138,6 @@
 - [[QA-4 Whether the overdue promotions|Whether the overdue promotions (QA-4)]] (open)
 - [[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|Whether the sweep of the records runs weekly by itself, or when the… (QC-4)]] (open)
 - [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]] (open)
-- [[QC-3 Whether to merge the records tooling on clauderecords-build|Whether to merge the records tooling on claude/records-build (QC-3)]] (open)
 - [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]] (open)
 - [[QV-3 Whether the generator's roads should cost the grade along the way|Whether the generator's roads should cost the grade along the way (QV-3)]] (open)
 - [[Q4-2 One engine before any card or test|One engine before any card or test (Q4-2)]] (open)
@@ -152,7 +151,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (207)
+## Closed (208)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -343,6 +342,7 @@
 - [[QV-4 The close-up's scale|The close-up's scale (QV-4)]]
 - [[Q-3 (Closed 2 Nov|(Closed 2 Nov (Q-3)]]
 - [[QA-3 The replay policy|The replay policy (QA-3)]]
+- [[QC-3 Whether to merge the records tooling on clauderecords-build|Whether to merge the records tooling on claude/records-build (QC-3)]]
 - [[QE-3 How runs are named|How runs are named (QE-3)]]
 - [[QR-3 Whether to finish the bot-rendered views rule|Whether to finish the bot-rendered views rule (QR-3)]]
 - [[Q-2 (Deferred 2 Nov, D4-97|(Deferred 2 Nov, D4-97 (Q-2)]]
