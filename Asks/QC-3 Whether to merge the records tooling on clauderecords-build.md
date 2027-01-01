@@ -10,7 +10,7 @@ updated: "2027-01-01"
 *open · Zach*
 
 ## The question
-
+**Whether to merge the records tooling on claude/records-build: one sweep for the checks, loose notes on threads, and the now page with work in flight, waits and past plans**
 
 **Recommended:** yes, once its checks pass
 

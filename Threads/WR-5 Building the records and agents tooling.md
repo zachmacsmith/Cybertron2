@@ -9,7 +9,7 @@ updated: "2027-01-01"
 
 *active · critic · touched 1 Jan (365 days ago)*
 
-> **Next:** Merge the branch claude/records-build on Zach's word ([[QC-3 Whether to merge the records tooling on clauderecords-build|QC-3]]); then the sweep as he chooses ([[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|QC-4]]). After that: a second try of the now page by a fresh agent who says what it would do next and must not do (docs/cybertron2/proposals/now_view.md), and the page for the whole project, if Zach wants it from here ([[OR-13 Rebuild the now view as a view only|OR-13]])
+> **Next:** Merge the branch claude/records-build on Zach's word ([[QC-3 Whether to merge the records tooling on clauderecords-build|QC-3]]); then the sweep as he chooses ([[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|QC-4]]), and the critic's suggested pins for the overhaul ([[DR-10 The next engine version is the overhaul, its bug fixes, and redesigns…|DR-10]]), each waiting for Zach's yes. After that: a fresh agent given only the now page says what it would do next and must not do (docs/cybertron2/proposals/now_view.md)
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in
