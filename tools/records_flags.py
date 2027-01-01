@@ -23,12 +23,12 @@ import records_agents as A
 
 FLAGS = "docs/cybertron2/flags"
 SEEN = os.path.join(R.GITDIR, "records-seen.json")
-KINDS = ["question", "looks-like", "concern", "note"]
+KINDS = ["question", "looks-like", "overrules", "concern", "note"]
 # How seriously to take a flag, and what the agent who meets it is told to do. Only the first blocks closing a thread.
 TIERS = {"answer": "answer it before the thread is done; ask Zach only if it is his to choose",
          "compare": "open the older one, compare it with this work, then settle or reject it with a line; do not put it to Zach unless it changes the work",
          "context": "possible background: look when you design here; no reply needed, and never a question for Zach"}
-TIER_OF = {"question": "answer", "concern": "answer", "looks-like": "compare", "note": "context"}
+TIER_OF = {"question": "answer", "concern": "answer", "looks-like": "compare", "overrules": "compare", "note": "context"}
 LINE = 30                                                     # words: a line that can be read out to Zach as it is
 OVER = {"settled", "rejected"}
 
@@ -300,6 +300,9 @@ def cmd_end(do, xs, why, asked="") -> int:
     for f in (load()[i] for i in ids if do == "settle" and not asked):
         if f["kind"] == "looks-like" and f["on"] in items and f["about"] in items:     # a likeness confirmed is a link; the older one shows it
             R.cmd_link(f["on"], "relates", f["about"], f"{why} ({f['id']})")
+        if f["kind"] == "overrules" and f["on"] in items and f["about"] in items:
+            import records_overruled
+            records_overruled.mark(f["about"], f["on"], f["evidence"].split("): ", 1)[1].split(". Then:")[0] if "holds (part" in f["evidence"] else "")
     return 0
 
 

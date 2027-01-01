@@ -35,6 +35,29 @@
           }
         ]
       }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/records_hooks.py\" before-summary 2>/dev/null || true",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "grep -qs '\"told\": false' \"$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --absolute-git-dir)/records-summary.json\" && python3 \"$CLAUDE_PROJECT_DIR/tools/records_hooks.py\" before-summary-tell 2>/dev/null || true",
+            "timeout": 15
+          }
+        ]
+      }
     ]
   }
 }

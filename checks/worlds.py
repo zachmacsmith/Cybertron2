@@ -61,7 +61,7 @@ def measure(days, jobs=4) -> int:
     code = "import json, sys; from checks.worlds import play; print(json.dumps(play(sys.argv[1], int(sys.argv[2]))))"
 
     def one(f):
-        r = subprocess.run([sys.executable, "-c", code, f, str(days)], cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, "-c", code, f, str(days)], cwd=ROOT, capture_output=True, text=True, check=False)
         return json.loads(r.stdout.strip().split("\n")[-1]) if r.returncode == 0 else {"failed": r.stderr.strip().split("\n")[-1][:200]}
     with ThreadPoolExecutor(jobs) as ex:
         got = dict(zip(todo, ex.map(one, todo), strict=True))

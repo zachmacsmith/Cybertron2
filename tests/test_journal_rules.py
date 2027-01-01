@@ -4,7 +4,8 @@ import json
 
 import pytest
 
-from checks import rules as R, worlds as W
+from checks import rules as R
+from checks import worlds as W
 from checks.journal import Change, Event, Journal
 
 SPEC = {"agents": {"Ann": {"household": "Reed", "holdings": {"grain": 8}}, "Bob": {"household": "Reed"}, "Cat": {"household": "Ash"}},
@@ -49,9 +50,12 @@ def book(*words):
     return row("book", key="house:Reed", value={"rules": [{"words": w} for w in words]})
 
 
+WEIR = {**SPEC, "buildings": {**SPEC["buildings"], "w": {"name": "the weir", "monument": "weir"}}}
 CASES = {                                        # rule: (the fault planted, the same done right)
     "goods": (Made([row("destroy", src="stock:reed_house", item="grain", qty=6, result=6)]),
               Made([row("destroy", src="stock:reed_house", item="grain", qty=5, result=5)])),
+    "store in a monument": (Made([row("transfer", src="hands:Ann", dst="stock:w", item="grain", qty=2)], spec=WEIR),
+                            Made([row("transfer", src="hands:Ann", dst="stock:reed_house", item="grain", qty=2)], spec=WEIR)),
     "load": (Made([row("create", dst="hands:Ann", item="grain", qty=4), GO]),
              Made([row("create", dst="hands:Ann", item="grain", qty=90), row("create", dst="hands:Ann", item="handcart", qty=1), GO])),
     "dead": (Made([DIES, row("create", dst="hands:Ann", item="grain", qty=1, cause={"actor": "Ann", "verb": "gather"})]),
@@ -78,7 +82,8 @@ CASES = {                                        # rule: (the fault planted, the
 
 
 def test_every_rule_has_a_planted_fault():
-    assert set(CASES) == set(R.RULES)
+    from tests.test_blind_rules import CASES as BLIND
+    assert set(CASES) | set(BLIND) == set(R.RULES)
 
 
 @pytest.mark.parametrize("name", sorted(CASES))
@@ -131,3 +136,21 @@ def test_the_world_list_refuses_what_it_should():
     got = "\n".join(W.faults(listed, {"b", "c", "d", "e"}, read=lambda f: "agents: {}"))
     for bit in ("e: not on the list", "a: on the list, and there is no such file", "b: 'toy' is not a job", "c: wants three things", "d: is a recipe but has people"):
         assert bit in got
+
+
+def test_a_step_the_day_went_on_from_is_read_though_it_was_never_marked_done():
+    from checks.journal import Journal
+
+    class Told(Journal):
+        def __init__(self, steps):
+            self.tables = {"steps": steps, "responses": [("a", '{"why": "x"}')], "requests": [("a", "d3.decide", "Ann", "decision", "m")], "blobs": []}
+
+        def _table(self, name, cols):
+            return self.tables[name]
+    assert len(Told([("d3.decide", 1, "aborted"), ("d3.talk.0", 1, "committed")]).asked) == 1
+    assert len(Told([("d3.decide", 1, "aborted"), ("d4.dawn", 1, "committed")]).asked) == 0
+
+
+def test_a_weir_refused_is_told_though_the_refusal_calls_it_a_build():
+    from checks.rules.asked import AS
+    assert "build" in AS["weir"]

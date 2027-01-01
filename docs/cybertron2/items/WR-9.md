@@ -8,7 +8,7 @@ created: "2027-01-01"
 seq: 209
 parent: ["W4-5"]
 relates: ["LR-10", "W4-4"]
-next: Zach's word to merge the run rules (PR 202) and then the leads branch, whose nightly job writes to main; then a sorter that runs by itself; then the investigator
+next: Zach's word to merge pull request 206, and the repository added to both scheduled tasks (Q4-11); then read the first nightly leads job and the first scheduled sort
 notes: started
 relates_why: ["W4-4: the leads fill the bug register, and the evidence sits on its bugs", "LR-10: takes up the automatic search for bugs in runs"]
 started: 1 Jan

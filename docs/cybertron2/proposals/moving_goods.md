@@ -1,0 +1,158 @@
+# Moving goods: what people are told, packing a load, the ox cart, and the river
+
+**Status:** discussion (1 Jan 2027). Design only: nothing decided, nothing to build (Zach, 1 Jan: "No we are just doing design").
+**Owner:** agent-D (author). The carrying and travel mechanisms are 37.4's, the numbers and the river's works 37.2's.
+**Thread:** WD-1, under trade between villages (W-89). Builds on [transport_and_lodging.md](transport_and_lodging.md) (the ladder and its costs) and
+[water_and_preservation.md](water_and_preservation.md) §8 (boats in two stages). Evidence: `docs/review/37_growth/02zzzr_transport/README.md`.
+
+## Summary
+
+Four parts, in the order recommended:
+1. **Say it right, and pack a load.** Fix what people are told, and have a journey name what it takes instead of what it sets down.
+2. **The ox cart, with the tracks and bridges it needs,** as works people build.
+3. **The river:** a ferry and rafts first, then river boats, sharing the river with the weir and the mill.
+4. **Containers** are not required to carry anything; they come in where they change who can be trusted with goods.
+
+Each part is chosen for a coordination problem the worlds do not pose yet, not for realism.
+
+## The proposal
+
+### 1. Say it right, and pack a load
+
+**Faults in the register:** the cart left out of the warning (BD-2), weights by good shown too late (BD-1), oxen explained wrongly (BD-3), goods "left" at
+one's own house coming out of its store (BD-4), one chance only to lighten (BD-5), weight checked before leaving but not at leaving (BC-23).
+
+**Small fixes** (each stands alone):
+
+| Fix | What changes |
+|---|---|
+| One limit, worked out once for a road, a cart and an ox | the day's page, the warning and the refusal all show the same number: "You carry 76 kg. On foot you can take 10; with the handcart 125, on the cart track to Millford" |
+| Weights beside goods | "3 firewood (30 kg), 4 grain (4 kg)" in what one carries, and heavy goods' weights once in the rules |
+| `for` in a gift | renamed `from`: 17 answers said `"for": "my household"` to mean who should have it, and the engine took it as where it comes from |
+| The ox's line | "lead an ox that is here, with a harness in your hands: it carries 100 kg, harness included"; a road without grass says so before one leaves, with the hay needed |
+| Upbringing | ox-keeping houses are taught carrying beside ploughing; the written harness line is shown to whoever knows the harness |
+| A rope leads, a harness loads | an ox led home empty needs only cord; the harness (12 kg) is for carrying and ploughing. Today nobody on foot can fetch an ox |
+
+**The redesign: a journey names its load.** Inside a village carrying is free, so people hold hundreds of kilos in their hands (one held 1,123) and a
+journey then asks what to take away. Turn it round:
+
+`{"do": "go", "to": "Millford", "take": {"grain": 90, "salt": 4}, "with": ["handcart"], "rest": "Tiller House"}`
+
+- What is named goes; everything else in the hands is put at `rest` (one's own house if unsaid).
+- The load is weighed at the moment of leaving, which closes BC-23.
+- If it is over, the answer names the limit and each good's weight, and asks once more for `take`. Still over: as much as fits goes, in the order listed.
+- No `take`: as today, all that is in the hands.
+
+This removes BD-4 and BD-5 by making them impossible, instead of patching the warning. People already plan this way (51 of 89 Opus 5.6 plans with a
+journey weigh the load).
+
+### 2. The ox cart, with its tracks and bridges
+
+- **Cart:** two oxen, two harness, a cart, a driver; 300 to 400 kg (D2-135), only on a track. Carries two or three riders (D2-134).
+- **Made by** a carpenter; about 80 units of capital on the old costing (calibrate).
+- **Oxen must be split between houses.** Most ox-keeping houses own exactly two, so the cart as it stands would test nothing. Some should start with one.
+- **Tracks and bridges are works** on a road stretch: built in sections by whoever comes, worn by carts and wet weather, mended or lost. A missing
+  section stops every cart. This is L-5's and L-34's subject.
+- **What it tests:** pooling a team against ploughing time; paying for what everyone uses; who may pass.
+
+### 3. The river
+
+**Why it is worth more than a bigger cart.** A cart adds capacity. A river adds **direction** (down is easy, up is hard) and **rivals for the same
+water**. The engine already has most of the rivals:
+
+| Already built | What a boat does to it |
+|---|---|
+| The weir, whose gap is set open or shut each day | A shut gap stops boats. Opening it on a run night loses the holder's catch. Boats must wait, pay, or unload and carry round |
+| The water mill, whose gap works the same way on a river the fish run up | Shut, it grinds at full and blocks passage; open, at half |
+| River flow by day (low, normal, high, spate, flood) and ice | Low: half a load. Spate: nobody goes up. Flood or ice: closed |
+| Fords that run high | A ferry crosses when the ford cannot, and its keeper may charge |
+| Woods, timber at 25 kg | Timber floats: a raft needs no boat, goes down only, and can break a weir |
+| The salt marsh at a river's mouth | Salt goes up light, grain and timber come down heavy: what each end needs fits what the river allows |
+| Carts and oxen | Goods still travel from landing to house by land, so the landing village becomes the hub |
+
+**In three steps:**
+
+| Step | What | Carries (calibrate) | Needs |
+|---|---|---|---|
+| a. Ferry and raft | a ferry at a crossing; timber floated down | a person and about 150 kg; 500 kg of timber | a punt or coracle; cord |
+| b. River boat | a river way between villages on one river | about 600 kg, crew of 2 | a boat (timber, pitch or hide), a landing |
+| c. Large boat, towpath, locks | later | 1,500 kg and more | works along the whole river |
+
+**How a river way works in the engine.** A road of its own kind between two villages on one river, with days that differ by direction: about 40 km a day
+down and 12 to 15 up. Millford to Saltmouth, 22 km by river in the Wealdmarch land, would be one day down and two up. Roads are whole days already, so
+nothing new is needed for time. Works on the way (a weir, a mill dam) belong to the way, and a traveller who meets a shut one chooses as at a high ford:
+wait, carry round, or turn back.
+
+**What it tests,** none of which exists now:
+- **Conflicting uses of one thing:** passage against fish against milling, each held by a different house.
+- **Hold-up:** one weir keeper can stop a whole valley's trade. Do they charge, share, or get their weir torn down?
+- **Upstream and downstream:** harm runs one way, so the injured party has nothing to trade back except off the river.
+- **Bringing the boat home:** down is cheap and up is not, so boats pile up at the mouth unless people arrange their return.
+
+**What stands in the way:**
+- **Worlds.** Of nine world designs traced downstream, only Wealdmarch has villages joined by water (Millford, Greenwood and Reedholme, all to Saltmouth).
+  A river world has to be sited on purpose.
+- **Navigability is not recorded.** generator_stage1.md says the mesh keeps flow and depth for this; the code keeps only river length, large-river length
+  and the area downstream. That is enough for a first rule (a boat needs a large river) and no more.
+- **Food.** Boats also open lake fishing, another food source. Left out of a and b on purpose.
+- **Cheap carriage can dissolve scarcity.** The villages must differ in what they have, or a boat only evens things out.
+
+**First experiment:** three villages on one river, woods at the top, a weir and mill in the middle held by one house, salt at the mouth. Compare the same world
+with no weir across the channel. If trade and deals look the same, the river is scenery.
+
+### 4. Containers
+
+**A handcart should not need one.** Requiring sacks adds a making task that every household meets alone: work, and no reason to deal with anyone. A cart
+is taken to have its own box. The pack basket and creel already are containers, worn.
+
+**Containers earn a place where they change trust or keeping:**
+
+| Use | What it does | When |
+|---|---|---|
+| A tied and sealed sack | goods sent with a carrier arrive visibly as they left, or visibly opened | with the carrier's contract |
+| A barrel or sack that is someone's | it must come back, or be paid for: a small standing debt between houses | the same |
+| Dry goods by boat or in rain | loose grain and salt get wet; in sacks or barrels they do not | with the river |
+| A standard measure | "a sack of grain" as a price both sides can check | later, with markets |
+
+What exists: sacks (50 kg), baskets (25), chests and barrels (120) hold goods in a **store** and slow spoiling. They are counted goods, and what is in
+which is worked out each night. A sealed sack needs a container that keeps its own contents, so it waits on goods with identity
+([goods_with_identity.md](goods_with_identity.md)).
+
+## Why
+
+- The load limit already shapes the runs: 20% of Opus 5.6's tries to leave, 36% of Opus 5.5's and 39% of Haiku's were stopped. Until what people are told is
+  right, a test of any new vehicle partly tests the instructions.
+- Each later part adds something several parties must settle. Capacity by itself does not.
+
+## Alternatives considered
+
+1. **River boats before the ox cart.** The river is the better test of coordination. It waits because it needs new worlds and new data, while the cart
+   runs in the worlds there are. If only one is to be built, it should be the river.
+2. **Only patch the warning.** Cheaper, but leaves people setting down a pile they never meant to carry.
+3. **Containers required for loose goods.** More realistic; rejected above.
+4. **River speed as part-days.** Waits on edges shorter than a day (L-33).
+5. **Railway and automobile next.** Both need far more people and a border ruling (L-109). The river poses a railway's main problems first: an indivisible
+   route, and owners along it who can hold out.
+
+## Open questions
+
+1. Whether a journey should name its load (§1), or only the small fixes be made (QD-2).
+2. Whether the ox cart or the river comes next after the fixes (QD-3).
+3. Who owns a stretch of river: nobody, the villages on it, or whoever builds there first. Left open so that people settle it, as with land (D4-23)?
+4. Whether a raft or boat can break a shut weir, and who is then at fault.
+
+## Affects
+
+spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 and pack ox 60 there; 25, 125 and 100 in the engine); spec/world/roads.md; spec/economy/agreements.md
+(the carrier); spec/agents/actions.md (go, give); the generator's siting.
+
+## History
+
+- 1 Jan 2027: Zach asked for transport that helps benchmark coordination, then doubted that the load limit was slack ("they were always dropping things"). The
+  two Opus 5.6 Wealdmarch runs bore him out and showed five faults.
+- 1 Jan 2027: Zach on oxen: knowledge to be "better seeded as inherited knowledge and/or ... better signalled in the interface"; "Pack oxen and then also larger
+  oxen cart should be things I think." Then: scope the fixes, what comes next, how water would work with the rest, and whether a handcart needs containers.
+
+## Sources
+
+`docs/review/37_growth/02zzzr_transport/README.md`; 02g §3; river_and_water.md (the weir, the mill's gap); L-5, L-34, L-38, L-53, L-125; W-92.

@@ -141,6 +141,18 @@ def test_when_main_refuses_they_go_by_a_pull_request_and_stay_in_the_files(two, 
     assert sh(w, "git", "show", "origin/claude/one-records:" + NOTE) == "a note" and (w / NOTE).read_text() == "a note\n"
 
 
+def test_a_file_taken_away_beside_a_new_one_and_a_path_that_is_not_there(two):
+    """One missing path, and git added nothing: the new file was left out, and the commit said it had landed (1 Jan)."""
+    w, _ = two
+    commit(w, "-m", "one", put(w, NOTE, "x\n"))
+    sh(w, "git", "rm", "-q", NOTE)
+    other = put(w, "docs/cybertron2/proposals/new.md", "new\n")
+    r = commit(w, "-m", "swap", other, NOTE)
+    assert r.returncode == 0 and main_has(w, other) == "new" and main_has(w, NOTE) == "", r.stdout + r.stderr
+    r = commit(w, "-m", "typo", "docs/cybertron2/proposals/nwe.md")
+    assert r.returncode and "no such file: docs/cybertron2/proposals/nwe.md" in r.stderr
+
+
 # ---------------------------------------------------------------------- the hooks
 def test_a_commit_of_records_typed_by_hand_is_refused_with_the_command_to_use(two):
     w, _ = two
