@@ -530,6 +530,7 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 8 Dec | society separate from physics; D4-34's line on claims and agreements as records outdated (the split itself still open) | accepted in part: DA-17 | [architecture_society.md](architecture_society.md) |
 | 23 Dec | Runs stored and published in three layers: checkpoints in pieces stored once, tables for questions, chart files and a catalogue for the website | accepted: DE-1 | [run_data_interface.md](run_data_interface.md) |
 | 24 Dec | Comparisons of models: world setups, named sets of them, models chosen when viewing; the website's compare page | accepted: DE-4 | [run_data_interface.md](run_data_interface.md) |
+| 1 Jan | A run's page files: tables arranged by day, for every published run | accepted: DE-7 | [site_run_files.md](site_run_files.md) |
 | 24 Dec | Runs in one flat list, named by the engine from start, world and models, with an id each; an experiments table in the repository groups them | accepted: DE-2, DE-3 | [run_data_interface.md](run_data_interface.md) |
 | 27 Dec | one structure for the engine's checks, their worlds, documents and results; rules read from any run's journal | discussion | [test_infrastructure.md](test_infrastructure.md) |
 | 27 Dec | threads as running histories, captured by code, tidied by a model, explained by agents; trial on the website thread | discussion | [threads_as_history.md](threads_as_history.md) |
