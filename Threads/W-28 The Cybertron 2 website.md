@@ -9,7 +9,7 @@ updated: "2027-01-01"
 
 *active · site (c2viz, session "Cybertron website") · touched 1 Jan (365 days ago)*
 
-> **Next:** The builder for any run's page files works on ten varied runs, and the combined charts file is on the Hub (1 Jan). Waiting on Zach: whether to build and upload the page files for every run ([[QE-6 Whether to put the new site's extra files on Hugging Face|QE-6]], about 0.7 GB, additions only) and open a pull request with a preview at /new/. Then: making them with each published run; the map's first picture in the large worlds.
+> **Next:** Zach, 1 Jan: build the page files for every run, upload them, open the pull request. Pull request 200 is open (the new site at /new/); the 183 runs are building. Then: totals checked against the charts, pages of a sample opened, privacy scan, upload, and the live site checked on them. After that: whether the new site takes the old one's place; the map's first picture in the large worlds.
 
 ## What it is
 The Cybertron 2 website: home, runs page, run explorer with each day's messages; viewer files on the Hub so it runs with no server (static on Netlify)

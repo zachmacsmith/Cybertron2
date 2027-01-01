@@ -18,5 +18,4 @@ Asked 31 Dec: one combined file of every run's daily numbers (about 300 KB as se
 
 
 ## Mentioned by
-- [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]
 - [[The run page's files on the Hub tables arranged by day, rather than…|The run page's files on the Hub: tables arranged by day, rather than…]]
