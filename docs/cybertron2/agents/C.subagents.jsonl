@@ -6,3 +6,7 @@
 {"id": "C.6", "date": "2026-12-27", "task": "Match new work to older notes, first batch", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "1f076d225a"}
 {"id": "C.7", "date": "2026-12-31", "task": "Write website thread outline", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "f230e31464"}
 {"id": "C.8", "date": "2026-12-31", "task": "Write website thread outline again", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "395cc43236"}
+{"id": "C.9", "date": "2027-01-01", "task": "Write decisions inside each step", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "4ad9a2a0c1"}
+{"id": "C.10", "date": "2027-01-01", "task": "Read the history cold", "type": "claude", "model": "small", "threads": ["WR-5"], "key": "8c0709f3fb"}
+{"id": "C.11", "date": "2027-01-01", "task": "Write website thread's steps", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "b62af77929"}
+{"id": "C.12", "date": "2027-01-01", "task": "Read the mended history cold", "type": "claude", "model": "small", "threads": ["WR-5"], "key": "4c3fa3601e"}
