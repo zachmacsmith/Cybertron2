@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # The engine bug register (W4-4)
 
-*active · 37.4 · touched 27 Dec (4 days ago)*
+*active · 37.4 · touched 27 Dec (5 days ago)*
 
 > **Next:** Zach reads the register (entries 6 to 23) and the breakdown by cause; [[Q4-3 Which refusals wake a person to change their plan|Q4-3]] (which refusals wake a person) open; rerun the sweep after the overhaul with the digest also catching 'Not done:' lines
 

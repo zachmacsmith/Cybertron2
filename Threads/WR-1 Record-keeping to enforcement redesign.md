@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Record-keeping to enforcement redesign (WR-1)
 
-*active · critic · touched 27 Dec (4 days ago)*
+*active · critic · touched 27 Dec (5 days ago)*
 
 > **Next:** Its four questions are answered. What was planned and is not in place, in order of worth: docs/review/42_enforcement/gaps_27dec.md; first pull request 138 (the privacy gate)
 

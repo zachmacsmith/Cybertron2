@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Building wave 1 of the overhaul's build plan (WA-11)
 
-*paused · arch · touched 27 Dec (4 days ago)*
+*paused · arch · touched 27 Dec (5 days ago)*
 
 > **Next:** Paused with the overhaul: stopped at Zach's word, 11 Dec. The work goes on under [[WA-21 The locality queue|WA-21]] (the locality queue), on claude/arch-overhaul; asks [[QA-58 How the night's parts go onto the scheduler|QA-58]], [[QA-59 Whether the item and craft tables' row order becomes explicit before…|QA-59]]
 

@@ -7,7 +7,7 @@ updated: "2026-12-31"
 
 # Building the records and agents tooling (WR-5)
 
-*active · critic · touched 31 Dec (today)*
+*active · critic · touched 31 Dec (1 day ago)*
 
 > **Next:** MERGED: 191, 192, 193, 138, 196 (the last two by critic on Zach's word, 31 Dec). GREEN, waiting to be merged: 197 (settings and unreached code) and 198 (record commits no longer restart code checks; tried live on itself and it works; settle FE-1 once it is on main). BUILT, not pushed, waits for 198 to leave the branch: 232 published runs linked to threads (127 by the record, 4 by a guess, 101 from before threads were kept), and written histories with quoted reasons; the website's is with Zach (31 Dec), no other is made until he answers. After his word: four more histories, about 95,000 tokens each, and the 550 loose decisions, asks and notes placed by a model, estimated 250,000
 

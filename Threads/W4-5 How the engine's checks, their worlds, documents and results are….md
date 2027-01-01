@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # How the engine's checks, their worlds, documents and results are… (W4-5)
 
-*active · 37.4 · touched 27 Dec (4 days ago)*
+*active · 37.4 · touched 27 Dec (5 days ago)*
 
 > **Next:** Zach: whether to adopt the structure and start with the world list and the first journal rules ([[Q4-4 Whether to adopt one structure for the engine's checks, their worlds…|Q4-4]])
 

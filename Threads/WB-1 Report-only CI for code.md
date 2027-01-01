@@ -7,7 +7,7 @@ updated: "2026-12-31"
 
 # Report-only CI for code (WB-1)
 
-*active · builder · touched 31 Dec (today)*
+*active · builder · touched 31 Dec (1 day ago)*
 
 > **Next:** all-checks and the merge command are on main (pull request 196, 31 Dec). The nightly check is red for bench's records not on main, which waits on Zach
 

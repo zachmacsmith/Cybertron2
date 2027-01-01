@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # The ensemble tool (WV-11)
 
-*waiting · c2viz · touched 27 Dec (4 days ago)*
+*waiting · c2viz · touched 27 Dec (5 days ago)*
 
 > **Next:** Scope written (proposals/ranges.md); nothing built. Zach, 27 Dec: 'I still want to come back to' the generator threads, with the restructure: [[QV-21 The generator's knobs|QV-21]], [[QV-22 The range tool's scope|QV-22]]
 

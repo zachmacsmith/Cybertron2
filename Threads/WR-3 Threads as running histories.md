@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Threads as running histories (WR-3)
 
-*active · critic · touched 27 Dec (4 days ago)*
+*active · critic · touched 27 Dec (5 days ago)*
 
 > **Next:** See docs/review/43_threads/offered.md: items 2, 3, 5 and 7 are this thread's
 

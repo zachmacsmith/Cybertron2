@@ -7,7 +7,7 @@ updated: "2026-12-31"
 
 # The Cybertron 2 website (W-28)
 
-*active · site (c2viz, session "Cybertron website") · touched 31 Dec (today)*
+*active · site (c2viz, session "Cybertron website") · touched 31 Dec (1 day ago)*
 
 > **Next:** The new site (c2viz/site/society, built under new/) works from the Hub on the branch; pull requests 194 and 195 merged, engine versions and README on the Hub (31 Dec). Before it can replace the old site: one combined charts file, the run page's small files for every run (a general builder from the scratch scripts), the map's stored layout, then a pull request with Zach's word. Measured: home without a token 12-42 s (chart files refused by the Hub's rate limit), map 17-31 s first drawing, the rest 1-3 s.
 
