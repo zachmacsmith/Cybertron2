@@ -377,7 +377,7 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | [precedents.md](precedents.md) | how Zach has ruled before, with words, reason and weight, for agents that cannot ask; triage of open questions | critic | discussion |
 | [regular_sweeps.md](regular_sweeps.md) | weekly sweeps over old threads and runs, what comes out of them, and the registers builders read | critic | discussion |
 | [bug_register.md](bug_register.md) | each bug one formatted entry, a new kind of record, so tools can search and link them; bugs.md made from them | 37.4 (written by critic) | partly accepted: DR-3, DR-5 |
-| [bug_leads.md](bug_leads.md) | what the checks find, kept as leads, sorted into the bug register by one agent and looked into by another | 37.4 (written up by critic) | discussion |
+| [bug_leads.md](bug_leads.md) | what the checks find, kept as leads, sorted into the bug register by one agent and looked into by another | 37.4 (written up by critic) | partly accepted: D4-130, D4-131 |
 | [mechanic_trials.md](mechanic_trials.md) | small worlds that force one mechanic, at four levels, so a failure is placed in the mechanic, the page or the model; other automated tests | 37.4 | discussion |
 | [settings_answered.md](settings_answered.md) | every optional setting answered by every world, and counted; none silently off | critic | accepted: DR-6, DR-7, DR-8 |
 | [moments.md](moments.md) | acts that meet resistance, pressing on, and fights decided step by step; adds to within_day_wakes.md | arch (written by critic) | discussion |
@@ -552,3 +552,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 14 Dec | the engine's version, recorded with every run | retrospective, accepted: D5-34 | [engine_version.md](engine_version.md) |
 | 14 Dec | the third bicultural worlds: a ladder (Twinmere, Fairwater, Wealdmarch), built and test-run overnight | retrospective, for Zach to accept | [bicultural_world_3.md](bicultural_world_3.md) |
 | 14 Dec | the ladder worlds' starting store back to 20; a small food source for craft households with none; villages may be asymmetrical | accepted: D5-35 | [bicultural_world_3.md](bicultural_world_3.md) |
+| 1 Jan | what the checks find, kept as leads; a fixed bug's checks are run again | partly accepted: D4-130, D4-131 | [bug_leads.md](bug_leads.md) |
