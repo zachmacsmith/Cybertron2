@@ -47,7 +47,6 @@
 - [[OA-15 Revise the overhaul's first knot|Revise the overhaul's first knot (OA-15)]] (open)
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]] (open)
 - [[OA-14 Correct the build plan's seed steps|Correct the build plan's seed steps (OA-14)]] (open)
-- [[OR-14 Version lists|Version lists (OR-14)]] (open)
 - [[OR-11 Second part of the records tooling|Second part of the records tooling (OR-11)]] (open)
 - [[OR-10 Set up the two engine lines, frozen and next, with runs labelled by…|Set up the two engine lines, frozen and next, with runs labelled by… (OR-10)]] (open)
 - [[OV-10 Fix the generator's cross-process nondeterminism found 8 Dec|Fix the generator's cross-process nondeterminism found 8 Dec (OV-10)]] (open)
@@ -61,7 +60,7 @@
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
 
-## Closed (90)
+## Closed (91)
 - [[O-268 Land this branch's record backlog on main and take main's records…|Land this branch's record backlog on main and take main's records… (O-268)]]
 - [[O-266 While every run is held at the weekly 90% stop|While every run is held at the weekly 90% stop (O-266)]]
 - [[O-263 Fallowmere Sonnet 5.5 seed 2313 could not be restored|Fallowmere Sonnet 5.5 seed 2313 could not be restored (O-263)]]
@@ -102,6 +101,7 @@
 - [[OA-17 CI gives each branch push its own run|CI gives each branch push its own run (OA-17)]]
 - [[OA-16 Write the wild's split as a proposal|Write the wild's split as a proposal (OA-16)]]
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
+- [[OR-14 Version lists|Version lists (OR-14)]]
 - [[OV-14 Split the built world into one layer file per stage|Split the built world into one layer file per stage (OV-14)]]
 - [[OA-13 Undo the comparison's carries that are outdated|Undo the comparison's carries that are outdated (OA-13)]]
 - [[OR-13 Rebuild the now view as a view only|Rebuild the now view as a view only (OR-13)]]

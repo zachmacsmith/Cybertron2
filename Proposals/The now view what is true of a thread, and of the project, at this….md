@@ -156,6 +156,8 @@ How it got here is the history's, which is written, because the past does not ch
 - **1 Jan 2027, later:** now is only a view, at Zach's correction; the written standing and next are gone, and the view was tried by script on the live threads.
 - **1 Jan 2027, later still:** the next note kept, dated, with its past versions shown, at Zach's word.
 - **1 Jan 2027, evening:** links in next notes, and where past plans are seen, at Zach's questions; the build chat's own view found, so this becomes additions to it.
+- **1 Jan 2027, night:** built with all the additions ([[WR-5 Building the records and agents tooling|WR-5]]), and read by critic on [[W-28 The Cybertron 2 website|W-28]] and [[W-73 Fishing, hunting and their materials developed together|W-73]]: right, and too long. Zach: shorten it "how u see appropriate". The page is to fit in about 250 words: in flight, waiting and the next note whole; three decisions, those built in the files in flight, else the newest; what is put off and threads under it as a count and
+  three titles; the chapter under way in two sentences, without its choices. The rest is one step away.
 
 ## Sources
 

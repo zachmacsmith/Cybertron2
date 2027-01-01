@@ -119,5 +119,5 @@ started
 - [[W-74 The crafts and techniques design evaluated|The crafts and techniques design evaluated (W-74)]]
 - [[W-76 The timber economy|The timber economy (W-76)]]
 - [[W-77 Design wave part 1, the physical basis|Design wave part 1, the physical basis (W-77)]]
-- … and 61 more
+- … and 62 more
 - *and 8 index or audit notes*

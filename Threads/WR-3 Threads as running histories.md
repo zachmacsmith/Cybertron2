@@ -25,6 +25,8 @@ started
 ## Linked
 - parent: [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]]
 - relates: [[LR-3 A thread has no log of reports|A thread has no log of reports (LR-3)]]
+- under it: [[DR-10 The next engine version is the overhaul, its bug fixes, and redesigns…|The next engine version is the overhaul, its bug fixes, and redesigns… (DR-10)]] (live)
+- under it: [[DR-11 What Zach wants in an engine version is pinned to it, as an existing…|What Zach wants in an engine version is pinned to it, as an existing… (DR-11)]] (live)
 - under it: [[LR-5 Experiments linked to threads|Experiments linked to threads (LR-5)]] (open)
 - under it: [[LR-6 Gaps flagged in the guide layer|Gaps flagged in the guide layer (LR-6)]] (open)
 - under it: [[LR-7 Reasons asked of Zach and kept as looking-back notes on earlier…|Reasons asked of Zach and kept as looking-back notes on earlier… (LR-7)]] (open)
@@ -35,10 +37,12 @@ started
 - under it: [[OR-7 Build the check for returning ideas and forgotten questions|Build the check for returning ideas and forgotten questions (OR-7)]] (accepted)
 - under it: [[OR-10 Set up the two engine lines, frozen and next, with runs labelled by…|Set up the two engine lines, frozen and next, with runs labelled by… (OR-10)]] (open)
 - under it: [[OR-13 Rebuild the now view as a view only|Rebuild the now view as a view only (OR-13)]] (accepted)
-- under it: [[OR-14 Version lists|Version lists (OR-14)]] (open)
+- under it: [[OR-14 Version lists|Version lists (OR-14)]] (closed)
 
 
 ## Mentioned by
+- [[DR-10 The next engine version is the overhaul, its bug fixes, and redesigns…|The next engine version is the overhaul, its bug fixes, and redesigns… (DR-10)]]
+- [[DR-11 What Zach wants in an engine version is pinned to it, as an existing…|What Zach wants in an engine version is pinned to it, as an existing… (DR-11)]]
 - [[W-65 The records system|The records system (W-65)]]
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]
 - [[LR-5 Experiments linked to threads|Experiments linked to threads (LR-5)]]

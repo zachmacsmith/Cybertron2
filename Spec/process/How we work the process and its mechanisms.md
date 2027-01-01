@@ -90,6 +90,8 @@ decision, or the rule it was first written in. A new process decision is added h
 - [[D4-134 Salt fish, which one house cannot make without another's goods, is…|D4-134]]: Salt fish, which one house cannot make without another's goods, is the next goal of several steps in the trials.
 - [[D4-135 The sorter of leads runs by itself, and the investigator that gathers…|D4-135]]: The sorter of leads runs by itself, and the investigator that gathers evidence on the register's bugs is built.
 - [[D4-136 The trials' results are kept|D4-136]]: The trials' results are kept: one line a try, by engine version, with the runs themselves kept outside the repository.
+- [[DR-10 The next engine version is the overhaul, its bug fixes, and redesigns…|DR-10]]: The next engine version is the overhaul, its bug fixes, and redesigns only of parts the overhaul already rebuilds; new features go to the version after it
+- [[DR-11 What Zach wants in an engine version is pinned to it, as an existing…|DR-11]]: What Zach wants in an engine version is pinned to it, as an existing record; by the version's release each pin is built, moved on or dropped. Agents pin and move on his words. Planned versions are an order (next, the one after, later), numbered only at release
 
 ## Sources
 

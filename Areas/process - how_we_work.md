@@ -4,7 +4,7 @@
 
 > Every rule Zach has set about how the work is done, in one place (D2-253): how things are recorded and tracked, how he is asked and shown things, how code, commits and branches go, what may be built or run without him, where documents go. Each line cites its decision, or the rule it was first writte
 
-## Decided (57)
+## Decided (59)
 - [[D2-232 The records as items|The records as items (D2-232)]]
 - [[D2-233 One tool for the records|One tool for the records (D2-233)]]
 - [[D2-234 Documents in the web|Documents in the web (D2-234)]]
@@ -56,6 +56,8 @@
 - [[DR-7 A new feature is on by default in every new world|A new feature is on by default in every new world (DR-7)]]
 - [[DR-8 The engine keeps one list of every optional setting, and a switch not…|The engine keeps one list of every optional setting, and a switch not… (DR-8)]]
 - [[DR-9 A pull request is merged by one command, which refuses unless every…|A pull request is merged by one command, which refuses unless every… (DR-9)]]
+- [[DR-10 The next engine version is the overhaul, its bug fixes, and redesigns…|The next engine version is the overhaul, its bug fixes, and redesigns… (DR-10)]]
+- [[DR-11 What Zach wants in an engine version is pinned to it, as an existing…|What Zach wants in an engine version is pinned to it, as an existing… (DR-11)]]
 - [[DV-1 Every new record id|Every new record id (DV-1)]]
 - [[DV-4 A failed check is evidence|A failed check is evidence (DV-4)]]
 - [[DV-6 All generator code|All generator code (DV-6)]]
