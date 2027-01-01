@@ -79,3 +79,32 @@ def test_an_answer_that_proves_nothing_is_thrown_away_and_an_unread_sweep_does_n
                     {"q": "Q-77", "verdict": "zach"}])
     out = rec(one, ME, "sweep", "--finish", "--dir", str(tmp_path))
     assert "Thrown away:** 3 answers" in out and "not sure, 2" in out and "Settled by" not in out
+
+
+def test_new_decisions_are_read_by_an_agent_of_their_own_and_it_is_due_by_what_has_gathered(one, tmp_path):
+    for k in range(3, 7):
+        item(one, f"D2-{k}", f"**Milk goes to rule {k}, each household keeping its own**", title=f"Milk rule {k}", state="live", created=sh(one, "date", "-u", "+%Y-%m-%d"), seq=k)
+    push(one, "decide W-1: milk\n\nThread: W-1")
+    assert "due: 6 new pieces" in rec(one, ME, "sweep", "--due")                                    # few, but no sweep for a week
+    out = rec(one, ME, "sweep", "--dir", str(tmp_path))
+    assert "4 new decisions against older ones" in out and "Give another this" in out
+    read(tmp_path, [], match=True)
+    bad = subprocess.run([sys.executable, "tools/records.py", "sweep", "--finish", "--dir", str(tmp_path)], cwd=one, env=ME, capture_output=True, text=True)
+    assert "the reading of the decisions is not done" in bad.stderr
+    key = json.loads((tmp_path / "overruled/key.json").read_text())
+    rows = []
+    for b, under in key["under"].items():
+        hit = [a for a in under if key["old"][a] == "D2-1" and key["new"][b] == "D2-3"]
+        rows.append({"new": b, "holds": [a for a in under if a not in hit], "over": [{"old": a, "how": "whole", "sure": "high", "no_longer": "one store for milk",
+                                                                                       "old_words": "goes in the household store", "new_words": "each household keeping its own"} for a in hit]})
+    (tmp_path / "overruled/answers.jsonl").write_text("\n".join(map(json.dumps, rows)))
+    out = rec(one, ME, "sweep", "--finish", "--dir", str(tmp_path))
+    assert "may no longer hold (1 flags)" in out and "(D2-1), by" in out
+    rec(one, ME, "commit", "-m", "Sweep of the records, today", "--type", "record", "--thread", "W-1")
+    assert "not due" in rec(one, ME, "sweep", "--due")
+
+
+def test_only_the_one_who_sweeps_is_told(one):
+    for k in range(3, 8):
+        item(one, f"D2-{k}", f"**Rule {k}**", title=f"Rule {k}", state="live", created=sh(one, "date", "-u", "+%Y-%m-%d"), seq=k)
+    assert "A sweep is due" not in rec(one, env("s9", RECORDS_AGENT="bench"), "brief") and "A sweep is due" in rec(one, env("s8", RECORDS_AGENT="critic"), "brief")

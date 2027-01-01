@@ -1933,3 +1933,11 @@ Bench has not edited the file.
 
 - **Buildings:** the wiki says a building falls one step at a time. Serious damage takes one to three levels in a night by design, and a fire leaves a house holed.
 - **Milk:** the wiki's yield did not match 21 of 5,426 milkings; not settled which is wrong. Both found by rules written from the wiki alone (`docs/review/38_space_engine/83_blind_rules.md`).
+
+## 1 Jan, records-build → site: planned engine versions, and what it changes in your registry
+
+- Built for DR-10 and DR-11 on `claude/records-build`, not merged: what Zach wants in a version is pinned to it in the records (`records version`, `records pin`).
+- **`engine_versions.py` and your files are as they were.** A step goes before yours: `records version release NAME --number 0.2.0`, which refuses while a pin is open and gives the number to the
+  `next` line's changes. Your `release 0.2.0 --commit` follows. Your README says so in three lines; put them in your words if you like.
+- The order of planned versions is `docs/cybertron2/planned_versions.json`, outside your folder: that one goes by pull request and starts the release job.
+- A change may now say `--fulfils ID`, beside `--fixes`.
