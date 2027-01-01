@@ -9,7 +9,7 @@ updated: "2027-01-01"
 
 *active · site (c2viz, session "Cybertron website") · touched 1 Jan (365 days ago)*
 
-> **Next:** Zach, 1 Jan: build the page files for every run, upload them, open the pull request. Pull request 200 is open (the new site at /new/); the 183 runs are building. Then: totals checked against the charts, pages of a sample opened, privacy scan, upload, and the live site checked on them. After that: whether the new site takes the old one's place; the map's first picture in the large worlds.
+> **Next:** All 183 runs' page files are on the Hub ([[DE-7 Every published run has page files, runsrunsite|DE-7]], 1 Jan) and the new site reads them live. Pull request 200 waits for Zach: his look, then the merge on his word. Open: remaking four runs' out-of-date charts ([[QE-7 Whether to replace the charts and tables of four runs that were…|QE-7]]); whether Netlify makes previews; then the new site in the old one's place, the home page's wording, and the map's first picture in large worlds (13-15 s).
 
 ## What it is
 The Cybertron 2 website: home, runs page, run explorer with each day's messages; viewer files on the Hub so it runs with no server (static on Netlify)
@@ -30,6 +30,7 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - under it: [[DE-3 The engine names a run from its start|The engine names a run from its start (DE-3)]] (live)
 - under it: [[DE-4 Model comparisons are built in three layers|Model comparisons are built in three layers (DE-4)]] (live)
 - under it: [[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|One numbering for benchmarks and engines. A benchmark is numbered 0.x… (DE-6)]] (live)
+- under it: [[DE-7 Every published run has page files, runsrunsite|Every published run has page files, `runs/<run>/site/` (DE-7)]] (live)
 - under it: [[LE-2 Better views of each world on the website's Worlds tab|Better views of each world on the website's Worlds tab (LE-2)]] (open)
 - under it: [[LE-3 Comparing runs on the website|Comparing runs on the website (LE-3)]] (open)
 - under it: [[LE-4 A Wiki tab on the website beside Experiments, Models, Worlds and Runs|A Wiki tab on the website beside Experiments, Models, Worlds and Runs (LE-4)]] (open)
@@ -46,7 +47,7 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - under it: [[QE-2 How runs are grouped into experiments|How runs are grouped into experiments (QE-2)]] (closed)
 - under it: [[QE-3 How runs are named|How runs are named (QE-3)]] (closed)
 - under it: [[QE-4 Whether model comparisons are built from three layers instead of…|Whether model comparisons are built from three layers instead of… (QE-4)]] (closed)
-- under it: [[QE-6 Whether to put the new site's extra files on Hugging Face|Whether to put the new site's extra files on Hugging Face (QE-6)]] (open)
+- under it: [[QE-6 Whether to put the new site's extra files on Hugging Face|Whether to put the new site's extra files on Hugging Face (QE-6)]] (closed)
 - under it: [[QE-7 Whether to replace the charts and tables of four runs that were…|Whether to replace the charts and tables of four runs that were… (QE-7)]] (open)
 
 
@@ -56,6 +57,7 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - [[DE-3 The engine names a run from its start|The engine names a run from its start (DE-3)]]
 - [[DE-4 Model comparisons are built in three layers|Model comparisons are built in three layers (DE-4)]]
 - [[DE-6 One numbering for benchmarks and engines. A benchmark is numbered 0.x…|One numbering for benchmarks and engines. A benchmark is numbered 0.x… (DE-6)]]
+- [[DE-7 Every published run has page files, runsrunsite|Every published run has page files, `runs/<run>/site/` (DE-7)]]
 - [[QE-1 Whether to republish the older runs' checkpoints in pieces|Whether to republish the older runs' checkpoints in pieces (QE-1)]]
 - [[QE-2 How runs are grouped into experiments|How runs are grouped into experiments (QE-2)]]
 - [[QE-3 How runs are named|How runs are named (QE-3)]]

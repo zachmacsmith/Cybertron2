@@ -1,16 +1,18 @@
 ---
 id: QE-6
 kind: ask
-state: open
+state: closed
 updated: "2027-01-01"
 ---
 
 # Whether to put the new site's extra files on Hugging Face (QE-6)
 
-*open · site*
+*closed, by zach · site*
 
 ## The question
 Asked 31 Dec: one combined file of every run's daily numbers (about 300 KB as sent), then small files for each run's transcript, profile, holdings and senses (about 80-160 a run) and the map's stored layout. Additions only; nothing existing changes.
+
+**Zach's answer:** Then afterwards build the runs and open the PR
 
 
 ## Linked
@@ -18,4 +20,4 @@ Asked 31 Dec: one combined file of every run's daily numbers (about 300 KB as se
 
 
 ## Mentioned by
-- [[The run page's files on the Hub tables arranged by day, rather than…|The run page's files on the Hub: tables arranged by day, rather than…]]
+- [[DE-7 Every published run has page files, runsrunsite|Every published run has page files, `runs/<run>/site/` (DE-7)]]

@@ -5,12 +5,12 @@ updated: "2027-01-01"
 ---
 # The run page's files on the Hub: tables arranged by day, rather than many small files
 
-*proposal · discussion (QE-6) · `docs/cybertron2/proposals/site_run_files.md`*
+*proposal · accepted: DE-7 · `docs/cybertron2/proposals/site_run_files.md`*
 
 > The new site's run page needs a run's words, thoughts, senses, holdings, memories and map a day at a time. Three ways of storing them were built for two runs and timed: small JSON files, tables (Parquet) arranged by day and read in parts, and one packed file. Tables come within about 0.1 s of small 
 
 
-**Status:** discussion ([[QE-6 Whether to put the new site's extra files on Hugging Face|QE-6]])
+**Status:** accepted: [[DE-7 Every published run has page files, runsrunsite|DE-7]]
 **Owner:** site ([[W-28 The Cybertron 2 website|W-28]])
 
 ## Summary
@@ -82,7 +82,9 @@ The new site now reads only these files. Times are seconds to a complete view on
 - Which existing tables (`tables/diaries`, `views/messages`, `views/holdings`) and the 100 `viewer/day` files these could replace.
 - Search reads everything said in the run whichever way it is stored.
 - The map's first picture takes 13 to 17 s in the large worlds.
-- When the files are made: with each run published, beside `viewer_publish`. Not wired in until they may go on the Hub.
+- Four runs were published again on 25 Dec without new tables or charts ([[QE-7 Whether to replace the charts and tables of four runs that were…|QE-7]]), so the comparison charts stop early for them; their page files were made
+  from tables built fresh. Remaking theirs on the Hub replaces files there, so it waits for Zach.
+- 113 of the older `viewer/head.json` files carry the folder path of the machine that built them. The page files do not, and their upload now refuses one.
 
 ## Affects
 
@@ -92,6 +94,8 @@ The new site now reads only these files. Times are seconds to a complete view on
 
 - 2027-01-01: written, after Zach asked whether the earlier storage redesign was not enough, and to build and compare.
 - 2027-01-01: the general builder written and tried on ten runs (Zach: "Yes try on multiple other runs"); the combined charts file added to the Hub.
+- 2027-01-01, later: built for all 183 runs in 52 minutes (488 MB) and put on the Hub (Zach: "build the runs and open the PR"). A run being published
+  now gets its page files by itself (`run_tables.__main__.after_publish`). People alive agrees with the published charts on every shared day of every run. [[DE-7 Every published run has page files, runsrunsite|DE-7]].
 
 ## Sources
 
