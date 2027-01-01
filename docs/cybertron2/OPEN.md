@@ -387,6 +387,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | Q4-7<!--r:189367--> | **What counts as a fair reason in a mechanic trial, and which mechanics come next**: mechanic_trials.md. Four of the six trials have no fourth level, because the village gives no particular reason to teach, trade, try for a child or sleep elsewhere. Writing the reasons is world design, so it waits for a talk. | | 37.4 |
 | Q4-8<!--r:010c40--> | **Which goal of several steps to try next in the trials**: The weir is done. Bread (sow to loaf) tests time and seasons by one house; salt fish (nets, salt, tubs) tests whether a house gets goods from another. 37.4 would do salt fish, since needing others is what the worlds are built on. | | 37.4 |
 | Q4-9<!--r:c59037--> | **May the nightly job write what the run rules find straight to main**: The leads branch has a nightly job that reads newly published runs and commits docs/cybertron2/leads to main. The nightly workflow has only been able to read until now; this one job would be able to write. It waits with the merge of the branch. | | 37.4 |
+| Q4-10<!--r:40331c--> | **Whether the first list of 68 mechanics is at the right grain, and may become the enforced one**: docs/cybertron2/proposals/mechanics.md: one line a mechanic, each craft and act in exactly one. If yes, it goes into checks/ and a check fails when a new craft belongs to none. | | 37.4 |
 
 ## Offers and promises
 
