@@ -19,6 +19,9 @@ started
 
 
 ## Linked
+- under it: [[B4-1 An act planned after the day's units are used up is dropped without a…|An act planned after the day's units are used up is dropped without a… (B4-1)]] (open)
+- under it: [[B4-2 A guest who finds no bed sleeps outdoors and is not told why|A guest who finds no bed sleeps outdoors and is not told why (B4-2)]] (open)
+- under it: [[B4-3 Company named for work or a walk is dropped without a word|Company named for work or a walk is dropped without a word (B4-3)]] (open)
 - under it: [[BC-1 A father is told of a birth he was not there for|A father is told of a birth he was not there for (BC-1)]] (open)
 - under it: [[BC-2 A fire in the open is accepted on a dry night's fuel, then silently…|A fire in the open is accepted on a dry night's fuel, then silently… (BC-2)]] (open)
 - under it: [[BC-3 A fire in the open does not warm someone with no tent or bedroll|A fire in the open does not warm someone with no tent or bedroll (BC-3)]] (open)
@@ -80,6 +83,9 @@ started
 - [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]]
 - [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]]
 - [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]]
+- [[B4-1 An act planned after the day's units are used up is dropped without a…|An act planned after the day's units are used up is dropped without a… (B4-1)]]
+- [[B4-2 A guest who finds no bed sleeps outdoors and is not told why|A guest who finds no bed sleeps outdoors and is not told why (B4-2)]]
+- [[B4-3 Company named for work or a walk is dropped without a word|Company named for work or a walk is dropped without a word (B4-3)]]
 - [[BC-1 A father is told of a birth he was not there for|A father is told of a birth he was not there for (BC-1)]]
 - [[BC-2 A fire in the open is accepted on a dry night's fuel, then silently…|A fire in the open is accepted on a dry night's fuel, then silently… (BC-2)]]
 - [[BC-3 A fire in the open does not warm someone with no tent or bedroll|A fire in the open does not warm someone with no tent or bedroll (BC-3)]]
@@ -108,7 +114,4 @@ started
 - [[BC-26 The evening does not say how many private messages are left|The evening does not say how many private messages are left (BC-26)]]
 - [[BC-27 A thief can be named to the household by accident|A thief can be named to the household by accident (BC-27)]]
 - [[BC-28 Childhood memories are not shown to most models|Childhood memories are not shown to most models (BC-28)]]
-- [[BC-29 The stated odds of making things differ from the real odds|The stated odds of making things differ from the real odds (BC-29)]]
-- [[BC-30 Children cannot be sent to gather wild food|Children cannot be sent to gather wild food (BC-30)]]
-- [[BC-31 Winter stalls for cattle are poorly explained|Winter stalls for cattle are poorly explained (BC-31)]]
-- … and 14 more
+- … and 17 more

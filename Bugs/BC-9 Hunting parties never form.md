@@ -2,7 +2,7 @@
 id: BC-9
 kind: bug
 state: open
-updated: "2026-12-27"
+updated: "2027-01-01"
 ---
 
 # Hunting parties never form (BC-9)
@@ -18,3 +18,8 @@ updated: "2026-12-27"
 
 ## Linked
 - parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[B4-3 Company named for work or a walk is dropped without a word|Company named for work or a walk is dropped without a word (B4-3)]]
+- [[82. The world list and the first journal rules what they found|82. The world list and the first journal rules: what they found]]

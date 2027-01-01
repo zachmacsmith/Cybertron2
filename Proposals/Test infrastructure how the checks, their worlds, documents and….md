@@ -30,18 +30,20 @@ live, or how they fit together. This proposal does.
 
 It starts with two pieces that do not wait for the overhaul: the world list and the first journal rules.
 
-## What exists (checked 27 Dec)
+## What exists (checked 27 Dec; brought up to date 1 Jan)
 
 | Piece | State |
 |---|---|
 | Test suite on every code change; whole suite nightly | runs; nightly green every night from 9 to 26 Dec |
 | Before-and-after comparison: six worlds played by bots (`tools/arch_checks.py behaviour`), with the act tour and the checkpoint property | runs; reports only; 10 to 15 minutes when last measured ([[LB-3 The behaviour CI job takes 10 to 15 minutes since 9 Dec|LB-3]]) |
 | Load check on four worlds | runs |
-| Determinism, crash and resume, planted faults ([[WB-4 Direct-proof checks from neon's invariant proposal|WB-4]]) | built; pull request 138 open since 9 Dec |
+| Determinism, crash and resume, planted faults ([[WB-4 Direct-proof checks from neon's invariant proposal|WB-4]]) | on `main` since 31 Dec (pull request 138) |
 | Ownership ratchets, the event tour, a `tests/` folder in each feature | on `claude/arch-overhaul` only |
 | Conservation, society independence, capacity against a bot run | planned (overhaul waves 6, 8 and 4) |
 | Card, trial, economy audit, regression suite | proposed (capability_driven_development.md, [[Q4-1 Whether to adopt capability-driven development as the standing process|Q4-1]]) |
-| Required checks on `main` | off: `main` is unprotected, so no check can stop a merge |
+| Merging | one command, which refuses unless every check passed ([[DR-9 A pull request is merged by one command, which refuses unless every…|DR-9]], pull request 196) |
+| Settings count; code no test world reaches (`tools/world_settings.py`, `tools/unreached.py`) | nightly, reports only |
+| World list and the first ten journal rules (`checks/`) | built on `claude/journal-rules`, not merged; results in `docs/review/38_space_engine/82_journal_rules.md` |
 
 ## The proposal
 
@@ -150,7 +152,7 @@ Why it is needed:
 | A model run | the Hub, in the layout of [[DE-1 A run is stored and published in three layers|DE-1]]; its rule violations as one more table (`tables/violations.parquet`) | for good |
 | What it means | a review note, linking run ids and versions | for good |
 
-- **No new catalogue** (what follows is built on site's branch, not yet on `main`). The experiments table ([[DE-2 Runs stay in one flat list on the Hub. An experiments table kept in…|DE-2]]) already names each experiment, its question and each run's role; a regression run is an
+- **No new catalogue** (what follows is on `main` since pull request 194). The experiments table ([[DE-2 Runs stay in one flat list on the Hub. An experiments table kept in…|DE-2]]) already names each experiment, its question and each run's role; a regression run is an
   experiment there. The run catalogue ([[DE-1 A run is stored and published in three layers|DE-1]]) already holds world, engine and models; it gains the count of violations.
 - **Rules run when a run is published,** and can be rerun on old runs, since the journal is complete.
 - A run with violations is still published. The count says how far to trust it.
@@ -177,7 +179,7 @@ stays, once an engine version.
 | 1 | `worlds.yaml` with every world given a job | nothing |
 | 2 | Five or six rules from rows, run on Wealdmarch 10 to 14, then on runs the sweep did not read | nothing; it reads journals, not the engine's internals |
 | **Stop and judge** | go on only if step 2 finds true faults outside the register, or re-finds most of its nine, with few false alarms | |
-| 3 | Pull request 138 brought up to date and merged; the check scripts moved into `checks/` | settling the order with arch, whose branch edits the same files |
+| 3 | The check scripts moved into `checks/` (pull request 138 is merged) | settling the order with arch, whose branch edits the same files |
 | 4 | Cards and trials for about ten mechanics: the most used, and those the register shows broken (hunting parties, sleeping, fire, herding) | the overhaul landing |
 | 5 | Rules from text; guards for the registered bugs as they are fixed | act results with codes (3.1) |
 | 6 | The use suite on real models, each engine version | one engine ([[Q4-2 One engine before any card or test|Q4-2]]); its cost approved |
@@ -228,6 +230,9 @@ Adopting cards and trials at all is the capability process ([[Q4-1 Whether to ad
 
 ## History
 
+- **1 Jan 2027:** steps 1 and 2 built and tried (`docs/review/38_space_engine/82_journal_rules.md`): 7 of the 9 found again, three new
+  small faults ([[B4-1 An act planned after the day's units are used up is dropped without a…|B4-1]] to [[B4-3 Company named for work or a walk is dropped without a word|B4-3]]), one false alarm left. A sixth job, **recipe**, was added for the generator's input files. Waits on Zach to
+  judge. "What exists" and section 5 brought up to date.
 - 1 Jan 2027: accepted in part: [[D4-128 The checks start with two steps, then stop to be judged|D4-128]] (The checks start with two steps, then stop to be judged: a list giving every wor).
 - **27 Dec 2026:** drafted by 37.4. Zach: "What would be the best way to organise this infra? both in terms of its code, its worlds to
   run, and its documentation, both in terms of design and run outputs etc."; then "do it" to writing it up. Changed from the version given

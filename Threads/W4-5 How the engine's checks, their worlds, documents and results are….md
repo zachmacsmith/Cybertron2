@@ -9,13 +9,13 @@ updated: "2027-01-01"
 
 *active · 37.4 · touched 1 Jan (365 days ago)*
 
-> **Next:** Build the world list and the first journal rules on branch claude/journal-rules; try the rules on the sweep's five runs, then on unread runs; report and stop
+> **Next:** Zach judges the two steps (docs/review/38_space_engine/82_journal_rules.md): whether to merge the branch and run the rules on every published run, and whether the next step is scripted trials of the social acts bots never do. Then a check-only change so CI runs for checks/ alone
 
 ## What it is
 How the engine's checks, their worlds, documents and results are organised: one place per question, rules read from any run's journal, one job per world (proposals/test_infrastructure.md)
 
 ## Done so far, and what is left
-started
+steps 1 and 2 built and tried on eleven runs: 7 of 9 found again, three new small faults ([[B4-1 An act planned after the day's units are used up is dropped without a…|B4-1]] to [[B4-3 Company named for work or a walk is dropped without a word|B4-3]]), one false alarm
 
 ## Where
 - `docs/cybertron2/proposals/test_infrastructure.md`
@@ -26,16 +26,22 @@ started
 - under it: [[D4-128 The checks start with two steps, then stop to be judged|The checks start with two steps, then stop to be judged (D4-128)]] (live)
 - under it: [[LR-11 Runs on Hugging Face labelled by what they are for|Runs on Hugging Face labelled by what they are for (LR-11)]] (open)
 - under it: [[Q4-4 Whether to adopt one structure for the engine's checks, their worlds…|Whether to adopt one structure for the engine's checks, their worlds… (Q4-4)]] (closed)
+- under it: [[Q4-5 Whether the first journal rules earned going on|Whether the first journal rules earned going on (Q4-5)]] (open)
 
 
 ## Mentioned by
 - [[D4-128 The checks start with two steps, then stop to be judged|The checks start with two steps, then stop to be judged (D4-128)]]
 - [[Q4-4 Whether to adopt one structure for the engine's checks, their worlds…|Whether to adopt one structure for the engine's checks, their worlds… (Q4-4)]]
+- [[Q4-5 Whether the first journal rules earned going on|Whether the first journal rules earned going on (Q4-5)]]
 - [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]]
 - [[LR-11 Runs on Hugging Face labelled by what they are for|Runs on Hugging Face labelled by what they are for (LR-11)]]
+- [[B4-1 An act planned after the day's units are used up is dropped without a…|An act planned after the day's units are used up is dropped without a… (B4-1)]]
+- [[B4-2 A guest who finds no bed sleeps outdoors and is not told why|A guest who finds no bed sleeps outdoors and is not told why (B4-2)]]
+- [[B4-3 Company named for work or a walk is dropped without a word|Company named for work or a walk is dropped without a word (B4-3)]]
 - [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[The bug register as entries|The bug register as entries]]
 - [[Capability-driven development a card for every mechanic, a pipeline…|Capability-driven development: a card for every mechanic, a pipeline…]]
 - [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]
 - [[Regular sweeps tidying old threads, and the lists they fill|Regular sweeps: tidying old threads, and the lists they fill]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
+- [[82. The world list and the first journal rules what they found|82. The world list and the first journal rules: what they found]]

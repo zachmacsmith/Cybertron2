@@ -25,3 +25,4 @@ conversation (1 Jan: "Yes do the next steps")
 - [[Q4-4 Whether to adopt one structure for the engine's checks, their worlds…|Whether to adopt one structure for the engine's checks, their worlds… (Q4-4)]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[The checks that hold the architecture|The checks that hold the architecture]]
+- [[82. The world list and the first journal rules what they found|82. The world list and the first journal rules: what they found]]

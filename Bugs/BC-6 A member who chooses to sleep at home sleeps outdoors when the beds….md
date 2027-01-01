@@ -2,7 +2,7 @@
 id: BC-6
 kind: bug
 state: open
-updated: "2026-12-27"
+updated: "2027-01-01"
 ---
 
 # A member who chooses to sleep at home sleeps outdoors when the beds… (BC-6)
@@ -18,3 +18,8 @@ updated: "2026-12-27"
 
 ## Linked
 - parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[B4-2 A guest who finds no bed sleeps outdoors and is not told why|A guest who finds no bed sleeps outdoors and is not told why (B4-2)]]
+- [[82. The world list and the first journal rules what they found|82. The world list and the first journal rules: what they found]]
