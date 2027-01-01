@@ -15,3 +15,7 @@ Villagers on Haiku add to their memory instead of rewriting it (memory.py APPEND
 
 ## Linked
 - parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[Leads what the checks find, sorted into the bug register by an…|Leads: what the checks find, sorted into the bug register by an…]]

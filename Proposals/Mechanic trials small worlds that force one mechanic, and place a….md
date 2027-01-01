@@ -10,7 +10,7 @@ updated: "2027-01-01"
 > small worlds that force one mechanic, at four levels, so a failure is placed in the mechanic, the page or the model; other automated tests
 
 
-**Status:** discussion (1 Jan 2027). Six trials built to try the idea, on branch `claude/blind-rules`, not merged.
+**Status:** partly accepted: [[D4-132 Test worlds (trials, processes, collisions) are small by default, and…|D4-132]], [[D4-134 Salt fish, which one house cannot make without another's goods, is…|D4-134]], [[D4-136 The trials' results are kept|D4-136]] (1 Jan 2027). The trials are on `claude/blind-rules` (pull request 204); the salt fish chain and the results store on `claude/salt-sorter-store` (pull request 206).
 **Owner:** 37.4. **Thread:** [[W4-7 Small worlds that test one mechanic at several levels, so a failure…|W4-7]], under [[W4-5 How the engine's checks, their worlds, documents and results are…|W4-5]]. **Builds on:** `test_infrastructure.md` (the trial, "does this mechanic work?"), `capability_driven_development.md` ([[Q4-1 Whether to adopt capability-driven development as the standing process|Q4-1]]).
 
 ## Summary
@@ -90,6 +90,27 @@ Two tries each: enough to show that a model of each kind can or cannot, not how 
 **Next chains,** by how many steps and how many people: bread (sow to loaf), a boat or a smokehouse by one house, then one that needs another house's goods (salt fish: nets, salt, tubs). Each must have its shortest way
 written first. Not more than one or two before we have talked about which.
 
+### The second chain: salt fish (built and played 1 Jan; [[D4-134 Salt fish, which one house cannot make without another's goods, is…|D4-134]])
+
+Marsh House has the weir, Brook House the brine pan, and there is no salt in the village two days before the eels run. The Marshes want 30 salt fish in the week. Peter and Nichola are told the goal;
+Oliver, who boils the salt, is played by the model too and told nothing, so the bargain is a real one.
+
+| Level | Played by | Tries | Finished |
+|---|---|---|---|
+| script | the plan | 1 | day 4 |
+| told | Sonnet 5.6 | 2 of 2 | days 4 and 3 |
+| wants | Sonnet 5.6 | 2 of 2 | days 3 and 3 |
+
+- **How they did it:** in every try the Marshes offered firewood, roots or dried meat for salt before there were fish, Oliver boiled it and took the offer, and the eels were salted the day they were caught.
+- **What it shows:** boiling, trading, the weir's catch and salting work together, and the page is enough for Sonnet. It does not show that people would do it unasked: there is no `need` level yet. Nor was Haiku tried.
+- **Seen on the way:** all four tries had the weir's keepers refused on day 1 ([[B4-10 On day 1 the people named as working a weir are refused|B4-10]], known; in the last, another wording of it came first).
+- Two tries a level show what can happen, not how often.
+
+### Where results are kept ([[D4-136 The trials' results are kept|D4-136]])
+
+`python3 -m checks results`: one line a try in `docs/cybertron2/trials/`, by engine, and a page that sets them against the list of mechanics. The runs themselves are in the data set's folder `trials/`, apart
+from `runs/`. Each line has a mark of the trial's world; a changed world begins a new series. 47 tries kept so far. 10 of 68 mechanics are in a trial.
+
 ## What to build next
 
 1. **Reasons for the four that have none,** in pairs: the same village with and without the reason. If the act is as common in both, the
@@ -134,6 +155,7 @@ adding hints to the page until Haiku passes would teach us to write prompts to t
 - **1 Jan 2027:** asked for by Zach ("having suites of specific smaller worlds where we force people to use the mechanics or see if they will at
   different levels"); six trials built and tried; written up.
 - **1 Jan 2027, second part:** chains added at Zach's asking, with the weir as the first.
+- **1 Jan 2027, third part:** the salt fish chain played; trials small and on Sonnet 5.6 unless told otherwise ([[D4-132 Test worlds (trials, processes, collisions) are small by default, and…|D4-132]]); results kept ([[D4-136 The trials' results are kept|D4-136]]).
 
 ## Sources
 

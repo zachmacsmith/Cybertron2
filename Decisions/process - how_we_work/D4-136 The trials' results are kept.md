@@ -21,5 +21,6 @@ conversation (1 Jan: "And also build the results store")
 
 
 ## Mentioned by
+- [[Mechanic trials small worlds that force one mechanic, and place a…|Mechanic trials: small worlds that force one mechanic, and place a…]]
 - [[What a mechanic is, what each must have, and which worlds test it|What a mechanic is, what each must have, and which worlds test it]]
 - *and 1 index or audit notes*
