@@ -25,6 +25,7 @@ next number; 37.2 and 37.4 share the series (check before adding).
 
 | # | Work | Owner | State | Started | Last touched | Where | Done so far; what is left |
 |---|---|---|---|---|---|---|---|
+| WD-1<!--r:156f5f--> | **Transport as a test of coordination: what people move and how in the runs, and which ways of moving goods need several parties to act together** | agent-D | active | 1 Jan | 1 Jan | docs/cybertron2/proposals/moving_goods.md | started |
 | WR-9<!--r:1b2d96--> | **Leads from the checks, sorted into the bug register by an agent, and evidence built up on each bug**: Zach's idea, 1 Jan: 'possible leads' of different types, filled by the nightly checks and by the invariant checks on runs as they publish; an agent woken from time to time to sort them (known bug, new possible bug, false positive); the same or another to look for evidence for and against each bug; a store for the next engine version. His words in full, his seven asks and a design: docs/cybertron2/proposals/bug_leads.md | 37.4 | active | 1 Jan | 1 Jan | docs/cybertron2/proposals/bug_leads.md | started |
 | W4-7<!--r:b5d288--> | **Small worlds that test one mechanic at several levels, so a failure is placed in the mechanic, the interface or the model; and what other automated tests are worth having** | 37.4 | active | 1 Jan | 1 Jan | docs/cybertron2/proposals/mechanic_trials.md | Zach, 1 Jan: (b) what other automated testing ideas make sense; suites of small worlds where people must use a mechanic, or see if they will at different levels |
 | W4-6<!--r:42ba85--> | **More invariants, written blind from the wiki and tried on stored runs, and a place for what they flag: potential leads beside the bug register, filled when a run is published** | 37.4 | active | 1 Jan | 1 Jan | docs/review/38_space_engine/83_blind_rules.md | Zach, 1 Jan: (a) explore the mechanisms from the wiki for other invariant checks, blind, from first principles; run them; a collection of checks the publishing code could run to flag potential leads, scoped and tested a little |
@@ -264,4 +265,4 @@ chores the report finds).
 | 2026-12-11 | 56 | 3 | 176 | 150 | 330 |
 | 2026-11-28 | 56 | 6 | 74 | 148 | 283 |
 | 2026-12-14 | 67 | 6 | 92 | 151 | 347 |
-| 2027-01-01 | 55 | 8 | 153 | 153 | 241 |
+| 2027-01-01 | 55 | 8 | 154 | 153 | 215 |
