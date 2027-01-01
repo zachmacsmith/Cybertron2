@@ -13,11 +13,14 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+# A push to a pull request does not cancel the checks of the commit before it: it may add records alone, and then it takes their verdict (`carry`;
+# FE-1; Zach: record commits should not affect the checks). One that changes code stops them itself, in `scope`.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.ref }}
   cancel-in-progress: true
 permissions:
   contents: read
+  actions: write
 jobs:
   # scope: does this change touch anything a world is played with? If not (records tools, documents), the load check, the bot worlds and
   #        the engine's tests are left out and the records' own tests run instead (Zach, 27 Dec). Any doubt runs everything.
@@ -25,7 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      engine: ${{ steps.scope.outputs.engine }}
+      engine: ${{ steps.carry.outputs.carry && 'carried' || steps.scope.outputs.engine }}
+      carry: ${{ steps.carry.outputs.carry }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +42,23 @@ jobs:
           else B="origin/main"; fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "engine=true" | tee -a "$GITHUB_OUTPUT";
           else python3 tools/arch_checks.py scope --base "$B" | tee -a "$GITHUB_OUTPUT"; fi
+      - name: Documents alone since the last push?
+        id: carry
+        if: github.event_name == 'pull_request' && github.event.action == 'synchronize'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/arch_checks.py carry --before "${{ github.event.before }}" --head "${{ github.event.pull_request.head.sha }}" | tee -a "$GITHUB_OUTPUT"
+      - name: Stop the checks of code this push replaces
+        if: github.event_name == 'pull_request' && github.event.action == 'synchronize' && steps.carry.outputs.carry == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          for s in in_progress queued; do
+            gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" -f event=pull_request -f branch="$BRANCH" -f status=$s \
+              --jq ".workflow_runs[] | select(.id < $GITHUB_RUN_ID) | .id" | while read -r id; do
+              gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/cancel" >/dev/null && echo "stopped $id" || true; done
+          done
   records-tests:
     needs: scope
     if: needs.scope.outputs.engine == 'false'
@@ -54,6 +75,7 @@ jobs:
       - run: python3 -m pytest -n auto -q -p no:cacheprovider tests/test_records*.py
   checks:
     needs: scope
+    if: needs.scope.outputs.engine != 'carried'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -145,7 +167,7 @@ jobs:
     needs: [scope, records-tests, checks, behaviour, tests]
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 50
     steps:
       - name: Nothing failed
         env:
@@ -154,3 +176,10 @@ jobs:
         run: |
           echo "$NEEDS"
           test "$BAD" = "false"
+      - uses: actions/checkout@v4
+        if: needs.scope.outputs.carry != ''
+      - name: The code before this push passed
+        if: needs.scope.outputs.carry != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/arch_checks.py carry --wait "${{ needs.scope.outputs.carry }}" | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
