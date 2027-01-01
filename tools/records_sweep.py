@@ -57,7 +57,7 @@ def fresh_commits(c, since) -> list:
     """The entries main has gained, but for upkeep and the sweep's own."""
     ids = {h[:8] for h in R.git("rev-list", "--no-merges", f"{since}..origin/main").split()}
     out = []
-    for i, at, th, typ, line, cs in c.execute("select id, at, thread, type, line, commits from entries where placed!='item' and type!='upkeep' order by at"):
+    for i, at, th, typ, line, cs in c.execute("select id, at, thread, type, line, commits from entries where placed!='item' and type not in ('upkeep', 'published run') order by at"):
         if ids & set(json.loads(cs)) and not line.startswith("Sweep of the records"):
             out.append((i, at, th, typ, line))
     return out
@@ -79,7 +79,7 @@ def question_text(i, items, c, cs, ix, ch) -> str:
         out.append(f"- {d} ({cs[d]['it'].get('created', '')}, {w}): {T.cut(cs[d]['it'].get('body', ''), 300)}"
                    + (f" Zach: \"{T.cut(cs[d]['words'][0], 200)}\"" if cs[d]["words"] else ""))
         out += [x for x in P.changed_lines(d, items, ch)]
-    named = c.execute("select id, at, line, text from entries where placed!='item' and at>? and names(line || ' ' || text, ?) order by at desc limit 4",
+    named = c.execute("select id, at, line, text from entries where placed!='item' and type!='published run' and at>? and names(line || ' ' || text, ?) order by at desc limit 4",
                       (str(it.get("created") or ""), i)).fetchall()
     if named:
         out += ["what has named it since:"] + [f"- {e} ({a[:10]}): {T.cut(ln + '. ' + tx, 260)}" for e, a, ln, tx in named]
