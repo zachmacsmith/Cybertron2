@@ -10,7 +10,7 @@ updated: "2027-01-01"
 *live · 1 Jan · spec: [[architecture - checks|architecture/checks]]*
 
 ## The rule
-**The checks start with two steps, then stop to be judged: a list giving every world one job, and a few rules read from run journals, tried on the runs the bug sweep read and then on runs it did not; nothing more of the proposed structure is built until the rules are seen to find true faults with few false alarms**
+**The checks start with two steps, then stop to be judged: a list giving every world one job, and a few rules read from run journals, tried on the runs the bug sweep read and then on runs it did not; nothing more of the proposed structure is built until the rules are seen to find true faults with few false alarms** (partly replaced by [[D4-135 The sorter of leads runs by itself, and the investigator that gathers…|D4-135]]: Building more of the structure no longer waits for the rules to prove themselves.)
 
 ## Where it came from
 conversation (1 Jan: "Yes do the next steps")

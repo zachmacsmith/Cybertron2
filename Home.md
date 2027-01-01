@@ -68,7 +68,7 @@
 - [[W4-7 Small worlds that test one mechanic at several levels, so a failure…|Small worlds that test one mechanic at several levels, so a failure… (W4-7)]]  
   next: Zach's word to merge pull request 206; then a need level for the weir and salt fish, and the next chain
 - [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]]  
-  next: merge pull request 204 when its checks pass (Zach's word given); Zach's word on 206; then watch the first…
+  next: Zach's word to merge pull request 206, and the repository added to both scheduled tasks (Q4-11); then read…
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  

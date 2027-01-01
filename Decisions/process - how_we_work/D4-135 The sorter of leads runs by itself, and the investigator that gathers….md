@@ -21,5 +21,6 @@ conversation (1 Jan: "Can you also build the sorter to run by itself and the inv
 
 
 ## Mentioned by
+- [[D4-128 The checks start with two steps, then stop to be judged|The checks start with two steps, then stop to be judged (D4-128)]]
 - [[Leads what the checks find, sorted into the bug register by an…|Leads: what the checks find, sorted into the bug register by an…]]
 - *and 1 index or audit notes*
