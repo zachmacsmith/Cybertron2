@@ -97,7 +97,8 @@
    "by": "records-build",
    "written": "2027-01-01",
    "count": 36,
-   "read": false
+   "read": true,
+   "tries": 1
   },
   {
    "title": "Checks that find what nobody noticed",
@@ -138,7 +139,7 @@
    ],
    "by": "records-build",
    "written": "2027-01-01",
-   "count": 0
+   "count": 2
   }
  ],
  "before": 0

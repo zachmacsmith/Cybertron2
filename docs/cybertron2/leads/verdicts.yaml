@@ -269,3 +269,43 @@
   rate: 0.045
   by: '37.4'
   'on': '2027-01-01'
+- rule: memory kept
+  kind: cut short
+  commit: 1c96643af30f
+  verdict: bug
+  bug: B4-17
+  why: 'All 400 split by how the memory is kept: 360 are Haiku villagers'' own memories cut at 150 words (perceive.py:762), 330 of them within the 15% that B4-6 would have let stand. The other 40 are B4-6.'
+  n: 400
+  rate: 0.176
+  by: sorter, checked by 37.4
+  'on': '2027-01-01'
+- rule: private word
+  kind: cut short
+  commit: a2ad706cb6b3
+  verdict: bug
+  bug: B4-7
+  why: All 178 are over 600 characters and were cut at 600 (run.py:272). Commoner because this run's people write long private messages.
+  n: 178
+  rate: 0.0715
+  by: sorter, checked by 37.4
+  'on': '2027-01-01'
+- rule: memory kept
+  kind: cut short
+  commit: 3672813beec4
+  verdict: bug
+  bug: B4-6
+  why: All 136 are more than 15% over, and the page next morning holds just what cut() would keep (memory.py:108). Commoner because this run's people overrun the limit more.
+  n: 136
+  rate: 0.293
+  by: sorter, checked by 37.4
+  'on': '2027-01-01'
+- rule: held twice
+  kind: a rule twice
+  commit: 3672813beec4
+  verdict: bug
+  bug: BC-17
+  why: In all 18 the head gave the same rules in the plan and again at the talk; the book adds them under a new number. Commoner because this run's heads repeat the whole plan.
+  n: 18
+  rate: 0.0381
+  by: sorter, checked by 37.4
+  'on': '2027-01-01'

@@ -167,6 +167,10 @@ the tiny world as best evidence all stand.
   its `README.md`. `leads new` reads published runs not read yet; `leads bug ID RUN` runs a bug's checks again and says still there, gone, or cannot tell (too few cases to expect it).
 - **1 Jan 2027, night:** the sorter tried blind on twelve leads (`docs/review/38_space_engine/84_sorter_trial/`): the strong model 11 of 11, the middle one 10 of 11. The rules read 26 published runs they had
   never seen; that turned up two mistakes in the reader and one rule, both mended.
+- **1 Jan 2027, sorter and investigator built (D4-135; pull request 206):** each is a brief in `.claude/skills/` and a few commands. The sorter is a scheduled task, daily at 07:21 UTC, after the
+  nightly checks; the investigator weekly, Tuesdays at 09:27 UTC, two bugs at most. Both stop at once where there is nothing to do, though a session still starts to find that out. First live sort, on
+  Sonnet: four leads that had grown commoner, three known bugs and one new (B4-17); 37.4 opened the lines of each and all four held. 131,000 tokens, five and a half minutes.
+  **Not yet running by itself:** a test fire of the scheduled task found that it starts without the repository and cannot attach it; Zach has to add it in both tasks' settings (Q4-11).
 
 ## Sources
 
