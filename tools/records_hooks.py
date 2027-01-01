@@ -168,7 +168,7 @@ def _message_of(cmd: str):
         return None
     msgs = []
     for k, p in enumerate(parts):
-        if p in ("-m", "--message") and k + 1 < len(parts):
+        if re.fullmatch(r"-[a-z]*m|--message", p) and k + 1 < len(parts):
             msgs.append(parts[k + 1])
         elif p.startswith("--message="):
             msgs.append(p.split("=", 1)[1])
@@ -181,13 +181,20 @@ def _deny(reason):
     return 0
 
 
+def _commits(cmd) -> bool:
+    """Whether a shell command runs `git commit`: as a command, not as words in a script or a file it writes (which stopped such work eight times, 1 Jan)."""
+    bare = re.sub(r"<<-?\s*(['\"]?)(\w+)\1([^\n]*)\n.*?(?:\n\s*\2[ \t]*(?=\n|$)|$)", r" \3", cmd, flags=re.S)
+    bare = re.sub(r"'[^']*'", "''", bare)
+    return bool(re.search(r"(?:^|[;&|(\n]|\bthen\b|\bdo\b)\s*(?:\w+=\S*\s+)*git\b(?:\s+-\S+(?:\s+[^\s;&|-]\S*)?)*\s+commit\b", bare))
+
+
 def commit_check() -> int:
     try:
         hook = json.load(sys.stdin)
     except ValueError:
         return 0
     cmd = (hook.get("tool_input") or {}).get("command", "")
-    if not re.search(r"\bgit\b[^|;&]*\bcommit\b", cmd) or "records.py commit" in cmd:
+    if not _commits(cmd) or "records.py commit" in cmd:
         return 0
     if not os.path.isdir(os.path.join(C2, "items")):
         return 0
