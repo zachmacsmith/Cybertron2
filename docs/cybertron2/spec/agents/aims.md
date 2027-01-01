@@ -15,10 +15,15 @@
 - D5-22: A child born in a run is given its mother's goal line at birth, kept for good and first among its lines: its people, line or world are its mother's
 - D5-23: In a world that sets `child_model: mother` (the bicultural worlds), a child is played on coming of age by its mother's model, whatever household raised it; elsewhere by its household's
 - D5-26: A world may set `seat_models` {head, rest}: each dawn, after the day's succession, a household's head is played by the head model and every other grown member by the rest model; the seat passes with the headship
+- D5-32: Every world seeds each person's inherited knowledge with every household in the world, where it lives and which people each
+  is of (one pinned line a people, the person's own first), every household's home known as a place, and kin lines naming each
+  household's people; a world sets which household is of which people as `peoples` {people: [households]}, and may narrow it to
+  heads and partners (`households_known: {people: heads}`) or turn it off (`households_known: false`); a child born in a run
+  inherits its mother's lines (replaces D5-17's limit to one's own village).
 
 ## Mechanics
 
 No aim, goal or "what you want" line appears in any prompt. A world file may still carry aims as data (the generator writes them),
 unshown.
 
-*Current as of 29 Nov 2026: D5-26.*
+*Current as of 14 Dec 2026: D5-32.*

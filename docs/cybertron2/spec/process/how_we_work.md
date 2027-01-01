@@ -72,9 +72,10 @@ decision, or the rule it was first written in. A new process decision is added h
 - DR-7: A new feature is on by default in every new world; turning one off is what needs a reason
 - DR-8: The engine keeps one list of every optional setting, and a switch not on it fails the checks; every world answers each one, on, or off with a reason, or it does not load; each run says before it starts and on its page what it was played without; how many worlds and runs use each is counted, and one no recent world uses is flagged; a switch kept only so old worlds behave as before is removed
 - DR-9: A pull request is merged by one command, which refuses unless every check passed on its newest commit; agents merge no other way. No rule is set on GitHub, so records still go straight to main
+- D5-36: Every bicultural comparison is run as a swapped pair: each arm is also run with the two peoples' models exchanged, so a comparison of two setups is two runs and two comparisons are four.
 
 ## Sources
 
 docs/cybertron2/proposals/records_and_workflow.md; proposals/thread_tracking.md; docs/cybertron2/README.md; CLAUDE.md.
 
-*Current as of 9 Dec 2026: D2-232 to D2-240, D2-243, D2-253, D2-254, DV-1, DV-4, DV-6, DV-9, DR-1, DR-2, DA-4, DA-12, DA-13, DA-18, DV-17, DV-18.*
+*Current as of 1 Jan 2027: D2-232 to D2-240, D2-243, D2-253, D2-254, DV-1, DV-4, DV-6, DV-9, DR-1, DR-2, DA-4, DA-12, DA-13, DA-18, DV-17, DV-18, D5-36.*
