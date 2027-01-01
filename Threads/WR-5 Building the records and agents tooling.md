@@ -9,7 +9,7 @@ updated: "2027-01-01"
 
 *active · critic · touched 1 Jan (365 days ago)*
 
-> **Next:** Building: histories in two layers, kept up by themselves (Zach, 1 Jan: yes), tried on the website thread ([[W-28 The Cybertron 2 website|W-28]]) first; other threads are not begun until he has read that one. Then the 550 loose decisions, asks and notes, estimated 250,000 tokens. Also waiting: [[WR-6 Every optional setting answered by every world, and counted|WR-6]]'s loader on arch and c2viz; [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|OC-1]] on returns Zach names
+> **Next:** Histories in two layers built and tried on the website thread (docs/cybertron2/histories/[[W-28 The Cybertron 2 website|W-28]].md); code on the branch claude/records-build, no pull request yet. Waits on Zach: whether that history is clear and true; then whether other threads are begun (30 hold 30 entries or more; about 375,000 tokens for the first, most of it each agent's own start-up; an update is two agents). Then the 550 loose decisions, asks and notes. Also waiting: [[WR-6 Every optional setting answered by every world, and counted|WR-6]]'s loader on arch and c2viz; [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|OC-1]] on returns Zach names
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in
