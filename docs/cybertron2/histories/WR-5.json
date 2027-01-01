@@ -2,8 +2,8 @@
  "thread": "WR-5",
  "aim": "Tools that let many AI agents work on one project without losing what was decided or why. A record is a short file for one decision, question, offer or thread; a thread is one line of work with everything done on it.",
  "read_to": [
-  "2027-01-01 18:15",
-  "3954c80e"
+  "2027-01-01 19:58",
+  "9e26d6ba"
  ],
  "chapters": [
   {
@@ -43,9 +43,9 @@
   },
   {
    "title": "Histories a person can follow",
-   "for": "A thread could list everything done on it, but the list did not tell anyone what had happened or why. Zach wanted written histories that do.",
-   "changed": "A thread is now read as chapters, each a stretch of work with one purpose, and one page says what holds today. Agents write their own chapter before their context is lost. Published runs are linked to the thread they were made for.",
-   "moved_on": "",
+   "for": "A thread listed everything done on it, but that told nobody what had happened or why. Zach wanted written histories that do.",
+   "changed": "A thread is now read as chapters, each a stretch of work with one purpose, written by its own agents before their context is lost. One page says what holds today.",
+   "moved_on": "Zach agreed what was built and asked for what was next: checks that run.",
    "start_key": [
     "2026-12-31 22:53",
     "18f6640e"
@@ -96,7 +96,49 @@
    ],
    "by": "records-build",
    "written": "2027-01-01",
-   "count": 31
+   "count": 36,
+   "read": false
+  },
+  {
+   "title": "Checks that find what nobody noticed",
+   "for": "Old ideas come back unseen, decisions are overruled unmarked, and open notes sit where nobody looks. The checks for these existed or were new, but each was started by hand, so none ever ran.",
+   "changed": "One run, called a sweep, now does all these checks and writes a one-page report; the first real one is done. Of 101 open notes on no thread, 52 are on one, each marked as a guess.",
+   "moved_on": "",
+   "start_key": [
+    "2027-01-01 19:58",
+    "9e26d6ba~"
+   ],
+   "from": "2027-01-01",
+   "to": "2027-01-01",
+   "decisions": [
+    {
+     "chose": "One run does every check, by two agents: one for old ideas and open questions, one for decisions.",
+     "instead": "Three separate checks, each started by hand.",
+     "entry": "",
+     "why": "Separate checks were never run. The decisions have their own agent because a model given too much at once missed most of what was there.",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "One agent, the critic, is told in its opening brief when enough has gathered for a sweep.",
+     "instead": "A weekly schedule, or telling every agent.",
+     "entry": "",
+     "why": "Nothing is scheduled without Zach's word, and two agents must not pay for the same sweep.",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "Only the 101 notes still open were put on threads.",
+     "instead": "All 550 loose records.",
+     "entry": "",
+     "why": "Most of the rest are decisions from before threads existed: placing them would be guesswork nobody would use.",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "by": "records-build",
+   "written": "2027-01-01",
+   "count": 0
   }
  ],
  "before": 0

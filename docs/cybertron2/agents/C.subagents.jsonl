@@ -17,3 +17,6 @@
 {"id": "C.17", "date": "2027-01-01", "task": "Judge decision pairs, unseen set", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "6229511f42"}
 {"id": "C.18", "date": "2027-01-01", "task": "Regroup the website's chapters", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "571417f1b2"}
 {"id": "C.19", "date": "2027-01-01", "task": "Read the merged chapter cold", "type": "claude", "model": "small", "threads": ["WR-5"], "key": "95625a2ce8"}
+{"id": "C.20", "date": "2027-01-01", "task": "Sweep: decisions against older ones", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "095270b3ac"}
+{"id": "C.21", "date": "2027-01-01", "task": "Sweep: ideas and open questions", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "07dd7d0d3a"}
+{"id": "C.22", "date": "2027-01-01", "task": "Place the open loose notes", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "1e8a2fcbca"}
