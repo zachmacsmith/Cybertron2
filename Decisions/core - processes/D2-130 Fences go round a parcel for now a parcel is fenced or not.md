@@ -2,7 +2,7 @@
 id: D2-130
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # Fences go round a parcel for now: a parcel is fenced or not (D2-130)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 24 Oct · spec: [[core - processes|core/processes]], [[economy - livestock|economy/livestock]], [[economy - production|economy/production]], [[world - holding|world/holding]]*
 
 ## The rule
-(wood, or stone), keeping its herd in and strays out (amends [[D2-126 Fences are built with herd wandering|D2-126]]); fences on the borders between parcels later (OPEN [[L-24 Fences on the borders between parcels|L-24]])
+(wood, or stone), keeping its herd in and strays out (amends [[D2-126 Fences are built with herd wandering|D2-126]]); fences on the borders between parcels later (OPEN [[L-24 Fences on the borders between parcels|L-24]]) (partly replaced by [[D4-114 What is physically there can be used|D4-114]]: [[D2-130 Fences go round a parcel for now a parcel is fenced or not|D2-130]]'s "a level each season" [as built])
 
 ## Where it came from
 conversation ("a plot is just fenced or not")

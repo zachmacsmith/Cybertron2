@@ -2,7 +2,7 @@
 id: D2-110
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # A meeting on the road is a fuse event with a short conversation (D2-110)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 23 Oct · spec: [[conflict - fuse_events|conflict/fuse_events]], [[world - edges|world/edges]], [[world - roads|world/roads]]*
 
 ## The rule
-**A meeting on the road is a fuse event with a short conversation:** a few waves of talk, giving and offers (free, as at a node), then each party's choice: go on, turn back, change where it is going or travel with the other, attack, or flee (amends [[D2-5 Fuse events|D2-5]]'s one wave, for meetings)
+**A meeting on the road is a fuse event with a short conversation:** a few waves of talk, giving and offers (free, as at a node), then each party's choice: go on, turn back, change where it is going or travel with the other, attack, or flee (amends [[D2-5 Fuse events|D2-5]]'s one wave, for meetings) (partly replaced by [[D4-51 A traveller can decide at departure not to stop for others|D4-51]]: every meeting a call for both parties [[[D2-110 A meeting on the road is a fuse event with a short conversation|D2-110]]])
 
 ## Where it came from
 road_encounters.md

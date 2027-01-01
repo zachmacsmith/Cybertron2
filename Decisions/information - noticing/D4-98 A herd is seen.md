@@ -20,6 +20,7 @@ next door 0.1 ([[D2-115 Acting senses along the way|D2-115]])
 
 
 ## Mentioned by
+- [[D2-115 Acting senses along the way|Acting senses along the way (D2-115)]]
 - [[L-63 A herd in the place's layout|A herd in the place's layout (L-63)]]
 - [[A herd seen its sighting at the spec's own, and presence next door…|A herd seen: its sighting at the spec's own, and presence next door…]]
 - [[Proposal the parcel graph (where things are inside a node)|Proposal: the parcel graph (where things are inside a node)]]

@@ -20,6 +20,8 @@ conversation (Zach: "fix the ox lending, fences, lore and Green, then rerun"; "t
 
 
 ## Mentioned by
+- [[D2-130 Fences go round a parcel for now a parcel is fenced or not|Fences go round a parcel for now: a parcel is fenced or not (D2-130)]]
+- [[D4-105 Sowing windows are lore, not rules|Sowing windows are lore, not rules (D4-105)]]
 - [[Q-30 livestock.md's fence upkeep (D2-130) and D4-114|livestock.md's fence upkeep (D2-130) and D4-114 (Q-30)]]
 - [[Q-218 Ploughing works anyone's oxen when one has none here|Ploughing works anyone's oxen when one has none here (Q-218)]]
 - [[W-13 Brookend survival world, rerun p2|Brookend survival world, rerun p2 (W-13)]]

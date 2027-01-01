@@ -21,5 +21,6 @@ conversation (29 Nov: "ALWAYS publishbing a run after it is stopped and never le
 
 
 ## Mentioned by
+- [[D2-332 Live run 1 (each of its arms) is published to the Hugging Face…|Live run 1 (each of its arms) is published to the Hugging Face… (D2-332)]]
 - [[W-213 Narrowdale's first arm|Narrowdale's first arm (W-213)]]
 - *and 1 index or audit notes*

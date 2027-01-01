@@ -2,7 +2,7 @@
 id: D4-8
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # Arrive, then decide (D4-8)
@@ -10,18 +10,18 @@ updated: "2026-11-20"
 *live · 22 Oct · spec: [[core - round|core/round]], [[economy - transport|economy/transport]], [[world - edges|world/edges]], [[world - roads|world/roads]]*
 
 ## The rule
-travel is the last act of a day; the traveller arrives at the start of the next round, sees the place and decides there
+travel is the last act of a day; the traveller arrives at the start of the next round, sees the place and decides there (partly replaced by [[D4-67 Setting off in the morning or at nightfall|D4-67]]: [[D4-8 Arrive, then decide|D4-8]]'s single departure, for worlds with an evening [a one-day road cost no day's work])
 
 ## Where it came from
 devlog #8, 05 §2
 
 ## What it replaced
-[[D4-3 Travel takes time; no moving as a pre-action|D4-3]] (same-round hops rejected)
+[[D4-3 Travel takes time|D4-3]] (same-round hops rejected)
 
 
 ## Mentioned by
 - [[D2-83 Riders|Riders (D2-83)]]
-- [[D4-3 Travel takes time; no moving as a pre-action|Travel takes time; no moving as a pre-action (D4-3)]]
+- [[D4-3 Travel takes time|Travel takes time (D4-3)]]
 - [[D4-67 Setting off in the morning or at nightfall|Setting off in the morning or at nightfall (D4-67)]]
 - [[L-102 Acting at different times of the day, as one general system|Acting at different times of the day, as one general system (L-102)]]
 - [[C-5 Riders who travel and strike in one round|Riders who travel and strike in one round (C-5)]]

@@ -2,7 +2,7 @@
 id: D4-25
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # Who hears and who is woken (D4-25)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 23 Oct · spec: [[core - round|core/round]], [[information - speech|information/speech]]*
 
 ## The rule
-(refines [[D2-7 Speech at a node|D2-7]] and [[D4-15 Speech is not a round late|D4-15]]): a message to one person reaches them before work and **wakes** them (they are asked again and may answer or change their plan); speech **in a building** reaches **everyone with access to it who is at the node that day** (a house: its household), wherever they are at the time; speech **to the town** reaches everyone at the node; neither wakes anyone. Answers go back the same way, in a few waves (cybertron 1's DM step)
+(refines [[D2-7 Speech at a node|D2-7]] and [[D4-15 Speech is not a round late|D4-15]]): a message to one person reaches them before work and **wakes** them (they are asked again and may answer or change their plan); speech **in a building** reaches **everyone with access to it who is at the node that day** (a house: its household), wherever they are at the time; speech **to the town** reaches everyone at the node; neither wakes anyone. Answers go back the same way, in a few waves (cybertron 1's DM step) (partly replaced by [[D4-65 An evening at the hearth, and one wave of answers|D4-65]]: [[D4-25 Who hears and who is woken|D4-25]]'s two waves, for worlds with an evening)
 
 ## Where it came from
 conversation ("They should only be woken up if someone says something to them directly"; "Building is just everyone with access to it... as long as they are on the node that round. Not at talk time"); 38.14 §3.1

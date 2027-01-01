@@ -20,6 +20,7 @@ conversation
 
 
 ## Mentioned by
+- [[D4-35 Everything happens in a place|Everything happens in a place (D4-35)]]
 - [[Q-17 (Closed 2 Nov|(Closed 2 Nov (Q-17)]]
 - [[Q-18 D2-74 amends D4-35|D2-74 amends D4-35 (Q-18)]]
 - [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]]

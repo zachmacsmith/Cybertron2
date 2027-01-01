@@ -20,6 +20,8 @@ conversation ("your 2, 1, 0.8 makes sense. 5 days was way too long"); proposals/
 
 
 ## Mentioned by
+- [[D2-146 Trying for a child may take more than one unit from each partner|Trying for a child may take more than one unit from each partner (D2-146)]]
+- [[D2-147 The nursing gap is about 4 days|The nursing gap is about 4 days (D2-147)]]
 - [[Q-22 Built for Package D|Built for Package D (Q-22)]]
 - [[Q-250 Whether births are too low for a population to grow|Whether births are too low for a population to grow (Q-250)]]
 - [[L-27 Replacement and fertility rates over lifespans against how often…|Replacement and fertility rates over lifespans against how often… (L-27)]]

@@ -2,7 +2,7 @@
 id: D2-332
 kind: decision
 state: live
-updated: "2026-11-23"
+updated: "2027-01-01"
 ---
 
 # Live run 1 (each of its arms) is published to the Hugging Face… (D2-332)
@@ -10,7 +10,7 @@ updated: "2026-11-23"
 *live · 23 Nov · spec: [[process - how_we_work|process/how_we_work]]*
 
 ## The rule
-
+(partly replaced by [[D5-27 Every run played by models is published to the Hugging Face dataset…|D5-27]]: publishing only on Zach's word [[[Q-67 Confirm three rules the sessions follow without your own words behind…|Q-67]]]; and it now covers every run)
 
 ## Where it came from
 conversation (23 Nov: "when the live run finishes I would publish it to hugging face straight away: better upload than not and almost lose it.")

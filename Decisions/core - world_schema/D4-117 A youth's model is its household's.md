@@ -20,6 +20,7 @@ conversation (Zach: "IF an assigned household has a given model, then new [peopl
 
 
 ## Mentioned by
+- [[D4-20 One agent, one model, for life|One agent, one model, for life (D4-20)]]
 - [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]]
 - [[QV-29 Where Zach's decisions on the world format disagree with each other|Where Zach's decisions on the world format disagree with each other (QV-29)]]
 - [[Levels of abstraction behaviour and recipes at levels behind one…|Levels of abstraction: behaviour and recipes at levels behind one…]]

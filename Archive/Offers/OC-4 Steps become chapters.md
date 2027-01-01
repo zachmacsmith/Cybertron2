@@ -1,13 +1,13 @@
 ---
 id: OC-4
 kind: offer
-state: open
+state: closed
 updated: "2027-01-01"
 ---
 
 # Steps become chapters (OC-4)
 
-*open · records-build*
+*closed, by zach · records-build*
 
 ## The offer
 
@@ -17,6 +17,8 @@ updated: "2027-01-01"
 **Default:** ask Zach
 
 **Default applies on:** 2027-01-08
+
+**Zach's answer:** Have a try (1 Jan): chapters and linking, no question at every record, an agent that looks for overruled decisions
 
 
 ## Linked

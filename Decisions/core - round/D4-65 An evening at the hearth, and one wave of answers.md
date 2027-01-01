@@ -20,6 +20,7 @@ conversation ("I do think having an evening at the building or camp where people
 
 
 ## Mentioned by
+- [[D4-25 Who hears and who is woken|Who hears and who is woken (D4-25)]]
 - [[Q-3 (Closed 2 Nov|(Closed 2 Nov (Q-3)]]
 - [[C-3 (Closed 2 Nov|(Closed 2 Nov (C-3)]]
 - [[Proposal the economics of information|Proposal: the economics of information]]

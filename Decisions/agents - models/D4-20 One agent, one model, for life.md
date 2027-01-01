@@ -2,7 +2,7 @@
 id: D4-20
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # One agent, one model, for life (D4-20)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 22 Oct · spec: [[agents - models|agents/models]], [[life - birth_and_death|life/birth_and_death]], [[life - life_stages|life/life_stages]]*
 
 ## The rule
-chosen when it becomes an agent; heirs to pole seats take the seat's model; the rest keep the cast balanced
+chosen when it becomes an agent; heirs to pole seats take the seat's model; the rest keep the cast balanced (partly replaced by [[D4-117 A youth's model is its household's|D4-117]]: [[D4-20 One agent, one model, for life|D4-20]]'s youth model, in such worlds)
 
 ## Where it came from
 devlog #16, 09 §3b.5

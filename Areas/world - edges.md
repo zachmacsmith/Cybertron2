@@ -10,7 +10,7 @@
 - [[D2-104 Roads have stretches|Roads have stretches (D2-104)]]
 - [[D2-110 A meeting on the road is a fuse event with a short conversation|A meeting on the road is a fuse event with a short conversation (D2-110)]]
 - [[D2-113 Travellers can wait out a block|Travellers can wait out a block (D2-113)]]
-- [[D4-3 Travel takes time; no moving as a pre-action|Travel takes time; no moving as a pre-action (D4-3)]]
+- [[D4-3 Travel takes time|Travel takes time (D4-3)]]
 - [[D4-8 Arrive, then decide|Arrive, then decide (D4-8)]]
 - [[D4-10 Both kinds of distance|Both kinds of distance (D4-10)]]
 - [[D4-12 A night out costs 1.5 food|A night out costs 1.5 food (D4-12)]]

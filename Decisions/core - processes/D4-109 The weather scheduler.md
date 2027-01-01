@@ -2,7 +2,7 @@
 id: D4-109
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # The weather scheduler (D4-109)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 8 Nov · spec: [[core - processes|core/processes]], [[environment - scheduler|environment/scheduler]]*
 
 ## The rule
-(proposals/weather_scheduler.md, retrospective): a world with a `climate:` block draws its weather from its seed: an era (climate only: disease and ecology are other systems), the year's anomaly, the day's weather type (after Lamb's types), and local fields correlated between near villages and carried from day to day; physical values at each node with the engine's labels derived; the night, crops, woods, decay and signs read their own place's weather; eras hold through a run unless set to move, at a pace a world sets; without the block the hand-written spells stay
+(proposals/weather_scheduler.md, retrospective): a world with a `climate:` block draws its weather from its seed: an era (climate only: disease and ecology are other systems), the year's anomaly, the day's weather type (after Lamb's types), and local fields correlated between near villages and carried from day to day; physical values at each node with the engine's labels derived; the night, crops, woods, decay and signs read their own place's weather; eras hold through a run unless set to move, at a pace a world sets; without the block the hand-written spells stay (partly replaced by [[D4-111 Every weather query names its place|D4-111]]: [[D4-109 The weather scheduler|D4-109]]'s reference-node default) (partly replaced by [[D2-220 The weather takes each place's climate from the generated land|D2-220]]: the weather reading only a node's height [[[D4-109 The weather scheduler|D4-109]] as built])
 
 ## Where it came from
 conversation ("weather can vary regionally, no?"; "Should we have a simulated evolving climate?"; "I think diseases and ecology should not be in the same system as weather? anyway, can you build out this base weather scheduler?"; "are we able to change the scale of weather changes to quicker if we want as a parameter?")
@@ -20,6 +20,8 @@ the drawn spells of [[D2-69 The scheduler's layers|D2-69]] (a run of a type is n
 
 
 ## Mentioned by
+- [[D2-69 The scheduler's layers|The scheduler's layers (D2-69)]]
+- [[D2-76 Eras in four families|Eras in four families (D2-76)]]
 - [[D2-220 The weather takes each place's climate from the generated land|The weather takes each place's climate from the generated land (D2-220)]]
 - [[D4-111 Every weather query names its place|Every weather query names its place (D4-111)]]
 - [[Q-29 scheduler.md and the weather scheduler (D4-109)|scheduler.md and the weather scheduler (D4-109) (Q-29)]]

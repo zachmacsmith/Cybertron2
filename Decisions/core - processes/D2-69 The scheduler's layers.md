@@ -2,7 +2,7 @@
 id: D2-69
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # The scheduler's layers (D2-69)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 23 Oct · spec: [[core - processes|core/processes]], [[environment - scheduler|environment/scheduler]]*
 
 ## The rule
-**The scheduler's layers:** eras (years), years (the calendar and each year's severity), spells (days), incidents (a day at a place) and spreads, each setting the odds of the next; an incident's hazard = base x weather x season x land kind x exposure (the place's own state)
+**The scheduler's layers:** eras (years), years (the calendar and each year's severity), spells (days), incidents (a day at a place) and spreads, each setting the odds of the next; an incident's hazard = base x weather x season x land kind x exposure (the place's own state) (partly replaced by [[D4-109 The weather scheduler|D4-109]]: the drawn spells of [[D2-69 The scheduler's layers|D2-69]] [a run of a type is now a spell])
 
 ## Where it came from
 proposals/environment.md §3-§5

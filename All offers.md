@@ -57,12 +57,11 @@
 - [[OV-6 Seed each water body's resident fish at a world's making in the wild…|Seed each water body's resident fish at a world's making in the wild… (OV-6)]] (open)
 - [[O-5 Reconcile the audits into the records|Reconcile the audits into the records (O-5)]] (open)
 - [[OB-5 Cut the behaviour job back to about 3 minutes|Cut the behaviour job back to about 3 minutes (OB-5)]] (open)
-- [[OC-4 Steps become chapters|Steps become chapters (OC-4)]] (open)
 - [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
 
-## Closed (88)
+## Closed (89)
 - [[O-268 Land this branch's record backlog on main and take main's records…|Land this branch's record backlog on main and take main's records… (O-268)]]
 - [[O-266 While every run is held at the weekly 90% stop|While every run is held at the weekly 90% stop (O-266)]]
 - [[O-263 Fallowmere Sonnet 5.5 seed 2313 could not be restored|Fallowmere Sonnet 5.5 seed 2313 could not be restored (O-263)]]
@@ -130,6 +129,7 @@
 - [[O-4 Bridge the backward family-tree build into world generation as an…|Bridge the backward family-tree build into world generation as an… (O-4)]]
 - [[OA-4 Design goods with identity|Design goods with identity (OA-4)]]
 - [[OB-4 Build the builder's share of neon's invariant-testing proposal|Build the builder's share of neon's invariant-testing proposal (OB-4)]]
+- [[OC-4 Steps become chapters|Steps become chapters (OC-4)]]
 - [[OE-4 Take to the overhaul's society part|Take to the overhaul's society part (OE-4)]]
 - [[OR-4 Build agents registering themselves, with every record and commit…|Build agents registering themselves, with every record and commit… (OR-4)]]
 - [[OV-4 c2viz show the hour in the day view by the light's character|c2viz: show the hour in the day view by the light's character (OV-4)]]

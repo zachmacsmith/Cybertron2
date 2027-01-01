@@ -21,6 +21,7 @@ conversation (23 Nov: "on leather: I think it has a one way dependnecy where it 
 
 
 ## Mentioned by
+- [[D2-281 Tanning comes in this build, with bark as a new good|Tanning comes in this build, with bark as a new good (D2-281)]]
 - [[Q-97 Hollinford without leather|Hollinford without leather (Q-97)]]
 - [[W-105 The founders' seeded lines for every built livelihood|The founders' seeded lines for every built livelihood (W-105)]]
 - [[L-171 Tanning and leather|Tanning and leather (L-171)]]

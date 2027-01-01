@@ -20,6 +20,8 @@ conversation ("Surely they should be able to sow whenever they want just the far
 
 
 ## Mentioned by
+- [[D4-103 The engine overhaul goes ahead, in phases|The engine overhaul goes ahead, in phases (D4-103)]]
+- [[D4-105 Sowing windows are lore, not rules|Sowing windows are lore, not rules (D4-105)]]
 - [[Q-49 Engine bugs found by the package inventory|Engine bugs found by the package inventory (Q-49)]]
 - [[QA-88 Beasts grazing a field eat down a dead crop standing|Beasts grazing a field eat down a dead crop standing (QA-88)]]
 - [[Proposal crops grow by the season; can apart from works; what a…|Proposal: crops grow by the season; "can" apart from "works"; what a…]]

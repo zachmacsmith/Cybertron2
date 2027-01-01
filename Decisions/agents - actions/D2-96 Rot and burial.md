@@ -2,7 +2,7 @@
 id: D2-96
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # Rot and burial (D2-96)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 23 Oct · spec: [[agents - actions|agents/actions]], [[economy - goods|economy/goods]], [[world - things_in_places|world/things_in_places]]*
 
 ## The rule
-**Rot and burial:** a rotting body or rotting food lies at a spot and, once disease exists (OPEN [[Q-16 Disease mortality, the units of the sick, immunity, nursing, a healer|Q-16]]), carries a risk that can reach water, food and people acting nearby; a death in a settlement is highly salient; **burying is work on the body**, an option shown only where there is a body, its labour by the ground and the cold (frozen ground is harder)
+**Rot and burial:** a rotting body or rotting food lies at a spot and, once disease exists (OPEN [[Q-16 Disease mortality, the units of the sick, immunity, nursing, a healer|Q-16]]), carries a risk that can reach water, food and people acting nearby; a death in a settlement is highly salient; **burying is work on the body**, an option shown only where there is a body, its labour by the ground and the cold (frozen ground is harder) (partly replaced by [[D4-99 Graves dug by many, over days|D4-99]]: a burial done by one person in one act, of the whole grave's units [[[D2-96 Rot and burial|D2-96]] as built])
 
 ## Where it came from
 things_in_places.md §6

@@ -2,7 +2,7 @@
 id: D2-87
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # Left things are held by nobody (D2-87)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 23 Oct · spec: [[economy - goods|economy/goods]], [[life - birth_and_death|life/birth_and_death]], [[world - places|world/places]], [[world - things_in_places|world/things_in_places]]*
 
 ## The rule
-**Left things are held by nobody:** anyone can pick them up ([[D4-23 Holding is a recognised claim|D4-23]]); by default the dead leave everything where they die. In the open, food and bodies **spoil much faster and rot**, and rotting food and bodies are things with a disease risk ([[D2-71 Risks attach to things|D2-71]]; disease itself: OPEN [[Q-16 Disease mortality, the units of the sick, immunity, nursing, a healer|Q-16]])
+**Left things are held by nobody:** anyone can pick them up ([[D4-23 Holding is a recognised claim|D4-23]]); by default the dead leave everything where they die. In the open, food and bodies **spoil much faster and rot**, and rotting food and bodies are things with a disease risk ([[D2-71 Risks attach to things|D2-71]]; disease itself: OPEN [[Q-16 Disease mortality, the units of the sick, immunity, nursing, a healer|Q-16]]) (partly replaced by [[D4-89 Goods left at a door stay the house's|D4-89]]: [[D2-87 Left things are held by nobody|D2-87]]'s "held by nobody" for goods overflowing at a door)
 
 ## Where it came from
 things_in_places.md §5-6

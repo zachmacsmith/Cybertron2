@@ -20,6 +20,7 @@ a burial done by one person in one act, of the whole grave's units ([[D2-96 Rot 
 
 
 ## Mentioned by
+- [[D2-96 Rot and burial|Rot and burial (D2-96)]]
 - [[L-66 A grave cannot be dug in winter Done|A grave cannot be dug in winter **Done** (L-66)]]
 - [[L-67 Two cairns|Two cairns (L-67)]]
 - [[Proposal buildings people make their own (descriptions and lines…|Proposal: buildings people make their own (descriptions and lines…]]

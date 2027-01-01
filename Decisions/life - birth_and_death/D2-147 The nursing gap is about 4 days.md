@@ -2,7 +2,7 @@
 id: D2-147
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # The nursing gap is about 4 days (D2-147)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 24 Oct · spec: [[life - birth_and_death|life/birth_and_death]]*
 
 ## The rule
-to the mother's need
+to the mother's need (partly replaced by [[D2-162 Shorter waits for children, a higher chance|D2-162]]: [[D2-147 The nursing gap is about 4 days|D2-147]]'s 5-day pregnancy and 4-day gap)
 
 ## Where it came from
 children.md

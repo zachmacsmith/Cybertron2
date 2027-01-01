@@ -2,7 +2,7 @@
 id: D4-35
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # Everything happens in a place (D4-35)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 23 Oct · spec: [[agents - actions|agents/actions]], [[architecture - kernel|architecture/kernel]], [[conflict - combat|conflict/combat]], [[conflict - raids|conflict/raids]], [[core - architecture|core/architecture]], [[environment - scheduler|environment/scheduler]], [[information - letters_and_documents|information/letters_and_documents]], [[information - perception|information/perception]], [[information - signs|information/signs]], [[measurement - acceptance|measurement/acceptance]], [[world - places|world/places]]*
 
 ## The rule
-every entity and every event is at a node or on a road; nothing that happens at one node can be seen at another, except as people, messages or goods carry it; the engine is built so that this cannot fail by accident
+every entity and every event is at a node or on a road; nothing that happens at one node can be seen at another, except as people, messages or goods carry it; the engine is built so that this cannot fail by accident (partly replaced by [[D2-74 Some signs carry between nodes|D2-74]]: [[D4-35 Everything happens in a place|D4-35]] in part [nothing seen at another node except as carried])
 
 ## Where it came from
 conversation ("Things happening in other nodes shouldn't even be able to accidentally see them. Every single event should occur in a place."); proposals/place.md

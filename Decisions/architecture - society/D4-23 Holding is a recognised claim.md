@@ -2,7 +2,7 @@
 id: D4-23
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # Holding is a recognised claim (D4-23)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 22 Oct · spec: [[architecture - society|architecture/society]], [[economy - livestock|economy/livestock]], [[economy - production|economy/production]], [[economy - transport|economy/transport]], [[institutions - membership|institutions/membership]], [[world - holding|world/holding]], [[world - things_in_places|world/things_in_places]]*
 
 ## The rule
-The engine enforces only possession; claims (rights, grounds, since) are records and memories; recognition by custom or an institution's register makes a holding, and an institution's code may bind its own members; individuals, households, institutions and joint holders can hold; two claims make a dispute (feud, border); land is counted in whole plots, holdings divided, plots never split; viability is land per mouth; one routed primitive moves a claim
+The engine enforces only possession; claims (rights, grounds, since) are records and memories; recognition by custom or an institution's register makes a holding, and an institution's code may bind its own members; individuals, households, institutions and joint holders can hold; two claims make a dispute (feud, border); land is counted in whole plots, holdings divided, plots never split; viability is land per mouth; one routed primitive moves a claim (partly replaced by [[DA-5 People enforce|DA-5]]: [[D4-23 Holding is a recognised claim|D4-23]]'s clause that an institution's code may refuse its own members' trespass outright [spec/world/holding.md])
 
 ## Where it came from
 spec/world/holding.md

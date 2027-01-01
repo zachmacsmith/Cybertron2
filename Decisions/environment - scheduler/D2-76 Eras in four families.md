@@ -2,7 +2,7 @@
 id: D2-76
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # Eras in four families (D2-76)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 23 Oct · spec: [[environment - scheduler|environment/scheduler]]*
 
 ## The rule
-(climate, disease, ecology, outside pressure), one of each at a time, as a starting schema, not a final one. **Outside raiders are new agents** that arrive with goals (to raid), not scripted events; scripted dangers, where wanted, are things like herds of dangerous beasts
+(climate, disease, ecology, outside pressure), one of each at a time, as a starting schema, not a final one. **Outside raiders are new agents** that arrive with goals (to raid), not scripted events; scripted dangers, where wanted, are things like herds of dangerous beasts (partly replaced by [[D4-109 The weather scheduler|D4-109]]: [[D2-76 Eras in four families|D2-76]]'s era families, for weather)
 
 ## Where it came from
 proposals/environment_catalogue.md §1; conversation

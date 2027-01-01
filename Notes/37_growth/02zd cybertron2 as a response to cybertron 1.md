@@ -116,7 +116,7 @@ The design criteria used below:
 
 **Status:** implemented (nodes, roads, landmarks, loads, the parcel graph). Ox carts and tracks are later.
 
-**Undocumented:** [[D4-2 A node is a village, a valley or a camp|D4-2]], [[D4-3 Travel takes time; no moving as a pre-action|D4-3]] and [[D4-8 Arrive, then decide|D4-8]] to [[D4-12 A night out costs 1.5 food|D4-12]] cite "devlog #n", the 37.4 log of Zach's answers. The log records the decisions,
+**Undocumented:** [[D4-2 A node is a village, a valley or a camp|D4-2]], [[D4-3 Travel takes time|D4-3]] and [[D4-8 Arrive, then decide|D4-8]] to [[D4-12 A night out costs 1.5 food|D4-12]] cite "devlog #n", the 37.4 log of Zach's answers. The log records the decisions,
 not the v1 runs behind them, nor why a graph was chosen over a grid or continuous space beyond R17's conclusion that space "is a
 different simulation family". [reasoning not documented — Zach to fill in]
 
@@ -741,7 +741,7 @@ There are two senses, and v2 changes both differently.
 
 | Change | Decision | What is missing |
 |---|---|---|
-| Graph of nodes and its scale, travel rules | [[D4-2 A node is a village, a valley or a camp|D4-2]], [[D4-3 Travel takes time; no moving as a pre-action|D4-3]], [[D4-8 Arrive, then decide|D4-8]] to [[D4-12 A night out costs 1.5 food|D4-12]] (devlog #n) | the v1 runs behind them; why a graph and not a grid |
+| Graph of nodes and its scale, travel rules | [[D4-2 A node is a village, a valley or a camp|D4-2]], [[D4-3 Travel takes time|D4-3]], [[D4-8 Arrive, then decide|D4-8]] to [[D4-12 A night out costs 1.5 food|D4-12]] (devlog #n) | the v1 runs behind them; why a graph and not a grid |
 | Signs with chances rather than local state lines | [[D4-6 Signs|D4-6]], [[D4-48 A state shows itself as a bundle of signs, not one line|D4-48]] | the v1 problem it answers |
 | Households as the base unit | [[D4-18 Institutions grow from households|D4-18]] (devlog #14, 09 §3b) | why the household and not the individual or polity |
 | No aims for now | [[D4-29 No aims for now|D4-29]] ("turn them off for now") | why off rather than ported in-world |

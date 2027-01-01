@@ -17,7 +17,7 @@ arrives, and decides there. Waypoints are real nodes.
 
 ## Decided
 
-- [[D4-3 Travel takes time; no moving as a pre-action|D4-3]]: travel takes time; there is no moving as a pre-action (replaced in part by [[D4-8 Arrive, then decide|D4-8]]).
+- [[D4-3 Travel takes time|D4-3]]: travel takes time; there is no moving as a pre-action (replaced in part by [[D4-8 Arrive, then decide|D4-8]]).
 - [[D4-8 Arrive, then decide|D4-8]]: arrive, then decide: travel is the last act of a day; the traveller arrives at the start of a later round and decides there.
 - [[D4-10 Both kinds of distance|D4-10]]: both kinds of distance: edges with a length (travellers in transit make no call) and real waypoint nodes.
 - [[D4-12 A night out costs 1.5 food|D4-12]]: a night out costs 1.5 food (2 in winter, and the cold) (economy/lodging.md).
@@ -58,4 +58,4 @@ from, to, the day it left and the day it arrives, its choices at departure, and 
 
 38.05 §2; 38.04 §6.
 
-*Current as of 24 Oct 2026: [[D2-81 Which events have a fuse in the first worlds|D2-81]], [[D2-97 Daily notices on the road|D2-97]], [[D2-104 Roads have stretches|D2-104]] to [[D2-110 A meeting on the road is a fuse event with a short conversation|D2-110]], [[D2-113 Travellers can wait out a block|D2-113]], [[D4-3 Travel takes time; no moving as a pre-action|D4-3]], [[D4-8 Arrive, then decide|D4-8]], [[D4-10 Both kinds of distance|D4-10]], [[D4-12 A night out costs 1.5 food|D4-12]], [[D4-32 Too heavy to set off|D4-32]], [[D4-47 Some places start unexplored|D4-47]].*
+*Current as of 24 Oct 2026: [[D2-81 Which events have a fuse in the first worlds|D2-81]], [[D2-97 Daily notices on the road|D2-97]], [[D2-104 Roads have stretches|D2-104]] to [[D2-110 A meeting on the road is a fuse event with a short conversation|D2-110]], [[D2-113 Travellers can wait out a block|D2-113]], [[D4-3 Travel takes time|D4-3]], [[D4-8 Arrive, then decide|D4-8]], [[D4-10 Both kinds of distance|D4-10]], [[D4-12 A night out costs 1.5 food|D4-12]], [[D4-32 Too heavy to set off|D4-32]], [[D4-47 Some places start unexplored|D4-47]].*

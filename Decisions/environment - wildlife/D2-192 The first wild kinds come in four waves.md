@@ -2,7 +2,7 @@
 id: D2-192
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # The first wild kinds come in four waves (D2-192)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 8 Nov · spec: [[environment - wildlife|environment/wildlife]]*
 
 ## The rule
-(proposals/wildlife.md §9): wave 1 red deer, hare, trout, eel, salmon, wildfowl, raven; wave 2 wolf, wild boar, fox, wild bees; wave 3 beaver, otter, pine marten, brown bear, falcon, swan; later the husbandry kinds and pests. Each kind is taken by its own technique and skill. Not built; on the mechanism of proposals/living_populations.md (not yet decided)
+(proposals/wildlife.md §9): wave 1 red deer, hare, trout, eel, salmon, wildfowl, raven; wave 2 wolf, wild boar, fox, wild bees; wave 3 beaver, otter, pine marten, brown bear, falcon, swan; later the husbandry kinds and pests. Each kind is taken by its own technique and skill. Not built; on the mechanism of proposals/living_populations.md (not yet decided) (partly replaced by [[D2-204 People answer the wild by general methods, not a technique per kind|D2-204]]: [[D2-192 The first wild kinds come in four waves|D2-192]]'s "each taken by its own technique and skill")
 
 ## Where it came from
 conversation ("Yes to all")

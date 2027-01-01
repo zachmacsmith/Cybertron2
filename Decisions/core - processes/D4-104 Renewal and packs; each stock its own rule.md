@@ -20,6 +20,7 @@ names in [[D4-103 The engine overhaul goes ahead, in phases|D4-103]]'s records
 
 
 ## Mentioned by
+- [[D4-103 The engine overhaul goes ahead, in phases|The engine overhaul goes ahead, in phases (D4-103)]]
 - [[Proposal what people make of wild things economies, husbandry…|Proposal: what people make of wild things: economies, husbandry…]]
 - [[Proposal living populations on the land (a generalised ecology layer)|Proposal: living populations on the land (a generalised ecology layer)]]
 - [[Proposal ecology designed from the node outward|Proposal: ecology designed from the node outward]]

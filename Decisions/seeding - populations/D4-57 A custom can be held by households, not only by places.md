@@ -2,7 +2,7 @@
 id: D4-57
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # A custom can be held by households, not only by places (D4-57)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 24 Oct · spec: [[seeding - populations|seeding/populations]]*
 
 ## The rule
-**A custom can be held by households, not only by places:** a world file may name the households whose members (and those born into them) hold a custom, so one house can live by exploring, another by growing its family, another by improving its land
+**A custom can be held by households, not only by places:** a world file may name the households whose members (and those born into them) hold a custom, so one house can live by exploring, another by growing its family, another by improving its land (partly replaced by [[D4-64 Lines kept for good, passed on through care, replacing customs|D4-64]]: [[D4-57 A custom can be held by households, not only by places|D4-57]]'s household customs and the village customs before it, held as fixed sentences in what one always remembers)
 
 ## Where it came from
 conversation ("design a similar run ... with a few households, and one having custom to explore and expand out, and another to have all the children expansion etc. ..., and one to just improve and build out the farms"); proposals/household_customs.md (retrospective)

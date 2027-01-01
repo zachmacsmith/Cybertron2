@@ -2,15 +2,15 @@
 id: D4-3
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
-# Travel takes time; no moving as a pre-action (D4-3)
+# Travel takes time (D4-3)
 
 *live · 22 Oct · spec: [[world - edges|world/edges]]*
 
 ## The rule
-Travel takes time; no moving as a pre-action
+Travel takes time; no moving as a pre-action (partly replaced by [[D4-8 Arrive, then decide|D4-8]]: [[D4-3 Travel takes time|D4-3]] [same-round hops rejected])
 
 ## Where it came from
 devlog #3

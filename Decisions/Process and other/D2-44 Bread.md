@@ -2,7 +2,7 @@
 id: D2-44
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # Bread (D2-44)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 23 Oct*
 
 ## The rule
-**Bread:** porridge needs only a hearth; flour by hand quern or at a mill (millstones, a water wheel); 10 flour, 1 timber and 1 unit at a hearth make 11 bread, eaten without a hearth and keeping about 5% a day carried; the mill is a chokepoint
+**Bread:** porridge needs only a hearth; flour by hand quern or at a mill (millstones, a water wheel); 10 flour, 1 timber and 1 unit at a hearth make 11 bread, eaten without a hearth and keeping about 5% a day carried; the mill is a chokepoint (partly replaced by [[D2-60 The food ladder|D2-60]]: [[D2-44 Bread|D2-44]]'s figures [porridge 1.0 with no grinding, bread 1.1])
 
 ## Where it came from
 proposals/recipes.md §10

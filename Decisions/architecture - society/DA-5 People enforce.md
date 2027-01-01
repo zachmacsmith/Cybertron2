@@ -26,6 +26,7 @@ conversation (7 Dec: "People enforce."), answering [[QA-15 Whether an institutio
 
 
 ## Mentioned by
+- [[D4-23 Holding is a recognised claim|Holding is a recognised claim (D4-23)]]
 - [[QA-15 Whether an institution's rule may make the engine refuse its own…|Whether an institution's rule may make the engine refuse its own… (QA-15)]]
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]]
 - [[CA-1 specworldholding.md|spec/world/holding.md (CA-1)]]

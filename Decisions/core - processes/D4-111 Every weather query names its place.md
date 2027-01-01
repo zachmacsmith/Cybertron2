@@ -20,6 +20,7 @@ replaces [[D4-109 The weather scheduler|D4-109]]'s reference-node default
 
 
 ## Mentioned by
+- [[D4-109 The weather scheduler|The weather scheduler (D4-109)]]
 - [[Q-29 scheduler.md and the weather scheduler (D4-109)|scheduler.md and the weather scheduler (D4-109) (Q-29)]]
 - [[W-8 Couple the food web to 37.4's weather and climate|Couple the food web to 37.4's weather and climate (W-8)]]
 - [[LR-21 Two spec texts behind their rulings|Two spec texts behind their rulings (LR-21)]]

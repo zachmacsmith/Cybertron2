@@ -20,6 +20,7 @@ proposals/recipes.md §16
 
 
 ## Mentioned by
+- [[D2-44 Bread|Bread (D2-44)]]
 - [[Proposal the forest as a system (trees, young growth, dead wood…|Proposal: the forest as a system (trees, young growth, dead wood…]]
 - [[Mills and ovens at scale a few units that do a great deal|Mills and ovens at scale: a few units that do a great deal]]
 - [[Proposal recipes for the first worlds|Proposal: recipes for the first worlds]]

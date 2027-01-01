@@ -2,7 +2,7 @@
 id: D2-281
 kind: decision
 state: live
-updated: "2026-11-22"
+updated: "2027-01-01"
 ---
 
 # Tanning comes in this build, with bark as a new good (D2-281)
@@ -10,7 +10,7 @@ updated: "2026-11-22"
 *live · 22 Nov · spec: [[economy - production|economy/production]]*
 
 ## The rule
-**Tanning comes in this build, with bark as a new good; the withy pack basket and the leather-strapped frame replace today's pack; pollution from retting and tanning now, middens later with vermin, disease and sanitation; the building factor's target is about 1/7 of real hours, reached in stages from today's (about 1/40) through about 1/15, read with bots between**
+**Tanning comes in this build, with bark as a new good; the withy pack basket and the leather-strapped frame replace today's pack; pollution from retting and tanning now, middens later with vermin, disease and sanitation; the building factor's target is about 1/7 of real hours, reached in stages from today's (about 1/40) through about 1/15, read with bots between** (partly replaced by [[D2-327 Tanning and leather are deferred from this wave until the rest is…|D2-327]]: [[D2-281 Tanning comes in this build, with bark as a new good|D2-281]]'s tanning in this build)
 
 ## Where it came from
 conversation (22 Nov: "conversation (22 Nov)")

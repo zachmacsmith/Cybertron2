@@ -9,7 +9,7 @@ updated: "2027-01-01"
 
 *active · critic · touched 1 Jan (365 days ago)*
 
-> **Next:** Histories are written by the agent at work as it goes, and its context is not summarised before it has (Zach, 1 Jan); tried end to end with a real agent in a scratch copy. On the branch claude/records-build, no pull request yet: Zach's word. Waits on him too: whether the website's history is clear and true. Then the 550 loose decisions, asks and notes. Also waiting: [[WR-6 Every optional setting answered by every world, and counted|WR-6]]'s loader on arch and c2viz; [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|OC-1]] on returns Zach names
+> **Next:** Built and tried, on the branch claude/records-build, no pull request yet (Zach's word wanted): chapters written by the agent at work before its context is summarised, open W-n now, decisions that name what they overrule marked at once (37 old ones marked), and a model's second look, which found about a third to a half in blind tests. Four of its finds are flags FC-2 to FC-5. Waits on Zach: whether the website's history now reads clearly. Then the 550 loose decisions, asks and notes. Also waiting: [[WR-6 Every optional setting answered by every world, and counted|WR-6]]'s loader on arch and c2viz; [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|OC-1]] on returns Zach names
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in
@@ -27,7 +27,7 @@ Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the b
 - under it: [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
 - under it: [[OC-2 Fix what is wrong with the website's written history and write it…|Fix what is wrong with the website's written history and write it… (OC-2)]] (closed)
 - under it: [[OC-3 Make the histories cheap to keep up|Make the histories cheap to keep up (OC-3)]] (closed)
-- under it: [[OC-4 Steps become chapters|Steps become chapters (OC-4)]] (open)
+- under it: [[OC-4 Steps become chapters|Steps become chapters (OC-4)]] (closed)
 - under it: [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]] (closed)
 
 

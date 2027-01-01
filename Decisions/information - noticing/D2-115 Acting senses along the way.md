@@ -2,7 +2,7 @@
 id: D2-115
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # Acting senses along the way (D2-115)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 24 Oct · spec: [[information - noticing|information/noticing]], [[world - parcel_graph|world/parcel_graph]]*
 
 ## The rule
-**Acting senses along the way:** whoever acts on a parcel senses the parcels it is in, those next to them, and those it must pass through to get there, without choosing a route
+**Acting senses along the way:** whoever acts on a parcel senses the parcels it is in, those next to them, and those it must pass through to get there, without choosing a route (partly replaced by [[D4-98 A herd is seen|D4-98]]: next door 0.1 [[[D2-115 Acting senses along the way|D2-115]]])
 
 ## Where it came from
 parcel_graph.md §2

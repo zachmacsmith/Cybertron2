@@ -20,6 +20,7 @@ every meeting a call for both parties ([[D2-110 A meeting on the road is a fuse 
 
 
 ## Mentioned by
+- [[D2-110 A meeting on the road is a fuse event with a short conversation|A meeting on the road is a fuse event with a short conversation (D2-110)]]
 - [[Setting off in the morning or at nightfall|Setting off in the morning or at nightfall]]
 - [[Passing by on the road choosing at departure not to stop for others|Passing by on the road: choosing at departure not to stop for others]]
 - [[Roads stretches, landmarks, crossing and meetings|Roads: stretches, landmarks, crossing and meetings]]

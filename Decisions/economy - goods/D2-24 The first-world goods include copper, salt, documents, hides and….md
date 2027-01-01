@@ -2,7 +2,7 @@
 id: D2-24
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-01"
 ---
 
 # The first-world goods include copper, salt, documents, hides and… (D2-24)
@@ -10,7 +10,7 @@ updated: "2026-11-20"
 *live · 23 Oct · spec: [[economy - goods|economy/goods]], [[information - letters_and_documents|information/letters_and_documents]]*
 
 ## The rule
-(with grain, wild food, livestock, stone, coin and the tool set already decided)
+(with grain, wild food, livestock, stone, coin and the tool set already decided) (partly replaced by [[D2-56 Recipe changes from the chain analysis|D2-56]]: [[D2-24 The first-world goods include copper, salt, documents, hides and…|D2-24]]'s folding of charcoal)
 
 ## Where it came from
 proposals/resources_and_goods.md; conversation

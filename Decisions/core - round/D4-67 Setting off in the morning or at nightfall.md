@@ -20,6 +20,7 @@ conversation ("should people be able to set off either in the morning or evening
 
 
 ## Mentioned by
+- [[D4-8 Arrive, then decide|Arrive, then decide (D4-8)]]
 - [[L-102 Acting at different times of the day, as one general system|Acting at different times of the day, as one general system (L-102)]]
 - [[Setting off in the morning or at nightfall|Setting off in the morning or at nightfall]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
