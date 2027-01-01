@@ -21,6 +21,12 @@ TREE = "https://huggingface.co/api/datasets/zachmacsmith/cybertron2-runs/tree/ma
 SAYS, GUESS, NONE = "record", "guess", "none"
 
 
+def readable() -> bool:
+    """Two of the tables are YAML, and the records must work on a machine with nothing but Python: there, they work without the runs."""
+    import importlib.util
+    return importlib.util.find_spec("yaml") is not None
+
+
 def _yaml(path) -> dict:
     import yaml
     return (yaml.safe_load(open(path)) or {}) if os.path.exists(path) else {}
@@ -28,7 +34,7 @@ def _yaml(path) -> dict:
 
 def runs() -> dict:
     """{run: {started, on_hub, world, engine, commit, models, days, for, arm, experiments, thread, how, evidence, note}}; "" where nothing says."""
-    if not os.path.exists(INDEX):
+    if not os.path.exists(INDEX) or not readable():
         return {}
     lines, table = _yaml(TABLE).get("threads") or [], _yaml(EXPERIMENTS)
     names = {i: n for n, ids in (table.get("worlds") or {}).items() for i in ids}
@@ -80,6 +86,9 @@ def page(n) -> list:
 def cmd_runs(thread="", refresh_=False) -> int:
     if refresh_:
         return refresh()
+    if not readable():
+        print("runs: this needs PyYAML (pip install pyyaml); the other records work without it, and leave the published runs out")
+        return 1
     every = runs()
     if not every:
         print("runs: no index yet: records runs --refresh")

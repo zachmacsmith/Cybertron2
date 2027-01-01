@@ -73,3 +73,13 @@ def test_the_thread_and_the_run_open(tmp_path):
     assert "published runs (" in say("open", "W-204")
     assert "thread: W-35" in say("open", "pw1_opus_sonnet_r1")
     assert "~" in say("runs", "W-204")
+
+
+def test_without_a_yaml_reader_the_records_still_open(tmp_path):
+    """The first try broke `open` wherever PyYAML is missing, GitHub's records tests among them."""
+    (tmp_path / "sitecustomize.py").write_text("import importlib.util as u\nf = u.find_spec\nu.find_spec = lambda n, *a: None if n == 'yaml' else f(n, *a)\n"
+                                               "import sys\nsys.modules['yaml'] = None\n")
+    e = {**os.environ, "PYTHONPATH": str(tmp_path)}
+    code = "import sys; sys.path.insert(0, 'tools'); import records_runs as U; assert U.runs() == {} and U.entries() == ([], []); sys.exit(U.cmd_runs())"
+    r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env=e, capture_output=True, text=True)
+    assert r.returncode == 1 and "needs PyYAML" in r.stdout, r.stdout + r.stderr
