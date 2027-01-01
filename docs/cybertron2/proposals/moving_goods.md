@@ -28,7 +28,7 @@ one's own house coming out of its store (BD-4), one chance only to lighten (BD-5
 |---|---|
 | One limit, worked out once for a road, a cart and an ox | the day's page, the warning and the refusal all show the same number: "You carry 76 kg. On foot you can take 10; with the handcart 125, on the cart track to Millford" |
 | Weights beside goods | "3 firewood (30 kg), 4 grain (4 kg)" in what one carries, and heavy goods' weights once in the rules |
-| `for` in a gift | renamed `from`: 18 people wrote `"for": "my household"` to mean who should have it, and the engine took it as where it comes from |
+| `for` in a gift | renamed `from`: 17 answers said `"for": "my household"` to mean who should have it, and the engine took it as where it comes from |
 | The ox's line | "lead an ox that is here, with a harness in your hands: it carries 100 kg, harness included"; a road without grass says so before one leaves, with the hay needed |
 | Upbringing | ox-keeping houses are taught carrying beside ploughing; the written harness line is shown to whoever knows the harness |
 | A rope leads, a harness loads | an ox led home empty needs only cord; the harness (12 kg) is for carrying and ploughing. Today nobody on foot can fetch an ox |

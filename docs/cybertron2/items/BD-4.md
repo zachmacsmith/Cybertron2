@@ -11,7 +11,7 @@ relates: ["WD-1"]
 checked: [{"version": "", "has": "yes", "where": "cybertron2/engine/verbs.py:2433", "by": "agent-D", "on": "2027-01-01"}]
 part: travel
 relates_why: ["WD-1: found while measuring transport"]
-seen: [{"run": "wealdmarch_10_ash-heads-opus55_reed-heads-opus56", "day": "95", "who": "John", "version": "0.1.1", "commit": "1c7681be53f5", "note": "In Wealdmarch 10 and 12, 18 of the 43 people who asked to go and stayed home had the same load after setting goods down.", "on": "2027-01-01"}]
+seen: [{"run": "wealdmarch_10_ash-heads-opus55_reed-heads-opus56", "day": "95", "who": "John", "version": "0.1.1", "commit": "1c7681be53f5", "note": "In Wealdmarch 10 and 12, 17 of the 43 people who asked to go and stayed home had given goods this way and still held the same load.", "on": "2027-01-01"}]
 size: some
 sure: suspected
 sure_by: agent-D
