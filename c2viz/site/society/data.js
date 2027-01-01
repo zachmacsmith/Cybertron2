@@ -2,9 +2,10 @@
 //   charts/catalog.json        a line a run                              read once, by every page
 //   charts/experiments.json    experiments, setups, sets, ceilings       read once, by every page
 //   charts/<run>.json          one run in numbers a day                  read by the pages that draw it
-//   charts/all.json            all of those in one file, where the catalog says it is there ("all": true)
-//   runs/<run>/viewer/...      one run in full, in small pieces          read by the run's own page, a piece when it is needed
+//   charts/all.json            all of those in one file                  read in their place by a page that draws many
+//   runs/<run>/site/...        one run in full, in tables by day         read by the run's own page, a part when it is needed (tables.js)
 // `?hub=<address>` reads another copy laid out the same way (a local build, for looking at one before it goes up).
+export { tables as run } from "./tables.js";
 const Q = new URLSearchParams(location.search).get("hub");
 export const REPO = "https://huggingface.co/datasets/zachmacsmith/cybertron2-runs";
 export const HUB = (Q || `${REPO}/resolve/main`).replace(/\/$/, "") + "/";
@@ -28,11 +29,9 @@ export const json = (path) => ask(path).then((r) => r.json());
 const NAMES = [["Wealdmarch, Ashfolk", "World 2a"], ["Wealdmarch, Reedfolk", "World 2b"], ["Wealdmarch", "World 2"], ["The Scattering", "World 1"], ["Fallowmere", "World 3"]];
 const named = (t) => NAMES.reduce((s, [a, b]) => s.replaceAll(a, b), t);
 let ALL = null;                                                                           // the one file of every run's chart numbers, once asked for
-let oneFile = false;
 
 export async function tables() {
   const [T, C] = await Promise.all([ask("charts/experiments.json").then((r) => r.text()).then((t) => JSON.parse(named(t))), json("charts/catalog.json")]);
-  oneFile = !!C.all;
   for (const x of T.experiments) for (const q of x.runs) if (/^wealdmarch_/.test(q.run)) q.arm = (q.arm || "").replaceAll("Ashfolk", "2a").replaceAll("Reedfolk", "2b");   // the two peoples of World 2
   const used = {}; for (const x of T.experiments) for (const r of x.runs) (used[r.run] ||= []).push(x.id);
   const world = (r) => Object.keys(T.worlds).find((w) => T.worlds[w].some((p) => (r.world || "").startsWith(p))) || named(r.place || "");
@@ -45,6 +44,6 @@ export async function tables() {
 // the chart numbers of these runs, put into `into`; a run with no chart file is left out. Many at once are read from the one file, where there is one
 export async function charts(list, into) {
   const want = list.filter((n) => !(n in into)); if (!want.length) return;
-  if (oneFile && want.length > 3) { ALL ||= json("charts/all.json").catch(() => null); const A = await ALL; if (A) for (const n of want) if (A[n]) into[n] = A[n]; }
+  if (want.length > 3) { ALL ||= json("charts/all.json").catch(() => null); const A = await ALL; if (A) for (const n of want) if (A[n]) into[n] = A[n]; }
   await Promise.all(want.filter((n) => !(n in into)).map((n) => json(`charts/${n}.json`).then((c) => { into[n] = c; }, (e) => { if (e.status !== 404) throw e; into[n] = undefined; })));
 }

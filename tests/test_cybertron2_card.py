@@ -45,3 +45,37 @@ def test_the_card_goes_up_with_the_tables_and_never_holds_them_back(tmp_path, mo
     monkeypatch.setattr(CD, "now", broken)
     TB.put_up("a/b", tmp_path / "out", line, ["r"])
     assert "README.md" not in sent[1] and "charts/catalog.json" in sent[1]
+
+
+def test_every_chart_file_goes_up_in_one(tmp_path, monkeypatch):
+    import json
+    from pathlib import Path
+
+    import pytest
+    hub = pytest.importorskip("huggingface_hub")
+    from huggingface_hub.errors import EntryNotFoundError
+
+    from cybertron2.engine import tables as TB
+
+    class Gone(EntryNotFoundError):
+        def __init__(self):
+            pass
+    there, asked = tmp_path / "hub", []
+    for f, c in (("charts/a", {"days": 1, "households": {}}), ("charts/b", {"days": 2}), ("out/charts/new", {"days": 3, "contact": {}})):
+        p = (there if f.startswith("charts") else tmp_path) / f"{f}.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(c))
+
+    def get(filename, **k):
+        asked.append(filename)
+        if not (there / filename).exists():
+            raise Gone
+        return there / filename
+    monkeypatch.setattr(hub, "hf_hub_download", get)
+    TB.together("a/b", "s", tmp_path / "out", ["a", "b", "new", "no chart"])      # the first time: every run's own file is read
+    f = tmp_path / "out/charts/all.json"
+    assert json.loads(f.read_text()) == {"a": {"days": 1}, "b": {"days": 2}, "new": {"days": 3}}
+    (there / "charts/all.json").write_text(f.read_text())
+    asked.clear()
+    TB.together("a/b", "s", tmp_path / "out", ["a", "new"])                       # later: only the one file; a run taken off the catalogue goes
+    assert asked == ["charts/all.json"] and set(json.loads(f.read_text())) == {"a", "new"} and isinstance(f, Path)

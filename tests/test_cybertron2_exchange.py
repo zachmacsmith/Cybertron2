@@ -185,3 +185,34 @@ def test_the_viewers_lean_import_reads_a_checkpoint_in_pieces(model_run, tmp_pat
     out = VP.lean_import("a/b", "runs", run.name, "rev", tmp_path / "lean" / "run")
     assert JN.read(run / "run.db", "SELECT COUNT(*) FROM parts")[0][0] > 0
     assert JN.checkpoint(out / "run.db", "d2.memory") == JN.checkpoint(run / "run.db", "d2.memory")
+
+
+def test_the_tables_a_runs_page_reads(model_run, tmp_path):
+    """c2viz/site/run_tables: a published run's folder in, tables by day out, each part where the index says it is."""
+    import pyarrow.parquet as pq
+
+    from c2viz.site import viewer_publish as VP
+    from c2viz.site.run_tables import __main__ as RT, source
+    from cybertron2.engine import tables as TB
+    run, _ = model_run
+    hub = tmp_path / "hub"
+    exp = EX.export(run, hub / "runs")
+    TB.write(TB.Published(exp), hub, json.loads((exp / "manifest.json").read_text())["exported"])
+    spec = json.loads((exp / "run.json").read_text())["spec"]
+    VP.build_run(VP.about(exp.name, spec) | {"revision": "x"}, run, tmp_path / "cache", "runs", hub)
+    said = RT.build(source.Run(exp), tmp_path / "out", jobs=1)
+    at = tmp_path / "out" / "runs" / exp.name / "site"
+    assert said["days"] == 3 and said["unheard"] == 0 and sum(f.stat().st_size for f in at.iterdir()) > 1000
+    core, index, feet = json.loads((at / "core.json").read_text()), json.loads((at / "index.json").read_text())["tables"], (at / "feet.bin").read_bytes()
+    people = VW.state(run, "d2.memory")["people"]
+    assert core["n"] == 3 and {n for n, d in core["pd"].items() if d[2] and not d[2].get("dead")} == {n for n, x in people.items() if x["alive"]}
+    for t, e in index.items():
+        b = (at / f"{t}.parquet").read_bytes()
+        assert len(b) == e["size"] and feet[e["at0"]:e["at0"] + e["foot"]] == b[-e["foot"]:]                    # its footer, in the file of all of them
+        f = pq.ParquetFile(at / f"{t}.parquet")
+        assert [f.metadata.row_group(i).num_rows for i in range(f.num_row_groups)] == [z - a for _, a, z in e["at"]]
+    told = pq.read_table(at / "messages.parquet").to_pylist()
+    assert any(m["to"] == "Edric" and m["text"] == "Meet me at the copse." for m in told)
+    heard = {i for r in pq.read_table(at / "replies.parquet").to_pylist() if r["name"] == "Edric" for i in r["heard"] or []}
+    assert {m["n"] for m in told if m["to"] == "Edric"} <= heard
+    assert [e[0] for e in index["map"]["at"]] == [0, 1, 2] and {e[0] for e in index["minds"]["at"]} == {n.lower() for n in core["names"]}
