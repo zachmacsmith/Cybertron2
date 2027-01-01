@@ -70,6 +70,7 @@ started
 - under it: [[DR-5 Every bug has an identifier and says which engine version it was…|Every bug has an identifier and says which engine version it was… (DR-5)]] (live)
 - under it: [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]] (open)
 - under it: [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]] (closed)
+- under it: [[OR-12 Leads from the checks, an agent that sorts them into the bug…|Leads from the checks, an agent that sorts them into the bug… (OR-12)]] (open)
 - under it: [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]] (open)
 
 
@@ -83,6 +84,7 @@ started
 - [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]]
 - [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]]
 - [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]]
+- [[OR-12 Leads from the checks, an agent that sorts them into the bug…|Leads from the checks, an agent that sorts them into the bug… (OR-12)]]
 - [[B4-1 An act planned after the day's units are used up is dropped without a…|An act planned after the day's units are used up is dropped without a… (B4-1)]]
 - [[B4-2 A guest who finds no bed sleeps outdoors and is not told why|A guest who finds no bed sleeps outdoors and is not told why (B4-2)]]
 - [[B4-3 Company named for work or a walk is dropped without a word|Company named for work or a walk is dropped without a word (B4-3)]]
@@ -113,5 +115,4 @@ started
 - [[BC-25 People at home do not know the hearth lights itself|People at home do not know the hearth lights itself (BC-25)]]
 - [[BC-26 The evening does not say how many private messages are left|The evening does not say how many private messages are left (BC-26)]]
 - [[BC-27 A thief can be named to the household by accident|A thief can be named to the household by accident (BC-27)]]
-- [[BC-28 Childhood memories are not shown to most models|Childhood memories are not shown to most models (BC-28)]]
-- … and 17 more
+- … and 19 more

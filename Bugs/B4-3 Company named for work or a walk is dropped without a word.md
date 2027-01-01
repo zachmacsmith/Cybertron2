@@ -20,5 +20,6 @@ updated: "2027-01-01"
 ## Mentioned by
 - [[Q4-5 Whether the first journal rules earned going on|Whether the first journal rules earned going on (Q4-5)]]
 - [[W4-5 How the engine's checks, their worlds, documents and results are…|How the engine's checks, their worlds, documents and results are… (W4-5)]]
+- [[Leads what the checks find, sorted into the bug register by an…|Leads: what the checks find, sorted into the bug register by an…]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[82. The world list and the first journal rules what they found|82. The world list and the first journal rules: what they found]]

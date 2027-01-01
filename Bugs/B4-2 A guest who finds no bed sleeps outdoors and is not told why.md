@@ -19,4 +19,5 @@ Someone who chooses to sleep in another household's building and gets no bed is 
 
 ## Mentioned by
 - [[Q4-5 Whether the first journal rules earned going on|Whether the first journal rules earned going on (Q4-5)]]
+- [[Leads what the checks find, sorted into the bug register by an…|Leads: what the checks find, sorted into the bug register by an…]]
 - [[82. The world list and the first journal rules what they found|82. The world list and the first journal rules: what they found]]

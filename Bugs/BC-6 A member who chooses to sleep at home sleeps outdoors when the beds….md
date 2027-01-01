@@ -22,4 +22,5 @@ updated: "2027-01-01"
 
 ## Mentioned by
 - [[B4-2 A guest who finds no bed sleeps outdoors and is not told why|A guest who finds no bed sleeps outdoors and is not told why (B4-2)]]
+- [[Leads what the checks find, sorted into the bug register by an…|Leads: what the checks find, sorted into the bug register by an…]]
 - [[82. The world list and the first journal rules what they found|82. The world list and the first journal rules: what they found]]

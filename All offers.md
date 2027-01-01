@@ -47,6 +47,7 @@
 - [[OA-15 Revise the overhaul's first knot|Revise the overhaul's first knot (OA-15)]] (open)
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]] (open)
 - [[OA-14 Correct the build plan's seed steps|Correct the build plan's seed steps (OA-14)]] (open)
+- [[OR-12 Leads from the checks, an agent that sorts them into the bug…|Leads from the checks, an agent that sorts them into the bug… (OR-12)]] (open)
 - [[OR-11 Second part of the records tooling|Second part of the records tooling (OR-11)]] (open)
 - [[OR-10 Set up the two engine lines, frozen and next, with runs labelled by…|Set up the two engine lines, frozen and next, with runs labelled by… (OR-10)]] (open)
 - [[OV-10 Fix the generator's cross-process nondeterminism found 8 Dec|Fix the generator's cross-process nondeterminism found 8 Dec (OV-10)]] (open)

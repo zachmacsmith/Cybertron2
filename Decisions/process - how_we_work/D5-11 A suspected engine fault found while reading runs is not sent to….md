@@ -33,6 +33,7 @@ conversation (28 Nov: "Can you stop instantly sending everything to stable to fi
 - [[W-209 Two arms on a cut-down Fallowmere|Two arms on a cut-down Fallowmere (W-209)]]
 - [[O-215 Fix the plough and hoe to break unbroken ground before turning a…|Fix the plough and hoe to break unbroken ground before turning a… (O-215)]]
 - [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
+- [[Leads what the checks find, sorted into the bug register by an…|Leads: what the checks find, sorted into the bug register by an…]]
 - [[The bug register as entries|The bug register as entries]]
 - [[Each craft's lines by familiarity|Each craft's lines by familiarity]]
 - [[Suspected engine faults found while writing the craft lines (W-205…|Suspected engine faults found while writing the craft lines (W-205…]]
