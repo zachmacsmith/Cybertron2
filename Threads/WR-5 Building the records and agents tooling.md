@@ -47,6 +47,7 @@ Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the b
 - [[OR-8 Build precedents|Build precedents (OR-8)]]
 - [[OR-9 Build the weekly sweep over old threads and runs|Build the weekly sweep over old threads and runs (OR-9)]]
 - [[OR-11 Second part of the records tooling|Second part of the records tooling (OR-11)]]
+- [[OR-13 Rebuild the now view as a view only|Rebuild the now view as a view only (OR-13)]]
 - [[The bug register as entries|The bug register as entries]]
 - [[The now view what is true of a thread, and of the project, at this…|The "now" view: what is true of a thread, and of the project, at this…]]
 - [[Every optional setting is answered by every world, never silently…|Every optional setting is answered by every world, never silently…]]

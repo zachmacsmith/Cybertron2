@@ -34,7 +34,7 @@ started
 - under it: [[OR-5 Build threads as histories|Build threads as histories (OR-5)]] (accepted)
 - under it: [[OR-7 Build the check for returning ideas and forgotten questions|Build the check for returning ideas and forgotten questions (OR-7)]] (accepted)
 - under it: [[OR-10 Set up the two engine lines, frozen and next, with runs labelled by…|Set up the two engine lines, frozen and next, with runs labelled by… (OR-10)]] (open)
-- under it: [[OR-13 Rebuild the now view as a view only|Rebuild the now view as a view only (OR-13)]] (open)
+- under it: [[OR-13 Rebuild the now view as a view only|Rebuild the now view as a view only (OR-13)]] (accepted)
 
 
 ## Mentioned by

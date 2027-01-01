@@ -5,12 +5,12 @@ updated: "2027-01-01"
 ---
 # The "now" view: what is true of a thread, and of the project, at this moment
 
-*proposal · discussion · `docs/cybertron2/proposals/now_view.md`*
+*proposal · sent to be built (OR-13) · `docs/cybertron2/proposals/now_view.md`*
 
 > what is true of a thread, and of the whole project, at this moment: what is shown, what is missing
 
 
-**Status:** discussion (1 Jan 2027). A first now view is built by the build chat on `claude/records-build`, not merged ([[WR-5 Building the records and agents tooling|WR-5]]); this file says what it should gain.
+**Status:** the additions accepted by Zach and sent to the build chat (1 Jan 2027; [[OR-13 Rebuild the now view as a view only|OR-13]]), not built. A first now view is built by the build chat on `claude/records-build`, not merged ([[WR-5 Building the records and agents tooling|WR-5]]); this file says what it should gain.
 **Owner:** critic · **Thread:** [[WR-3 Threads as running histories|WR-3]]. **Builds on:** `threads_as_history.md` ("Now is separate from then"), the written histories ([[WR-5 Building the records and agents tooling|WR-5]], [[OC-3 Make the histories cheap to keep up|OC-3]]).
 
 ## Summary
