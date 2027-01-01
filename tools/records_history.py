@@ -30,7 +30,7 @@ BEGIN = 30                                                    # entries before a
 LONG = 60                                                     # entries since a chapter was last written: is it still the same one?
 MINE = 3                                                      # entries an agent has made on a thread before it has anything to write
 FULL, SHORT = 170, 16                                         # words given of an entry that decides something, and of one that does not
-PARA, WHYS = 75, 5                                            # the most words in a chapter's paragraph, and decisions in a chapter
+PARA, WHYS, LEFT = 75, 5, 50                                  # the most words in a chapter's paragraph, decisions in a chapter, and words on what it left undone
 
 PROJECT = "The project: Cybertron 2, simulated villages whose people are each played by a language model; a run is one village (or a few) played for some days."
 WHAT = """A chapter is a stretch of the work with one purpose. Someone will read the chapters later to understand how the thread got here and why, without seeing the work.
@@ -367,13 +367,14 @@ def say_due(threads):
 # ---------------------------------------------------------------------- the agent at work writes its own
 FORM = """Write this as JSON to a file, then: python3 tools/records.py chapter {t} FILE     (nothing worth adding: chapter {t} --same)
 {{{aim}"now": {{"title": "...", "for": "...", "changed": "...", "decisions": [{{"chose": "...", "instead": "...", "why": "...", "entry": "<the commit or item that shows it, if any>", "replaces": ""}}]}},
- "ended": "<empty while it goes on; else why it ended>", "next": {{"title": "...", "for": "...", "from": "<its first commit or item; empty: from now>"}}}}
+ "ended": "<empty while it goes on; else why it ended>", "left": "<only when it has ended: what was planned in it and not done, and why; or Nothing>", "next": {{"title": "...", "for": "...", "from": "<its first commit or item; empty: from now>"}}}}
 """
 LIVE = """You were there, and what you know of why is lost once your context is summarised. Write it so that someone who was not can follow it.
 - Most often you are still in the same chapter: bring it up to date in `now` (`title`, `for` and `changed` as they should now read), and leave `ended` and `next` out.
 - `decisions`: only what settled its direction and is not written yet, at most {whys} in the whole chapter. If it is a recorded decision (D..), give its id in `entry` and it is shown from there, as it
   now stands. If it does away with an earlier choice, name that in `replaces`: the D-id, or chapter.number as below.
-- If the purpose has changed, say in `ended` why, by the sentence above, and begin the next in `next`.
+- If the purpose has changed, say in `ended` why, by the sentence above, and begin the next in `next`. Say in `left` what was planned in this chapter and not done, and why, in at most 50 words:
+  the next notes it had are in `records open {t} plans`. Nothing was left: write "Nothing".
 - Do the last chapters turn out to have one purpose? Make one of them: chapter {t} FILE --merge {last}, with title, for, changed, and `keep`: the numbers of the choices that still matter.
 """
 
@@ -473,6 +474,13 @@ def _take_own(c, t, h, a, me) -> list:
         wrong.append(f"the chapter would have {len(s['decisions'])} decisions; at most {WHYS}: give only those that settled its direction. Written already: "
                      + "; ".join(x["chose"][:50] for x in s["decisions"][:-len(now.get("decisions") or []) or None]))
     last = _last(c, t, h)
+    left = str(a.get("left") or "").strip()
+    if ended and not left:
+        wrong.append("the chapter has ended, so it needs `left`: what was planned in it and not done, and why; or Nothing")
+    elif len(left.split()) > LEFT:
+        wrong.append(f"`left` has {len(left.split())} words; at most {LEFT}")
+    if ended and left:
+        s["left"] = left
     s.update(moved_on=ended, by=me, written=str(R.TODAY), to=last[0][:10])
     name = f"chapter {len(h['chapters'])} ({s['title']})"
     wrong += check_text(s, bool(ended), name)
@@ -811,27 +819,6 @@ def shown(x, items) -> tuple:
     return x["chose"], f"replaced by {x['replaced_by']}" if x.get("replaced_by") else ""
 
 
-def now(c, t) -> list:
-    """What holds today: what was decided and not replaced, what is open, what is put off. Nothing here is written: it is read from the records each time."""
-    items, h = R.load_items(), load(t)
-    import records_overruled
-    gone, guess = records_overruled.overruled_by(items), guessed()
-    row = c.execute("select title, state, why, next from threads where id=?", (t,)).fetchone()
-    out = [f"{T.cut(row[0], 160)} ({t}): {row[1]}, {row[2]}", f"Next: {T.cut(row[3], 700)}" if row[3] else None]
-    mine = [i for i, in c.execute("select e.id from entries e join entry_threads t on t.entry=e.id where t.thread=? and e.type='decision' order by e.at desc", (t,)) if i in items]
-    live = [i for i in mine if items[i].get("state") != "replaced"]
-    out += ["", f"Zach decided, and it holds ({len(live)}):"] + [f"- {T.cut(R._body_md(items[i]) or R.title_of(items[i]), 260)} ({i})" + (f" [{gone[i]}]" if i in gone else "") for i in live]
-    if h:                                                     # only the chapter under way: a choice further back may have been left behind with nobody saying so
-        k, s = len(h["chapters"]), h["chapters"][-1]
-        picks = [(q, x) for q, x in enumerate(s["decisions"], 1) if not x.get("replaced_by") and items.get(x["entry"], {}).get("kind") != "decision"]
-        out += ["", f"Under way, chapter {k}: {s['title']}. {para(s)}"] + [f"- {x['chose']} ({k}.{q}, the agents' choice)" for q, x in picks]
-    for kind, head in (("ask", "Open questions"), ("offer", "Offers open"), ("conflict", "Conflicts"), ("deferred", "Put off")):
-        ids = [i for i, in c.execute("select e.id from entries e join entry_threads t on t.entry=e.id where t.thread=? and e.type=? order by e.at desc", (t, kind)) if i in items and not R.is_closed(items[i])]
-        if ids:
-            out += ["", f"{head} ({len(ids)}):"] + [f"- {T.cut(R.title_of(items[i]), 200)} ({i}{', by a guess' if i in guess else ''})" for i in ids]
-    return [x for x in out if x is not None]
-
-
 def inside(s, k, t, md=False) -> list:
     """One chapter with what was decided in it."""
     b = "**" if md else ""
@@ -845,7 +832,7 @@ def inside(s, k, t, md=False) -> list:
     told = len({i for x in s["decisions"] for i in (x["entry"], x["said_in"]) if i})
     if not all(x["why"] for x in s["decisions"]):
         out += ["", "Where no why is given, no record gives one."]
-    out += [""] + ([f"When it ended: {s['end']}"] if s.get("end") else []) + [f"{max(0, s['count'] - told)} other entries, mostly smaller work: records open {t} chapter {k} entries"]
+    out += [""] + ([f"When it ended: {s['end']}"] if s.get("end") else []) + ([f"Planned and left: {s['left']}"] if s.get("left") else []) + [f"{max(0, s['count'] - told)} other entries, mostly smaller work: records open {t} chapter {k} entries"]
     if s.get("unclear"):
         out.append("Marked unclear by its reader: " + "; ".join(s["unclear"]))
     return out
@@ -905,10 +892,14 @@ def connections(c, t) -> dict:
 
 
 def cmd_read(t, what, rest) -> int:
-    """open W-n now | chapters [full] | chapter K [entries] | threads"""
+    """open W-n now | plans | chapters [full] | chapter K [entries] | threads"""
     c = T.db()
     if what == "now":
-        return T.cap(now(c, t), f"How it got here: open {t} chapters. An id opens its record: open ID", 1500)
+        import records_now
+        return T.cap(records_now.lines(c, t), f"How it got here: open {t} chapters. An id opens its record: open ID", 1700)
+    if what == "plans":
+        import records_now
+        return records_now.cmd_plans(c, t)
     if what == "threads":
         got = sorted(connections(c, t).items(), key=lambda x: -len(x[1]))
         if not got:

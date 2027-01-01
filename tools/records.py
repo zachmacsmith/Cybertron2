@@ -1185,6 +1185,7 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
         raise SystemExit(f"commit: two versions are still in {', '.join(marked)}: settle the lines between <<<<<<< and >>>>>>>")
     for_code = text(code, {} if rec else p) if code else ""                                    # refused, if it is, before anything is sent
     landed = True
+    noted = {os.path.basename(f)[:-3]: parse_item(git("show", f"{'origin/main' if off else 'HEAD'}:{f}")).get("next", "") for f in staged if f.startswith(os.path.relpath(ITEMS, ROOT) + "/W")}
     if rec:
         git("reset", "-q", "--", *rec)
         landed = _straight_to_main(rec, text(rec, p or {"threads": threads}))
@@ -1202,6 +1203,9 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
         bring_up(rec)
     import records_history
     records_history.say_due(threads)
+    if noted:
+        import records_now
+        records_now.say(noted, load_items())
     return 0
 
 
@@ -2072,7 +2076,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("open", help="a thread, item, document or entry: one page, more on demand")
     s.add_argument("id")
-    s.add_argument("depth", nargs="?", default="page", choices=["page", "chapters", "chapter", "now", "entries", "threads", "links", "full"])
+    s.add_argument("depth", nargs="?", default="page", choices=["page", "chapters", "chapter", "now", "plans", "entries", "threads", "links", "full"])
     s.add_argument("rest", nargs="*", help="after chapter: its number, then entries; after chapters: full; after entries: all")
     sub.add_parser("why", help="FILE:LINE, a file, an id or words in the code: what led to it").add_argument("x")
     s = sub.add_parser("since", help="what changed on your threads since you last asked")

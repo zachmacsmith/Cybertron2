@@ -123,7 +123,7 @@ def test_the_agent_at_work_begins_goes_on_and_ends_a_step(w):
     form = rec(w, E, "chapter", "W-7")
     assert "Candles are used. Why: oil is dear" in form and "more 1" in form and "change 2" not in form
     first = sh(w, "git", "rev-parse", "HEAD")
-    out = chapter(w, {"now": {"decisions": []}, "ended": "There are more candles than the hall needs.", "next": {"title": "Selling candles", "for": "There is a surplus.", "from": first}})
+    out = chapter(w, {"now": {"decisions": []}, "ended": "There are more candles than the hall needs.", "left": "Nothing", "next": {"title": "Selling candles", "for": "There is a surplus.", "from": first}})
     assert "chapter 1 written, and chapter 2 begun: Selling candles" in out
     h = kept(w)
     assert [s["title"] for s in h["chapters"]] == ["Lighting the hall", "Selling candles"] and len(h["chapters"][0]["decisions"]) == 1
@@ -136,7 +136,7 @@ def test_the_agent_at_work_begins_goes_on_and_ends_a_step(w):
 
 def test_a_step_its_agent_wrote_is_read_cold_and_said_again_once(w, tmp_path):
     work(w, 3)
-    chapter(w, {"aim": "Light.", "now": NOW, "ended": "Done.", "next": {"title": "Selling", "for": "A surplus."}})
+    chapter(w, {"aim": "Light.", "now": NOW, "ended": "Done.", "left": "Nothing", "next": {"title": "Selling", "for": "A surplus."}})
     history(w, tmp_path)
     assert (tmp_path / "ask.txt").read_text() .startswith("Chapters 1, as")
     out = answer(w, tmp_path, heard(1, s1=["wick"]))
@@ -153,7 +153,7 @@ def test_a_step_is_sent_back_when_too_much_or_not_there(w):
     many = [{"chose": f"Choice {k}.", "why": ""} for k in range(6)]
     assert "at most 5" in chapter(w, {"aim": "x", "now": {**NOW, "decisions": many}}, check=False)
     assert "is no entry of W-7" in chapter(w, {"aim": "x", "now": {**NOW, "decisions": [{"chose": "a", "why": "", "entry": "abcdef12"}]}}, check=False)
-    assert "needs a title" in chapter(w, {"aim": "x", "now": NOW, "ended": "Done.", "next": {}}, check=False)
+    assert "needs a title" in chapter(w, {"aim": "x", "now": NOW, "ended": "Done.", "left": "Nothing", "next": {}}, check=False)
     assert not (w / "docs/cybertron2/histories/W-7.json").exists()
     chapter(w, {"aim": "x", "now": {**NOW, "from": "start"}})
     assert "not told here" not in rec(w, E, "open", "W-7", "chapters")
@@ -227,7 +227,7 @@ def told(w, *ends):
     chapter(w, {"aim": "Light.", "now": {**NOW, "from": "start"}})
     for k, title in enumerate(ends):
         work(w, 1, f"part{k}x")
-        chapter(w, {"now": {"decisions": []}, "ended": "The purpose changed.", "next": {"title": title, "for": "It was needed."}})
+        chapter(w, {"now": {"decisions": []}, "ended": "The purpose changed.", "left": "Nothing", "next": {"title": title, "for": "It was needed."}})
         chapter(w, {"now": {"changed": "It is there.", "decisions": [{"chose": f"{title} is done.", "why": ""}]}})
 
 
@@ -289,3 +289,12 @@ def test_open_items_on_no_thread_are_put_on_theirs_as_a_guess_that_can_be_taken_
     rec(w, E, "place", "L-1", "--on", "none", "--why", "not its work")
     rec(w, E, "place", "L-2", "--on", "W-8", "--why", "it is theirs")
     assert "L-1" not in rec(w, E, "open", "W-7", "now") and "(L-2)" in rec(w, E, "open", "W-8", "now")
+
+
+def test_a_finished_chapter_says_what_it_left(w):
+    chapter(w, {"aim": "Light.", "now": NOW})
+    end = {"now": {"decisions": []}, "ended": "The hall is lit.", "next": {"title": "Selling candles", "for": "There is a surplus."}}
+    assert "needs `left`" in chapter(w, end, check=False)
+    assert "at most 50" in chapter(w, {**end, "left": "wax " * 51}, check=False)
+    chapter(w, {**end, "left": "Lamps for the stairs: no oil could be had."})
+    assert "Planned and left: Lamps for the stairs" in sh(w, sys.executable, "tools/records.py", "open", "W-7", "chapter", "1", e=E)

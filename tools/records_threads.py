@@ -374,6 +374,9 @@ def resolve(c, x) -> tuple:
 
 
 def cmd_open(x, depth="page", rest=()) -> int:
+    if x == "offers":
+        import records_now
+        return records_now.cmd_offers()
     c = db()
     what, i = resolve(c, x)
     if not what:
@@ -385,7 +388,7 @@ def cmd_open(x, depth="page", rest=()) -> int:
     if what == "run":
         import records_runs
         return cap(records_runs.page(i), "")
-    if depth in ("chapters", "chapter", "now", "threads"):
+    if depth in ("chapters", "chapter", "now", "plans", "threads"):
         if what != "thread":
             print(f"{x} is no thread: only a thread has {depth}")
             return 1
@@ -468,7 +471,7 @@ def _open_thread(c, i) -> int:
             out.append(f"    {s[0][1][5:10]} to {s[-1][1][5:10]} ({kinds}): from \"{cut(s[0][3], 60)}\" to \"{cut(s[-1][3], 60)}\"")
     out.append("  last entries:")
     out += [row(e, 95) for e in reversed(es[-6:])]
-    return cap(out, f"More: open {i} entries | now | chapters | threads | links | full; open <entry id>; since --thread {i}")
+    return cap(out, f"More: open {i} entries | now | plans | chapters | threads | links | full; open <entry id>; since --thread {i}")
 
 
 def stretches(es, gap=4) -> list:
@@ -508,6 +511,11 @@ def _open_item(c, i) -> int:
         out.append(f"  {e}: {cut(_title(c, d), 90)} ({d})")
     for s, e in c.execute("select src, edge from links where dst=? and (edge!='relates' or ?='deferred') limit 6", (i, kind)):
         out.append(f"  {'taken up by' if e == 'relates' else e.replace('_', ' ') + ' of'}: {cut(_title(c, s), 90)} ({s})")
+    if kind in ("offer", "deferred", "ask"):
+        import records_now
+        on = records_now.next_of(i)
+        if on or kind == "offer" and state == "open":
+            out.append("  the next step of: " + (", ".join(f"{cut(_title(c, t), 70)} ({t})" for t in on[:4]) or "no thread"))
     n = c.execute("select count(*) from entries where placed!='item' and type!='published run' and names(line || ' ' || text, ?)", (i,)).fetchone()[0]
     return cap(out, f"{n} commits name it. More: open {i} full | links; why {i}")
 
