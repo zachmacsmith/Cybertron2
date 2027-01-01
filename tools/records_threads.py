@@ -63,7 +63,9 @@ def _stamp() -> str:
     d = os.path.join(R.ROOT, "docs", "cybertron2", "flags")
     st = [os.stat(os.path.join(f, n)) for f in (R.ITEMS, d) if os.path.isdir(f) for n in os.listdir(f)]
     import hashlib
+    import records_history
     import records_runs
+    st += records_history.stamp()
     st += [os.stat(f) for f in records_runs.FILES if os.path.exists(f)]
     raw = R.git("for-each-ref") + R.git("rev-parse", "HEAD") + str(R.TODAY) + str((len(st), sum(s.st_size for s in st), max(s.st_mtime_ns for s in st))) \
         + str(os.path.getmtime(os.path.abspath(__file__)))
@@ -164,8 +166,13 @@ def build(c):
     of = {h: r for r in rows for h in r["commits"]}
     # placing: trailer, subject, files
     votes: dict = {}
+    import records_history
+    put = records_history.moved()
     for r in rows:
         r["placed"] = "trailer" if r["threads"] else "none"
+        right = next((put[h[:8]] for h in r["commits"] if h[:8] in put), "")
+        if right:                                             # filed wrong, and put right by hand (records place)
+            r["threads"], r["placed"] = [right], "trailer"
         if not r["threads"]:
             ids = [i for i in ID.findall(r["subj"]) if i[0] == "W"]
             if ids:
@@ -361,7 +368,7 @@ def resolve(c, x) -> tuple:
     return ("doc", d) if d else ("", x)
 
 
-def cmd_open(x, depth="page") -> int:
+def cmd_open(x, depth="page", rest=()) -> int:
     c = db()
     what, i = resolve(c, x)
     if not what:
@@ -373,6 +380,12 @@ def cmd_open(x, depth="page") -> int:
     if what == "run":
         import records_runs
         return cap(records_runs.page(i), "")
+    if depth in ("chapters", "chapter", "now", "threads"):
+        if what != "thread":
+            print(f"{x} is no thread: only a thread has {depth}")
+            return 1
+        import records_history
+        return records_history.cmd_read(i, depth, list(rest))
     if depth == "links":
         return cap([f"  {e:<10}{d}  {cut(_title(c, d), 90)}" for e, d in c.execute("select edge, dst from links where src=?", (i,))]
                    + [f"  {e + ' of':<13}{s}  {cut(_title(c, s), 90)}" for s, e in c.execute("select src, edge from links where dst=? order by src", (i,))]
@@ -397,7 +410,7 @@ def cmd_open(x, depth="page") -> int:
     if depth == "entries":
         es = c.execute(f"select {ROW} from entries e join entry_threads t on t.entry=e.id where t.thread=? order by e.at desc", (i,)).fetchall()
         return cap([f"{i}: {len(es)} entries, newest first"] + [row(e, 100) for e in es],
-                   f"All: records sql \"select at, id, type, line from entries where thread='{i}' order by at\"")
+                   f"All: open {i} entries all", 10 ** 6 if "all" in rest else WORDS)
     return _open_thread(c, i)
 
 
@@ -435,8 +448,8 @@ def _open_thread(c, i) -> int:
     if dec:
         out.append(f"  decided ({len(dec)}): " + "; ".join(f"{cut(d[1], 80)} ({d[0]})" for d in dec[:3]) + (" ..." if len(dec) > 3 else ""))
     es = c.execute(f"select {ROW} from entries e join entry_threads t on t.entry=e.id where t.thread=? and e.id!=? order by e.at", (i, i)).fetchall()
-    import records_outline
-    told = records_outline.standing(i, [e[0] for e in es])
+    import records_history
+    told = records_history.standing(c, i)
     if told:
         out.append(f"  {told}")
     pub = [e[0] for e in es if e[2] == "published run"]
@@ -450,7 +463,7 @@ def _open_thread(c, i) -> int:
             out.append(f"    {s[0][1][5:10]} to {s[-1][1][5:10]} ({kinds}): from \"{cut(s[0][3], 60)}\" to \"{cut(s[-1][3], 60)}\"")
     out.append("  last entries:")
     out += [row(e, 95) for e in reversed(es[-6:])]
-    return cap(out, f"More: open {i} entries | links | full; open <entry id>; since --thread {i}")
+    return cap(out, f"More: open {i} entries | now | chapters | threads | links | full; open <entry id>; since --thread {i}")
 
 
 def stretches(es, gap=4) -> list:
@@ -475,6 +488,11 @@ def _open_item(c, i) -> int:
             return cap(records_register.page(i, here), f"More: open {i} full | links")
     out = [f"{cut(title, 300)} ({i})", f"  {kind}, {state}" + (f" by {by}" if by else "") + f"; {owner}" + (f"; made {created}" if created else "")
            + (f"; only on the branch {branch}" if branch else "")]
+    if kind == "decision":
+        import records_overruled
+        stands = records_overruled.overruled_by({i: {"kind": kind, "state": state, "body": body}}).get(i)
+        if stands:
+            out.append(f"  ! {'NO LONGER HOLDS' if state == 'replaced' else 'HOLDS IN PART'}: {stands}")
     rest = R._body_md({"body": body, "title": title})
     if rest and rest != title:
         out.append("  " + cut(rest, 900))
