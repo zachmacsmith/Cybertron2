@@ -612,6 +612,8 @@ and correct them in place.**
 | D4-134<!--r:a215ac--> | 1 Jan | **Salt fish, which one house cannot make without another's goods, is the next goal of several steps in the trials.** | conversation (1 Jan: "go ahead with the salt fish next") | |
 | D4-135<!--r:7753fc--> | 1 Jan | **The sorter of leads runs by itself, and the investigator that gathers evidence on the register's bugs is built.** | conversation (1 Jan: "Can you also build the sorter to run by itself and the investigator") | |
 | D4-136<!--r:dacd1a--> | 1 Jan | **The trials' results are kept: one line a try, by engine version, with the runs themselves kept outside the repository.** | conversation (1 Jan: "And also build the results store") | |
+| DR-10<!--r:922181--> | 1 Jan | **The next engine version is the overhaul, its bug fixes, and redesigns only of parts the overhaul already rebuilds; new features go to the version after it** | conversation (1 Jan: "Yes and can you get it to shorten how u see appropriate and then scope out the version pinning for it to build. Can we do somewhat dynamic versions like "the one after this?"") | |
+| DR-11<!--r:8625c1--> | 1 Jan | **What Zach wants in an engine version is pinned to it, as an existing record; by the version's release each pin is built, moved on or dropped. Agents pin and move on his words. Planned versions are an order (next, the one after, later), numbered only at release** | conversation (1 Jan: "Yes and can you get it to shorten how u see appropriate and then scope out the version pinning for it to build. Can we do somewhat dynamic versions like "the one after this?"") | |
 
 ## Directions (Zach's stated aims recorded in the notes; designs follow them; checked by 37.2, 22 Oct)
 
