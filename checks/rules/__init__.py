@@ -9,6 +9,16 @@ import collections
 from dataclasses import dataclass
 
 RULES = {}
+STATE = {}                        # trusted: its breaks have been read by hand and are faults; trial: new, its breaks are leads to read
+
+
+LOOKED = collections.Counter()    # {rule: cases it looked at in the last run read}: "none" of nought is not a pass
+_now = [None]
+
+
+def look(n=1):
+    """A rule says it looked at a case."""
+    LOOKED[_now[0]] += n
 
 
 class NotRead(Exception):
@@ -23,8 +33,9 @@ class Break:
     group: str = ""               # breaks that are the same fault, counted together
 
 
-def rule(name, says, rests_on):
+def rule(name, says, rests_on, state="trusted"):
     def put(f):
+        STATE[name] = state
         RULES[name] = (f, says, rests_on)
         return f
     return put
@@ -33,9 +44,11 @@ def rule(name, says, rests_on):
 def run(j, only=None) -> dict:
     """{rule: [Break] or the reason it was not checked}"""
     out = {}
+    LOOKED.clear()
     for name, (f, _, _) in RULES.items():
         if only and name not in only:
             continue
+        _now[0] = name
         try:
             out[name] = list(f(j))
         except NotRead as e:
@@ -53,4 +66,4 @@ def groups(breaks) -> list:
     return [(k, c, first[k]) for k, c in n.most_common()]
 
 
-from checks.rules import asked, goods, people, told  # noqa: E402,F401
+from checks.rules import asked, goods, life, page, people, told  # noqa: F401

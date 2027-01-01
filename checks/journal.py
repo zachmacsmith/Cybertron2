@@ -92,6 +92,11 @@ class Journal:
         answered: it takes the answers of the attempt rolled back, so those are read too (a key is one question, whatever the attempt)."""
         replies = dict(self._table("responses", ("key", "parsed")))
         out, steps = [], {s for s, _ in self._done}
+        went_on, order = {}, [(s, st) for s, _, st in self._table("steps", ("step", "attempt", "status"))]
+        for i, (s, st) in enumerate(order):                                   # a step never marked committed though the day went on from it
+            if s not in steps and any(day_of(t) == day_of(s) and u == "committed" for t, u in order[i + 1:]):       # (Wealdmarch 6, d18.decide):
+                went_on[s] = st                                               # its answers were acted on
+        steps |= set(went_on)
         for key, step, who, kind, sha in self._table("requests", ("key", "step", "agent", "kind", "message_sha")):
             if step in steps and key in replies:
                 r = _json(replies[key])

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from checks.rules import Break, NotRead, rule
+from checks.rules import Break, NotRead, look, rule
 from checks.rules.asked import _at
 
 INNER = re.compile(r"\b(?:set|remains|hands|stock|building|parcel|pile|person|herd|road):[\w-]+|\b[A-Z][a-z]+_\d+\b")
@@ -17,6 +17,7 @@ def inner(j):
     ids = {i for i, (name, _) in j.buildings.items() if "_" in i or re.fullmatch(r"b\d+", i)}
     word = re.compile(r"\b(" + "|".join(sorted(map(re.escape, ids), key=len, reverse=True)) + r")\b") if ids else None
     for q in j.asked:
+        look()
         m = (word.search(q.message) if word else None) or INNER.search(q.message)
         if m:
             line = q.message[q.message.rfind("\n", 0, m.start()) + 1:][:110].split("\n")[0]
@@ -30,6 +31,7 @@ def others(j):
     last = {c.day: c.seq for c in j.changes}
     for q in j.asked:
         for n in AGAINST.findall(q.message):
+            look()
             seq = last.get(q.day, 0)
             a, b = _at(j.households.get(n), seq), _at(j.households.get(q.who), seq)
             if a and b and a != b:
@@ -42,6 +44,7 @@ def twice(j):
     for c in j.changes:
         if c.primitive != "book" or not isinstance(c.a.get("value"), dict):
             continue
+        look()
         words = [str(r.get("words") or "").strip().lower() for r in c.a["value"].get("rules") or [] if isinstance(r, dict)]
         dup = {w for w in words if w and words.count(w) > 1}
         for w in dup - had.get(c.a["key"], set()):
