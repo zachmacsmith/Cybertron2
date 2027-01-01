@@ -11,3 +11,9 @@
 {"id": "C.11", "date": "2027-01-01", "task": "Write website thread's steps", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "b62af77929"}
 {"id": "C.12", "date": "2027-01-01", "task": "Read the mended history cold", "type": "claude", "model": "small", "threads": ["WR-5"], "key": "4c3fa3601e"}
 {"id": "C.13", "date": "2027-01-01", "task": "Read my step cold", "type": "claude", "model": "small", "threads": ["WR-5"], "key": "a730ca8035"}
+{"id": "C.14", "date": "2027-01-01", "task": "Find overruled decisions blind", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "77d88ae996"}
+{"id": "C.15", "date": "2027-01-01", "task": "Judge decision pairs, first half", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "0be6dd55b3"}
+{"id": "C.16", "date": "2027-01-01", "task": "Judge decision pairs, second half", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "943d552f1a"}
+{"id": "C.17", "date": "2027-01-01", "task": "Judge decision pairs, unseen set", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "6229511f42"}
+{"id": "C.18", "date": "2027-01-01", "task": "Regroup the website's chapters", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "571417f1b2"}
+{"id": "C.19", "date": "2027-01-01", "task": "Read the merged chapter cold", "type": "claude", "model": "small", "threads": ["WR-5"], "key": "95625a2ce8"}
