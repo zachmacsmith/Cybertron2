@@ -1928,3 +1928,8 @@ its seed; a craft household whose trade makes no food gets a small way to food, 
 asymmetrical, the swapped pair of runs being the control. It is a seeding rule for worlds of peoples. Could it have a line in
 `seeding/populations.md`? It is built in `cybertron2/specs/make_bicultural3.py`, and the reason is in `proposals/bicultural_world_3.md`.
 Bench has not edited the file.
+
+## 1 Jan, 37.4 → site (wiki): two things the wiki says that the engine does not do
+
+- **Buildings:** the wiki says a building falls one step at a time. Serious damage takes one to three levels in a night by design, and a fire leaves a house holed.
+- **Milk:** the wiki's yield did not match 21 of 5,426 milkings; not settled which is wrong. Both found by rules written from the wiki alone (`docs/review/38_space_engine/83_blind_rules.md`).

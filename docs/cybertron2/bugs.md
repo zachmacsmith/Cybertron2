@@ -29,7 +29,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (43)
+### Standing (48)
 
 **Animals**
 
@@ -44,7 +44,11 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 - A member who chooses to sleep at home sleeps outdoors when the beds are full (BC-6; engine, confirmed, large; has it: 0.1.0, 0.1.1)
 - A guest who finds no bed sleeps outdoors and is not told why (B4-2; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
+- What a builder knows of a weir's cost is a small river's: on a large river it costs two and a half times as much (B4-13; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
 - A mended house still shows "a fresh crack" beside "is sound" (BC-8; interface, confirmed, some; has it: 0.1.0, 0.1.1)
+- Carrying on a half-built weir by the act that began it is refused, with advice on adding sections (B4-12; interface, suspected, small; has it: 0.1.1; not checked: 0.1.0)
+- One who knows how to build a weir is not told that it wants a crew; one with a rough idea is (B4-14; interface, suspected, small; has it: 0.1.1; not checked: 0.1.0)
+- Two people are told different amounts for the same weir, and not why (B4-15; interface, suspected, small; has it: 0.1.1; not checked: 0.1.0)
 
 **Death**
 
@@ -105,6 +109,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Stores**
 
+- A weir has a store like a house's, with no limit, and people use it as a shed (B4-11; engine, suspected, small; has it: 0.1.1; not checked: 0.1.0)
 - Moving goods out of a house store costs a unit, though the act list shows move at no cost (BC-15; interface, confirmed, small; has it: 0.1.0, 0.1.1)
 - A refused move to store explains it falsely: "work done for your household puts what it gives straight into its store" (BC-16; interface, confirmed, small; has it: 0.1.0, 0.1.1)
 
@@ -183,4 +188,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:cb00be483a-->
+<!--made:7258f8262a-->
