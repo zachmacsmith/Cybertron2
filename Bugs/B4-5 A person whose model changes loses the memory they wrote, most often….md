@@ -19,5 +19,6 @@ People played by Haiku keep their memory as a queue of notes; other models keep 
 
 ## Mentioned by
 - [[Q4-12 Two decisions on which model plays household heads are not in main's…|Two decisions on which model plays household heads are not in main's… (Q4-12)]]
+- [[Leads what the checks find, sorted into the bug register by an…|Leads: what the checks find, sorted into the bug register by an…]]
 - [[Mechanic trials small worlds that force one mechanic, and place a…|Mechanic trials: small worlds that force one mechanic, and place a…]]
 - [[83. Twenty rules written blind from the wiki what they found, and…|83. Twenty rules written blind from the wiki: what they found, and…]]

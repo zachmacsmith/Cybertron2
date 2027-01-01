@@ -34,7 +34,7 @@ started
 - under it: [[B4-13 What a builder knows of a weir's cost is a small river's|What a builder knows of a weir's cost is a small river's (B4-13)]] (open)
 - under it: [[B4-14 One who knows how to build a weir is not told that it wants a crew|One who knows how to build a weir is not told that it wants a crew (B4-14)]] (open)
 - under it: [[B4-15 Two people are told different amounts for the same weir, and not why|Two people are told different amounts for the same weir, and not why (B4-15)]] (open)
-- under it: [[B4-16 A morning stopped and resumed can lose private words and skip…|A morning stopped and resumed can lose private words and skip… (B4-16)]] (open)
+- under it: [[B4-16 When the disk is full a run plays on with rows missing from its…|When the disk is full a run plays on with rows missing from its… (B4-16)]] (open)
 - under it: [[B4-17 A Haiku villager's memory of a stretch is cut at 150 words…|A Haiku villager's memory of a stretch is cut at 150 words… (B4-17)]] (open)
 - under it: [[BC-1 A father is told of a birth he was not there for|A father is told of a birth he was not there for (BC-1)]] (open)
 - under it: [[BC-2 A fire in the open is accepted on a dry night's fuel, then silently…|A fire in the open is accepted on a dry night's fuel, then silently… (BC-2)]] (open)
@@ -115,7 +115,7 @@ started
 - [[B4-13 What a builder knows of a weir's cost is a small river's|What a builder knows of a weir's cost is a small river's (B4-13)]]
 - [[B4-14 One who knows how to build a weir is not told that it wants a crew|One who knows how to build a weir is not told that it wants a crew (B4-14)]]
 - [[B4-15 Two people are told different amounts for the same weir, and not why|Two people are told different amounts for the same weir, and not why (B4-15)]]
-- [[B4-16 A morning stopped and resumed can lose private words and skip…|A morning stopped and resumed can lose private words and skip… (B4-16)]]
+- [[B4-16 When the disk is full a run plays on with rows missing from its…|When the disk is full a run plays on with rows missing from its… (B4-16)]]
 - [[B4-17 A Haiku villager's memory of a stretch is cut at 150 words…|A Haiku villager's memory of a stretch is cut at 150 words… (B4-17)]]
 - [[BC-1 A father is told of a birth he was not there for|A father is told of a birth he was not there for (BC-1)]]
 - [[BC-2 A fire in the open is accepted on a dry night's fuel, then silently…|A fire in the open is accepted on a dry night's fuel, then silently… (BC-2)]]
