@@ -171,6 +171,9 @@ the tiny world as best evidence all stand.
   nightly checks; the investigator weekly, Tuesdays at 09:27 UTC, two bugs at most. Both stop at once where there is nothing to do, though a session still starts to find that out. First live sort, on
   Sonnet: four leads that had grown commoner, three known bugs and one new (B4-17); 37.4 opened the lines of each and all four held. 131,000 tokens, five and a half minutes.
   **Not yet running by itself:** a test fire of the scheduled task found that it starts without the repository and cannot attach it; Zach has to add it in both tasks' settings (Q4-11).
+- **1 Jan 2027, the investigator's first two bugs:** memory lost when a person's model changes (B4-5) is confirmed, with a small world that shows it. The morning that seemed to lose words (B4-16) was
+  wrongly written up by 37.4: the record lost rows, most likely on a full disk, and nobody lost a word. Looking first for what would show a bug is not real is what found it. 155,000 and 165,000 tokens, 14 and 18
+  minutes. 37.4 ran both small worlds again.
 
 ## Sources
 

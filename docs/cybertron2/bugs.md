@@ -101,7 +101,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Players**
 
-- A morning stopped and resumed can lose private words and skip people's talk, and be left marked aborted (B4-16; engine, suspected, small; has it: 0.1.1; not checked: 0.1.0)
+- When the disk is full a run plays on with rows missing from its record, and the count of failures is wiped (B4-16; engine, confirmed, small; has it: 0.1.1; not checked: 0.1.0)
 
 **Property**
 
@@ -193,4 +193,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:4b24186a44-->
+<!--made:e76a556ff0-->
