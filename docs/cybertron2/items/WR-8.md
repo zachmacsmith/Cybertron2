@@ -3,11 +3,11 @@ id: WR-8
 kind: thread
 title: Record commits can only go to main, and no check run is cancelled by a later one
 owner: critic
-state: queued
+state: active
 created: "2027-01-01"
 seq: 207
 parent: ["WR-1"]
-next: Build chat (WR-5) to build, in a pull request of its own; merging waits on Zach
+next: "Built, in pull request 201, its checks running; merging waits on Zach. Once merged: each open branch takes main's tools to get the hooks; bench's and the craft-lines branch conflict with main in the engine, so they keep the old tools until they merge main"
 notes: started
 started: 1 Jan
 table: in_progress
