@@ -17,7 +17,3 @@ Results: docs/review/38_space_engine/82_journal_rules.md. Ten rules on eleven ru
 
 ## Linked
 - parent: [[W4-5 How the engine's checks, their worlds, documents and results are…|How the engine's checks, their worlds, documents and results are… (W4-5)]]
-
-
-## Mentioned by
-- [[The now view what is true of a thread, and of the project, at this…|The "now" view: what is true of a thread, and of the project, at this…]]

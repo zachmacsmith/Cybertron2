@@ -17,8 +17,10 @@ updated: "2027-01-01"
 
 Zach, 1 Jan: "can we review the 'now' view. How does it work? Consider what would be needed as of now, what is provided, what gaps there are, if we are missing any design or systems".
 
-A separate now view was designed on 27 Dec and was not built as one. What exists is the top of `open [[W-28 The Cybertron 2 website|W-28]]`, made by code each time, plus one typed line, "next". It is good at what happened lately and weak at what is true. The
-history is getting a proper design; now is not. Proposed: one short **standing** written by the agent at work, everything else worked out, waiting made into links, and one page for the whole project.
+And later, on a first design in which the agent at work wrote where things stand: "I don't really think most of this should be an agent written thing because it will always be changing, but more about the information viewed, no? Otherwise every
+single action an agent does would have to update their current state" (spelling corrected).
+
+So: **now is a view and holds nothing.** Agents record events, as they do already: a question opened, a decision, a merge. Now is worked out from those each time it is looked at, so it cannot be out of date with them. The typed "next" line goes.
 
 ## What it shows today
 
@@ -51,37 +53,43 @@ history is getting a proper design; now is not. Proposed: one short **standing**
 
 ## The proposal
 
-### 1. One thread's now
+### 1. One thread's now, all worked out
 
-| Part | How | |
-|---|---|---|
-| **Stands** | written, two or three sentences: what exists and works today, and what does not yet. Not what was done | by the agent at work |
-| **In hand** | worked out: branches and pull requests carrying the thread's name, whether checks passed, which agent and when last | code |
-| **Waits** | links only: a question for Zach, another thread, a run, a usage limit, each with since when | typed as links |
-| **Next** | written, one step, one sentence | by the agent at work |
-| **Binds** | decisions, with the ones that limit the next step first | links, picked by the agent |
-| **Open** | questions, offers, put off | code |
+| Part | Worked out from |
+|---|---|
+| **On main** | what the thread has merged, by its pull requests and code commits |
+| **In flight** | branches with code commits that name the thread and are not on `main`; their pull requests and checks; who made the last commit and when |
+| **Waiting** | open questions under it, with whom and since when; threads and runs it is linked to as waiting on |
+| **Left** | open items under it: offers taken up, things put off, threads not begun |
+| **Binds** | live decisions under it, those touching the files in flight first |
+| **Lately** | the last entries |
 
-- **Written at the moments the history is:** when a step ends, when the agent stops, before its context is summarised. The same act writes both, so it is not one more chore.
-- **It says how old it is:** "written 1 Jan; 4 entries since". Code marks it stale when something it names closes, its pull request merges, or a few entries pass.
-- **Never both:** anything code can know is not typed, so the two cannot disagree. A sentence "waits on Zach" with no question behind it is refused at commit.
-- **Small:** fits in about 200 words, never cut off mid-sentence.
+**In place of "next": an item.** A next step worth keeping is opened when it is thought of and closed when done. That is an event, written once; nothing has to be kept up to date. What is not worth an item is not worth recording.
 
-**Example, [[W4-5 How the engine's checks, their worlds, documents and results are…|W4-5]]** (facts as of 1 Jan, evening):
+**What no event holds,** such as "half-way through, the second test fails and I think it is the clock", is a **handover note**: one dated entry, when an agent stops or before its context is summarised. It is never updated. Now shows the last one only while it is
+newer than the work after it.
 
-> **Stands:** Ten rules can be read over any run's journal and find known faults again; a list gives every world one job. Neither is on `main`, and nothing runs them by itself.
-> **In hand:** pull request 202, open; branch `claude/journal-rules`; the testing session, last today.
-> **Waits:** on Zach, whether the rules go on ([[Q4-5 Whether the first journal rules earned going on|Q4-5]]), since 1 Jan. The bug leads ([[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|WR-9]]) wait on this.
-> **Next:** merge 202, then run the rules on each run as it is published.
-> **Binds:** two steps, then stop and be judged ([[D4-128 The checks start with two steps, then stop to be judged|D4-128]]).
+**If a sentence is wanted,** a small model may write one from the view when it is opened, kept until something under it changes, and marked as a model's. It is a reading, never a record.
+
+### Tried on 100 live threads (1 Jan)
+
+- Branches with unmerged code were found for **24**, from commit trailers alone; only 6 name a branch by hand. For the checks thread ([[W4-5 How the engine's checks, their worlds, documents and results are…|W4-5]]) it found pull request 202, and a second branch (`claude/blind-rules`) with none.
+- **69** have at least one open item under them, 40 an open question.
+- **15 are begun, not paused, and show nothing left.** Each is either finished and not closed, or its next step exists only as a sentence. This is the list to go through once.
+- 25 threads not counted as live still have code on a branch that `main` lacks: left behind, or merged in another form. Not looked into.
+
+### What it costs
+
+The view is only as good as the events. Three must be caught, two by code: a merge (from GitHub), a branch begun (from its first commit), and a question to Zach, which an agent must open and not only mention. A thread whose text says it waits on Zach with no question
+open can be found by code and flagged.
 
 ### 2. The project's now
 
-One page, made by code from the standings, in this order: **waiting on you** (every one, oldest first, with what it holds up); **moving**; **stuck**, and on what; **changed since you last looked**. Threads not begun are a count, not a list.
+The same view over every thread, in this order: **waiting on you** (every one, oldest first, with what it holds up); **moving**; **stuck**, and on what; **changed since you last looked**. Threads not begun are a count, not a list.
 
 ### 3. What stays out
 
-How it got here is the history's. The plan for later threads is not now. Nor is a model's guess at the standing: for a live thread the agent at work writes it. A quiet thread gets one only when someone opens it.
+How it got here is the history's, which is written, because the past does not change. The plan for later threads is not now.
 
 ## What was missing from the design
 
@@ -93,29 +101,29 @@ How it got here is the history's. The plan for later threads is not now. Nor is 
 
 ## Order
 
-1. In hand, from git and GitHub; waits as links; next no longer cut. Code only.
+1. The thread's view, by code, beside the old one on three threads; then the 79 typed next lines turned into items once, or dropped, and the field removed.
 2. The project page, tried on Zach for a few days.
-3. Stands and next written with the history step; three live threads first.
-4. The test: a fresh agent given only the now view says what it would do next and what it must not do; the thread's own agent marks it.
+3. The test: a fresh agent given only the view says what it would do next and what it must not do.
 
 ## Open questions
 
 1. Where does Zach read the project page: a file in the repository, the vault, or a page that opens on his phone?
-2. Who is asked when a thread has no agent at work: no one until it is opened (recommended), or the sweep?
+2. Is the model's sentence wanted at all? Recommended: leave it out until the view alone is found hard to read.
 
 ## Alternatives considered
 
-- **Keep `next` and ask for it to be shorter.** Tried in effect since November; it drifts.
-- **A model writes now from the entries.** It cannot know what the agent at work has in its head, and the trial's clearest failure was telling what is still true.
-- **Take it from the history's last step.** The nearest: but that says what happened in the step, and grows; now must shrink.
+- **The agent at work writes where things stand** (this file's first version). It changes with every act, so it is either always being written or wrong. Turned down by Zach, above.
+- **Keep the typed `next`.** The same fault in small: 11 were older than the work after them.
+- **Take it from the history's last step.** That says what happened, and grows; now must shrink.
 
 ## Affects
 
-`tools/records_threads.py` (`open`), `status`, `digest`, the written histories, the records skill.
+`tools/records_threads.py` (`open`), `status`, `digest`, the `next` field on threads, the records skill.
 
 ## History
 
 - **1 Jan 2027:** written from Zach's question.
+- **1 Jan 2027, later:** now is only a view, at Zach's correction; the written standing and next are gone, and the view was tried by script on the live threads.
 
 ## Sources
 

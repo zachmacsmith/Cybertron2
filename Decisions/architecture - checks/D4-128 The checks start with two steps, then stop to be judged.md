@@ -23,7 +23,6 @@ conversation (1 Jan: "Yes do the next steps")
 
 ## Mentioned by
 - [[Q4-4 Whether to adopt one structure for the engine's checks, their worlds…|Whether to adopt one structure for the engine's checks, their worlds… (Q4-4)]]
-- [[The now view what is true of a thread, and of the project, at this…|The "now" view: what is true of a thread, and of the project, at this…]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[The checks that hold the architecture|The checks that hold the architecture]]
 - [[82. The world list and the first journal rules what they found|82. The world list and the first journal rules: what they found]]

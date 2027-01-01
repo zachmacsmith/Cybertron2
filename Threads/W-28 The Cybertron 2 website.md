@@ -87,7 +87,6 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - [[OR-10 Set up the two engine lines, frozen and next, with runs labelled by…|Set up the two engine lines, frozen and next, with runs labelled by… (OR-10)]]
 - [[The bug register as entries|The bug register as entries]]
 - [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]
-- [[The now view what is true of a thread, and of the project, at this…|The "now" view: what is true of a thread, and of the project, at this…]]
 - [[The run page's files on the Hub tables arranged by day, rather than…|The run page's files on the Hub: tables arranged by day, rather than…]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]
 - [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]
