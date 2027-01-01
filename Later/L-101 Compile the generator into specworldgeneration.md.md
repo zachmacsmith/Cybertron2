@@ -2,7 +2,7 @@
 id: L-101
 kind: deferred
 state: open
-updated: "2026-11-22"
+updated: "2027-01-01"
 ---
 
 # Compile the generator into spec/world/generation.md (L-101)
@@ -20,6 +20,7 @@ updated: "2026-11-22"
 
 
 ## Linked
+- parent: [[W-9 Compile the generator into specworldgeneration.md|Compile the generator into spec/world/generation.md (W-9)]]
 - bears on: [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|Writing 37.2's decisions into the spec (about 52 missing) (W-68)]]
 - bears on: [[W-54 The twelve calibration worlds and an audit of the generator across…|The twelve calibration worlds and an audit of the generator across… (W-54)]]
 
