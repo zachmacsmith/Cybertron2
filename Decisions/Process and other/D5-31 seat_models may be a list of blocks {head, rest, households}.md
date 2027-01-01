@@ -19,9 +19,11 @@ conversation (13 Dec: "Ok just kick off a pair of fable heads against opus heads
 ## Linked
 - parent: [[W-226 Overnight 14 Dec|Overnight 14 Dec (W-226)]]
 - decides: [[O-233 Opus heads against Fable heads, a bicultural swap pair on Narrowdale…|Opus heads against Fable heads, a bicultural swap pair on Narrowdale… (O-233)]]
+- under it: [[Q4-12 Two decisions on which model plays household heads are not in main's…|Two decisions on which model plays household heads are not in main's… (Q4-12)]] (open)
 
 
 ## Mentioned by
+- [[Q4-12 Two decisions on which model plays household heads are not in main's…|Two decisions on which model plays household heads are not in main's… (Q4-12)]]
 - [[O-233 Opus heads against Fable heads, a bicultural swap pair on Narrowdale…|Opus heads against Fable heads, a bicultural swap pair on Narrowdale… (O-233)]]
 - [[The engine's version, recorded with every run|The engine's version, recorded with every run]]
 - [[Seat models a household's head on one model, the rest on another|Seat models: a household's head on one model, the rest on another]]

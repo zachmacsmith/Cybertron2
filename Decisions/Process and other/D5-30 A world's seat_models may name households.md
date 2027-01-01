@@ -21,4 +21,5 @@ conversation (12 Dec: "And the other swap for the opus head v haiku as well?")
 
 
 ## Mentioned by
+- [[Q4-12 Two decisions on which model plays household heads are not in main's…|Two decisions on which model plays household heads are not in main's… (Q4-12)]]
 - [[Seat models a household's head on one model, the rest on another|Seat models: a household's head on one model, the rest on another]]

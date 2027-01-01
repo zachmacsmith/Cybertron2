@@ -119,6 +119,7 @@
 - [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
 - [[QA-13 Which dev tools to adopt, run in CI|Which dev tools to adopt, run in CI (QA-13)]] (open)
 - [[QV-13 The design package's five decisions beyond QV-12|The design package's five decisions beyond QV-12 (QV-13)]] (open)
+- [[Q4-12 Two decisions on which model plays household heads are not in main's…|Two decisions on which model plays household heads are not in main's… (Q4-12)]] (open)
 - [[QV-12 The generator redesign's ten decisions|The generator redesign's ten decisions (QV-12)]] (open)
 - [[Q4-11 The sorter's and the investigator's scheduled tasks need the…|The sorter's and the investigator's scheduled tasks need the… (Q4-11)]] (open)
 - [[QA-11 Whether the programme's contracts are expressed as row schemas…|Whether the programme's contracts are expressed as row schemas… (QA-11)]] (open)
