@@ -45,6 +45,9 @@ def bed(j):
         yield Break(c.day + 1, who, f"chose {place}, slept outdoors, and was not told why", "their own home" if own else "another's house")
 
 
+AS = {"weir": "|build: ", "net": "|gather: .*net"}                            # what a refusal calls the act, where not by its own name
+
+
 @rule("company asked", "one who names a companion for an act has them, or is told", "D4-126")
 def company(j):
     need_answers(j)
@@ -58,7 +61,7 @@ def company(j):
                 told = j.results(who, day)
             look()
             do = str(a.get("do"))
-            if not told or re.search(r"(Refused|Not done): " + re.escape(do.split()[0]), told):
+            if not told or re.search(r"(Refused|Not done): (" + re.escape(do.split()[0]) + AS.get(do, "") + ")", told):
                 continue
             if not any(WORD(n).search(told) for n in by):
                 yield Break(day + 1, who, f"asked to {do} with {', '.join(by)}; nothing told them what came of the company", do)

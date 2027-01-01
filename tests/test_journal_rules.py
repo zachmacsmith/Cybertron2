@@ -136,3 +136,21 @@ def test_the_world_list_refuses_what_it_should():
     got = "\n".join(W.faults(listed, {"b", "c", "d", "e"}, read=lambda f: "agents: {}"))
     for bit in ("e: not on the list", "a: on the list, and there is no such file", "b: 'toy' is not a job", "c: wants three things", "d: is a recipe but has people"):
         assert bit in got
+
+
+def test_a_step_the_day_went_on_from_is_read_though_it_was_never_marked_done():
+    from checks.journal import Journal
+
+    class Told(Journal):
+        def __init__(self, steps):
+            self.tables = {"steps": steps, "responses": [("a", '{"why": "x"}')], "requests": [("a", "d3.decide", "Ann", "decision", "m")], "blobs": []}
+
+        def _table(self, name, cols):
+            return self.tables[name]
+    assert len(Told([("d3.decide", 1, "aborted"), ("d3.talk.0", 1, "committed")]).asked) == 1
+    assert len(Told([("d3.decide", 1, "aborted"), ("d4.dawn", 1, "committed")]).asked) == 0
+
+
+def test_a_weir_refused_is_told_though_the_refusal_calls_it_a_build():
+    from checks.rules.asked import AS
+    assert "build" in AS["weir"]
