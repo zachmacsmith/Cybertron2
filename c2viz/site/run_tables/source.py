@@ -117,11 +117,12 @@ def fetch(name: str, cache: Path, repo: str, revision: str) -> Run:
     run = Run(at, Published(base, fs))
     n = len({s for s, _ in run.done if s.endswith(".memory")})
     exported = json.loads((at / "manifest.json").read_text())["exported"]
-    if json.loads((at / "tables" / "index.json").read_text())["of"] != exported:   # published again since, its tables left as they were: made here
+    made = at / "tables" / "index.json"
+    if not made.exists() or json.loads(made.read_text())["of"] != exported:      # published without tables, or again since they were made: made here
         from cybertron2.engine import tables as TB
         tmp = Path(cache) / "lean" / f"{name}.tables"
         TB.write(run.far, tmp, exported)
-        shutil.rmtree(at / "tables")
+        shutil.rmtree(at / "tables", ignore_errors=True)
         shutil.move(tmp / "runs" / name / "tables", at / "tables")
         shutil.rmtree(tmp)
     days = [f for f in there if f.startswith("viewer/day/")]
