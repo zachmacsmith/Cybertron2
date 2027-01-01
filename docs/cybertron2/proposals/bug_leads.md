@@ -106,6 +106,33 @@ in silence": one fix in one place, not three), and a list of what the new versio
 4. **The investigator tried on three bugs:** one confirmed, one suspected, and one claim known to be false, mixed in.
 5. The other kinds of lead.
 
+## What 37.4 would change (1 Jan, for Zach to decide; nothing built)
+
+From writing twenty more rules and reading their hits by hand (`docs/review/38_space_engine/83_blind_rules.md`). The three layers, groups and not hits, two roles, and
+the tiny world as best evidence all stand.
+
+1. **A new rule makes no leads until its first hits are read by hand.** One rule's first count was about 28,700 and another's 9,000, all false; a third's 20 came down to 6. With 24,323 hits in
+   36 groups, one bad new rule would bury the rest. So a rule is on `trial` until read, then `trusted`, and only trusted rules feed the table.
+2. **Every lead carries how many cases were looked at,** and a rule that finds nothing is written down too, with that number. Without it "its rate jumps" cannot be told from a longer run, nor "fixed" from
+   "never came up".
+3. **The worst mistake is a wrong match to a known bug, more than a wrong false alarm.** A match is taught to the code, so it repeats in silence. Six people hungry beside a full store looked exactly like a
+   known, fixed bug (BC-38) and were a new one (B4-4). So a match is to a kind of break, never to a whole rule; one matched group in ten is re-read too; and when one kind hides two causes, the rule is split.
+4. **The sorter needs the run and the code, so it may not be a cheap model.** Telling B4-4 from BC-38 took the night's ledger and the function that shares food; three examples would not have done it. Try a
+   middle and a strong model on the same leads before choosing. The two roles are kept apart because one should not judge what it opened, not because one is cheaper.
+5. **Fewer kinds.** A test that fails overnight, and a change nobody named, go to whoever made the change, as the draft says; they become leads only if nobody has explained them a day later. "Never happens" goes to
+   the trials' list (`mechanic_trials.md`). That leaves impossible, unexplained and said.
+6. **The nightly job makes the leads, not the publishing step.** Publishing happens on many machines; each would write to one file on `main`, and a slow or failing rule would sit in the way of an upload. The nightly job reads
+   what was published since, one writer, a day later at most. Not checked: that it can reach the data set.
+7. **Leads and verdicts are two files.** Leads are rebuilt from the runs whenever a rule changes; verdicts are written once and kept. In one table, mending a rule would wipe or strand what was decided.
+8. **Keyed by commit, not by version name.** Wealdmarch 10 to 14 say 0.2.2 in their own files and the register calls the same commit 0.1.1; four of the eleven runs carry no version.
+9. **Rates before and after a version are evidence the code can write itself,** on every bug with a rule: no agent needed, and it is what says a fix worked.
+10. **Step 2's test has to be blind in fact.** The answers are in the register and two notes, which an agent would find by searching. It needs a checkout from before them, and the six new bugs of 1 Jan are the better
+    test, B4-4 above all.
+
+**How much work there would be for the sorter:** eleven runs fed in one by one gave 36 groups; the last six runs brought 4, 2, 0, 1, 0 and 1 new ones. So it is woken by a new lead, not by the clock, and rarely.
+
+**Order I would take:** read the twenty trial rules' hits until each is trusted or dropped; then the leads and verdicts files made by a command on the eleven runs; then the blind test of the sorter; then the nightly job.
+
 ## Open questions
 
 1. One agent or two? Recommended: two roles. An agent that opened a bug looks for what agrees with it.
@@ -129,8 +156,12 @@ in silence": one fix in one place, not three), and a list of what the new versio
 
 ## History
 
+- 1 Jan 2027: accepted in part: D4-131 (When a bug is marked as fixed, every check whose failures led to it is found and).
+- 1 Jan 2027: accepted in part: D4-130 (What the checks find is kept as leads, built as 37.4's ten changes to the design).
 - **1 Jan 2027:** written from Zach's message.
 - **1 Jan 2027, later:** handed to the testing session with Zach's words and asks at the top; finding faster than fixing no longer counted as a risk, at his word.
+
+- **1 Jan 2027, later still:** taken on by 37.4, who adds ten changes for Zach to decide; the design above is left as critic wrote it.
 
 ## Sources
 
