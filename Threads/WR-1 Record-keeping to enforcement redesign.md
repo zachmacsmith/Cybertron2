@@ -40,6 +40,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - under it: [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]] (active)
 - under it: [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]] (active)
 - under it: [[WR-7 Code that no world ever runs, listed every night|Code that no world ever runs, listed every night (WR-7)]] (waiting)
+- under it: [[WR-8 Record commits can only go to main, and no check run is cancelled by…|Record commits can only go to main, and no check run is cancelled by… (WR-8)]] (queued)
 
 
 ## Mentioned by
@@ -60,6 +61,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]
 - [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]]
 - [[WR-7 Code that no world ever runs, listed every night|Code that no world ever runs, listed every night (WR-7)]]
+- [[WR-8 Record commits can only go to main, and no check run is cancelled by…|Record commits can only go to main, and no check run is cancelled by… (WR-8)]]
 - [[LR-2 The records tooling's session registry|The records tooling's session registry (LR-2)]]
 - [[LR-3 A thread has no log of reports|A thread has no log of reports (LR-3)]]
 - [[LR-24 A change to the rules checked by a fresh agent that does not see the…|A change to the rules checked by a fresh agent that does not see the… (LR-24)]]
