@@ -40,7 +40,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - under it: [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]] (active)
 - under it: [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]] (active)
 - under it: [[WR-7 Code that no world ever runs, listed every night|Code that no world ever runs, listed every night (WR-7)]] (waiting)
-- under it: [[WR-8 Record commits can only go to main, and no check run is cancelled by…|Record commits can only go to main, and no check run is cancelled by… (WR-8)]] (active)
+- under it: [[WR-8 Record commits can only go to main, and no check run is cancelled by…|Record commits can only go to main, and no check run is cancelled by… (WR-8)]] (done)
 
 
 ## Mentioned by

@@ -30,7 +30,7 @@
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 
-## Active threads (42)
+## Active threads (41)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -121,8 +121,6 @@
   next: MERGED: 191, 192, 193, 138, 196, 197, 198. On the branch claude/records-build, no pull request yet (Zach's…
 - [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]]  
   next: The list and the count are on main (pull request 197). Next, the loader and the generator's answers (DR-7…
-- [[WR-8 Record commits can only go to main, and no check run is cancelled by…|Record commits can only go to main, and no check run is cancelled by… (WR-8)]]  
-  next: Built, in pull request 201, its checks running; merging waits on Zach. Once merged: each open branch takes…
 
 **site**
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  

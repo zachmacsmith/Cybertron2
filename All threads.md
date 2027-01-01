@@ -69,7 +69,6 @@
 - [[WV-10 Design (no build)|Design (no build) (WV-10)]] (waiting)
 - [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (paused)
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]] (waiting)
-- [[WR-8 Record commits can only go to main, and no check run is cancelled by…|Record commits can only go to main, and no check run is cancelled by… (WR-8)]] (active)
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]] (active)
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]] (paused)
 - [[WR-7 Code that no world ever runs, listed every night|Code that no world ever runs, listed every night (WR-7)]] (waiting)
@@ -96,7 +95,7 @@
 - [[WE-1 Records reach main by themselves|Records reach main by themselves (WE-1)]] (active)
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]] (active)
 
-## Closed (112)
+## Closed (113)
 - [[W-229 Wealdmarch with no peoples and the monoculture worlds' goal|Wealdmarch with no peoples and the monoculture worlds' goal (W-229)]]
 - [[W-228 All-Haiku control for the Wealdmarch FableOpus pair|All-Haiku control for the Wealdmarch Fable/Opus pair (W-228)]]
 - [[W-224 Narrowdale Fable heads against Opus heads, a bicultural swap pair…|Narrowdale Fable heads against Opus heads, a bicultural swap pair… (W-224)]]
@@ -195,6 +194,7 @@
 - [[W-9 Compile the generator into specworldgeneration.md|Compile the generator into spec/world/generation.md (W-9)]]
 - [[WA-9 Behaviour fixes for leftovers 13 to 18|Behaviour fixes for leftovers 13 to 18 (WA-9)]]
 - [[W-8 Couple the food web to 37.4's weather and climate|Couple the food web to 37.4's weather and climate (W-8)]]
+- [[WR-8 Record commits can only go to main, and no check run is cancelled by…|Record commits can only go to main, and no check run is cancelled by… (WR-8)]]
 - [[W-7 The ecology branch's next steps|The ecology branch's next steps (W-7)]]
 - [[WV-7 The generator redesign's design package|The generator redesign's design package (WV-7)]]
 - [[W-6 Merging the wild layer into main|Merging the wild layer into main (W-6)]]
