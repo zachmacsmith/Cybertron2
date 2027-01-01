@@ -1,16 +1,18 @@
 ---
 id: OR-12
 kind: offer
-state: open
+state: accepted
 updated: "2027-01-01"
 ---
 
 # Leads from the checks, an agent that sorts them into the bug… (OR-12)
 
-*open · critic*
+*accepted, by zach · critic*
 
 ## The offer
 Zach's idea, 1 Jan; docs/cybertron2/proposals/bug_leads.md. First step: leads from the run rules, grouped and matched to known bugs
+
+**Zach's answer:** Can you write everything up on the relevant thread ... with my wording and asks attached as part of it and I'll pass it on to the agent. (spelling corrected)
 
 
 ## Linked

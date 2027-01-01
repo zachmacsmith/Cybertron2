@@ -27,12 +27,14 @@ steps 1 and 2 built and tried on eleven runs: 7 of 9 found again, three new smal
 - under it: [[LR-11 Runs on Hugging Face labelled by what they are for|Runs on Hugging Face labelled by what they are for (LR-11)]] (open)
 - under it: [[Q4-4 Whether to adopt one structure for the engine's checks, their worlds…|Whether to adopt one structure for the engine's checks, their worlds… (Q4-4)]] (closed)
 - under it: [[Q4-5 Whether the first journal rules earned going on|Whether the first journal rules earned going on (Q4-5)]] (open)
+- under it: [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]] (queued)
 
 
 ## Mentioned by
 - [[D4-128 The checks start with two steps, then stop to be judged|The checks start with two steps, then stop to be judged (D4-128)]]
 - [[Q4-4 Whether to adopt one structure for the engine's checks, their worlds…|Whether to adopt one structure for the engine's checks, their worlds… (Q4-4)]]
 - [[Q4-5 Whether the first journal rules earned going on|Whether the first journal rules earned going on (Q4-5)]]
+- [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]]
 - [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]]
 - [[LR-11 Runs on Hugging Face labelled by what they are for|Runs on Hugging Face labelled by what they are for (LR-11)]]
 - [[OR-12 Leads from the checks, an agent that sorts them into the bug…|Leads from the checks, an agent that sorts them into the bug… (OR-12)]]

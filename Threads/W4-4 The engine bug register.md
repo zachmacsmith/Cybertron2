@@ -70,7 +70,7 @@ started
 - under it: [[DR-5 Every bug has an identifier and says which engine version it was…|Every bug has an identifier and says which engine version it was… (DR-5)]] (live)
 - under it: [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]] (open)
 - under it: [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]] (closed)
-- under it: [[OR-12 Leads from the checks, an agent that sorts them into the bug…|Leads from the checks, an agent that sorts them into the bug… (OR-12)]] (open)
+- under it: [[OR-12 Leads from the checks, an agent that sorts them into the bug…|Leads from the checks, an agent that sorts them into the bug… (OR-12)]] (accepted)
 - under it: [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]] (open)
 
 
@@ -82,6 +82,7 @@ started
 - [[DR-3 The bug register is a set of formatted entries that tools can search…|The bug register is a set of formatted entries that tools can search… (DR-3)]]
 - [[DR-5 Every bug has an identifier and says which engine version it was…|Every bug has an identifier and says which engine version it was… (DR-5)]]
 - [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]]
+- [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]]
 - [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]]
 - [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]]
 - [[OR-12 Leads from the checks, an agent that sorts them into the bug…|Leads from the checks, an agent that sorts them into the bug… (OR-12)]]
@@ -114,5 +115,4 @@ started
 - [[BC-24 A private answer given in the morning's talk mostly never reaches the…|A private answer given in the morning's talk mostly never reaches the… (BC-24)]]
 - [[BC-25 People at home do not know the hearth lights itself|People at home do not know the hearth lights itself (BC-25)]]
 - [[BC-26 The evening does not say how many private messages are left|The evening does not say how many private messages are left (BC-26)]]
-- [[BC-27 A thief can be named to the household by accident|A thief can be named to the household by accident (BC-27)]]
-- … and 19 more
+- … and 20 more

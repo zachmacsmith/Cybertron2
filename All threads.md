@@ -67,6 +67,7 @@
 - [[WV-11 The ensemble tool|The ensemble tool (WV-11)]] (waiting)
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]] (active)
 - [[WV-10 Design (no build)|Design (no build) (WV-10)]] (waiting)
+- [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]] (queued)
 - [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (paused)
 - [[WA-8 Building phase 0 of the overhaul's build plan|Building phase 0 of the overhaul's build plan (WA-8)]] (waiting)
 - [[WV-8 The lean generator rebuild, built|The lean generator rebuild, built (WV-8)]] (active)
