@@ -14,6 +14,7 @@ reader_care: Every hunt in these runs was in effect a solo hunt. Do not read the
 reader_seen: In the five World 2 runs where it was counted, 783 hunts asked for company and no party formed.
 reader_title: Hunting parties never form
 reader_what: People can ask to hunt with others. The request is dropped without a word, so everyone hunts alone. Hunting drives, which need a group, are refused even when others have agreed to join.
+seen: [{"run": "wealdmarch_4_ash-heads-fable52_reed-heads-opus55", "day": "15", "who": "Herbert", "version": "0.1.1", "commit": "2a8e87795d27", "note": "journal rule: 28 in this run", "on": "2027-01-01"}, {"run": "m5_opus56_s2312", "day": "31", "who": "Piers", "version": "0.1.0", "commit": "3672813beec4", "note": "journal rule: 12 in this run", "on": "2027-01-01"}, {"run": "m1b_sonnet55", "day": "45", "who": "Ralf", "version": "0.1.0", "commit": "008566ebe3cb", "note": "journal rule: 1 in this run", "on": "2027-01-01"}]
 size: large
 sources: ["docs/review/44_wiki_check/v0.1.0/faults.json"]
 sure: confirmed
