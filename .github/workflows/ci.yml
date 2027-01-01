@@ -9,18 +9,18 @@
 name: ci
 on:
   push:
+    branches: [main]
     paths: ["cybertron2/**", "c2viz/**", "tests/**", "tools/**", "pyproject.toml", ".github/workflows/ci.yml"]
   pull_request:
     branches: [main]
   workflow_dispatch:
-# A push to a pull request does not cancel the checks of the commit before it: it may add records alone, and then it takes their verdict (`carry`;
-# FE-1; Zach: record commits should not affect the checks). One that changes code stops them itself, in `scope`.
-concurrency:
-  group: ci-${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.ref }}
-  cancel-in-progress: true
+# Every run stands alone: none is stopped or put out of the queue by a later one (WR-8; Zach, 1 Jan: "stop cancelling the checks on previous ones").
+# So there is no concurrency group here: GitHub keeps one waiting run a group and cancels the others, whatever cancel-in-progress says. A branch's
+# code is checked once, by its pull request; a branch with none, by starting this by hand (workflow_dispatch). A push of documents alone takes the
+# verdict of the code before it (`carry`, FE-1).
 permissions:
   contents: read
-  actions: write
+  actions: read
 jobs:
   # scope: does this change touch anything a world is played with? If not (records tools, documents), the load check, the bot worlds and
   #        the engine's tests are left out and the records' own tests run instead (Zach, 27 Dec). Any doubt runs everything.
@@ -48,17 +48,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/arch_checks.py carry --before "${{ github.event.before }}" --head "${{ github.event.pull_request.head.sha }}" | tee -a "$GITHUB_OUTPUT"
-      - name: Stop the checks of code this push replaces
-        if: github.event_name == 'pull_request' && github.event.action == 'synchronize' && steps.carry.outputs.carry == ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ github.event.pull_request.head.ref }}
-        run: |
-          for s in in_progress queued; do
-            gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" -f event=pull_request -f branch="$BRANCH" -f status=$s \
-              --jq ".workflow_runs[] | select(.id < $GITHUB_RUN_ID) | .id" | while read -r id; do
-              gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/cancel" >/dev/null && echo "stopped $id" || true; done
-          done
+  # records-on-main: a pull request carries no records main lacks (WR-8). For a clone without the hooks, or a commit made past them.
+  records-on-main:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git checkout -q "${{ github.event.pull_request.head.sha }}"
+          if git grep -q cmd_on_main "origin/${{ github.base_ref }}" -- tools/records.py; then git checkout -q "origin/${{ github.base_ref }}" -- tools; fi     # main's own copy: a pull request cannot loosen it
+          python3 tools/records.py on-main "origin/${{ github.base_ref }}" | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
   records-tests:
     needs: scope
     if: needs.scope.outputs.engine == 'false'
@@ -164,7 +166,7 @@ jobs:
   # all-checks: the one name a rule on main can require (WB-1). The others will not do: a job left out by scope never reports under its own
   #             name when it is a matrix, and a rule waiting for it would wait for ever. Left out is fine; failed or cancelled is not.
   all-checks:
-    needs: [scope, records-tests, checks, behaviour, tests]
+    needs: [scope, records-on-main, records-tests, checks, behaviour, tests]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 50
