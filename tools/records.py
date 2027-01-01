@@ -820,6 +820,11 @@ def cmd_brief(web):
     import records_hooks
     for t in records_hooks.missed():
         print(f"! Your context was summarised before {t}'s chapter was written. While the summary is fresh: python3 tools/records.py chapter {t}")
+    import records_sweep
+    if me == records_sweep.SWEEPER:
+        why = records_sweep.due(web.items)
+        if why:
+            print(f"! A sweep is due: {why}. When nothing of Zach's waits on you: python3 tools/records.py sweep (two agents of the middle model)")
     import records_flags
     flags = records_flags.pooled(records_flags.for_me(records_flags.load()))
     if flags:
@@ -2121,7 +2126,10 @@ def main(argv=None) -> int:
     s.add_argument("old")
     s.add_argument("--by", required=True)
     s.add_argument("--part", default="", help="what no longer holds, when the rest does")
-    s = sub.add_parser("place", help="commits filed on the wrong thread, or on none, put on theirs")
+    s = sub.add_parser("loose", help="open items on no thread: writes a model's task, then --take puts each on its thread as a guess")
+    s.add_argument("--dir", default="")
+    s.add_argument("--take", default="")
+    s = sub.add_parser("place", help="commits filed on the wrong thread, or on none, put on theirs; an item's guess taken back (--on none) or put right")
     s.add_argument("entries", nargs="+")
     s.add_argument("--on", required=True)
     s.add_argument("--why", required=True)
@@ -2133,6 +2141,7 @@ def main(argv=None) -> int:
     s.add_argument("--dir", default="")
     import records_register
     records_register.add_parsers(sub)
+    s.add_argument("--due", action="store_true", help="only say whether enough is new to be worth it")
     s = sub.add_parser("reply")
     s.add_argument("id")
     s.add_argument("text")
@@ -2291,17 +2300,17 @@ def _run(a) -> int:
         return records_precedents.cmd_precedent(a.question, a.n)
     if c == "sweep":
         import records_sweep
-        return records_sweep.cmd_sweep(a.dir, a.finish)
+        return records_sweep.cmd_sweep(a.dir, a.finish, a.due)
     if c == "returns":
         import records_returns
         return records_returns.cmd_returns(a.since, a.dir, a.take)
     if c in ("overruled", "replaced"):
         import records_overruled as V
         return V.cmd_overruled(a.since, a.dir, a.take) if c == "overruled" else V.mark(a.old, a.by, a.part) or 0
-    if c in ("history", "chapter", "place"):
+    if c in ("history", "chapter", "place", "loose"):
         import records_history as Y
         return {"history": lambda: Y.cmd_history(a.thread, a.dir, a.take), "chapter": lambda: Y.cmd_chapter(a.thread, a.file, a.same, a.mend, a.merge),
-                "place": lambda: Y.cmd_place(a.entries, a.on, a.why)}[c]()
+                "place": lambda: Y.cmd_place(a.entries, a.on, a.why), "loose": lambda: Y.cmd_loose(a.dir, a.take)}[c]()
     if c == "runs":
         import records_runs
         return records_runs.cmd_runs(a.thread, a.refresh)

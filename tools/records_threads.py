@@ -32,6 +32,8 @@ ID = re.compile(r"\b(" + R.ID_RE + r")\b")
 SKIP = re.compile(r"docs/cybertron2/(OPEN|WORK|DECISIONS)\.md$|docs/coord/BOARD\.md$|docs/cybertron2/items/")
 DONE = re.compile(r"(?i)^\W*(?:all )?(?:done|finished|complete[d]?|nothing left)\b(?!\s*(?:when|if|once|:?\s*nothing))")
 
+GUESSED = " [on this thread by a model's guess]"
+
 SCHEMA = """
 create table entries(id text primary key, at text, thread text, type text, line text, text text, placed text, agent text,
                      on_main int, commits text);
@@ -220,13 +222,16 @@ def build(c):
     changes = [(e, when[e], i, f, v) for e, d in ch.items() if len({i for i, _ in d}) <= BULK for (i, f), v in d.items()]
     # the items, each an entry on its parent thread
     links = []
+    guess = records_history.guessed()
     for i, it in items.items():
         for e in R.EDGES:
             links += [(i, e, o) for o in R.as_list(it.get(e))]
         links += [(i, "fixes", b) for b in R.as_list(it.get("fixes"))]
         up = [i] if it.get("kind") == "thread" else [p for p in R.as_list(it.get("parent")) if p[:1] == "W"]
+        by_guess = not up and it.get("kind") != "thread" and guess.get(i)
+        up = [by_guess] if by_guess else up
         day = str(it.get("created") or R.iso(str(it.get("started", ""))) or R.iso(str(it.get("date", ""))) or "")
-        ents.append((i, day, (up or [""])[0], "decision" if it.get("kind") == "decision" else it.get("kind", ""), R.title_of(it), "", "item",
+        ents.append((i, day, (up or [""])[0], "decision" if it.get("kind") == "decision" else it.get("kind", ""), R.title_of(it) + (GUESSED if by_guess else ""), "", "item",
                      it.get("owner", ""), int(not it["_branch"]), "[]"))
         et += [(i, t) for t in up]
     import records_runs
