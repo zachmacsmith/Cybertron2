@@ -29,7 +29,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (50)
+### Standing (53)
 
 **Animals**
 
@@ -129,6 +129,9 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 **Travel**
 
 - Someone given goods on the day they set off is never told of it (B4-8; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
+- People are never told what one unit of each good weighs until they are already too heavy to leave (BD-1; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
+- Someone with a handcart who is over the limit on a cart track is told they can carry only the weight of a person on foot (BD-2; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
+- Leading a pack ox is explained wrongly or not at all: the option says only your own household's ox, nothing says it may need hay, and the plain line about harness and ox is never shown (BD-3; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
 - The weight limit is checked when the journey is chosen, not at departure (BC-23; engine, confirmed, small; has it: 0.1.0, 0.1.1)
 
 **Work**
@@ -193,4 +196,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:e76a556ff0-->
+<!--made:1f4dd1b51d-->

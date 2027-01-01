@@ -38,8 +38,48 @@ length and survivors, so counts between models are not rates; few runs a model.
 
 ## Reading
 
-Capacity is not the main limit on trade; finding a partner, timing and trust are. A bigger vehicle alone would mostly go unused. Transport is worth
-building where moving something needs several parties to act together.
+**Corrected the same day, after Zach doubted it** ("whenever I checked they were always dropping things"). The first version said capacity is not the
+main limit on trade. That was too strong: it read small deals as a lack of need, when the load limit itself keeps deals small. Both limits bind, and these
+runs cannot say which binds more. Transport is still best built where moving something needs several parties to act together.
+
+## What the load limit did, in the two Wealdmarch runs with Opus 5.6 heads (10 and 12)
+
+Trips above are what people left with, after the limit had cut them down. The requests and replies show the cutting:
+
+| Who was deciding | Tried to leave | Stopped as too heavy | Of those, stayed home |
+|---|---|---|---|
+| Opus 5.6 | 88 | 18 (20%) | 2 |
+| Opus 5.5 | 97 | 35 (36%) | 7 |
+| Haiku 5.5 | 582 | 228 (39%) | 98 |
+
+- **Not all who stayed chose to.** 43 of the 107 had asked to travel in their answer to the too-heavy prompt and still did not go. Why is not known.
+- The middle excess was about 14 kg, more than a whole load on foot.
+- Opus 5.6 plans ahead: of 89 day plans with a journey, 51 speak of weight and 43 give away or store something before going.
+- 21 of 660 trips left over the limit, by goods gained after it was checked (the known fault BC-23).
+
+**What people are told.** The day's page gives the total load ("weight 76 of the 10 you can travel with") and the rules give the limits. Two gaps:
+- **What a unit weighs** is shown only in the too-heavy prompt. Ranulf guessed timber at 5 kg (it is 25); Walter remembered a harness as 45 (it is 12).
+- **The cart is left out of the too-heavy prompt and the day's page.** Both give the limit on foot. All 33 too-heavy prompts to someone with a cart on a
+  track were wrong, by 115 kg in most. 11 stayed home and 6 left with under 25 kg; the other 16 left with more. All 33 were
+  over the true limit too, so a stop was right and the amount to set down was wrong.
+
+So cart use above is understated by a fault in what people are told, by how much is not known.
+
+## Oxen as carriers: what people are told (the same two runs)
+
+Zach, 1 Jan: "whether they are even told correctly how things should work that they can lead animals ... This seems like knowledge that needs to (a) either
+be better seeded as inherited knowledge and/or (b) be better signalled in the interface? Pack oxen and then also larger oxen cart should be things I think."
+
+- **Told to everyone:** the go act says a pack ox carries 100 kg, and lists `"lead"?: a herd of yours here with an ox (a pack ox of your household's, with a
+  harness)` among its options.
+- **Never seen by any of the 235 people:** the plain line "a harness in hand leads a pack ox carrying far more than you" (`craft_lines.json`), and the
+  trader's upbringing line on pack oxen (`founders.TR2`), because no household is a trader.
+- **Upbringing teaches only the plough.** The ox keepers' line (`founders.py`, seen by 4 people a run) is about ploughing and winter hay.
+- **Wrong or missing:** the option says the ox must be one's household's, but any ox there may be led (D4-114); nothing says beforehand that it eats a unit
+  of hay (10 kg) a night where there is no grass; the too-heavy prompt said 10 in all 3 cases where the day's plan had been to lead an ox (100).
+- **The harness is a barrier:** 12 kg, over the limit on foot, so fetching an ox from another village needs a pack or a cart first. Several households in run
+  12 spent days on this.
+- **Use:** 4 trips with an ox in the two runs (18 in all 19 Wealdmarch runs), all by people of ox-keeping farms or those fetching for them.
 
 ## Related
 
