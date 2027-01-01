@@ -4,10 +4,10 @@ from __future__ import annotations
 import re
 
 from checks.journal import WORD, names
-from checks.rules import Break, NotRead, rule
+from checks.rules import Break, NotRead, look, rule
 
 MEANT = re.compile(r"You mean to sleep[^.]*\.")                                   # the plan repeated back, no reason
-NO_BED = re.compile(r"\b(no bed|no free bed|beds? (was|were|is|are)|every bed|no room|on the floor|would not let|barred|could not (sleep|lie))\b", re.I)
+NO_BED = re.compile(r"\b(no bed|no free bed|beds? (was|were|is|are)|every bed|no room|on the floor|would not let|barred|could not (sleep|lie))\b", re.IGNORECASE)
 
 
 def _at(hist, seq):
@@ -37,11 +37,15 @@ def bed(j):
         place = want.get((who, c.day))
         if not place or place.lower() not in house:
             continue
+        look()
         told = MEANT.sub("", j.results(who, c.day))
         if not told or NO_BED.search(told):
             continue
         own = house[place.lower()] is not None and house[place.lower()] == _at(j.households.get(who), c.seq)
         yield Break(c.day + 1, who, f"chose {place}, slept outdoors, and was not told why", "their own home" if own else "another's house")
+
+
+AS = {"weir": "|build: ", "net": "|gather: .*net"}                            # what a refusal calls the act, where not by its own name
 
 
 @rule("company asked", "one who names a companion for an act has them, or is told", "D4-126")
@@ -55,8 +59,9 @@ def company(j):
                 continue
             if told is None:
                 told = j.results(who, day)
+            look()
             do = str(a.get("do"))
-            if not told or re.search(r"(Refused|Not done): " + re.escape(do.split()[0]), told):
+            if not told or re.search(r"(Refused|Not done): (" + re.escape(do.split()[0]) + AS.get(do, "") + ")", told):
                 continue
             if not any(WORD(n).search(told) for n in by):
                 yield Break(day + 1, who, f"asked to {do} with {', '.join(by)}; nothing told them what came of the company", do)
