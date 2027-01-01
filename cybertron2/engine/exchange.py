@@ -248,6 +248,12 @@ def publish(runs, staging=None, push=False, repo=None, viewer=None) -> Path:
         except Exception as e:                                                   # noqa: BLE001 (the runs are up: say so, and how to retry)
             print(f"the runs are published, but their viewer files are not: {type(e).__name__}: {e}\n"
                   f"  try again: python -m c2viz.site.viewer_publish --lean --only {' '.join(Path(r).name for r in runs)}", flush=True)
+    try:
+        from c2viz.site.run_tables.__main__ import after_publish as pages
+        pages(runs, root, private, repo or P.default_repo())
+    except Exception as e:                                                       # noqa: BLE001 (the same)
+        print(f"the runs are published, but their page files are not: {type(e).__name__}: {e}\n"
+              f"  try again: python -m c2viz.site.run_tables {' '.join(Path(r).name for r in runs)} --push", flush=True)
     return root
 
 

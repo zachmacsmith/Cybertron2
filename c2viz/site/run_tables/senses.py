@@ -58,9 +58,9 @@ def shown(run) -> dict:
                 for m in re.finditer(r"(Something happens|You are woken): (.*)\.\n", t):
                     E[n][d, "r" if m[1][0] == "S" else "n"] += m[2].split("; ")
                 continue
-            if m := re.search(r"^Arriving, what you see first: (.*)\.$", t, re.M):
+            if m := re.search(r"^Arriving, what you see first: (.*)\.$", t, re.MULTILINE):
                 E[n][d, "v"] += m[1].split("; ")
-            if m := re.search(r"^## Since your last morning\n((?:- .*\n?)+)", t, re.M):
+            if m := re.search(r"^## Since your last morning\n((?:- .*\n?)+)", t, re.MULTILINE):
                 E[n][d, "w"] += [q[2:].rstrip(".") for q in m[1].strip().split("\n") if "othing here has changed" not in q]
     out = C.defaultdict(lambda: C.defaultdict(dict))
     for n, v in E.items():
@@ -99,7 +99,7 @@ def build(kept: dict, more: dict) -> dict:
                     put("x", re.sub(r"^You looked for (.*) and found nothing there to look at closely\.$", r"\1", line))
             had = {q for y in g for q in y[1]}
             for line in late:
-                if m := re.match(r"\(attending to (.*?)\) (.*)$", line, re.S):
+                if m := re.match(r"\(attending to (.*?)\) (.*)$", line, re.DOTALL):
                     if m[2]:
                         put("a", m[2], m[1])
                 elif line not in had:

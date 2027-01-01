@@ -118,9 +118,10 @@ def test_a_failed_viewer_build_leaves_the_run_published(model_run, tmp_path, mon
         raise RuntimeError("no world")
     monkeypatch.setattr(VP, "after_publish", broken)
     EX.publish([run], staging=tmp_path / "s1", push=True, repo="a/b")
-    assert len(up) == 1 and "viewer files are not" in capsys.readouterr().out
+    sent = lambda: [k["allow_patterns"] for k in up]
+    assert sent() == [["runs/**"], [f"runs/{run.name}/site/**"]] and "viewer files are not" in capsys.readouterr().out
     EX.publish([run], staging=tmp_path / "s2", push=True, repo="a/b", viewer=False)
-    assert len(up) == 2 and "viewer files are not" not in capsys.readouterr().out
+    assert sent()[2:] == sent()[:2] and "viewer files are not" not in capsys.readouterr().out
 
 
 def test_the_tables_and_the_chart_file_agree_with_the_world(model_run, tmp_path):
@@ -216,3 +217,19 @@ def test_the_tables_a_runs_page_reads(model_run, tmp_path):
     heard = {i for r in pq.read_table(at / "replies.parquet").to_pylist() if r["name"] == "Edric" for i in r["heard"] or []}
     assert {m["n"] for m in told if m["to"] == "Edric"} <= heard
     assert [e[0] for e in index["map"]["at"]] == [0, 1, 2] and {e[0] for e in index["minds"]["at"]} == {n.lower() for n in core["names"]}
+
+
+def test_a_published_runs_page_files_come_from_what_was_staged(model_run, tmp_path, monkeypatch):
+    """run_tables.after_publish, with no viewer days made (a stopped run): built here, private ids gone, one upload of the site folder only."""
+    from c2viz.site.run_tables import __main__ as RT
+    from cybertron2.engine import tables as TB
+    run, _ = model_run
+    root, sent = tmp_path / "runs", []
+    EX.export(run, root, redact=["Meet me at the copse"])
+    TB.after_publish(root, [run.name], [], "x/y", push=False)
+    monkeypatch.setattr("huggingface_hub.HfApi.upload_folder", lambda self, **k: sent.append(k))
+    assert RT.after_publish([run], root, ["Meet me at the copse"], "x/y") == [run.name]
+    assert sent[0]["allow_patterns"] == [f"runs/{run.name}/site/**"] and (tmp_path / "pages" / "out" / "runs" / run.name / "site" / "index.json").exists()
+    (tmp_path / "pages" / "out" / "runs" / run.name / "site" / "more.json").write_text('"Meet me at the copse"')
+    with pytest.raises(RuntimeError, match="privacy gate"):
+        RT.up("x/y", tmp_path / "pages" / "out", [run.name], ["Meet me at the copse"])

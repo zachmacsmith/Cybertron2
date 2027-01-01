@@ -165,9 +165,7 @@ def lean_import(repo: str, folder: str, name: str, revision: str, out: Path) -> 
     make("checkpoints")
     cols, have = man["checkpoints"]["columns"], set()
     with HfFileSystem().open(f"datasets/{repo}@{revision}/{base}/journal/checkpoints.parquet", block_size=16 << 20) as fh:
-        pf = pq.ParquetFile(fh, pre_buffer=True)
-        for g in range(pf.metadata.num_row_groups):
-            part = pf.read_row_group(g, columns=cols)
+        for part in pq.ParquetFile(fh).iter_batches(batch_size=4, columns=cols):   # a few at a time: a big run's are gigabytes
             rows = [x for x in zip(*[part.column(c).to_pylist() for c in cols]) if x[cols.index("step")] in want]
             put("checkpoints", cols, rows)
             have |= {x[cols.index("step")] for x in rows}

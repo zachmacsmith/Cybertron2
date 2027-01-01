@@ -300,7 +300,7 @@ class Story:
             fit = [t for t in T if t["by"] == e["target"] and t["to"] in (None, e["actor"]) and t["taken"] and t["day"] is not None and t["day"] <= e["day"] and things(t) == got and lots(t)
                    and len(took[t["id"]]) < max(1, int(t["taken"]))]
             if fit:
-                took[max(fit, key=lambda t: (t["day"], t["to"] == e["actor"], lots(t) == 1))["id"]].append(e)      # noqa: B023
+                took[max(fit, key=lambda t: (t["day"], t["to"] == e["actor"], lots(t) == 1))["id"]].append(e)
             else:
                 self.unmatched += 1
         for t in T:
@@ -409,7 +409,7 @@ class Story:
                     did.append(line)
             R[n, d]["did"] = [f"{'Put into' if k == 'put' else 'Left at'} {w}: {', '.join(q)}" for (k, w), q in stow.items()] + did
             for line in J(x["heard"] or "[]"):
-                m = re.match(r"(?:\(to you\) )?([A-Z][\w' ]*?) (?:told you|told [\w ]+|said[^:]*?|asked[^:]*?): (.*)", line, re.S)
+                m = re.match(r"(?:\(to you\) )?([A-Z][\w' ]*?) (?:told you|told [\w ]+|said[^:]*?|asked[^:]*?): (.*)", line, re.DOTALL)
                 t = flat(m[2]) if m else ""
                 c = ix.get((d, m[1], t)) or [i for i in of_who[d, m[1]] if len(t) > 200 and flat(M[i][4]).startswith(t)] if m else None      # a long one is heard only so far
                 heard.update(c or ())

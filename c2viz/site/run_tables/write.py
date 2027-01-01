@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -49,11 +50,11 @@ def head(run) -> dict:
     kept = run.at.parent.parent / "layouts" / f"{hashlib.sha256((said(H['static']) + js).encode()).hexdigest()[:20]}.json"
     if not kept.exists():
         kept.parent.mkdir(exist_ok=True)
-        code = kept.with_suffix(".js")
+        code = kept.with_suffix(f".{os.getpid()}.js")                            # (two runs of one world may be built at once)
         code.write_text(js)
         r = subprocess.run(["node", str(Path(__file__).with_name("layout.js")), str(code)], input=said({"head": H, "day": run.day(0)}), capture_output=True, text=True, check=True)
-        code.unlink()
-        kept.write_text(r.stdout)
+        code.write_text(r.stdout)
+        code.rename(kept)
     return H | {"layout": json.loads(kept.read_text())}
 
 
