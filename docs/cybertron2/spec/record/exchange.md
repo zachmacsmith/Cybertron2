@@ -21,6 +21,7 @@ continued from any committed step.
 - DE-3: The engine names a run from its start (UTC, to the second), its world and its models (20261224-131104_fallowmere_opus56); each run has a unique id made at its start, and publishing refuses a name already on the Hub under another id; a fork or continuation is a new run that names its parent; runs from before keep their names
 - DE-4: Model comparisons are built in three layers: a world setup (one world, who the model plays, its days, and the runs each model has there, a two-people run keyed by both peoples' models); a named set of setups, which fixes the runs that count (Society Eval v0.1 is the first); and the models, chosen when viewing. A model is pooled only with a scoreable run in every world shown. The population ceiling of a world's founders is published with its setups, and the website's compare page reads it all from the Hub
 - DE-6: One numbering for benchmarks and engines. A benchmark is numbered 0.x and includes only engines numbered 0.x.y; two numbers always mean a benchmark, three an engine. Within one benchmark every world is played wholly on one engine. A change that alters how hard a world is (births, harvests, hunting and the like) starts a new 0.x; a crash fix, a clearer message or a new world is a new 0.x.y. Society Eval 0.1 holds engines 0.1.0 (Worlds 1 and 3; the engine log's v0.0 and v0.1) and 0.1.1 (World 2; the log's v0.2.1 and v0.2.2), kept as it is though 0.1.1 changed 16 numbers. The engine log takes these numbers from the next release; its past entries stay
+- DE-7: Every published run has page files, `runs/<run>/site/`: tables arranged by day that the website's run page reads in parts. They are made when a run is published, from its published files, and are added beside what is there.
 
 ## Mechanics
 
@@ -96,4 +97,4 @@ None beyond journal.md.
 proposals/run_record.md §6; cybertron 1: `cybertron/export.py`, `publish.py`, `fetch.py`, docs/data_format.md,
 `site/lib/cybertron-data.js`.
 
-*Current as of 24 Dec 2026: D1-1, D1-3, D1-4, D1-5, DE-1, DE-2, DE-3, DE-4.*
+*Current as of 1 Jan 2027: D1-1, D1-3, D1-4, D1-5, DE-1, DE-2, DE-3, DE-4, DE-7.*

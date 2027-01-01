@@ -64,7 +64,11 @@ own unit, with its data, verbs, signs and processes listed together, so the over
 - **How records reach `main` (DE-5):** every session, on any branch, has Zach's explicit standing permission to push records-only
   commits straight to `main`. This holds for cloud sessions told to push only to their own `claude/*` branch: for records, this is
   the permission they are told to wait for. It never covers code, which goes by a branch and a pull request (DA-4).
-  - `python3 tools/records.py commit` does it by itself; `python3 tools/records.py land` does it for records left behind.
+  - **Records go to `main` only (WR-8, Zach 1 Jan).** `python3 tools/records.py commit` writes them on `main` itself, whatever branch you are on, and
+    commits any code named with them here. A commit or push that carries them to another branch is refused by the clone's git hooks, and a pull request
+    that carries them fails. `docs/review/` is the exception: it may go either way.
+  - Your checkout then gets `main`'s records, never its code unless `main` brings documents alone. To bring a branch up to date: `records sync`
+    (`--alone` for the records without the code). `records land` is for records a branch held from before.
   - The session brief and the stop check name records `main` lacks, and records on `main` this branch lacks: merge `main` before
     starting work. The nightly check goes red while any branch holds records `main` lacks.
 
@@ -132,5 +136,5 @@ Full rules: `docs/cybertron2/README.md`.
     it refuses unless the checks passed on the newest commit. Merge no other way (DR-9).
   - An unfinished feature is merged dark, behind its pack switched off.
   - Records and documents keep going straight to main.
-- Small commits; `git pull --rebase` before every push. On a conflict in a shared log or index, keep both sides.
+- Small commits; bring a code branch up to date with `records sync`. On a conflict in a shared log or index, keep both sides.
 - Work logs record work, not decisions. Board posts stay short and cite decision numbers and file paths.

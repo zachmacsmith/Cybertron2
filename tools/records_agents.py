@@ -108,14 +108,27 @@ exit 0
 """
 
 
+GUARD = """#!/bin/sh
+# records: no record file is committed or pushed anywhere but to main (WR-8; tools/records_guard.py)
+c=$(git rev-parse --git-common-dir) && [ -f "$c/records-guard.py" ] || exit 0
+exec python3 "$c/records-guard.py" {hook} '{pattern}'
+"""
+
+
 def install_hook():
-    d = R.git("rev-parse", "--git-path", "hooks").strip()
-    p = os.path.join(R.ROOT, d, "prepare-commit-msg")
-    if os.path.exists(p) and "# records:" not in open(p).read():
-        return                                                # someone else's hook: left alone
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, "w").write(HOOK)
-    os.chmod(p, 0o755)
+    """This clone's hooks, and the guard they call, as this copy of the tool has them. A hook that is someone else's is left alone."""
+    d = os.path.join(R.ROOT, R.git("rev-parse", "--git-path", "hooks").strip())
+    common = os.path.join(R.ROOT, R.git("rev-parse", "--git-common-dir").strip())
+    guard = open(os.path.join(R.ROOT, "tools", "records_guard.py"), encoding="utf-8").read()
+    want = {os.path.join(common, "records-guard.py"): guard, os.path.join(d, "prepare-commit-msg"): HOOK,
+            **{os.path.join(d, h): GUARD.format(hook=h, pattern=R.MAIN_ONLY.pattern) for h in ("pre-commit", "pre-push")}}
+    os.makedirs(d, exist_ok=True)
+    for p, text in want.items():
+        was = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+        if was == text or was and p.startswith(d) and "# records:" not in was:
+            continue
+        open(p, "w", encoding="utf-8").write(text)
+        os.chmod(p, 0o755)
 
 
 def used_codes(agents) -> set:
