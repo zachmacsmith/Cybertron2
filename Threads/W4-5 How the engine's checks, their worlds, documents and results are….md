@@ -26,7 +26,7 @@ steps 1 and 2 built and tried on eleven runs: 7 of 9 found again, three new smal
 - under it: [[D4-128 The checks start with two steps, then stop to be judged|The checks start with two steps, then stop to be judged (D4-128)]] (live)
 - under it: [[LR-11 Runs on Hugging Face labelled by what they are for|Runs on Hugging Face labelled by what they are for (LR-11)]] (open)
 - under it: [[Q4-4 Whether to adopt one structure for the engine's checks, their worlds…|Whether to adopt one structure for the engine's checks, their worlds… (Q4-4)]] (closed)
-- under it: [[Q4-5 Whether the first journal rules earned going on|Whether the first journal rules earned going on (Q4-5)]] (open)
+- under it: [[Q4-5 Whether the first journal rules earned going on|Whether the first journal rules earned going on (Q4-5)]] (closed)
 - under it: [[W4-6 More invariants for a run's journal, written blind from the wiki and…|More invariants for a run's journal, written blind from the wiki and… (W4-6)]] (active)
 - under it: [[W4-7 Small worlds that test one mechanic at several levels, so a failure…|Small worlds that test one mechanic at several levels, so a failure… (W4-7)]] (active)
 - under it: [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]] (active)

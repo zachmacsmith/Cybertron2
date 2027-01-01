@@ -166,6 +166,8 @@ the tiny world as best evidence all stand.
 
 ## History
 
+- 1 Jan 2027: accepted in part: [[D4-135 The sorter of leads runs by itself, and the investigator that gathers…|D4-135]] (The sorter of leads runs by itself, and the investigator that gathers evidence o).
+- 1 Jan 2027: accepted in part: [[D4-133 The run rules|D4-133]] (The run rules (pull request 202) and the leads branch are merged, and the leads').
 - 1 Jan 2027: accepted in part: [[D4-131 When a bug is marked as fixed, every check whose failures led to it…|D4-131]] (When a bug is marked as fixed, every check whose failures led to it is found and).
 - 1 Jan 2027: accepted in part: [[D4-130 What the checks find is kept as leads, built as 37.4's ten changes to…|D4-130]] (What the checks find is kept as leads, built as 37.4's ten changes to the design).
 - **1 Jan 2027:** written from Zach's message.

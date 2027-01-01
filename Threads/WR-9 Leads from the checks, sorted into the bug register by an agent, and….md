@@ -27,13 +27,17 @@ started
 - relates: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
 - under it: [[D4-130 What the checks find is kept as leads, built as 37.4's ten changes to…|What the checks find is kept as leads, built as 37.4's ten changes to… (D4-130)]] (live)
 - under it: [[D4-131 When a bug is marked as fixed, every check whose failures led to it…|When a bug is marked as fixed, every check whose failures led to it… (D4-131)]] (live)
+- under it: [[D4-133 The run rules|The run rules (D4-133)]] (live)
+- under it: [[D4-135 The sorter of leads runs by itself, and the investigator that gathers…|The sorter of leads runs by itself, and the investigator that gathers… (D4-135)]] (live)
 - under it: [[Q4-6 Which of 37.4's ten changes to the leads design to take|Which of 37.4's ten changes to the leads design to take (Q4-6)]] (closed)
-- under it: [[Q4-9 May the nightly job write what the run rules find straight to main|May the nightly job write what the run rules find straight to main (Q4-9)]] (open)
+- under it: [[Q4-9 May the nightly job write what the run rules find straight to main|May the nightly job write what the run rules find straight to main (Q4-9)]] (closed)
 
 
 ## Mentioned by
 - [[D4-130 What the checks find is kept as leads, built as 37.4's ten changes to…|What the checks find is kept as leads, built as 37.4's ten changes to… (D4-130)]]
 - [[D4-131 When a bug is marked as fixed, every check whose failures led to it…|When a bug is marked as fixed, every check whose failures led to it… (D4-131)]]
+- [[D4-133 The run rules|The run rules (D4-133)]]
+- [[D4-135 The sorter of leads runs by itself, and the investigator that gathers…|The sorter of leads runs by itself, and the investigator that gathers… (D4-135)]]
 - [[Q4-6 Which of 37.4's ten changes to the leads design to take|Which of 37.4's ten changes to the leads design to take (Q4-6)]]
 - [[Q4-9 May the nightly job write what the run rules find straight to main|May the nightly job write what the run rules find straight to main (Q4-9)]]
 - [[OR-12 Leads from the checks, an agent that sorts them into the bug…|Leads from the checks, an agent that sorts them into the bug… (OR-12)]]

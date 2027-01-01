@@ -126,14 +126,11 @@
 - [[QA-10 Whether society is its own thin part between the world rules and the…|Whether society is its own thin part between the world rules and the… (QA-10)]] (open)
 - [[QV-10 Whether every person is meant to set wicker traps at known once a…|Whether every person is meant to set wicker traps at known once a… (QV-10)]] (open)
 - [[Q-9 37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k|37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k (Q-9)]] (open)
-- [[Q4-9 May the nightly job write what the run rules find straight to main|May the nightly job write what the run rules find straight to main (Q4-9)]] (open)
-- [[Q4-8 Which goal of several steps to try next in the trials|Which goal of several steps to try next in the trials (Q4-8)]] (open)
 - [[QA-8 Whether the players and readers keep two contracts|Whether the players and readers keep two contracts (QA-8)]] (open)
 - [[QE-8 Whether to list the runs published on 25 Dec that no table, chart or…|Whether to list the runs published on 25 Dec that no table, chart or… (QE-8)]] (open)
 - [[QV-8 Whether a place is stated by its livelihoods|Whether a place is stated by its livelihoods (QV-8)]] (open)
 - [[Q4-7 What counts as a fair reason in a mechanic trial, and which mechanics…|What counts as a fair reason in a mechanic trial, and which mechanics… (Q4-7)]] (open)
 - [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|Whether the generator may shape the land, near where it is wanted, to… (QV-7)]] (open)
-- [[Q4-5 Whether the first journal rules earned going on|Whether the first journal rules earned going on (Q4-5)]] (open)
 - [[QA-5 Whether every feature declares a manifest|Whether every feature declares a manifest (QA-5)]] (open)
 - [[QV-5 Whether the generator should keep each parcel in one piece|Whether the generator should keep each parcel in one piece (QV-5)]] (open)
 - [[QA-4 Whether the overdue promotions|Whether the overdue promotions (QA-4)]] (open)
@@ -148,7 +145,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (204)
+## Closed (207)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -311,10 +308,12 @@
 - [[Q-11 Who holds a plot|Who holds a plot (Q-11)]]
 - [[Q-10 (Closed 2 Nov|(Closed 2 Nov (Q-10)]]
 - [[QR-10 Whether the next worlds have the varied weather on|Whether the next worlds have the varied weather on (QR-10)]]
+- [[Q4-9 May the nightly job write what the run rules find straight to main|May the nightly job write what the run rules find straight to main (Q4-9)]]
 - [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]]
 - [[QR-9 Whether a built feature is on by default in every new world, so that…|Whether a built feature is on by default in every new world, so that… (QR-9)]]
 - [[QV-9 The build order of the fill-and-repair generator|The build order of the fill-and-repair generator (QV-9)]]
 - [[Q-8 (Closed 2 Nov|(Closed 2 Nov (Q-8)]]
+- [[Q4-8 Which goal of several steps to try next in the trials|Which goal of several steps to try next in the trials (Q4-8)]]
 - [[QR-8 Whether moving features into packages first|Whether moving features into packages first (QR-8)]]
 - [[Q-7 (Closed 2 Nov|(Closed 2 Nov (Q-7)]]
 - [[QA-7 Whether each feature declares the state keys it writes and reads…|Whether each feature declares the state keys it writes and reads… (QA-7)]]
@@ -327,6 +326,7 @@
 - [[QR-6 Whether the overhaul builds record ownership|Whether the overhaul builds record ownership (QR-6)]]
 - [[QV-6 What the world generator is for|What the world generator is for (QV-6)]]
 - [[Q-5 (Closed 2 Nov|(Closed 2 Nov (Q-5)]]
+- [[Q4-5 Whether the first journal rules earned going on|Whether the first journal rules earned going on (Q4-5)]]
 - [[QE-5 Private answers in the morning's talk mostly never reach the person…|Private answers in the morning's talk mostly never reach the person… (QE-5)]]
 - [[QR-5 Whether commits on the overhaul branch that claim only to move code…|Whether commits on the overhaul branch that claim only to move code… (QR-5)]]
 - [[Q-4 (Closed 2 Nov|(Closed 2 Nov (Q-4)]]
