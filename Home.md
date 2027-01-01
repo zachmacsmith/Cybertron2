@@ -30,7 +30,7 @@
 - [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
 - [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
 
-## Active threads (44)
+## Active threads (45)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -69,6 +69,10 @@
   next: Zach's word to merge pull request 206; then a need level for the weir and salt fish, and the next chain
 - [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]]  
   next: Zach's word to merge pull request 206, and the repository added to both scheduled tasks (Q4-11); then read…
+
+**agent-D**
+- [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]  
+  next: Zach: which coordination problems transport should test (shared tracks and bridges, two-household ox carts…
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  

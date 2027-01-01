@@ -13,8 +13,13 @@ updated: "2026-11-22"
 started
 
 
+## Linked
+- under it: [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]] (active)
+
+
 ## Mentioned by
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]]
+- [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
 - [[L-5 Building on landmarks|Building on landmarks (L-5)]]
 - [[L-7 Waiting on a road for camps, tolls, patrols and ambushes|Waiting on a road for camps, tolls, patrols and ambushes (L-7)]]
 - [[L-18 An institution's stamp on coin|An institution's stamp on coin (L-18)]]
