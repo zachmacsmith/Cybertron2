@@ -45,6 +45,7 @@
 - [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]] (open)
 - [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]] (open)
 - [[OA-15 Revise the overhaul's first knot|Revise the overhaul's first knot (OA-15)]] (open)
+- [[OR-15 The engine version registry reads changes from the records, so a…|The engine version registry reads changes from the records, so a… (OR-15)]] (open)
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]] (open)
 - [[OA-14 Correct the build plan's seed steps|Correct the build plan's seed steps (OA-14)]] (open)
 - [[OR-11 Second part of the records tooling|Second part of the records tooling (OR-11)]] (open)

@@ -38,6 +38,7 @@ started
 - under it: [[OR-10 Set up the two engine lines, frozen and next, with runs labelled by…|Set up the two engine lines, frozen and next, with runs labelled by… (OR-10)]] (open)
 - under it: [[OR-13 Rebuild the now view as a view only|Rebuild the now view as a view only (OR-13)]] (accepted)
 - under it: [[OR-14 Version lists|Version lists (OR-14)]] (closed)
+- under it: [[OR-15 The engine version registry reads changes from the records, so a…|The engine version registry reads changes from the records, so a… (OR-15)]] (open)
 
 
 ## Mentioned by
@@ -56,6 +57,7 @@ started
 - [[OR-10 Set up the two engine lines, frozen and next, with runs labelled by…|Set up the two engine lines, frozen and next, with runs labelled by… (OR-10)]]
 - [[OR-13 Rebuild the now view as a view only|Rebuild the now view as a view only (OR-13)]]
 - [[OR-14 Version lists|Version lists (OR-14)]]
+- [[OR-15 The engine version registry reads changes from the records, so a…|The engine version registry reads changes from the records, so a… (OR-15)]]
 - [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[The now view what is true of a thread, and of the project, at this…|The "now" view: what is true of a thread, and of the project, at this…]]
 - [[Flags questions and alerts attached to threads, and one inbox for…|Flags: questions and alerts attached to threads, and one inbox for…]]
