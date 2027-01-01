@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 from checks.journal import WORD, names
-from checks.rules import Break, NotRead, rule
+from checks.rules import Break, NotRead, look, rule
 
 MEANT = re.compile(r"You mean to sleep[^.]*\.")                                   # the plan repeated back, no reason
 NO_BED = re.compile(r"\b(no bed|no free bed|beds? (was|were|is|are)|every bed|no room|on the floor|would not let|barred|could not (sleep|lie))\b", re.IGNORECASE)
@@ -37,6 +37,7 @@ def bed(j):
         place = want.get((who, c.day))
         if not place or place.lower() not in house:
             continue
+        look()
         told = MEANT.sub("", j.results(who, c.day))
         if not told or NO_BED.search(told):
             continue
@@ -55,6 +56,7 @@ def company(j):
                 continue
             if told is None:
                 told = j.results(who, day)
+            look()
             do = str(a.get("do"))
             if not told or re.search(r"(Refused|Not done): " + re.escape(do.split()[0]), told):
                 continue

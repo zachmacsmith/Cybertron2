@@ -4,7 +4,9 @@ import pytest
 
 from checks.trials import LEVELS, world
 from checks.trials import run as T
-from checks.trials.village import TRIALS
+from checks.trials.chains import weir_steps
+
+TRIALS = T.every()
 
 
 @pytest.fixture(scope="module")
@@ -37,3 +39,10 @@ def test_the_first_level_that_fails_is_named():
     v = T.verdict(r("script", True) + r("told", True, True) + r("wants", False, True) + r("need", False, False))[0]
     assert v["fails_at"] == "wants" and v["levels"]["told"] == (2, 2)
     assert T.verdict(r("script", True) + r("told", None, True))[0]["fails_at"] is None      # one that could not run is not a failure
+
+
+def test_a_chain_says_how_far_it_got():
+    from tests.test_journal_rules import Made, row
+    j = Made([row("create", dst="hands:Peter", item="timber", qty=30), row("create", day=1, dst="stock:marsh_house", item="timber", qty=25)],
+             spec={"agents": {}, "buildings": {}})
+    assert weir_steps(j) == [("timber", 2), ("withies", None), ("begun", None), ("finished", None)]

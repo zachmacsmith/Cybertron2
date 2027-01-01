@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import collections
 
-from checks.rules import Break, NotRead, rule
+from checks.rules import Break, NotRead, look, rule
 
 USED_UP = 1e-9
 PIECED = ("wicker trap", "gill net", "set line", "hand line", "fishing rod", "dip net", "creel", "basket", "pack", "keep box", "hurdle", "sack",
@@ -64,6 +64,7 @@ def goods(j):
 
     def judge():
         for (cid, item), c in touched.items():
+            look()
             short = -led.bal[cid][item]
             if short > 2e-3 and not cid.startswith("remains"):
                 yield Break(c.day + 1, c.cause.get("actor") or cid, f"{short:.3g} more {item} left {cid} than was there ({c.primitive}, {c.step})",
@@ -90,6 +91,7 @@ def load(j):
         led.apply(c)
         if c.primitive != "depart" or c.a["person"] in born:                                        # a child is carried, or carries little
             continue
+        look()
         who = c.a["person"]
         have = {i: q for i, q in led.bal[f"hands:{who}"].items() if q > USED_UP and i in items}
         w = sum(q * float(items[i].get("weight") or 0) for i, q in have.items())
@@ -100,3 +102,17 @@ def load(j):
         if not leads and w > cap * 1.05 + 0.1:
             top = sorted(have, key=lambda i: -have[i] * float(items[i].get("weight") or 0))[:3]
             yield Break(c.day + 1, who, f"set off with {w:.1f} of the {cap:g} they can carry ({', '.join(f'{have[i]:.1f} {i}' for i in top)}; {c.step})", "over the limit")
+
+
+@rule("store in a monument", "a weir, a cairn or a post holds no goods", "a monument has no room (buildings.py; Zach, 1 Jan: 'it is, you know, a weir')")
+def monument(j):
+    kind = {i: b["monument"] for i, b in (j.spec.get("buildings") or {}).items() if b.get("monument")}
+    for c in j.changes:
+        if c.primitive == "raise" and (c.a.get("rec") or {}).get("monument"):
+            kind[c.result] = c.a["rec"]["monument"]
+        if c.primitive not in ("create", "transfer") or not str(c.a.get("dst")).startswith("stock:"):
+            continue
+        look()
+        i = c.a["dst"][6:]
+        if i in kind and c.a["qty"] > USED_UP:
+            yield Break(c.day + 1, c.cause.get("actor") or i, f"put {c.a['qty']:.3g} {c.a['item']} into the store of {j.buildings.get(i, (i,))[0]} ({c.step})", kind[i])

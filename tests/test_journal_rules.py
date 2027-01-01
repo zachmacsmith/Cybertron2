@@ -4,7 +4,8 @@ import json
 
 import pytest
 
-from checks import rules as R, worlds as W
+from checks import rules as R
+from checks import worlds as W
 from checks.journal import Change, Event, Journal
 
 SPEC = {"agents": {"Ann": {"household": "Reed", "holdings": {"grain": 8}}, "Bob": {"household": "Reed"}, "Cat": {"household": "Ash"}},
@@ -49,9 +50,12 @@ def book(*words):
     return row("book", key="house:Reed", value={"rules": [{"words": w} for w in words]})
 
 
+WEIR = {**SPEC, "buildings": {**SPEC["buildings"], "w": {"name": "the weir", "monument": "weir"}}}
 CASES = {                                        # rule: (the fault planted, the same done right)
     "goods": (Made([row("destroy", src="stock:reed_house", item="grain", qty=6, result=6)]),
               Made([row("destroy", src="stock:reed_house", item="grain", qty=5, result=5)])),
+    "store in a monument": (Made([row("transfer", src="hands:Ann", dst="stock:w", item="grain", qty=2)], spec=WEIR),
+                            Made([row("transfer", src="hands:Ann", dst="stock:reed_house", item="grain", qty=2)], spec=WEIR)),
     "load": (Made([row("create", dst="hands:Ann", item="grain", qty=4), GO]),
              Made([row("create", dst="hands:Ann", item="grain", qty=90), row("create", dst="hands:Ann", item="handcart", qty=1), GO])),
     "dead": (Made([DIES, row("create", dst="hands:Ann", item="grain", qty=1, cause={"actor": "Ann", "verb": "gather"})]),
@@ -78,7 +82,8 @@ CASES = {                                        # rule: (the fault planted, the
 
 
 def test_every_rule_has_a_planted_fault():
-    assert set(CASES) == {k for k, v in R.STATE.items() if v == "trusted"}         # the rest: test_blind_rules.py
+    from tests.test_blind_rules import CASES as BLIND
+    assert set(CASES) | set(BLIND) == set(R.RULES)
 
 
 @pytest.mark.parametrize("name", sorted(CASES))

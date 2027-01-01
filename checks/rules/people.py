@@ -1,12 +1,13 @@
 """People: the dead do nothing, a death is told where it happened, and everyone acts where they are."""
 from __future__ import annotations
 
-from checks.rules import Break, rule
+from checks.rules import Break, look, rule
 
 
 @rule("dead", "the dead do nothing, and die once", "plain fact")
 def dead(j):
     at = {}
+    look(sum(1 for c in j.changes if c.cause.get("actor")) + len(j.asked))
     for c in j.changes:
         who = c.cause.get("actor")
         if who in at:
@@ -32,6 +33,7 @@ def death_told(j):
     for c in j.changes:
         if c.primitive != "die":
             continue
+        look()
         ev = [e for e in told.get(c.a["person"], []) if abs(e.day - c.day) <= 1]
         if not ev:
             yield Break(c.day + 1, c.a["person"], f"died of {c.a.get('cause')} at {c.result or c.place}, and no event says so", f"no event: {c.a.get('cause')}")
@@ -50,6 +52,7 @@ def one_place(j):
         who, node = c.cause.get("actor"), c.cause.get("node")
         if not who or not node or c.primitive in ("depart", "arrive", "transit") or c.cause.get("verb") == "travel":
             continue
+        look()
         if where.setdefault(who, node) not in (node, None):
             yield Break(c.day + 1, who, f"{c.cause.get('verb')} at {node} while at {where[who]} ({c.primitive}, {c.step})", f"{c.cause.get('verb')}")
             where[who] = node

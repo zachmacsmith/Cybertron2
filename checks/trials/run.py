@@ -31,10 +31,15 @@ class Played(Journal):
         return JN.checkpoint(self.path / "run.db", f"d{day}.settle")["world"].get("today") or {}
 
 
-def one(name, level, model, out, n=0) -> dict:
+def every() -> list:
+    from checks.trials.chains import CHAINS
     from checks.trials.village import TRIALS
+    return TRIALS + CHAINS
+
+
+def one(name, level, model, out, n=0) -> dict:
     from cybertron2.engine import run as R
-    t = next(x for x in TRIALS if x.name == name)
+    t = next(x for x in every() if x.name == name)
     spec = world(t, level)
     spec["seed"] = 5 + n
     actors = list(t.acts)
@@ -60,6 +65,8 @@ def one(name, level, model, out, n=0) -> dict:
             R.run(str(f), str(d), ungated=True, workers=4)
         j = Played(d)
         row["done"] = bool(t.done(j))
+        if t.steps:
+            row["steps"] = t.steps(j)
         row["acts"] = {w: [a for (who, day), p in j.plans.items() if who == w and day == 0 for a in p] for w in actors}
         row["offers"] = {w: [o for q in j.asked if q.who == w for o in q.reply.get("offers") or []] for w in actors}
         row["told"] = {w: j.results(w, 0)[:1500] for w in actors}
@@ -86,9 +93,8 @@ def verdict(rows) -> list:
 
 
 def main(names, levels, models, times, out=None, js=None, jobs=4) -> list:
-    from checks.trials.village import TRIALS
     out = out or tempfile.mkdtemp(prefix="trials_")
-    todo = [(t.name, lv, m, n) for t in TRIALS if not names or t.name in names for lv in levels if lv in has(t)
+    todo = [(t.name, lv, m, n) for t in every() if not names or t.name in names for lv in levels if lv in has(t)
             for m in (models if lv != "script" else models[:1]) for n in range(times)]
     with ProcessPoolExecutor(jobs) as ex:
         rows = [f.result() for f in [ex.submit(one, a, b, c, out, n) for a, b, c, n in todo]]
@@ -97,6 +103,9 @@ def main(names, levels, models, times, out=None, js=None, jobs=4) -> list:
     for r in rows:
         if r.get("error"):
             print(f"{r['trial']} {r['level']} could not run: {r['error']}")
+    for r in rows:
+        if r.get("steps"):
+            print(f"{r['trial']} {r['level']} {r['model']} {r['n']}: " + ", ".join(f"{k} {'day ' + str(d) if d else 'never'}" for k, d in r["steps"]))
     for v in verdict(rows):
         print(f"{v['trial']:<9} {v['model']:<20} " + "  ".join(f"{k} {a}/{b}" for k, (a, b) in v["levels"].items())
               + (f"   fails at {v['fails_at']}: look at {v['look_at']}" if v["fails_at"] else "   passes"))

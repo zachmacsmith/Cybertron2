@@ -16,7 +16,7 @@ def born_on(j) -> dict:
     return out
 
 
-@rule("age", "everyone comes to each stage of life at the same age", "a stage is an age (wiki: families)", state="trial")
+@rule("age", "everyone comes to each stage of life at the same age", "a stage is an age (wiki: families)")
 def age(j):
     born, at = born_on(j), collections.defaultdict(list)
     for c in _sets(j, "person", "stage"):
@@ -31,7 +31,7 @@ def age(j):
 
 
 @rule("birth", "a child is born to a living mother who conceived it, the full time before, and not too soon after her last",
-      "pregnancy has a length and a rest after it (wiki: families)", state="trial")
+      "pregnancy has a length and a rest after it (wiki: families)")
 def birth(j):
     life = j.data.get("LIFE")
     if not life:
@@ -57,7 +57,7 @@ def birth(j):
             due.pop(m, None)
 
 
-@rule("hunger count", "the run of missed meals goes up by one or back to nothing", "wiki: food, going hungry", state="trial")
+@rule("hunger count", "the run of missed meals goes up by one or back to nothing", "wiki: food, going hungry")
 def hunger_count(j):
     now = {}
     for c in _sets(j, "person", "missed"):
@@ -68,7 +68,7 @@ def hunger_count(j):
         now[who] = v
 
 
-@rule("cause of death", "nobody dies of what they were not exposed to", "wiki: illness, injury and death", state="trial")
+@rule("cause of death", "nobody dies of what they were not exposed to", "wiki: illness, injury and death")
 def cause(j):
     born, missed, bore = born_on(j), {}, {}
     stage = {n: a.get("stage") for n, a in (j.spec.get("agents") or {}).items()}
@@ -91,7 +91,7 @@ def cause(j):
                 yield Break(c.day + 1, who, f"died of '{why}' with no birth", "childbirth")
 
 
-@rule("fire", "a hearth burns only on fuel", "a hearth burns 10 kg of firewood a night, 30 on a cold one (wiki: a day)", state="trial")
+@rule("fire", "a hearth burns only on fuel", "a hearth burns 10 kg of firewood a night, 30 on a cold one (wiki: a day)")
 def fire(j):
     fuel = {(c.day, c.a["src"].split(":", 1)[1]) for c in j.changes if c.primitive == "destroy" and c.a.get("why") in ("fire", "smoke fire") and c.step.endswith("night")}
     piles = {(c.day, c.place) for c in j.changes if c.primitive == "destroy" and c.a.get("why") == "fire" and c.a["src"].startswith(("pile:", "hands:"))}   # the woodpile at the door
@@ -102,10 +102,10 @@ def fire(j):
                 yield Break(c.day + 1, j.buildings.get(c.a["ref"][1], ("?",))[0], "its fire burned and no fuel was used", "no fuel")
 
 
-@rule("building", "a building is bettered only by work, and falls one step a night", "wiki: building, wear and repair", state="trial")
+@rule("building", "a building is bettered only by work, and falls further than a step only when something broke it or burnt it", "building: wear is a step, serious damage one to three, a fire to holed (night.py, the wear in levels)")
 def building(j):
     now = {i: 5 for i in (j.spec.get("buildings") or {})}
-    struck = {(c.a["ref"][1], c.day) for c in _sets(j, "building", "broke") if (c.a["value"] or {}).get("by")}      # a gale, a beast: named
+    struck = {(c.a["ref"][1], c.day) for c in _sets(j, "building", "broke", "fire_hit") if c.a["value"]}
     for c in _sets(j, "building", "level"):
         i, v = c.a["ref"][1], c.a["value"]
         was = now.get(i)
@@ -121,7 +121,7 @@ def building(j):
 KINDS = ("cows", "oxen", "bulls")
 
 
-@rule("herds", "grown cattle are never more than there were", "calves do not grow into adults, and nobody can train an ox (wiki: animals)", state="trial")
+@rule("herds", "grown cattle are never more than there were", "calves do not grow into adults, and nobody can train an ox (wiki: animals)")
 def herds(j):
     now = {h: {k: x.get(k) or 0 for k in KINDS} for h, x in (j.spec.get("herds") or {}).items()}
     if not now:

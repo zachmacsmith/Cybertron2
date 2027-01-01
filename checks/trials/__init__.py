@@ -18,8 +18,9 @@ LEVELS = ("script", "told", "wants", "need")
 BASE = Path(__file__).resolve().parents[2] / "cybertron2/specs/nutrition/eelmouth_small.yaml"
 
 # acts: {who: [the acts that do it]}. wants: {who: the line they hold}. setup(spec): what the world needs for it; need(spec): what
+# a chain's own (chains.py): plan [(day, who, act)], the shortest way; way, the steps in words, for `told`; steps(journal), how far it got.
 # gives the unprompted reason (none written: the trial has no fourth level yet, and is not run at it). done(journal): True when the thing happened.
-Trial = collections.namedtuple("Trial", "name tests acts wants setup need done days offers", defaults=(None, None, None, 1, None))
+Trial = collections.namedtuple("Trial", "name tests acts wants setup need done days offers way plan steps", defaults=(None, None, None, 1, None, None, None, None))
 
 
 @functools.cache
@@ -47,12 +48,15 @@ def world(t: Trial, level: str) -> dict:
     s["name"], s["days"] = f"trial_{t.name}_{level}", t.days
     if t.setup:
         t.setup(s)
+    if level == "script" and t.plan:
+        s["days"] = max(d for d, _, _ in t.plan)
+        s["script"] = [{"day": d, "who": who, "do": a} for d, who, a in t.plan]
     for who, acts in t.acts.items():
         kept = s["agents"][who].setdefault("kept", [])
         if level == "script":
             s.setdefault("script", []).extend({"day": 1, "who": who, "do": a} for a in acts)
         elif level == "told":
-            kept.insert(0, {"text": told(acts, (t.offers or {}).get(who)), "source": "trial"})
+            kept.insert(0, {"text": f"{t.wants[who]} {t.way}" if t.way else told(acts, (t.offers or {}).get(who)), "source": "trial"})
         elif level == "wants":
             kept.insert(0, {"text": t.wants[who], "source": "trial"})
     if level == "need" and t.need:

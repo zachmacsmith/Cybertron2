@@ -93,10 +93,6 @@ CASES = {                                        # rule: (the fault planted, the
 }
 
 
-def test_every_trial_rule_has_a_planted_fault():
-    assert set(CASES) == {k for k, v in R.STATE.items() if v == "trial"}
-
-
 @pytest.mark.parametrize("name", CASES)
 def test_the_planted_fault_is_caught_and_the_right_way_passes(name):
     bad, good = CASES[name]

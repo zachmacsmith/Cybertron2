@@ -40,7 +40,7 @@ def _differ(said, so, slack=0.011):
                   key=lambda i: -abs(said.get(i, 0) - so.get(i, 0)))
 
 
-@rule("carried told", "what a person is told they carry is what they carry", "what is in one's own hands needs no luck (wiki: what people notice)", state="trial")
+@rule("carried told", "what a person is told they carry is what they carry", "what is in one's own hands needs no luck (wiki: what people notice)")
 def carried(j):
     if not j.data:
         raise NotRead("the journal keeps no tables")
@@ -58,7 +58,7 @@ def carried(j):
             yield Break(q.day + 1, q.who, f"told they carry {said.get(i, 0):g} {i}; they had {have.get(i, 0):.3g}", i)
 
 
-@rule("store told", "what a household's own store is said to hold is what it holds", "what is in one's own store needs no luck (wiki: what people notice)", state="trial")
+@rule("store told", "what a household's own store is said to hold is what it holds", "what is in one's own store needs no luck (wiki: what people notice)")
 def store(j):
     if not j.data:
         raise NotRead("the journal keeps no tables")
@@ -82,7 +82,7 @@ def store(j):
                 yield Break(q.day + 1, q.who, f"told {name} holds {said[g]:g} {g}; it held {have.get(g, 0):.3g}", g)
 
 
-@rule("hunger told", "a person is told the hunger they are in", "the morning message gives their hunger (wiki: a day)", state="trial")
+@rule("hunger told", "a person is told the hunger they are in", "the morning message gives their hunger (wiki: a day)")
 def hunger(j):
     now, rows, k = {}, j.changes, 0
     said = {"fed": 0, "hungry": -1, "starving": -2}
@@ -105,7 +105,7 @@ def hunger(j):
             yield Break(q.day + 1, q.who, f"told they are {m.group(1)}; their hunger stood at {now[q.who]}", m.group(1))
 
 
-@rule("company told", "two people in one place are each told the other is there", "who is in the village needs no luck (wiki: what people notice)", state="trial")
+@rule("company told", "two people in one place are each told the other is there", "who is in the village needs no luck (wiki: what people notice)")
 def company(j):
     at, dead = collections.defaultdict(dict), {n: next(c.day for c in j.changes if c.seq == s) for n, s in j.deaths.items()}
     for q in j.asked:
@@ -124,7 +124,7 @@ def company(j):
                     yield Break(d + 1, a, f"told {b} is at {pa}; {b} died on day {at + 1}", "the dead")
 
 
-@rule("private word", "a private word reaches the one it is for, whole, and nobody else", "only that person hears (wiki: talking and trading)", state="trial")
+@rule("private word", "a private word reaches the one it is for, whole, and nobody else", "only that person hears (wiki: talking and trading)")
 def private(j):
     seen = collections.defaultdict(list)                                     # (day) -> [(who, step, flat message)]
     for q in j.asked:
@@ -158,7 +158,7 @@ def private(j):
                     break
 
 
-@rule("memory kept", "what a person wrote to remember comes back to them whole", "the new text replaces the old (wiki: memory and learning)", state="trial")
+@rule("memory kept", "what a person wrote to remember comes back to them whole", "the new text replaces the old (wiki: memory and learning)")
 def memory(j):
     wrote, switched = {}, collections.defaultdict(list)
     for c in j.changes:
@@ -179,7 +179,7 @@ def memory(j):
                         "cut short" if n > 40 else "lost when another model took over" if new else "lost")
 
 
-@rule("no goods in hand", "nobody is refused for want of what they held all day", "an impossible act is refused, with the reason (wiki: a day)", state="trial")
+@rule("no goods in hand", "nobody is refused for want of what they held all day", "an impossible act is refused, with the reason (wiki: a day)")
 def refused(j):
     if not j.data:
         raise NotRead("the journal keeps no tables")
@@ -195,7 +195,7 @@ def refused(j):
 WHY_HUNGRY = re.compile(r"^Last night[^\n]*(kept back|keeps[^\n]* for others|(keeps?|held|holds) (it|that|this|the food|some|them)? ?back|not to be eaten)|With no lit fire", re.MULTILINE)
 
 
-@rule("hungry beside food", "nobody misses a meal beside food of their own house, unless told what kept it back", "the message names the rule (wiki: food, going hungry)", state="trial")
+@rule("hungry beside food", "nobody misses a meal beside food of their own house, unless told what kept it back", "the message names the rule (wiki: food, going hungry)")
 def beside(j):
     if not j.data:
         raise NotRead("the journal keeps no tables")
@@ -219,7 +219,7 @@ def beside(j):
                 yield Break(q.day, q.who, f"missed a meal at {n}, which held {worth:.1f} meals in the morning ({', '.join(f'{food[g]:.1f} {g}' for g in top)}); no reason given", "told there was not enough" if "not enough for everyone" in q.message else "told there was nothing more")
 
 
-@rule("gift told", "one who is given goods is told of it, and by whom", "two people told of one event are told the same (first principles)", state="trial")
+@rule("gift told", "one who is given goods is told of it, and by whom", "two people told of one event are told the same (first principles)")
 def gift(j):
     said = collections.defaultdict(str)
     for q in j.asked:
@@ -254,7 +254,7 @@ def debt(j):
                     yield Break(q.day + 1, q.who, f"agreement {a}, made on day {d + 1} and open, is not shown", "not shown")
 
 
-@rule("trade", "a bargain's two sides change hands together", "whatever is due at once changes hands on both sides, or nothing does (wiki)", state="trial")
+@rule("trade", "a bargain's two sides change hands together", "whatever is due at once changes hands on both sides, or nothing does (wiki)")
 def trade(j):
     moved = collections.defaultdict(float)
     for c in j.changes:
