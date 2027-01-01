@@ -9,7 +9,7 @@ updated: "2027-01-01"
 
 *active · critic · touched 1 Jan (365 days ago)*
 
-> **Next:** MERGED: 205 too (1 Jan). On the branch claude/records-build, no pull request yet: the one sweep with what says it is due (the critic's brief), open notes placed on threads by a guess. Done 1 Jan: the first sweep; December's decisions checked for overrulings where work is live (33 of them; the 24 under the paused overhaul and the 515 of Oct and Nov are not); the handover test (docs/review/43_threads/handover_test.md: no measurable gain from the chapters for an agent). Zach's to say: merging the branch; a schedule for the sweep, or the critic's brief as now; whether the website's history reads clearly. Also waiting: [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|OC-1]]; [[WR-6 Every optional setting answered by every world, and counted|WR-6]] on arch and c2viz; flags on the owners; 9 notes that say they are done and are still open
+> **Next:** Merge the branch claude/records-build on Zach's word ([[QC-3 Whether to merge the records tooling on clauderecords-build|QC-3]]); then the sweep as he chooses ([[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|QC-4]]). After that: a second try of the now page by a fresh agent who says what it would do next and must not do (docs/cybertron2/proposals/now_view.md), and the page for the whole project, if Zach wants it from here ([[OR-13 Rebuild the now view as a view only|OR-13]])
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in
@@ -29,10 +29,14 @@ Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the b
 - under it: [[OC-3 Make the histories cheap to keep up|Make the histories cheap to keep up (OC-3)]] (closed)
 - under it: [[OC-4 Steps become chapters|Steps become chapters (OC-4)]] (closed)
 - under it: [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]] (closed)
+- under it: [[QC-3 Whether to merge the records tooling on clauderecords-build|Whether to merge the records tooling on claude/records-build (QC-3)]] (open)
+- under it: [[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|Whether the sweep of the records runs weekly by itself, or when the… (QC-4)]] (open)
 
 
 ## Mentioned by
 - [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]]
+- [[QC-3 Whether to merge the records tooling on clauderecords-build|Whether to merge the records tooling on claude/records-build (QC-3)]]
+- [[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|Whether the sweep of the records runs weekly by itself, or when the… (QC-4)]]
 - [[W-65 The records system|The records system (W-65)]]
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]
 - [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]]

@@ -20,4 +20,5 @@ updated: "2027-01-01"
 
 
 ## Mentioned by
+- [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
 - [[The now view what is true of a thread, and of the project, at this…|The "now" view: what is true of a thread, and of the project, at this…]]

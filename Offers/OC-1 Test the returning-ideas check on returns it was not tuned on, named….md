@@ -17,7 +17,3 @@ Offered 27 Dec. The check was partly fitted to its eight known returns: the line
 
 ## Linked
 - parent: [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
-
-
-## Mentioned by
-- [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
