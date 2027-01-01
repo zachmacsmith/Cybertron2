@@ -10,3 +10,4 @@
 {"id": "C.10", "date": "2027-01-01", "task": "Read the history cold", "type": "claude", "model": "small", "threads": ["WR-5"], "key": "8c0709f3fb"}
 {"id": "C.11", "date": "2027-01-01", "task": "Write website thread's steps", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "b62af77929"}
 {"id": "C.12", "date": "2027-01-01", "task": "Read the mended history cold", "type": "claude", "model": "small", "threads": ["WR-5"], "key": "4c3fa3601e"}
+{"id": "C.13", "date": "2027-01-01", "task": "Read my step cold", "type": "claude", "model": "small", "threads": ["WR-5"], "key": "a730ca8035"}
