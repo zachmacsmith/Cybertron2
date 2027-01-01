@@ -1,0 +1,63 @@
+# Which thread each published run was made for (WR-5). Read by `records runs` and, from it, by `open`, `since` and `sql`.
+#
+# A line: run names (* stands for anything), the thread, and what shows it. The first line that fits a run counts.
+#   says:  the record that shows it (the thread's own title or notes, or the commit that started the run)
+#   guess: the same, where the record does not name the run; shown everywhere as a guess
+# `none` is for runs made before threads were kept (9 Nov 2026). A run no line fits is listed by `records runs` as having no thread.
+# What a run was for is not here: that is its experiment's question, in experiments.yaml. The rest is in published_runs.json.
+
+threads:
+  # World 0 and the one-people worlds
+  - {runs: ["w0*", bot_test10], thread: W-202, says: "its title: the World 0 live runs, against a bot arm"}
+  - {runs: [m1_bot8, m5_bot8], thread: W-203, guess: "short bot tries of the two worlds the thread built, on the days it built them"}
+  - {runs: ["m5_haiku55_s231[2-6]", "m1b_haiku55_s231[2-6]", "m5_sonnet55_s231[23]", "m1b_sonnet55_s231[23]"], thread: W-220, says: "its title: the repeat seeds of Haiku 5.5 and Sonnet 5.5 in both worlds"}
+  - {runs: ["m5_opus56_s*", "m5_opus55_s*", "m5_sonnet56_s*"], thread: W-234, says: "its title: seeds 2312 and 2313 of these three models"}
+  - {runs: ["m1b_sonnet56_s*"], thread: W-234, says: "its notes list m1b_sonnet56_s2313 as left to do"}
+  - {runs: [m5_opus5], thread: W-234, says: "the offers to add it and to keep it (O-251, O-255) are on this thread"}
+  - {runs: [m5_opus56, m5_sonnet56, m1b_opus56, m1b_sonnet56, mono_m5_heads_opus56, mono_m1_heads_opus56], thread: W-232, says: "its title: both worlds with the 5.6 models"}
+  - {runs: [mono_m5_heads_orig, mono_m1_heads_orig], thread: W-218, says: "its title: the Opus-heads arms rerun on the original code"}
+  - {runs: [mono_m5_heads_fable], thread: W-225, says: "its title names it"}
+  - {runs: [mono_m1_heads_fable], thread: W-216, says: "commit 3422b95b, on this thread, queued it"}
+  - {runs: [mono_m1_heads, mono_m5_heads], thread: W-216, says: "its title: Opus heads, Haiku households, both worlds"}
+  - {runs: ["mono_m?_haiku55_e29"], thread: W-217, says: "its title: the all-Haiku controls on the engine of 29 Nov"}
+  - {runs: [m5_opus55], thread: W-204, says: "commit ba738e4d, on this thread, added it"}
+  - {runs: [m1b_opus55], thread: W-204, guess: "made with the thread's runs, in its worlds; Opus 5.5 is not among the five models its title lists"}
+  - {runs: ["m1_[A-G]*"], none: "made before threads were kept"}
+  - {runs: ["m1_*", "m1b_*", "m5_*"], thread: W-204, says: "its title: the five models on Fallowmere and the Scattering"}
+
+  # two peoples
+  - {runs: ["marchwater_*"], thread: W-211, says: "its title: Marchwater's first runs, the two swapped arms"}
+  - {runs: [narrowdale_bots], thread: W-212, guess: "a bot try of the world the thread built, on the day after"}
+  - {runs: ["narrowdale_1_*"], thread: W-213, says: "its title: Narrowdale's first arm"}
+  - {runs: ["narrowdale_2_*"], thread: W-214, says: "its title: Narrowdale's swapped arm"}
+  - {runs: ["narrowdale_3_*"], thread: W-221, says: "its title names it"}
+  - {runs: ["narrowdale_4_*", "narrowdale_7_*", "narrowdale_8_*"], thread: W-222, says: "its title or notes name it"}
+  - {runs: ["narrowdale_5_*", "narrowdale_6_*"], thread: W-222, says: "commits 1672063d (run 5) and 23c3b4c4 (run 6) are on this thread"}
+  - {runs: ["narrowdale_9_*", "narrowdale_10_*"], thread: W-224, says: "its title: Fable heads against Opus heads, a swap pair"}
+  - {runs: ["twinmere_*", "fairwater_3*"], thread: W-226, says: "its title: the ladder of new two-people worlds, built and test-run"}
+  - {runs: ["fairwater_[45]_*", "wealdmarch_[45]_*"], thread: W-227, says: "its title: paired runs on Fairwater and Wealdmarch"}
+  - {runs: ["wealdmarch_6_*"], thread: W-228, says: "its title names it"}
+  - {runs: ["wealdmarch_6b_*"], thread: W-229, says: "commit 9f73b31c, on this thread, started it"}
+  - {runs: ["wealdmarch_6[cde]_*", "wealdmarch_6s*"], thread: W-234, says: "its title or notes name them"}
+  - {runs: ["wealdmarch_7*"], thread: W-229, says: "its title names them"}
+  - {runs: ["wealdmarch_8_*", "wealdmarch_14_*"], thread: W-230, says: "its title or notes name them"}
+  - {runs: ["wealdmarch_1[0-3]_*"], thread: W-233, says: "its title: runs 10 to 13"}
+
+  # what agents are told
+  - {runs: [craftcmp_old, craftcmp_new], thread: W-209, says: "its title: the two arms on a cut-down Fallowmere"}
+  - {runs: [craftcmp_plan], thread: W-215, says: "its title: the comparison's third arm"}
+  - {runs: ["craftlines_*"], thread: W4-3, says: "its notes: the worlds again, all Haiku, with the new craft lines"}
+
+  # single worlds
+  - {runs: ["live1_*"], thread: W-101, says: "its title: live run 1, two sets of small runs"}
+  - {runs: [water_runs_models_r1], thread: W-58, says: "its title: the runs world with a model to each household"}
+  - {runs: [water_lake_r1], thread: W-50, says: "its title: the lake world's live run"}
+  - {runs: [water_lake_r2], thread: W-52, says: "its title: the lake world's second live run"}
+  - {runs: [pw1_opus_sonnet_r1], thread: W-35, says: "its title: the first peoples run"}
+  - {runs: [wild_region_s7], thread: W-29, says: "its title: the wild-region run of 10 Nov"}
+  - {runs: [live_spring_seed7], thread: W-2, says: "its title: the spring live run"}
+  - {runs: [p2_brookend], thread: W-13, says: "its title: Brookend, rerun p2"}
+
+  # before threads were kept
+  - runs: ["m2_*", "v2_*", v3, "a[12]_*", "b[012]_*", "c[1-7]_*", "s1_*", "h[12]_*", "r[01]_*", "w[123]_*", "d1_*", "f1_*", "b1_*", "wb*", "gp_*", "hp_*", "p1_*", "e2_*", takeover, orwell, "violent_*"]
+    none: "made before threads were kept"
