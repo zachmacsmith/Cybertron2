@@ -1,6 +1,6 @@
 # Mechanic trials: small worlds that force one mechanic, and place a failure
 
-**Status:** partly accepted: D4-132, D4-134, D4-136 (1 Jan 2027). The trials are on `claude/blind-rules` (pull request 204); the salt fish chain and the results store on `claude/salt-sorter-store` (pull request 206).
+**Status:** partly accepted: D4-132, D4-134, D4-136 (1 Jan 2027). The trials are on `main` (pull request 204); the salt fish chain and the results store on `claude/salt-sorter-store` (pull request 206).
 **Owner:** 37.4. **Thread:** W4-7, under W4-5. **Builds on:** `test_infrastructure.md` (the trial, "does this mechanic work?"), `capability_driven_development.md` (Q4-1).
 
 ## Summary
