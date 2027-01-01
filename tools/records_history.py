@@ -896,7 +896,7 @@ def cmd_read(t, what, rest) -> int:
     c = T.db()
     if what == "now":
         import records_now
-        return T.cap(records_now.lines(c, t), f"How it got here: open {t} chapters. An id opens its record: open ID", 1700)
+        return T.cap(records_now.lines(c, t), f"How it got here: open {t} chapters. One in full: open ID", 600)
     if what == "plans":
         import records_now
         return records_now.cmd_plans(c, t)

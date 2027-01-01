@@ -19,7 +19,6 @@ PR = re.compile(r"\b(?:[Pp]ull requests?|PRs?)[ #]*(\d+)(?:(?:, | and | or )(\d+
 WAITS = re.compile(r"\bZach(?:'s)?(?: \w+)? to (?:say|decide|judge|choose|confirm|answer|settle|look|read|approve)|\b(?:wait\w*|ask\w*) (?:for|on|to)?:? ?Zach|\bZach (?:judges|decides|on|chooses|confirms|says|settles|answers|reads|looks)\b"
                    r"|(?<!\bat )\bZach's (?:word|look|answers?|yes|go|to|call)\b|(?:^|[.;] )Zach: ", re.I)
 ALIKE, NAMED = .5, .6             # two wordings are one plan if the shorter's words, or what they name, are this much the same
-FULL = 12                         # decisions shown
 
 
 def day(at) -> str:
@@ -28,6 +27,17 @@ def day(at) -> str:
         return f"{d.day} {d:%b}"
     except ValueError:
         return "no date"
+
+
+def _short(s, n) -> str:
+    """The first sentence, or as much of it as fits."""
+    s = re.sub(r"\s+", " ", s).strip()
+    for m in re.finditer(r"(?<=[a-z0-9)])[.;:] ", s):
+        head = s[:m.start()]
+        if head.count("(") == head.count(")") and (len(head) >= 40 or m[0] != ": "):       # a few words before a colon say too little alone
+            s = head
+            break
+    return T.cut(s.strip(" .*"), n)
 
 
 def pulls_in(text) -> list:
@@ -197,21 +207,24 @@ def lines(c, t) -> list:
     gone = records_overruled.overruled_by(items)
     title, state, why, nxt = c.execute("select title, state, why, next from threads where id=?", (t,)).fetchone()
     flying, files = in_flight(c, t)
-    out = [f"{T.cut(title, 160)} ({t}): {state}, {why}", "", "In flight:", *(flying or ["- nothing: no code of this thread is off main, and no open pull request names it"])]
+    out = [f"{_short(title, 120)} ({t}): {state}, {why}", "", *(["In flight:", *flying] if flying else ["In flight: nothing, no code of this thread is off main and no open pull request names it"])]
 
     def mine(kind):
         return [i for i, in c.execute("select e.id from entries e join entry_threads t on t.entry=e.id where t.thread=? and e.type=? order by e.at desc", (t, kind)) if i in items]
 
     def line(i, more=""):
-        return f"- {T.cut(R.title_of(items[i]), 200)} ({i}{', by a guess' if i in guess else ''}){more}"
+        return f"- {_short(R.title_of(items[i]), 100)} ({i}{', by a guess' if i in guess else ''}){more}"
 
     def still(kind):
         return [i for i in mine(kind) if not R.is_closed(items[i])]
 
     def since(i):
         d = str(items[i].get("created") or "")
+        return f": {whose(i)}, since {day(d)}" + (f" ({T.days(d)} days)" if T.days(d) not in (0, 9999) else "")
+
+    def whose(i):
         who = str(items[i].get("owner") or "")
-        return f": {'for Zach' if 'zach' in who.lower() else f'asked by {who}' if who else 'nobody named'}, since {day(d)}" + (f" ({T.days(d)} days)" if T.days(d) not in (0, 9999) else "")
+        return "for Zach" if "zach" in who.lower() else f"asked by {who}" if who else "nobody named"
     waits = [line(i, since(i)) for i in reversed(still("ask"))] + [line(i, since(i)) for i in still("conflict")]
     it = items.get(t, {})
     for o in R.as_list(it.get("waits_on")):
@@ -219,37 +232,38 @@ def lines(c, t) -> list:
             waits.append(line(o, ": closed, so free to go on" if R.is_closed(items[o]) else ": linked as waited on"))
     if it.get("waits_on_text"):
         waits.append(f"- {T.cut(str(it['waits_on_text']), 200)} (as typed)")
-    out += ["", f"Waiting ({len(waits)}):" if waits else "Waiting: no open question, and nothing linked as waited on", *waits]
+    out += ["", f"Waiting ({len(waits)}):" if waits else "Waiting: on no open question, and nothing is linked as waited on", *waits[:5], *([f"- {len(waits) - 5} more, all later: open {t} links"] if len(waits) > 5 else [])]
     if nxt and no_question(t, nxt, items):
         out.append("- its next note waits on Zach, and names no open question")
-    kids = c.execute("select id, title, state, why from threads where id in (select src from links where edge='parent' and dst=?) and state!='done' order by last desc", (t,)).fetchall()
-    if kids:
-        out += ["", f"Threads under it ({len(kids)}):"] + [f"- {T.cut(b, 110)} ({a}): {s}, {y}" for a, b, s, y in kids[:10]] + ([f"- and {len(kids) - 10} more"] if len(kids) > 10 else [])
-    if h:                                                     # only the chapter under way: a choice further back may have been left behind with nobody saying so
-        k, s = len(h["chapters"]), h["chapters"][-1]
-        picks = [(q, x) for q, x in enumerate(s["decisions"], 1) if not x.get("replaced_by") and items.get(x["entry"], {}).get("kind") != "decision"]
-        out += ["", f"Under way, chapter {k}: {s['title']}. {Y.para(s)}"] + [f"- {x['chose']} ({k}.{q}, the agents' choice)" for q, x in picks]
+    kids = c.execute("select id from threads where id in (select src from links where edge='parent' and dst=?) and state!='done' order by state!='active', last desc", (t,)).fetchall()
+
+    def few(head, ids, more):
+        if ids:
+            out.extend(["", f"{head} ({len(ids)}): " + "; ".join(f"{_short(R.title_of(items[i]), 60)} ({i})" for i in ids[:3]) + (f"; the rest: open {t} {more}" if len(ids) > 3 else "")])
+    if h:
+        s = h["chapters"][-1]
+        out += ["", f"Under way, chapter {len(h['chapters'])}, {s['title']}: " + " ".join(re.split(r"(?<=[.!?])\s+", Y.para(s))[:2])]
     live = [i for i in mine("decision") if items[i].get("state") != "replaced"]
     near = built_by(live, files)
     live.sort(key=lambda i: -near.get(i, 0))                  # the rest stay newest first
-    out += ["", f"Zach decided, and it holds ({len(live)}):" if live else "Decided by Zach: nothing under this thread"]
-    out += [f"- {T.cut(R._body_md(items[i]) or R.title_of(items[i]), 260)} ({i})" + (f" [{gone[i]}]" if i in gone else "") + (" [built in the files in flight]" if i in near else "") for i in live[:FULL]]
-    if len(live) > FULL:
-        out.append(f"- and {len(live) - FULL} older: " + ", ".join(live[FULL:FULL + 30]))
-    for kind, head in (("offer", "Offers open"), ("deferred", "Put off")):
-        ids = still(kind)
-        if ids:
-            out += ["", f"{head} ({len(ids)}):"] + [line(i) for i in ids]
+    if live:
+        out += ["", f"Zach decided, and it holds ({len(live)}):"]
+        out += [f"- {_short(R._body_md(items[i]) or R.title_of(items[i]), 110)} ({i})" + (" [holds in part: open it]" if i in gone else "") + (" [built in the files in flight]" if i in near else "") for i in live[:3]]
+        if len(live) > 3:
+            out.append(f"- {len(live) - 3} more: open {t} links")
+    few("Threads under it", [k for k, in kids if k in items], "links")
+    few("Offers open", still("offer"), "links")
+    few("Put off", still("deferred"), "links")
     if nxt:
         vs, ps = versions(c, t), plans(c, t)
         at = vs[-1][0] if vs and vs[-1][1] == nxt else ""
         n = c.execute("select count(*) from entries e join entry_threads t on t.entry=e.id where t.thread=? and e.at>? and e.placed!='item' and e.type!='published run'", (t, at)).fetchone()[0] if at else 0
-        out += ["", (f"The next note, written {day(at)}" + (f", {n} entries ago" if n > 1 else ", 1 entry ago" if n else "") if at else "The next note, with no date") + f" (what was thought then, not a state): {nxt}"]
+        out += ["", (f"The next note, written {day(at)}" + (f", {n} entries ago" if n > 1 else ", 1 entry ago" if n else "") if at else "The next note, with no date") + f" (what was thought then, not a state): {T.cut(nxt, 500)}"]
         closed = became(c, {"text": nxt, "first": at}, items, merged()) if at else "unknown"
         if closed != "unknown":
             out.append(f"Of what it names, over since it was written: {closed}")
         if len(ps) > 1:
-            out.append(f"The plan before ({day(ps[-2]['last'])}): \"{T.cut(ps[-2]['text'], 200)}\". What became of it: {became(c, ps[-2], items, merged())}. All {len(ps)}: open {t} plans")
+            out.append(f"The plan before ({day(ps[-2]['last'])}): \"{T.cut(ps[-2]['text'], 110)}\". What became of it: {became(c, ps[-2], items, merged())}. All {len(ps)}: open {t} plans")
     else:
         out += ["", "No next note"]
     return out

@@ -119,3 +119,13 @@ def test_an_offer_shows_whose_next_step_it_is(w):
     assert "the next step of: no thread" in read(w, "O-3") and "(O-3)" in read(w, "offers")
     note(w, "Take up the offer of beeswax (O-3)", "2026-12-08")
     assert "(W-7)" in read(w, "O-3") and "(O-3)" not in read(w, "offers")
+
+
+def test_it_stays_short_on_a_thread_with_much_under_it(w):
+    for k in range(1, 15):
+        item(w, f"D2-{k}", f"**Candle {k} is dipped twice. {'It is long in the telling. ' * 30}**", state="live", created="2026-12-02", parent='["W-7"]')
+        item(w, f"L-{k}", state="open", created="2026-12-02", parent='["W-7"]', title=f"Candle stand {k} " + "of oak and iron " * 9)
+        item(w, f"Q-{k + 5}", state="open", created="2026-12-03", owner="h", parent='["W-7"]')
+    out = read(w, "W-7", "now", gh=([], {}))
+    assert len(out.split()) < 330 and "11 more: open W-7 links" in out and "Put off (14): Candle stand" in out and "10 more, all later" in out
+    assert "Candle 1 is dipped twice" in out or "is dipped twice (D2-" in out
