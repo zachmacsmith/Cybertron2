@@ -71,8 +71,8 @@ CODE = ("cybertron2/", "c2viz/", "tests/", "tools/", "pyproject.toml")
 RUFF = ["--select", "E9,F,B,BLE001", "--ignore", "B023"]                 # default 7
 
 
-def git(*a, cwd=ROOT) -> str:
-    return subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True).stdout
+def git(*a, cwd=None) -> str:
+    return subprocess.run(["git", *a], cwd=cwd or ROOT, check=True, capture_output=True, text=True).stdout
 
 
 def merge_base(ref: str) -> str:
@@ -261,11 +261,11 @@ def compare(args) -> int:
 # ---- stranded ------------------------------------------------------------------------------------------------------------
 
 def item_blobs(ref: str) -> dict:
-    """{path: blob} of the D, Q, C and W items in a tree."""
+    """{path: blob} of the items in a tree."""
     out = {}
     for line in git("ls-tree", "-r", ref, "--", "docs/cybertron2/items/").splitlines():
         meta, path = line.split("\t", 1)
-        if re.match(r"docs/cybertron2/items/[DQCWH][^/]*\.md$", path):
+        if re.match(r"docs/cybertron2/items/[A-Z][^/]*\.md$", path):
             out[path] = meta.split()[2]
     return out
 
@@ -277,6 +277,8 @@ def stranded(args) -> int:
         if ln.startswith(":"):
             meta, path = ln.split("\t", 1)
             ever.add((path, meta.split()[3]))
+    landed = set(git("log", args.main, "--grep", "^Landed-From:", "--format=%(trailers:key=Landed-From,valueonly)").split())
+    last = lambda span, p: (git("log", "-1", "--format=%H %at", span, "--", p).split() + ["", "0"])[:2]      # its last commit, and when written
     refs = [r for r in git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin").split()
             if r not in (args.main, "origin/HEAD", "origin", "origin/vault")
             and not r.endswith("-records")]                                   # the land tool's copies of another branch's commits
@@ -290,6 +292,12 @@ def stranded(args) -> int:
         then = item_blobs(base)
         moved = sorted(p for p in mine if p in main and mine[p] != main[p] and mine[p] != then.get(p)     # changed on the branch,
                        and (p, mine[p]) not in ever)                      # to text main never held (not landed, then moved on)
+        was = {p: last(f"{args.main}..{ref}", p) for p in moved}
+        moved = [p for p in moved if was[p][0] not in landed]                 # merged by hand when it landed: main never held its exact text
+        old = [p for p in moved if was[p][0] and int(was[p][1]) < int(last(args.main, p)[1])]
+        moved = [p for p in moved if p not in old]
+        if old:                                                               # said, since main's later text may have missed it; not a failure
+            lines.append(f"- `{ref}`: {len(old)} changed there before main's own later change, to compare if in doubt ({', '.join(Path(p).stem for p in old[:12])})")
         if new or moved:
             found += len(new) + len(moved)
             ids = lambda ps: ", ".join(Path(p).stem for p in ps[:12]) + (f" and {len(ps) - 12} more" if len(ps) > 12 else "")
