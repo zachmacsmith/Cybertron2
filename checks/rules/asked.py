@@ -7,7 +7,7 @@ from checks.journal import WORD, names
 from checks.rules import Break, NotRead, rule
 
 MEANT = re.compile(r"You mean to sleep[^.]*\.")                                   # the plan repeated back, no reason
-NO_BED = re.compile(r"\b(no bed|no free bed|beds? (was|were|is|are)|every bed|no room|on the floor|would not let|barred|could not (sleep|lie))\b", re.I)
+NO_BED = re.compile(r"\b(no bed|no free bed|beds? (was|were|is|are)|every bed|no room|on the floor|would not let|barred|could not (sleep|lie))\b", re.IGNORECASE)
 
 
 def _at(hist, seq):

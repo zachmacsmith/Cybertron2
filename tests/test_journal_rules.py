@@ -78,7 +78,7 @@ CASES = {                                        # rule: (the fault planted, the
 
 
 def test_every_rule_has_a_planted_fault():
-    assert set(CASES) == set(R.RULES)
+    assert set(CASES) == {k for k, v in R.STATE.items() if v == "trusted"}         # the rest: test_blind_rules.py
 
 
 @pytest.mark.parametrize("name", sorted(CASES))
