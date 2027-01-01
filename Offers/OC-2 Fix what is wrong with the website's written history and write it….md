@@ -12,7 +12,7 @@ updated: "2027-01-01"
 ## The offer
 
 
-**Recommended:** Changed 1 Jan after Zach read it: unclear why the ecology part is there, and no step says what it is, only small decisions and work. New process put to him: the steps first, each as what it was for, what changed, why it moved on; written from aims, decisions and his words, not from every commit; sources under it, not in it; then a reader who has seen nothing else is asked about it. A sample in that form is in the chat; waits for his view of it
+**Recommended:** Zach, 1 Jan: two layers (the shifts at a higher level; each section the decisions made in it, in context), and a system that goes on by itself for new threads without needing him. Put to him: a step is written once, when it ends, and is then fixed; only the current one changes; the lower layer covers decisions, not every entry; the working agent gives the reason when it changes direction; a cold reader and the quote check must pass, and a failure goes to the thread's agent, not to him. Tried on the website first. Waits for his yes
 
 **Default:** ask Zach
 
