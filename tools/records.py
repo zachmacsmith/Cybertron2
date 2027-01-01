@@ -1141,8 +1141,14 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
     if builds:
         p["builds"] = sorted(set(p.get("builds", []) + as_list(builds)), key=num)
     render()
-    git("add", "--", os.path.relpath(ITEMS, ROOT), *[os.path.relpath(v, ROOT) for v in VIEW_FILES.values() if os.path.exists(v)], *paths,
-        *p.get("paths", []))
+    want = [os.path.relpath(ITEMS, ROOT), *[os.path.relpath(v, ROOT) for v in VIEW_FILES.values() if os.path.exists(v)], *paths, *p.get("paths", [])]
+    gone = [f for f in want if not os.path.exists(os.path.join(ROOT, f))]
+    unknown = [f for f in gone if f in paths and not git("ls-files", "--", f).strip() and not git("ls-tree", "-r", "HEAD", "--", f).strip()]
+    if unknown:                                               # git add does nothing at all when one path is unknown, and nobody was told
+        raise SystemExit(f"commit: no such file: {', '.join(unknown)}")
+    git("add", "--", *[f for f in want if f not in gone], check=True)
+    for f in gone:                                            # taken away: staged already, or now
+        git("rm", "-r", "-q", "--cached", "--ignore-unmatch", "--", f, check=True)
     staged = [l for l in git("diff", "--cached", "--name-only", "--no-renames").split("\n") if l]
     if not staged:
         raise SystemExit("nothing staged")
@@ -1184,6 +1190,8 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
             pass
     if rec and landed:
         bring_up(rec)
+    import records_history
+    records_history.say_due(threads)
     return 0
 
 
@@ -1318,7 +1326,7 @@ def _attribution(agent: str = "") -> list:
 
 # ---------------------------------------------------------------------- land (WB-3; DR-2 (2); DE-5)
 # What a records-only pull request may hold: records-automerge.yml merges one that touches nothing else (`records scope`).
-RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides|outlines)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json)$"
+RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides|histories)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json)$"
                        r"|docs/coord/BOARD\.md$|docs/review/)")
 
 
@@ -1466,7 +1474,7 @@ def _land_once(main, ref, picks, to, by_pr, pr, straight=False) -> str:
     attrs = os.path.join(tmp, "attributes")
     views = [os.path.relpath(v, ROOT) for v in VIEW_FILES.values()]
     with open(attrs, "w") as f:                       # the board is append-only: keep both sides; the views are rendered after
-        f.write("docs/coord/BOARD.md merge=union\ndocs/cybertron2/flags/*.jsonl merge=union\n" + "".join(f"{v} merge=keep\n" for v in views))
+        f.write("docs/coord/BOARD.md merge=union\ndocs/cybertron2/flags/*.jsonl merge=union\ndocs/cybertron2/histories/*.jsonl merge=union\n" + "".join(f"{v} merge=keep\n" for v in views))
     cfg = ["-c", f"core.attributesFile={attrs}", "-c", "merge.keep.driver=true", "-c", "merge.keep.name=keep ours"]
 
     def wgit(*a, check=True):
@@ -2054,7 +2062,8 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("open", help="a thread, item, document or entry: one page, more on demand")
     s.add_argument("id")
-    s.add_argument("depth", nargs="?", default="page", choices=["page", "entries", "links", "full"])
+    s.add_argument("depth", nargs="?", default="page", choices=["page", "steps", "step", "entries", "threads", "links", "full"])
+    s.add_argument("rest", nargs="*", help="after step: its number, then entries; after steps: full; after entries: all")
     sub.add_parser("why", help="FILE:LINE, a file, an id or words in the code: what led to it").add_argument("x")
     s = sub.add_parser("since", help="what changed on your threads since you last asked")
     s.add_argument("when", nargs="?", default="")
@@ -2089,10 +2098,18 @@ def main(argv=None) -> int:
     s.add_argument("--since", default="")
     s.add_argument("--dir", default="")
     s.add_argument("--take", default="")
-    s = sub.add_parser("outline", help="a thread's history in phases with reasons: writes a model's task, then --take keeps its answer, checked")
+    s = sub.add_parser("history", help="a thread's history in steps, begun or taken on: writes a model's task, then --take checks its answer")
     s.add_argument("thread")
     s.add_argument("--dir", default="")
     s.add_argument("--take", default="")
+    s = sub.add_parser("turn", help="this thread now does something else: say what, and why")
+    s.add_argument("thread")
+    s.add_argument("now")
+    s.add_argument("--why", required=True)
+    s = sub.add_parser("place", help="commits filed on the wrong thread, or on none, put on theirs")
+    s.add_argument("entries", nargs="+")
+    s.add_argument("--on", required=True)
+    s.add_argument("--why", required=True)
     s = sub.add_parser("precedent", help="how Zach ruled on questions like this one")
     s.add_argument("question")
     s.add_argument("-n", type=int, default=3)
@@ -2263,15 +2280,16 @@ def _run(a) -> int:
     if c == "returns":
         import records_returns
         return records_returns.cmd_returns(a.since, a.dir, a.take)
-    if c == "outline":
-        import records_outline
-        return records_outline.cmd_outline(a.thread, a.dir, a.take)
+    if c in ("history", "turn", "place"):
+        import records_history as Y
+        return {"history": lambda: Y.cmd_history(a.thread, a.dir, a.take), "turn": lambda: Y.cmd_turn(a.thread, a.now, a.why),
+                "place": lambda: Y.cmd_place(a.entries, a.on, a.why)}[c]()
     if c == "runs":
         import records_runs
         return records_runs.cmd_runs(a.thread, a.refresh)
     if c in ("open", "why", "since", "sql"):
         import records_threads as T
-        return {"open": lambda: T.cmd_open(a.id, a.depth), "why": lambda: T.cmd_why(a.x), "since": lambda: T.cmd_since(a.when, a.thread, a.all),
+        return {"open": lambda: T.cmd_open(a.id, a.depth, a.rest), "why": lambda: T.cmd_why(a.x), "since": lambda: T.cmd_since(a.when, a.thread, a.all),
                 "sql": lambda: T.cmd_sql(a.query)}[c]()
     web = Web()
     if c == "tree":
