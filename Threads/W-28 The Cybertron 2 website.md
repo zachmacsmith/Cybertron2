@@ -91,4 +91,5 @@ built and pushed. Publishing a finished run with --push now also builds and uplo
 - [[The run page's files on the Hub tables arranged by day, rather than…|The run page's files on the Hub: tables arranged by day, rather than…]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]
 - [[Threads as running histories, kept up by themselves|Threads as running histories, kept up by themselves]]
+- [[Version lists what Zach wants in the next engine version, pinned…|Version lists: what Zach wants in the next engine version, pinned…]]
 - *and 3 index or audit notes*
