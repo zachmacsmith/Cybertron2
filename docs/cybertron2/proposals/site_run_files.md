@@ -13,7 +13,8 @@ about 0.1 s of small files on a home connection with 9 files in place of about 1
 
 Seven tables a run: `replies`, `messages`, `thinking`, `senses`, `holdings` (a group of rows each ten days), `minds` (a group each person), `map`
 (a group each day). Beside them `index.json` (where each group lies) and `feet.bin` (every table's footer in one file, which saves a trip).
-The page keeps `core.json` and `head.json`. The browser reads them with hyparquet and fzstd (24 KB compressed).
+The page keeps `core.json` and `head.json` (with the map's ground laid out once, by `layout.js`) and takes `more.json` (counts of things held,
+ground, household rules). All of it lies in `runs/<run>/site/`. The browser reads them with hyparquet and fzstd (24 KB compressed).
 
 ## Why: measured 1 Jan 2027
 
@@ -34,6 +35,33 @@ Simulated Hub delays (90 + 60 ms), median of up to three loads, seconds until th
 - On the real Hub a browser can read part of a published table: about 0.2 s a part, the same as a small file, with no extra permission request.
 - The run page's tables are not on the Hub, so the views themselves were not timed there.
 
+## Tried on ten runs, 1 Jan 2027
+
+The builder is `c2viz/site/run_tables/`: `python -m c2viz.site.run_tables RUN...` reads a run from the dataset and writes its files here; it uploads nothing.
+The new site now reads only these files. Times are seconds to a complete view on simulated home broadband (Hub delays 90 + 60 ms).
+
+| Run | Days, people | Files | Charts | Transcript | Profile | Map |
+|---|---|---|---|---|---|---|
+| `m5_opus56`, World 1 | 100, 33 | 9.0 MB | 1.0 | 1.6 | 1.6 | 16.3 |
+| `wealdmarch_10_...`, World 2 | 100, 129 | 21 MB | 1.1 | 1.8 | 1.6 | 8.2 |
+| `m5_haiku45`, World 1 | 37, 19 | 2.7 MB | 0.9 | 1.4 | 1.5 | 17.1 |
+| `m1b_haiku55`, World 3 | 99, 12 | 3.4 MB | 0.9 | 1.4 | 1.5 | 15.1 |
+| `craftlines_fallowmere_haiku55` | 60, 12 | 2.9 MB | 0.8 | 1.4 | 1.4 | 12.9 |
+| `water_runs_models_r1`, nine models | 30, 67 | 5.7 MB | 0.9 | 1.6 | 1.5 | 5.7 |
+| `narrowdale_1_...`, two peoples | 46, 34 | 3.1 MB | 0.9 | 1.4 | 1.4 | 5.6 |
+| `fairwater_4_...`, two peoples | 5, 36 | 0.8 MB | 0.8 | 1.4 | 1.4 | 6.3 |
+| `p1_brookend` | 32, 8 | 0.7 MB | 0.8 | 1.4 | 1.4 | 1.9 |
+| `gp_copper_memory` | 6, 4 | 0.1 MB | 0.8 | 1.3 | 1.3 | 1.8 |
+
+- About 55 views of each run were opened in a browser: none threw or failed to load. In the four largest worlds the map passed the 40 s limit
+  with several pages drawing at once; those times are before its ground was stored.
+- People alive, births and deaths agree with the published charts on every day of every run; food held is within 0.5 meals.
+- The published day files (`viewer/day`) leave some foods out of the store totals in two older runs (up to 90 meals), so food is counted from the
+  goods themselves. The present site's explorer still shows the wrong totals for those runs.
+- Every run together would be about 0.7 GB, going by person-days. A run takes seconds to a few minutes to build; the World 2 run took ten, nine of them
+  drawing map days the dataset lacked (it has 38 of 100).
+- `charts/all.json` (every run's daily numbers) is on the Hub: the home page takes 6 requests in place of 123.
+
 ## Alternatives considered
 
 - Small files: fastest by a little, about 80-175 more a run, of no use to analyses.
@@ -43,7 +71,8 @@ Simulated Hub delays (90 + 60 ms), median of up to three loads, seconds until th
 
 - Which existing tables (`tables/diaries`, `views/messages`, `views/holdings`) and the 100 `viewer/day` files these could replace.
 - Search reads everything said in the run whichever way it is stored.
-- The general builder, tried so far on two runs from scratch scripts.
+- The map's first picture takes 13 to 17 s in the large worlds.
+- When the files are made: with each run published, beside `viewer_publish`. Not wired in until they may go on the Hub.
 
 ## Affects
 
@@ -52,7 +81,8 @@ Simulated Hub delays (90 + 60 ms), median of up to three loads, seconds until th
 ## History
 
 - 2027-01-01: written, after Zach asked whether the earlier storage redesign was not enough, and to build and compare.
+- 2027-01-01: the general builder written and tried on ten runs (Zach: "Yes try on multiple other runs"); the combined charts file added to the Hub.
 
 ## Sources
 
-`docs/review/45_site_run_files/` (the builder, the reader and the timing scripts).
+`docs/review/45_site_run_files/` (the first comparison's builder and reader; the timing, walking and checking scripts).

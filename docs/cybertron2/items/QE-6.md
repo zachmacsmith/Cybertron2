@@ -8,6 +8,6 @@ created: "2026-12-31"
 seq: 248
 parent: ["W-28"]
 table: asks
-text: "Compared 1 Jan (proposals/site_run_files.md): tables arranged by day, 9 files a run, within about 0.1-0.2 s of small files at home, up to about 0.6 s slower on a slow phone. Asked: build the general builder for them, trying it on a third run, and put the combined charts file on the Hub. No run tables go up before the third run is shown."
+text: "The combined charts file is on the Hub since 1 Jan (Zach: yes). The page files (proposals/site_run_files.md) were tried on ten runs: pages open in 1-2 s, totals agree with the charts. Asked 1 Jan: build and upload them for all 183 runs, about 0.7 GB, additions only, nothing existing changed, then open a pull request with a preview of the new site."
 ---
 **Whether to put the new site's extra files on Hugging Face**: Asked 31 Dec: one combined file of every run's daily numbers (about 300 KB as sent), then small files for each run's transcript, profile, holdings and senses (about 80-160 a run) and the map's stored layout. Additions only; nothing existing changes.
