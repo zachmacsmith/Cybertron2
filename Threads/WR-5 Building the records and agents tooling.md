@@ -27,6 +27,7 @@ Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the b
 - under it: [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
 - under it: [[OC-2 Fix what is wrong with the website's written history and write it…|Fix what is wrong with the website's written history and write it… (OC-2)]] (closed)
 - under it: [[OC-3 Make the histories cheap to keep up|Make the histories cheap to keep up (OC-3)]] (closed)
+- under it: [[OC-4 Steps become chapters|Steps become chapters (OC-4)]] (open)
 - under it: [[QC-1 Whether to open a pull request for the records and agents tooling|Whether to open a pull request for the records and agents tooling (QC-1)]] (closed)
 
 
@@ -38,6 +39,7 @@ Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the b
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]]
 - [[OC-2 Fix what is wrong with the website's written history and write it…|Fix what is wrong with the website's written history and write it… (OC-2)]]
 - [[OC-3 Make the histories cheap to keep up|Make the histories cheap to keep up (OC-3)]]
+- [[OC-4 Steps become chapters|Steps become chapters (OC-4)]]
 - [[OR-4 Build agents registering themselves, with every record and commit…|Build agents registering themselves, with every record and commit… (OR-4)]]
 - [[OR-5 Build threads as histories|Build threads as histories (OR-5)]]
 - [[OR-6 Build flags on threads, with replies and channels|Build flags on threads, with replies and channels (OR-6)]]
