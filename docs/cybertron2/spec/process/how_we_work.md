@@ -75,6 +75,11 @@ decision, or the rule it was first written in. A new process decision is added h
 - D5-36: Every bicultural comparison is run as a swapped pair: each arm is also run with the two peoples' models exchanged, so a comparison of two setups is two runs and two comparisons are four.
 - D4-130: What the checks find is kept as leads, built as 37.4's ten changes to the design say (bug_leads.md): a new rule makes no leads until its first hits are read by hand; a lead is a group with the number of cases looked at; leads are rebuilt from the runs, verdicts are kept apart and never overwritten; a match is to a kind of break, never to a whole rule; runs are keyed by commit; the nightly job makes the leads.
 - D4-131: When a bug is marked as fixed, every check whose failures led to it is found and run again, quickly where possible, to see whether they still fail.
+- D4-132: Test worlds (trials, processes, collisions) are small by default, and where a model plays them it is Sonnet 5.6 unless the question is about another model.
+- D4-133: The run rules (pull request 202) and the leads branch are merged, and the leads' nightly job may write what the rules find straight to main.
+- D4-134: Salt fish, which one house cannot make without another's goods, is the next goal of several steps in the trials.
+- D4-135: The sorter of leads runs by itself, and the investigator that gathers evidence on the register's bugs is built.
+- D4-136: The trials' results are kept: one line a try, by engine version, with the runs themselves kept outside the repository.
 
 ## Sources
 

@@ -119,6 +119,8 @@ adding hints to the page until Haiku passes would teach us to write prompts to t
 
 ## History
 
+- 1 Jan 2027: accepted in part: D4-134 (Salt fish, which one house cannot make without another's goods, is the next goal).
+- 1 Jan 2027: accepted in part: D4-132 (Test worlds (trials, processes, collisions) are small by default, and where a mo).
 - **1 Jan 2027:** asked for by Zach ("having suites of specific smaller worlds where we force people to use the mechanics or see if they will at
   different levels"); six trials built and tried; written up.
 - **1 Jan 2027, second part:** chains added at Zach's asking, with the weir as the first.
