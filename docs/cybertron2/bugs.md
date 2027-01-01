@@ -100,7 +100,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Players**
 
-- A step is left marked aborted in the journal though the day went on with its answers (B4-16; engine, suspected, small; has it: 0.1.1; not checked: 0.1.0)
+- A morning stopped and resumed can lose private words and skip people's talk, and be left marked aborted (B4-16; engine, suspected, small; has it: 0.1.1; not checked: 0.1.0)
 
 **Property**
 
@@ -192,4 +192,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:774e8bb82a-->
+<!--made:36b01b30f7-->
