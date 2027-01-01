@@ -546,7 +546,7 @@ def _inside(key, a, es) -> list:
 def _ask_reader(d, key, h) -> int:
     """A model that has seen nothing else reads the upper layer."""
     _write(d, "history.txt", PROJECT + "\n\n" + plain_steps(h))
-    _write(d, "ask.txt", "Steps " + ", ".join(map(str, key["ask"])) + "\n")
+    _write(d, "ask.txt", "Steps " + ", ".join(map(str, key["ask"])) + ", as they are numbered in history.txt\n")
     print("Now a reader that has seen none of the work:")
     return _task(d, key, READER)
 
@@ -680,7 +680,7 @@ def standing(c, t) -> str:
     if not h:
         return ""
     new = len(_newer(c, t, h["read_to"]))
-    return f"history, {len(h['steps'])} steps, by a model: " + "; ".join(f"{k} {s['title']}" for k, s in enumerate(h["steps"], 1)) + f". Read it: open {t} steps" + (f" ({new} entries are newer)" if new else "")
+    return f"history, {len(h['steps'])} steps: " + "; ".join(f"{k} {s['title']}" for k, s in enumerate(h["steps"], 1)) + f". Read it: open {t} steps" + (f" ({new} entries are newer)" if new else "")
 
 
 def connections(c, t) -> dict:
@@ -729,7 +729,7 @@ def cmd_read(t, what, rest) -> int:
             for k, s in enumerate(h["steps"], 1):
                 out += ["", f"{k}. {s['title']} ({span(s)})", para(s), *inside(s, k, t)]
             return T.cap(out, f"{late}a model's reading: an id in it opens the record", 6000)
-        return T.cap([f"{t}, by a model"] + plain_steps(h).split("\n"), f"More: {late}open {t} step N | steps full | threads | entries", 900)
+        return T.cap([f"{t}, as its agents tell it" if h["steps"][-1].get("by") else f"{t}, by a model"] + plain_steps(h).split("\n"), f"More: {late}open {t} step N | steps full | threads | entries", 900)
     try:
         k = int(rest[0])
         s = h["steps"][k - 1] if k > 0 else None

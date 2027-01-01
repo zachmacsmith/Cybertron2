@@ -138,7 +138,7 @@ def test_a_step_its_agent_wrote_is_read_cold_and_said_again_once(w, tmp_path):
     work(w, 3)
     step(w, {"aim": "Light.", "now": NOW, "ended": "Done.", "next": {"title": "Selling", "for": "A surplus."}})
     history(w, tmp_path)
-    assert (tmp_path / "ask.txt").read_text() == "Steps 1\n"
+    assert (tmp_path / "ask.txt").read_text() .startswith("Steps 1, as")
     out = answer(w, tmp_path, heard(1, s1=["wick"]))
     assert "not clear" in out and "--mend 1" in out and "unclear" not in kept(w)["steps"][0]
     step(w, {"changed": "People can see at night."}, "--mend", "1")
