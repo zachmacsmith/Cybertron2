@@ -33,6 +33,7 @@ paused after day 30 (20 Nov, Zach: 'Let it finish day 29 and 30'): 42 alive, 22 
 - [[A lesson is in the teacher's craft|A lesson is in the teacher's craft]]
 - [[Five monoculture worlds for 200-day runs|Five monoculture worlds for 200-day runs]]
 - [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]
+- [[The now view what is true of a thread, and of the project, at this…|The "now" view: what is true of a thread, and of the project, at this…]]
 - [[Resume from the last finished day, without replay|Resume from the last finished day, without replay]]
 - [[Shared units food value, weight and work on one basis|Shared units: food value, weight and work on one basis]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]

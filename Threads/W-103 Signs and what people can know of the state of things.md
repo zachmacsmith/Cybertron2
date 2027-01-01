@@ -37,6 +37,7 @@ survey.md and design.md done; awaiting Zach's choices on the ten ranked addition
 - [[L-180 Signs to design before building|Signs to design before building (L-180)]]
 - [[L-194 Signs that cross an edge to the next place|Signs that cross an edge to the next place (L-194)]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
+- [[The now view what is true of a thread, and of the project, at this…|The "now" view: what is true of a thread, and of the project, at this…]]
 - [[A stable engine for comparative runs everything built so far tidied…|A stable engine for comparative runs: everything built so far tidied…]]
 - [[Live run 1 the rebuilt fishing world against the old prompt and the…|Live run 1: the rebuilt fishing world against the old prompt and the…]]
 - [[What more people could be shown when they observe a thing a design|What more people could be shown when they observe a thing: a design]]

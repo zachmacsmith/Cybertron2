@@ -10,7 +10,7 @@ updated: "2027-01-01"
 > what is true of a thread, and of the whole project, at this moment: what is shown, what is missing
 
 
-**Status:** discussion (1 Jan 2027). Nothing built.
+**Status:** discussion (1 Jan 2027). A first now view is built by the build chat on `claude/records-build`, not merged ([[WR-5 Building the records and agents tooling|WR-5]]); this file says what it should gain.
 **Owner:** critic · **Thread:** [[WR-3 Threads as running histories|WR-3]]. **Builds on:** `threads_as_history.md` ("Now is separate from then"), the written histories ([[WR-5 Building the records and agents tooling|WR-5]], [[OC-3 Make the histories cheap to keep up|OC-3]]).
 
 ## Summary
@@ -22,7 +22,12 @@ single action an agent does would have to update their current state" (spelling 
 
 So: **now is a view and holds nothing.** Agents record events, as they do already: a question opened, a decision, a merge. Now is worked out from those each time it is looked at, so it cannot be out of date with them. The typed "next" line stays, as a dated note and not as a state (Zach, below).
 
-## What it shows today
+## The view already built (`open [[W-28 The Cybertron 2 website|W-28]] now`, 1 Jan, 18:57)
+
+It gives the next note in full, the decisions that hold, the chapter under way, open questions and what is put off, in plain sentences. It was made while this was being written, and covers about half of it. **Missing from it:** work in flight (pull request 202 is not on [[W4-5 How the engine's checks, their worlds, documents and results are…|W4-5]]'s
+page), what the thread waits on, the threads under it, the next note's date, and past plans. So: add these to it, and build no second view.
+
+## What `open [[W-28 The Cybertron 2 website|W-28]]` showed before it
 
 | Line | From | Good? |
 |---|---|---|
@@ -71,7 +76,25 @@ day*, so it is never wrong, only old:
 
 **Its past is kept already.** Each version is in git, and the records' database has 896 over 135 threads since 20 Nov (the website's has 97). No command shows them but `sql`. To add: `open [[W-28 The Cybertron 2 website|W-28]] plans`, each change of plan with its date and what became of it:
 - **done**, **dropped** or **unknown**. Code says done or dropped only where the note names an item that has since closed; the rest is unknown until the agent writes the history step, which should say what was planned and left, and why.
-- most versions are one plan reworded. Code joins those that share most of their words.
+- most versions are one plan reworded. Code joins those that share most of their words, or name the same records. 377 of the 896 name one, so at most about four in ten can have their end worked out.
+- **Where they are seen,** in three places, each one step deeper: on the now page one line, the plan before this one and what became of it; in the history, each chapter ends with what was planned and left, which is where a person reads it; and the full list by `open [[W-28 The Cybertron 2 website|W-28]] plans`, newest first.
+  Every wording stays in git and is not shown.
+
+**A next note names what it is about, where a record exists** (Zach, 1 Jan: "Should the next refer to specific things then? Like if it is saying we should be building X, it is referring to the logged offer, or the past related decisions etc?"). Three parts a link can play:
+
+| | Names | Then code can say |
+|---|---|---|
+| **do** | an offer, a thing put off, a thread, a bug | done or dropped, when it closes |
+| **waits on** | a question, a pull request, a run, another thread | free to go, when it is answered or merged |
+| **because** | a decision | the plan may be out of date, if the decision is replaced |
+
+*Of 79 live next notes:* 56 already name a record, 9 more only a pull request or a document, 14 neither. The 23 without a record, read one by one: about a third are not a next step at all but a report of what was done; a few point to a question that exists and is not named ([[W-103 Signs and what people can know of the state of things|W-103]] and [[Q-90 The signs design's eight choices|Q-90]]); the rest are either a small step ("read the
+remaining hits by hand") or a question to Zach that was never opened ("stop here or play on", [[W-58 The runs world with a model to each household|W-58]]). So:
+- written as a sentence, with the id after what it describes, as everywhere ([[D2-254 Everything shown to Zach names each question, proposal, thread or…|D2-254]]); code reads the ids, nobody fills in a form;
+- **a wait on Zach must name its question;** the commit says so and shows the thread's open ones to choose from;
+- **a small step stays plain words.** No record is made only to be pointed at: that would fill the records with chores;
+- a report of what was done is not a next step: that is the last entries' job;
+- it works both ways: opening an offer shows which threads have it as their next step, and "the next step of nobody" becomes a list of its own.
 
 **What no event holds,** such as "half-way through, the second test fails and I think it is the clock", is a **handover note**: one dated entry, when an agent stops or before its context is summarised. It is never updated. Now shows the last one only while it is
 newer than the work after it.
@@ -108,7 +131,7 @@ How it got here is the history's, which is written, because the past does not ch
 
 ## Order
 
-1. The thread's view, by code, beside the old one on three threads; then the past plans.
+1. Add to the view already built: in flight, waits, the note's date, past plans; tried on three threads. Then the links in next notes.
 2. The project page, tried on Zach for a few days.
 3. The test: a fresh agent given only the view says what it would do next and what it must not do.
 
@@ -132,6 +155,7 @@ How it got here is the history's, which is written, because the past does not ch
 - **1 Jan 2027:** written from Zach's question.
 - **1 Jan 2027, later:** now is only a view, at Zach's correction; the written standing and next are gone, and the view was tried by script on the live threads.
 - **1 Jan 2027, later still:** the next note kept, dated, with its past versions shown, at Zach's word.
+- **1 Jan 2027, evening:** links in next notes, and where past plans are seen, at Zach's questions; the build chat's own view found, so this becomes additions to it.
 
 ## Sources
 

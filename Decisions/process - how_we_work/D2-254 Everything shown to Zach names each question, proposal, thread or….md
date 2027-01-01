@@ -21,4 +21,5 @@ conversation (20 Nov: "can each question and proposal etc. be referred to by its
 
 
 ## Mentioned by
+- [[The now view what is true of a thread, and of the project, at this…|The "now" view: what is true of a thread, and of the project, at this…]]
 - *and 1 index or audit notes*
