@@ -51,4 +51,4 @@ Written by the agents at work on it, or by a model from the thread's entries whe
 - 3.3 **Only the 101 notes still open were put on threads.** Instead of: All 550 loose records.
   Why: Most of the rest are decisions from before threads existed: placing them would be guesswork nobody would use.
 
-0 other entries, mostly smaller work: records open WR-5 chapter 3 entries
+2 other entries, mostly smaller work: records open WR-5 chapter 3 entries
