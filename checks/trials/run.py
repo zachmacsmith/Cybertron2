@@ -14,6 +14,7 @@ from pathlib import Path
 
 from checks.journal import Journal
 from checks.trials import LEVELS, world
+from checks.trials import levels as has
 
 LOOK = {"script": "the mechanic", "told": "the acts as written, or the page around them", "wants": "how the page shows the way to do it",
         "need": "the reason to do it, or whether the model sees it"}
@@ -87,7 +88,7 @@ def verdict(rows) -> list:
 def main(names, levels, models, times, out=None, js=None, jobs=4) -> list:
     from checks.trials.village import TRIALS
     out = out or tempfile.mkdtemp(prefix="trials_")
-    todo = [(t.name, lv, m, n) for t in TRIALS if not names or t.name in names for lv in levels
+    todo = [(t.name, lv, m, n) for t in TRIALS if not names or t.name in names for lv in levels if lv in has(t)
             for m in (models if lv != "script" else models[:1]) for n in range(times)]
     with ProcessPoolExecutor(jobs) as ex:
         rows = [f.result() for f in [ex.submit(one, a, b, c, out, n) for a, b, c, n in todo]]

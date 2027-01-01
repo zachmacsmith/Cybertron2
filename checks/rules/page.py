@@ -192,6 +192,9 @@ def refused(j):
                 yield Break(day + 1, who, f"refused for having no {g} in hand; held at least {low:.3g} all day", g)
 
 
+WHY_HUNGRY = re.compile(r"^Last night[^\n]*(kept back|keeps[^\n]* for others|(keeps?|held|holds) (it|that|this|the food|some|them)? ?back|not to be eaten)|With no lit fire", re.MULTILINE)
+
+
 @rule("hungry beside food", "nobody misses a meal beside food of their own house, unless told what kept it back", "the message names the rule (wiki: food, going hungry)", state="trial")
 def beside(j):
     if not j.data:
@@ -199,17 +202,19 @@ def beside(j):
     items, so = j.data.get("ITEMS") or {}, mornings(j)[0]
     missed = {(c.a["ref"][1], c.day) for c in j.changes if c.primitive == "set" and c.a["ref"][0] == "person" and c.a["field"] == "missed" and c.a["value"]}
     missed -= {(c.a["ref"][1], c.day) for c in j.changes if c.primitive == "set" and c.a.get("field") == "slept_out" and c.a.get("value")}   # no fire there
+    eve = {(q.who, q.day): q.message for q in reversed(j.asked) if q.kind == "evening"}
     for q in j.asked:
         if q.kind != "decision" or not q.step.endswith("decide") or (q.who, q.day - 1) not in missed or q.day not in so:
             continue
-        home = [(i, n) for i, (n, h) in j.buildings.items() if h and h == (j.households.get(q.who) or [(0, None)])[-1][1] and f"{n} this morning" in q.message]
+        there = eve.get((q.who, q.day - 1), "")                          # who came in at nightfall, or was elsewhere, could not eat from it
+        home = [(i, n) for i, (n, h) in j.buildings.items() if f"You are at {n} for the evening." in there and h and h == (j.households.get(q.who) or [(0, None)])[-1][1] and f"{n} this morning" in q.message]
         for i, n in home:
             look()
             lit = re.search(re.escape(n) + r" this morning:[^\n]*the fire lit last night", q.message)
             value = {g: float(x.get("food") or 0) if lit or not x.get("cook") else float(x.get("raw") or 0) for g, x in items.items()}
             food = {g: amt for g, amt in so[q.day].get(f"stock:{i}", {}).items() if value.get(g)}
             worth = sum(amt * value[g] for g, amt in food.items())
-            if worth > 2 and not re.search(r"kept back|(keeps?|held|holds) (it|that|this|the food|some|them)? ?back|not to be eaten", (re.search(r"^Last night.*$", q.message, re.MULTILINE) or [""])[0]):
+            if worth > 2 and not WHY_HUNGRY.search(q.message):
                 top = sorted(food, key=lambda g: -food[g] * value[g])[:3]
                 yield Break(q.day, q.who, f"missed a meal at {n}, which held {worth:.1f} meals in the morning ({', '.join(f'{food[g]:.1f} {g}' for g in top)}); no reason given", "told there was not enough" if "not enough for everyone" in q.message else "told there was nothing more")
 

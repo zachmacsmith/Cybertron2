@@ -48,6 +48,7 @@ GAVE = row("transfer", src="hands:Bob", dst="hands:Ann", item="grain", qty=2, ca
 OWES = row("agree", node="A", rec={"made_by": ["Ann", "Bob"], "status": "open", "legs": []}, result="A7")
 LEGS = {"made_by": ["Ann", "Bob"], "status": "done", "legs": [{"item": "grain", "qty": 2, "when": {"now": True}, "from": "Ann", "to": "Bob"}]}
 BARGAIN = row("agree", node="A", rec=LEGS, result="A8", cause={"actor": "Bob", "verb": "accept"})
+HOME = asks("Ann", "evening", text="You are at Reed House for the evening. With you: Bob.")
 HUNGRY = [person("missed", 1), WORK]
 TELL = [{"to": "Bob", "text": LONG}]
 STAGES = [person("stage", "elder", 20 + d, who=w) for w, d in (("Ann", 0), ("Bob", 0))]
@@ -83,8 +84,8 @@ CASES = {                                        # rule: (the fault planted, the
     "no goods in hand": (made([row("create", dst="hands:Cat", item="grain", qty=1)], [asks("Ann", "evening", text="## Your day\n- Refused: move: there is no grain in your hands\n")]),
                          made([row("destroy", src="hands:Ann", item="grain", qty=8, result=8)],
                               [asks("Ann", "evening", text="## Your day\n- Refused: move: there is no grain in your hands\n")])),
-    "hungry beside food": (made(HUNGRY, [page("Ann", "- Reed House this morning: quiet.\nLast night you ate nothing: there was nothing more you could eat.")]),
-                           made(HUNGRY, [page("Ann", "- Reed House this morning: quiet.\nLast night you ate nothing: rule 1 kept back the grain.")])),
+    "hungry beside food": (made(HUNGRY, [HOME, page("Ann", "- Reed House this morning: quiet.\nLast night you ate nothing: there was nothing more you could eat.")]),
+                           made(HUNGRY, [HOME, page("Ann", "- Reed House this morning: quiet.\nLast night you ate nothing: rule 1 kept back the grain.")])),
     "gift told": (made([GAVE], [asks("Ann", "evening"), page("Ann", "- a quiet night")]),
                   made([GAVE], [asks("Ann", "evening"), page("Ann", "- Bob gave 2 grain to Ann")])),
     "debt told": (made([OWES], [page("Ann", "nothing owed")]), made([OWES], [page("Ann", "- A7: you owe Bob 2 grain")])),

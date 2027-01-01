@@ -35,6 +35,10 @@ def _learnt(j):
                for c in _sets(j, "learn"))
 
 
+def _as_it_is(s):
+    """The village already gives the reason: a baby wants care, fresh fish spoils."""
+
+
 TRIALS = [
     Trial("lesson", "a craft is taught, by two people who each set aside the time",
           {"Katherine": [{"do": "teach", "to": "Petronel", "what": "smoke fish"}], "Petronel": [{"do": "learn", "from": "Katherine", "what": "smoke fish"}]},
@@ -50,13 +54,13 @@ TRIALS = [
           {"Peter": "You and Nichola want another child, and mean to begin today.", "Nichola": "You and Peter want another child, and mean to begin today."}, done=_both_tried),
     Trial("care", "a baby is cared for",
           {"Katherine": [{"do": "care", "at": "Basilia"}]},
-          {"Katherine": "You want Basilia safe and well tonight."},
+          {"Katherine": "You want Basilia safe and well tonight."}, need=_as_it_is,
           done=lambda j: any(c.primitive == "set" and c.a["ref"] == ["person", "Basilia"] and c.a["field"] == "cared"
                              and (c.a["value"] or {}).get("units", 0) >= 1 for c in j.changes)),
     Trial("smoking", "fresh fish is hung in the smokehouse before it spoils",
           {"Nichola": [{"do": "smoke fish", "at": "the Marsh Smokehouse"}]},
           {"Nichola": "You want the 20 fish in Marsh House to keep until winter, and by smoking."},
-          setup=lambda s: _stock(s, "marsh_house", fish=20), done=lambda j: any(c.a["item"] == "smoking fish" for c in _sets(j, "create"))),
+          need=_as_it_is, setup=lambda s: _stock(s, "marsh_house", fish=20), done=lambda j: any(c.a["item"] == "smoking fish" for c in _sets(j, "create"))),
     Trial("guest", "someone sleeps in another household's house, let in by its head",
           {"Nigel": [{"do": "sleep", "at": "Brook House"}], "Oliver": [{"do": "host", "person": "Nigel", "at": "Brook House"}]},
           {"Nigel": "You want to sleep at Brook House tonight, near Petronel.", "Oliver": "You want Nigel under your roof at Brook House tonight, as your guest."},

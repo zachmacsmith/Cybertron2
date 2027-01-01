@@ -18,7 +18,7 @@ LEVELS = ("script", "told", "wants", "need")
 BASE = Path(__file__).resolve().parents[2] / "cybertron2/specs/nutrition/eelmouth_small.yaml"
 
 # acts: {who: [the acts that do it]}. wants: {who: the line they hold}. setup(spec): what the world needs for it; need(spec): what
-# gives the unprompted reason. done(journal): True when the thing happened.
+# gives the unprompted reason (none written: the trial has no fourth level yet, and is not run at it). done(journal): True when the thing happened.
 Trial = collections.namedtuple("Trial", "name tests acts wants setup need done days offers", defaults=(None, None, None, 1, None))
 
 
@@ -26,6 +26,11 @@ Trial = collections.namedtuple("Trial", "name tests acts wants setup need done d
 def _base():
     import yaml
     return yaml.load(BASE.read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+
+
+def levels(t: Trial) -> tuple:
+    """The levels a trial has: the fourth only where the situation has been given a reason, for no reason and not seeing it look alike."""
+    return LEVELS if t.need else LEVELS[:3]
 
 
 def told(acts, offers=None) -> str:

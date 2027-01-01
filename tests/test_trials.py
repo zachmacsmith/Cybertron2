@@ -12,6 +12,7 @@ def rows(tmp_path_factory):
     return T.main([], ["script"], ["bot"], 1, str(tmp_path_factory.mktemp("trials")))
 
 
+@pytest.mark.slow
 def test_every_mechanic_works_when_the_acts_are_written_out(rows):
     assert {r["trial"]: r["done"] for r in rows} == {t.name: True for t in TRIALS}, [r.get("error") for r in rows]
 
