@@ -7,7 +7,7 @@ state: active
 created: "2026-12-27"
 seq: 188
 parent: ["WR-4"]
-next: "Building: histories in two layers, kept up by themselves (Zach, 1 Jan: yes), tried on the website thread (W-28) first; other threads are not begun until he has read that one. Then the 550 loose decisions, asks and notes, estimated 250,000 tokens. Also waiting: WR-6's loader on arch and c2viz; OC-1 on returns Zach names"
+next: "Histories in two layers built and tried on the website thread (docs/cybertron2/histories/W-28.md); code on the branch claude/records-build, no pull request yet. Waits on Zach: whether that history is clear and true; then whether other threads are begun (30 hold 30 entries or more; about 375,000 tokens for the first, most of it each agent's own start-up; an update is two agents). Then the 550 loose decisions, asks and notes. Also waiting: WR-6's loader on arch and c2viz; OC-1 on returns Zach names"
 notes: "27 Dec: pieces 4 to 9 built and tested on claude/records-build, not merged. 7, returning ideas: over four readings by a middle model, seven of eight known returns found; three of the seven were found only under the task's earlier wording and not tried again; the eighth (Q-82, trying and learning, against L-103) missed each time it was read, three times. 8, precedents: the known ruling is among the eight shown for 14 of 20 questions, in the top three for 13. 9, sweep: end to end on a copy, stopped at once when nothing was new; its triage was cautious (0 of 10 called dead or ruled, though the 27 Dec triage called Q-24a dead and Q-29 ruled). Left out: role files, stopping an agent, a pull-request check on commit names, model-written phases, looking-back notes, channels, the bug sweep, other registers"
 started: 27 Dec
 table: in_progress
