@@ -1143,28 +1143,152 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
     render()
     git("add", "--", os.path.relpath(ITEMS, ROOT), *[os.path.relpath(v, ROOT) for v in VIEW_FILES.values() if os.path.exists(v)], *paths,
         *p.get("paths", []))
-    staged = [l for l in git("diff", "--cached", "--name-only").split("\n") if l]
+    staged = [l for l in git("diff", "--cached", "--name-only", "--no-renames").split("\n") if l]
     if not staged:
         raise SystemExit("nothing staged")
-    typ = typ or infer_type(staged)
-    if not threads and typ != "upkeep":
+    here = git("symbolic-ref", "-q", "--short", "HEAD").strip()
+    off = here != "main" and bool(git("remote").strip())            # on main the push is the landing; with no remote there is no main to go to
+    alone = {f for f in [*paths, *p.get("paths", [])] if is_record_path(f)} | {f for f in staged if is_record_path(f) and not f.startswith("docs/review/")}
+    rec = [f for f in staged if off and (f in alone or any(f.startswith(x.rstrip("/") + "/") for x in alone))]
+    code = [f for f in staged if f not in rec]
+    if not threads and (typ or infer_type(staged)) != "upkeep":
         raise SystemExit("commit: name a thread (--thread W-n), or --type upkeep (D2-235)")
-    main = threads[0] if threads else ""
-    typed = re.match(r"(" + "|".join(TYPES) + r") (" + ID_RE + r"|[\w./-]+):", msg)
-    subject = msg if typed else f"{typ} {main}: {msg}".replace(" : ", ": ")
-    prob = _check_commit_problem(subject, body or "")
-    if prob:
-        raise SystemExit("commit: " + prob)
     att = [ATTRIBUTION] if ATTRIBUTION else _attribution(agent)
-    text = subject + ("\n\n" + body if body else "") + "\n\n" + "\n".join(trailers(agent, threads, p, card["code"]) + att)
-    r = subprocess.run(["git", "commit", "-q", "-F", "-"], cwd=ROOT, input=text, text=True, capture_output=True)
-    if r.returncode:
-        raise SystemExit(r.stderr + r.stdout)
-    try:
-        os.remove(PENDING)
-    except OSError:
-        pass
-    print(git("log", "--oneline", "-1").strip())
+
+    def text(files, events):
+        kind = typ if typ and not (rec and code and events) else infer_type(files)             # in two parts, --type is the code's
+        typed = re.match(r"(" + "|".join(TYPES) + r") (" + ID_RE + r"|[\w./-]+): ?(.*)", msg, re.S)
+        m, main = (typed.group(3), typed.group(2)) if typed and rec and code and events else (msg, threads[0] if threads else "")
+        subject = m if typed and m is msg else f"{kind} {main}: {m}".replace(" : ", ": ")
+        prob = _check_commit_problem(subject, body or "")
+        if prob:
+            raise SystemExit("commit: " + prob)
+        return subject + ("\n\n" + body if body else "") + "\n\n" + "\n".join(trailers(agent, threads, events or {"builds": p.get("builds")}, card["code"]) + att)
+    marked = [f for f in rec if os.path.exists(os.path.join(ROOT, f)) and re.search(rb"^(<<<<<<<|>>>>>>>) ", open(os.path.join(ROOT, f), "rb").read(), re.M)]
+    if marked:
+        raise SystemExit(f"commit: two versions are still in {', '.join(marked)}: settle the lines between <<<<<<< and >>>>>>>")
+    for_code = text(code, {} if rec else p) if code else ""                                    # refused, if it is, before anything is sent
+    landed = True
+    if rec:
+        git("reset", "-q", "--", *rec)
+        landed = _straight_to_main(rec, text(rec, p or {"threads": threads}))
+    if code:
+        r = subprocess.run(["git", "commit", "-q", "-F", "-"], cwd=ROOT, input=for_code, text=True, capture_output=True)
+        if r.returncode:
+            raise SystemExit(r.stderr + r.stdout)
+        print(git("log", "--oneline", "-1").strip() + (" (the code, here)" if rec else ""))
+    if landed:
+        try:
+            os.remove(PENDING)
+        except OSError:
+            pass
+    if rec and landed:
+        bring_up(rec)
+    return 0
+
+
+def _straight_to_main(rec, text) -> bool:
+    """The record files as they stand in this checkout, as one commit on main (WR-8): this branch gets no commit of them. Whether main took it."""
+    import tempfile
+    git("fetch", "-q", "origin", "main", check=True)
+    if unlanded():                                                                             # those a branch held from before go first
+        cmd_land()
+    with tempfile.TemporaryDirectory() as tmp:
+        def g(*a, stdin=None):
+            r = subprocess.run(["git", *a], cwd=ROOT, env={**os.environ, "GIT_INDEX_FILE": os.path.join(tmp, "index")}, input=stdin, capture_output=True, text=True)
+            if r.returncode:
+                raise SystemExit(f"commit: git {a[0]}: {r.stderr.strip()}")
+            return r.stdout.strip()
+        g("read-tree", "HEAD")
+        g("add", "-A", "--", *rec)
+        c = g("commit-tree", g("write-tree"), "-p", "HEAD", "-F", "-", stdin=text)             # on no branch: what is played onto main
+    for _ in range(8):
+        was = git("rev-parse", "origin/main").strip()
+        try:
+            done = _land_once("main", "origin/main", [(c, rec, [])], None, False, True, straight=True)
+        except Clash as e:                                                                     # main's text taken here, and both sides written into the files
+            bring_up(rec)
+            for f, t in e.args[1].items():
+                os.makedirs(os.path.dirname(os.path.join(ROOT, f)), exist_ok=True)
+                open(os.path.join(ROOT, f), "wb").write(t)
+            raise SystemExit(f"commit: main has changed the same lines of {', '.join(e.args[0])}. Nothing was committed. Both versions are in the file, between "
+                             "<<<<<<< (main's) and >>>>>>> (yours): settle them, and run the same command again.") from None
+        git("fetch", "-q", "origin", "main", check=True)
+        if done:
+            print(git("log", "-1", "--format=%h %s", "origin/main").strip() if done.startswith("landed") else "", done, sep="\n")
+            return True
+        if git("rev-parse", "origin/main").strip() == was:                                     # refused, not overtaken
+            print(_land_once("main", "origin/main", [(c, rec, [])], None, True, True, straight=True)
+                  + "\nThe push to main was refused, so they go by that pull request. Until it is merged your edits stay in the files here, uncommitted")
+            return False
+    raise SystemExit("commit: main kept moving. Nothing was committed and your edits are in the files: run it again")
+
+
+def bring_up(rec=()) -> None:
+    """This checkout given the records main now has. Main is merged when it brings documents alone; when it would bring code, only the records are
+    taken, as main has them, so that a branch held to one engine, or a run being played here, never has its code changed by a record."""
+    held = [f for f in rec if git("ls-tree", "HEAD", "--", f).strip()]
+    if held:
+        git("checkout", "-q", "HEAD", "--", *held)
+    for f in rec:
+        if f not in held and os.path.exists(os.path.join(ROOT, f)):
+            os.remove(os.path.join(ROOT, f))
+    brings = [f for f in git("diff", "--name-only", "HEAD...origin/main").split("\n") if f]
+    if all(f.startswith("docs/") for f in brings):
+        r = subprocess.run(["git", "merge", "-q", "--no-edit", "origin/main"], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode == 0:
+            return
+        subprocess.run(["git", "merge", "--abort"], cwd=ROOT, capture_output=True)
+    take_records(rec)
+
+
+def take_records(also=()) -> list:
+    """The records as main has them, in one commit here; not those changed in this checkout and not committed, nor those a commit here has and main
+    never had."""
+    ever = on_main_ever("origin/main", "docs")
+    mine = {p: m.split()[2] for m, p in (x.split("\t", 1) for x in git("ls-tree", "-r", "HEAD", "--", "docs").split("\n") if x)}
+    dirty = {x[3:] for x in git("status", "--porcelain", "--no-renames", "--", "docs").split("\n") if x}
+    fs = [f for f in git("diff", "--name-only", "--no-renames", "HEAD", "origin/main", "--", "docs").split("\n")
+          if f and (MAIN_ONLY.match(f) or f in also) and f not in dirty and (f not in mine or (f, mine[f]) in ever)]
+    there = set(git("ls-tree", "-r", "--name-only", "origin/main", "--", "docs").split("\n"))
+    for k in range(0, len(fs), 200):
+        some = [f for f in fs[k:k + 200] if f in there]
+        gone = [f for f in fs[k:k + 200] if f not in there]
+        if some:
+            git("checkout", "-q", "origin/main", "--", *some, check=True)
+        if gone:
+            git("rm", "-q", "--", *gone, check=True)
+    if fs:
+        text = f"upkeep: the records as main has them ({git('rev-parse', '--short=9', 'origin/main').strip()})\n\n" + "\n".join([f"Agent: {agent_name()}"] + ([ATTRIBUTION] if ATTRIBUTION else []))
+        r = subprocess.run(["git", "commit", "-q", "--only", "--pathspec-from-file=-", "-m", text], cwd=ROOT, input="\n".join(fs), capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit("records: main has your records, but this checkout could not take them: " + (r.stderr or r.stdout))
+    return fs
+
+
+def cmd_sync(alone=False) -> int:
+    """Main merged into this branch, its records as main has them wherever the two clash (a record is only ever written on main, so main's is the newer);
+    --alone: the records without the code."""
+    git("fetch", "-q", "origin", "main", check=True)
+    if alone:
+        print(f"{len(take_records())} record file(s) taken as main has them")
+        return 0
+    ever = on_main_ever("origin/main", "docs")
+    mine = {p: m.split()[2] for m, p in (x.split("\t", 1) for x in git("ls-tree", "-r", "HEAD", "--", "docs").split("\n") if x)}
+    r = subprocess.run(["git", "merge", "--no-commit", "--no-ff", "origin/main"], cwd=ROOT, capture_output=True, text=True)
+    if not git("rev-parse", "-q", "--verify", "MERGE_HEAD").strip():
+        print((r.stdout + r.stderr).strip())
+        return r.returncode
+    there = set(git("ls-tree", "-r", "--name-only", "origin/main", "--", "docs").split("\n"))
+    for f in git("diff", "--name-only", "--no-renames", "origin/main", "--", "docs").split("\n"):
+        if f and MAIN_ONLY.match(f) and (f not in mine or (f, mine[f]) in ever):
+            git(*(("checkout", "origin/main", "--", f) if f in there else ("rm", "-q", "-f", "--", f)), check=True)
+    left = [f for f in git("diff", "--name-only", "--diff-filter=U").split("\n") if f]
+    if left:
+        print("merged but for these, to settle by hand, then git add and git commit: " + ", ".join(left))
+        return 1
+    git("commit", "-q", "--no-edit", check=True)
+    print("main merged: " + git("log", "-1", "--format=%h").strip())
     return 0
 
 
@@ -1194,12 +1318,39 @@ def _attribution(agent: str = "") -> list:
 
 # ---------------------------------------------------------------------- land (WB-3; DR-2 (2); DE-5)
 # What a records-only pull request may hold: records-automerge.yml merges one that touches nothing else (`records scope`).
-RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides)/|docs/cybertron2/(OPEN|WORK|DECISIONS|README|bugs)\.md$"
+RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides|outlines)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json)$"
                        r"|docs/coord/BOARD\.md$|docs/review/)")
+
+
+# Of those, what may be written on main only (WR-8). Not docs/review: its charts and scripts are made with the code they measure, and some are
+# large; they may go either way, and `land` takes them.
+MAIN_ONLY = re.compile(RECORD_RE.pattern.replace("|docs/review/", ""))
 
 
 def is_record_path(path: str) -> bool:
     return bool(RECORD_RE.match(path))
+
+
+def cmd_on_main(base) -> int:
+    """The record files that merging this branch would change on main (WR-8): refused, unless it holds nothing but records, which is how they go when a
+    push to main is refused. Read from the merge itself, so a record main has moved past, or has as it is here, is none."""
+    r = subprocess.run(["git", "merge-tree", "--write-tree", "--name-only", "--no-messages", base, "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode > 1:
+        raise SystemExit(f"on-main: the merge could not be read: {r.stderr.strip()}")
+    tree, *clash = [x for x in r.stdout.split("\n") if x]
+    brings = [f for f in git("diff", "--name-only", "--no-renames", base, tree, check=True).split("\n") if f]
+    bad = [f for f in brings if MAIN_ONLY.match(f)]
+    if clash:
+        print(f"It conflicts with main in {', '.join(clash[:8])}: run `python3 tools/records.py sync` on this branch first")
+        return 1
+    if not bad or all(is_record_path(f) for f in brings):
+        print("It changes no record on main")
+        return 0
+    print(f"**Merging this would change {len(bad)} record file(s) on main, and records go to main only, not by a branch (WR-8).** On the branch run "
+          "`python3 tools/records.py land`, which puts them there, then run this check again. To drop them instead: `git checkout origin/main -- FILE`.\n")
+    for f in bad[:20]:
+        print(f"- {f}")
+    return 1
 
 
 def cmd_scope(base) -> int:
@@ -1302,8 +1453,12 @@ def cmd_land(main="main", to=None, by_pr=False, pr=True, dry=False) -> int:
     raise SystemExit(f"land: {main} kept moving; run land again")
 
 
-def _land_once(main, ref, picks, to, by_pr, pr) -> str:
-    """Play the picks onto main and push: what was done, or "" if main did not take the push."""
+class Clash(Exception):
+    """Main changed the same lines: (the files, {each record file: its text with both sides in it})."""
+
+
+def _land_once(main, ref, picks, to, by_pr, pr, straight=False) -> str:
+    """Play the picks onto main and push: what was done, or "" if main did not take the push. `straight`: one commit made for main, on no branch."""
     import shutil
     import tempfile
     tmp = tempfile.mkdtemp(prefix="records-land-")
@@ -1335,6 +1490,8 @@ def _land_once(main, ref, picks, to, by_pr, pr) -> str:
             for v in views:
                 wgit("checkout", "HEAD", "--", v, check=False)
             stuck = [f for f in wgit("diff", "--name-only", "--diff-filter=U").stdout.split("\n") if f]
+            if stuck and straight:
+                raise Clash(stuck, {f: open(os.path.join(wt, f), "rb").read() for f in rec if f not in views and os.path.exists(os.path.join(wt, f))})
             if stuck and subprocess.run(["git", "merge-base", "--is-ancestor", ref, "HEAD"], cwd=ROOT).returncode:
                 raise SystemExit(f"land: {c[:8]} does not apply to {main} cleanly: {', '.join(stuck)}. Merge {main} into this "
                                  "branch, settle those files, commit, and land again.")
@@ -1344,7 +1501,7 @@ def _land_once(main, ref, picks, to, by_pr, pr) -> str:
                 break
             if not wgit("diff", "--cached", "--name-only").stdout.strip():
                 continue
-            msg = git("log", "-1", "--format=%B", c).rstrip("\n") + f"\nLanded-From: {c}\n"
+            msg = git("log", "-1", "--format=%B", c).rstrip("\n") + ("\n" if straight else f"\nLanded-From: {c}\n")
             author = git("log", "-1", "--format=%an <%ae>", c).strip()
             r = subprocess.run(["git", "commit", "-q", "--no-verify", f"--author={author}", "-F", "-"], cwd=wt, input=msg,
                                text=True, capture_output=True)
@@ -1362,11 +1519,11 @@ def _land_once(main, ref, picks, to, by_pr, pr) -> str:
         if wgit("diff", "--cached", "--name-only").stdout.strip():
             wgit("commit", "-q", "--no-verify", "--amend", "--no-edit")
         if not by_pr:
-            return f"landed {len(made)} commit(s) on {main}" if wgit("push", "-q", "origin", f"HEAD:refs/heads/{main}",
+            return f"landed {len(made)} commit(s) on {main}" if wgit("push", "-q", "--no-verify", "origin", f"HEAD:refs/heads/{main}",
                                                                       check=False).returncode == 0 else ""
         here = git("rev-parse", "--abbrev-ref", "HEAD").strip()
         to = to or f"{here}-records"
-        wgit("push", "-q", "--force", "origin", f"HEAD:refs/heads/{to}")
+        wgit("push", "-q", "--force", "--no-verify", "origin", f"HEAD:refs/heads/{to}")
         done = f"pushed {len(made)} commit(s) to {to}"
         if pr:
             body = ("Records only (DR-2 (2)): landed from `" + here + "` by `records land`. records-automerge.yml rebases it onto "
@@ -1419,7 +1576,7 @@ def merge_blocks(pr, runs) -> list:
     if pr.get("draft"):
         out.append("it is a draft")
     if pr.get("mergeable") is not True:
-        out.append("it conflicts with main: bring it up to date" if pr.get("mergeable") is False
+        out.append("it conflicts with main: bring it up to date (on its branch: records sync)" if pr.get("mergeable") is False
                    else "GitHub has not worked out yet whether it conflicts: try again in a minute")
     if not any(r["name"] == "all-checks" for r in runs):
         out.append("all-checks has not run on its newest commit" + (": merge main into it, which holds that check" if runs else ", nor has anything else"))
@@ -1452,16 +1609,6 @@ def cmd_merge(n, said, thread) -> int:
               f"commit_title=build {m.group(1)}: {pr['title'][:120]} (pull request {n})", "-f", f"commit_message={body}")
     print(f"merged pull request {n} as {got['sha'][:9]}")
     return 0
-
-
-def land_after_commit() -> None:
-    """A commit's records go on to main at once (DE-5). A failure is said and left to the stop check; the commit stands."""
-    if git("rev-parse", "--abbrev-ref", "HEAD").strip() == "main" or not git("remote").strip():
-        return                                              # on main the push is the landing
-    try:
-        cmd_land()
-    except SystemExit as e:
-        print(f"NOT ON MAIN YET: {e}\nThe commit stands here. Settle that, then: python3 tools/records.py land")
 
 
 def main_news() -> list:
@@ -1913,6 +2060,9 @@ def main(argv=None) -> int:
     s.add_argument("when", nargs="?", default="")
     s.add_argument("--thread", default="")
     s.add_argument("--all", action="store_true")
+    s = sub.add_parser("runs", help="the published runs and the threads they were made for")
+    s.add_argument("thread", nargs="?", default="")
+    s.add_argument("--refresh", action="store_true", help="read them again from the Hub")
     sub.add_parser("sql", help="the records as a database, read only").add_argument("query", nargs="?", default="")
     sub.add_parser("tree").add_argument("id")
     sub.add_parser("area").add_argument("name")
@@ -1937,6 +2087,10 @@ def main(argv=None) -> int:
         s.add_argument("--" + f, default="")
     s = sub.add_parser("returns", help="new work against older notes: writes a model's task, then --take its answers as flags")
     s.add_argument("--since", default="")
+    s.add_argument("--dir", default="")
+    s.add_argument("--take", default="")
+    s = sub.add_parser("outline", help="a thread's history in phases with reasons: writes a model's task, then --take keeps its answer, checked")
+    s.add_argument("thread")
     s.add_argument("--dir", default="")
     s.add_argument("--take", default="")
     s = sub.add_parser("precedent", help="how Zach ruled on questions like this one")
@@ -1990,14 +2144,16 @@ def main(argv=None) -> int:
     s.add_argument("--parent")
     s.add_argument("--proposal")
     s.add_argument("--series")
-    s = sub.add_parser("commit")
+    s = sub.add_parser("commit", help="records written on main itself, whatever the branch; code committed here")
     s.add_argument("-m", required=True)
     s.add_argument("--type", choices=TYPES)
     s.add_argument("--thread")
     s.add_argument("--body")
     s.add_argument("--builds", help="comma-separated ids the code implements, e.g. D2-229,W-48")
     s.add_argument("paths", nargs="*")
-    s.add_argument("--no-land", action="store_true", help="leave its records on this branch (they land by default: DE-5)")
+    s = sub.add_parser("sync", help="main merged into this branch, with its records wherever the two clash")
+    s.add_argument("--alone", action="store_true", help="the records without main's code, for a branch held to one engine")
+    sub.add_parser("on-main", help="the records that merging this into BASE would change there (the pull request's check, WR-8)").add_argument("base")
     s = sub.add_parser("land", help="record commits on this branch to main (WB-3, DE-5)")
     s.add_argument("--main", default="main")
     s.add_argument("--pr", action="store_true", help="by a records-only pull request, not a push to main")
@@ -2033,6 +2189,9 @@ def main(argv=None) -> int:
 
 def _run(a) -> int:
     c = a.cmd
+    if c in ("brief", "new", "set", "commit"):
+        import records_agents
+        records_agents.install_hook()
     if c in ("new", "set", "link", "close", "decide", "commit", "bug", "change"):
         sync_from_views()
     if c == "migrate":
@@ -2064,10 +2223,11 @@ def _run(a) -> int:
         cmd_decide(a.rule, a.area, a.quote, a.closes, a.replaces, a.parent, a.proposal, a.series)
         return 0
     if c == "commit":
-        r = cmd_commit(a.m, a.type, a.thread, a.paths, a.body, a.builds)
-        if not a.no_land:
-            land_after_commit()
-        return r
+        return cmd_commit(a.m, a.type, a.thread, a.paths, a.body, a.builds)
+    if c == "sync":
+        return cmd_sync(a.alone)
+    if c == "on-main":
+        return cmd_on_main(a.base)
     if c == "land":
         return cmd_land(a.main, a.to, a.pr or a.no_pr, not a.no_pr, a.dry)
     if c == "merge":
@@ -2103,6 +2263,12 @@ def _run(a) -> int:
     if c == "returns":
         import records_returns
         return records_returns.cmd_returns(a.since, a.dir, a.take)
+    if c == "outline":
+        import records_outline
+        return records_outline.cmd_outline(a.thread, a.dir, a.take)
+    if c == "runs":
+        import records_runs
+        return records_runs.cmd_runs(a.thread, a.refresh)
     if c in ("open", "why", "since", "sql"):
         import records_threads as T
         return {"open": lambda: T.cmd_open(a.id, a.depth), "why": lambda: T.cmd_why(a.x), "since": lambda: T.cmd_since(a.when, a.thread, a.all),

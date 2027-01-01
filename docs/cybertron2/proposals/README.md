@@ -377,6 +377,7 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | [precedents.md](precedents.md) | how Zach has ruled before, with words, reason and weight, for agents that cannot ask; triage of open questions | critic | discussion |
 | [regular_sweeps.md](regular_sweeps.md) | weekly sweeps over old threads and runs, what comes out of them, and the registers builders read | critic | discussion |
 | [bug_register.md](bug_register.md) | each bug one formatted entry, a new kind of record, so tools can search and link them; bugs.md made from them | 37.4 (written by critic) | partly accepted: DR-3, DR-5 |
+| [bug_leads.md](bug_leads.md) | what the checks find, kept as leads, sorted into the bug register by one agent and looked into by another | 37.4 (written up by critic) | discussion |
 | [settings_answered.md](settings_answered.md) | every optional setting answered by every world, and counted; none silently off | critic | accepted: DR-6, DR-7, DR-8 |
 | [moments.md](moments.md) | acts that meet resistance, pressing on, and fights decided step by step; adds to within_day_wakes.md | arch (written by critic) | discussion |
 | [engine_lines.md](engine_lines.md) | a frozen engine for benchmark runs beside the one being rebuilt; every version a published run used tagged and runnable; runs labelled by what they are for; the published runs' versions measured | critic, for arch and bench | discussion |
@@ -530,6 +531,7 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 8 Dec | society separate from physics; D4-34's line on claims and agreements as records outdated (the split itself still open) | accepted in part: DA-17 | [architecture_society.md](architecture_society.md) |
 | 23 Dec | Runs stored and published in three layers: checkpoints in pieces stored once, tables for questions, chart files and a catalogue for the website | accepted: DE-1 | [run_data_interface.md](run_data_interface.md) |
 | 24 Dec | Comparisons of models: world setups, named sets of them, models chosen when viewing; the website's compare page | accepted: DE-4 | [run_data_interface.md](run_data_interface.md) |
+| 1 Jan | A run's page files: tables arranged by day, for every published run | accepted: DE-7 | [site_run_files.md](site_run_files.md) |
 | 24 Dec | Runs in one flat list, named by the engine from start, world and models, with an id each; an experiments table in the repository groups them | accepted: DE-2, DE-3 | [run_data_interface.md](run_data_interface.md) |
 | 27 Dec | one structure for the engine's checks, their worlds, documents and results; rules read from any run's journal | discussion | [test_infrastructure.md](test_infrastructure.md) |
 | 27 Dec | threads as running histories, captured by code, tidied by a model, explained by agents; trial on the website thread | discussion | [threads_as_history.md](threads_as_history.md) |

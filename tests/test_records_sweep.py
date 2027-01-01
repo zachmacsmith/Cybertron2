@@ -62,6 +62,7 @@ def test_a_sweep_end_to_end_and_the_next_stops_at_once(one, tmp_path):
     assert not os.path.exists(tmp_path / "b") and sh(one, "git", "status", "--porcelain") == before
     # the next says what became of the last one's flags
     rec(one, ME, "settle", "FD-1", "--why", "night work burns tallow now")
+    rec(one, ME, "commit", "-m", "settled", "--type", "record", "--thread", "W-1")
     push(one, "build W-1: tallow burnt\n\nThread: W-1")
     assert "Give one agent" in rec(one, ME, "sweep", "--dir", str(tmp_path))
     (tmp_path / "triage.jsonl").write_text("")
