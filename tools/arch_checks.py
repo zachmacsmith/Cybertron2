@@ -28,6 +28,10 @@ protected (default 1): each subcommand prints Markdown for the run's summary.
                        CI runs the whole suite on every change in N parallel jobs (default 4, revised: builder_review.md §5).
   scope --base REF     whether a change since REF could alter how a world plays: prints engine=true or engine=false. Only the paths in
                        APART (records tools and their tests, documents) are known not to; anything else, and any doubt, is true.
+  carry --before SHA --head SHA
+                       whether a push to a pull request added documents alone, so that the checks of the commit before it still speak for
+                       the code: prints carry=<that commit's run> or carry= (none). `carry --wait RUN` waits for that run and passes or
+                       fails as it did.
 
 Run from the repository root:  python3 tools/arch_checks.py <load|guard|compare> [--base origin/main] [--strict]
 """
@@ -698,6 +702,41 @@ def scope(args) -> int:
     return 0
 
 
+DOCUMENTS = re.compile(r"^(docs/|\.claude/|(CLAUDE|README)\.md$)")       # narrower than APART: the records' tools are code, and have tests
+
+
+def carried(paths, runs):
+    """The run whose verdict a push may take, or None: it changed documents alone, and the commit before it was checked, or is being."""
+    if not paths or not all(DOCUMENTS.match(p) for p in paths):
+        return None
+    known = [r for r in runs if r["status"] != "completed" or r["conclusion"] in ("success", "failure", "timed_out")]
+    return max(known, key=lambda r: r["id"])["id"] if known else None            # one cancelled says nothing: then all is run
+
+
+def _api(path):
+    import os
+    r = subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}"], capture_output=True, text=True)
+    return json.loads(r.stdout) if r.returncode == 0 else {}
+
+
+def carry(args) -> int:
+    import time
+    if args.wait:
+        for _ in range(180):                                               # 45 minutes: longer than any job may take
+            r = _api(f"actions/runs/{args.wait}")
+            if r.get("status") == "completed":
+                print(f"this push added documents alone; the code before it: {r['conclusion']} ({r['html_url']})")
+                return 0 if r["conclusion"] == "success" else 1
+            time.sleep(15)
+        print(f"run {args.wait} did not end")
+        return 1
+    r = subprocess.run(["git", "diff", "--name-only", "--no-renames", args.before, args.head], cwd=ROOT, capture_output=True, text=True)
+    paths = r.stdout.split("\n")[:-1] if r.returncode == 0 else []
+    got = carried(paths, _api(f"actions/workflows/ci.yml/runs?event=pull_request&head_sha={args.before}").get("workflow_runs", [])) if paths else None
+    print(f"carry={got or ''}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -734,9 +773,13 @@ def main() -> int:
     a.add_argument("--index", type=int, required=True)
     a.add_argument("--of", type=int, required=True)
     sub.add_parser("scope").add_argument("--base", default="origin/main")
+    a = sub.add_parser("carry")
+    a.add_argument("--before", default="")
+    a.add_argument("--head", default="")
+    a.add_argument("--wait", default="")
     args = ap.parse_args()
     return {"load": load, "guard": guard, "compare": compare, "stranded": stranded, "behaviour": behaviour, "determinism": determinism,
-            "selfcheck": selfcheck, "_play": play, "shard": shard, "scope": scope}[args.cmd](args)
+            "selfcheck": selfcheck, "_play": play, "shard": shard, "scope": scope, "carry": carry}[args.cmd](args)
 
 
 if __name__ == "__main__":
