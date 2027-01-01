@@ -15,3 +15,7 @@ The craft list tells one who knows weirs '20 timber, 10 withies, 12 units of wor
 
 ## Linked
 - parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[Mechanic trials small worlds that force one mechanic, and place a…|Mechanic trials: small worlds that force one mechanic, and place a…]]

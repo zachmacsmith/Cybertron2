@@ -9,7 +9,7 @@ updated: "2027-01-01"
 
 *active · 37.4 · touched 1 Jan (365 days ago)*
 
-> **Next:** Zach decides on 37.4's ten changes to the design (in bug_leads.md); nothing is built before that
+> **Next:** Zach's word to merge the run rules (PR 202) and then the leads branch, whose nightly job writes to main; then a sorter that runs by itself; then the investigator
 
 ## What it is
 Zach's idea, 1 Jan: 'possible leads' of different types, filled by the nightly checks and by the invariant checks on runs as they publish; an agent woken from time to time to sort them (known bug, new possible bug, false positive); the same or another to look for evidence for and against each bug; a store for the next engine version. His words in full, his seven asks and a design: docs/cybertron2/proposals/bug_leads.md
@@ -28,12 +28,14 @@ started
 - under it: [[D4-130 What the checks find is kept as leads, built as 37.4's ten changes to…|What the checks find is kept as leads, built as 37.4's ten changes to… (D4-130)]] (live)
 - under it: [[D4-131 When a bug is marked as fixed, every check whose failures led to it…|When a bug is marked as fixed, every check whose failures led to it… (D4-131)]] (live)
 - under it: [[Q4-6 Which of 37.4's ten changes to the leads design to take|Which of 37.4's ten changes to the leads design to take (Q4-6)]] (closed)
+- under it: [[Q4-9 May the nightly job write what the run rules find straight to main|May the nightly job write what the run rules find straight to main (Q4-9)]] (open)
 
 
 ## Mentioned by
 - [[D4-130 What the checks find is kept as leads, built as 37.4's ten changes to…|What the checks find is kept as leads, built as 37.4's ten changes to… (D4-130)]]
 - [[D4-131 When a bug is marked as fixed, every check whose failures led to it…|When a bug is marked as fixed, every check whose failures led to it… (D4-131)]]
 - [[Q4-6 Which of 37.4's ten changes to the leads design to take|Which of 37.4's ten changes to the leads design to take (Q4-6)]]
+- [[Q4-9 May the nightly job write what the run rules find straight to main|May the nightly job write what the run rules find straight to main (Q4-9)]]
 - [[OR-12 Leads from the checks, an agent that sorts them into the bug…|Leads from the checks, an agent that sorts them into the bug… (OR-12)]]
 - [[Leads what the checks find, sorted into the bug register by an…|Leads: what the checks find, sorted into the bug register by an…]]
 - [[Mechanic trials small worlds that force one mechanic, and place a…|Mechanic trials: small worlds that force one mechanic, and place a…]]

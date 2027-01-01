@@ -15,3 +15,7 @@ One with a rough idea of a craft uses more (by 1.7). Peter was told 50 timber an
 
 ## Linked
 - parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[Mechanic trials small worlds that force one mechanic, and place a…|Mechanic trials: small worlds that force one mechanic, and place a…]]

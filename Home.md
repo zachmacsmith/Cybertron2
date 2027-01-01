@@ -66,9 +66,9 @@
 - [[W4-6 More invariants for a run's journal, written blind from the wiki and…|More invariants for a run's journal, written blind from the wiki and… (W4-6)]]  
   next: Twenty blind rules built on claude/blind-rules (not merged); six new bugs logged. Left: read the trial rules'…
 - [[W4-7 Small worlds that test one mechanic at several levels, so a failure…|Small worlds that test one mechanic at several levels, so a failure… (W4-7)]]  
-  next: Six trials built and tried on Haiku; proposal mechanic_trials.md written. Left: reasons for the four trials…
+  next: Zach's choice of the next chain; then a need level for the weir
 - [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]]  
-  next: Zach decides on 37.4's ten changes to the design (in bug_leads.md); nothing is built before that
+  next: Zach's word to merge the run rules (PR 202) and then the leads branch, whose nightly job writes to main; then…
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  

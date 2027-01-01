@@ -19,3 +19,4 @@ updated: "2027-01-01"
 
 ## Mentioned by
 - [[The bug register as entries|The bug register as entries]]
+- [[Mechanic trials small worlds that force one mechanic, and place a…|Mechanic trials: small worlds that force one mechanic, and place a…]]
