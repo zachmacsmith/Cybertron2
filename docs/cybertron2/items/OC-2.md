@@ -9,6 +9,7 @@ seq: 73
 parent: ["WR-5"]
 default: ask Zach
 default_on: "2027-01-08"
+notes: "Zach, 1 Jan, also: an agent can ask for the step summaries, one section, all of it, a section's entries, or the thread's connections to other threads. Today: all entries and item links work; sections and a list of connected threads do not exist"
 recommend: "Zach, 1 Jan: two layers (the shifts at a higher level; each section the decisions made in it, in context), and a system that goes on by itself for new threads without needing him. Put to him: a step is written once, when it ends, and is then fixed; only the current one changes; the lower layer covers decisions, not every entry; the working agent gives the reason when it changes direction; a cold reader and the quote check must pass, and a failure goes to the thread's agent, not to him. Tried on the website first. Waits for his yes"
 table: offers
 ---
