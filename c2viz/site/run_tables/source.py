@@ -109,12 +109,21 @@ def fetch(name: str, cache: Path, repo: str, revision: str) -> Run:
     from huggingface_hub import HfFileSystem, hf_hub_download
     fs, base, at = HfFileSystem(), f"datasets/{repo}@{revision}/runs/{name}", Path(cache) / "runs" / name
     there = {p.split(f"/runs/{name}/", 1)[1] for p in fs.find(base)}
-    small = [f for f in there if f in ("run.json", "manifest.json", "views/messages.parquet") or f in {f"journal/{t}.parquet" for t in JOURNAL} | {f"tables/{t}.parquet" for t in TABLES}]
+    small = ({"run.json", "manifest.json", "tables/index.json", "views/messages.parquet"} | {f"journal/{t}.parquet" for t in JOURNAL}
+             | {f"tables/{t}.parquet" for t in TABLES}) & there
     get = lambda f: None if (at / f).exists() else hf_hub_download(repo_id=repo, filename=f"runs/{name}/{f}", repo_type="dataset", revision=revision, local_dir=cache)
     with ThreadPoolExecutor(8) as ex:
         list(ex.map(get, small))
     run = Run(at, Published(base, fs))
     n = len({s for s, _ in run.done if s.endswith(".memory")})
+    exported = json.loads((at / "manifest.json").read_text())["exported"]
+    if json.loads((at / "tables" / "index.json").read_text())["of"] != exported:   # published again since, its tables left as they were: made here
+        from cybertron2.engine import tables as TB
+        tmp = Path(cache) / "lean" / f"{name}.tables"
+        TB.write(run.far, tmp, exported)
+        shutil.rmtree(at / "tables")
+        shutil.move(tmp / "runs" / name / "tables", at / "tables")
+        shutil.rmtree(tmp)
     days = [f for f in there if f.startswith("viewer/day/")]
     if run.days() < n:
         if len(days) >= n:

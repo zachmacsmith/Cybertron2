@@ -106,7 +106,8 @@ class Published:
         with self.open(path) as f:
             for b in pq.ParquetFile(f).iter_batches(batch_size=20000, columns=columns):
                 keep = [i for i, v in enumerate(b.column(columns[0]).to_pylist()) if only(v)]
-                yield from b.take(keep).to_pylist()
+                if keep:                                                        # (an empty list has no type to take by)
+                    yield from b.take(keep).to_pylist()
 
     def ends(self) -> tuple:
         """The first checkpoint's world and the last finished day's."""
