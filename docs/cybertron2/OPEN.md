@@ -393,7 +393,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QD-1<!--r:bf4776--> | **Which half of transport to design first: shared tracks and bridges (who pays for what everyone uses), or carriers who take others' goods (who can be trusted)** | | agent-D |
 | QD-2<!--r:87a9f9--> | **Whether a journey should name the load it takes, with the rest left at home, or only the small fixes to what people are told be made** | | agent-D |
 | QD-3<!--r:b36711--> | **Whether the ox cart with its tracks or the river comes next, once what people are told is right** | | agent-D |
-| QC-3<!--r:bedf39--> | **Whether to merge the records tooling on claude/records-build: one sweep for the checks, loose notes on threads, and the now page with work in flight, waits and past plans** | | Zach |
+| ~~QC-3~~<!--r:101698--> | **(Closed 1 Jan: merged 1 Jan as pull request 207.)** **Whether to merge the records tooling on claude/records-build: one sweep for the checks, loose notes on threads, and the now page with work in flight, waits and past plans** | | Zach |
 | QC-4<!--r:53c4f9--> | **Whether the sweep of the records runs weekly by itself, or when the critic's brief says enough is new** | | Zach |
 
 ## Offers and promises
