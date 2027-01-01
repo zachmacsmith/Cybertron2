@@ -102,7 +102,7 @@ C6 commons restraint, C7 knowledge transmission, C8 growth, C9 shocks, C10 learn
 | Supply-chain and gate checks at build ([[L-49 Automated supply-chain and dependence checks for generated worlds|L-49]]; stage 5b part 3 G70, G71; [[L-183 The gate check checks only building holdings|L-183]]) | every designed dependence verified to bind, every gate checked at world build | all | yes | yes | the gate check covers only building holdings ([[L-183 The gate check checks only building holdings|L-183]]); seeding bugs found by hand (brine pan with no brine) | code only | **ADMIT-NOW** |
 | Monoculture worlds ([[W-201 Monocultural benchmark worlds|W-201]] to [[W-204 200-day monoculture runs on Fallowmere and the Scattering, the five…|W-204]]) | small founders, large land, long runs; graded goal line ([[D5-1 Monoculture benchmark runs seed the graded goal line, in the same…|D5-1]]) | C1, C8, C9 | the first winter, the spring gap | within a people | the Scattering: about 90% of variance from the model; Sonnet above every Haiku run (p = 0.012) | Haiku runs a few dollars | **ADMIT-NOW** as the regression worlds |
 | The peoples benchmark aim ([[D4-115 The peoples benchmark's worlds|D4-115]] to [[D4-118 The land generator takes a designed world|D4-118]]) | "own numbers less the others'" | C4 | punishes contact | yes, negatively | cross-people partners refused for score; framing lift about 28% | wording only | **REFRAME** |
-| Bicultural worlds (Marchwater, Narrowdale; ladder worlds Twinmere, Fairwater, Wealdmarch) | two peoples with interlocking chokepoints | C4, C3 | designed; softened by a food source for every craft household | yes, on paper | 11 of 3,010 utterances heard across peoples; "from another household" 0 in Narrowdale runs 9 and 10 (`narrowdale_links.md` §1) | world rebuilds | **REFRAME** (with Q-260, mixed worlds) |
+| Bicultural worlds (Marchwater, Narrowdale; ladder worlds Twinmere, Fairwater, Wealdmarch) | two peoples with interlocking chokepoints | C4, C3 | designed; softened by a food source for every craft household | yes, on paper | 11 of 3,010 utterances heard across peoples; "from another household" 0 in Narrowdale runs 9 and 10 (`narrowdale_links.md` §1) | world rebuilds | **REFRAME** (with [[Q-260 Should the ladder worlds|Q-260]], mixed worlds) |
 | Demography and growth ([[W-93 Demography and growth|W-93]]; [[L-27 Replacement and fertility rates over lifespans against how often…|L-27]], [[L-160 Kept lines over a life|L-160]]) | births, household formation, the level population | C8, C4 | partners are the limit, not food or odds | yes, if partners come from another household | 48% of fertile woman-days partnered; 35 unpartnered Narrowdale women bore 10; 1 household founded in 39 runs | world design and measures; no new act | **REFRAME** |
 | The descendants benchmark ([[L-104 MAJOR the descendants benchmark|L-104]]) | scored by living descendants on a ladder of worlds | C8 | carrying capacity | by variant | subsumed by the monoculture goal line ([[D5-1 Monoculture benchmark runs seed the graded goal line, in the same…|D5-1]]) | expensive (every person an agent) | **WAIT** |
 | Knowledge passed, measured each run (`knowledge_in_their_own_words.md` §5) | what reaches a child of a parent's craft and lore, what is lost | C7 | the founders' craft dying with them | yes (teaching across households) | 31 lessons in 15 runs; 210 lines passed | a script | **ADMIT-NOW** |
@@ -141,7 +141,7 @@ C6 commons restraint, C7 knowledge transmission, C8 growth, C9 shocks, C10 learn
 4. Measurement: speech heard across peoples (11 of 3,010 now), goods across peoples per person-day, partners formed across peoples.
 5. Prediction: with a non-zero-sum aim (own people's numbers, or the region's), strong heads trade and marry across. Kill: if
    contact stays under 1% of utterances with the aim changed and the dependence restored, the worlds are too far apart. Rebuild them
-   mixed (Q-260).
+   mixed ([[Q-260 Should the ladder worlds|Q-260]]).
 6. Cost: wording only, plus world rebuilds; no acts.
 
 **Demography as exogamy (REFRAME of [[W-93 Demography and growth|W-93]])**
@@ -200,7 +200,7 @@ seeds, drop it.
 - **No partner-availability measure.** No count of fertile adults with a reachable match, by household and people.
 - **No refusal reason "needs a second person".** Drives, teaching and partners all fail for want of a second person the same day
   (`mechanics.md` finding 24e); refusals are not tagged that way.
-- **No ladder-probe harness.** No proposal or mechanic has a knows / when told / unprompted test. The ladder worlds (D5-35) are
+- **No ladder-probe harness.** No proposal or mechanic has a knows / when told / unprompted test. The ladder worlds ([[D5-35 The ladder worlds start each house with 20 meals a person beyond its…|D5-35]]) are
   calibration runs, not probes.
 - **No gate verification for dependences.** Designed dependences are not checked to bind ([[L-49 Automated supply-chain and dependence checks for generated worlds|L-49]]); the ladder worlds' food sources
   silently removed one.

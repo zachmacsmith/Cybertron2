@@ -1,6 +1,17 @@
 # All threads
 
 ## Open
+- [[W-235 Why World 1's Opus 5.6 village did so well|Why World 1's Opus 5.6 village did so well (W-235)]] (queued)
+- [[W-234 Repeat runs for spread|Repeat runs for spread (W-234)]] (queued)
+- [[W-233 Wealdmarch 100 days, newer against older heads, swapped|Wealdmarch 100 days, newer against older heads, swapped (W-233)]] (active)
+- [[W-232 Fallowmere and the Scattering with the 5.6 models|Fallowmere and the Scattering with the 5.6 models (W-232)]] (active)
+- [[W-231 Directing weaker agents|Directing weaker agents (W-231)]] (active)
+- [[W-230 Wealdmarch Sonnet 5.5 heads runs, one after the other, each to day…|Wealdmarch Sonnet 5.5 heads runs, one after the other, each to day… (W-230)]] (paused)
+- [[W-227 Paired runs on the D5-35 ladder worlds|Paired runs on the D5-35 ladder worlds (W-227)]] (active)
+- [[W-226 Overnight 14 Dec|Overnight 14 Dec (W-226)]] (active)
+- [[W-225 The Scattering, Fable 5.2 heads with Haiku 5.5 rest|The Scattering, Fable 5.2 heads with Haiku 5.5 rest (W-225)]] (queued)
+- [[W-222 Narrowdale's Opus-heads arm|Narrowdale's Opus-heads arm (W-222)]] (active)
+- [[W-220 Repeat runs to measure variation|Repeat runs to measure variation (W-220)]] (active)
 - [[W-211 Marchwater's first runs|Marchwater's first runs (W-211)]] (paused)
 - [[W-210 Design the first bicultural world|Design the first bicultural world (W-210)]] (queued)
 - [[W-204 200-day monoculture runs on Fallowmere and the Scattering, the five…|200-day monoculture runs on Fallowmere and the Scattering, the five… (W-204)]] (active)
@@ -84,7 +95,12 @@
 - [[WE-1 Records reach main by themselves|Records reach main by themselves (WE-1)]] (active)
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]] (active)
 
-## Closed (107)
+## Closed (112)
+- [[W-229 Wealdmarch with no peoples and the monoculture worlds' goal|Wealdmarch with no peoples and the monoculture worlds' goal (W-229)]]
+- [[W-228 All-Haiku control for the Wealdmarch FableOpus pair|All-Haiku control for the Wealdmarch Fable/Opus pair (W-228)]]
+- [[W-224 Narrowdale Fable heads against Opus heads, a bicultural swap pair…|Narrowdale Fable heads against Opus heads, a bicultural swap pair… (W-224)]]
+- [[W-223 Engine versions and a running log of every engine change and why, on…|Engine versions and a running log of every engine change and why, on… (W-223)]]
+- [[W-221 Narrowdale's all-Haiku 5.5 monoculture arm|Narrowdale's all-Haiku 5.5 monoculture arm (W-221)]]
 - [[W-219 Fallowmere with each household head on Fable 5.2 and the rest on…|Fallowmere with each household head on Fable 5.2 and the rest on… (W-219)]]
 - [[W-218 Opus-heads arms rerun on the code their worlds' 5.5 arms ran on|Opus-heads arms rerun on the code their worlds' 5.5 arms ran on (W-218)]]
 - [[W-217 All-Haiku 5.5 controls of Fallowmere|All-Haiku 5.5 controls of Fallowmere (W-217)]]

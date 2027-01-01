@@ -60,7 +60,7 @@ unless another source is named. Ladder rungs: K = knows it, T = does it when tol
 | Old age, sudden adult illness, rats | Elders' death odds rise with age; an adult's sudden illness, up to ×3 with rats (life.py:501-525; stores.py:335-344) | C9, C7 | The lifespan forces turnover; the illness is invisible | No | Hunger caused 70 to 80% of deaths, illness 10 to 14%. The same founders die on the same days in every run (Gilbert on day 6 in all 7 Narrowdale runs) | n/a | None | **FIX** |
 | Join and admit | Ask to join a household; its head admits (verbs.py:51-52) | C8, C4 | The only way for the survivors of a dying house to live | Yes | 12 joined, 16 admits | U: rare | About 60 words | **KEEP** |
 | Found and leave a household | Start your own household; leave yours (verbs.py:53-54) | C8 | None binds: no house gets crowded in any world | Weak | 1 founded, 3 left | Not measured | About 40 words | **FREEZE** |
-| Heads, heirs, succession | The named heir takes over, else the eldest adult; 2 days to name a head (life.py:548-560); the head's model passes with the seat (life.py:143-160) | C5 (inside the household) | None (it is how the heads arms are run) | No | 205 namings. The Hunters went 19 days without a head-model player (Q-259) | n/a | About 50 words | **FIX** |
+| Heads, heirs, succession | The named heir takes over, else the eldest adult; 2 days to name a head (life.py:548-560); the head's model passes with the seat (life.py:143-160) | C5 (inside the household) | None (it is how the heads arms are run) | No | 205 namings. The Hunters went 19 days without a head-model player ([[Q-259 A household whose other members are all dead never gets a new head|Q-259]]) | n/a | About 50 words | **FIX** |
 | The household book and meals | Standing rules: keep floors, what is eaten first, shares, fallbacks; the shared store (book.py:1-36) | C1, C3, C10 | None. It is automation | No | About 2,400 rules. 7 of Fallowmere's 14 extinct households died with food kept back by a floor. The share of work done by rules and fallbacks separates the models (Haiku 0.32) | U: Opus sets 160 rules, Sonnet 5.5 sets 2 | 177 words of rule grammar plus the rules each evening; free | **KEEP** |
 | Offers and agreements | Made and taken face to face; future legs, arrears, release (agreements.py:135-243, 319) | C4, C5 | None now, since the maker made each house self-sufficient | Yes | 383 offers, 64 agreements; 113 legs paid at once, 8 days of work, 1 promise, 0 instalments, 0 land; 1 release. In World 0b, 27 salt offers were posted where no one wanted salt | U: spot trade only. In the goal probe, buying from the other household went from 0 with no goal to 100% when it was scored (38_space_engine/54) | About 120 words; free | **FIX** |
 | Give, take, host, grant | Goods to a person or house; shelter, with or without food (verbs.py:34-50) | C4 | None | Can be | Give 5,059 done; host 206 (500 events); grant 97. Narrowdale runs 9 and 10: no food from another household | U: hosting is the most-used act between households | About 250 words | **KEEP** |
@@ -91,7 +91,7 @@ unless another source is named. Ladder rungs: K = knows it, T = does it when tol
 | Forays (a new exploration act) | [[L-105 Forays as their own track|L-105]] | **WAIT** |
 | Beliefs, values and customs | [[L-25 Beliefs, values and customs|L-25]] | **WAIT** |
 | Crafts known in clusters | [[Q-231 Whether crafts are known in clusters, not one by one|Q-231]] | **REFRAME** |
-| The intermarried peoples world, or fully mixed ladder worlds | [[L-76 The intermarried peoples world|L-76]]; Q-260 | A change of world, not a mechanic. **REFRAME** as kin across the line (card below) |
+| The intermarried peoples world, or fully mixed ladder worlds | [[L-76 The intermarried peoples world|L-76]]; [[Q-260 Should the ladder worlds|Q-260]] | A change of world, not a mechanic. **REFRAME** as kin across the line (card below) |
 
 ## 3. Cards: FIX, REDESIGN, ADMIT-LATER and REFRAME
 
@@ -120,7 +120,7 @@ people can act on, or count the illness as noise in the audit. Kill criterion: i
 rat factor.
 
 **Heads and succession (FIX).** A measurement device, not a capability test. Fill the head's seat the day the head dies (the named
-heir, else any grown member), so it isn't empty for 19 days (Q-259), and log days without a head per household.
+heir, else any grown member), so it isn't empty for 19 days ([[Q-259 A household whose other members are all dead never gets a new head|Q-259]]), and log days without a head per household.
 
 **Offers and agreements (FIX).**
 
@@ -212,7 +212,7 @@ partly an interface comparison. Use one mode in every benchmark arm, and run the
 1. Capability: it should reward C4 across peoples. Today it penalises it.
 2. Gate: n/a.
 3. Interdependence: today it is negative across peoples.
-4. Measurement: help and partners across peoples, against a framing arm (O-241).
+4. Measurement: help and partners across peoples, against a framing arm ([[O-241 Test the all-Haiku one-people uplift in Wealdmarch|O-241]]).
 5. Redesign:
    - Tell each person the people of every household.
    - Either drop the minus term, or make the peoples kin (the intermarried world, below).

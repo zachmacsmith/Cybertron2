@@ -26,3 +26,4 @@ conversation (28 Nov: "1. Yes. But not for this run just future runs.")
 - [[W-210 Design the first bicultural world|Design the first bicultural world (W-210)]]
 - [[O-213 Repeat the craft-lines comparison to measure chance|Repeat the craft-lines comparison to measure chance (O-213)]]
 - [[The first bicultural world Marchwater|The first bicultural world: Marchwater]]
+- [[The engine's version, recorded with every run|The engine's version, recorded with every run]]

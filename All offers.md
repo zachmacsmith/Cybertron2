@@ -1,6 +1,28 @@
 # All offers
 
 ## Open
+- [[O-267 Household food share per head|Household food share per head (O-267)]] (open)
+- [[O-265 The weekly usage window reached 0.90 at 1730 UTC on 25 Dec and the…|The weekly usage window reached 0.90 at 17:30 UTC on 25 Dec and the… (O-265)]] (open)
+- [[O-264 Disk 11 GB free and falling|Disk: 11 GB free and falling (O-264)]] (open)
+- [[O-262 World 2 (Wealdmarch) pairings against a common neighbour|World 2 (Wealdmarch) pairings against a common neighbour (O-262)]] (open)
+- [[O-261 World 3 (Fallowmere) repeats for the expensive models|World 3 (Fallowmere) repeats for the expensive models (O-261)]] (open)
+- [[O-260 Repeats to estimate each world's spread|Repeats to estimate each world's spread (O-260)]] (open)
+- [[O-259 Error bars on the World 1 and pooled charts|Error bars on the World 1 and pooled charts (O-259)]] (open)
+- [[O-258 Check whether Opus 5.6 also hoes and resows in World 3|Check whether Opus 5.6 also hoes and resows in World 3 (O-258)]] (open)
+- [[O-253 Food per person alive|Food per person alive (O-253)]] (open)
+- [[O-252 Split World 2 into 2a and 2b on the person-days bar charts too|Split World 2 into 2a and 2b on the person-days bar charts too (O-252)]] (open)
+- [[O-250 LinkedIn carousel|LinkedIn carousel (O-250)]] (open)
+- [[O-248 Add a second panel under the person-days-above-Sonnet-5.5 charts|Add a second panel under the person-days-above-Sonnet-5.5 charts (O-248)]] (open)
+- [[O-247 Write the website-charts summary|Write the website-charts summary (O-247)]] (open)
+- [[O-242 Proposal why households stay insular in cybertron2|Proposal: why households stay insular in cybertron2 (O-242)]] (open)
+- [[O-241 Test the all-Haiku one-people uplift in Wealdmarch|Test the all-Haiku one-people uplift in Wealdmarch (O-241)]] (open)
+- [[O-237 Test whether the FableOpus split in Wealdmarch is the models or…|Test whether the Fable/Opus split in Wealdmarch is the models or… (O-237)]] (open)
+- [[O-236 Write the Wealdmarch pair's talk-and-reasoning comparison|Write the Wealdmarch pair's talk-and-reasoning comparison (O-236)]] (open)
+- [[O-234 Record the subscription's five-hour and weekly window readings in…|Record the subscription's five-hour and weekly window readings in… (O-234)]] (open)
+- [[O-232 Run Narrowdale's two monoculture arms|Run Narrowdale's two monoculture arms (O-232)]] (open)
+- [[O-228 Whether to remove the two bot smoke runs|Whether to remove the two bot smoke runs (O-228)]] (open)
+- [[O-227 Recommendations from the repeat runs|Recommendations from the repeat runs (O-227)]] (open)
+- [[O-223 Add two Opus-heads repeats per world|Add two Opus-heads repeats per world (O-223)]] (open)
 - [[O-222 Write up a proposal|Write up a proposal (O-222)]] (open)
 - [[O-219 Delete the two bot runs published by mistake after Zach said bot runs…|Delete the two bot runs published by mistake after Zach said bot runs… (O-219)]] (open)
 - [[O-217 Run competent bots for one in-game year per livelihood|Run competent bots for one in-game year per livelihood (O-217)]] (open)
@@ -38,7 +60,31 @@
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
 
-## Closed (61)
+## Closed (85)
+- [[O-268 Land this branch's record backlog on main and take main's records…|Land this branch's record backlog on main and take main's records… (O-268)]]
+- [[O-266 While every run is held at the weekly 90% stop|While every run is held at the weekly 90% stop (O-266)]]
+- [[O-263 Fallowmere Sonnet 5.5 seed 2313 could not be restored|Fallowmere Sonnet 5.5 seed 2313 could not be restored (O-263)]]
+- [[O-257 Redraw the World 1 ECI chart with a linear fit to the seven models…|Redraw the World 1 ECI chart with a linear fit to the seven models… (O-257)]]
+- [[O-256 Share-of-ceiling over time charts on a log y-axis, so equal gaps are…|Share-of-ceiling over time charts on a log y-axis, so equal gaps are… (O-256)]]
+- [[O-255 Keep or stop the World 1 Opus 5 run|Keep or stop the World 1 Opus 5 run (O-255)]]
+- [[O-254 World 1 stretch chart|World 1 stretch chart (O-254)]]
+- [[O-251 Add an Opus 5 run in World 1|Add an Opus 5 run in World 1 (O-251)]]
+- [[O-249 Social-post version of the pooled ceiling-share chart|Social-post version of the pooled ceiling-share chart (O-249)]]
+- [[O-246 Extend the older-model Scattering runs to day 99|Extend the older-model Scattering runs to day 99 (O-246)]]
+- [[O-245 Put the runs published since 3 Dec on the website|Put the runs published since 3 Dec on the website (O-245)]]
+- [[O-244 Extend the Fallowmere and Scattering monoculture runs to day 100|Extend the Fallowmere and Scattering monoculture runs to day 100 (O-244)]]
+- [[O-243 Estimate the cost of extending every Fallowmere and Scattering…|Estimate the cost of extending every Fallowmere and Scattering… (O-243)]]
+- [[O-240 Wealdmarch Sonnet 5.5 heads run, 100 days, seed 3984, rest Haiku 5.5|Wealdmarch Sonnet 5.5 heads run, 100 days, seed 3984, rest Haiku 5.5 (O-240)]]
+- [[O-239 Wealdmarch person-days lived and missed meals per 10 person-days|Wealdmarch person-days lived and missed meals per 10 person-days (O-239)]]
+- [[O-238 Wealdmarch Fable-headed decline|Wealdmarch Fable-headed decline (O-238)]]
+- [[O-235 Offer Zach a chart of survival by household across every Narrowdale…|Offer Zach a chart of survival by household across every Narrowdale… (O-235)]]
+- [[O-233 Opus heads against Fable heads, a bicultural swap pair on Narrowdale…|Opus heads against Fable heads, a bicultural swap pair on Narrowdale… (O-233)]]
+- [[O-231 Change what a plough or hoe does over seed just sown, before or…|Change what a plough or hoe does over seed just sown, before or… (O-231)]]
+- [[O-230 Measure why the realised seed return in the runs|Measure why the realised seed return in the runs (O-230)]]
+- [[O-229 Whether to continue the bicultural runs, which and how far|Whether to continue the bicultural runs, which and how far (O-229)]]
+- [[O-226 Compute meals not eaten per founder-night|Compute meals not eaten per founder-night (O-226)]]
+- [[O-225 Whether to run two Sonnet 5.5 repeats on Fallowmere too, after the…|Whether to run two Sonnet 5.5 repeats on Fallowmere too, after the… (O-225)]]
+- [[O-224 Haiku 5.5 seed spread on the charts|Haiku 5.5 seed spread on the charts (O-224)]]
 - [[O-221 Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on|Rerun the Opus-heads arms on the code their worlds' 5.5 arms ran on (O-221)]]
 - [[O-220 Run all-Haiku 5.5 controls of Fallowmere|Run all-Haiku 5.5 controls of Fallowmere (O-220)]]
 - [[O-218 Publish the finished runs not yet on Hugging Face|Publish the finished runs not yet on Hugging Face (O-218)]]

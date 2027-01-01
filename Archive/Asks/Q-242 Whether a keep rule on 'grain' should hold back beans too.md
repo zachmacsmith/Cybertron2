@@ -2,7 +2,7 @@
 id: Q-242
 kind: ask
 state: closed
-updated: "2026-12-27"
+updated: "2027-01-01"
 ---
 
 # Whether a keep rule on 'grain' should hold back beans too (Q-242)

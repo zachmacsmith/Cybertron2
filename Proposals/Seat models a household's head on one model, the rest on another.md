@@ -1,16 +1,16 @@
 ---
 id: docs/cybertron2/proposals/seat_models.md
 kind: proposal
-updated: "2026-12-08"
+updated: "2027-01-01"
 ---
 # Seat models: a household's head on one model, the rest on another
 
-*proposal · retrospective, accepted: D5-26 · `docs/cybertron2/proposals/seat_models.md`*
+*proposal · retrospective, accepted: D5-26, D5-30, D5-31 · `docs/cybertron2/proposals/seat_models.md`*
 
 > A world may set `seat_models: {head: <model>, rest: <model>}`. Each dawn, after the day's succession, every grown person is played by the head model if they head a household and by the rest model otherwise; children are unplayed, bots and human players left. The seat passes with the headship: by a d
 
 
-**Status:** retrospective, accepted: [[D5-26 A world may set seat_models {head, rest}|D5-26]]
+**Status:** retrospective, accepted: [[D5-26 A world may set seat_models {head, rest}|D5-26]], [[D5-30 A world's seat_models may name households|D5-30]], [[D5-31 seat_models may be a list of blocks {head, rest, households}|D5-31]]
 **Owner:** bench
 
 ## Summary
@@ -50,6 +50,8 @@ took its model, [[D4-20 One agent, one model, for life|D4-20]]); a grown heir wh
 
 - 29 Nov 2026: accepted in part: [[D5-26 A world may set seat_models {head, rest}|D5-26]] (A world may set seat_models {head, rest}: each dawn, after the day's succession,).
 - 29 Nov 2026 (bench, [[W-216 Opus heads, Haiku households|W-216]]): built at Zach's word and written up after (step 3a); [[D5-26 A world may set seat_models {head, rest}|D5-26]].
+- 13 Dec 2026 (bench, [[W-224 Narrowdale Fable heads against Opus heads, a bicultural swap pair…|W-224]]): extended at Zach's word ("kick off a pair of fable heads against opus heads for 100 days on the current engine with no calibration changes"): `seat_models` may be a list of blocks {head, rest, households}; each person takes the first block naming their household, else the first naming none; [[D5-31 seat_models may be a list of blocks {head, rest, households}|D5-31]]. Carried onto the runs 7/8 engine in /home/user/mono1/code/nd7 for Narrowdale runs 9 and 10 only (no other change). Test: `test_a_block_a_people`.
+- 12 Dec 2026 (bench, [[W-222 Narrowdale's Opus-heads arm|W-222]]): extended at Zach's word ("And the other swap for the opus head v haiku as well?"): `households: [ids]` limits the seat models to those households, the others keep their own models, so one people of a bicultural world can have Opus heads while the other is all Haiku (Narrowdale arms 7 and 8); [[D5-30 A world's seat_models may name households|D5-30]]. Carried onto Narrowdale's code in /home/user/mono1/code/nd6 for those arms only.
 
 ## Sources
 

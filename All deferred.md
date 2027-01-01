@@ -1,6 +1,9 @@
 # All deferred
 
 ## Open
+- [[L-208 Cross-world measures|Cross-world measures (L-208)]] (open)
+- [[L-207 The Scattering's brine pan was seeded with no brine spring beside it…|The Scattering's brine pan was seeded with no brine spring beside it… (L-207)]] (open)
+- [[L-206 Testing whether results hold across worlds, not only across seeds|Testing whether results hold across worlds, not only across seeds (L-206)]] (open)
 - [[L-205 What a person knows of places held in their own memory, not the…|What a person knows of places held in their own memory, not the… (L-205)]] (open)
 - [[L-204 D5-2's 'every technique with what it does' not met|D5-2's 'every technique with what it does' not met (L-204)]] (open)
 - [[L-202 livelihoods.fill seeds every household as a neighbour of every other|livelihoods.fill seeds every household as a neighbour of every other (L-202)]] (open)

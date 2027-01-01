@@ -2,7 +2,7 @@
 
 *Aims* · the spec: [[Aims|Aims]]
 
-## Decided (12)
+## Decided (13)
 - [[D4-29 No aims for now|No aims for now (D4-29)]]
 - [[D5-3 A pinned, tagged kept line|A pinned, tagged kept line (D5-3)]]
 - [[D5-4 The gate's all-Haiku check|The gate's all-Haiku check (D5-4)]]
@@ -15,5 +15,6 @@
 - [[D5-22 A child born in a run is given its mother's goal line at birth, kept…|A child born in a run is given its mother's goal line at birth, kept… (D5-22)]]
 - [[D5-23 In a world that sets child_model|In a world that sets child_model (D5-23)]]
 - [[D5-26 A world may set seat_models {head, rest}|A world may set seat_models {head, rest} (D5-26)]]
+- [[D5-32 Every world seeds each person's inherited knowledge with every…|Every world seeds each person's inherited knowledge with every… (D5-32)]]
 
-*Replaced: [[D5-1 Monoculture benchmark runs seed the graded goal line, in the same…|D5-1]]*
+*Replaced: [[D5-1 Monoculture benchmark runs seed the graded goal line, in the same…|D5-1]], [[D5-17 In the bicultural worlds a person is not told which households belong…|D5-17]]*

@@ -20,6 +20,7 @@ the engine's sow, weed and reap only
 
 
 ## Mentioned by
+- [[Q-251 Food calibration|Food calibration (Q-251)]]
 - [[Proposal farming|Proposal: farming]]
 - [[02zc the systems of cybertron2 as they stand|02zc: the systems of cybertron2 as they stand]]
 - [[01 Goods, resources and energy, from foragers to the organic economy…|01: Goods, resources and energy, from foragers to the organic economy…]]

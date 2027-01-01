@@ -20,7 +20,7 @@ Zach, 28 Nov ([[D5-16 Bicultural worlds|D5-16]]). Design note first, grounded in
 
 ## Linked
 - parent: [[W-201 Monocultural benchmark worlds|Monocultural benchmark worlds (W-201)]]
-- under it: [[D5-17 In the bicultural worlds a person is not told which households belong…|In the bicultural worlds a person is not told which households belong… (D5-17)]] (live)
+- under it: [[D5-17 In the bicultural worlds a person is not told which households belong…|In the bicultural worlds a person is not told which households belong… (D5-17)]] (replaced)
 - under it: [[D5-18 In Marchwater everyone knows the valley from the start|In Marchwater everyone knows the valley from the start (D5-18)]] (live)
 - under it: [[D5-19 Seeded lines are never trimmed silently|Seeded lines are never trimmed silently (D5-19)]] (live)
 - under it: [[D5-20 A claim on a building or herd that another household or person holds…|A claim on a building or herd that another household or person holds… (D5-20)]] (live)

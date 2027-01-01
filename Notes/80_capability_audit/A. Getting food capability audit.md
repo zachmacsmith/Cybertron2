@@ -27,8 +27,8 @@ The most important findings:
    from two weirs that were seeded, never built. Colle's household ate 1.65 meals a person-night from it, and it gave up to 63%
    of a Fallowmere Haiku run's food (food_returns §9, Table 1). It removes the fishing choice. It should be the collective-action test
    it was drawn as (a crew build, a chokepoint), not one household's larder.
-3. **Main is not the engine the recent runs used.** The ploughed-under fix that asks before turning a crop under (D5-29) and food
-   calibration v0.1.2 (D5-33: sowing ratio 4, weir share 0.20, gathering 1.8, hunting ×1.6) exist only on the bench branch
+3. **Main is not the engine the recent runs used.** The ploughed-under fix that asks before turning a crop under ([[D5-29 A plough or hoe never turns a standing crop under unasked|D5-29]]) and food
+   calibration v0.1.2 ([[D5-33 Calibration v0.1.2|D5-33]]: sowing ratio 4, weir share 0.20, gathering 1.8, hunting ×1.6) exist only on the bench branch
    `origin/claude/fervent-carson-601q18` (572 commits not on main). Main still has ratio 3.0 and weir share 0.30
    (data.py:919, :432), and `_break` turns a crop under whenever no unbroken ground is left (farm.py:1141-1144). Every FIX below
    assumes that merge has happened first.
@@ -106,7 +106,7 @@ have next to no use.
 6. Cost: as now (30 words). Set `share` so a take gives about 3 to 5 meals a unit with the smoking labour counted. v0.1.2's 0.20
    alone leaves about 11.
 
-**Turning under (FIX).** Port D5-29 from the bench branch (the crop is turned under only with `method: turn under`). Card:
+**Turning under (FIX).** Port [[D5-29 A plough or hoe never turns a standing crop under unasked|D5-29]] from the bench branch (the crop is turned under only with `method: turn under`). Card:
 1. Capability: none; this is an interface trap.
 2. The trap costs up to 1 seed unit in 2.
 3. Interdependence: none.

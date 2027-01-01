@@ -50,6 +50,7 @@ started
 - under it: [[W-208 The craft descriptions rewritten to D5-14|The craft descriptions rewritten to D5-14 (W-208)]] (done)
 - under it: [[W-209 Two arms on a cut-down Fallowmere|Two arms on a cut-down Fallowmere (W-209)]] (done)
 - under it: [[W-216 Opus heads, Haiku households|Opus heads, Haiku households (W-216)]] (done)
+- under it: [[W-220 Repeat runs to measure variation|Repeat runs to measure variation (W-220)]] (active)
 
 
 ## Mentioned by
@@ -79,8 +80,10 @@ started
 - [[W-208 The craft descriptions rewritten to D5-14|The craft descriptions rewritten to D5-14 (W-208)]]
 - [[W-209 Two arms on a cut-down Fallowmere|Two arms on a cut-down Fallowmere (W-209)]]
 - [[W-216 Opus heads, Haiku households|Opus heads, Haiku households (W-216)]]
+- [[W-220 Repeat runs to measure variation|Repeat runs to measure variation (W-220)]]
 - [[L-204 D5-2's 'every technique with what it does' not met|D5-2's 'every technique with what it does' not met (L-204)]]
 - [[L-205 What a person knows of places held in their own memory, not the…|What a person knows of places held in their own memory, not the… (L-205)]]
+- [[L-207 The Scattering's brine pan was seeded with no brine spring beside it…|The Scattering's brine pan was seeded with no brine spring beside it… (L-207)]]
 - [[O-206 A separate session that only runs the 200-day monoculture arms|A separate session that only runs the 200-day monoculture arms (O-206)]]
 - [[O-212 Redo the 138 craft descriptions so each names the need it answers and…|Redo the 138 craft descriptions so each names the need it answers and… (O-212)]]
 - [[O-214 A leverage world on the cybertron2 needs|A leverage world on the cybertron2 needs (O-214)]]

@@ -230,7 +230,7 @@ costs about $10–15 a version.
   origin` lists only `archive/cybertron1-inherited`: sessions get a 403 when they push a tag.
 - **Provenance on main:** the journal records the git sha, a sha per module, a dirty flag with its diff sha, and `git describe
   --match engine-runs-*` (`cybertron2/engine/journal.py`, `provenance`).
-- **Versioning without tags, unmerged:** on the benchmark branch, D5-34 adds `ENGINE_VERSION = "0.2.3"`
+- **Versioning without tags, unmerged:** on the benchmark branch, [[D5-34 The engine carries a version|D5-34]] adds `ENGINE_VERSION = "0.2.3"`
   (`cybertron2/engine/__init__.py:8`), recorded in `run.json` and in the journal provenance. Its changelog,
   `docs/cybertron2/engine_versions.md`, runs from v0.0 to v0.2.3, each change with its reason and the runs on it. **It is not on
   main** (that branch is 572 commits ahead).
@@ -244,7 +244,7 @@ costs about $10–15 a version.
 **Missing:** versioning on main, a suite manifest, and an admission record.
 
 **Smallest build**
-- Merge D5-34's `ENGINE_VERSION` and `engine_versions.md` to main. This removes the need to push tags: a version in code travels
+- Merge [[D5-34 The engine carries a version|D5-34]]'s `ENGINE_VERSION` and `engine_versions.md` to main. This removes the need to push tags: a version in code travels
   with every run. Zach can still push tags, or cut a GitHub release, at admission.
 - Add `cybertron2/specs/suite.yaml` listing each benchmark world, its seeds, its cast, and the cards it exercises.
 - Admission becomes one `records` call: card status `admitted`, `ENGINE_VERSION` bumped with a line in the changelog, the world
@@ -316,7 +316,7 @@ costs about $10–15 a version.
 
 ## Proposed order of building
 
-1. **Merge engine versioning (D5-34) to main.** No model cost. Everything that compares versions needs it.
+1. **Merge engine versioning ([[D5-34 The engine carries a version|D5-34]]) to main.** No model cost. Everything that compares versions needs it.
 2. **`tools/audit.py`**, generalised from the benchmark scripts, with a `source` field on the engine's rows and the failure on an
    unclassified source. Run it on the 36 existing runs to fix a baseline. No model cost.
 3. **The audit on CI's bot runs:** return per unit of work under competent play, by source, against the merge base. No model cost.

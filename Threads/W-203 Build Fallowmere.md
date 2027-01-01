@@ -47,6 +47,7 @@ started
 - [[Q-222 Whether World 0b's Highpool is made able to live through its winter…|Whether World 0b's Highpool is made able to live through its winter… (Q-222)]]
 - [[Q-225 Whether the Scattering is redesigned so its households can keep…|Whether the Scattering is redesigned so its households can keep… (Q-225)]]
 - [[L-202 livelihoods.fill seeds every household as a neighbour of every other|livelihoods.fill seeds every household as a neighbour of every other (L-202)]]
+- [[L-207 The Scattering's brine pan was seeded with no brine spring beside it…|The Scattering's brine pan was seeded with no brine spring beside it… (L-207)]]
 - [[O-202 Build the farmer, herder and miller seeded lines|Build the farmer, herder and miller seeded lines (O-202)]]
 - [[O-203 A pre-generation check in the monoculture maker|A pre-generation check in the monoculture maker (O-203)]]
 - [[O-207 Seed Fallowmere with two missing crafts and restart its five arms…|Seed Fallowmere with two missing crafts and restart its five arms… (O-207)]]
