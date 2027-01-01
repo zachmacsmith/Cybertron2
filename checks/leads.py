@@ -86,12 +86,37 @@ def published() -> list:
     return sorted(out)
 
 
+FILES = ("run.json", *(f"journal/{t}.parquet" for t in ("changes", "events", "responses", "steps", "requests", "blobs", "meta", "data")))
+
+
+class Busy(Exception):
+    """The data set's host asks us to come back later: stop, and leave the rest for the next time."""
+
+
 def fetch(run, to) -> Path:
-    """A published run's record, downloaded."""
-    from huggingface_hub import snapshot_download
-    at = snapshot_download(repo_id="zachmacsmith/cybertron2-runs", repo_type="dataset", local_dir=str(to), token=False,
-                           allow_patterns=[f"runs/{run}/journal/*", f"runs/{run}/run.json"])
-    return Path(at) / "runs" / run
+    """A published run's record, downloaded file by file."""
+    import shutil
+    import time
+    import urllib.error
+    import urllib.request
+    at = Path(to) / run
+    (at / "journal").mkdir(parents=True, exist_ok=True)
+    for f in FILES:
+        url = f"https://huggingface.co/datasets/zachmacsmith/cybertron2-runs/resolve/main/runs/{run}/{f}"
+        for wait in (5, 30, None):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "checks"}), timeout=120) as r, (at / f).open("wb") as out:
+                    shutil.copyfileobj(r, out)
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    raise FileNotFoundError(f"{f} is not published") from e
+                if e.code != 429:
+                    raise
+                if wait is None:
+                    raise Busy(run) from e
+                time.sleep(wait)
+    return at
 
 
 def read_new(here=HERE, most=20) -> tuple:
@@ -108,6 +133,8 @@ def read_new(here=HERE, most=20) -> tuple:
             try:
                 save(read(fetch(run, d)), here)
                 done.append(run)
+            except Busy:
+                return done, todo[todo.index(run):], failed
             except Exception as e:                      # noqa: BLE001 (one run that cannot be read does not stop the rest: it is named)
                 failed[run] = f"{type(e).__name__}: {str(e)[:120]}"
     return done, todo[most:], failed
