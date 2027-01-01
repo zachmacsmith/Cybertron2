@@ -9,7 +9,7 @@ updated: "2027-01-01"
 
 *active · agent-D · touched 1 Jan (365 days ago)*
 
-> **Next:** Zach: which coordination problems transport should test (shared tracks and bridges, two-household ox carts, carriers, river against weir), then a proposal
+> **Next:** Zach: fix what people are told about carts, weights and oxen first ([[BD-1 People are never told what one unit of each good weighs until they…|BD-1]], [[BD-2 Someone with a handcart who is over the limit on a cart track is told…|BD-2]], [[BD-3 Leading a pack ox is explained wrongly or not at all|BD-3]])?; find why 43 travellers who asked to go stayed home; then the ox cart design
 
 ## What it is
 Transport as a test of coordination: what people move and how in the runs, and which ways of moving goods need several parties to act together
@@ -30,8 +30,13 @@ started
 - relates: [[L-50 Calibrate the carrying burden|Calibrate the carrying burden (L-50)]]
 - relates: [[L-52 The carrying burden is an incomplete measure|The carrying burden is an incomplete measure (L-52)]]
 - relates: [[L-53 Transport and traders, built out|Transport and traders, built out (L-53)]]
+- under it: [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]] (open)
 - under it: [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]] (open)
 
 
 ## Mentioned by
 - [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]]
+- [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]]
+- [[BD-1 People are never told what one unit of each good weighs until they…|People are never told what one unit of each good weighs until they… (BD-1)]]
+- [[BD-2 Someone with a handcart who is over the limit on a cart track is told…|Someone with a handcart who is over the limit on a cart track is told… (BD-2)]]
+- [[BD-3 Leading a pack ox is explained wrongly or not at all|Leading a pack ox is explained wrongly or not at all (BD-3)]]

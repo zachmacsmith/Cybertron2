@@ -76,6 +76,9 @@ started
 - under it: [[BC-38 Hungry people are not told a household rule kept the food back|Hungry people are not told a household rule kept the food back (BC-38)]] (open)
 - under it: [[BC-39 A rule to keep some food back keeps too much|A rule to keep some food back keeps too much (BC-39)]] (open)
 - under it: [[BC-40 Overloaded travellers can never set out|Overloaded travellers can never set out (BC-40)]] (open)
+- under it: [[BD-1 People are never told what one unit of each good weighs until they…|People are never told what one unit of each good weighs until they… (BD-1)]] (open)
+- under it: [[BD-2 Someone with a handcart who is over the limit on a cart track is told…|Someone with a handcart who is over the limit on a cart track is told… (BD-2)]] (open)
+- under it: [[BD-3 Leading a pack ox is explained wrongly or not at all|Leading a pack ox is explained wrongly or not at all (BD-3)]] (open)
 - under it: [[D4-125 A fault found in the engine or its interface is written into the bug…|A fault found in the engine or its interface is written into the bug… (D4-125)]] (live)
 - under it: [[D4-126 When an act fails or does not do what the person meant, what they are…|When an act fails or does not do what the person meant, what they are… (D4-126)]] (live)
 - under it: [[D4-127 A refusal that breaks the rest of a person's plan for the day, so…|A refusal that breaks the rest of a person's plan for the day, so… (D4-127)]] (live)
@@ -129,4 +132,4 @@ started
 - [[BC-10 Every household head is shown other households' rule breaches|Every household head is shown other households' rule breaches (BC-10)]]
 - [[BC-11 A herded herd stops trampling but the sign still says it is trampling|A herded herd stops trampling but the sign still says it is trampling (BC-11)]]
 - [[BC-12 Deaths by beasts, poison, childbirth and the road make no death event|Deaths by beasts, poison, childbirth and the road make no death event (BC-12)]]
-- … and 34 more
+- … and 37 more

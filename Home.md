@@ -72,7 +72,7 @@
 
 **agent-D**
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]  
-  next: Zach: which coordination problems transport should test (shared tracks and bridges, two-household ox carts…
+  next: Zach: fix what people are told about carts, weights and oxen first (BD-1, BD-2, BD-3)?; find why 43…
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  
