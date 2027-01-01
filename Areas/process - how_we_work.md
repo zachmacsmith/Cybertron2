@@ -4,7 +4,7 @@
 
 > Every rule Zach has set about how the work is done, in one place (D2-253): how things are recorded and tracked, how he is asked and shown things, how code, commits and branches go, what may be built or run without him, where documents go. Each line cites its decision, or the rule it was first writte
 
-## Decided (50)
+## Decided (52)
 - [[D2-232 The records as items|The records as items (D2-232)]]
 - [[D2-233 One tool for the records|One tool for the records (D2-233)]]
 - [[D2-234 Documents in the web|Documents in the web (D2-234)]]
@@ -29,6 +29,8 @@
 - [[D2-354 The architecture is a healthy balance, not a strict one|The architecture is a healthy balance, not a strict one (D2-354)]]
 - [[D2-355 Tests a change runs only the tests of the modules it touches|Tests: a change runs only the tests of the modules it touches (D2-355)]]
 - [[D4-125 A fault found in the engine or its interface is written into the bug…|A fault found in the engine or its interface is written into the bug… (D4-125)]]
+- [[D4-130 What the checks find is kept as leads, built as 37.4's ten changes to…|What the checks find is kept as leads, built as 37.4's ten changes to… (D4-130)]]
+- [[D4-131 When a bug is marked as fixed, every check whose failures led to it…|When a bug is marked as fixed, every check whose failures led to it… (D4-131)]]
 - [[D5-11 A suspected engine fault found while reading runs is not sent to…|A suspected engine fault found while reading runs is not sent to… (D5-11)]]
 - [[D5-27 Every run played by models is published to the Hugging Face dataset…|Every run played by models is published to the Hugging Face dataset… (D5-27)]]
 - [[D5-36 Every bicultural comparison is run as a swapped pair|Every bicultural comparison is run as a swapped pair (D5-36)]]

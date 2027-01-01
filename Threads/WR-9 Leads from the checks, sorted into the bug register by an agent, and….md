@@ -25,10 +25,14 @@ started
 - parent: [[W4-5 How the engine's checks, their worlds, documents and results are…|How the engine's checks, their worlds, documents and results are… (W4-5)]]
 - relates: [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]]
 - relates: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
-- under it: [[Q4-6 Which of 37.4's ten changes to the leads design to take|Which of 37.4's ten changes to the leads design to take (Q4-6)]] (open)
+- under it: [[D4-130 What the checks find is kept as leads, built as 37.4's ten changes to…|What the checks find is kept as leads, built as 37.4's ten changes to… (D4-130)]] (live)
+- under it: [[D4-131 When a bug is marked as fixed, every check whose failures led to it…|When a bug is marked as fixed, every check whose failures led to it… (D4-131)]] (live)
+- under it: [[Q4-6 Which of 37.4's ten changes to the leads design to take|Which of 37.4's ten changes to the leads design to take (Q4-6)]] (closed)
 
 
 ## Mentioned by
+- [[D4-130 What the checks find is kept as leads, built as 37.4's ten changes to…|What the checks find is kept as leads, built as 37.4's ten changes to… (D4-130)]]
+- [[D4-131 When a bug is marked as fixed, every check whose failures led to it…|When a bug is marked as fixed, every check whose failures led to it… (D4-131)]]
 - [[Q4-6 Which of 37.4's ten changes to the leads design to take|Which of 37.4's ten changes to the leads design to take (Q4-6)]]
 - [[OR-12 Leads from the checks, an agent that sorts them into the bug…|Leads from the checks, an agent that sorts them into the bug… (OR-12)]]
 - [[Leads what the checks find, sorted into the bug register by an…|Leads: what the checks find, sorted into the bug register by an…]]

@@ -130,7 +130,6 @@
 - [[QV-8 Whether a place is stated by its livelihoods|Whether a place is stated by its livelihoods (QV-8)]] (open)
 - [[Q4-7 What counts as a fair reason in a mechanic trial, and which mechanics…|What counts as a fair reason in a mechanic trial, and which mechanics… (Q4-7)]] (open)
 - [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|Whether the generator may shape the land, near where it is wanted, to… (QV-7)]] (open)
-- [[Q4-6 Which of 37.4's ten changes to the leads design to take|Which of 37.4's ten changes to the leads design to take (Q4-6)]] (open)
 - [[Q4-5 Whether the first journal rules earned going on|Whether the first journal rules earned going on (Q4-5)]] (open)
 - [[QA-5 Whether every feature declares a manifest|Whether every feature declares a manifest (QA-5)]] (open)
 - [[QV-5 Whether the generator should keep each parcel in one piece|Whether the generator should keep each parcel in one piece (QV-5)]] (open)
@@ -146,7 +145,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (203)
+## Closed (204)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -319,6 +318,7 @@
 - [[QE-7 Whether to replace the charts and tables of four runs that were…|Whether to replace the charts and tables of four runs that were… (QE-7)]]
 - [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[Q-6 (Closed 2 Nov|(Closed 2 Nov (Q-6)]]
+- [[Q4-6 Which of 37.4's ten changes to the leads design to take|Which of 37.4's ten changes to the leads design to take (Q4-6)]]
 - [[QA-6 Whether worlds off the standard settings|Whether worlds off the standard settings (QA-6)]]
 - [[QE-6 Whether to put the new site's extra files on Hugging Face|Whether to put the new site's extra files on Hugging Face (QE-6)]]
 - [[QR-6 Whether the overhaul builds record ownership|Whether the overhaul builds record ownership (QR-6)]]

@@ -166,6 +166,8 @@ the tiny world as best evidence all stand.
 
 ## History
 
+- 1 Jan 2027: accepted in part: [[D4-131 When a bug is marked as fixed, every check whose failures led to it…|D4-131]] (When a bug is marked as fixed, every check whose failures led to it is found and).
+- 1 Jan 2027: accepted in part: [[D4-130 What the checks find is kept as leads, built as 37.4's ten changes to…|D4-130]] (What the checks find is kept as leads, built as 37.4's ten changes to the design).
 - **1 Jan 2027:** written from Zach's message.
 - **1 Jan 2027, later:** handed to the testing session with Zach's words and asks at the top; finding faster than fixing no longer counted as a risk, at his word.
 
