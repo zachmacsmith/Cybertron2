@@ -1,6 +1,6 @@
 # Test infrastructure: how the checks, their worlds, documents and results are organised
 
-**Status:** discussion (27 Dec 2026). Nothing decided, nothing built.
+**Status:** partly accepted: D4-128 (steps 1 and 2, then stop to judge). The rest is discussion.
 **Owner:** 37.4 (drafted). It touches the critic and the builder (checks and CI, WR-1), arch (the overhaul, W-112), bench
 (benchmark worlds) and site (the run catalogue, DE-1 to DE-4).
 **Thread:** W4-5, under the enforcement redesign (WR-1).
@@ -124,7 +124,7 @@ Why it is needed:
 | A mechanic: what it tests, its gate, expected yield, what would remove it | its `card.yaml` | hand, before code |
 | How to add a rule, a trial or a world | `checks/README.md`, one page | hand |
 | **Coverage:** each mechanic against card, trial, rules, worlds that exercise it, use by models | one generated page | CI |
-| Known faults | `docs/cybertron2/bugs.md`; each entry gains a **guard**: the check that now catches it, or "none, and why" | hand |
+| Known faults | the register's entries (`records bug`, DR-3, DR-5); the **guard** is on the change that fixes one | hand |
 
 - **Cards move from the records to the feature's folder.** capability_driven_development.md (item 2) made them a record kind. Beside the
   code, CI can read them, the trial takes its expected yield from them, and they move with the feature.
@@ -218,6 +218,7 @@ Adopting cards and trials at all is the capability process (Q4-1). Steps 1 to 3 
 
 ## History
 
+- 1 Jan 2027: accepted in part: D4-128 (The checks start with two steps, then stop to be judged: a list giving every wor).
 - **27 Dec 2026:** drafted by 37.4. Zach: "What would be the best way to organise this infra? both in terms of its code, its worlds to
   run, and its documentation, both in terms of design and run outputs etc."; then "do it" to writing it up. Changed from the version given
   in conversation: the existing experiments table is used for a run's purpose in place of new catalogue fields; the calibration worlds
