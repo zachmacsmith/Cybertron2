@@ -3,12 +3,12 @@ id: WR-9
 kind: thread
 title: Leads from the checks, sorted into the bug register by an agent, and evidence built up on each bug
 owner: "37.4"
-state: queued
+state: active
 created: "2027-01-01"
 seq: 209
 parent: ["W4-5"]
 relates: ["LR-10", "W4-4"]
-next: Zach passes it to the testing session. Read his words and asks first, then the design; the first step is leads from the run rules, grouped and matched to known bugs
+next: Zach decides on 37.4's ten changes to the design (in bug_leads.md); nothing is built before that
 notes: started
 relates_why: ["W4-4: the leads fill the bug register, and the evidence sits on its bugs", "LR-10: takes up the automatic search for bugs in runs"]
 started: 1 Jan
