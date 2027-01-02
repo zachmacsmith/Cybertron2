@@ -21,3 +21,4 @@ updated: "2027-01-02"
 
 ## Mentioned by
 - [[WD-5 Learning and discovery|Learning and discovery (WD-5)]]
+- [[Coming up with new things consider, then experiment|Coming up with new things: consider, then experiment]]

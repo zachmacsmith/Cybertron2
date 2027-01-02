@@ -10,7 +10,7 @@ updated: "2027-01-02"
 > coming up with crafts nobody showed you: consider (an idea, matched by a small language model, decided by rule), then experiment
 
 
-**Status:** partly accepted: [[DD-25 Every craft is a list of pieces with its own way of being discovered|DD-25]] (every craft a list of pieces with a way to be found), [[DD-26 An idea gives its purpose and its name, so that people can refer to…|DD-26]] (an idea has a purpose and a name), [[DD-27 A thought in a person's own words is matched by a language model that…|DD-27]] (how a thought is matched). Default taken on two steps ([[QD-35 Whether considering|QD-35]]). Open: [[QD-38 Whether thinking toward something new takes a unit of the day, each…|QD-38]], [[QD-39 Whether experiments are of a few kinds|QD-39]], [[QD-40 Whether in worlds with two peoples each begins with different pieces…|QD-40]].
+**Status:** partly accepted: [[DD-25 Every craft is a list of pieces with its own way of being discovered|DD-25]] (every craft a list of pieces with a way to be found), [[DD-26 An idea gives its purpose and its name, so that people can refer to…|DD-26]] (an idea has a purpose and a name), [[DD-27 A thought in a person's own words is matched by a language model that…|DD-27]] (how a thought is matched). Default taken on two steps ([[QD-35 Whether considering|QD-35]]), a unit for thinking ([[QD-38 Whether thinking toward something new takes a unit of the day, each…|QD-38]]), kinds of experiment and leads ([[QD-39 Whether experiments are of a few kinds|QD-39]]), two peoples with different pieces ([[QD-40 Whether in worlds with two peoples each begins with different pieces…|QD-40]]). Open: [[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|QD-41]], [[QD-42 Whether each idea and piece is one declared row|QD-42]].
 **Owner:** agent-D (author); knowledge and crafts are 37.4's and 37.2's ([knowledge.md](knowledge.md), [trying_and_learning.md](trying_and_learning.md)). **Thread:** [[WD-5 Learning and discovery|WD-5]].
 
 ## Summary
@@ -123,7 +123,7 @@ A few, for all crafts: what one can do to a thing to see what happens.
 A short list, by name:
 
 > **Ideas you are working on**
-> *smelting* (copper out of stone): green stone + charcoal + **?** · you wonder if a hotter fire would do it
+> *smelting* (copper out of stone): charcoal + **?** · you wonder if a hotter fire would do it
 > *cheese* (milk that keeps): **?**
 > **Odd things you have noticed:** the blue clay by the Copse does not crack in fire
 
@@ -143,21 +143,100 @@ Nothing forces sharing, and the engine never says to keep a secret. What makes i
 
 **What the runs show:** in 32 runs with two peoples, 742 lessons were within a people and 23 (3%) across. They mostly live apart, so this is not proof of keeping secrets; a search of what they said found nobody choosing to keep a craft from the other side. So models do **not** pour out all they know, as feared above. But they may simply not think of it, and then pieces give them a reason to.
 
-## What moves the chances
+## The mechanism: one row for each idea and piece
 
-Every piece and idea has one row, all of it data:
+From Zach, 2 Jan: each idea or piece declares what may bring it, with chances, what helps, what it strictly needs, how repeats count, and its leads.
 
-| Field | Meaning |
+### The aim is an idea of its own
+
+*"Copper could be got out of stone"* (the aim) and *"this green stone holds metal"* (a piece) are the same kind of thing: **a finding**. Either may come first.
+
+| Order | How it goes |
 |---|---|
-| **needs** | pieces, crafts or things without which the chance is nothing |
-| **helps** | related skills, things seen, a need felt lately, company at the work: each multiplies the chance |
-| **comes from** | the acts that may give it, each with its chance: doing that work, a try that fails, an accident, looking closely, considering |
-| **hard** | how rarely it comes at all |
+| **aim first** | one sees a copper pot, or hears of smelting. One knows what one is after, and sets out to try things |
+| **pieces first** | odd facts gather with no known use. Then one day the aim comes, likelier for having them |
 
-- **Any act may cause an idea or a piece,** if a row names it. Nothing is written into the acts.
-- **One dial for the whole world,** one for each group of crafts, one for each row. Set the whole first, from runs; touch single rows last.
+- Each is told, taught, sold or kept **on its own.** One can boast to rivals that one draws copper from stone, and not say how.
+- **But the aim alone gives much away:** it makes its pieces likelier, and people go looking. In the small model a village told only the aim, at the start, reached smelting by day 100 in 55% of runs, against 22%. So telling it is a choice with a price, as it was in history.
+- **The engine does not say that an odd fact belongs to an aim,** unless it came from working on that aim. To join them, a person tries them together or considers them together. Told at once, *"the blue clay would do for your smelting"*, it would do the very thinking we want to see.
 
-**Time.** Seeing what one already knows to do with a thing stays free. **Thinking toward something new takes a unit** ([[QD-38 Whether thinking toward something new takes a unit of the day, each…|QD-38]]). A second unit on the same thought gives half as much, a third a quarter, until something changes. This is kinder than a single chance, still cannot be worn down by asking daily, and makes thinking a choice against work. A household must be fed well enough to spare it, which is how it was.
+### The row
+
+> **fuel: charcoal is hotter than wood**
+> **says:** "a fire of charcoal burned hotter and whiter than any of wood"
+> **needs:** nothing
+> **comes from:** burning charcoal 0.03, *grows* · heating something with charcoal 0.15, *fades* · seeing a charcoal fire at night 0.01, *same*
+> **helps:** has the aim of smelting x3 · skilled at charcoal x1.5
+> **leads:** "I wonder what would melt in this" 0.2, to *heat, with charcoal*
+
+| Field | What it says |
+|---|---|
+| **needs** | hard dependencies: findings, crafts, or things in hand. All of a list, or any one of it |
+| **comes from** | triggers, each with its own chance and its way of counting repeats |
+| **helps** | what multiplies the chance: related skill, other findings, the aim, others at the work. At most five times in all |
+| **leads** | wonderings it may give, each with its chance and the try it points to |
+| **shown by** | what a finished thing, or the work, lets others see of it |
+
+### Triggers
+
+| Trigger | Example | In the engine now |
+|---|---|---|
+| **doing** an act, by what it is done to | mining green stone | every act is recorded |
+| **an act the world stopped** | too heavy to carry: a cart, a sled | refusals are sent, their reason only as words; each needs a kind |
+| **something sensed**, by what it is about | the stench of spoilt milk; a white-hot fire | what each person noticed is recorded each day |
+| **two things close together** | clay by the fire, and it did not crack; rain, then sprouting | new: both within three days |
+| **an experiment** of a kind, on a thing | heat, green stone | new |
+| **considering** it | | new |
+| **seeing or being told** | a finished trap; a neighbour's word | partly |
+
+- **Only what the world stopped counts, never a badly written act.** If form errors could give ideas, weak models would be rewarded for mistakes.
+- **"Close together" is the last three days,** counted for each person from any day, not from when their memory was last rewritten. Otherwise two things a day apart would miss each other for no reason in the world. Findings already held never run out.
+- Three things together is the most; more is a craft's pieces, not a trigger.
+
+### Repeats
+
+Each trigger says which of three ways it counts, so nobody writes a formula:
+
+| | Chance each time | For |
+|---|---|---|
+| **same** | alike | accidents; the knack |
+| **grows** | from a third, to three times after 20 | long work at a thing: one comes to notice |
+| **fades** | half as much each time | the same experiment again, the same thought, the same sight |
+
+*Fades* starts afresh when something changes: a new finding, skill or thing. It matters which is used: with every trigger *fading*, smelting came by day 400 in 22% of runs; all *growing*, 90%.
+
+### One night's reckoning
+
+For each person, each thing that happened to them today: find the rows it may trigger; drop those held, and those whose needs are not met; work out the chance (trigger x repeats x helps x the world's dial); draw, by a fixed key, so the same run gives the same finds. **At most one finding and one lead a day.** It is then told as what caused it: *"As you raked the fire..."*.
+
+### Trying it: smelting as five rows
+
+One aim, three pieces, one knack that needs all four (`discovery_rows.py`). A village of 20 with one miner, one charcoal burner, one baker. First guesses:
+
+| | By day 100 | 200 | 400 |
+|---|---|---|---|
+| nobody tells anyone | 18% | 43% | 70% |
+| some telling | 22% | 69% | 94% |
+| much telling | 43% | 85% | 99% |
+| some telling, all chances halved | 3% | 25% | 66% |
+| some telling, all chances doubled | 70% | 97% | 100% |
+| some telling, no baker | 20% | 71% | 96% |
+
+- The dial works, and is touchy: twice the chance is three times the finds by day 100. So it is set by running this, for every craft, before any live run.
+- **Telling matters little by day 100 here, and much by 200.** Most pieces are found early by someone; putting them in one head and learning the knack is what takes time. Short runs will see pieces, seldom whole crafts.
+- Losing the baker hardly matters, because experiments reach that piece too. **If every piece can be had by one person experimenting, other people are not needed.** So some pieces should come only from long work at another trade. This is the thing to watch in writing rows.
+
+### Kept honest at load
+
+Every finding can be reached, and by a trigger that can happen in the world. No finding waits on itself. At least two ways to each, unless marked rare on purpose. An expected day for each craft is worked out and shown, so a slip in a chance is seen.
+
+### Writing them
+
+51 crafts at two to five rows is about 150 rows. Most come from a few patterns (near a skill, by accident, plain), which fill in the triggers; only the deep ones are written by hand.
+
+## Time
+
+Seeing what one already knows to do with a thing stays free. **Thinking toward something new takes a unit** ([[QD-38 Whether thinking toward something new takes a unit of the day, each…|QD-38]]). A second unit on the same thought gives half as much, a third a quarter, until something changes. This is kinder than a single chance, still cannot be worn down by asking daily, and makes thinking a choice against work. A household must be fed well enough to spare it, which is how it was.
 
 ## Is it worth having, for what is being measured?
 
@@ -296,7 +375,9 @@ Since free looks are hardly used, the same chance is also rolled **without askin
 ## Open questions
 
 - The matching and the two guards ([[QD-34 How a thought in words is matched to acts and crafts|QD-34]]); consider and experiment as two steps ([[QD-35 Whether considering|QD-35]]).
-- A unit for thinking toward something new ([[QD-38 Whether thinking toward something new takes a unit of the day, each…|QD-38]]); leads and kinds of experiment ([[QD-39 Whether experiments are of a few kinds|QD-39]]); peoples beginning with different pieces ([[QD-40 Whether in worlds with two peoples each begins with different pieces…|QD-40]]).
+- The aim as a finding of its own, and who joins an odd fact to it ([[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|QD-41]]); the row ([[QD-42 Whether each idea and piece is one declared row|QD-42]]).
+- False findings: people already mislead and misremember each other in words; whether a try should ever teach something untrue. Left out.
+- Whether pieces are forgotten. For now only crafts fade; findings last a life.
 - How common finds should be. How much everyone has only heard of at the start.
 
 ## Affects
@@ -305,6 +386,7 @@ Since free looks are hardly used, the same chance is also rolled **without askin
 
 ## History
 
+- 2 Jan 2027, night: the mechanism, from Zach's message: the aim as an idea of its own, triggers, chances, repeats, leads and hard dependencies declared by each row; smelting tried as rows.
 - 2 Jan 2027, evening: accepted in part ([[DD-25 Every craft is a list of pieces with its own way of being discovered|DD-25]] to [[DD-27 A thought in a person's own words is matched by a language model that…|DD-27]]); pieces that differ by world put off ([[LD-17 Pieces of a craft that differ from world to world, so that models…|LD-17]]). Added leads, kinds of experiment, what one sees of one's own ideas, and two peoples, from Zach's message.
 - 2 Jan 2027: accepted in part: [[DD-27 A thought in a person's own words is matched by a language model that…|DD-27]] (A thought in a person's own words is matched by a language model that judges onl).
 - 2 Jan 2027: accepted in part: [[DD-26 An idea gives its purpose and its name, so that people can refer to…|DD-26]] (An idea gives its purpose and its name, so that people can refer to it later whe).
@@ -315,4 +397,4 @@ Since free looks are hardly used, the same chance is also rolled **without askin
 
 ## Sources
 
-[knowledge.md](knowledge.md), [trying_and_learning.md](trying_and_learning.md), [knowledge_in_their_own_words.md](knowledge_in_their_own_words.md); docs/review/37_growth/02zzj_economy_research/15_knowledge_making.md; `docs/review/42_transport/ideas_model.py`, `discovery_reach.py`, `pieces_model.py`; `engine/learning.py`; the stored runs.
+[knowledge.md](knowledge.md), [trying_and_learning.md](trying_and_learning.md), [knowledge_in_their_own_words.md](knowledge_in_their_own_words.md); docs/review/37_growth/02zzj_economy_research/15_knowledge_making.md; `docs/review/42_transport/ideas_model.py`, `discovery_reach.py`, `pieces_model.py`, `discovery_rows.py`, `peoples_teaching.py`; `engine/learning.py`; the stored runs.
