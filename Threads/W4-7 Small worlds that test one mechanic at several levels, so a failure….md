@@ -2,14 +2,14 @@
 id: W4-7
 kind: thread
 state: active
-updated: "2027-01-01"
+updated: "2027-01-02"
 ---
 
 # Small worlds that test one mechanic at several levels, so a failure… (W4-7)
 
-*active · 37.4 · touched 1 Jan (366 days ago)*
+*active · 37.4 · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach's word to merge pull request 206; then a need level for the weir and salt fish, and the next chain
+> **Next:** a need level for the weir and salt fish, then the next chain
 
 ## What it is
 Small worlds that test one mechanic at several levels, so a failure is placed in the mechanic, the interface or the model; and what other automated tests are worth having

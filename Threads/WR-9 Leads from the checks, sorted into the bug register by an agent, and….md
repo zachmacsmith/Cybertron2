@@ -2,14 +2,14 @@
 id: WR-9
 kind: thread
 state: active
-updated: "2027-01-01"
+updated: "2027-01-02"
 ---
 
 # Leads from the checks, sorted into the bug register by an agent, and… (WR-9)
 
-*active · 37.4 · touched 1 Jan (366 days ago)*
+*active · 37.4 · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach's word to merge pull request 206, and the repository added to both scheduled tasks ([[Q4-11 The sorter's and the investigator's scheduled tasks need the…|Q4-11]]); then read the first nightly leads job and the first scheduled sort
+> **Next:** Zach's word to merge pull request 211 and the two secrets ([[Q4-13 The sorter needs an API trigger, and its address and token saved as…|Q4-13]]), then take off the sorter's daily clock; read the first nightly leads job and the first scheduled sort
 
 ## What it is
 Zach's idea, 1 Jan: 'possible leads' of different types, filled by the nightly checks and by the invariant checks on runs as they publish; an agent woken from time to time to sort them (known bug, new possible bug, false positive); the same or another to look for evidence for and against each bug; a store for the next engine version. His words in full, his seven asks and a design: docs/cybertron2/proposals/bug_leads.md

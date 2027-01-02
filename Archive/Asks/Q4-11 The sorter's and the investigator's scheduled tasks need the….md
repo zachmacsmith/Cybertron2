@@ -22,5 +22,4 @@ A test fire on 1 Jan started without the repository and could not attach it. Onl
 
 
 ## Mentioned by
-- [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]]
 - [[Leads what the checks find, sorted into the bug register by an…|Leads: what the checks find, sorted into the bug register by an…]]

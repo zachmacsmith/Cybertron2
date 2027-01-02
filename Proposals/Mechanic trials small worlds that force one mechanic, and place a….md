@@ -1,7 +1,7 @@
 ---
 id: docs/cybertron2/proposals/mechanic_trials.md
 kind: proposal
-updated: "2027-01-01"
+updated: "2027-01-02"
 ---
 # Mechanic trials: small worlds that force one mechanic, and place a failure
 
@@ -10,7 +10,7 @@ updated: "2027-01-01"
 > small worlds that force one mechanic, at four levels, so a failure is placed in the mechanic, the page or the model; other automated tests
 
 
-**Status:** partly accepted: [[D4-132 Test worlds (trials, processes, collisions) are small by default, and…|D4-132]], [[D4-134 Salt fish, which one house cannot make without another's goods, is…|D4-134]], [[D4-136 The trials' results are kept|D4-136]] (1 Jan 2027). The trials are on `main` (pull request 204); the salt fish chain and the results store on `claude/salt-sorter-store` (pull request 206).
+**Status:** partly accepted: [[D4-132 Test worlds (trials, processes, collisions) are small by default, and…|D4-132]], [[D4-134 Salt fish, which one house cannot make without another's goods, is…|D4-134]], [[D4-136 The trials' results are kept|D4-136]] (1 Jan 2027). The trials are on `main` (pull request 204); so are the salt fish chain and the results store (pull request 206, 2 Jan).
 **Owner:** 37.4. **Thread:** [[W4-7 Small worlds that test one mechanic at several levels, so a failure…|W4-7]], under [[W4-5 How the engine's checks, their worlds, documents and results are…|W4-5]]. **Builds on:** `test_infrastructure.md` (the trial, "does this mechanic work?"), `capability_driven_development.md` ([[Q4-1 Whether to adopt capability-driven development as the standing process|Q4-1]]).
 
 ## Summary

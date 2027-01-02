@@ -68,9 +68,9 @@
 - [[W4-6 More invariants for a run's journal, written blind from the wiki and…|More invariants for a run's journal, written blind from the wiki and… (W4-6)]]  
   next: Twenty blind rules built on claude/blind-rules (not merged); six new bugs logged. Left: read the trial rules'…
 - [[W4-7 Small worlds that test one mechanic at several levels, so a failure…|Small worlds that test one mechanic at several levels, so a failure… (W4-7)]]  
-  next: Zach's word to merge pull request 206; then a need level for the weir and salt fish, and the next chain
+  next: a need level for the weir and salt fish, then the next chain
 - [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]]  
-  next: Zach's word to merge pull request 206, and the repository added to both scheduled tasks (Q4-11); then read…
+  next: Zach's word to merge pull request 211 and the two secrets (Q4-13), then take off the sorter's daily clock…
 
 **agent-D**
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]  

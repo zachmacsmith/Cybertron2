@@ -20,4 +20,5 @@ On the sorter task's page: Edit, + by the trigger, API, Generate token. Save the
 
 
 ## Mentioned by
+- [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]]
 - [[Leads what the checks find, sorted into the bug register by an…|Leads: what the checks find, sorted into the bug register by an…]]
