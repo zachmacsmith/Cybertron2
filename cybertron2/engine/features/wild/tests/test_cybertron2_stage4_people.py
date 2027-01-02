@@ -95,9 +95,9 @@ def test_a_set_technique_named_alone_sets_from_the_hands_then_tends(eel):
 def test_units_left_are_rest_said_next_morning_with_no_push(eel):
     w = world(EEL)
     m = Mind(w, "Nichola")
-    m.store["days"].append({"day": 0, "did": ["You rested 3 units."], "heard": [], "said": []})
+    m.store["days"].append({"day": 0, "did": ["You rested 3 units."], "rested": 3, "heard": [], "said": []})
     assert CORE.rest_line(m) == "You rested 3 units yesterday."
-    m.store["days"][-1]["did"] = ["You tended your wicker traps."]
+    m.store["days"][-1].pop("rested")                                         # the number is read, never the words (WF-2)
     assert CORE.rest_line(m) == ""
 
 
