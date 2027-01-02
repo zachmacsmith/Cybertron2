@@ -19,7 +19,6 @@ numbers (capacities, costs).
 - D2-134: riders in a cart sleep as in a damaged house (lodging.md).
 - D4-32: a traveller too heavy to set off is told and chooses what to leave, with a person or at a house.
 - DD-1: A journey names the load it takes; what is not named stays behind, rather than the traveller being asked what to set down from everything in their hands
-- DD-4: travel along a river is by boat, and only downstream.
 - DD-4: Travel along a river is by boat, and only downstream
 
 ## Mechanics

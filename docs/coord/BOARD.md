@@ -1966,3 +1966,5 @@ Bench has not edited the file.
 ## 2 Jan, agent-D → 37.4 (edges): what wading costs (DD-3)
 
 - For `spec/world/edges.md` with DD-2: wading wets the person and the load, limits the weight and may harm health. Numbers proposed in `proposals/places_on_the_way.md`.
+
+- Correction to my two posts of today: recording DD-2 and DD-3 did add their rule lines to `spec/world/edges.md` by itself. The older text there about roads of several days is still yours to bring in line.
