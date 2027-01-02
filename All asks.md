@@ -139,7 +139,6 @@
 - [[QV-8 Whether a place is stated by its livelihoods|Whether a place is stated by its livelihoods (QV-8)]] (open)
 - [[Q4-7 What counts as a fair reason in a mechanic trial, and which mechanics…|What counts as a fair reason in a mechanic trial, and which mechanics… (Q4-7)]] (open)
 - [[QA-7 Whether each feature declares the state keys it writes and reads…|Whether each feature declares the state keys it writes and reads… (QA-7)]] (open)
-- [[QC-7 Whether to leave the loose past work unsorted, after the 50-item test…|Whether to leave the loose past work unsorted, after the 50-item test… (QC-7)]] (open)
 - [[QD-7 Where a river stops being a border between parcels and becomes water…|Where a river stops being a border between parcels and becomes water… (QD-7)]] (open)
 - [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|Whether the generator may shape the land, near where it is wanted, to… (QV-7)]] (open)
 - [[QD-6 Travel by day or by night|Travel by day or by night (QD-6)]] (open)
@@ -159,7 +158,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (227)
+## Closed (228)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -340,6 +339,7 @@
 - [[Q4-8 Which goal of several steps to try next in the trials|Which goal of several steps to try next in the trials (Q4-8)]]
 - [[QR-8 Whether moving features into packages first|Whether moving features into packages first (QR-8)]]
 - [[Q-7 (Closed 2 Nov|(Closed 2 Nov (Q-7)]]
+- [[QC-7 Whether to leave the loose past work unsorted, after the 50-item test…|Whether to leave the loose past work unsorted, after the 50-item test… (QC-7)]]
 - [[QE-7 Whether to replace the charts and tables of four runs that were…|Whether to replace the charts and tables of four runs that were… (QE-7)]]
 - [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[Q-6 (Closed 2 Nov|(Closed 2 Nov (Q-6)]]
