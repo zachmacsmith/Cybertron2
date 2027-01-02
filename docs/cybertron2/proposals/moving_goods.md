@@ -1,6 +1,6 @@
 # Moving goods: what people are told, packing a load, the ox cart, and the river
 
-**Status:** discussion (1 Jan 2027). Design only: nothing decided, nothing to build (Zach, 1 Jan: "No we are just doing design").
+**Status:** partly accepted: DD-1 (2 Jan 2027: a journey names its load, §1's redesign); the rest discussion. Design only, nothing to build (Zach, 1 Jan: "No we are just doing design").
 **Owner:** agent-D (author). The carrying and travel mechanisms are 37.4's, the numbers and the river's works 37.2's.
 **Thread:** WD-1, under trade between villages (W-89). Builds on [transport_and_lodging.md](transport_and_lodging.md) (the ladder and its costs) and
 [water_and_preservation.md](water_and_preservation.md) §8 (boats in two stages). Evidence: `docs/review/37_growth/02zzzr_transport/README.md`.
@@ -48,12 +48,96 @@ journey weigh the load).
 
 ### 2. The ox cart, with its tracks and bridges
 
-- **Cart:** two oxen, two harness, a cart, a driver; 300 to 400 kg (D2-135), only on a track. Carries two or three riders (D2-134).
-- **Made by** a carpenter; about 80 units of capital on the old costing (calibrate).
-- **Oxen must be split between houses.** Most ox-keeping houses own exactly two, so the cart as it stands would test nothing. Some should start with one.
-- **Tracks and bridges are works** on a road stretch: built in sections by whoever comes, worn by carts and wet weather, mended or lost. A missing
-  section stops every cart. This is L-5's and L-34's subject.
-- **What it tests:** pooling a team against ploughing time; paying for what everyone uses; who may pass.
+Zach, 2 Jan: "Let's do ox cart next. I imagine tracks and [bridges] are things you have to build on the road, kinda like a building on the road, where the
+cost depends on the length of the road and the conditions of it, and a bridge is needed for if their is a river (or cliff / valley as well maybe later? ) tho
+that would seem more like changing a different path that takes less time."
+
+#### The cart
+
+| | Proposed (calibrate) |
+|---|---|
+| Carries | 350 kg on a track (D2-135: 300 to 400); nothing off one |
+| Needs | two oxen and two harness, one person to drive; the two oxen may belong to different houses |
+| Made from | 8 timber, 8 units, by a carpenter; a handcart is 2 timber and 3 units |
+| On the way | each ox eats 1 hay (10 kg) a night where there is no grass, out of the load |
+| While away | neither ox ploughs |
+| At home | it stands at a place, as a thing with its owner's name; it is not held in anyone's hands |
+
+- **Standing at a place, with a name,** is deliberate. A handcart today is a weightless good in someone's hands, and in Wealdmarch 10 the Tillers lost track of
+  whose cart was whose.
+- **One ox will not do.** A one-ox cart at half load would let each house manage alone.
+- Riders (D2-134) come later.
+
+#### A track is a work on the road
+
+- **In sections.** A day's road is four sections of about two hours' walk. Each is built, worn and mended by itself, as a weir's sections are (D2-210).
+- **All or nothing for carts.** A cart needs every section. Three out of four is worth nothing to it, so someone has to see the thing through.
+- **Each village builds from its own end.** Workers walk out and back in the day. The end sections cost little walking; the two in the middle cost up to
+  4 hours' walking, a third of a day. Who does the middle is the argument worth having.
+- **Cost follows the land** the section crosses:
+
+| Land | Units a section (calibrate) | Materials |
+|---|---|---|
+| plain, farmland | 15 | none |
+| woodland | 30 | none; gives timber to whoever fells it |
+| hills | 25 | stone 5 |
+| marsh | 45 | timber 10 (a causeway) |
+
+  A plain day's road is then 60 units: about 10 days' work for one person, 3 for a household of three or four, a day for ten people. A woodland road is twice
+  that.
+- **Use wears it.** Each section has a condition, as a building has. Carts wear it, an ox cart more than a handcart, and wet weather doubles that. At the
+  bottom it stops carts until mended. Walkers and pack oxen are never stopped, and do not wear it.
+- So those who gain most also do the damage, while anyone may mend: a commons as well as a public good.
+
+#### A bridge: two different things
+
+Zach's last point is right, and the two should be kept apart.
+
+| | **A bridge at a ford** | **A bridge where there is no crossing** |
+|---|---|---|
+| What it changes | the same road, without the waiting and the lost loads when the ford runs high | a road that did not exist, or a shorter way |
+| How it works | replaces the ford landmark on that stretch | the land already has a best path once the river can be crossed there; the bridge opens it |
+| Who gains | everyone already using the road | the two places it joins; the village the old road passed through loses its trade |
+
+**The general rule:** a work changes what it costs to cross a piece of land, and the road follows from that. The generator already finds roads this way: it
+sums hours over cells, and treats a large river as a wall except at a ford (`landgen/roads.py`, `hours_grid`). So it can also work out, when it makes a
+world, each pair of places a bridge would join, where, and in how many days, and store that list. The engine then needs no path-finding.
+
+- **What people know:** those living at the near end know "Ashby lies a day away over the river; there is no way across." An unbuilt road is a fact of the land, not
+  a hint from the engine.
+- **Cost by the river's size:** a medium river 30 timber and 40 units; a large one 60 timber, 30 stone and 100 units (calibrate). A brook needs none.
+- **Floods can take it,** by the same river levels that wear the weir.
+- **Cliffs and valleys later, by the same rule:** a cutting, a causeway or a high bridge lowers the cost of a steep or wet piece. New rows, not a new mechanism.
+
+**Limit: roads are whole days.** Nearly every road in the worlds is one day, and none can be less until edges shorter than a day exist (L-33). So a
+bridge shows its worth only where it replaces two days or more with one, or joins places that had no road.
+
+#### Who owns it, who may pass
+
+- Building gives no ownership by itself. Builders may claim it, as with land (D4-23), and others may ignore the claim.
+- Passage is open unless someone is there to stop it: a keeper at the village end of the road, by the rules for gates (D2-5). A toll then costs somebody's day to
+  collect.
+- Who pays for building is left to ordinary agreements. The engine offers no "shared project" form, or it would be solving the problem it means to pose.
+
+#### What it tests, and against what
+
+| Problem | Where it shows | Not already tested because |
+|---|---|---|
+| Pooling lumpy capital | one ox each, the sowing season wanting the same team | ox-keeping houses own exactly two today |
+| A public good with a threshold | four sections, useless until the last | fences, weirs and houses serve their builders |
+| A commons worn by use | carts wear what all mend | fishing and grazing draw down a stock; nothing is worn by traffic |
+| Winners and losers of a new route | a bridge that passes a market village by | roads never change |
+
+**First experiment,** three arms on one world: the track whole from the start; one piece missing and buildable; the same piece missing and not buildable. The
+distance between the second arm and the other two says how much of the gain people managed to organise.
+
+#### What stands in the way
+
+- **Nobody may need 350 kg.** The middle deal between villages was 6 kg. The world must put bulk apart: hay and firewood at 10 kg, timber and stone at 25. Without
+  that, no one builds the track and the result says nothing.
+- **The ladder worlds have no river crossings:** not one ford or bridge in 9 worlds' roads. Tracks can be tried in them; bridges need a new world.
+- **Oxen must be dealt out singly** to some houses.
+- **The generator keeps a road's days, not its length or what each part crosses.** It knows both while building, and must write them down.
 
 ### 3. The river
 
@@ -136,10 +220,11 @@ which is worked out each night. A sealed sack needs a container that keeps its o
 
 ## Open questions
 
-1. Whether a journey should name its load (§1), or only the small fixes be made (QD-2).
-2. Whether the ox cart or the river comes next after the fixes (QD-3).
+1. ~~Whether a journey should name its load~~ decided: DD-1, for the first version after the overhaul.
+2. ~~The ox cart or the river next~~ the ox cart (QD-3).
 3. Who owns a stretch of river: nobody, the villages on it, or whoever builds there first. Left open so that people settle it, as with land (D4-23)?
-4. Whether a raft or boat can break a shut weir, and who is then at fault.
+4. Whether a road may be closed by whoever built it, or stays open to all (§2; QD-4).
+5. Whether a raft or boat can break a shut weir, and who is then at fault.
 
 ## Affects
 
@@ -148,10 +233,14 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 
 ## History
 
+- 2 Jan 2027: accepted in part: DD-1 (A journey names the load it takes; what is not named stays behind, rather than t).
 - 1 Jan 2027: Zach asked for transport that helps benchmark coordination, then doubted that the load limit was slack ("they were always dropping things"). The
   two Opus 5.6 Wealdmarch runs bore him out and showed five faults.
 - 1 Jan 2027: Zach on oxen: knowledge to be "better seeded as inherited knowledge and/or ... better signalled in the interface"; "Pack oxen and then also larger
   oxen cart should be things I think." Then: scope the fixes, what comes next, how water would work with the rest, and whether a handcart needs containers.
+
+- 2 Jan 2027: Zach decided that a journey names its load (DD-1), for the first version after the overhaul, and that the ox cart comes next. §2 written from his
+  idea of tracks and bridges as buildings on the road; "tracks and rivers" in his message is read as tracks and bridges.
 
 ## Sources
 
