@@ -432,8 +432,10 @@ An agent that goes ahead on a default closes the ask with `--by default`, so Zac
 | QD-32<!--r:09e665--> | **Whether to add three general things: wait (be still and see what comes), track (follow a trail), and 'with' (who or what you do an act with)** | | agent-D |
 | QD-33<!--r:6963ec--> | **Whether a person sees in full only the basics and what they are skilled at, use often or have newly met, with the other acts by name, and a free 'consider' to see the ways of relating to a thing** | | agent-D |
 | QD-34<!--r:ea4d65--> | **How a thought in words is matched to acts and crafts: a language model scores only how near the words come, rules decide by what the person knows and how hard the thing is, and each state of knowing gets one chance** | | agent-D |
-| QD-35<!--r:d9fc7e--> | **Whether considering (free, gives an idea) and experimenting (costs work and materials, gives roughly how) are two steps of one path, with close relatives of one's own skill coming by thought alone** | | agent-D |
-| QD-36<!--r:76e46b--> | **Whether every craft is a short list of pieces that experimenting, watching, looking at a finished one and being taught all uncover, with a way for its idea to first come, so any society could in time find every one** | | agent-D |
+| ~~QD-35~~<!--r:eebda0--> | **(Closed 2 Jan: Zach built on it (an idea, then experiment) in his next message; said so to him.)** **Whether considering (free, gives an idea) and experimenting (costs work and materials, gives roughly how) are two steps of one path, with close relatives of one's own skill coming by thought alone** | | agent-D |
+| ~~QD-36~~<!--r:9089e1--> | **(Closed 2 Jan: Zach, 2 Jan: 'Yes I think this is the pieces you are talking about'; he went on to extend it.)** **Whether every craft is a short list of pieces that experimenting, watching, looking at a finished one and being taught all uncover, with a way for its idea to first come, so any society could in time find every one** | | agent-D |
+| QD-37<!--r:96091e--> | **Whether people hold and teach single pieces of a craft, found by different people in different work, with some pieces differing from world to world so models cannot recall them** | | agent-D |
+| QD-38<!--r:4e0e2c--> | **Whether thinking toward something new takes a unit of the day, each further unit on the same thought giving half as much, while seeing what one already knows stays free** | | agent-D |
 
 ## Offers and promises
 

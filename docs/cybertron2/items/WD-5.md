@@ -6,7 +6,7 @@ owner: agent-D
 state: active
 created: "2027-01-02"
 seq: 217
-next: "Zach: matching thoughts to ideas (QD-34), two steps (QD-35), crafts as pieces with ways to be found (QD-36)"
+next: "Zach: pieces held and taught singly (QD-37), a unit for thinking (QD-38), matching thoughts to ideas (QD-34)"
 notes: started
 started: 2 Jan
 table: in_progress
