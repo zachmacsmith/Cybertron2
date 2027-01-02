@@ -2,7 +2,7 @@
 
 What every session is working on now, and what was started and left. Zach (9 Nov): "every time we start on something new it has to
 be added to the currently working and we can track how large the unfinished work goes." The rules are in CLAUDE.md
-("Work in progress"); `python3 tools/hygiene.py` reports what has gone stale here, and `--record` adds a line to the size log below.
+("Recording work, asks and decisions"); `python3 tools/hygiene.py` reports what has gone stale here, and `--record` adds a line to the size log below.
 
 **The four places for things not done:**
 

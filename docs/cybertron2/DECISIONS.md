@@ -1,11 +1,9 @@
 # cybertron2: decisions
 
-Every decision Zach has made about cybertron2. Append only; a later decision that replaces an earlier one says so in its
-`Replaces` column, and the earlier row is marked `replaced by`. Number series by session (README rule 2): **H** the handoff
-(decisions Zach made in the 37.2 session before 37.4 took cybertron2 over), **D1** the 37.1 session (the run record), **D2** the 37.2 session, **D4** the 37.4 session.
-Compiled 22 Oct 2026 from: `docs/review/38_space_engine/README.md` §3 (H), `devlog_37.4.md` and the 37.4 conversation (D4),
-`docs/review/37_growth/02*` and `02_economy_worklog.md` (D2). **37.2: please check the D2 rows and the "directions" list below,
-and correct them in place.**
+Every decision Zach has made about cybertron2. This page is rendered from `docs/cybertron2/items/`
+by `tools/records.py decide`: never edit it here. A later decision that replaces an earlier one says so in its `Replaces` column, and the earlier row is
+marked `replaced by`. The letters in an id are the session that recorded it (`records.py agents`); **H** is the handoff of 22 Oct 2026, the decisions Zach
+made before 37.4 took cybertron2 over.
 
 ## Decisions
 
