@@ -25,6 +25,7 @@ conversation (8 Dec: "Yes"), answering [[QA-26 Whether acts are planned as an or
 - [[QA-26 Whether acts are planned as an order with optional anchors|Whether acts are planned as an order with optional anchors (QA-26)]]
 - [[QA-52 Who writes the time-within-a-day spec the timeline waits on, named as…|Who writes the time-within-a-day spec the timeline waits on, named as… (QA-52)]]
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
+- [[LF-4 An act returns a result|An act returns a result (LF-4)]]
 - [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]]
 - [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]

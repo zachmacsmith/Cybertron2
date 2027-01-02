@@ -2,7 +2,7 @@
 id: LR-18
 kind: deferred
 state: open
-updated: "2026-12-27"
+updated: "2027-01-02"
 ---
 
 # Signs that carry between places, such as distant smoke, added as data (LR-18)

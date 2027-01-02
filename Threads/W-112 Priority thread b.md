@@ -2,14 +2,14 @@
 id: W-112
 kind: thread
 state: paused
-updated: "2026-12-27"
+updated: "2027-01-02"
 ---
 
 # Priority thread b (W-112)
 
-*paused · 37.2 · touched 27 Dec (6 days ago)*
+*paused · 37.2 · touched 2 Jan (365 days ago)*
 
-> **Next:** Paused: stopped at Zach's word, 11 Dec. On return: settle what is open under it, rewrite target.md as one document, and scope the body's state ([[LR-14 Each person's body state gets one owner and one interface, as the…|LR-14]]) and time within the day ([[LR-15 Time within the day|LR-15]])
+> **Next:** Paused: stopped at Zach's word, 11 Dec. On return: Zach picks which core ideas are pinned ([[LF-1 Types of thing that enforce what they need|LF-1]] to [[LF-4 An act returns a result|LF-4]], [[WA-10 A person's needs as a registry|WA-10]] suggested 2 Jan; docs/review/41_architecture/design_ledger_2jan.md) and rules on [[QF-1 Which clauses of the six restructure rulings written by agents|QF-1]]; then rewrite the build plan, which still reads as if its waves went on, and scope the body's state ([[LR-14 Each person's body state gets one owner and one interface, as the…|LR-14]]) and time within the day ([[LR-15 Time within the day|LR-15]])
 
 ## What it is
 Priority thread b: the engine's architecture overhauled: general mechanisms over typed rows, systems owning only their own specifics, the shared core (registry checks, one condition grammar, one resolver, the phase list), guards and process, built on feature_packages.md and engine_overhaul.md ([[D4-103 The engine overhaul goes ahead, in phases|D4-103]])
@@ -35,6 +35,10 @@ started
 - under it: [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]] (live)
 - under it: [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|Rewinding or forking a run with an evening or a night's urgent call… (LA-3)]] (open)
 - under it: [[LE-7 The spec and the engine disagree in 67 listed places, and some…|The spec and the engine disagree in 67 listed places, and some… (LE-7)]] (open)
+- under it: [[LF-1 Types of thing that enforce what they need|Types of thing that enforce what they need (LF-1)]] (open)
+- under it: [[LF-2 Every feature plugs into the engine the same way|Every feature plugs into the engine the same way (LF-2)]] (open)
+- under it: [[LF-3 Facts of the world are public and only a rule's own bookkeeping is…|Facts of the world are public and only a rule's own bookkeeping is… (LF-3)]] (open)
+- under it: [[LF-4 An act returns a result|An act returns a result (LF-4)]] (open)
 - under it: [[LR-9 Engine lines|Engine lines (LR-9)]] (open)
 - under it: [[LR-14 Each person's body state gets one owner and one interface, as the…|Each person's body state gets one owner and one interface, as the… (LR-14)]] (open)
 - under it: [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
@@ -109,5 +113,5 @@ started
 - [[W-108 The waters calibrated across many generated environments|The waters calibrated across many generated environments (W-108)]]
 - [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]]
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]
-- … and 48 more
+- … and 52 more
 - *and 3 index or audit notes*
