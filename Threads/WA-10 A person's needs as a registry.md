@@ -7,9 +7,9 @@ updated: "2027-01-02"
 
 # A person's needs as a registry (WA-10)
 
-*active · arch · touched 8 Dec (25 days ago)*
+*active · arch · touched 2 Jan (365 days ago)*
 
-> **Next:** [[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]] (8 Dec): the body and needs are the overhaul's, built by arch; 37.2's body threads under this one. Next: a proposal (needs drawn; the body's conditions written only by its processes; reads: felt lines, signs, full state), fitted to the parts and the write rule; first build step moves today's hunger, missed meals, wounds, frailty, pregnancy and pushing on onto the body with nothing changed in play
+> **Next:** Pinned to the overhaul (Zach, 2 Jan: '5 definitely (and needs can be based on state or the type of animal/person etc?) e.g bees can have needs as well, and they all need to step through, and have some conseuqences on their body / state'). Next: a proposal for needs by kind and state for any living thing, fitted to [[LF-1 Types of thing that enforce what they need|LF-1]] and the body ([[LR-14 Each person's body state gets one owner and one interface, as the…|LR-14]]); from world_skeleton.md section 11
 
 ## What it is
 A person's needs as a registry (Zach, 8 Dec: 'a person's needs should also be some more general system / registry?'; [[DV-11 A4 is the capacity interface only|DV-11]]: built by Zach with arch): [[D4-103 The engine overhaul goes ahead, in phases|D4-103]] part 5's needs table (ration, heat, shelter; beasts' fodder beside people's food) built as the overhaul's draws-from-ordered-sources mechanism, read by capacity and the generator through capacity/interface.py; only needs.food is built

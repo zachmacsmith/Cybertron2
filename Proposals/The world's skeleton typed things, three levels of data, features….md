@@ -301,7 +301,39 @@ Smaller: pasture and meadow differ mainly by use; a cache is a hidden heap; some
 or a state; the mind's two kinds are run settings; "track" repeats a field of the road. Nine types look right: building, institution,
 knowledge, mark, meeting, person, region, water body, run.
 
-**The test.** Split the herd into its three layers, then add bees and hives. If that needs a core edit beyond the install list, or a
+**A living thing steps through its states** (Zach, 2 Jan: "Is each body / type of living thing like a little state machine, they have
+hteir state, then they have needs or inpouts at different times that could potnetially change state, that might change other
+aspects"). The idea, with the review session's working out:
+
+- **Its state** is several conditions side by side, not one: hungry, with young and wounded can all hold at once, and some are amounts
+  (nights without enough) with named steps on them (hungry, failing).
+- **Its needs** are rows the kind declares: what, how much, how often, from which sources in order. The amount may depend on the state
+  (a pregnancy, a day's heavy work, winter). Any living thing may have them; a kind may have none.
+- **Inputs** are needs met or missed, and things that happen to it: a wound, a cold night, an infection, a remedy.
+- **A step** works out every change from the state as it stood, then applies them together, so the result does not depend on which
+  condition was looked at first. What one condition does to another shows at the next step.
+- **Consequences** are declared on the condition: less work, less milk, a smaller yield, a death, a sign others can sense, a line felt.
+- **How often** is declared. Today people, herds and wildlife all step once a day; a need may come due less often.
+- **A group** steps as one with a count, so a consequence may take one head and not all.
+- Never a feeling the person did not choose (the senses guide).
+
+Today hunger is written three ways: a person's, a herd's nights without enough, and a wild kind's share of what it needed.
+
+**Not fitted to bees.** Other features that could come, tried on paper:
+
+| Feature | What it strains | Result |
+|---|---|---|
+| a fever, in people and beasts | a condition added to kinds other features own; it spreads | fits: a condition row on living things, each kind's answer a default or its own |
+| a dog with a name (today a fitting of a house) | one animal, known and led | **breaks "animal group"**: a living thing may be one or a group, and the steps must be the same for both |
+| fruit trees | alive for years, no hunger, never moves | **breaks "every living thing eats"**: needs may be empty; growth and blight are states |
+| thirst | a need met by a place, not a store | a need's source may be a place or a store |
+| a boat | not alive; made, holds goods, is a place, moves | one type in three families; asks nothing of the living step |
+| bees and hives | numbers that are not head; what they make | fits, with the number's meaning declared |
+
+So the type above "animal group" is **living thing**, one or many, and a person is one.
+
+**The test.** Two unlike features built as tests, a fever and a named dog, and the rest kept as paper checks, so the shape is not drawn round
+bees. As first written: split the herd into its three layers, then add bees and hives. If that needs a core edit beyond the install list, or a
 change to the animal-group code beyond a feeding or moving pattern, the line is in the wrong place. Bees do not test a new type: a boat
 would, being a place that moves.
 
@@ -387,6 +419,9 @@ measures), `spec/core/world_schema.md` (fields gain a level, a type and a unit),
 - **2 Jan 2027:** brought to main with Zach's yes, still under discussion. [[DA-19 (Unconfirmed, 2 Jan|DA-19]] to [[DA-22 (Unconfirmed, 2 Jan|DA-22]], [[DA-24 (Unconfirmed, 2 Jan|DA-24]] and [[DA-25 (Unconfirmed, 2 Jan|DA-25]] marked unconfirmed
   ([[QF-1 Which clauses of the six restructure rulings written by agents|QF-1]]; `docs/review/41_architecture/unconfirmed_rulings_2jan.md`). Nothing in the design changed.
 
+- **2 Jan 2027, later still:** Zach confirmed types of thing for the overhaul ("1 yes"), and needs as one table ("5 definitely"), with
+  needs by state and kind and living things as small state machines. Section 11 gains that and six features tried on paper, after "we
+  don;t want to now overfit to bees as our example"; two of them changed the design. The details are the review session's, not decided.
 - **2 Jan 2027, later:** section 11 added with Zach's yes ("yes, add those ideas to the skeleton proposal"), under discussion: families
   as contracts, how an answer is found, features declaring types, four rules for a type, animal group in place of herd, seven types to
   correct. How the idea was first had (16 Nov), dropped (8 Dec) and had again is in
