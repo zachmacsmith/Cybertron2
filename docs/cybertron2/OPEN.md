@@ -426,8 +426,10 @@ An agent that goes ahead on a default closes the ask with `--by default`, so Zac
 | ~~QD-26~~<!--r:10c40c--> | **(Closed 2 Jan: Zach, 2 Jan: 'I like the general behaviors'; he did not answer this one by name.)** **How a wild animal is won over: food left out makes it easy with a place first then with a person, and a line turns tame over generations only if people keep the gentlest and shut them in** | | agent-D |
 | ~~QD-27~~<!--r:0d13ed--> | **(Closed 2 Jan: Zach, 2 Jan: 'I like the general behaviors'; he did not answer this one by name.)** **Whether a dog follows the person it knows best by itself whenever they leave, unless told to stay, tied or shut in** | | agent-D |
 | ~~QD-28~~<!--r:3d90e6--> | **(Closed 2 Jan: Zach, 2 Jan: 'I like the general behaviors'; he did not answer this one by name.)** **Whether there is one pen for all animals, judged by its size, gaps, roof and floor, in place of a kennel, sty, coop and fold each with its own rules** | | agent-D |
-| QD-29<!--r:e88f74--> | **How wolves, wildcats and dogs gone wild live: real dens, a yearly round, lone young wolves, and one animal drawn out of the count when people deal with it** | | agent-D |
-| QD-30<!--r:fdf8bd--> | **Catching a grown wild animal with food in a pen and a dropped gate: the pen speeds taming but its own nature still sets the limit, and its young raised by people are the better way** | | agent-D |
+| ~~QD-29~~<!--r:b1ceb8--> | **(Closed 2 Jan: DD-23.)** **How wolves, wildcats and dogs gone wild live: real dens, a yearly round, lone young wolves, and one animal drawn out of the count when people deal with it** | | agent-D |
+| ~~QD-30~~<!--r:0f27d5--> | **(Closed 2 Jan: DD-24.)** **Catching a grown wild animal with food in a pen and a dropped gate: the pen speeds taming but its own nature still sets the limit, and its young raised by people are the better way** | | agent-D |
+| QD-31<!--r:d99dcc--> | **How acts on animals are made: what the animal does is no act, the same deed is the same act with an animal as its target, and natural words (feed, lead, train) are shown above one shared mechanism** | | agent-D |
+| QD-32<!--r:09e665--> | **Whether to add three general things: wait (be still and see what comes), track (follow a trail), and 'with' (who or what you do an act with)** | | agent-D |
 
 ## Offers and promises
 

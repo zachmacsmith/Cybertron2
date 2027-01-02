@@ -7,7 +7,7 @@ state: active
 created: "2027-01-02"
 seq: 215
 parent: ["WD-1"]
-next: "Zach: how they live in the wild (QD-29), catching a grown one (QD-30)"
+next: "Zach: how acts on animals are made (QD-31), and wait, track and with (QD-32)"
 notes: started
 pins: [{"version": "after-overhaul", "want": "new", "said": "we will be speccing that for the same version things as herds, just the hunting part of dogs will be fleshed out more during the hunting version", "on": "2027-01-02", "by": "agent-D"}]
 started: 2 Jan
