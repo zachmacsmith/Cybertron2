@@ -654,6 +654,7 @@ made before 37.4 took cybertron2 over.
 | DD-28<!--r:d65d9a--> | 2 Jan | **Each idea and piece is one row with a description of it that a thought can be matched to, a good variety of triggers, and as many routes as fit how rare and complex it is** | conversation (2 Jan: "its number of routes is appropriate for its rarity / complexity ... The row should also have a description of it, so that the model can match considering to ideas ... I feel like each should have quite a large variety of triggers (2 Jan)") | |
 | DD-29<!--r:9ea01f--> | 2 Jan | **What a discovery needs is written as always these, and any one of these sets; each set is a real different method** | conversation (2 Jan: "2. Yes (2 Jan, to whether needs should be written as always these, plus one of these sets)") | |
 | DD-30<!--r:1763c6--> | 2 Jan | **The aim of a craft dawns on a person by chance, likelier with each piece they hold, and comes at once to whoever considers the right pieces together** | conversation (2 Jan: "1. Yes (2 Jan, to whether the aim should dawn from the pieces held and come at once if the right ones are considered together)") | |
+| DD-31<!--r:158d5c--> | 2 Jan | **Using a thing is never a discovery of its own: whoever can make it, or has one in hand, can use it** | conversation (2 Jan: "Surely after building strap, would you. Really need two more ideas to even be able to set it at all?") | |
 
 ## Directions (Zach's stated aims recorded in the notes; designs follow them; checked by 37.2, 22 Oct)
 

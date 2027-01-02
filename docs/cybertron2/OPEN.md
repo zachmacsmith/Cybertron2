@@ -442,6 +442,7 @@ An agent that goes ahead on a default closes the ask with `--by default`, so Zac
 | ~~QD-42~~<!--r:74e028--> | **(Closed 2 Jan: DD-28.)** **Whether each idea and piece is one declared row: what it strictly needs, its triggers with chances, how repeats count (same, grows or fades), what helps, and its leads** | | agent-D |
 | ~~QD-43~~<!--r:d9855c--> | **(Closed 2 Jan: DD-29.)** **Whether what a discovery needs can be written as always this, and either that or those two together, with each way being a real different method** | | agent-D |
 | ~~QD-44~~<!--r:f17fd1--> | **(Closed 2 Jan: DD-30.)** **Whether the aim of a craft dawns by itself, likelier with each piece held, rather than being given at once with the last piece or needing its own trigger; and comes at once to whoever considers the right pieces together** | | agent-D |
+| QD-45<!--r:7fd877--> | **Whether a knack stays as a further thing to find before a craft can be tried, when a newly found craft already fails about half the time** | | agent-D |
 
 ## Offers and promises
 
