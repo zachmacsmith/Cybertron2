@@ -118,10 +118,10 @@
 - [[QA-16 Whether a law decides only what the society layer holds|Whether a law decides only what the society layer holds (QA-16)]] (open)
 - [[QV-16 Whether knowledge|Whether knowledge (QV-16)]] (open)
 - [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]] (open)
+- [[QD-14 Whether one ox can pull the ox cart alone with a smaller load, 200 kg…|Whether one ox can pull the ox cart alone with a smaller load, 200 kg… (QD-14)]] (open)
 - [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
 - [[Q4-13 The sorter needs an API trigger, and its address and token saved as…|The sorter needs an API trigger, and its address and token saved as… (Q4-13)]] (open)
 - [[QA-13 Which dev tools to adopt, run in CI|Which dev tools to adopt, run in CI (QA-13)]] (open)
-- [[QD-13 The list of what one can do at each place shows outdoor work only…|The list of what one can do at each place shows outdoor work only… (QD-13)]] (open)
 - [[QV-13 The design package's five decisions beyond QV-12|The design package's five decisions beyond QV-12 (QV-13)]] (open)
 - [[Q4-12 Two decisions on which model plays household heads are not in main's…|Two decisions on which model plays household heads are not in main's… (Q4-12)]] (open)
 - [[QA-12 Whether to record as a rule|Whether to record as a rule (QA-12)]] (open)
@@ -158,7 +158,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (216)
+## Closed (217)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -314,6 +314,7 @@
 - [[Q-14 (Closed 2 Nov|(Closed 2 Nov (Q-14)]]
 - [[QA-14 Whether code|Whether code (QA-14)]]
 - [[Q-13 D4-37 (whoever is owed may release a debt|D4-37 (whoever is owed may release a debt (Q-13)]]
+- [[QD-13 The list of what one can do at each place shows outdoor work only…|The list of what one can do at each place shows outdoor work only… (QD-13)]]
 - [[Q-12 Decisions made with 37.2 that belong in 37.4's spec areas and are not…|Decisions made with 37.2 that belong in 37.4's spec areas and are not… (Q-12)]]
 - [[QD-12 The wheel one skill, two sizes, bound with nothing, rawhide or a…|The wheel: one skill, two sizes, bound with nothing, rawhide or a… (QD-12)]]
 - [[Q-11 Who holds a plot|Who holds a plot (Q-11)]]

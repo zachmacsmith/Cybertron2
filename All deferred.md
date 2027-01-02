@@ -191,6 +191,7 @@
 - [[LR-7 Reasons asked of Zach and kept as looking-back notes on earlier…|Reasons asked of Zach and kept as looking-back notes on earlier… (LR-7)]] (open)
 - [[L-6 Overlapping fuse events in depth|Overlapping fuse events in depth (L-6)]] (open)
 - [[LA-6 Death and birth|Death and birth (LA-6)]] (open)
+- [[LD-6 One list of actions|One list of actions (LD-6)]] (open)
 - [[LE-6 Experiments and new chart types reaching the website from the Hub…|Experiments and new chart types reaching the website from the Hub… (LE-6)]] (open)
 - [[LF-6 People know only what they sense, held by a check|People know only what they sense, held by a check (LF-6)]] (open)
 - [[LR-6 Gaps flagged in the guide layer|Gaps flagged in the guide layer (LR-6)]] (open)

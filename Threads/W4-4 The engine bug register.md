@@ -93,7 +93,7 @@ started
 - under it: [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]] (closed)
 - under it: [[OR-12 Leads from the checks, an agent that sorts them into the bug…|Leads from the checks, an agent that sorts them into the bug… (OR-12)]] (accepted)
 - under it: [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]] (open)
-- under it: [[QD-13 The list of what one can do at each place shows outdoor work only…|The list of what one can do at each place shows outdoor work only… (QD-13)]] (open)
+- under it: [[QD-13 The list of what one can do at each place shows outdoor work only…|The list of what one can do at each place shows outdoor work only… (QD-13)]] (closed)
 
 
 ## Mentioned by

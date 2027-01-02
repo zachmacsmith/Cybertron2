@@ -74,7 +74,7 @@
 
 **agent-D**
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]  
-  next: the barrow, handcart and ox cart in detail on the settled wheel (DD-11); then boats
+  next: Zach: whether one ox can pull the ox cart alone (QD-14); then boats
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]  
   next: Zach: how people cross a river (QD-8), the size at which it becomes parcels (QD-7), day or night travel (QD-6)
 
