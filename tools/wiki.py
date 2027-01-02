@@ -17,11 +17,11 @@ from pathlib import Path
 
 import engine_versions as E
 import yaml
+from records_register import faults
 
 from cybertron2.infra import versions as VN
 
 PAGES = ["day", "food", "farming", "animals", "building", "families", "memory", "senses", "talk", "death"]
-FAULTS = E.ROOT / "docs/review/44_wiki_check/v0.1.0"
 HUB = "https://huggingface.co/datasets/zachmacsmith/cybertron2-runs/resolve/main"
 TRIAL = 20                                         # a run of fewer days is a trial, and is left out
 
@@ -51,19 +51,6 @@ def about(v, known) -> str:
     return f"{played(v, known)} {whole} to the benchmark Society Eval v{E.benchmark(v)}."
 
 
-# ---------------------------------------------------------------------- faults
-def faults(v) -> list:
-    """The faults a version has, in readers' words. Until faults are entries of the records (DR-3; built under WR-5) they are read from
-    the check of 27 Dec, which read each in both engines of Society Eval 0.1; any other version has none checked."""
-    key = {"0.1.0": "v00", "0.1.1": "v02"}.get(v)
-    if not key:
-        return []
-    fixed = {t: o for o in E.versions() for c in E.changes(o) for t in c.get("fixes") or []}
-    rows = json.loads((FAULTS / "faults_fixed.json").read_text()) + [f for f in json.loads((FAULTS / "faults.json").read_text()) if "title" in f]
-    return [{"title": f["title"], "what": f["what"], "affects": f["affects"], "seen": f.get("seen") or "", "status": f["status"], "size": f["size"],
-                 "fixed": f"Fixed in {fixed[f['title']]}" if f["title"] in fixed else ""} for f in rows if f[key] == "yes"]
-
-
 # ---------------------------------------------------------------------- the changelog, from the changes
 def changelog(v, known) -> str:
     me, was, cs = known[v], E.previous(v, known), E.changes(v)
@@ -74,12 +61,18 @@ def changelog(v, known) -> str:
     if me.get("compare"):
         out.append(f"**Comparing worlds.** {me['compare']}")
     top = [c for c in cs if c["size"] == "headline"]
+    asked = {}
+    for c in cs:
+        for t in c.get("wanted") or []:
+            asked.setdefault(t, []).append(c["what"])
+    if asked:
+        out.append("\n".join(["## What was wanted in it", "", *(f"- **{t}.** {' '.join(w)}" for t, w in asked.items())]))
     if n := [c for c in top if c["kind"] == "number"]:
         out.append("\n".join(["## Numbers changed", "", f"| What | {was} | {v} |", "|---|---|---|", *(f"| {c['label']} | {c['from']} | {c['to']} |" for c in n)]))
     if r := [c for c in top if c["kind"] in ("rule", "message")]:
         out.append("\n".join(["## Rules changed", "", *(f"- {c['what']}" for c in r)]))
     if f := [c for c in top if c["kind"] == "fix"]:
-        out.append("\n".join(["## Faults fixed", "", *(f"- **{' '.join(t + '.' for t in c['fixes'])}** {c['what']}" for c in f)]))
+        out.append("\n".join(["## Faults fixed", "", *(f"- **{' '.join(t + '.' for t in c['fixes'])}** {c['what']}" if c["fixes"] else f"- {c['what']}" for c in f)]))
     if s := [c for c in cs if c["size"] != "headline"]:
         out.append("\n".join(["## Smaller changes", "", *(f"- {c['what']}" for c in s)]))
     return "\n\n".join(out)

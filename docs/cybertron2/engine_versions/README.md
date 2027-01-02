@@ -15,8 +15,9 @@ benchmark's branch used others for the same engines: `old_names` gives them.
 | `no_effect` | what differs in the code but in no run, with why |
 | `lists_world` | the world the wiki's lists are read in |
 
-`changes/<version>.yaml` holds its changes, in the fields of a change entry (`proposals/bug_register.md` §2), until the records have that kind. One field is added:
-**`touches`**, the tables and functions the change altered. It is what lets a script find a change nobody wrote down.
+Its changes are the records' change entries (`python3 tools/records.py changes --version 0.1.1`; `change new` makes one). The same entries say which bugs are
+fixed in which version, and tick off what Zach wanted in one (`--fulfils`), so a version's list, its changes and its changelog are one chain. Their field
+**`touches`**, the tables and functions the change altered, lets a script find a change nobody wrote down.
 
 ## A new version
 

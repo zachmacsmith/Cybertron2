@@ -49,6 +49,13 @@ def test_the_forty_moved_in_are_whole():
     assert len(G.faults("0.1.0")) == 40 and len(G.faults("0.1.1")) >= 33
 
 
+def test_the_website_is_told_what_a_suspicion_rests_on():
+    b = {"sure": "suspected", "seen": [{"run": "r", "version": "0.1.1"}]}
+    read = {"checked": [{"version": "0.1.1", "has": "yes", "where": "x:1"}]}
+    assert G.read_as(b) == "likely" and G.read_as({**b, **read}) == G.read_as({"sure": "suspected", **read}) == "read in the code only"
+    assert G.read_as({**b, **read, "sure": "confirmed"}) == "confirmed"
+
+
 @pytest.fixture
 def one(clones):  # noqa: F811
     w = clones[0]

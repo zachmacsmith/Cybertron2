@@ -44,14 +44,25 @@ def rewrite(f, change):
     f.write_text(yaml.safe_dump(change(x) or x))
 
 
-def test_a_change_left_out_is_found(home):
-    rewrite(home / "changes/0.1.1.yaml", lambda cs: [c for c in cs if "engine/data.PHYSICS.farming.rot" not in c["touches"]])
-    assert [w.split(" went")[0] for w in E.check("0.1.1", home)[0]] == ["engine/data.PHYSICS.farming.rot"]
+def test_a_change_left_out_is_found(monkeypatch):
+    cs = [c for c in E.changes("0.1.1") if "engine/data.PHYSICS.farming.rot" not in c.get("touches", [])]
+    monkeypatch.setattr(E, "changes", lambda v: cs)
+    assert [w.split(" went")[0] for w in E.check("0.1.1")[0]] == ["engine/data.PHYSICS.farming.rot"]
 
 
-def test_a_change_that_names_nothing_is_found(home):
-    rewrite(home / "changes/0.1.1.yaml", lambda cs: cs[0]["touches"].append("engine/data.PHYSICS.farming.pest"))
-    assert any("did not change" in w for w in E.check("0.1.1", home)[0])
+def test_a_change_that_names_nothing_is_found(monkeypatch):
+    cs = E.changes("0.1.1")
+    cs[0]["touches"].append("engine/data.PHYSICS.farming.pest")
+    monkeypatch.setattr(E, "changes", lambda v: cs)
+    assert any("did not change" in w for w in E.check("0.1.1")[0])
+
+
+def test_the_changelog_shows_what_was_wanted(monkeypatch):
+    assert "What was wanted" not in W.changelog("0.1.1", KNOWN)                                # nothing was pinned to it
+    monkeypatch.setattr(E, "changes", lambda v: [{"kind": "rule", "size": "headline", "what": "Pots can be fired.", "fixes": [], "wanted": ["Pottery"]},
+                                                 {"kind": "fix", "size": "headline", "what": "Kilns stay lit.", "fixes": [], "wanted": ["Pottery"]}])
+    log = W.changelog("0.1.1", KNOWN)
+    assert "- **Pottery.** Pots can be fired. Kilns stay lit." in log and "- Kilns stay lit." in log and "****" not in log
 
 
 def test_a_wrong_hash_is_found(home):

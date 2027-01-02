@@ -21,3 +21,4 @@
 {"id": "R.21", "date": "2026-12-27", "task": "Rulings test A, small model", "type": "general-purpose", "model": "small", "threads": ["W4-4"], "key": "2956421bc6"}
 {"id": "R.22", "date": "2026-12-27", "task": "Rulings test B, small model", "type": "general-purpose", "model": "small", "threads": ["W4-4"], "key": "7488f7e5ae"}
 {"id": "R.23", "date": "2026-12-27", "task": "Rulings test C, small model", "type": "general-purpose", "model": "small", "threads": ["W4-4"], "key": "3ff5415ed4"}
+{"id": "R.24", "date": "2027-01-02", "task": "Cold test of repo onboarding", "type": "general-purpose", "model": "middle", "threads": ["WR-1"], "key": "b21b9c20bd"}

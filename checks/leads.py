@@ -3,6 +3,9 @@
 python3 -m checks leads read RUN...          read runs' journals; one file a run in docs/cybertron2/leads/runs/, written again whenever a rule changes
 python3 -m checks leads                      the page docs/cybertron2/leads/README.md, and what waits for a verdict
 python3 -m checks leads new [--most N]        read the published runs not read yet, or read by older rules (the nightly job)
+python3 -m checks leads due [--most N] [--json FILE]        what the sorter should look at now; nothing is printed when there is nothing
+python3 -m checks leads judge RULE KIND --verdict V --why W [--bug ID] [--commit C]     the sorter's verdict, with the rate it was judged at
+python3 -m checks leads again                one verdict of the sorter's in ten, to be judged afresh by another who is not shown the first
 python3 -m checks leads bug ID RUN...        the checks whose failures led to this bug, run again on these runs (give it runs of the fixed version)
 
 A lead is one rule and one kind of break at one commit, never a single hit. Nothing here decides anything: the verdicts are written by
@@ -226,7 +229,7 @@ def register():
     return fixed, lambda b: RC.title_of(items[b]) if b in items else "no such bug"
 
 
-def page(rows, reads, title=None) -> str:
+def page(rows, reads, title=None, vs=None) -> str:
     """The page people read: what waits first, then what is known."""
     def words(x):
         e = x["examples"][0]
@@ -245,7 +248,72 @@ def page(rows, reads, title=None) -> str:
     L += ["", "## Rules that found nothing", "", "A rule that looked at few cases, or none, says little.", "", "| Rule | Cases looked at |", "|---|---|"]
     L += [f"| {n} | {k:,} |" for n, k in sorted(looked.items(), key=lambda t: t[1])]
     L += ["", "**Not feeding this page** (on trial, their hits not all read by hand): " + (", ".join(n for n in R.RULES if R.STATE[n] == "trial") or "none") + "."]
+    L += ["", "## How each rule has done", "", "Kinds of break judged so far. A rule mostly false is mended or turned off.", "", "| Rule | Bug | As designed | False alarm | Not known |", "|---|---|---|---|---|"]
+    L += [f"| {n} | " + " | ".join(str(c[k] or "") for k in ("bug", "as designed", "false alarm", "not known")) + " |" for n, c in sorted(score(vs or []).items())]
     return "\n".join(L) + "\n"
+
+
+# ---------------------------------------------------------------------- the sorter (D4-135)
+SORTER = "sorter"                                      # how the agent that sorts signs; what people judged is never given out to be judged again
+ONE_IN = 10
+
+
+def due(rows) -> list:
+    """The leads someone should look at now: all that wait, but for one judged `not known` that has not been seen half as often again since."""
+    return [x for x in rows if x["waits"] and not (x["verdict"] and x["verdict"]["verdict"] == "not known" and x["n"] < 1.5 * int(x["verdict"].get("n") or x["n"]) + 1)]
+
+
+def judge(rule, kind, verdict, why, by, rows, bugs, bug=None, commit=None, here=HERE, again=False) -> list:
+    """Write one verdict down; what is wrong with it instead, if anything is. The rate and the count are read from the leads, never given."""
+    import datetime
+
+    import yaml
+    mine = [x for x in rows if x["rule"] == rule and x["kind"] == kind and (not commit or x["commit"] == commit)]
+    if not mine:
+        return [f"no lead is {rule}: {kind}" + (f" at {commit}" if commit else "")]
+    n, looked = sum(x["n"] for x in mine), sum(x["looked"] for x in mine)
+    v = {"rule": rule, "kind": kind, **({"commit": commit} if commit else {}), "verdict": verdict, **({"bug": bug} if bug else {}), "why": " ".join(why.split()),
+         "n": n, **({"rate": float(f"{n / looked:.3g}")} if looked else {}), "by": by, "on": str(datetime.datetime.now(datetime.UTC).date())}
+    bad = faults([v]) + ([f"{bug} is not in the register"] if bug and bug not in bugs else []) + (["only a bug's verdict names a bug"] if bug and verdict != "bug" else [])
+    if len(v["why"]) < 40:
+        bad.append("why: say what was read, and what it showed")
+    first = verdict_on(rule, kind, verdicts(here), commit)
+    if again and not bad:
+        if first is None:
+            return ["there is no first verdict to judge again"]
+        same = (first["verdict"], first.get("bug")) == (verdict, bug)
+        v["again"] = "agrees" if same else f"differs: the first said {first.get('bug') or first['verdict']}"
+        if not same:                                   # two readers differ: nobody knows yet, and it waits for a person
+            v |= {"verdict": "not known", "why": f"two readers differ. The first ({first.get('bug') or first['verdict']}): {first['why']} The second ({bug or verdict}): {v['why']}"}
+            v.pop("bug", None)
+    if bad:
+        return bad
+    p = here / "verdicts.yaml"
+    with p.open("a") as f:
+        f.write(yaml.safe_dump([v], sort_keys=False, allow_unicode=True, width=200))
+    return []
+
+
+def again(vs) -> list:
+    """One in ten of the sorter's own verdicts that settle something, chosen by their names and not by anyone, and not judged again yet."""
+    done = {(v["rule"], v["kind"], v.get("commit")) for v in vs if v.get("again")}
+    out = []
+    for v in vs:
+        k = (v["rule"], v["kind"], v.get("commit"))
+        if str(v["by"]).startswith(SORTER) and v["verdict"] != "not known" and k not in done and not v.get("again"):
+            h = int(hashlib.sha256(repr(k).encode()).hexdigest(), 16)
+            if h % ONE_IN == 0 or (v["verdict"] == "false alarm" and h % 3 == 0):        # a real bug closed as a false alarm is looked at by nobody else
+                out.append(k)
+    return list(dict.fromkeys(out))
+
+
+def score(vs) -> dict:
+    """{rule: Counter of its kinds' last verdicts}: a rule mostly wrong is mended or turned off."""
+    last = {(v["rule"], v["kind"], v.get("commit")): v for v in vs}
+    out = collections.defaultdict(collections.Counter)
+    for v in last.values():
+        out[v["rule"]][v["verdict"]] += 1
+    return out
 
 
 # ---------------------------------------------------------------------- after a fix
@@ -311,7 +379,25 @@ def main(args) -> int:
         print(f"read by older rules, and to be read again: {', '.join(old)}")
     fixed, title = register()
     rows = leads(reads, vs, fixed)
-    (here / "README.md").write_text(page(rows, reads, title))
+    if args.what in ("due", "again"):
+        keys = again(vs)[:args.most] if args.what == "again" else None
+        out = [x for x in rows if (x["rule"], x["kind"], x["commit"]) in keys or (x["rule"], x["kind"], None) in keys] if keys is not None else due(rows)[:args.most]
+        show = [{k: x[k] for k in ("rule", "kind", "commit", "n", "looked", "people", "runs", "examples")} | {"says": R.RULES[x["rule"]][1]}
+                | ({} if keys is not None else {"waits": x["waits"], "judged_before": x["verdict"]}) for x in out]
+        if args.json and show:
+            Path(args.json).write_text(json.dumps(show, indent=1, ensure_ascii=False))
+        for x in show:
+            print(f"{x['rule']}: {x['kind']} at {x['commit']}: {x['n']} of {x['looked']}" + (f" ({x['waits']})" if x.get("waits") else ""))
+        return 0
+    if args.what == "judge":
+        import records as RC
+        bad = judge(args.rest[0], args.rest[1], args.verdict, args.why or "", args.by, rows, RC.load_items(), args.bug, args.commit, here, args.again)
+        if bad:
+            print("\n".join(bad))
+            return 1
+        vs = verdicts(here)
+        rows = leads(reads, vs, fixed)
+    (here / "README.md").write_text(page(rows, reads, title, vs))
     for x in rows:
         if x["waits"]:
             print(f"{x['waits']}: {x['rule']}: {x['kind']} ({x['n']} in {len(x['runs'])} runs at {x['commit'] or 'no commit'})")

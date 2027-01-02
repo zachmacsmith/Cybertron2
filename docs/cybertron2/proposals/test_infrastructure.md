@@ -31,7 +31,7 @@ It starts with two pieces that do not wait for the overhaul: the world list and 
 | Ownership ratchets, the event tour, a `tests/` folder in each feature | on `claude/arch-overhaul` only |
 | Conservation, society independence, capacity against a bot run | planned (overhaul waves 6, 8 and 4) |
 | Card, trial, economy audit, regression suite | proposed (capability_driven_development.md, Q4-1) |
-| Trial results, the list of mechanics, sorter, investigator | built on `claude/salt-sorter-store` (pull request 206), not merged; `mechanic_trials.md`, `bug_leads.md` |
+| Trial results, the list of mechanics, sorter, investigator | on `main` since 2 Jan (pull request 206); `mechanic_trials.md`, `bug_leads.md` |
 | Merging | one command, which refuses unless every check passed (DR-9, pull request 196) |
 | Settings count; code no test world reaches (`tools/world_settings.py`, `tools/unreached.py`) | nightly, reports only |
 | World list and the first ten journal rules (`checks/`) | on `main` since 1 Jan (pull request 202); results in `docs/review/38_space_engine/82_journal_rules.md` |

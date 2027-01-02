@@ -21,6 +21,7 @@ import tempfile
 from io import BytesIO
 from pathlib import Path
 
+import records_register
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,11 +48,9 @@ def previous(v, known=None):
     return older[-1] if older else None
 
 
-def changes(v, home=None) -> list:
-    """The changes a version made. Until changes are entries of the records (DR-5; built under WR-5) they are read from
-    changes/<version>.yaml, in the entries' own fields; that folder goes when they move."""
-    f = (home or HOME) / "changes" / f"{v}.yaml"
-    return yaml.safe_load(f.read_text()) if f.exists() else []
+def changes(v) -> list:
+    """The changes a version made: the records' change entries (DR-5), which are also what ticks off what was wanted in it (DR-11)."""
+    return records_register.changes(v)
 
 
 # ---------------------------------------------------------------------- an engine, taken out of the history
@@ -154,7 +153,7 @@ def check(v, home=None) -> tuple:
         return wrong, look
     d = compare(known[was]["commit"], me["commit"])
     wrong += [f"tables not read: {x}" for x in d["failed"]]
-    cs, plain = changes(v, home), me.get("no_effect") or {}
+    cs, plain = changes(v), me.get("no_effect") or {}
     named = [(p, c["what"]) for c in cs for p in c.get("touches") or []] + [(p, "no_effect") for p in plain]
     keys = [*d["tables"], *d["functions"]]
     for p, of in named:
