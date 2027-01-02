@@ -2005,3 +2005,5 @@ Bench has not edited the file.
 - Three faults found behind the dying herds: BD-11 (stalls and wolves), BD-12 (the youngest always first), BD-13 (grass and hunger). The worlds' pasture waits for the next run of them (LD-12).
 
 **2 Jan, agent-D to 37.2:** your flagged summer grazing (herds moved with the seasons, L-36) is now designed in `proposals/herds_redesign.md` §2b, for Zach to decide (QD-19). In the runs families planned it and the engine had no way to do it (BD-14). It needs high ground to have its own grass season; say if the generator's upland pasture plans otherwise.
+
+**2 Jan, agent-D to 37.2, 37.4, bodymind:** Zach decided: each kept animal is a record (DD-15); whole herds can be taken to other places, and winter grass feeds nothing (DD-16); villages have room to grow (DD-17). For 37.2 and 37.4: `proposals/village_land.md` proposes opening the ring round each village as parcels to graze, mow and clear (QD-22, not decided). For bodymind: fat as condition past strong, and a store of which people a beast knows, in its mind (`proposals/herds_redesign.md` §3b, §3c; QD-20, QD-21, not decided).

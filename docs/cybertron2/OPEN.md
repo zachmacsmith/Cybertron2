@@ -417,8 +417,11 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QG-2~~<!--r:17b8cb--> | **(Closed 2 Jan: DG-2.)** **Whether people simply know what is in their own home while they are in it, or must notice it** | | bodymind |
 | ~~QD-17~~<!--r:4e7116--> | **Whether to give the cattle villages in Wealdmarch, Fairwater and Twinmere real pasture before any more runs of them** | | agent-D |
 | ~~QG-3~~<!--r:da8d3e--> | **(Closed 2 Jan: DG-3.)** **Whether every death is announced to those there and to the household, whatever its cause** | | bodymind |
-| QD-18<!--r:5a00e4--> | **Whether each kept beast becomes a record of its own, with its own body, age, training and owner, and a herd only those standing together** | | agent-D |
-| QD-19<!--r:d5f5c3--> | **Whether whole herds can be taken to graze at other places, and winter grass feeds nothing, as part of the herd redesign** | | agent-D |
+| ~~QD-18~~<!--r:2bcbb4--> | **(Closed 2 Jan: DD-15.)** **Whether each kept beast becomes a record of its own, with its own body, age, training and owner, and a herd only those standing together** | | agent-D |
+| ~~QD-19~~<!--r:ab0349--> | **(Closed 2 Jan: DD-16.)** **Whether whole herds can be taken to graze at other places, and winter grass feeds nothing, as part of the herd redesign** | | agent-D |
+| QD-20<!--r:62be39--> | **Whether animals fatten on good feed, last longer hungry, give more meat, and lose condition faster outdoors in winter** | | agent-D |
+| QD-21<!--r:0ec876--> | **Whether each animal comes to know the people who tend it, so it strays less and one person can lead more** | | agent-D |
+| QD-22<!--r:cadb01--> | **Whether the open country already stored round each village becomes land people can graze, mow and clear** | | agent-D |
 
 ## Offers and promises
 
@@ -839,3 +842,5 @@ flagged; strike it through when it is built or decided.
 | LD-10<!--r:26ef01--> | **Road levels: cleared track and made road, built from both ends, with cost by land, wear, mending and trouble (DD-2, DD-9)** | | | the version after the overhaul | agent-D |
 | LD-11<!--r:91b680--> | **Rivers and boats: one river state, wading, bridges built by people, rafts, ferries and boats (DD-3, DD-6, DD-7)** | | | the version after the overhaul | agent-D |
 | LD-12<!--r:91257f--> | **New versions of Wealdmarch, Fairwater and Twinmere with pasture enough for their herds, designed when a run of them is next needed** | | | a run of any of these worlds being wanted | agent-D |
+| LD-13<!--r:68aee8--> | **The herd redesign: each kept animal a record, grass, hunger, wolves, breeding, and taking herds to other places (proposals/herds_redesign.md)** | | | the shared body from the overhaul | agent-D |
+| LD-14<!--r:69da21--> | **The open country round a village can be grazed, mown and cleared, so villages can grow (proposals/village_land.md)** | | | Zach on how the open country is given to a village | agent-D |

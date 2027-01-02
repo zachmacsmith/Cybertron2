@@ -34,10 +34,10 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 **Animals**
 
 - In Wealdmarch, Fairwater and Twinmere nearly all the cattle start on a common that is ploughland, where no grass grows: the village can feed about half its herd, and most starve (BD-10; engine, suspected, large; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
-- A herd can graze a pasture down to a twentieth, where it hardly regrows, and then every beast is unharmed for three nights and one dies each night after: an overgrazed herd vanishes instead of thinning (BD-13; engine, suspected, large; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
-- Beasts shut in stalls are as open to wolves as beasts outside: the attack looks at the ground's fence and a herder, never at the building (BD-11; engine, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
-- Hunger and wolves always take a calf first, then a cow, then an ox, then the bull, so a herd loses its future first (BD-12; engine, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
-- A herd cannot be taken on the road on purpose: drive only works inside one place, and leading takes one ox, so families that planned to graze a hungry herd a day away had no way to do it (BD-14; engine, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
+- A herd can graze a pasture down to a twentieth, where it hardly regrows, and then every beast is unharmed for three nights and one dies each night after: an overgrazed herd vanishes instead of thinning (BD-13; engine, suspected, large; has it: 0.2.2; not checked: 0.1.0, 0.1.1; wanted in after-overhaul, the one after the next, as a fix)
+- Beasts shut in stalls are as open to wolves as beasts outside: the attack looks at the ground's fence and a herder, never at the building (BD-11; engine, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1; wanted in after-overhaul, the one after the next, as a fix)
+- Hunger and wolves always take a calf first, then a cow, then an ox, then the bull, so a herd loses its future first (BD-12; engine, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1; wanted in after-overhaul, the one after the next, as a fix)
+- A herd cannot be taken on the road on purpose: drive only works inside one place, and leading takes one ox, so families that planned to graze a hungry herd a day away had no way to do it (BD-14; engine, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1; wanted in after-overhaul, the one after the next, as a fix)
 - A herded herd stops trampling but the sign still says it is trampling (BC-11; report, confirmed, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 - Winter stalls for cattle are poorly explained (BC-31; interface, suspected, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 
@@ -213,4 +213,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:41204a51d8-->
+<!--made:a84a29eec4-->
