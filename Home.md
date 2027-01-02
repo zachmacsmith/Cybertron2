@@ -4,7 +4,7 @@
 
 [The desk](https://claude.ai/artifact/MAn9WhTy6gGjpjcL3duoVm): the same, as a page, refreshed weekly.
 
-## Waiting on you (11)
+## Waiting on you (12)
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]]
 - [[Q-82 Trying and learning|Trying and learning (Q-82)]]
 - [[Q-78 Whether to build the fishing legibility fixes|Whether to build the fishing legibility fixes (Q-78)]]
@@ -15,6 +15,7 @@
 - [[Q-47 Where the economy stops for now|Where the economy stops for now (Q-47)]]
 - [[Q-45 The generation redesign|The generation redesign (Q-45)]]
 - [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]]
+- [[QC-6 Whether to merge pull request 209|Whether to merge pull request 209 (QC-6)]]
 - [[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|Whether the sweep of the records runs weekly by itself, or when the… (QC-4)]]
 
 ## To confirm or revisit
@@ -129,7 +130,7 @@
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]  
   next: Zach on the rest of the triage: the grouped questions, then the 62 with a suggested answer…
 - [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]  
-  next: Merge pull request 208, the pins to engine versions, on Zach's word (QC-5); then the sweep as he chooses…
+  next: Merge pull request 209, the version registry reading the records, on Zach's word (QC-6); then the sweep as he…
 - [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]]  
   next: The list and the count are on main (pull request 197). Next, the loader and the generator's answers (DR-7…
 
