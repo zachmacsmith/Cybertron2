@@ -41,6 +41,7 @@ started
 - under it: [[DD-11 Wheels are made by one skill, in a small and a large size, plain…|Wheels are made by one skill, in a small and a large size, plain… (DD-11)]] (live)
 - under it: [[DD-12 One ox can pull the ox cart alone with a smaller load|One ox can pull the ox cart alone with a smaller load (DD-12)]] (live)
 - under it: [[DD-13 Any animal may do any work its strength allows|Any animal may do any work its strength allows (DD-13)]] (live)
+- under it: [[DD-14 A calf is grown at about half the time a person takes|A calf is grown at about half the time a person takes (DD-14)]] (live)
 - under it: [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]] (open)
 - under it: [[LD-2 A journey names the load it takes, and the rest stays behind|A journey names the load it takes, and the rest stays behind (LD-2)]] (open)
 - under it: [[LD-4 The engine still refuses work to people who have not learned it, and…|The engine still refuses work to people who have not learned it, and… (LD-4)]] (open)
@@ -51,6 +52,7 @@ started
 - under it: [[LD-9 Carts and wheels|Carts and wheels (LD-9)]] (open)
 - under it: [[LD-10 Road levels cleared track and made road, built from both ends, with…|Road levels: cleared track and made road, built from both ends, with… (LD-10)]] (open)
 - under it: [[LD-11 Rivers and boats|Rivers and boats (LD-11)]] (open)
+- under it: [[LD-12 New versions of Wealdmarch, Fairwater and Twinmere with pasture…|New versions of Wealdmarch, Fairwater and Twinmere with pasture… (LD-12)]] (open)
 - under it: [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]] (closed)
 - under it: [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]] (closed)
 - under it: [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]] (closed)
@@ -61,8 +63,8 @@ started
 - under it: [[QD-12 The wheel one skill, two sizes, bound with nothing, rawhide or a…|The wheel: one skill, two sizes, bound with nothing, rawhide or a… (QD-12)]] (closed)
 - under it: [[QD-14 Whether one ox can pull the ox cart alone with a smaller load, 200 kg…|Whether one ox can pull the ox cart alone with a smaller load, 200 kg… (QD-14)]] (closed)
 - under it: [[QD-15 Whether any animal may do any work its strength allows, so that a cow…|Whether any animal may do any work its strength allows, so that a cow… (QD-15)]] (closed)
-- under it: [[QD-16 How fast cattle grow up|How fast cattle grow up (QD-16)]] (open)
-- under it: [[QD-17 Whether to give the cattle villages in Wealdmarch, Fairwater and…|Whether to give the cattle villages in Wealdmarch, Fairwater and… (QD-17)]] (open)
+- under it: [[QD-16 How fast cattle grow up|How fast cattle grow up (QD-16)]] (closed)
+- under it: [[QD-17 Whether to give the cattle villages in Wealdmarch, Fairwater and…|Whether to give the cattle villages in Wealdmarch, Fairwater and… (QD-17)]] (closed)
 - under it: [[WD-2 Where travel happens|Where travel happens (WD-2)]] (active)
 
 
@@ -77,6 +79,7 @@ started
 - [[DD-11 Wheels are made by one skill, in a small and a large size, plain…|Wheels are made by one skill, in a small and a large size, plain… (DD-11)]]
 - [[DD-12 One ox can pull the ox cart alone with a smaller load|One ox can pull the ox cart alone with a smaller load (DD-12)]]
 - [[DD-13 Any animal may do any work its strength allows|Any animal may do any work its strength allows (DD-13)]]
+- [[DD-14 A calf is grown at about half the time a person takes|A calf is grown at about half the time a person takes (DD-14)]]
 - [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]]
 - [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]]
 - [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]]
@@ -100,11 +103,10 @@ started
 - [[LD-9 Carts and wheels|Carts and wheels (LD-9)]]
 - [[LD-10 Road levels cleared track and made road, built from both ends, with…|Road levels: cleared track and made road, built from both ends, with… (LD-10)]]
 - [[LD-11 Rivers and boats|Rivers and boats (LD-11)]]
+- [[LD-12 New versions of Wealdmarch, Fairwater and Twinmere with pasture…|New versions of Wealdmarch, Fairwater and Twinmere with pasture… (LD-12)]]
 - [[BD-1 People are never told what one unit of each good weighs until they…|People are never told what one unit of each good weighs until they… (BD-1)]]
 - [[BD-2 Someone with a handcart who is over the limit on a cart track is told…|Someone with a handcart who is over the limit on a cart track is told… (BD-2)]]
 - [[BD-3 Leading a pack ox is explained wrongly or not at all|Leading a pack ox is explained wrongly or not at all (BD-3)]]
 - [[BD-4 Too heavy to leave|Too heavy to leave (BD-4)]]
 - [[BD-5 A traveller still over the limit after one chance to set goods down…|A traveller still over the limit after one chance to set goods down… (BD-5)]]
-- [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
-- [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]
-- … and 1 more
+- … and 3 more

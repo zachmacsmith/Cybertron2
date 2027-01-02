@@ -1,18 +1,20 @@
 ---
-id: QD-16
+id: QD-17
 kind: ask
-state: open
+state: closed
 updated: "2027-01-02"
 ---
 
-# How fast cattle grow up (QD-16)
+# Whether to give the cattle villages in Wealdmarch, Fairwater and… (QD-17)
 
-*open · agent-D*
+*closed, by zach · agent-D*
 
 ## The question
 
 
-**Recommended:** yes, scaling with the lifespan setting as people's stages do
+**Recommended:** yes, as new versions of those worlds, so old and new runs are not mixed
+
+**Zach's answer:** Yes to 1 but not right now benched for when we actually need to do a run.
 
 
 ## Linked

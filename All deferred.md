@@ -171,6 +171,7 @@
 - [[LA-13 Events several core owners answer|Events several core owners answer (LA-13)]] (open)
 - [[LR-13 The world file's open questions, taken up again with the restructure|The world file's open questions, taken up again with the restructure (LR-13)]] (open)
 - [[LA-12 The fence is one feature spread over three modules, and several…|The fence is one feature spread over three modules, and several… (LA-12)]] (open)
+- [[LD-12 New versions of Wealdmarch, Fairwater and Twinmere with pasture…|New versions of Wealdmarch, Fairwater and Twinmere with pasture… (LD-12)]] (open)
 - [[L-11 Fences, hedges and walls for herds|Fences, hedges and walls for herds (L-11)]] (open)
 - [[LA-11 A building raised in play|A building raised in play (LA-11)]] (open)
 - [[LD-11 Rivers and boats|Rivers and boats (LD-11)]] (open)

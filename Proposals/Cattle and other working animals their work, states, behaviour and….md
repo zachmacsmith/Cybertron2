@@ -193,6 +193,7 @@ Both faults matter more than the new table: without them fixed, beasts cost noth
 
 ## History
 
+- 2 Jan 2027: accepted in part: [[DD-14 A calf is grown at about half the time a person takes|DD-14]] (A calf is grown at about half the time a person takes (about 12 days in a 64-day).
 - 2 Jan 2027: accepted in part: [[DD-13 Any animal may do any work its strength allows|DD-13]] (Any animal may do any work its strength allows: work asks for an amount of pull ).
 - 2 Jan 2027: written after Zach asked for it.
 - 2 Jan 2027, later: **accepted in part** ([[DD-13 Any animal may do any work its strength allows|DD-13]]). Zach asked about states, behaviour and breeding, and for how cattle fared in the runs: both added.
