@@ -64,7 +64,7 @@ that would seem more like changing a different path that takes less time."
 |---|---|
 | Carries | 350 kg on a track (D2-135: 300 to 400); nothing off one |
 | Needs | two oxen and two harness, one person to drive; the two oxen may belong to different houses |
-| Made from | 8 timber, 8 units, by a carpenter; a handcart is 2 timber and 3 units |
+| Made from | 8 timber, 8 units, by anyone; skill saves timber and time (DD-5); a handcart is 2 timber and 3 units |
 | On the way | each ox eats 1 hay (10 kg) a night where there is no grass, out of the load |
 | While away | neither ox ploughs |
 | At home | it stands at a place, as a thing with its owner's name; it is not held in anyone's hands |

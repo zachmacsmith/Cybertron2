@@ -620,6 +620,7 @@ and correct them in place.**
 | DD-2<!--r:be0b74--> | 2 Jan | **Every road is one day long and joins two places; a longer journey goes from place to place, and what happens on the way (crossings, inns, tolls, meetings) happens in those places. A work on a road is built from its two ends, each at its own place** | conversation (2 Jan: "take the every road is one day and places are in between and that could make both roads and rivers work, if roads needs building at either side of the edge, and then multiday is etc.") | |
 | DD-3<!--r:369e80--> | 2 Jan | **Wading a river carries risks: one gets wet, which may bring a risk to health; there is a limit to the weight one can take across; and whatever one carries gets wet** | conversation (2 Jan: "Wading carries risks, they get wet which might carry health risks, and weight limits and also anything you carry gets wet.") | |
 | DD-4<!--r:8b7a59--> | 2 Jan | **Travel along a river is by boat, and only downstream** | conversation (2 Jan: "I would say people can only travel downstream rivers with boats.") | |
+| DD-5<!--r:a67551--> | 2 Jan | **No work is gated on a trade: there are no masons or carpenters in the world, only skills that people may become good at; anyone may try any work, and skill changes how well it goes** | conversation (2 Jan: "there are skills and maybe someone gets skilled at them, but nothing should be gated randomly on "without the mason seeing it", that's not how life works") | |
 
 ## Directions (Zach's stated aims recorded in the notes; designs follow them; checked by 37.2, 22 Oct)
 
