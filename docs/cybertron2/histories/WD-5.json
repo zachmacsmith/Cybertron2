@@ -1,0 +1,36 @@
+{
+ "thread": "WD-5",
+ "aim": "How people in the simulated world come to think of and work out crafts that nobody showed them, and then pass them on.",
+ "read_to": [
+  "2027-01-02 07:19",
+  "a67f1f3d"
+ ],
+ "chapters": [
+  {
+   "title": "Giving every craft a way to be discovered",
+   "for": "Every way of learning a craft needed someone who already had it, so no society could invent anything. Zach wanted ideas to come by thinking and experiment, with teaching far cheaper.",
+   "changed": "There is a proposed path from an idea, through the pieces of a craft, to doing it. Sorting the present crafts showed all can be reached from the basic ones, and that real difficulty must lie in materials and earlier steps, because the language models already know the recipes.",
+   "moved_on": "",
+   "start_key": [
+    "2027-01-02",
+    "LD-16"
+   ],
+   "from": "2027-01-02",
+   "decisions": [
+    {
+     "chose": "A language model scores only how near a thought's words come, and rules decide, proposed",
+     "instead": "exact words making a find likelier, or the model deciding what is found",
+     "entry": "QD-34",
+     "why": "otherwise runs would measure what models remember of history",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "by": "agent-D",
+   "written": "2027-01-02",
+   "to": "2027-01-02",
+   "count": 7
+  }
+ ],
+ "before": 0
+}
