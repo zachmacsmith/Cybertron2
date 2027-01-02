@@ -423,9 +423,11 @@ An agent that goes ahead on a default closes the ask with `--by default`, so Zac
 | ~~QC-8~~<!--r:86fd13--> | **(Closed 2 Jan: merged as pull request 212.)** **Whether to merge pull request 212, the mark for work a model sorted onto threads, after which 190 pieces are placed** | | Zach |
 | ~~QD-24~~<!--r:74e93a--> | **(Closed 2 Jan: DD-21.)** **Whether every kind of animal is tamed by the same three things: what it is born like, how it was raised, and whom it knows** | | agent-D |
 | ~~QD-25~~<!--r:af6bbe--> | **(Closed 2 Jan: DD-22.)** **Whether some households start with dogs, and a wolf becomes a dog only over about ten generations** | | agent-D |
-| QD-26<!--r:80c2a6--> | **How a wild animal is won over: food left out makes it easy with a place first then with a person, and a line turns tame over generations only if people keep the gentlest and shut them in** | | agent-D |
-| QD-27<!--r:3cf9a9--> | **Whether a dog follows the person it knows best by itself whenever they leave, unless told to stay, tied or shut in** | | agent-D |
-| QD-28<!--r:357c63--> | **Whether there is one pen for all animals, judged by its size, gaps, roof and floor, in place of a kennel, sty, coop and fold each with its own rules** | | agent-D |
+| ~~QD-26~~<!--r:10c40c--> | **(Closed 2 Jan: Zach, 2 Jan: 'I like the general behaviors'; he did not answer this one by name.)** **How a wild animal is won over: food left out makes it easy with a place first then with a person, and a line turns tame over generations only if people keep the gentlest and shut them in** | | agent-D |
+| ~~QD-27~~<!--r:0d13ed--> | **(Closed 2 Jan: Zach, 2 Jan: 'I like the general behaviors'; he did not answer this one by name.)** **Whether a dog follows the person it knows best by itself whenever they leave, unless told to stay, tied or shut in** | | agent-D |
+| ~~QD-28~~<!--r:3d90e6--> | **(Closed 2 Jan: Zach, 2 Jan: 'I like the general behaviors'; he did not answer this one by name.)** **Whether there is one pen for all animals, judged by its size, gaps, roof and floor, in place of a kennel, sty, coop and fold each with its own rules** | | agent-D |
+| QD-29<!--r:e88f74--> | **How wolves, wildcats and dogs gone wild live: real dens, a yearly round, lone young wolves, and one animal drawn out of the count when people deal with it** | | agent-D |
+| QD-30<!--r:fdf8bd--> | **Catching a grown wild animal with food in a pen and a dropped gate: the pen speeds taming but its own nature still sets the limit, and its young raised by people are the better way** | | agent-D |
 
 ## Offers and promises
 
@@ -849,3 +851,5 @@ flagged; strike it through when it is built or decided.
 | LD-12<!--r:91257f--> | **New versions of Wealdmarch, Fairwater and Twinmere with pasture enough for their herds, designed when a run of them is next needed** | | | a run of any of these worlds being wanted | agent-D |
 | LD-13<!--r:68aee8--> | **The herd redesign: each kept animal a record, grass, hunger, wolves, breeding, and taking herds to other places (proposals/herds_redesign.md)** | | | the shared body from the overhaul | agent-D |
 | LD-14<!--r:e1312c--> | **The open country round a village can be grazed, mown and cleared, so villages can grow (proposals/village_land.md)** | | | the version it is built in | agent-D |
+| LF-10<!--r:be4e77--> | **The test bots look at only the first ten things they could do, in the craft table's order, so the restructure's new order left them making nothing**: workable.doable cuts at ten before the verbs are taken in turn (day.spread). On the overhaul branch no bot makes anything in four of the six check worlds (26 makes in world0b on main, 0 on the branch). Play itself is the same: with both lists sorted first, all 1,688 prompts of the six worlds match between main and the branch (2 Jan). Fix: take the verbs in turn before cutting at ten. | | | | review |
+| LD-15<!--r:7eb5e1--> | **Dogs in hunting, in detail: what a hound does in each part of a hunt, its training, and hunting with several dogs** | | | the hunting version | agent-D |
