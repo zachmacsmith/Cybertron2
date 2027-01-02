@@ -12,7 +12,7 @@ updated: "2027-01-02"
 ## The question
 docs/review/43_threads/sort_test.md. Of what the model called sure or likely, 10 and 9 of 32 were wrong (at most 1 in 10 was allowed); 5 of 10 pieces with no right thread were given one. Of 15 truly loose pieces it found a thread for about one
 
-**Recommended:** yes: leave it, findable by search and date; put a piece on its thread when someone needs it
+**Recommended:** sort the 290 loose pieces from 10 Nov on, firm answers only, each labelled as placed by a model; leave October under one heading (the critic's reading by hand, docs/review/43_threads/sort_test.md)
 
 
 ## Linked
