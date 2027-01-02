@@ -5,12 +5,12 @@ updated: "2027-01-02"
 ---
 # Coming up with new things: consider, then experiment
 
-*proposal · partly accepted: DD-25 to DD-28 · `docs/cybertron2/proposals/new_ideas.md`*
+*proposal · partly accepted: DD-25 to DD-30 · `docs/cybertron2/proposals/new_ideas.md`*
 
 > coming up with crafts nobody showed you: consider (an idea, matched by a small language model, decided by rule), then experiment
 
 
-**Status:** partly accepted: [[DD-25 Every craft is a list of pieces with its own way of being discovered|DD-25]] (every craft a list of pieces with a way to be found), [[DD-26 An idea gives its purpose and its name, so that people can refer to…|DD-26]] (an idea has a purpose and a name), [[DD-27 A thought in a person's own words is matched by a language model that…|DD-27]] (how a thought is matched), [[DD-28 Each idea and piece is one row with a description of it that a…|DD-28]] (the row: a description, many triggers, routes to fit its rarity). Default taken on two steps ([[QD-35 Whether considering|QD-35]]), a unit for thinking ([[QD-38 Whether thinking toward something new takes a unit of the day, each…|QD-38]]), kinds of experiment and leads ([[QD-39 Whether experiments are of a few kinds|QD-39]]), two peoples with different pieces ([[QD-40 Whether in worlds with two peoples each begins with different pieces…|QD-40]]). Default taken on the aim as an idea of its own ([[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|QD-41]]). Open: [[QD-43 Whether what a discovery needs can be written as always this, and…|QD-43]], [[QD-44 Whether the aim of a craft dawns by itself, likelier with each piece…|QD-44]].
+**Status:** partly accepted: [[DD-25 Every craft is a list of pieces with its own way of being discovered|DD-25]] (every craft a list of pieces with a way to be found), [[DD-26 An idea gives its purpose and its name, so that people can refer to…|DD-26]] (an idea has a purpose and a name), [[DD-27 A thought in a person's own words is matched by a language model that…|DD-27]] (how a thought is matched), [[DD-28 Each idea and piece is one row with a description of it that a…|DD-28]] (the row: a description, many triggers, routes to fit its rarity). Default taken on two steps ([[QD-35 Whether considering|QD-35]]), a unit for thinking ([[QD-38 Whether thinking toward something new takes a unit of the day, each…|QD-38]]), kinds of experiment and leads ([[QD-39 Whether experiments are of a few kinds|QD-39]]), two peoples with different pieces ([[QD-40 Whether in worlds with two peoples each begins with different pieces…|QD-40]]). Default taken on the aim as an idea of its own ([[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|QD-41]]). [[DD-29 What a discovery needs is written as always these, and any one of…|DD-29]] (always these and any one of these sets), [[DD-30 The aim of a craft dawns on a person by chance, likelier with each…|DD-30]] (the aim dawns). A trial is being built ([[WD-6 A trial of discovery|WD-6]]).
 **Owner:** agent-D (author); knowledge and crafts are 37.4's and 37.2's ([knowledge.md](knowledge.md), [trying_and_learning.md](trying_and_learning.md)). **Thread:** [[WD-5 Learning and discovery|WD-5]].
 
 ## Summary
@@ -448,6 +448,8 @@ Since free looks are hardly used, the same chance is also rolled **without askin
 
 ## History
 
+- 2 Jan 2027: accepted in part: [[DD-30 The aim of a craft dawns on a person by chance, likelier with each…|DD-30]] (The aim of a craft dawns on a person by chance, likelier with each piece they ho).
+- 2 Jan 2027: accepted in part: [[DD-29 What a discovery needs is written as always these, and any one of…|DD-29]] (What a discovery needs is written as always these, and any one of these sets; ea).
 - 2 Jan 2027, later that night: [[DD-28 Each idea and piece is one row with a description of it that a…|DD-28]]. Routes to fit rarity in place of "at least two"; a description for matching; always-and-one-of needs; many triggers sharing one total; the aim dawning from held pieces; tried in a second model. Broad and niche triggers added from Zach's next message.
 - 2 Jan 2027: accepted in part: [[DD-28 Each idea and piece is one row with a description of it that a…|DD-28]] (Each idea and piece is one row with a description of it that a thought can be ma).
 - 2 Jan 2027, night: the mechanism, from Zach's message: the aim as an idea of its own, triggers, chances, repeats, leads and hard dependencies declared by each row; smelting tried as rows.

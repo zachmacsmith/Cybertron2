@@ -83,9 +83,7 @@
 - [[Q-45 The generation redesign|The generation redesign (Q-45)]] (open)
 - [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]] (open)
 - [[QA-44 How the 33 worlds without the wild layer|How the 33 worlds without the wild layer (QA-44)]] (open)
-- [[QD-44 Whether the aim of a craft dawns by itself, likelier with each piece…|Whether the aim of a craft dawns by itself, likelier with each piece… (QD-44)]] (open)
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]] (open)
-- [[QD-43 Whether what a discovery needs can be written as always this, and…|Whether what a discovery needs can be written as always this, and… (QD-43)]] (open)
 - [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]] (open)
 - [[QA-42 Whether a gear item may also be an identity kind|Whether a gear item may also be an identity kind (QA-42)]] (open)
 - [[QA-40 Whether goods with identity is built as proposed|Whether goods with identity is built as proposed (QA-40)]] (open)
@@ -161,7 +159,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (249)
+## Closed (251)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -275,7 +273,9 @@
 - [[Q-46 Brief 4c as built|Brief 4c as built (Q-46)]]
 - [[QA-46 Whether some signs may reach another place by a physical channel|Whether some signs may reach another place by a physical channel (QA-46)]]
 - [[Q-44 Brief 4c before the build|Brief 4c before the build (Q-44)]]
+- [[QD-44 Whether the aim of a craft dawns by itself, likelier with each piece…|Whether the aim of a craft dawns by itself, likelier with each piece… (QD-44)]]
 - [[QA-43 Whether every per-unit state becomes explicit pieces|Whether every per-unit state becomes explicit pieces (QA-43)]]
+- [[QD-43 Whether what a discovery needs can be written as always this, and…|Whether what a discovery needs can be written as always this, and… (QD-43)]]
 - [[QD-42 Whether each idea and piece is one declared row|Whether each idea and piece is one declared row (QD-42)]]
 - [[Q-41 Brief 4b as built, and its gate|Brief 4b as built, and its gate (Q-41)]]
 - [[QA-41 When an act names no piece of an identity good|When an act names no piece of an identity good (QA-41)]]

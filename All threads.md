@@ -77,6 +77,7 @@
 - [[WR-7 Code that no world ever runs, listed every night|Code that no world ever runs, listed every night (WR-7)]] (waiting)
 - [[W4-6 More invariants for a run's journal, written blind from the wiki and…|More invariants for a run's journal, written blind from the wiki and… (W4-6)]] (active)
 - [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]] (benched)
+- [[WD-6 A trial of discovery|A trial of discovery (WD-6)]] (active)
 - [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]] (active)
 - [[WV-6 The generator redesign|The generator redesign (WV-6)]] (active)
 - [[W4-5 How the engine's checks, their worlds, documents and results are…|How the engine's checks, their worlds, documents and results are… (W4-5)]] (active)
