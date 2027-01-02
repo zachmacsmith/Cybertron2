@@ -1,6 +1,8 @@
-# The long tier, once a night on main (WB-1, default 4): the whole test suite, the tests marked slow included (tests/slow_tests.txt),
+# The long tier, once a night on main (WB-1, default 4; WB-4): the whole test suite, the tests marked slow included (tests/slow_tests.txt),
+# the same code under two hash seeds (arch_checks.py determinism), faults planted to prove the checks alive (arch_checks.py selfcheck),
 # records held on a branch and not on main (DR-2 (3): decisions, asks, conflicts, threads), and the branches the records name or do
-# not (D2-238). Report-only: a red run names what broke on main since the night before.
+# not (D2-238). A red `full` names what broke on main since the night before; a red `records-on-main` names the branches holding
+# records main lacks (DE-5), which `records commit` and the stop check should have kept from happening.
 name: nightly
 on:
   schedule:
@@ -11,7 +13,7 @@ permissions:
 jobs:
   full:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,11 +27,76 @@ jobs:
         run: |
           set -o pipefail
           python3 -m pytest -n auto -q -p no:cacheprovider --durations=25 2>&1 | tee pytest.log
+      - name: Determinism under two hash seeds (WB-4)
+        if: always()
+        run: python3 tools/arch_checks.py determinism | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
+      - name: The checks catch planted faults (WB-4)
+        if: always()
+        run: python3 tools/arch_checks.py selfcheck | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
       - name: Summary
         if: always()
         run: |
           echo '## Tests (whole suite)' >> "$GITHUB_STEP_SUMMARY"
           grep -E "passed|failed|error" pytest.log | tail -3 >> "$GITHUB_STEP_SUMMARY" || true
-          python3 tools/arch_checks.py stranded >> "$GITHUB_STEP_SUMMARY" || true
           echo '## Branches (D2-238)' >> "$GITHUB_STEP_SUMMARY"
           python3 tools/records.py branches >> "$GITHUB_STEP_SUMMARY" || true
+  records-on-main:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Every branch's records are on main (DR-2, DE-5)
+        run: |
+          set -o pipefail
+          python3 tools/arch_checks.py stranded --strict | tee -a "$GITHUB_STEP_SUMMARY"
+  # What is built and not used: engine code no test world reaches (WR-7), and the features worlds leave off (WR-6, DR-6). A list, never red for what is on it.
+  unused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev,viz]"
+      - name: Features worlds leave off
+        run: |
+          echo '## Features, by family of worlds' >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/world_settings.py count | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Engine code no test world reaches
+        run: python3 tools/unreached.py | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
+  # Leads (WR-9, D4-130): the trusted rules (checks/rules) over every run published since the last night, and over runs read by rules that have changed
+  # since; what waits for a verdict is listed. Written to main by this job alone, so nothing else ever holds up or is held up by it. Calls no model.
+  leads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e . pyarrow
+      - name: Read the new runs
+        run: |
+          set -o pipefail
+          echo '## Leads' >> "$GITHUB_STEP_SUMMARY"
+          python3 -m checks leads new --most 20 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep them on main
+        run: |
+          git config user.name "records-bot"
+          git config user.email "records-bot@users.noreply.github.com"
+          git add docs/cybertron2/leads
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "record WR-9: Leads from the runs published since last night"
+          for n in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done; exit 1

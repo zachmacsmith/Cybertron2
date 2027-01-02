@@ -69,15 +69,21 @@ def _cut(db: Path, to: str) -> None:
     con.execute("DELETE FROM responses WHERE key_later(key)")
     con.execute("DELETE FROM abandoned WHERE key_later(key)")
     con.execute("DELETE FROM steps WHERE status != 'committed'")
+    JN.prune_parts(con)
     con.execute("COMMIT")
     con.close()
 
 
 def _segment(db, kind, step, parent, extra=None) -> None:
+    """The branch's first segment, naming its parent; the branch is a new run, with its own id, in no experiment until said."""
+    from cybertron2.engine import naming as NM
     prov = JN.provenance()
+    extra = {"id": NM.identity(parent), **(extra or {})}
     con = sqlite3.connect(str(db))
+    con.execute("INSERT OR REPLACE INTO meta VALUES ('run_id', ?)", (JN.dumps(NM.new_id()),))
+    con.execute("DELETE FROM meta WHERE key = 'experiment'")
     con.execute("INSERT INTO segments (kind, first_step, code_sha, parent, responders) VALUES (?, ?, ?, ?, ?)",
-                (kind, None, prov["code_sha"], JN.dumps({"run": str(parent), "step": step, **(extra or {})}), JN.dumps({})))
+                (kind, None, prov["code_sha"], JN.dumps({"run": str(parent), "step": step, **extra}), JN.dumps({})))
     con.commit()
     con.close()
 
@@ -114,9 +120,10 @@ def fork(run, at, out, interventions=None, responders=None, salt=None) -> Path:
     return Path(out)
 
 
-def replicates(run, at, out, k, interventions=None, responders=None) -> list:
-    """K forks that differ only by a salt on the draws after the fork point (D1-4: `rep<k>`)."""
-    return [fork(run, at, Path(out) / f"rep{i}", interventions, responders, salt=f"rep{i}") for i in range(1, int(k) + 1)]
+def replicates(run, at, under, k, interventions=None, responders=None) -> list:
+    """K forks that differ only by a salt on the draws after the fork point (D1-4: `rep<k>`), each named by the engine, in `under`."""
+    from cybertron2.engine import naming as NM
+    return [fork(run, at, NM.branch_dir(run, responders, under), interventions, responders, salt=f"rep{i}") for i in range(1, int(k) + 1)]
 
 
 def continue_(run, at, out) -> Path:
@@ -164,6 +171,12 @@ def _args(a: dict) -> dict:
     return {k: (tuple(v) if k in ("ref", "thing") and isinstance(v, list) else v) for k, v in a.items()}
 
 
+def parent_of(kind, parent) -> dict | None:
+    """The run and step a segment was branched from; None for one that goes on with its own run (a resume from the last day keeps only
+    the step it went on from there)."""
+    return json.loads(parent) if parent and kind in ("rewind", "fork", "continue") else None
+
+
 def branches(run) -> dict:
     """A run's own lineage (its segments) and the runs beside it that were branched from it."""
     run = Path(run)
@@ -171,8 +184,8 @@ def branches(run) -> dict:
     children = []
     for d in sorted(p for p in run.parent.rglob("run.db") if p.parent != run):
         for kind, parent in JN.read(d, "SELECT kind, parent FROM segments WHERE parent IS NOT NULL"):
-            p = json.loads(parent)
-            if Path(p["run"]).resolve() == run.resolve():
+            p = parent_of(kind, parent)
+            if p and Path(p["run"]).resolve() == run.resolve():
                 children.append({"run": str(d.parent), "kind": kind, "at": p["step"]})
-    return {"segments": [{"kind": k, "first_step": f, "code_sha": c, "parent": json.loads(p) if p else None} for k, f, c, p in segs],
+    return {"segments": [{"kind": k, "first_step": f, "code_sha": c, "parent": parent_of(k, p)} for k, f, c, p in segs],
             "branches": children}

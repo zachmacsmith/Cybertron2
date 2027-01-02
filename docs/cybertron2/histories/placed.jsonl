@@ -1,0 +1,109 @@
+{"entry": "dfb9c0a5", "was": "W-28", "thread": "W-28b", "why": "Two threads were numbered W-28 in November; these name the hunting brief, which became W-28b", "by": "C", "on": "2027-01-01"}
+{"entry": "c67ad566", "was": "W-28", "thread": "W-28b", "why": "Two threads were numbered W-28 in November; these name the hunting brief, which became W-28b", "by": "C", "on": "2027-01-01"}
+{"entry": "899db5d9", "was": "", "thread": "W-28b", "why": "The hunting brief's own file; on W-28 only because two of its commits named that number", "by": "C", "on": "2027-01-01"}
+{"entry": "1c566342", "was": "", "thread": "W-28b", "why": "The hunting brief's own file; on W-28 only because two of its commits named that number", "by": "C", "on": "2027-01-01"}
+{"entry": "8031fa76", "was": "", "thread": "W-28b", "why": "The hunting brief's own file; on W-28 only because two of its commits named that number", "by": "C", "on": "2027-01-01"}
+{"entry": "5e01b14c", "was": "", "thread": "W-28b", "why": "The hunting brief's own file; on W-28 only because two of its commits named that number", "by": "C", "on": "2027-01-01"}
+{"entry": "L-101", "was": "", "thread": "W-68", "guess": true, "sure": "medium", "why": "Generator spec write-up; the still-open spec catch-up covers it.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-41", "was": "", "thread": "", "guess": true, "sure": "high", "why": "Herds on new covers already built.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-50", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Carrying food between villages bears on trade and carriage.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-62", "was": "", "thread": "", "guess": true, "sure": "high", "why": "Finished spec write-up.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-40", "was": "", "thread": "W-68", "guess": true, "sure": "medium", "why": "Remaining rules to be written into 37.2's spec files.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-66", "was": "", "thread": "", "guess": true, "sure": "high", "why": "Winter grave problem marked done.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-8", "was": "", "thread": "", "guess": true, "sure": "high", "why": "Herds wandering already built.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-11", "was": "", "thread": "W-67", "guess": true, "sure": "medium", "why": "Remaining hedges and folds belong to husbandry and land works.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-34", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Bridges, leats and wells fall under the land works pack.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-64", "was": "", "thread": "", "guess": true, "sure": "high", "why": "Attack aim fault marked done.", "by": "a model", "on": "2027-01-01"}
+{"entry": "Q-28", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Generator's economy check flaw; the generator audit would want it.", "by": "a model", "on": "2027-01-01"}
+{"entry": "Q-35", "was": "", "thread": "WB-2", "guess": true, "sure": "medium", "why": "Bots that feed themselves poorly are this thread's concern.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-104", "was": "", "thread": "W-23", "guess": true, "sure": "medium", "why": "Same living-descendants benchmark on a ladder of worlds.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-106", "was": "", "thread": "WA-4", "guess": true, "sure": "high", "why": "What the engine may know about society.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-75", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Generator lake and heat targets need calibration.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-76", "was": "", "thread": "W-34", "guess": true, "sure": "medium", "why": "A variant world for the peoples benchmark.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-107", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Uses for an intermediate good in the economy's web.", "by": "a model", "on": "2027-01-01"}
+{"entry": "Q-45", "was": "", "thread": "WV-6", "guess": true, "sure": "medium", "why": "The open generator redesign folds this redesign's frame.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-109", "was": "", "thread": "W-42", "guess": true, "sure": "high", "why": "The scope guard from the border thread.", "by": "a model", "on": "2027-01-01"}
+{"entry": "Q-47", "was": "", "thread": "W-44", "guess": true, "sure": "high", "why": "the thread names it", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-108", "was": "", "thread": "WV-2", "guess": true, "sure": "medium", "why": "Calibration of the backward people build now in generation.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-110", "was": "", "thread": "W-45", "guess": true, "sure": "medium", "why": "Inland salt boiled with fuel was set there.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-111", "was": "", "thread": "W-73", "guess": true, "sure": "high", "why": "Hunting, materials and fishing gear developed together.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-112", "was": "", "thread": "WA-21", "guess": true, "sure": "medium", "why": "Carving farming out lets a world switch it off.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-113", "was": "", "thread": "W-73", "guess": true, "sure": "medium", "why": "Hunting deviations to revisit in the recalibration thread.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-114", "was": "", "thread": "W-72", "guess": true, "sure": "high", "why": "A missing river sign.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-115", "was": "", "thread": "", "guess": true, "sure": "low", "why": "A missing economy spec row for 37.2.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-116", "was": "", "thread": "W-108", "guess": true, "sure": "medium", "why": "Fish stocks by water body are calibrated there.", "by": "a model", "on": "2027-01-01"}
+{"entry": "C-4", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Letters are media a growing society needs.", "by": "a model", "on": "2027-01-01"}
+{"entry": "C-5", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Travel and strike in one round is within-day timing.", "by": "a model", "on": "2027-01-01"}
+{"entry": "C-6", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Bare title; no thread clearly takes up road danger.", "by": "a model", "on": "2027-01-01"}
+{"entry": "C-11", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Hunting weapons and their materials.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-1", "was": "", "thread": "W-103", "guess": true, "sure": "medium", "why": "A question of what signs people can know.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-2", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Attacking wild animals have no clear open thread.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-4", "was": "", "thread": "W-49", "guess": true, "sure": "medium", "why": "Wind drives fire spread in environment systems.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-5", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Landmark structures are land works.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-6", "was": "", "thread": "WA-3", "guess": true, "sure": "high", "why": "Fuse registry is being generalised there.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-7", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Waiting is spending time at a place.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-10", "was": "", "thread": "", "guess": true, "sure": "medium", "why": "No thread takes up irrigation.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-13", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Held-back economy options bear on how far it reaches.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-14", "was": "", "thread": "W-90", "guess": true, "sure": "high", "why": "Textiles and clothing thread.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-15", "was": "", "thread": "", "guess": true, "sure": "medium", "why": "No thread on hiding.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-16", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Reflexes resemble a person's own watches.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-17", "was": "", "thread": "", "guess": true, "sure": "medium", "why": "No thread takes up aims as a mechanic.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-18", "was": "", "thread": "WA-1", "guess": true, "sure": "medium", "why": "Stamps are marks on goods with identity.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-19", "was": "", "thread": "W-70", "guess": true, "sure": "medium", "why": "Verb design thread.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-20", "was": "", "thread": "W-49", "guess": true, "sure": "medium", "why": "Later hazard kinds for environment systems.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-21", "was": "", "thread": "W-49", "guess": true, "sure": "medium", "why": "Fire is one of the environment systems.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-22", "was": "", "thread": "", "guess": true, "sure": "medium", "why": "No thread seeds outside agents.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-23", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Fouling and water's hidden state are environmental.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-24", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Folds, hedges and wolves concern keeping beasts.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-25", "was": "", "thread": "WA-4", "guess": true, "sure": "medium", "why": "Beliefs and customs sit at the society layer's line.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-26", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Extends passing on through care.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-27", "was": "", "thread": "W-93", "guess": true, "sure": "high", "why": "Births and population levels.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-28", "was": "", "thread": "", "guess": true, "sure": "low", "why": "No thread on the agents' memory queue.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-29", "was": "", "thread": "", "guess": true, "sure": "medium", "why": "No thread on conversation stretch length.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-30", "was": "", "thread": "", "guess": true, "sure": "medium", "why": "No thread on free speech in the morning.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-31", "was": "", "thread": "", "guess": true, "sure": "medium", "why": "37.1's spec write-up; no thread covers it.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-32", "was": "", "thread": "W-68", "guess": true, "sure": "medium", "why": "Rule owed to 37.2's spec.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-33", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Growth to towns has no thread.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-35", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Distance within a node depends on unified space.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-36", "was": "", "thread": "W-67", "guess": true, "sure": "medium", "why": "More livestock is husbandry.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-37", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Terrain wildlife has no clear open thread.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-38", "was": "", "thread": "W-92", "guess": true, "sure": "medium", "why": "Boats thread.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-39", "was": "", "thread": "", "guess": true, "sure": "medium", "why": "Deferred macro generator; no thread takes it.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-44", "was": "", "thread": "W-68", "guess": true, "sure": "medium", "why": "Rule owed to 37.2's spec.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-45", "was": "", "thread": "W-68", "guess": true, "sure": "medium", "why": "Write-ups owed in 37.2's files.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-46", "was": "", "thread": "", "guess": true, "sure": "low", "why": "No thread on fire sizes.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-47", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Camps' shelter against weather.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-48", "was": "", "thread": "W-21", "guess": true, "sure": "medium", "why": "Graded damage to houses by weather and use.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-49", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Automating the generated-world audit.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-51", "was": "", "thread": "W-11", "guess": true, "sure": "high", "why": "the thread names it", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-52", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Transport labour measure bears on carriage between villages.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-53", "was": "", "thread": "W-89", "guess": true, "sure": "high", "why": "Carts, carriers and trade.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-60", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Prompt wording that may steer behaviour.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-61", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Looks like spec parts owed in 37.2's files.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-63", "was": "", "thread": "W-103", "guess": true, "sure": "medium", "why": "What people sense of a herd in place.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-65", "was": "", "thread": "", "guess": true, "sure": "low", "why": "A fault seen in runs, for the bug register.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-67", "was": "", "thread": "", "guess": true, "sure": "medium", "why": "No thread on graves or monuments.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-68", "was": "", "thread": "W-49", "guess": true, "sure": "medium", "why": "Crops reading drought and weather stocks.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-69", "was": "", "thread": "W-64", "guess": true, "sure": "medium", "why": "Work and food rates need one basis.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-70", "was": "", "thread": "W-14", "guess": true, "sure": "high", "why": "Claims and ownership part 2.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-71", "was": "", "thread": "W-49", "guess": true, "sure": "medium", "why": "Open thread building on the land's stocks.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-72", "was": "", "thread": "W-16", "guess": true, "sure": "high", "why": "Thread names phase 2's open decisions.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-73", "was": "", "thread": "W-16", "guess": true, "sure": "high", "why": "Thread names phase 3's rest.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-74", "was": "", "thread": "WA-4", "guess": true, "sure": "medium", "why": "Institutions, enforcement and media for society.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-100", "was": "", "thread": "W-11", "guess": true, "sure": "high", "why": "the thread names it", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-102", "was": "", "thread": "W-94", "guess": true, "sure": "medium", "why": "Night and dawn acts are timed actions.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-103", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Extensibility of crafts and techniques.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-127", "was": "", "thread": "W-7", "guess": true, "sure": "high", "why": "The ecology calibration backlog.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-128", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Salt pans are taken up with the coast.", "by": "a model", "on": "2027-01-01"}
+{"entry": "L-129", "was": "", "thread": "W-28", "guess": true, "sure": "medium", "why": "A reader's wiki on the website.", "by": "a model", "on": "2027-01-01"}
+{"entry": "Q-9", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Old open decisions fit the triage of asks.", "by": "a model", "on": "2027-01-01"}
+{"entry": "Q-16", "was": "", "thread": "W-87", "guess": true, "sure": "high", "why": "Health and illness thread.", "by": "a model", "on": "2027-01-01"}
+{"entry": "Q-19", "was": "", "thread": "WA-3", "guess": true, "sure": "high", "why": "Overlapping fuses and who is woken.", "by": "a model", "on": "2027-01-01"}
+{"entry": "Q-42", "was": "", "thread": "W-34", "guess": true, "sure": "medium", "why": "Peoples benchmark design before runs.", "by": "a model", "on": "2027-01-01"}
+{"entry": "Q-43", "was": "", "thread": "W-34", "guess": true, "sure": "medium", "why": "Fixes for the peoples benchmark's next run.", "by": "a model", "on": "2027-01-01"}
+{"entry": "Q-62", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Crash and resume behaviour was checked there.", "by": "a model", "on": "2027-01-01"}
+{"entry": "Q-RR1", "was": "", "thread": "", "guess": true, "sure": "low", "why": "Checkpoint frequency has no clear thread.", "by": "a model", "on": "2027-01-01"}
+{"entry": "Q-RR2", "was": "", "thread": "", "guess": true, "sure": "medium", "why": "No thread on restoring conversations.", "by": "a model", "on": "2027-01-01"}
+{"entry": "Q-RR5", "was": "", "thread": "WB-4", "guess": true, "sure": "medium", "why": "Determinism proof checks.", "by": "a model", "on": "2027-01-01"}
+{"entry": "Q-35", "was": "WB-2", "thread": "", "guess": true, "why": "Its findings are not about bots: read by hand", "by": "C", "on": "2027-01-01"}
+{"entry": "L-101", "was": "W-68", "thread": "", "guess": true, "why": "W-9 names it as its own work", "by": "C", "on": "2027-01-01"}

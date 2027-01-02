@@ -1,0 +1,79 @@
+[
+ {
+  "id": "idea",
+  "title": "Scored by living descendants",
+  "summary": "The idea, written up and put off the same day as a major thing to come back to.",
+  "from": "2026-11-01",
+  "to": "2026-11-12"
+ },
+ {
+  "id": "peoples",
+  "title": "Each model a people",
+  "summary": "Three days later it returned as worlds where each model is a people, scored on its own numbers less the others'. The first run, Opus against Sonnet for 100 days, was read closely; its flaws were listed as fixes before a second.",
+  "from": "2026-11-12",
+  "to": "2026-11-17"
+ },
+ {
+  "id": "nine",
+  "title": "Nine models in one river world",
+  "summary": "A model to each household for 30 days: the village grew until about day 22, then hunger took it.",
+  "from": "2026-11-17",
+  "to": "2026-11-23"
+ },
+ {
+  "id": "world0",
+  "title": "One model to a world: World 0",
+  "summary": "The benchmark turned to one model per world. The first runs were stopped on 24 Nov; reading them showed that the rebuilt prompt had hidden acts people needed.",
+  "from": "2026-11-23",
+  "to": "2026-11-25"
+ },
+ {
+  "id": "mono",
+  "title": "Fallowmere and the Scattering",
+  "summary": "The first runs that separated the models, six of them on the Scattering, and long readings of why.",
+  "from": "2026-11-25",
+  "to": "2026-11-28 21:40"
+ },
+ {
+  "id": "bi",
+  "title": "Two models in one world, and strong heads over weak households",
+  "summary": "Marchwater, then the smaller Narrowdale, each as a swapped pair. Alongside, Opus or Fable heads over Haiku households, and scores set against a published capability index.",
+  "from": "2026-11-28 21:40",
+  "to": "2026-12-11"
+ },
+ {
+  "id": "repeat",
+  "title": "How much is luck?",
+  "summary": "Repeat runs showed that the model matters far more than the seed on the Scattering.",
+  "from": "2026-12-11",
+  "to": "2026-12-12 12:00"
+ },
+ {
+  "id": "calib",
+  "title": "The engine changed for the benchmark",
+  "summary": "Too little food and too few births to last 100 days, so farming, births and hunting were recalibrated on the runs' own branch, with numbered engine versions.",
+  "from": "2026-12-12 12:00",
+  "to": "2026-12-15"
+ },
+ {
+  "id": "weald",
+  "title": "Wealdmarch",
+  "summary": "A ladder of three new worlds; the largest became the main two-people world, with its all-Haiku controls.",
+  "from": "2026-12-15",
+  "to": "2026-12-21"
+ },
+ {
+  "id": "new56",
+  "title": "The 5.6 models, and a score",
+  "summary": "New models in all three worlds; person-days as a share of what was possible became the headline, then charts to share.",
+  "from": "2026-12-21",
+  "to": "2026-12-24 06:30"
+ },
+ {
+  "id": "spread2",
+  "title": "Repeats, and why one village did so well",
+  "summary": "Repeat runs until the weekly limit stopped them; a study of the best village; prices and shares of food.",
+  "from": "2026-12-24 06:30",
+  "to": "2027-01-01"
+ }
+]

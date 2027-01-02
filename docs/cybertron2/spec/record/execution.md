@@ -11,6 +11,7 @@ commit, and resume picks up from there without asking anything twice.
 - D1-1: running is idempotent, resumable and cancellable; a run can be paused at a chosen point.
 - D1-2: everything is written as it happens; the commit only makes a step official; what happened up to a crash stays readable.
 - D1-4: steps, attempts, keyed requests, responders, commits and replay as below.
+- D5-34: The engine carries a version (cybertron2.engine.ENGINE_VERSION), recorded in every run's run.json and journal provenance and bumped with every change to what the engine does; each version's changes and reasons are logged in docs/cybertron2/engine_versions.md. v0.1 = 008566eb (default taken, Q-252), v0.1.1 = 7ead9565, v0.1.2 = the overnight calibration and D5-32.
 
 ## Mechanics
 
@@ -46,10 +47,12 @@ commit, and resume picks up from there without asking anything twice.
 ## Commands
 
 ```
-python -m cybertron2.engine run SPEC --out RUN [--until STEP] [--as NAME=model|bot|human]
+python -m cybertron2.engine run SPEC [--dir DIR] [--experiment ID --arm ARM] [--until STEP] [--as NAME=model|bot|human]
 python -m cybertron2.engine resume RUN [--until STEP]
 python -m cybertron2.engine replay RUN [--to STEP]
 ```
+
+The engine names the run and prints its folder (DE-3, exchange.md). It never starts a run in a folder that holds one.
 
 ## Parameters
 
@@ -72,4 +75,4 @@ Nothing of this. A resume restores each agent's running conversation exactly, so
 
 proposals/run_record.md §1, §7; review 39.01 §3, §5; cybertron 1: `cybertron/replay.py`, `runner.py`.
 
-*Current as of 24 Oct 2026: D1-1, D1-2, D1-4.*
+*Current as of 24 Dec 2026: D1-1, D1-2, D1-4, DE-3.*

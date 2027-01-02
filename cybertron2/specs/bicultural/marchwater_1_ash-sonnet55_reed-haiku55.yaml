@@ -1,5 +1,6 @@
 # marchwater_1_ash-sonnet55_reed-haiku55: Marchwater, the Ashfolk claude-sonnet-5-5, the Reedfolk claude-haiku-5-5 (D5-16, D5-17); made by cybertron2/specs/make_bicultural.py. Do not edit.
 name: marchwater_1_ash-sonnet55_reed-haiku55
+world: Marchwater
 seed: 2401
 days: 200
 lifespan: 64

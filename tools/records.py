@@ -8,12 +8,20 @@ are views: their prose is kept in docs/cybertron2/items/_views/<NAME>.md with a 
 they have one, else derived (title from the first heading, summary from the proposals index or a "## Summary" section).
 
 Agents' verbs (each one call; see .claude/skills/records/SKILL.md):
-  show ID | ls ID | tree ID | area NAME | find WORDS | log ID | status [--owner O] | brief | digest | pack ID...
+  open X [entries|links|full] | why X | since [DATE] | sql [QUERY]   (threads as histories: tools/records_threads.py)
+  flags [X] | flag W-n --line ... | reply F ... | settle F --why ... | reject F --why ... | group NAME F...   (tools/records_flags.py)
+  precedent "QUESTION" | precedent Q-n   (how Zach ruled before: tools/records_precedents.py)
+  sweep | sweep --finish   (by hand: tools/records_sweep.py)
+  returns [--since DATE] | returns --take ANSWERS   (ideas that come back: tools/records_returns.py)
+  bug new|seen|check|confirm|shut | bugs [--version V] | change new|import|release | changes   (tools/records_register.py)
+  pin ID --for next|after|later | version [NAME] | version new|release NAME                         (tools/records_pins.py)
+  tree ID | area NAME | find WORDS | surface ID | status [--owner O] [--differ] | brief | digest
   new KIND --title T [--owner O] [--parent P] [--text X] [field=value ...]
   set ID field=value ...  |  link ID EDGE OTHER [--reason R]  |  close ID --by agent|zach|default|relayed [--note N]
   decide --rule R --area spec/AREA.md --quote Q [--closes Q-n ...] [--replaces D-n] [--parent W-n] [--proposal FILE]
   commit -m SUBJECT [--type T] [--thread W-n] [PATH ...]   (stages the records and PATHs, writes the trailers)
-  render [--check] | check [--strict] | migrate | whoami [NAME]
+  merge N --said "Zach's words"   (a pull request, refused unless its checks passed: DR-9)
+  render [--check] | check [--strict] | migrate | whoami [NAME] | agents [CODE]
 Hooks: brief (SessionStart), commit-check (PreToolUse on git commit), stopcheck (Stop).
 Stdlib only.
 """
@@ -49,12 +57,11 @@ PENDING = os.path.join(GITDIR, "records-pending.json")
 WHOAMI = os.path.join(GITDIR, "records-agent")
 TODAY = dt.date.today()
 
-ID_RE = r"(?:D[0-9A-Z]|H|[WQLOC][0-9A-Z]?)-\d+[a-z]?"                     # kind, then the session's code (DV-1), then a number
-# Every new id carries the code of the session that made it (DV-1), so two sessions can never take the same id, whatever branch
+ID_RE = r"(?:[BDEF](?:[0-9A-Z]|[A-Z][0-9])|H|[WQLOC](?:[0-9A-Z]|[A-Z][0-9])?)-\d+[a-z]?"     # kind, then the agent's code (DV-1), then a number
+# Every new id carries the code of the agent that made it (DV-1), so two sessions can never take the same id, whatever branch
 # each works on: W2-1 is 37.2's, QV-3 the c2viz session's, D4-9 37.4's. Ids made before 6 Dec keep their bare form (W-107, Q-63).
-# A new session gets a code here before it records anything (`records whoami` refuses a session with none).
-SESSIONS = {"37.1": "1", "37.2": "2", "37.4": "4", "c2viz": "V", "site": "E", "stable": "S", "lead": "Z", "arch": "A", "critic": "R", "builder": "B"}
-KINDS = {"W": "thread", "Q": "ask", "L": "deferred", "O": "offer", "C": "conflict", "D": "decision", "H": "decision"}
+# A session is given its code by its first record (tools/records_agents.py); `records agents` lists them.
+KINDS = {"W": "thread", "Q": "ask", "L": "deferred", "O": "offer", "C": "conflict", "D": "decision", "H": "decision", "B": "bug", "E": "change"}
 EDGES = ["parent", "waits_on", "blocks", "replaces", "decides", "relates", "bears_on"]   # bears_on: the prospective threads an item will matter to (D2-300)
 BY = ["zach", "agent", "default", "relayed"]
 LIST_FIELDS = set(EDGES) | {"sources", "threads", "describes", "relates_why", "builds"}
@@ -78,7 +85,7 @@ TABLES = [
     ("WORK", "done", ["id", "body", "owner", "done"], "W", lambda it: it["kind"] == "thread" and table_of(it) == "done", -1),
 ]
 VIEW_FILES = {"OPEN": os.path.join(C2, "OPEN.md"), "WORK": os.path.join(C2, "WORK.md"),
-              "DECISIONS": os.path.join(C2, "DECISIONS.md")}
+              "DECISIONS": os.path.join(C2, "DECISIONS.md"), "BUGS": os.path.join(C2, "bugs.md")}   # BUGS: made by records_register
 
 
 # ---------------------------------------------------------------------- the item format
@@ -110,8 +117,11 @@ def parse_value(s: str):
 
 def read_item(path) -> dict:
     with open(path, encoding="utf-8") as f:
-        text = f.read()
-    it = {"path": path}
+        return {"path": path, **parse_item(f.read())}
+
+
+def parse_item(text) -> dict:
+    it = {}
     m = re.match(r"---\n(.*?)\n---\n?(.*)\Z", text, re.S)
     if not m:
         it["body"] = text
@@ -191,6 +201,26 @@ def git(*a, check=False) -> str:
     if check and r.returncode:
         raise SystemExit(r.stderr.strip())
     return r.stdout
+
+
+def blobs(shas) -> list:
+    """The texts of these blobs, in one read."""
+    data = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, input="".join(f"{b}\n" for b in shas).encode(),
+                          capture_output=True).stdout if shas else b""
+    out, k = [], 0
+    for _ in shas:
+        end = data.index(b"\n", k)
+        n = int(data[k:end].split()[2])
+        out.append(data[end + 1:end + 1 + n].decode("utf-8", "replace"))
+        k = end + 2 + n
+    return out
+
+
+def read_tree(ref, folder, suffix="") -> dict:
+    """{path: text} of the files a ref holds under a folder."""
+    rows = [l.split("\t", 1) for l in git("ls-tree", "-r", ref, "--", folder + "/").split("\n") if l]
+    rows = [(m.split()[2], p) for m, p in rows if p.endswith(suffix)]
+    return dict(zip([p for _, p in rows], blobs([b for b, _ in rows])))
 
 
 _touch_cache: dict = {}
@@ -357,6 +387,8 @@ def migrate():
     seen = set()
     made = []
     for view, path in VIEW_FILES.items():
+        if view == "BUGS":
+            continue
         text = open(path, encoding="utf-8").read()
         lines = text.split("\n")
         tmpl, seq = [], {}
@@ -440,6 +472,9 @@ def _which_table(view, header, first, tmpl):
 
 
 def render_view(view, items) -> str:
+    if view == "BUGS":
+        import records_register
+        return records_register.render_page(items)
     tmpl = open(os.path.join(VIEWS, f"{view}.md"), encoding="utf-8").read()
     for t in TABLES:
         if t[0] != view:
@@ -559,10 +594,18 @@ def render(check=False, sync=False) -> int:
             if check:
                 print(f"{os.path.relpath(path, ROOT)} is out of step with the items (run: python3 tools/records.py render)")
                 bad += 1
+            elif view == "BUGS" and _bugs_by_hand(old):
+                print("bugs.md was edited by hand, and is made from the entries: put the edit in one (bug new, bug seen; its prose is "
+                      "items/_views/BUGS.md), then git checkout docs/cybertron2/bugs.md", file=sys.stderr)
             else:
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(new)
     return bad
+
+
+def _bugs_by_hand(text) -> bool:
+    import records_register
+    return bool(text) and records_register.by_hand(text)
 
 
 # ---------------------------------------------------------------------- pending events and trailers
@@ -591,14 +634,10 @@ def agent_name() -> str:
         return os.environ.get("RECORDS_AGENT", "")
 
 
-def session_code(agent=None) -> str:
-    """The session's code for its ids (DV-1); refuses a session without one."""
-    agent = agent if agent is not None else agent_name()
-    code = SESSIONS.get(agent)
-    if not code:
-        raise SystemExit(f"records: the session {agent or '(unset)'!r} has no id code; set it with `records whoami <session>` "
-                         f"(known: {', '.join(sorted(SESSIONS))}), or add a new session's code to SESSIONS in tools/records.py first")
-    return code
+def session_code() -> str:
+    """This session's code for its ids (DV-1), given to it now if it has none."""
+    import records_agents
+    return (records_agents.mine() or records_agents.register())["code"]
 
 
 def next_id(prefix) -> str:
@@ -665,7 +704,7 @@ def cmd_show(web, i, full=True):
     _list(web, "doc", docs, limit=10)
     if its:
         shown = its[:12]
-        print(f"  mentioned by {len(its)}: " + ", ".join(shown) + (f" and {len(its) - 12} more (ls {nid} --all)" if len(its) > 12 else ""))
+        print(f"  mentioned by {len(its)}: " + ", ".join(shown) + (f" and {len(its) - 12} more (open {nid} links)" if len(its) > 12 else ""))
     if newer:
         print(f"  ! {len(newer)} links newer than this: {', '.join(newer)}")
     return 0
@@ -677,20 +716,6 @@ def _list(web, edge, ids, limit=15, allrows=False):
         print(web.line(o, edge))
     if not allrows and len(ids) > limit:
         print(f"  ... and {len(ids) - limit} more")
-
-
-def cmd_ls(web, i, allrows=False):
-    n = web.node(i)
-    if not n:
-        print(f"{i}: not found")
-        return 1
-    nid = n["id"]
-    print(web.line(nid, "self").strip())
-    for e in EDGES:
-        _list(web, e, as_list(n.get(e)), allrows=allrows)
-    _list(web, "child", web.children.get(nid, []), allrows=allrows)
-    _list(web, "mention", sorted(web.mentions.get(nid, set())), allrows=allrows)
-    return 0
 
 
 def cmd_tree(web, i, depth=0, seen=None):
@@ -740,32 +765,27 @@ def cmd_find(web, words):
     return 0
 
 
-def cmd_log(web, i, limit=12):
-    n = web.node(i)
-    if not n:
-        print(f"{i}: not found")
-        return 1
-    nid = n["id"]
-    related = [nid] + [o for e in EDGES for o in as_list(n.get(e))] + web.children.get(nid, [])
-    pat = "|".join(re.escape(x) for x in related)
-    out = git("log", "--all", f"-{limit * 4}", "-E", f"--grep=\\b({pat})\\b", "--format=%ad %h %s", "--date=short")
-    lines = out.strip().split("\n")[:limit]
-    print("\n".join(l[:160] for l in lines if l))
-    return 0
-
-
-def cmd_status(web, owner=None):
+def cmd_status(web, owner=None, differ=False):
     live = [it for it in web.items.values() if it["kind"] == "thread" and not is_closed(it)
             and (not owner or owner in it.get("owner", ""))]
+    import records_threads as T
+    worked = {i: (st, why) for i, st, why in T.db().execute("select id, state, why from threads")}
+    off = [it for it in live if T.differs(it.get("state", ""), worked[it["id"]][0])]
+    if differ:
+        print(f"{len(off)} of {len(live)} live threads are not as their record says (worked out from what happened):")
+        for it in sorted(off, key=lambda x: (x.get("owner", ""), num(x["id"]))):
+            print(f"  {title_of(it)[:70]} ({it['id']}): says {it.get('state')}, is {worked[it['id']][0]}: {worked[it['id']][1]}")
+        return 0
     by_owner: dict = {}
     for it in live:
         by_owner.setdefault(it.get("owner", "?"), []).append(it)
     for o, its in sorted(by_owner.items()):
-        act = [x for x in its if x.get("state") == "active"]
+        act = [x for x in its if worked[x["id"]][0] == "active"]
         print(f"{o}: {len(its)} live ({len(act)} active)" + ("  ! over the soft limit of 6 active: revisit" if len(act) > 6 else ""))
-        for it in sorted(its, key=lambda x: (x.get("state") != "active", num(x["id"]))):
+        for it in sorted(its, key=lambda x: (worked[x["id"]][0] != "active", num(x["id"]))):
+            st, why = worked[it["id"]]
             nxt = it.get("next") or _left(it.get("notes", ""))
-            print(f"  {title_of(it)[:80]} ({it['id']}, {it.get('state', '')}, touched {it.get('touched', '')})")
+            print(f"  {title_of(it)[:80]} ({it['id']}) {st}: {why}" + (f" [the record says {it.get('state')}]" if it in off else ""))
             if nxt:
                 print(f"      next: {nxt[:150]}")
     asks = [it for it in web.items.values() if it["kind"] == "ask" and not is_closed(it)
@@ -793,11 +813,23 @@ def cmd_brief(web):
     me = agent_name()
     if not web.items:
         return 0
-    print(f"# The records, {TODAY} (you: {me or 'unset: run python3 tools/records.py whoami <37.2|37.4|...>'})")
-    print("New ids carry the session's code (DV-1): W2-n, Q4-n, LV-n, D2-n (37.2 2, 37.4 4, 37.1 1, c2viz V, site E, stable S, lead Z); "
-          "old ids keep their bare form (W-107).")
+    print(f"# The records, {TODAY} (you: {me or 'not registered; your first record gives you a code'})")
     print("Status answers come from `records status`, not memory; record each event with one call and commit with "
           "`records commit` (skill: .claude/skills/records). A promise or offer in a reply needs a record (stop check).")
+    for line in main_news():
+        print(line)
+    import records_hooks
+    for t in records_hooks.missed():
+        print(f"! Your context was summarised before {t}'s chapter was written. While the summary is fresh: python3 tools/records.py chapter {t}")
+    import records_sweep
+    if me == records_sweep.SWEEPER:
+        why = records_sweep.due(web.items)
+        if why:
+            print(f"! A sweep is due: {why}. When nothing of Zach's waits on you: python3 tools/records.py sweep (two agents of the middle model)")
+    import records_flags
+    flags = records_flags.pooled(records_flags.for_me(records_flags.load()))
+    if flags:
+        print(f"flags for you ({len(flags)}; records flags):\n" + "\n".join(flags[:5]))
     live = [it for it in web.items.values() if it["kind"] == "thread" and not is_closed(it)]
     mine = [it for it in live if me and it.get("owner", "").startswith(me)]
     for st in ("active", "waiting"):
@@ -883,28 +915,6 @@ def cmd_surface(web, ids, closed=False):
     return 0
 
 
-def cmd_pack(web, ids):
-    """The context to hand over: each node in full, its links one line each, the files to read, the open asks under it."""
-    print(f"# Context pack: {', '.join(ids)} ({TODAY})\n")
-    print("Read first: CLAUDE.md; .claude/skills/records/SKILL.md (how to record). Then the nodes below.\n")
-    files = set()
-    for i in ids:
-        print("-" * 72)
-        cmd_show(web, i)
-        n = web.node(i) or {}
-        for d in web.mentions.get(n.get("id", i), ()):
-            if d in web.docs:
-                files.add(d)
-        for c in web.children.get(n.get("id", i), []):
-            if not is_closed(web.items[c]):
-                print(web.line(c, "open"))
-    if files:
-        print("\nDocuments that mention these (open as needed):")
-        for f in sorted(files)[:30]:
-            print(f"  {f}: {web.docs[f]['title']}")
-    return 0
-
-
 # ---------------------------------------------------------------------- the verbs: writing
 def _kv(pairs) -> dict:
     out = {}
@@ -953,7 +963,11 @@ def cmd_set(i, pairs):
     kv = _kv(pairs)
     if kv.get("by") == "zach" and not kv.get("answer") and not it.get("answer"):
         raise SystemExit("by=zach needs Zach's own words: add answer=\"...\" (D2-236)")
+    if kv.get("weight") and not kv.get("weight_words"):
+        raise SystemExit("only Zach raises a precedent's weight: add weight_words=\"...\", his own words")
     it.update(kv)
+    if it["kind"] == "thread" and kv.get("state") and is_closed(it):
+        _no_open_flags(i)
     if it["kind"] == "thread":
         it["touched"] = TODAY.strftime("%-d %b")
         if kv.get("state"):
@@ -985,6 +999,14 @@ def cmd_link(i, edge, other, reason):
     return 0
 
 
+def _no_open_flags(i):
+    """The one place a flag blocks: a thread is not done while a flag on it is unanswered (WR-5)."""
+    import records_flags
+    left = records_flags.blocking(i)
+    if left:
+        raise SystemExit(f"{i} has open flags: {', '.join(left)}. Read them (records flags {i}), then settle or reject each with a reason")
+
+
 def cmd_close(i, by, note_text, state=None, answer=None):
     items = load_items()
     if i not in items:
@@ -1000,6 +1022,7 @@ def cmd_close(i, by, note_text, state=None, answer=None):
         if kids:
             raise SystemExit(f"{i} has open children: {', '.join(kids)}. Move each (set X parent=W-n), close it, "
                              f"or mark it (set X revisit=\"reason\") first (D2-236)")
+        _no_open_flags(i)
         it["state"] = state or "done"
         it["done"] = f"{state or 'done'} {TODAY.strftime('%-d %b')}" + (f": {note_text}" if note_text else "")
         it["table"] = "done"
@@ -1044,6 +1067,8 @@ def cmd_decide(rule, area, quote, closes, replaces, parent, proposal, series=Non
             ri["state"] = "replaced"
             ri["body"] = ri.get("body", "") + f" (replaced by {i})"
             write_item(ri)
+    import records_overruled
+    records_overruled.mark_named(i)
     if area:
         sp = area if area.endswith(".md") else os.path.join("docs/cybertron2/spec", area + ".md")
         sp = os.path.join(ROOT, sp) if not os.path.isabs(sp) else sp
@@ -1101,8 +1126,8 @@ def infer_type(paths) -> str:
     return "design"
 
 
-def trailers(agent, threads, p) -> list:
-    out = [f"Agent: {agent}"]
+def trailers(agent, threads, p, code="") -> list:
+    out = [f"Agent: {agent}"] + ([f"Agent-Code: {code}"] if code else [])
     for t in threads:
         out.append(f"Thread: {t}")
     for key, name in (("opens", "Opens"), ("closes", "Closes"), ("decides", "Decides"), ("builds", "Builds")):
@@ -1116,37 +1141,177 @@ ATTRIBUTION = os.environ.get("RECORDS_ATTRIBUTION", "")
 
 def cmd_commit(msg, typ, thread, paths, body, builds):
     p = pending()
+    threads = as_list(thread) or p.get("threads", []) or []
+    session_code()
+    import records_agents
+    card = records_agents.mine()
+    agent = card["name"]
+    log = records_agents.log_subagents(card, threads)
+    if log:
+        p.setdefault("paths", []).append(log)
     if builds:
         p["builds"] = sorted(set(p.get("builds", []) + as_list(builds)), key=num)
     render()
-    git("add", "--", os.path.relpath(ITEMS, ROOT), *[os.path.relpath(v, ROOT) for v in VIEW_FILES.values()], *paths,
-        *p.get("paths", []))
-    staged = [l for l in git("diff", "--cached", "--name-only").split("\n") if l]
+    want = [os.path.relpath(ITEMS, ROOT), *[os.path.relpath(v, ROOT) for v in VIEW_FILES.values() if os.path.exists(v)], *paths, *p.get("paths", [])]
+    gone = [f for f in want if not os.path.exists(os.path.join(ROOT, f))]
+    unknown = [f for f in gone if f in paths and not git("ls-files", "--", f).strip() and not git("ls-tree", "-r", "HEAD", "--", f).strip()]
+    if unknown:                                               # git add does nothing at all when one path is unknown, and nobody was told
+        raise SystemExit(f"commit: no such file: {', '.join(unknown)}")
+    git("add", "--", *[f for f in want if f not in gone], check=True)
+    for f in gone:                                            # taken away: staged already, or now
+        git("rm", "-r", "-q", "--cached", "--ignore-unmatch", "--", f, check=True)
+    staged = [l for l in git("diff", "--cached", "--name-only", "--no-renames").split("\n") if l]
     if not staged:
         raise SystemExit("nothing staged")
-    typ = typ or infer_type(staged)
-    threads = as_list(thread) or p.get("threads", []) or []
-    if not threads and typ != "upkeep":
+    here = git("symbolic-ref", "-q", "--short", "HEAD").strip()
+    off = here != "main" and bool(git("remote").strip())            # on main the push is the landing; with no remote there is no main to go to
+    alone = {f for f in [*paths, *p.get("paths", [])] if is_record_path(f)} | {f for f in staged if is_record_path(f) and not f.startswith("docs/review/")}
+    rec = [f for f in staged if off and (f in alone or any(f.startswith(x.rstrip("/") + "/") for x in alone))]
+    code = [f for f in staged if f not in rec]
+    if not threads and (typ or infer_type(staged)) != "upkeep":
         raise SystemExit("commit: name a thread (--thread W-n), or --type upkeep (D2-235)")
-    main = threads[0] if threads else ""
-    typed = re.match(r"(" + "|".join(TYPES) + r") (" + ID_RE + r"|[\w./-]+):", msg)
-    subject = msg if typed else f"{typ} {main}: {msg}".replace(" : ", ": ")
-    prob = _check_commit_problem(subject, body or "")
-    if prob:
-        raise SystemExit("commit: " + prob)
-    agent = agent_name()
-    if not agent:                                                         # never "Agent: unknown" (a rebuilt container loses .git/records-agent)
-        sys.exit("records: no agent name: run `python3 tools/records.py whoami <name>` (e.g. 37.2) or set RECORDS_AGENT, then commit")
     att = [ATTRIBUTION] if ATTRIBUTION else _attribution(agent)
-    text = subject + ("\n\n" + body if body else "") + "\n\n" + "\n".join(trailers(agent, threads, p) + att)
-    r = subprocess.run(["git", "commit", "-q", "-F", "-"], cwd=ROOT, input=text, text=True, capture_output=True)
-    if r.returncode:
-        raise SystemExit(r.stderr + r.stdout)
-    try:
-        os.remove(PENDING)
-    except OSError:
-        pass
-    print(git("log", "--oneline", "-1").strip())
+
+    def text(files, events):
+        kind = typ if typ and not (rec and code and events) else infer_type(files)             # in two parts, --type is the code's
+        typed = re.match(r"(" + "|".join(TYPES) + r") (" + ID_RE + r"|[\w./-]+): ?(.*)", msg, re.S)
+        m, main = (typed.group(3), typed.group(2)) if typed and rec and code and events else (msg, threads[0] if threads else "")
+        subject = m if typed and m is msg else f"{kind} {main}: {m}".replace(" : ", ": ")
+        prob = _check_commit_problem(subject, body or "")
+        if prob:
+            raise SystemExit("commit: " + prob)
+        return subject + ("\n\n" + body if body else "") + "\n\n" + "\n".join(trailers(agent, threads, events or {"builds": p.get("builds")}, card["code"]) + att)
+    marked = [f for f in rec if os.path.exists(os.path.join(ROOT, f)) and re.search(rb"^(<<<<<<<|>>>>>>>) ", open(os.path.join(ROOT, f), "rb").read(), re.M)]
+    if marked:
+        raise SystemExit(f"commit: two versions are still in {', '.join(marked)}: settle the lines between <<<<<<< and >>>>>>>")
+    for_code = text(code, {} if rec else p) if code else ""                                    # refused, if it is, before anything is sent
+    landed = True
+    noted = {os.path.basename(f)[:-3]: parse_item(git("show", f"{'origin/main' if off else 'HEAD'}:{f}")).get("next", "") for f in staged if f.startswith(os.path.relpath(ITEMS, ROOT) + "/W")}
+    if rec:
+        git("reset", "-q", "--", *rec)
+        landed = _straight_to_main(rec, text(rec, p or {"threads": threads}))
+    if code:
+        r = subprocess.run(["git", "commit", "-q", "-F", "-"], cwd=ROOT, input=for_code, text=True, capture_output=True)
+        if r.returncode:
+            raise SystemExit(r.stderr + r.stdout)
+        print(git("log", "--oneline", "-1").strip() + (" (the code, here)" if rec else ""))
+    if landed:
+        try:
+            os.remove(PENDING)
+        except OSError:
+            pass
+    if rec and landed:
+        bring_up(rec)
+    import records_history
+    records_history.say_due(threads)
+    if noted:
+        import records_now
+        records_now.say(noted, load_items())
+    return 0
+
+
+def _straight_to_main(rec, text) -> bool:
+    """The record files as they stand in this checkout, as one commit on main (WR-8): this branch gets no commit of them. Whether main took it."""
+    import tempfile
+    git("fetch", "-q", "origin", "main", check=True)
+    if unlanded():                                                                             # those a branch held from before go first
+        cmd_land()
+    with tempfile.TemporaryDirectory() as tmp:
+        def g(*a, stdin=None):
+            r = subprocess.run(["git", *a], cwd=ROOT, env={**os.environ, "GIT_INDEX_FILE": os.path.join(tmp, "index")}, input=stdin, capture_output=True, text=True)
+            if r.returncode:
+                raise SystemExit(f"commit: git {a[0]}: {r.stderr.strip()}")
+            return r.stdout.strip()
+        g("read-tree", "HEAD")
+        g("add", "-A", "--", *rec)
+        c = g("commit-tree", g("write-tree"), "-p", "HEAD", "-F", "-", stdin=text)             # on no branch: what is played onto main
+    for _ in range(8):
+        was = git("rev-parse", "origin/main").strip()
+        try:
+            done = _land_once("main", "origin/main", [(c, rec, [])], None, False, True, straight=True)
+        except Clash as e:                                                                     # main's text taken here, and both sides written into the files
+            bring_up(rec)
+            for f, t in e.args[1].items():
+                os.makedirs(os.path.dirname(os.path.join(ROOT, f)), exist_ok=True)
+                open(os.path.join(ROOT, f), "wb").write(t)
+            raise SystemExit(f"commit: main has changed the same lines of {', '.join(e.args[0])}. Nothing was committed. Both versions are in the file, between "
+                             "<<<<<<< (main's) and >>>>>>> (yours): settle them, and run the same command again.") from None
+        git("fetch", "-q", "origin", "main", check=True)
+        if done:
+            print(git("log", "-1", "--format=%h %s", "origin/main").strip() if done.startswith("landed") else "", done, sep="\n")
+            return True
+        if git("rev-parse", "origin/main").strip() == was:                                     # refused, not overtaken
+            print(_land_once("main", "origin/main", [(c, rec, [])], None, True, True, straight=True)
+                  + "\nThe push to main was refused, so they go by that pull request. Until it is merged your edits stay in the files here, uncommitted")
+            return False
+    raise SystemExit("commit: main kept moving. Nothing was committed and your edits are in the files: run it again")
+
+
+def bring_up(rec=()) -> None:
+    """This checkout given the records main now has. Main is merged when it brings documents alone; when it would bring code, only the records are
+    taken, as main has them, so that a branch held to one engine, or a run being played here, never has its code changed by a record."""
+    held = [f for f in rec if git("ls-tree", "HEAD", "--", f).strip()]
+    if held:
+        git("checkout", "-q", "HEAD", "--", *held)
+    for f in rec:
+        if f not in held and os.path.exists(os.path.join(ROOT, f)):
+            os.remove(os.path.join(ROOT, f))
+    brings = [f for f in git("diff", "--name-only", "HEAD...origin/main").split("\n") if f]
+    if all(f.startswith("docs/") for f in brings):
+        r = subprocess.run(["git", "merge", "-q", "--no-edit", "origin/main"], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode == 0:
+            return
+        subprocess.run(["git", "merge", "--abort"], cwd=ROOT, capture_output=True)
+    take_records(rec)
+
+
+def take_records(also=()) -> list:
+    """The records as main has them, in one commit here; not those changed in this checkout and not committed, nor those a commit here has and main
+    never had."""
+    ever = on_main_ever("origin/main", "docs")
+    mine = {p: m.split()[2] for m, p in (x.split("\t", 1) for x in git("ls-tree", "-r", "HEAD", "--", "docs").split("\n") if x)}
+    dirty = {x[3:] for x in git("status", "--porcelain", "--no-renames", "--", "docs").split("\n") if x}
+    fs = [f for f in git("diff", "--name-only", "--no-renames", "HEAD", "origin/main", "--", "docs").split("\n")
+          if f and (MAIN_ONLY.match(f) or f in also) and f not in dirty and (f not in mine or (f, mine[f]) in ever)]
+    there = set(git("ls-tree", "-r", "--name-only", "origin/main", "--", "docs").split("\n"))
+    for k in range(0, len(fs), 200):
+        some = [f for f in fs[k:k + 200] if f in there]
+        gone = [f for f in fs[k:k + 200] if f not in there]
+        if some:
+            git("checkout", "-q", "origin/main", "--", *some, check=True)
+        if gone:
+            git("rm", "-q", "--", *gone, check=True)
+    if fs:
+        text = f"upkeep: the records as main has them ({git('rev-parse', '--short=9', 'origin/main').strip()})\n\n" + "\n".join([f"Agent: {agent_name()}"] + ([ATTRIBUTION] if ATTRIBUTION else []))
+        r = subprocess.run(["git", "commit", "-q", "--only", "--pathspec-from-file=-", "-m", text], cwd=ROOT, input="\n".join(fs), capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit("records: main has your records, but this checkout could not take them: " + (r.stderr or r.stdout))
+    return fs
+
+
+def cmd_sync(alone=False) -> int:
+    """Main merged into this branch, its records as main has them wherever the two clash (a record is only ever written on main, so main's is the newer);
+    --alone: the records without the code."""
+    git("fetch", "-q", "origin", "main", check=True)
+    if alone:
+        print(f"{len(take_records())} record file(s) taken as main has them")
+        return 0
+    ever = on_main_ever("origin/main", "docs")
+    mine = {p: m.split()[2] for m, p in (x.split("\t", 1) for x in git("ls-tree", "-r", "HEAD", "--", "docs").split("\n") if x)}
+    r = subprocess.run(["git", "merge", "--no-commit", "--no-ff", "origin/main"], cwd=ROOT, capture_output=True, text=True)
+    if not git("rev-parse", "-q", "--verify", "MERGE_HEAD").strip():
+        print((r.stdout + r.stderr).strip())
+        return r.returncode
+    there = set(git("ls-tree", "-r", "--name-only", "origin/main", "--", "docs").split("\n"))
+    for f in git("diff", "--name-only", "--no-renames", "origin/main", "--", "docs").split("\n"):
+        if f and MAIN_ONLY.match(f) and (f not in mine or (f, mine[f]) in ever):
+            git(*(("checkout", "origin/main", "--", f) if f in there else ("rm", "-q", "-f", "--", f)), check=True)
+    left = [f for f in git("diff", "--name-only", "--diff-filter=U").split("\n") if f]
+    if left:
+        print("merged but for these, to settle by hand, then git add and git commit: " + ", ".join(left))
+        return 1
+    git("commit", "-q", "--no-edit", check=True)
+    print("main merged: " + git("log", "-1", "--format=%h").strip())
     return 0
 
 
@@ -1174,14 +1339,41 @@ def _attribution(agent: str = "") -> list:
     return [l for l in out.split("\n") if l]
 
 
-# ---------------------------------------------------------------------- land (WB-3; DR-2 (2), default 1)
+# ---------------------------------------------------------------------- land (WB-3; DR-2 (2); DE-5)
 # What a records-only pull request may hold: records-automerge.yml merges one that touches nothing else (`records scope`).
-RECORD_RE = re.compile(r"^(docs/cybertron2/(items|spec|proposals|guides)/|docs/cybertron2/(OPEN|WORK|DECISIONS|README)\.md$"
+RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides|histories|leads|trials)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json|planned_versions\.json)$"
                        r"|docs/coord/BOARD\.md$|docs/review/)")
+
+
+# Of those, what may be written on main only (WR-8). Not docs/review: its charts and scripts are made with the code they measure, and some are
+# large; they may go either way, and `land` takes them.
+MAIN_ONLY = re.compile(RECORD_RE.pattern.replace("|docs/review/", ""))
 
 
 def is_record_path(path: str) -> bool:
     return bool(RECORD_RE.match(path))
+
+
+def cmd_on_main(base) -> int:
+    """The record files that merging this branch would change on main (WR-8): refused, unless it holds nothing but records, which is how they go when a
+    push to main is refused. Read from the merge itself, so a record main has moved past, or has as it is here, is none."""
+    r = subprocess.run(["git", "merge-tree", "--write-tree", "--name-only", "--no-messages", base, "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode > 1:
+        raise SystemExit(f"on-main: the merge could not be read: {r.stderr.strip()}")
+    tree, *clash = [x for x in r.stdout.split("\n") if x]
+    brings = [f for f in git("diff", "--name-only", "--no-renames", base, tree, check=True).split("\n") if f]
+    bad = [f for f in brings if MAIN_ONLY.match(f)]
+    if clash:
+        print(f"It conflicts with main in {', '.join(clash[:8])}: run `python3 tools/records.py sync` on this branch first")
+        return 1
+    if not bad or all(is_record_path(f) for f in brings):
+        print("It changes no record on main")
+        return 0
+    print(f"**Merging this would change {len(bad)} record file(s) on main, and records go to main only, not by a branch (WR-8).** On the branch run "
+          "`python3 tools/records.py land`, which puts them there, then run this check again. To drop them instead: `git checkout origin/main -- FILE`.\n")
+    for f in bad[:20]:
+        print(f"- {f}")
+    return 1
 
 
 def cmd_scope(base) -> int:
@@ -1197,37 +1389,107 @@ def _repo_slug() -> str:
     return "/".join(re.split(r"[/:]", url)[-2:])
 
 
-def cmd_land(main="main", push_main=False, to=None, pr=True, dry=False) -> int:
-    """The record commits on this branch that main lacks, played onto main in a scratch worktree, their record files only (the
-    views rendered again, the board kept from both sides), each with a `Landed-From:` trailer so it is never landed twice; then
-    pushed to main (--push-main, for a session allowed to) or to a branch of their own with a pull request that
-    records-automerge.yml merges once `records check` passes (DR-2 (2)). The code stays on this branch, for its own pull request."""
-    import tempfile
-    git("fetch", "-q", "origin", main, check=True)
-    ref = f"origin/{main}"
+def on_main_ever(ref, *paths) -> set:
+    """Every (path, blob) `ref` holds now or has held: a file a branch has at an older version of main's is not off main."""
+    out = set()
+    for line in git("log", "--no-merges", "--raw", "--no-abbrev", "--no-renames", "--format=", ref, "--", *paths).split("\n"):
+        if line.startswith(":"):
+            meta, path = line.split("\t", 1)
+            out.add((path, meta.split()[3]))
+    for line in git("ls-tree", "-r", ref, "--", *paths).split("\n"):
+        if line:
+            meta, path = line.split("\t", 1)
+            out.add((path, meta.split()[2]))
+    return out
+
+
+def moved_out(c) -> set:
+    """The record files a commit moves to a path that is no record: the new half stays on the branch, so the old one stays on main
+    (22 wiki pages were once deleted from main this way, 27 Dec)."""
+    rows = [x.split("\t") for x in git("diff-tree", "-r", "-M", "--diff-filter=R", "--name-status", "--no-commit-id", c).split("\n") if x]
+    moved = {old for _, old, new in rows if is_record_path(old) and not is_record_path(new)}
+    how = [x.split("\t") for x in git("diff-tree", "-r", "--no-renames", "--name-status", "--no-commit-id", c).split("\n") if x]
+    names = {os.path.basename(f) for h, f in how if h == "A" and not is_record_path(f)}                # moved and rewritten: known by its name
+    return moved | {f for h, f in how if h == "D" and is_record_path(f) and os.path.basename(f) in names}
+
+
+def unlanded(ref="origin/main", head="HEAD") -> list:
+    """The commits of `head` with records `ref` has never held, oldest first: (sha, their record files, their other files)."""
+    log = git("log", "--no-merges", "--reverse", "--topo-order", "--raw", "--no-abbrev", "--no-renames", "--format=@%H",
+              f"{ref}..{head}")
+    commits = []
+    for line in log.split("\n"):
+        if line.startswith("@"):
+            commits.append((line[1:], []))
+        elif line.startswith(":"):
+            meta, path = line.split("\t", 1)
+            commits[-1][1].append((path, meta.split()[3]))
+    if not any(is_record_path(f) for _, files in commits for f, _ in files):
+        return []
     landed = set(git("log", ref, "--grep", "^Landed-From:", "--format=%(trailers:key=Landed-From,valueonly)").split())
-    picks = []
-    for c in git("rev-list", "--reverse", "--no-merges", f"{ref}..HEAD").split():
-        if c in landed or c[:12] in landed:
+    ever = on_main_ever(ref, "docs")
+    now = set(git("ls-tree", "-r", "--name-only", ref, "--", "docs").split("\n"))
+    views = {os.path.relpath(v, ROOT) for v in VIEW_FILES.values()}
+    out = []
+    for c, files in commits:
+        if c in landed:
             continue
-        files = [f for f in git("diff-tree", "--no-commit-id", "--name-only", "-r", "--root", c).split("\n") if f]
-        rec = [f for f in files if is_record_path(f)]
-        if rec:
-            picks.append((c, rec, [f for f in files if f not in rec]))
-    if not picks:
-        print(f"nothing to land: every record commit on this branch is on {main}")
-        return 0
-    for c, rec, other in picks:
-        print(f"{'would land' if dry else 'land'} {c[:8]} {git('log', '-1', '--format=%s', c).strip()[:90]}"
-              + (f"  (its record files only; {len(other)} other left here)" if other else ""))
-    if dry:
-        return 0
+        stays = moved_out(c) if any(not b.strip("0") and is_record_path(f) for f, b in files) else set()
+        rec = [f for f, _ in files if is_record_path(f) and f not in stays]
+        if any(f not in views and ((f in now) if not blob.strip("0") else (f, blob) not in ever)
+               for f, blob in files if f in rec):
+            out.append((c, rec, [f for f, _ in files if f not in rec]))
+    return out
+
+
+def cmd_land(main="main", to=None, by_pr=False, pr=True, dry=False) -> int:
+    """The record commits on this branch that main lacks, played onto main in a scratch worktree, their record files only (the
+    board kept from both sides, the views rendered again at the end), each with a `Landed-From:` trailer so it is never landed
+    twice; then pushed to main (DE-5). Where that push is refused, or with --pr, they go to a branch of their own with a pull
+    request that records-automerge.yml merges once `records check` passes. The code stays on this branch, for its own pull
+    request."""
+    ref = f"origin/{main}"
+    git("fetch", "-q", "origin", main, check=True)
+    for _ in range(5):                                      # main moves while this is played: play it again on the new main
+        picks = unlanded(ref)
+        if not picks:
+            print(f"nothing to land: every record commit on this branch is on {main}")
+            return 0
+        if dry:
+            for c, rec, other in picks:
+                print(f"would land {c[:8]} {git('log', '-1', '--format=%s', c).strip()[:90]}"
+                      + (f"  (its record files only; {len(other)} other left here)" if other else ""))
+            return 0
+        was = git("rev-parse", ref).strip()
+        kept = sorted({f for c, _, _ in picks for f in moved_out(c)})
+        if kept:
+            print(f"{len(kept)} file(s) stay on {main} as they are: they move to a path that is no record, and that half waits for its pull request: "
+                  + ", ".join(kept[:3]) + (" ..." if len(kept) > 3 else ""))
+        done = _land_once(main, ref, picks, to, by_pr, pr)
+        if done:
+            print(done)
+            return 0
+        git("fetch", "-q", "origin", main, check=True)
+        if git("rev-parse", ref).strip() == was:            # refused, not overtaken
+            print(f"the push to {main} was refused: going by a pull request")
+            by_pr = True
+    raise SystemExit(f"land: {main} kept moving; run land again")
+
+
+class Clash(Exception):
+    """Main changed the same lines: (the files, {each record file: its text with both sides in it})."""
+
+
+def _land_once(main, ref, picks, to, by_pr, pr, straight=False) -> str:
+    """Play the picks onto main and push: what was done, or "" if main did not take the push. `straight`: one commit made for main, on no branch."""
+    import shutil
+    import tempfile
     tmp = tempfile.mkdtemp(prefix="records-land-")
     wt = os.path.join(tmp, "main")
     attrs = os.path.join(tmp, "attributes")
     views = [os.path.relpath(v, ROOT) for v in VIEW_FILES.values()]
     with open(attrs, "w") as f:                       # the board is append-only: keep both sides; the views are rendered after
-        f.write("docs/coord/BOARD.md merge=union\n" + "".join(f"{v} merge=keep\n" for v in views))
+        f.write("docs/coord/BOARD.md merge=union\ndocs/cybertron2/flags/*.jsonl merge=union\ndocs/cybertron2/histories/*.jsonl merge=union\n" + "".join(f"{v} merge=keep\n" for v in views))
     cfg = ["-c", f"core.attributesFile={attrs}", "-c", "merge.keep.driver=true", "-c", "merge.keep.name=keep ours"]
 
     def wgit(*a, check=True):
@@ -1238,72 +1500,161 @@ def cmd_land(main="main", push_main=False, to=None, pr=True, dry=False) -> int:
 
     git("worktree", "add", "--detach", "-q", wt, ref, check=True)
     try:
-        made = 0
-        for c, rec, other in picks:                         # its record files' changes only: code stays on its branch (a code
-            files_ = [f for f in rec if f not in views]       # file moved on the branch is never matched to main's old path;
-            diff = git("diff", "--binary", f"{c}^", c, "--", *files_) if files_ else ""   # the views are rendered after)
-            if diff.strip():
-                r = subprocess.run(["git", *cfg, "apply", "--3way", "--index"], cwd=wt, input=diff, capture_output=True, text=True)
-                if r.returncode and not wgit("diff", "--name-only", "--diff-filter=U").stdout.strip():
-                    raise SystemExit(f"land: {c[:8]}'s record files do not apply to {main}: {(r.stderr or r.stdout).strip()[-300:]}")
+        made = []
+        for c, rec, other in picks:
+            wgit("cherry-pick", "--no-commit", "--allow-empty", c, check=False)
+            for f in other:                                 # code stays on its branch
+                if wgit("cat-file", "-e", f"HEAD:{f}", check=False).returncode == 0:
+                    wgit("checkout", "HEAD", "--", f)
+                else:
+                    wgit("rm", "-q", "--cached", "-f", "--ignore-unmatch", "--", f)
+                    if os.path.exists(os.path.join(wt, f)):
+                        os.remove(os.path.join(wt, f))
             for v in views:
                 wgit("checkout", "HEAD", "--", v, check=False)
             stuck = [f for f in wgit("diff", "--name-only", "--diff-filter=U").stdout.split("\n") if f]
-            if stuck:
+            if stuck and straight:
+                raise Clash(stuck, {f: open(os.path.join(wt, f), "rb").read() for f in rec if f not in views and os.path.exists(os.path.join(wt, f))})
+            if stuck and subprocess.run(["git", "merge-base", "--is-ancestor", ref, "HEAD"], cwd=ROOT).returncode:
                 raise SystemExit(f"land: {c[:8]} does not apply to {main} cleanly: {', '.join(stuck)}. Merge {main} into this "
                                  "branch, settle those files, commit, and land again.")
-            r = subprocess.run([sys.executable, os.path.join(wt, "tools", "records.py"), "render"], cwd=wt,
-                               capture_output=True, text=True)
-            if r.returncode:
-                raise SystemExit(f"land: render on {main} failed: {(r.stderr or r.stdout).strip()[-300:]}")
-            wgit("add", "--", *views)
+            if stuck:                                       # this branch holds main and has settled it: the rest as they stand here
+                wgit("reset", "-q", "--hard", "HEAD")
+                made += _land_settled(wt, wgit, picks, picks[picks.index((c, rec, other)):], views)
+                break
             if not wgit("diff", "--cached", "--name-only").stdout.strip():
-                print(f"  {c[:8]}: already on {main}, nothing to add")
                 continue
-            msg = git("log", "-1", "--format=%B", c).rstrip("\n") + f"\nLanded-From: {c}\n"
+            msg = git("log", "-1", "--format=%B", c).rstrip("\n") + ("\n" if straight else f"\nLanded-From: {c}\n")
             author = git("log", "-1", "--format=%an <%ae>", c).strip()
             r = subprocess.run(["git", "commit", "-q", "--no-verify", f"--author={author}", "-F", "-"], cwd=wt, input=msg,
                                text=True, capture_output=True)
             if r.returncode:
                 raise SystemExit("land: " + (r.stderr or r.stdout))
-            made += 1
+            made.append(c)
         if not made:
-            print("nothing new to land")
-            return 0
-        r = subprocess.run([sys.executable, os.path.join(wt, "tools", "records.py"), "check"], cwd=wt, capture_output=True,
-                           text=True)
-        if r.returncode:
-            raise SystemExit("land: the records do not hold together on main:\n" + r.stdout[-1500:])
-        if push_main:
-            for _ in range(4):                              # main moves: rebase onto it and try again
-                if wgit("push", "-q", "origin", f"HEAD:{main}", check=False).returncode == 0:
-                    print(f"landed {made} commit(s) on {main}")
-                    return 0
-                wgit("fetch", "-q", "origin", main)
-                wgit("rebase", "-q", ref)
-            raise SystemExit(f"land: could not push to {main}")
+            return "nothing new to land"
+        for step in ("render", "check"):                    # the views once, on what main now holds
+            r = subprocess.run([sys.executable, os.path.join(wt, "tools", "records.py"), step], cwd=wt, capture_output=True,
+                               text=True)
+            if r.returncode:
+                raise SystemExit(f"land: records {step} fails on what {main} would hold:\n" + (r.stdout + r.stderr)[-1500:])
+        wgit("add", "--", *[v for v in views if os.path.exists(os.path.join(wt, v))])
+        if wgit("diff", "--cached", "--name-only").stdout.strip():
+            wgit("commit", "-q", "--no-verify", "--amend", "--no-edit")
+        if not by_pr:
+            return f"landed {len(made)} commit(s) on {main}" if wgit("push", "-q", "--no-verify", "origin", f"HEAD:refs/heads/{main}",
+                                                                      check=False).returncode == 0 else ""
         here = git("rev-parse", "--abbrev-ref", "HEAD").strip()
         to = to or f"{here}-records"
-        wgit("push", "-q", "--force", "origin", f"HEAD:refs/heads/{to}")
-        print(f"pushed {made} commit(s) to {to}")
+        wgit("push", "-q", "--force", "--no-verify", "origin", f"HEAD:refs/heads/{to}")
+        done = f"pushed {len(made)} commit(s) to {to}"
         if pr:
             body = ("Records only (DR-2 (2)): landed from `" + here + "` by `records land`. records-automerge.yml rebases it onto "
                     f"{main} once `records check` passes.\n\n" + "\n".join(f"- {c[:8]} " + git("log", "-1", "--format=%s", c).strip()
-                                                                       for c, _, _ in picks))
+                                                                       for c in made))
             r = subprocess.run(["gh", "api", f"repos/{_repo_slug()}/pulls", "-f", f"title=records from {here}", "-f", f"head={to}",
                                 "-f", f"base={main}", "-f", f"body={body}", "--jq", ".html_url"], cwd=ROOT, capture_output=True,
                                text=True)
             if r.returncode == 0:
-                print("pull request: " + r.stdout.strip())
+                done += "\npull request: " + r.stdout.strip()
             elif "already exists" in (r.stdout + r.stderr):
-                print(f"the pull request from {to} was already open; it now holds these")
+                done += f"\nthe pull request from {to} was already open; it now holds these"
             else:
-                print(f"no pull request opened ({(r.stderr or r.stdout).strip()[:200]}); open one from {to} to {main}")
-        return 0
+                done += f"\nno pull request opened ({(r.stderr or r.stdout).strip()[:200]}); open one from {to} to {main}"
+        return done
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", wt], cwd=ROOT, capture_output=True)
-        import shutil
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _land_settled(wt, wgit, picks, rest, views) -> list:
+    """The commits that clashed with main on their own, as one: every record file the picks touched, as this branch (which holds
+    main, merged and settled) has it now."""
+    for f in sorted({f for _, rec, _ in picks for f in rec if f not in views}):
+        if git("ls-tree", "HEAD", "--", f).strip():
+            wgit("checkout", git("rev-parse", "HEAD").strip(), "--", f)
+        else:
+            wgit("rm", "-q", "-f", "--ignore-unmatch", "--", f)
+    if not wgit("diff", "--cached", "--name-only").stdout.strip():
+        return []
+    shas = [c for c, _, _ in rest]
+    threads = sorted({t for c in shas for t in as_list(git("log", "-1", "--format=%(trailers:key=Thread,valueonly,separator=%x2c)",
+                                                           c).strip())} or {"upkeep"}, key=num)
+    here = git("rev-parse", "--abbrev-ref", "HEAD").strip()
+    text = (f"record {threads[0]}: records of {here}, settled with main ({len(shas)} commits)\n\n"
+            + "\n".join("- " + git("log", "-1", "--format=%h %s", c).strip() for c in shas) + "\n\n"
+            + "\n".join([f"Agent: {agent_name()}", f"Thread: {', '.join(threads)}"] + _attribution(agent_name())
+                        + [f"Landed-From: {c}" for c in shas]) + "\n")
+    r = subprocess.run(["git", "commit", "-q", "--no-verify", "-F", "-"], cwd=wt, input=text, text=True, capture_output=True)
+    if r.returncode:
+        raise SystemExit("land: " + (r.stderr or r.stdout))
+    return shas
+
+
+def merge_blocks(pr, runs) -> list:
+    """Why a pull request may not be merged now: all-checks must have passed on its newest commit (DR-9)."""
+    out = []
+    if pr.get("state") != "open":
+        out.append(f"it is {'merged' if pr.get('merged') else pr.get('state')} already")
+    if pr.get("draft"):
+        out.append("it is a draft")
+    if pr.get("mergeable") is not True:
+        out.append("it conflicts with main: bring it up to date (on its branch: records sync)" if pr.get("mergeable") is False
+                   else "GitHub has not worked out yet whether it conflicts: try again in a minute")
+    if not any(r["name"] == "all-checks" for r in runs):
+        out.append("all-checks has not run on its newest commit" + (": merge main into it, which holds that check" if runs else ", nor has anything else"))
+    bad = [f"{r['name']} {r['conclusion'] or r['status']}" for r in runs if r["status"] != "completed" or r["conclusion"] not in ("success", "skipped", "neutral")]
+    if bad:
+        out.append("not passed: " + ", ".join(sorted(set(bad))))
+    return out
+
+
+def cmd_merge(n, said, thread) -> int:
+    """Merge a pull request, and only when its checks have passed on its newest commit: the one way agents merge (DR-9; WB-1). Whether it is to
+    be merged at all is Zach's word, given here."""
+    def api(path, *a):
+        r = subprocess.run(["gh", "api", f"repos/{_repo_slug()}/{path}", *a], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(f"merge: GitHub said: {(r.stderr or r.stdout).strip()[:300]}")
+        return json.loads(r.stdout)
+    pr = api(f"pulls/{n}")
+    sha = pr["head"]["sha"]
+    stop = merge_blocks(pr, api(f"commits/{sha}/check-runs?per_page=100")["check_runs"])
+    if stop:
+        raise SystemExit(f"merge: pull request {n} stays open: " + "; ".join(stop))
+    m = re.search(r"\b(W[0-9A-Z]{0,2}-\d+)\b", thread or pr["title"])
+    if not m:
+        raise SystemExit("merge: name its thread (--thread W-n): its title has none")
+    import records_agents
+    me = records_agents.mine() or records_agents.register()
+    body = f"Zach: \"{said}\"\n\n" + "\n".join(trailers(me["name"], [m.group(1)], {}, me["code"]) + ([ATTRIBUTION] if ATTRIBUTION else []))
+    got = api(f"pulls/{n}/merge", "-X", "PUT", "-f", f"sha={sha}", "-f", "merge_method=merge", "-f",
+              f"commit_title=build {m.group(1)}: {pr['title'][:120]} (pull request {n})", "-f", f"commit_message={body}")
+    print(f"merged pull request {n} as {got['sha'][:9]}")
+    return 0
+
+
+def main_news() -> list:
+    """What a session should hear first: records here that main lacks, and records on main this branch lacks."""
+    try:
+        subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=ROOT, capture_output=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        pass                                                # offline: as of the last fetch
+    if not git("rev-parse", "--verify", "-q", "origin/main").strip():
+        return []
+    out = []
+    mine = unlanded()
+    if mine:
+        out.append(f"! {len(mine)} commit(s) here hold records main lacks, so no other session sees them: "
+                   "python3 tools/records.py land")
+    here = set(git("rev-list", "origin/main..HEAD").split())
+    theirs = [c for c, rec, _ in unlanded("HEAD", "origin/main")                # not one's own, landed, nor a registration alone
+              if any(not f.startswith("docs/cybertron2/agents/") for f in rec) and not here & set(git("log", "-1", "--format=%(trailers:key=Landed-From,valueonly)", c).split())]
+    if theirs:
+        out.append(f"! main has {len(theirs)} commit(s) of records this checkout lacks: git merge origin/main (on main: git pull "
+                   "--rebase). A branch held to one engine takes the records alone, once its own are landed: "
+                   "git checkout origin/main -- docs/cybertron2 docs/coord")
+    return out
 
 
 # ---------------------------------------------------------------------- checks
@@ -1324,9 +1675,14 @@ def check(strict=False) -> int:
             hard.append(f"{it['id']}: by is {it['by']!r} (one of {BY})")
         if it.get("created", "") >= "2026-11-20" and it["kind"] in ("ask", "deferred", "offer") and not it.get("parent"):
             soft.append(f"{it['id']}: an orphan (no parent thread)")
+        if it["kind"] in ("bug", "change"):
+            import records_register
+            hard += [f"{it['id']}: {p}" for p in records_register.problems(it, items)]
         if it["kind"] == "decision" and it.get("created", "") >= "2026-11-20" and not it.get("area") \
                 and "[no spec]" not in it.get("body", ""):
             soft.append(f"{it['id']}: a decision with no area")
+    import records_pins
+    hard += records_pins.problems(items)
     for f in hard:
         print("ERROR " + f)
     for f in soft:
@@ -1453,7 +1809,7 @@ def cmd_vault(web, out) -> int:
         p = os.path.join(out, n)
         shutil.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
     folder = {"thread": "Threads", "ask": "Asks", "offer": "Offers", "deferred": "Later", "conflict": "Conflicts",
-              "decision": "Decisions", "spec": "Spec", "proposal": "Proposals", "note": "Notes"}
+              "decision": "Decisions", "bug": "Bugs", "change": "Changes", "spec": "Spec", "proposal": "Proposals", "note": "Notes"}
     # Documents that mention very many ids are indexes or audits: they are kept, but not listed as "mentioned by".
     index_docs = {d for d, doc in web.docs.items()
                   if len(set(re.findall(r"\b(" + ID_RE + r")\b", doc.get("body", "")))) > 60}
@@ -1721,19 +2077,93 @@ def cmd_export(web, out) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("show", "ls", "tree", "log"):
-        s = sub.add_parser(name)
-        s.add_argument("id")
-        s.add_argument("--all", action="store_true")
+    s = sub.add_parser("open", help="a thread, item, document or entry: one page, more on demand")
+    s.add_argument("id")
+    s.add_argument("depth", nargs="?", default="page", choices=["page", "chapters", "chapter", "now", "plans", "entries", "threads", "links", "full"])
+    s.add_argument("rest", nargs="*", help="after chapter: its number, then entries; after chapters: full; after entries: all")
+    sub.add_parser("why", help="FILE:LINE, a file, an id or words in the code: what led to it").add_argument("x")
+    s = sub.add_parser("since", help="what changed on your threads since you last asked")
+    s.add_argument("when", nargs="?", default="")
+    s.add_argument("--thread", default="")
+    s.add_argument("--all", action="store_true")
+    s = sub.add_parser("runs", help="the published runs and the threads they were made for")
+    s.add_argument("thread", nargs="?", default="")
+    s.add_argument("--refresh", action="store_true", help="read them again from the Hub")
+    sub.add_parser("sql", help="the records as a database, read only").add_argument("query", nargs="?", default="")
+    sub.add_parser("tree").add_argument("id")
     sub.add_parser("area").add_argument("name")
     sub.add_parser("find").add_argument("words", nargs="+")
-    sub.add_parser("status").add_argument("--owner")
+    s = sub.add_parser("status")
+    s.add_argument("--owner")
+    s.add_argument("--differ", action="store_true", help="only the threads whose written state is not what happened")
     sub.add_parser("brief")
     sub.add_parser("digest").add_argument("--limit", type=int, default=8)
-    sub.add_parser("pack").add_argument("ids", nargs="+")
     s = sub.add_parser("surface")
     s.add_argument("ids", nargs="+")
     s.add_argument("--closed", action="store_true")
+    s = sub.add_parser("flags", help="the flags for you; or on a thread, or one in full")
+    s.add_argument("x", nargs="?", default="")
+    s.add_argument("--all", action="store_true")
+    s.add_argument("--sources", action="store_true")
+    s = sub.add_parser("flag", help="a line on a thread (or to an agent) that must be looked at")
+    s.add_argument("on")
+    s.add_argument("--line", required=True)
+    s.add_argument("--kind", default="question")
+    for f in ("evidence", "about", "to", "group", "file", "source", "tier"):
+        s.add_argument("--" + f, default="")
+    s = sub.add_parser("returns", help="new work against older notes: writes a model's task, then --take its answers as flags")
+    s.add_argument("--since", default="")
+    s.add_argument("--dir", default="")
+    s.add_argument("--take", default="")
+    s = sub.add_parser("history", help="a thread's history in chapters, begun or taken on: writes a model's task, then --take checks its answer")
+    s.add_argument("thread")
+    s.add_argument("--dir", default="")
+    s.add_argument("--take", default="")
+    s = sub.add_parser("chapter", help="the chapter your thread is in: what is written, what is new, and the form; with FILE, takes it")
+    s.add_argument("thread")
+    s.add_argument("file", nargs="?", default="", help="the JSON, or - for what is piped in")
+    s.add_argument("--same", action="store_true", help="nothing worth adding")
+    s.add_argument("--mend", type=int, default=0, metavar="K", help="say chapter K again, as its reader was lost")
+    s.add_argument("--merge", default="", metavar="I-J", help="make one of the last two or three, which turned out to have one purpose")
+    s = sub.add_parser("overruled", help="new decisions against every older one: writes a model's task, then --take its answers as flags")
+    s.add_argument("--since", default="")
+    s.add_argument("--dir", default="")
+    s.add_argument("--take", default="")
+    s = sub.add_parser("replaced", help="a decision no longer holds, or a part of it does not, because of a later one")
+    s.add_argument("old")
+    s.add_argument("--by", required=True)
+    s.add_argument("--part", default="", help="what no longer holds, when the rest does")
+    s = sub.add_parser("loose", help="open items on no thread: writes a model's task, then --take puts each on its thread as a guess")
+    s.add_argument("--dir", default="")
+    s.add_argument("--take", default="")
+    s = sub.add_parser("place", help="commits filed on the wrong thread, or on none, put on theirs; an item's guess taken back (--on none) or put right")
+    s.add_argument("entries", nargs="+")
+    s.add_argument("--on", required=True)
+    s.add_argument("--why", required=True)
+    s = sub.add_parser("precedent", help="how Zach ruled on questions like this one")
+    s.add_argument("question")
+    s.add_argument("-n", type=int, default=3)
+    s = sub.add_parser("sweep", help="what is new read against what is old, and a one-page report; run by hand")
+    s.add_argument("--finish", action="store_true")
+    s.add_argument("--dir", default="")
+    import records_register
+    records_register.add_parsers(sub)
+    import records_pins
+    records_pins.add_parsers(sub)
+    s.add_argument("--due", action="store_true", help="only say whether enough is new to be worth it")
+    s = sub.add_parser("reply")
+    s.add_argument("id")
+    s.add_argument("text")
+    s.add_argument("--to", default="")
+    for name in ("settle", "reject"):
+        s = sub.add_parser(name, help="a flag, several, or a whole group")
+        s.add_argument("ids", nargs="+")
+        s.add_argument("--why", required=True)
+        if name == "settle":
+            s.add_argument("--asked", default="", help="the ask that now puts it to Zach")
+    s = sub.add_parser("group", help="pool flags about one thing")
+    s.add_argument("name")
+    s.add_argument("ids", nargs="+")
     s = sub.add_parser("new")
     s.add_argument("kind")
     s.add_argument("--title", required=True)
@@ -1760,29 +2190,38 @@ def main(argv=None) -> int:
     s.add_argument("--area")
     s.add_argument("--quote", required=True)
     s.add_argument("--closes", nargs="*")
-    s.add_argument("--replaces")
+    s.add_argument("--replaces", help="the decision it does away with (D2-5), or the part of one, with its id: \"D2-5's limit of three\"; it is marked at once")
     s.add_argument("--parent")
     s.add_argument("--proposal")
     s.add_argument("--series")
-    s = sub.add_parser("commit")
+    s = sub.add_parser("commit", help="records written on main itself, whatever the branch; code committed here")
     s.add_argument("-m", required=True)
     s.add_argument("--type", choices=TYPES)
     s.add_argument("--thread")
     s.add_argument("--body")
     s.add_argument("--builds", help="comma-separated ids the code implements, e.g. D2-229,W-48")
     s.add_argument("paths", nargs="*")
-    s.add_argument("--land", action="store_true", help="then land the record commits on main (records land)")
-    s = sub.add_parser("land", help="record commits on this branch to main, by a records-only pull request (WB-3)")
+    s = sub.add_parser("sync", help="main merged into this branch, with its records wherever the two clash")
+    s.add_argument("--alone", action="store_true", help="the records without main's code, for a branch held to one engine")
+    sub.add_parser("on-main", help="the records that merging this into BASE would change there (the pull request's check, WR-8)").add_argument("base")
+    s = sub.add_parser("land", help="record commits on this branch to main (WB-3, DE-5)")
     s.add_argument("--main", default="main")
-    s.add_argument("--push-main", action="store_true", help="push to main directly (sessions allowed to)")
-    s.add_argument("--to", help="the branch the pull request comes from; default <this branch>-records")
-    s.add_argument("--no-pr", action="store_true")
+    s.add_argument("--pr", action="store_true", help="by a records-only pull request, not a push to main")
+    s.add_argument("--to", help="with --pr, the branch it comes from; default <this branch>-records")
+    s.add_argument("--no-pr", action="store_true", help="with --pr, push the branch and open none")
     s.add_argument("--dry", action="store_true")
+    s = sub.add_parser("merge", help="a pull request, only once its checks have passed (DR-9)")
+    s.add_argument("number", type=int)
+    s.add_argument("--said", required=True, help="Zach's words that it be merged")
+    s.add_argument("--thread", default="")
     sub.add_parser("scope", help="files changed since BASE that are not records").add_argument("base")
     sub.add_parser("render").add_argument("--check", action="store_true")
     sub.add_parser("check").add_argument("--strict", action="store_true")
     sub.add_parser("migrate")
-    sub.add_parser("whoami").add_argument("name", nargs="?")
+    s = sub.add_parser("whoami")
+    s.add_argument("name", nargs="?")
+    s.add_argument("--role", default="")
+    sub.add_parser("agents").add_argument("code", nargs="?", default="")
     sub.add_parser("ack").add_argument("why")
     sub.add_parser("check-commits").add_argument("range")
     sub.add_parser("branches")
@@ -1791,8 +2230,19 @@ def main(argv=None) -> int:
     for h in ("stopcheck", "commit-check"):
         sub.add_parser(h)
     a = ap.parse_args(argv)
+    r = _run(a)
+    if a.cmd not in ("flags", "render", "check", "scope", "change-check", "check-commits", "branches", "vault", "export", "migrate", "stopcheck", "commit-check"):
+        import records_flags
+        records_flags.news()
+    return r
+
+
+def _run(a) -> int:
     c = a.cmd
-    if c in ("new", "set", "link", "close", "decide", "commit"):
+    if c in ("brief", "new", "set", "commit"):
+        import records_agents
+        records_agents.install_hook()
+    if c in ("new", "set", "link", "close", "decide", "commit", "bug", "change"):
         sync_from_views()
     if c == "migrate":
         migrate()
@@ -1802,11 +2252,14 @@ def main(argv=None) -> int:
     if c == "check":
         return check(a.strict)
     if c == "whoami":
-        if a.name:
-            session_code(a.name)                                           # DV-1: a session records only once it has a code
-            open(WHOAMI, "w").write(a.name)
-        print(f"{agent_name()} (ids {'W' + SESSIONS[agent_name()] + '-n, Q' + SESSIONS[agent_name()] + '-n, D' + SESSIONS[agent_name()] + '-n' if agent_name() in SESSIONS else 'none: no code'})")
+        import records_agents
+        me = records_agents.register(a.name, a.role) if a.name else records_agents.mine()
+        print(f"{me['name']} (ids W{me['code']}-n, Q{me['code']}-n, D{me['code']}-n)" if me else
+              "not registered: your first record gives you a code (or name yourself: records whoami NAME [--role R])")
         return 0
+    if c == "agents":
+        import records_agents
+        return records_agents.cmd_agents(a.code)
     if c == "new":
         cmd_new(a.kind, a.title, a.owner, a.parent, a.text, a.fields)
         return 0
@@ -1820,10 +2273,15 @@ def main(argv=None) -> int:
         cmd_decide(a.rule, a.area, a.quote, a.closes, a.replaces, a.parent, a.proposal, a.series)
         return 0
     if c == "commit":
-        r = cmd_commit(a.m, a.type, a.thread, a.paths, a.body, a.builds)
-        return cmd_land() if a.land else r
+        return cmd_commit(a.m, a.type, a.thread, a.paths, a.body, a.builds)
+    if c == "sync":
+        return cmd_sync(a.alone)
+    if c == "on-main":
+        return cmd_on_main(a.base)
     if c == "land":
-        return cmd_land(a.main, a.push_main, a.to, not a.no_pr, a.dry)
+        return cmd_land(a.main, a.to, a.pr or a.no_pr, not a.no_pr, a.dry)
+    if c == "merge":
+        return cmd_merge(a.number, a.said, a.thread)
     if c == "scope":
         return cmd_scope(a.base)
     if c == "check-commits":
@@ -1838,28 +2296,54 @@ def main(argv=None) -> int:
     if c == "commit-check":
         from records_hooks import commit_check
         return commit_check()
+    if c in ("flags", "flag", "reply", "settle", "reject", "group"):
+        import records_flags as F
+        return {"flags": lambda: F.cmd_flags(a.x, a.all, a.sources), "flag": lambda: F.cmd_flag(a), "reply": lambda: F.cmd_reply(a.id, a.text, a.to),
+                "settle": lambda: F.cmd_end("settle", a.ids, a.why, a.asked), "reject": lambda: F.cmd_end("reject", a.ids, a.why),
+                "group": lambda: F.cmd_group(a.name, a.ids)}[c]()
+    if c in ("pin", "version"):
+        import records_pins
+        return records_pins.run(a)
+    if c in ("bug", "bugs", "change", "changes", "change-check"):
+        import records_register
+        return records_register.run(a)
+    if c == "precedent":
+        import records_precedents
+        return records_precedents.cmd_precedent(a.question, a.n)
+    if c == "sweep":
+        import records_sweep
+        return records_sweep.cmd_sweep(a.dir, a.finish, a.due)
+    if c == "returns":
+        import records_returns
+        return records_returns.cmd_returns(a.since, a.dir, a.take)
+    if c in ("overruled", "replaced"):
+        import records_overruled as V
+        return V.cmd_overruled(a.since, a.dir, a.take) if c == "overruled" else V.mark(a.old, a.by, a.part) or 0
+    if c in ("history", "chapter", "place", "loose"):
+        import records_history as Y
+        return {"history": lambda: Y.cmd_history(a.thread, a.dir, a.take), "chapter": lambda: Y.cmd_chapter(a.thread, a.file, a.same, a.mend, a.merge),
+                "place": lambda: Y.cmd_place(a.entries, a.on, a.why), "loose": lambda: Y.cmd_loose(a.dir, a.take)}[c]()
+    if c == "runs":
+        import records_runs
+        return records_runs.cmd_runs(a.thread, a.refresh)
+    if c in ("open", "why", "since", "sql"):
+        import records_threads as T
+        return {"open": lambda: T.cmd_open(a.id, a.depth, a.rest), "why": lambda: T.cmd_why(a.x), "since": lambda: T.cmd_since(a.when, a.thread, a.all),
+                "sql": lambda: T.cmd_sql(a.query)}[c]()
     web = Web()
-    if c == "show":
-        return cmd_show(web, a.id)
-    if c == "ls":
-        return cmd_ls(web, a.id, a.all)
     if c == "tree":
         cmd_tree(web, a.id)
         return 0
-    if c == "log":
-        return cmd_log(web, a.id)
     if c == "area":
         return cmd_area(web, a.name)
     if c == "find":
         return cmd_find(web, a.words)
     if c == "status":
-        return cmd_status(web, a.owner)
+        return cmd_status(web, a.owner, a.differ)
     if c == "brief":
         return cmd_brief(web)
     if c == "digest":
         return cmd_digest(web, a.limit)
-    if c == "pack":
-        return cmd_pack(web, a.ids)
     if c == "surface":
         return cmd_surface(web, a.ids, a.closed)
     if c == "branches":
@@ -1875,4 +2359,5 @@ if __name__ == "__main__":
     import signal
     signal.signal(signal.SIGPIPE, signal.SIG_DFL)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    sys.modules["records"] = sys.modules["__main__"]                     # the other records_* modules share this one's state
     sys.exit(main())

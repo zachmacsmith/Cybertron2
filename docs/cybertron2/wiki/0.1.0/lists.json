@@ -1,0 +1,5182 @@
+{
+"acts": [
+{
+"v": "build",
+"word": "upgrade",
+"shape": "build",
+"does": "rebuild a building here in a stronger structure (the new structure's materials for its rooms, less a quarter, and the work; it counts as damaged until done), or with \"how\" build it finer for the difference",
+"needs": "the building here",
+"cost": "the work of its rooms",
+"args": [
+{
+"k": "at",
+"req": true,
+"is_": "a building here",
+"opts": []
+},
+{
+"k": "to",
+"req": false,
+"is_": "",
+"opts": [
+[
+"timber",
+""
+],
+[
+"stone",
+"a mason's"
+]
+]
+}
+]
+},
+{
+"v": "move",
+"word": "move",
+"shape": "move",
+"does": "between your hands and a store here you may use (your household's); from racks, a done lot taken down into the store",
+"needs": "",
+"cost": "free; a lot taken down, a unit for each 120 kg",
+"args": [
+{
+"k": "item",
+"req": true,
+"is_": "a good",
+"opts": []
+},
+{
+"k": "qty",
+"req": true,
+"is_": "how much",
+"opts": []
+},
+{
+"k": "to",
+"req": false,
+"is_": "",
+"opts": [
+[
+"store",
+"into the store"
+],
+[
+"hands",
+"into your hands"
+],
+[
+"a building",
+"its store, if you may use it"
+]
+]
+},
+{
+"k": "from",
+"req": false,
+"is_": "racks (a smokehouse, a hearth's rack): a done lot taken down",
+"opts": []
+},
+{
+"k": "at",
+"req": false,
+"is_": "a building",
+"opts": []
+}
+]
+},
+{
+"v": "take",
+"word": "take",
+"shape": "move",
+"does": "from any store you can get into, or from what lies in the open (nobody's: whoever takes it holds it); taking from a store without the right to it is theft, and may be seen",
+"needs": "",
+"cost": "1 unit",
+"args": [
+{
+"k": "item",
+"req": true,
+"is_": "a good",
+"opts": []
+},
+{
+"k": "qty",
+"req": true,
+"is_": "how much",
+"opts": []
+},
+{
+"k": "from",
+"req": true,
+"is_": "a building, someone's remains, or a place where you know something lies",
+"opts": []
+}
+]
+},
+{
+"v": "give",
+"word": "give",
+"shape": "move",
+"does": "to a person here, into their hands; to a household, or a building you may use, into its store; to a building you may not use, or someone not here, left at its door; to a place (a field, a wood), left there in the open, where anyone may find it and take it. Leaving, putting down and hiding are giving to a place",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "to",
+"req": true,
+"is_": "a person, a household, a building or a place here",
+"opts": []
+},
+{
+"k": "item",
+"req": true,
+"is_": "a good",
+"opts": []
+},
+{
+"k": "qty",
+"req": true,
+"is_": "how much",
+"opts": []
+},
+{
+"k": "for",
+"req": false,
+"is_": "your household: to give from its store",
+"opts": []
+}
+]
+},
+{
+"v": "accept",
+"word": "accept",
+"shape": "agree",
+"does": "an open offer here: both sides at once, or nothing",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "offer",
+"req": true,
+"is_": "its id",
+"opts": []
+},
+{
+"k": "lots",
+"req": false,
+"is_": "how many of its lots",
+"opts": []
+},
+{
+"k": "for",
+"req": false,
+"is_": "your household",
+"opts": []
+}
+]
+},
+{
+"v": "withdraw",
+"word": "withdraw",
+"shape": "change",
+"does": "take back an offer of yours",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "offer",
+"req": true,
+"is_": "its id",
+"opts": []
+}
+]
+},
+{
+"v": "release",
+"word": "release",
+"shape": "change",
+"does": "count what is owed to you (or your household) on an agreement as paid, however it was paid, or forgive it",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "agreement",
+"req": true,
+"is_": "its id",
+"opts": []
+}
+]
+},
+{
+"v": "host",
+"word": "host",
+"shape": "change",
+"does": "let someone sleep in a house you may let people into, tonight (and eat from its store, if you feed them)",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "person",
+"req": true,
+"is_": "a person here",
+"opts": []
+},
+{
+"k": "at",
+"req": false,
+"is_": "a building",
+"opts": []
+},
+{
+"k": "feed",
+"req": false,
+"is_": "",
+"opts": [
+[
+"true",
+"they eat from its store"
+]
+]
+}
+]
+},
+{
+"v": "grant",
+"word": "grant",
+"shape": "change",
+"does": "let someone use a house you may let people into, until you revoke it (or for some days)",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "to",
+"req": true,
+"is_": "a person, a household or anyone",
+"opts": []
+},
+{
+"k": "at",
+"req": true,
+"is_": "a building",
+"opts": []
+},
+{
+"k": "what",
+"req": true,
+"is_": "",
+"opts": [
+[
+"shelter",
+"a bed"
+],
+[
+"shelter and food",
+"a bed and its store"
+]
+]
+},
+{
+"k": "days",
+"req": false,
+"is_": "how many",
+"opts": []
+}
+]
+},
+{
+"v": "revoke",
+"word": "revoke",
+"shape": "change",
+"does": "end what you granted",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "to",
+"req": true,
+"is_": "whom you granted it",
+"opts": []
+},
+{
+"k": "at",
+"req": true,
+"is_": "the building",
+"opts": []
+}
+]
+},
+{
+"v": "join",
+"word": "join",
+"shape": "agree",
+"does": "ask to be taken into a household here; it happens if one who may admit you does so today",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "household",
+"req": true,
+"is_": "a household here",
+"opts": []
+}
+]
+},
+{
+"v": "admit",
+"word": "admit",
+"shape": "agree",
+"does": "take someone into your household, if they ask today",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "person",
+"req": true,
+"is_": "a person here",
+"opts": []
+}
+]
+},
+{
+"v": "leave_household",
+"word": "leave household",
+"shape": "change",
+"does": "leave your household (you keep what you carry)",
+"needs": "",
+"cost": "free",
+"args": []
+},
+{
+"v": "found",
+"word": "found",
+"shape": "change",
+"does": "start a household of your own, with you at its head",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "name",
+"req": true,
+"is_": "its name",
+"opts": []
+}
+]
+},
+{
+"v": "claim",
+"word": "claim",
+"shape": "change",
+"does": "claim it as yours: others will know, and may agree or dispute it",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "thing",
+"req": true,
+"is_": "a field, building or herd here",
+"opts": []
+},
+{
+"k": "plots",
+"req": false,
+"is_": "of a field, pasture or meadow: how many of its plots (else all of them)",
+"opts": []
+},
+{
+"k": "for",
+"req": false,
+"is_": "your household",
+"opts": []
+}
+]
+},
+{
+"v": "drive",
+"word": "drive",
+"shape": "move",
+"does": "move beasts to another place here",
+"needs": "",
+"cost": "1 unit",
+"args": [
+{
+"k": "thing",
+"req": true,
+"is_": "a herd here",
+"opts": []
+},
+{
+"k": "item",
+"req": false,
+"is_": "",
+"opts": [
+[
+"cows",
+""
+],
+[
+"oxen",
+""
+],
+[
+"bulls",
+""
+],
+[
+"calves",
+""
+],
+[
+"all",
+"the default"
+]
+]
+},
+{
+"k": "qty",
+"req": false,
+"is_": "how many",
+"opts": []
+},
+{
+"k": "to",
+"req": true,
+"is_": "a place here",
+"opts": []
+}
+]
+},
+{
+"v": "sleep",
+"word": "sleep",
+"shape": "go",
+"does": "sleep there tonight, if you can get in and a bed is free; you sleep at home unless you say otherwise",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "at",
+"req": false,
+"is_": "a building here (else your home here)",
+"opts": []
+}
+]
+},
+{
+"v": "set",
+"word": "set",
+"shape": "change",
+"does": "open or bar the door of a building you manage",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "thing",
+"req": true,
+"is_": "",
+"opts": [
+[
+"door",
+""
+]
+]
+},
+{
+"k": "to",
+"req": true,
+"is_": "",
+"opts": [
+[
+"open",
+""
+],
+[
+"barred",
+"only those it lets in get in"
+]
+]
+},
+{
+"k": "at",
+"req": false,
+"is_": "the building",
+"opts": []
+}
+]
+},
+{
+"v": "set",
+"word": "set",
+"shape": "change",
+"does": "the gap of a fish weir you work or a water mill you manage",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "thing",
+"req": true,
+"is_": "",
+"opts": [
+[
+"gap",
+""
+]
+]
+},
+{
+"k": "to",
+"req": true,
+"is_": "",
+"opts": [
+[
+"shut",
+"the weir's traps take what passes; a mill grinds at full and holds the fish back"
+],
+[
+"open",
+"what runs passes; a mill grinds at half"
+]
+]
+},
+{
+"k": "at",
+"req": false,
+"is_": "the weir or the mill",
+"opts": []
+}
+]
+},
+{
+"v": "tend",
+"word": "tend",
+"shape": "tend",
+"does": "go back to your set gear there: take what it caught and set again what was sprung; with no tag, all of yours of that kind there; or keep a smokehouse's fire for tonight",
+"needs": "",
+"cost": "1 unit a place",
+"args": [
+{
+"k": "thing",
+"req": false,
+"is_": "a tag (T7)",
+"opts": []
+},
+{
+"k": "what",
+"req": false,
+"is_": "the gear (traps, snares, net, set line, weir) or the fire",
+"opts": []
+},
+{
+"k": "at",
+"req": false,
+"is_": "a place or a smokehouse",
+"opts": []
+},
+{
+"k": "up",
+"req": false,
+"is_": "",
+"opts": [
+[
+"true",
+"bring the gear home"
+]
+]
+},
+{
+"k": "to",
+"req": false,
+"is_": "a place to move snares to",
+"opts": []
+}
+]
+},
+{
+"v": "travel",
+"word": "go",
+"shape": "go",
+"does": "set off along a road: the day's last act; on the road you decide nothing unless something happens (trouble, a meeting, a find), and do what you chose here. Within this place you go nowhere: name the spot as \"at\" in the act done there",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "to",
+"req": true,
+"is_": "another place, or a way from here as the roads name it",
+"opts": []
+},
+{
+"k": "when",
+"req": false,
+"is_": "",
+"opts": [
+[
+"nightfall",
+"the default: you work the day, sleep out on the road, and arrive the next day at midday with half your units"
+],
+[
+"morning",
+"as your first act: you walk all day and arrive by nightfall, with no night out on a one-day road"
+]
+]
+},
+{
+"k": "days",
+"req": false,
+"is_": "how long to wait or stop",
+"opts": []
+}
+]
+},
+{
+"v": "watch",
+"word": "watch",
+"shape": "agree",
+"does": "spend the day working beside them: you see how they do things, and get a rough idea of their crafts",
+"needs": "them here",
+"cost": "4 units",
+"args": [
+{
+"k": "person",
+"req": true,
+"is_": "a person here",
+"opts": []
+}
+]
+},
+{
+"v": "teach",
+"word": "teach",
+"shape": "agree",
+"does": "one session, if they set aside time to learn from you the same day",
+"needs": "",
+"cost": "2 units",
+"args": [
+{
+"k": "to",
+"req": true,
+"is_": "a person here",
+"opts": []
+},
+{
+"k": "what",
+"req": true,
+"is_": "a craft you know",
+"opts": []
+}
+]
+},
+{
+"v": "learn",
+"word": "learn",
+"shape": "agree",
+"does": "one session, if they set aside time to teach you the same day",
+"needs": "",
+"cost": "2 units",
+"args": [
+{
+"k": "from",
+"req": true,
+"is_": "a person here",
+"opts": []
+},
+{
+"k": "what",
+"req": true,
+"is_": "the craft",
+"opts": []
+}
+]
+},
+{
+"v": "attack",
+"word": "attack",
+"shape": "force",
+"does": "settled tonight",
+"needs": "",
+"cost": "3 units",
+"args": [
+{
+"k": "target",
+"req": true,
+"is_": "a person or a building",
+"opts": []
+},
+{
+"k": "aim",
+"req": true,
+"is_": "",
+"opts": [
+[
+"rob",
+"a house: break in for its food"
+],
+[
+"hurt",
+"break in and set on those inside"
+]
+]
+}
+]
+},
+{
+"v": "guard",
+"word": "guard",
+"shape": "force",
+"does": "stand guard over a building here and anyone set upon there, or watch over a place or a herd",
+"needs": "",
+"cost": "1 unit",
+"args": [
+{
+"k": "at",
+"req": false,
+"is_": "a building, a place or a herd here",
+"opts": []
+},
+{
+"k": "when",
+"req": false,
+"is_": "",
+"opts": [
+[
+"night",
+"the default: tonight, losing the night's sleep"
+],
+[
+"day",
+"by day, for the units you give it"
+]
+]
+},
+{
+"k": "units",
+"req": false,
+"is_": "by day, how many",
+"opts": []
+}
+]
+},
+{
+"v": "fire",
+"word": "fire",
+"shape": "go",
+"does": "light a fire in the open tonight if you sleep out (on the road, or with no bed); say it before you set off",
+"needs": "fuel in your hands",
+"cost": "free",
+"args": []
+},
+{
+"v": "partner",
+"word": "partner",
+"shape": "agree",
+"does": "become partners with someone here, if they choose it too today",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "with",
+"req": true,
+"is_": "a person here",
+"opts": []
+}
+]
+},
+{
+"v": "part",
+"word": "part",
+"shape": "change",
+"does": "end your partnership",
+"needs": "",
+"cost": "free",
+"args": []
+},
+{
+"v": "try",
+"word": "try",
+"shape": "agree",
+"does": "try for a child with them, if they try with you today and you both sleep in one place tonight: the more units, the better the chance, less with each one more",
+"needs": "",
+"cost": "the units you give it",
+"args": [
+{
+"k": "with",
+"req": true,
+"is_": "a person of the other sex here",
+"opts": []
+},
+{
+"k": "units",
+"req": true,
+"is_": "1 or more",
+"opts": []
+}
+]
+},
+{
+"v": "name",
+"word": "name",
+"shape": "change",
+"does": "as head, name who heads the household after you; when a head has died, each grown member names the new head",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "heir",
+"req": false,
+"is_": "a person of your household",
+"opts": []
+},
+{
+"k": "head",
+"req": false,
+"is_": "a person of your household",
+"opts": []
+}
+]
+},
+{
+"v": "name",
+"word": "name",
+"shape": "change",
+"does": "give a group of beasts or a thing a name of your own: you, everyone here and your household will know it by that name, and can use it in place of the tag",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "thing",
+"req": true,
+"is_": "a tag (H2, T5)",
+"opts": []
+},
+{
+"k": "as",
+"req": true,
+"is_": "the name you give it",
+"opts": []
+}
+]
+},
+{
+"v": "order",
+"word": "order",
+"shape": "change",
+"does": "as head, set your household's children to a small work each day, until you change it",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "what",
+"req": true,
+"is_": "",
+"opts": [
+[
+"forage",
+""
+],
+[
+"herd",
+""
+],
+[
+"hay",
+""
+],
+[
+"firewood",
+""
+],
+[
+"nothing",
+"no work"
+]
+]
+},
+{
+"k": "at",
+"req": false,
+"is_": "a place here",
+"opts": []
+}
+]
+},
+{
+"v": "meet",
+"word": "meet",
+"shape": "go",
+"does": "call a meeting for the start of tomorrow, before the day's work, for everyone at this place: whoever comes gives a unit to it; all who come hear what is said there, and witness what is offered",
+"needs": "",
+"cost": "free",
+"args": [
+{
+"k": "at",
+"req": true,
+"is_": "a building or a place here",
+"opts": []
+},
+{
+"k": "about",
+"req": false,
+"is_": "what it is for",
+"opts": []
+}
+]
+},
+{
+"v": "come",
+"word": "come",
+"shape": "go",
+"does": "go to the meeting called for this morning: before the day's work you talk there with all who come, and may change your plan",
+"needs": "a meeting called here",
+"cost": "1 unit",
+"args": [
+{
+"k": "to",
+"req": false,
+"is_": "the meeting",
+"opts": []
+}
+]
+},
+{
+"v": "write",
+"word": "write",
+"shape": "work",
+"does": "write a line on a building or monument; whoever goes in, or looks it over, reads it; it is seen being done. A building has so many places for lines: a small room 2, a medium room 4, a hall 8, a monument 3",
+"needs": "",
+"cost": "by \"how\"; changing another's words 1 more",
+"args": [
+{
+"k": "at",
+"req": true,
+"is_": "a building or monument here",
+"opts": []
+},
+{
+"k": "text",
+"req": true,
+"is_": "a sentence (about 30 words)",
+"opts": []
+},
+{
+"k": "line",
+"req": false,
+"is_": "which place (its number, or where it is: \"over the door\"), to replace a line",
+"opts": []
+},
+{
+"k": "how",
+"req": false,
+"is_": "",
+"opts": [
+[
+"paint",
+"2 units"
+],
+[
+"carve",
+"4 units, 6 in stone; with a tool, and in stone a mason's"
+]
+]
+},
+{
+"k": "description",
+"req": false,
+"is_": "text in place of \"text\", to replace its description",
+"opts": []
+}
+]
+},
+{
+"v": "erase",
+"word": "erase",
+"shape": "work",
+"does": "scratch out a line written there; it is seen being done",
+"needs": "",
+"cost": "the work it took to write, 1 more if it is another's",
+"args": [
+{
+"k": "at",
+"req": true,
+"is_": "a building or monument here",
+"opts": []
+},
+{
+"k": "line",
+"req": true,
+"is_": "which place",
+"opts": []
+}
+]
+},
+{
+"v": "rest",
+"word": "rest",
+"shape": "work",
+"does": "rest; the units your plan leaves are rest too",
+"needs": "",
+"cost": "free",
+"args": []
+}
+],
+"via": [
+"gather",
+"work",
+"make",
+"build",
+"set"
+],
+"shapes": [
+[
+"go",
+"travel to another place along a road, sleep, and meet"
+],
+[
+"gather",
+"take from the land and water into your hands"
+],
+[
+"set",
+"lay gear from your hands where it catches by night; it stays, yours, until you take it up (1 unit; up to 6 traps or 25 snares)"
+],
+[
+"tend",
+"go back to what you set, or keep a fire going"
+],
+[
+"make",
+"goods into goods, from your hands, then stores here you may use; or a lot laid in a container that becomes the next good over nights"
+],
+[
+"work",
+"labour on what stays where it is"
+],
+[
+"build",
+"its materials at the start, the work over days; a room added to a building costs a quarter less, an upper storey 1.5 or 2 times a room alone and no ground"
+],
+[
+"move",
+"goods between your hands, stores, people and places, or left in the open; beasts driven"
+],
+[
+"change",
+"what you control: doors and gaps, who may use a house, claims, names, your household, a partnership, your offers and debts. Standing rules are written in \"rules\" (above), not here"
+],
+[
+"agree",
+"with others: what both must choose, and learning from them"
+],
+[
+"force",
+"settled tonight"
+]
+],
+"crafts": [
+{
+"n": "fell",
+"k": "fell",
+"verb": "gather",
+"kind": "Woods and fuel",
+"does": "felling timber",
+"body": "2 units; on forest",
+"hint": "",
+"needs": "",
+"tools": "bare hands x0.25, a crude tool x1, a copper tool x2",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "firewood",
+"k": "firewood",
+"verb": "gather",
+"kind": "Woods and fuel",
+"does": "gathering firewood",
+"body": "1 unit; on forest or scrub",
+"hint": "dead wood, by hand",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "clear",
+"k": "clear",
+"verb": "work",
+"kind": "Farming",
+"does": "clearing new ground for a field",
+"body": "1 unit; on meadow, pasture or scrub",
+"hint": "turf, roots and stones out",
+"needs": "",
+"tools": "bare hands x0.4, a crude tool x1, a copper tool x1.5",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "cut",
+"k": "cut",
+"verb": "gather",
+"kind": "Woods and fuel",
+"does": "cutting young growth for firewood",
+"body": "1 unit; on forest or scrub",
+"hint": "",
+"needs": "a tool",
+"tools": "bare hands cannot, a crude tool x1, a copper tool x1.5",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "cut withies",
+"k": "cut withies",
+"verb": "gather",
+"kind": "Woods and fuel",
+"does": "cutting withies",
+"body": "1 unit; on fen, meadow, pasture, forest or scrub",
+"hint": "green rods for wattle and wicker",
+"needs": "",
+"tools": "bare hands x0.33, a crude tool x1, a copper tool x1.33",
+"known": true,
+"trade": "",
+"season": "winter"
+},
+{
+"n": "twist cord",
+"k": "twist cord",
+"verb": "gather",
+"kind": "Making things",
+"does": "twisting cord from nettle and bast",
+"body": "1 unit; on built, forest, scrub, fen, field, meadow or pasture",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": "summer"
+},
+{
+"n": "mine",
+"k": "mine",
+"verb": "gather",
+"kind": "Mining, stone and salt",
+"does": "mining copper ore",
+"body": "2 units; on rock",
+"hint": "",
+"needs": "a tool",
+"tools": "bare hands cannot, a crude tool x1, a copper tool x1.5",
+"known": false,
+"trade": "miner",
+"season": ""
+},
+{
+"n": "quarry",
+"k": "quarry",
+"verb": "gather",
+"kind": "Mining, stone and salt",
+"does": "quarrying stone",
+"body": "2 units; on rock",
+"hint": "",
+"needs": "a tool",
+"tools": "bare hands cannot, a crude tool x1, a copper tool x1.5",
+"known": false,
+"trade": "mason",
+"season": ""
+},
+{
+"n": "sow",
+"k": "sow",
+"verb": "work",
+"kind": "Farming",
+"does": "sowing a field broadcast",
+"body": "1 unit; on field, meadow, pasture, heath or scrub",
+"hint": "seed thrown",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "hoe",
+"k": "hoe",
+"verb": "work",
+"kind": "Farming",
+"does": "breaking the soil with a hoe",
+"body": "1 unit; on field",
+"hint": "",
+"needs": "",
+"tools": "bare hands x0.5, a crude tool x1, a copper tool x1.5",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "plough",
+"k": "plough",
+"verb": "work",
+"kind": "Farming",
+"does": "ploughing with a yoked pair of oxen",
+"body": "1 unit; on field",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "farmer",
+"season": ""
+},
+{
+"n": "ditch",
+"k": "ditch",
+"verb": "work",
+"kind": "Farming",
+"does": "ditch and bank wet ground: crew work, anyone may dig, led by one who knows how",
+"body": "1 unit; on field",
+"hint": "",
+"needs": "others with you",
+"tools": "bare hands x0.5, a crude tool x1, a copper tool x1.5",
+"known": false,
+"trade": "farmer",
+"season": ""
+},
+{
+"n": "terrace",
+"k": "terrace",
+"verb": "work",
+"kind": "Farming",
+"does": "terrace hill ground: crew work, anyone may dig, led by one who knows how",
+"body": "1 unit; on field",
+"hint": "",
+"needs": "others with you",
+"tools": "bare hands x0.5, a crude tool x1, a copper tool x1.5",
+"known": false,
+"trade": "farmer",
+"season": ""
+},
+{
+"n": "select seed",
+"k": "select seed",
+"verb": "work",
+"kind": "Farming",
+"does": "selecting seed from the best of a ripe crop",
+"body": "1 unit; on field",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "farmer",
+"season": ""
+},
+{
+"n": "weed",
+"k": "weed",
+"verb": "work",
+"kind": "Farming",
+"does": "weeding a growing crop",
+"body": "1 unit; on field, meadow, pasture, heath or scrub",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "manure",
+"k": "manure",
+"verb": "work",
+"kind": "Farming",
+"does": "manuring a field",
+"body": "1.9 dung, 1 unit; on field",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "reap",
+"k": "reap",
+"verb": "work",
+"kind": "Farming",
+"does": "reaping a crop",
+"body": "1 unit; on field, meadow, pasture, heath or scrub",
+"hint": "",
+"needs": "",
+"tools": "bare hands x0.6, a crude tool x1, a copper tool x1.5",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "hay",
+"k": "hay",
+"verb": "gather",
+"kind": "Farming",
+"does": "cutting hay",
+"body": "1 unit; on pasture or meadow",
+"hint": "",
+"needs": "",
+"tools": "bare hands x0.3, a crude tool x1, a copper tool x1.5",
+"known": true,
+"trade": "",
+"season": "summer"
+},
+{
+"n": "herd",
+"k": "herd",
+"verb": "work",
+"kind": "Animals",
+"does": "herding",
+"body": "1 unit; on pasture, meadow, field, heath, moor, fen or saltmarsh",
+"hint": "watching the beasts",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "care",
+"k": "care",
+"verb": "work",
+"kind": "Care and upkeep",
+"does": "caring for a child",
+"body": "1 unit",
+"hint": "feeding, minding, keeping it warm",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "gather wild food",
+"k": "gather wild food",
+"verb": "gather",
+"kind": "Gathering food",
+"does": "gathering the wild food there is where you are",
+"body": "1 unit; on forest, meadow, pasture, scrub, heath, moor, fen or saltmarsh",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "make clappers",
+"k": "make clappers",
+"verb": "make",
+"kind": "Farming",
+"does": "making clappers for scaring beasts off a field",
+"body": "0.04 timber, 1 unit; gives 1 clappers",
+"hint": "two boards on a cord",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "make tallow lights",
+"k": "make tallow lights",
+"verb": "make",
+"kind": "Making things",
+"does": "dipping rushes in tallow for lights to work by at night",
+"body": "1 tallow, 1 unit; gives 4 tallow light",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "make a horn",
+"k": "make a horn",
+"verb": "make",
+"kind": "Farming",
+"does": "making a horn to blow from a cast antler's base",
+"body": "1 antler, 2 units; gives 1 horn",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "leach acorns",
+"k": "leach acorns",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "boiling acorns in changes of water at a hearth till the bitterness is gone",
+"body": "up to 3 acorns, 1 unit; gives 2 acorn meal; at a hearth",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "burn the stubble",
+"k": "burn the stubble",
+"verb": "work",
+"kind": "Farming",
+"does": "burning the stubble after the harvest",
+"body": "2 units; on field",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "range: near",
+"k": "range: near",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "on the village's own land",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "range: the wood around",
+"k": "range: the wood around",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "out through the woods and wastes around (about 2.5 km)",
+"body": "1 unit",
+"hint": "about 2.5 km",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "range: far",
+"k": "range: far",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "far out into the wild land beyond, a long day",
+"body": "3 units",
+"hint": "a long day",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "hunt with",
+"k": "hunt with",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "in another's party: you go their way, to their place and range, after what they are after",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "hunt alone",
+"k": "hunt alone",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "no one joins your hunt (others may, unless you say so)",
+"body": "",
+"hint": "others may join it unless you say so",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "hunt only with",
+"k": "hunt only with",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "only those you name join your party",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "looking for",
+"k": "looking for",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "looking for one thing in particular",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "fence",
+"k": "fence",
+"verb": "work",
+"kind": "Farming",
+"does": "fencing a parcel round",
+"body": "1 unit; on pasture, meadow, field or scrub",
+"hint": "wattle or post and rail",
+"needs": "",
+"tools": "bare hands x0.5, a crude tool x1, a copper tool x1.5",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "wall",
+"k": "wall",
+"verb": "work",
+"kind": "Farming",
+"does": "wall a parcel round in dry stone: crew work, anyone may work on it, led by one who knows how",
+"body": "1 unit; on pasture, meadow, field or scrub",
+"hint": "a dry-stone wall",
+"needs": "others with you",
+"tools": "bare hands x0.5, a crude tool x1, a copper tool x1.5",
+"known": false,
+"trade": "mason",
+"season": ""
+},
+{
+"n": "open the gate",
+"k": "open the gate",
+"verb": "work",
+"kind": "Animals",
+"does": "opening a gate and leaving it open",
+"body": "on pasture, meadow, field or scrub",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "shut the gate",
+"k": "shut the gate",
+"verb": "work",
+"kind": "Animals",
+"does": "shutting a gate",
+"body": "on pasture, meadow, field or scrub",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "dung",
+"k": "dung",
+"verb": "gather",
+"kind": "Farming",
+"does": "gathering dung",
+"body": "1 unit; on pasture, meadow or field",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "milk",
+"k": "milk",
+"verb": "work",
+"kind": "Animals",
+"does": "milking",
+"body": "1 unit; on pasture, meadow, field, heath, moor, fen or saltmarsh",
+"hint": "",
+"needs": "a cow in milk",
+"tools": "",
+"known": false,
+"trade": "herder",
+"season": ""
+},
+{
+"n": "pull flax",
+"k": "pull flax",
+"verb": "work",
+"kind": "Farming",
+"does": "pulling flax by the root",
+"body": "1 unit; on field, meadow or pasture",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "dig a strip",
+"k": "dig a strip",
+"verb": "work",
+"kind": "Farming",
+"does": "digging a strip of turf for flax",
+"body": "1 unit; on meadow or pasture",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "slaughter",
+"k": "slaughter",
+"verb": "work",
+"kind": "Animals",
+"does": "slaughtering a beast",
+"body": "2 units; on pasture, meadow, field, heath, moor, fen, saltmarsh or built",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "dress millstones",
+"k": "dress millstones",
+"verb": "work",
+"kind": "Care and upkeep",
+"does": "dressing worn millstones",
+"body": "2 units; at dressed millstones",
+"hint": "recutting their furrows",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "reline oven",
+"k": "reline oven",
+"verb": "work",
+"kind": "Care and upkeep",
+"does": "relining a cracked oven",
+"body": "2 units; at a stone oven",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "clear the leat",
+"k": "clear the leat",
+"verb": "work",
+"kind": "Care and upkeep",
+"does": "clearing the mill leat of silt and weed",
+"body": "3 units; at a water wheel and leat",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "repair",
+"k": "repair",
+"verb": "work",
+"kind": "Care and upkeep",
+"does": "repairing a building",
+"body": "2 units; at a house",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "clear for building",
+"k": "clear for building",
+"verb": "work",
+"kind": "Care and upkeep",
+"does": "clearing ground for building",
+"body": "1 unit; on field, pasture, meadow or scrub",
+"hint": "turf, roots and stones out",
+"needs": "",
+"tools": "bare hands x0.4, a crude tool x1, a copper tool x1.5",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "grind",
+"k": "grind",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "grinding grain into meal at a hand mill",
+"body": "up to 3 grain, 1 unit; gives 3 meal; at a hand mill",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "mill",
+"k": "mill",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "milling grain at dressed millstones turned by an ox",
+"body": "up to 64 grain, 2 units; gives 64 flour; at dressed millstones",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "water mill",
+"k": "water mill",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "milling grain at a water mill",
+"body": "up to 200 grain, 2 units; gives 200 flour; at a water wheel and leat",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "dry fodder",
+"k": "dry fodder",
+"verb": "make",
+"kind": "Farming",
+"does": "drying a green crop into hay",
+"body": "up to 30 green grain or 30 green rye or 30 green beans, 1 unit; gives 1 hay",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "pack",
+"k": "pack",
+"verb": "make",
+"kind": "Making things",
+"does": "making a pack basket",
+"body": "0.4 withies and 0.1 hide, 1 unit; gives 1 pack",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "handcart",
+"k": "handcart",
+"verb": "make",
+"kind": "Making things",
+"does": "making a handcart",
+"body": "2 timber, 2 units; gives a handcart",
+"hint": "",
+"needs": "a tool",
+"tools": "bare hands cannot, a crude tool x1, a copper tool x1",
+"known": false,
+"trade": "carpenter",
+"season": ""
+},
+{
+"n": "bread",
+"k": "bread",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "baking bread at a hearth",
+"body": "up to 10 flour and 0.5 firewood, 2 units; gives 10 bread; at a hearth",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "oven bread",
+"k": "oven bread",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "baking bread in a stone oven",
+"body": "up to 100 flour and 3 firewood, 4 units; gives 100 bread; at a stone oven",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "fish by hand",
+"k": "fish by hand",
+"verb": "gather",
+"kind": "Fishing",
+"does": "fishing at the edge",
+"body": "1 unit; in water or fen",
+"hint": "by hand, with a spear or a hand net",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "angle",
+"k": "angle",
+"verb": "gather",
+"kind": "Fishing",
+"does": "fishing with a line",
+"body": "1 unit; on water",
+"hint": "",
+"needs": "a hand line, or a rod and line",
+"tools": "with a fishing rod x1.5, with a hand line x1",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "fishing rod",
+"k": "fishing rod",
+"verb": "make",
+"kind": "Fishing",
+"does": "making a fishing rod and line",
+"body": "up to 20 fishing rods a unit, each from 0.1 withies; good for about 14 days' use",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "salt pan",
+"k": "salt pan",
+"verb": "gather",
+"kind": "Mining, stone and salt",
+"does": "making salt in the saltmarsh pans",
+"body": "1 unit; on saltmarsh",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": "summer"
+},
+{
+"n": "boil salt",
+"k": "boil salt",
+"verb": "make",
+"kind": "Mining, stone and salt",
+"does": "boil brine drawn from the spring beside a brine pan dry over a fire; the pan burns through with use and is mended",
+"body": "4 firewood, 1 unit; gives 4 salt; at a brine pan",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "salter",
+"season": ""
+},
+{
+"n": "mend the brine pan",
+"k": "mend the brine pan",
+"verb": "work",
+"kind": "Mining, stone and salt",
+"does": "mending a burnt-through brine pan",
+"body": "2 units; at a brine pan",
+"hint": "patching and resetting it",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "salt fish",
+"k": "salt fish",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "pack it in salt in the act, in a salting tub where there is one",
+"body": "up to 40 fish and 10 salt, 1 unit; gives 40 salt fish",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "salt meat",
+"k": "salt meat",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "pack it in salt in the act, in a salting tub where there is one",
+"body": "up to 40 meat and 5 salt, 1 unit; gives 40 salt meat",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "cheese",
+"k": "cheese",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "making cheese",
+"body": "up to 20 milk and 0.6 salt, 1 unit; gives 3.3 cheese; at a cellar",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "herder",
+"season": ""
+},
+{
+"n": "charcoal",
+"k": "charcoal",
+"verb": "make",
+"kind": "Woods and fuel",
+"does": "burning charcoal",
+"body": "up to 5 timber, 1 unit; gives 1 charcoal; on forest",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "woodsman",
+"season": ""
+},
+{
+"n": "wooden plough",
+"k": "wooden plough",
+"verb": "make",
+"kind": "Farming",
+"does": "making a plough",
+"body": "1.2 timber and 1 copper, 1 unit; gives a wooden plough",
+"hint": "",
+"needs": "a tool",
+"tools": "bare hands cannot, a crude tool x1, a copper tool x1",
+"known": false,
+"trade": "carpenter",
+"season": ""
+},
+{
+"n": "dress and spin",
+"k": "dress and spin",
+"verb": "make",
+"kind": "Making things",
+"does": "dressing and spinning flax into cord",
+"body": "up to 1 retted flax, 1 unit; gives 0.125 cord; at a house",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "bedroll",
+"k": "bedroll",
+"verb": "make",
+"kind": "Making things",
+"does": "making a bedroll",
+"body": "up to 10 bedrolls a unit, each from 0.5 hide",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "tent",
+"k": "tent",
+"verb": "make",
+"kind": "Making things",
+"does": "making a tent",
+"body": "up to 3 tents a unit, each from 1.5 hide and 0.4 timber",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "harness",
+"k": "harness",
+"verb": "make",
+"kind": "Animals",
+"does": "making a harness",
+"body": "up to 2 harnesss a unit, each from 0.4 timber and 0.5 hide",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "leatherworker",
+"season": ""
+},
+{
+"n": "crude tool",
+"k": "crude tool",
+"verb": "make",
+"kind": "Making things",
+"does": "making a crude hand tool",
+"body": "up to 4 crude tools a unit, each from 0.04 timber and 0.04 stone",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "crude weapon",
+"k": "crude weapon",
+"verb": "make",
+"kind": "Making things",
+"does": "making a crude weapon",
+"body": "up to 10 crude weapons a unit, each from 0.06 timber",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "smelt",
+"k": "smelt",
+"verb": "make",
+"kind": "Mining, stone and salt",
+"does": "smelting copper",
+"body": "3 copper ore and 1 charcoal or 6 timber, 3 units; gives 1 copper; at an anvil and bellows",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "smelter",
+"season": ""
+},
+{
+"n": "copper tool",
+"k": "copper tool",
+"verb": "make",
+"kind": "Mining, stone and salt",
+"does": "making a copper hand tool",
+"body": "up to 5 copper tools a unit, each from 1 copper and 0.02 timber; at an anvil and bellows",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "smith",
+"season": ""
+},
+{
+"n": "coin",
+"k": "coin",
+"verb": "make",
+"kind": "Mining, stone and salt",
+"does": "striking coin",
+"body": "1 copper, 1 unit; gives 10 coin; at an anvil and bellows",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "smith",
+"season": ""
+},
+{
+"n": "for",
+"k": "for",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "doing it for someone",
+"body": "",
+"hint": "into their store, from it by right or agreement",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "hidden: under brush",
+"k": "hidden: under brush",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "hidden under brush",
+"body": "1 unit",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "hidden: buried",
+"k": "hidden: buried",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "hidden in the ground",
+"body": "2 units",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "dibble",
+"k": "method: dibble",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "set by hand, seed by seed",
+"body": "",
+"hint": "set by hand, seed by seed",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "farmer",
+"season": ""
+},
+{
+"n": "cairn",
+"k": "method: cairn",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "a cairn of stones over the dead",
+"body": "2 units",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "how: fine",
+"k": "how: fine",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "materials x1.5, work x2; seen from next door",
+"body": "",
+"hint": "materials x1.5, work x2; seen from next door",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "how: rich",
+"k": "how: rich",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "materials x2.5, work x4; named to all who come",
+"body": "",
+"hint": "materials x2.5, work x4; named to all who come",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "how: grand",
+"k": "how: grand",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "materials x4, work x8; seen from the road coming in",
+"body": "",
+"hint": "materials x4, work x8; seen from the road coming in",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "bury",
+"k": "bury",
+"verb": "work",
+"kind": "Care and upkeep",
+"does": "burying the dead",
+"body": "2 units; at body or carcass",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "shallow",
+"k": "method: shallow",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "half the digging; beasts may dig it up",
+"body": "",
+"hint": "half the digging; beasts may dig it up",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "burn",
+"k": "burn",
+"verb": "work",
+"kind": "Care and upkeep",
+"does": "burning a carcass",
+"body": "2 units; at carcass",
+"hint": "",
+"needs": "firewood and work by its size",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "small room",
+"k": "small room",
+"verb": "build",
+"kind": "Building",
+"does": "building a small room",
+"body": "",
+"hint": "wattle, timber or stone",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "medium room",
+"k": "medium room",
+"verb": "build",
+"kind": "Building",
+"does": "building a medium room",
+"body": "",
+"hint": "timber on stone, or stone",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "carpenter",
+"season": ""
+},
+{
+"n": "hall",
+"k": "hall",
+"verb": "build",
+"kind": "Building",
+"does": "building a hall",
+"body": "",
+"hint": "timber on stone, or stone",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "carpenter",
+"season": ""
+},
+{
+"n": "camp",
+"k": "camp",
+"verb": "build",
+"kind": "Building",
+"does": "building a camp",
+"body": "",
+"hint": "a lean-to and a fire ring",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "beds",
+"k": "beds",
+"verb": "build",
+"kind": "Building",
+"does": "building beds",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "hearth",
+"k": "hearth",
+"verb": "build",
+"kind": "Building",
+"does": "building a hearth",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "mason",
+"season": ""
+},
+{
+"n": "owl hole",
+"k": "owl hole",
+"verb": "build",
+"kind": "Building",
+"does": "building an owl hole",
+"body": "",
+"hint": "a gap left high in a barn's gable",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "bins",
+"k": "bins",
+"verb": "build",
+"kind": "Building",
+"does": "building bins",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "hand mill",
+"k": "hand mill",
+"verb": "build",
+"kind": "Building",
+"does": "building a hand mill",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "granary",
+"k": "granary",
+"verb": "build",
+"kind": "Building",
+"does": "building a granary floor",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "fire ring",
+"k": "fire ring",
+"verb": "build",
+"kind": "Building",
+"does": "building a fire ring",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "oven",
+"k": "oven",
+"verb": "build",
+"kind": "Building",
+"does": "building a stone oven",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "mason",
+"season": ""
+},
+{
+"n": "anvil",
+"k": "anvil",
+"verb": "build",
+"kind": "Building",
+"does": "building an anvil and bellows",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "smith",
+"season": ""
+},
+{
+"n": "cellar",
+"k": "cellar",
+"verb": "build",
+"kind": "Building",
+"does": "building a cellar",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "mason",
+"season": ""
+},
+{
+"n": "millstones",
+"k": "millstones",
+"verb": "build",
+"kind": "Building",
+"does": "building dressed millstones",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "mason",
+"season": ""
+},
+{
+"n": "water wheel",
+"k": "water wheel",
+"verb": "build",
+"kind": "Building",
+"does": "building a water wheel and leat",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "carpenter",
+"season": ""
+},
+{
+"n": "stalls",
+"k": "stalls",
+"verb": "build",
+"kind": "Building",
+"does": "building stalls",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "woodshed",
+"k": "woodshed",
+"verb": "build",
+"kind": "Building",
+"does": "building a woodshed",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "smoke racks",
+"k": "smoke racks",
+"verb": "build",
+"kind": "Building",
+"does": "building smoke racks",
+"body": "",
+"hint": "hurdles over a smouldering fire",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "brine pan",
+"k": "brine pan",
+"verb": "build",
+"kind": "Building",
+"does": "building a brine pan",
+"body": "",
+"hint": "a shallow pan over a furnace, for boiling salt",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "salter",
+"season": ""
+},
+{
+"n": "vault",
+"k": "vault",
+"verb": "build",
+"kind": "Building",
+"does": "building a vault",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "mason",
+"season": ""
+},
+{
+"n": "carved post",
+"k": "carved post",
+"verb": "build",
+"kind": "Building",
+"does": "building a carved post",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "standing stone",
+"k": "standing stone",
+"verb": "build",
+"kind": "Building",
+"does": "building a standing stone",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "mason",
+"season": ""
+},
+{
+"n": "cairn",
+"k": "cairn",
+"verb": "build",
+"kind": "Building",
+"does": "building a cairn",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "weir",
+"k": "weir",
+"verb": "build",
+"kind": "Building",
+"does": "building a fish weir",
+"body": "",
+"hint": "stakes and wattle across the river, wicker traps in its gap",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "on trouble",
+"k": "on trouble",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "what to do if the road gives trouble",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "stop at",
+"k": "stop at",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "stopping there on the way",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "meeting",
+"k": "meeting",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "whether to stop for others met on the road",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "gather on the way",
+"k": "gather on the way",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "gathering at good places you pass",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "lead",
+"k": "lead",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "a pack ox of your household's, with a harness",
+"body": "",
+"hint": "",
+"needs": "an ox of your household's, with a harness",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "lead on the hunt",
+"k": "lead on the hunt",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "a pack ox carries the kill home (an ox here, a harness in hand)",
+"body": "1 unit",
+"hint": "",
+"needs": "an ox here, a harness in hand",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "searching",
+"k": "searching",
+"verb": "modifier",
+"kind": "Ways of doing it",
+"does": "searching the road",
+"body": "",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "wicker trap",
+"k": "wicker trap",
+"verb": "make",
+"kind": "Fishing",
+"does": "making wicker traps",
+"body": "up to 5 wicker traps a unit, each from 0.45 withies; good for about 20 nights set before it wants mending",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "creel",
+"k": "creel",
+"verb": "make",
+"kind": "Fishing",
+"does": "making a creel",
+"body": "up to 5 creels a unit, each from 0.25 withies",
+"hint": "a fish basket on the back",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "basket",
+"k": "basket",
+"verb": "make",
+"kind": "Making things",
+"does": "making a basket",
+"body": "up to 5 baskets a unit, each from 0.3 withies",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "keep box",
+"k": "keep box",
+"verb": "make",
+"kind": "Fishing",
+"does": "making a keep box",
+"body": "up to 3 keep boxes a unit, each from 1 withies",
+"hint": "a wicker box to hold fish alive in the water",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "hurdle",
+"k": "hurdle",
+"verb": "make",
+"kind": "Making things",
+"does": "making hurdles",
+"body": "up to 10 hurdles a unit, each from 1 withies",
+"hint": "woven wattle panels",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "hand line",
+"k": "hand line",
+"verb": "make",
+"kind": "Fishing",
+"does": "making a hand line",
+"body": "up to 20 hand lines a unit, each from 0.02 cord and 2 bone hook or 2 copper hook; good for about 4 days' use before it wants mending",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "set lines",
+"k": "set lines",
+"verb": "make",
+"kind": "Fishing",
+"does": "making a set line",
+"body": "up to 3 set lines a unit, each from 0.3 cord and 30 bone hook or 30 copper hook; good for about 6 nights set before it wants mending",
+"hint": "a line of about 30 hooks",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "bone hook",
+"k": "bone hook",
+"verb": "make",
+"kind": "Fishing",
+"does": "making bone hooks",
+"body": "up to 5 bone hooks a unit, each from 0.005 bone",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "copper hook",
+"k": "copper hook",
+"verb": "make",
+"kind": "Mining, stone and salt",
+"does": "making copper hooks",
+"body": "up to 75 copper hooks a unit, each from 0.005 copper; at an anvil and bellows",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "smith",
+"season": ""
+},
+{
+"n": "snares",
+"k": "snares",
+"verb": "make",
+"kind": "Hunting",
+"does": "making snares",
+"body": "up to 12 snares a unit, each from 0.005 cord",
+"hint": "a noose and tether of cord",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "gill nets",
+"k": "gill nets",
+"verb": "make",
+"kind": "Fishing",
+"does": "making a gill net",
+"body": "1 cord and 0.1 stone, 2 units; gives a gill net; at a house; good for about 25 nights set before it wants mending",
+"hint": "netting twine, with sinkers",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "dip net",
+"k": "dip net",
+"verb": "make",
+"kind": "Fishing",
+"does": "making a dip net",
+"body": "up to 8 dip nets a unit, each from 0.1 cord and 0.2 withies; good for about 12 days' use before it wants mending",
+"hint": "a hoop net on a pole",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "sack",
+"k": "sack",
+"verb": "make",
+"kind": "Making things",
+"does": "making a sack",
+"body": "up to 7 sacks a unit, each from 0.6 cord",
+"hint": "woven of cord",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "salting tub",
+"k": "salting tub",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "making a salting tub",
+"body": "up to 5 salting tubs a unit, each from 2 timber and 0.1 withies",
+"hint": "a hollowed log or boards, hooped",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "barrel",
+"k": "barrel",
+"verb": "make",
+"kind": "Making things",
+"does": "making a barrel",
+"body": "up to 3 barrels a unit, each from 7 timber and 0.3 withies",
+"hint": "staves and hoops",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "cooper",
+"season": ""
+},
+{
+"n": "mend gear",
+"k": "mend gear",
+"verb": "make",
+"kind": "Fishing",
+"does": "mend the worn gear in your hands, one kind an act: half its full uses back, a tenth of its materials a piece",
+"body": "1 unit",
+"hint": "traps, nets, lines",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "smoke fish",
+"k": "smoke fish",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "hang it on the racks of a smokehouse: done after 1 night of a tended fire (tend it daily; it burns firewood from the smokehouse's store or the woodpile at its door); a lot that misses its fire waits; take the done lot down with move",
+"body": "up to 30 fish, 1 unit; gives 30 smoking fish; at smoke racks",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "smoke meat",
+"k": "smoke meat",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "hang it on the racks of a smokehouse: done after 1 night of a tended fire (tend it daily; it burns firewood from the smokehouse's store or the woodpile at its door); a lot that misses its fire waits; take the done lot down with move",
+"body": "up to 30 meat, 1 unit; gives 30 smoking meat; at smoke racks",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "hard cure fish",
+"k": "hard cure fish",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "hang salted goods in a timber or stone smokehouse: done after 3 nights of a tended fire; take the done lot down with move",
+"body": "up to 60 salt fish, 1 unit; gives 60 salt fish; at smoke racks",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "hard cure meat",
+"k": "hard cure meat",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "hang salted goods in a timber or stone smokehouse: done after 3 nights of a tended fire; take the done lot down with move",
+"body": "up to 60 salt meat, 1 unit; gives 60 salt meat; at smoke racks",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "hot smoke fish",
+"k": "hot smoke fish",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "smoke it over a fire in one go: done in the act, cooked",
+"body": "up to 10 fish and 0.15 firewood, 1 unit; gives 6.7 hot-smoked fish; at a hearth or a fire ring",
+"hint": "cooked, to eat cold or carry",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "hot smoke meat",
+"k": "hot smoke meat",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "smoke it over a fire in one go: done in the act, cooked",
+"body": "up to 10 meat and 0.15 firewood, 1 unit; gives 6.7 hot-smoked meat; at a hearth or a fire ring",
+"hint": "cooked, to eat cold or carry",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "dry meat",
+"k": "dry meat",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "hang it on the rack at a hearth or a fire ring: dry after a night of the fire (outside, a dry night), at half the weight",
+"body": "up to 8 meat, 1 unit; gives 8 drying meat; at a hearth or a fire ring",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "dry fish",
+"k": "dry fish",
+"verb": "make",
+"kind": "Cooking and keeping food",
+"does": "hang it on the rack at a hearth or a fire ring: dry after a night of the fire (outside, a dry night), at half the weight",
+"body": "up to 8 fish, 1 unit; gives 8 drying fish; at a hearth or a fire ring",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "tend the smoke",
+"k": "tend the smoke",
+"verb": "work",
+"kind": "Woods and fuel",
+"does": "tending a smokehouse fire",
+"body": "1 unit; at smoke racks",
+"hint": "feeding and banking it for the night",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "ret flax",
+"k": "ret flax",
+"verb": "make",
+"kind": "Making things",
+"does": "lay pulled flax in still water for a night, or spread on the grass for 3, until the stems part from the fibre; lift it with a take",
+"body": "up to 50 flax, 1 unit; gives 50 retting flax; on water, fen, meadow or pasture",
+"hint": "laid in still water, or spread on the grass",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "chest",
+"k": "chest",
+"verb": "make",
+"kind": "Making things",
+"does": "making a chest",
+"body": "4 timber, 2 units; gives 1 chest",
+"hint": "an ark of boards",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "carpenter",
+"season": ""
+},
+{
+"n": "hunt the wild",
+"k": "hunt the wild",
+"verb": "gather",
+"kind": "Hunting",
+"does": "go out after whatever game the place holds, and take what you meet",
+"body": "2 units; on forest, scrub, heath, moor, fen, pasture or meadow",
+"hint": "",
+"needs": "",
+"tools": "with a crude weapon x2",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "stalk",
+"k": "stalk",
+"verb": "gather",
+"kind": "Hunting",
+"does": "go quietly after a beast that keeps to its paths, and take it with a weapon",
+"body": "3 units; on forest, scrub, heath or moor",
+"hint": "slow, downwind, close in for the shot",
+"needs": "",
+"tools": "with a crude weapon x5",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "hunting drive",
+"k": "hunting drive",
+"verb": "gather",
+"kind": "Hunting",
+"does": "beat a wood with others to drive beasts onto waiting spears: it needs others with you (a party you lead, or another's you join with \"with\")",
+"body": "4 units; on forest, scrub or fen",
+"hint": "beaters and spears; dangerous",
+"needs": "others with you",
+"tools": "with a crude weapon x6",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "snares",
+"k": "snare",
+"verb": "gather",
+"kind": "Hunting",
+"does": "set a line of nooses from your hands; it stays where you set it and catches by night for a few nights: come back (tend) and take what is in them, or it rots there or another finds it",
+"body": "1 unit; on pasture, meadow, heath, field or scrub",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "net",
+"k": "net",
+"verb": "gather",
+"kind": "Hunting",
+"does": "spread nets and decoys where birds come down, and take what you net",
+"body": "2 units; on fen, water, meadow or saltmarsh",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "wicker traps",
+"k": "trap in water",
+"verb": "gather",
+"kind": "Hunting",
+"does": "set wicker traps from your hands in the water; they stay and fish by night: come back (tend) and take what is in them, or it rots there or another finds it",
+"body": "1 unit; in water or fen",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "gill nets",
+"k": "gill net",
+"verb": "gather",
+"kind": "Hunting",
+"does": "set a gill net from your hands across open water at dusk; it fishes by night and stays until you take it up (tend)",
+"body": "1 unit; on water",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "set lines",
+"k": "set line",
+"verb": "gather",
+"kind": "Hunting",
+"does": "set a line of baited hooks from your hands in the water at dusk; it fishes by night and stays until you take it up (tend)",
+"body": "1 unit; in water or fen",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "den work",
+"k": "den work",
+"verb": "gather",
+"kind": "Hunting",
+"does": "dig out a beast's den, or trap at a lodge, where you know one to be",
+"body": "3 units; on forest, scrub, heath, pasture, meadow, water or fen",
+"hint": "spades and a dog help",
+"needs": "",
+"tools": "with a crude weapon x1.25",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "gather young",
+"k": "gather young",
+"verb": "gather",
+"kind": "Hunting",
+"does": "take the young from the nests of a colony",
+"body": "1 unit; on forest or scrub",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "pest work",
+"k": "pest work",
+"verb": "work",
+"kind": "Farming",
+"does": "go over a crop and take off what is eating it; name the pest with \"looking for\", else the worst there",
+"body": "1 unit; on field, meadow or pasture",
+"hint": "picking them off, pinching out the tops",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "break a dam",
+"k": "break a dam",
+"verb": "work",
+"kind": "Farming",
+"does": "pull open a dam that floods a meadow",
+"body": "2 units; on forest, scrub or meadow",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": false,
+"trade": "",
+"season": ""
+},
+{
+"n": "guard the field",
+"k": "guard the field",
+"verb": "work",
+"kind": "Farming",
+"does": "sit up by a field all night to scare beasts off, with a fire, clappers, a horn or the dog; you lose the night's sleep",
+"body": "2 units; on field, pasture, meadow, forest, scrub or water",
+"hint": "",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+},
+{
+"n": "shut",
+"k": "shut",
+"verb": "work",
+"kind": "Animals",
+"does": "shut up your house, store and hens for the night",
+"body": "1 unit; on built",
+"hint": "the doors wedged, the gaps stopped",
+"needs": "",
+"tools": "",
+"known": true,
+"trade": "",
+"season": ""
+}
+],
+"goods": [
+{
+"n": "grain",
+"kg": 1,
+"food": 0.7,
+"raw": 0.2,
+"cook": true,
+"keep": 221.1,
+"off": false,
+"made": [
+"reap"
+],
+"used": [
+"grind",
+"mill",
+"water mill"
+]
+},
+{
+"n": "rye",
+"kg": 1,
+"food": 0.7,
+"raw": 0.2,
+"cook": true,
+"keep": 221.1,
+"off": false,
+"made": [
+"reaping"
+],
+"used": []
+},
+{
+"n": "beans",
+"kg": 1,
+"food": 0.6,
+"raw": 0.0,
+"cook": true,
+"keep": 221.1,
+"off": false,
+"made": [
+"reaping"
+],
+"used": []
+},
+{
+"n": "flour",
+"kg": 1,
+"food": 1.0,
+"raw": 0.5,
+"cook": true,
+"keep": 9.7,
+"off": false,
+"made": [
+"mill",
+"water mill"
+],
+"used": [
+"bread",
+"oven bread"
+]
+},
+{
+"n": "meal",
+"kg": 1,
+"food": 1.0,
+"raw": 0.5,
+"cook": true,
+"keep": 9.7,
+"off": false,
+"made": [
+"grind"
+],
+"used": []
+},
+{
+"n": "bread",
+"kg": 1.4,
+"food": 1.3,
+"raw": null,
+"cook": false,
+"keep": 2.3,
+"off": true,
+"made": [
+"bread",
+"oven bread"
+],
+"used": []
+},
+{
+"n": "dried meat",
+"kg": 1,
+"food": 1.2,
+"raw": null,
+"cook": false,
+"keep": 41.3,
+"off": false,
+"made": [
+"drying meat at a fire"
+],
+"used": []
+},
+{
+"n": "cheese",
+"kg": 1,
+"food": 1.61,
+"raw": null,
+"cook": false,
+"keep": 12.4,
+"off": false,
+"made": [
+"cheese"
+],
+"used": []
+},
+{
+"n": "salt",
+"kg": 1,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"salt pan",
+"boil salt"
+],
+"used": [
+"salt fish",
+"salt meat",
+"cheese"
+]
+},
+{
+"n": "hay",
+"kg": 10,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": 431.6,
+"off": false,
+"made": [
+"hay",
+"dry fodder"
+],
+"used": []
+},
+{
+"n": "green grain",
+"kg": 1,
+"food": 0.24,
+"raw": null,
+"cook": false,
+"keep": 1.5,
+"off": true,
+"made": [
+"reaping early"
+],
+"used": []
+},
+{
+"n": "green rye",
+"kg": 1,
+"food": 0.24,
+"raw": null,
+"cook": false,
+"keep": 1.5,
+"off": true,
+"made": [
+"reaping early"
+],
+"used": []
+},
+{
+"n": "green beans",
+"kg": 1,
+"food": 0.3,
+"raw": null,
+"cook": false,
+"keep": 1.5,
+"off": true,
+"made": [
+"reaping early"
+],
+"used": []
+},
+{
+"n": "straw",
+"kg": 16,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": 431.6,
+"off": false,
+"made": [
+"reaping"
+],
+"used": []
+},
+{
+"n": "dung",
+"kg": 1,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"dung"
+],
+"used": [
+"manure"
+]
+},
+{
+"n": "charcoal",
+"kg": 20,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"charcoal"
+],
+"used": []
+},
+{
+"n": "firewood",
+"kg": 10,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"firewood",
+"cut"
+],
+"used": [
+"bread",
+"oven bread",
+"boil salt",
+"hot smoke fish",
+"hot smoke meat"
+]
+},
+{
+"n": "wild food",
+"kg": 1,
+"food": 0.41,
+"raw": null,
+"cook": false,
+"keep": 3.1,
+"off": false,
+"made": [],
+"used": []
+},
+{
+"n": "fish",
+"kg": 1,
+"food": 0.46,
+"raw": 0.28,
+"cook": true,
+"keep": 1.5,
+"off": true,
+"made": [
+"fish by hand",
+"angle"
+],
+"used": [
+"salt fish",
+"smoke fish",
+"hot smoke fish",
+"dry fish"
+]
+},
+{
+"n": "salt fish",
+"kg": 1,
+"food": 0.46,
+"raw": 0.28,
+"cook": true,
+"keep": 33.8,
+"off": false,
+"made": [
+"salt fish",
+"hard cure fish"
+],
+"used": [
+"hard cure fish"
+]
+},
+{
+"n": "fishing rod",
+"kg": 0.8,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"fishing rod"
+],
+"used": []
+},
+{
+"n": "smoking fish",
+"kg": 1,
+"food": 0.46,
+"raw": 0.28,
+"cook": true,
+"keep": null,
+"off": false,
+"made": [
+"smoke fish"
+],
+"used": []
+},
+{
+"n": "smoked fish",
+"kg": 1,
+"food": 0.92,
+"raw": null,
+"cook": false,
+"keep": 9.7,
+"off": false,
+"made": [
+"smoking fish"
+],
+"used": []
+},
+{
+"n": "drying fish",
+"kg": 1,
+"food": 0.46,
+"raw": 0.28,
+"cook": true,
+"keep": null,
+"off": false,
+"made": [
+"dry fish"
+],
+"used": []
+},
+{
+"n": "dried fish",
+"kg": 1,
+"food": 0.92,
+"raw": null,
+"cook": false,
+"keep": 41.3,
+"off": false,
+"made": [
+"drying fish at a fire"
+],
+"used": []
+},
+{
+"n": "meat",
+"kg": 1,
+"food": 0.6,
+"raw": 0.32,
+"cook": true,
+"keep": 2.1,
+"off": true,
+"made": [
+"slaughter",
+"hunt the wild",
+"stalk",
+"hunting drive",
+"snares",
+"net",
+"wicker traps",
+"gill nets",
+"set lines",
+"den work"
+],
+"used": [
+"salt meat",
+"smoke meat",
+"hot smoke meat",
+"dry meat"
+]
+},
+{
+"n": "milk",
+"kg": 1,
+"food": 0.256,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"milk"
+],
+"used": [
+"cheese"
+]
+},
+{
+"n": "hen",
+"kg": 2,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [],
+"used": []
+},
+{
+"n": "cat",
+"kg": 3.5,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [],
+"used": []
+},
+{
+"n": "egg",
+"kg": 1,
+"food": 0.6,
+"raw": 0.5,
+"cook": true,
+"keep": 4.5,
+"off": false,
+"made": [
+"hens"
+],
+"used": []
+},
+{
+"n": "greens",
+"kg": 1,
+"food": 0.098,
+"raw": null,
+"cook": false,
+"keep": 2.0,
+"off": true,
+"made": [
+"gathering"
+],
+"used": []
+},
+{
+"n": "roots",
+"kg": 1,
+"food": 0.263,
+"raw": 0.13,
+"cook": true,
+"keep": 7.1,
+"off": false,
+"made": [
+"gathering"
+],
+"used": []
+},
+{
+"n": "mushrooms",
+"kg": 1,
+"food": 0.107,
+"raw": 0.053,
+"cook": true,
+"keep": 2.0,
+"off": true,
+"made": [
+"gathering"
+],
+"used": []
+},
+{
+"n": "watercress",
+"kg": 1,
+"food": 0.041,
+"raw": null,
+"cook": false,
+"keep": 2.0,
+"off": true,
+"made": [
+"gathering"
+],
+"used": []
+},
+{
+"n": "samphire",
+"kg": 1,
+"food": 0.061,
+"raw": 0.049,
+"cook": true,
+"keep": 2.2,
+"off": true,
+"made": [
+"gathering"
+],
+"used": []
+},
+{
+"n": "berries",
+"kg": 1,
+"food": 0.167,
+"raw": null,
+"cook": false,
+"keep": 2.0,
+"off": true,
+"made": [
+"gathering"
+],
+"used": []
+},
+{
+"n": "hedge fruit",
+"kg": 1,
+"food": 0.33,
+"raw": 0.165,
+"cook": true,
+"keep": 4.5,
+"off": false,
+"made": [
+"gathering"
+],
+"used": []
+},
+{
+"n": "hazel nuts",
+"kg": 1,
+"food": 1.03,
+"raw": null,
+"cook": false,
+"keep": 33.8,
+"off": false,
+"made": [
+"gathering"
+],
+"used": []
+},
+{
+"n": "beech nuts",
+"kg": 1,
+"food": 1.2,
+"raw": null,
+"cook": false,
+"keep": 12.4,
+"off": false,
+"made": [
+"gathering"
+],
+"used": []
+},
+{
+"n": "acorns",
+"kg": 1,
+"food": 0.034,
+"raw": null,
+"cook": false,
+"keep": 17.6,
+"off": false,
+"made": [
+"gathering"
+],
+"used": [
+"leach acorns"
+]
+},
+{
+"n": "acorn meal",
+"kg": 1,
+"food": 1.0,
+"raw": 0.3,
+"cook": true,
+"keep": 12.4,
+"off": false,
+"made": [
+"leach acorns"
+],
+"used": []
+},
+{
+"n": "antler",
+"kg": 1.5,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"hunting"
+],
+"used": [
+"make a horn"
+]
+},
+{
+"n": "beaver pelt",
+"kg": 0.7,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"hunting"
+],
+"used": []
+},
+{
+"n": "clappers",
+"kg": 0.5,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"make clappers"
+],
+"used": []
+},
+{
+"n": "horn",
+"kg": 0.5,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"make a horn"
+],
+"used": []
+},
+{
+"n": "castoreum",
+"kg": 0.2,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"hunting"
+],
+"used": []
+},
+{
+"n": "timber",
+"kg": 25,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"fell"
+],
+"used": [
+"make clappers",
+"handcart",
+"charcoal",
+"wooden plough",
+"tent",
+"harness",
+"crude tool",
+"crude weapon",
+"copper tool",
+"salting tub",
+"barrel",
+"chest"
+]
+},
+{
+"n": "stone",
+"kg": 25,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"quarry"
+],
+"used": [
+"crude tool",
+"gill nets"
+]
+},
+{
+"n": "withies",
+"kg": 10,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": 33.8,
+"off": false,
+"made": [
+"cut withies"
+],
+"used": [
+"pack",
+"fishing rod",
+"wicker trap",
+"creel",
+"basket",
+"keep box",
+"hurdle",
+"dip net",
+"salting tub",
+"barrel"
+]
+},
+{
+"n": "hide",
+"kg": 3,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": 33.8,
+"off": false,
+"made": [
+"slaughter, hunting"
+],
+"used": [
+"pack",
+"bedroll",
+"tent",
+"harness"
+]
+},
+{
+"n": "tallow",
+"kg": 1,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": 33.8,
+"off": false,
+"made": [
+"slaughter, hunting"
+],
+"used": [
+"make tallow lights"
+]
+},
+{
+"n": "drying meat",
+"kg": 1,
+"food": 0.6,
+"raw": 0.32,
+"cook": true,
+"keep": null,
+"off": false,
+"made": [
+"dry meat"
+],
+"used": []
+},
+{
+"n": "salt meat",
+"kg": 1,
+"food": 0.57,
+"raw": 0.24,
+"cook": true,
+"keep": 33.8,
+"off": false,
+"made": [
+"salt meat",
+"hard cure meat"
+],
+"used": [
+"hard cure meat"
+]
+},
+{
+"n": "smoking meat",
+"kg": 1,
+"food": 0.6,
+"raw": 0.32,
+"cook": true,
+"keep": null,
+"off": false,
+"made": [
+"smoke meat"
+],
+"used": []
+},
+{
+"n": "smoked meat",
+"kg": 1,
+"food": 1.2,
+"raw": null,
+"cook": false,
+"keep": 9.7,
+"off": false,
+"made": [
+"smoking meat"
+],
+"used": []
+},
+{
+"n": "offal",
+"kg": 1,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": 1.0,
+"off": true,
+"made": [],
+"used": []
+},
+{
+"n": "tallow light",
+"kg": 0.2,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"make tallow lights"
+],
+"used": []
+},
+{
+"n": "copper ore",
+"kg": 3,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"mine"
+],
+"used": [
+"smelt"
+]
+},
+{
+"n": "copper",
+"kg": 1,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"smelt"
+],
+"used": [
+"wooden plough",
+"copper tool",
+"coin",
+"copper hook"
+]
+},
+{
+"n": "coin",
+"kg": 0,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"coin"
+],
+"used": []
+},
+{
+"n": "crude tool",
+"kg": 1.5,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"crude tool"
+],
+"used": []
+},
+{
+"n": "copper tool",
+"kg": 1.5,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"copper tool"
+],
+"used": []
+},
+{
+"n": "crude weapon",
+"kg": 1.5,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"crude weapon"
+],
+"used": []
+},
+{
+"n": "pack",
+"kg": 2,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"pack"
+],
+"used": []
+},
+{
+"n": "handcart",
+"kg": 0,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"handcart"
+],
+"used": []
+},
+{
+"n": "wooden plough",
+"kg": 25,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"wooden plough"
+],
+"used": []
+},
+{
+"n": "harness",
+"kg": 12,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"harness"
+],
+"used": []
+},
+{
+"n": "bedroll",
+"kg": 3,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"bedroll"
+],
+"used": []
+},
+{
+"n": "tent",
+"kg": 18,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"tent"
+],
+"used": []
+},
+{
+"n": "rotting meat",
+"kg": 1,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [],
+"used": []
+},
+{
+"n": "hot-smoked fish",
+"kg": 1,
+"food": 0.69,
+"raw": null,
+"cook": false,
+"keep": 2.4,
+"off": true,
+"made": [
+"hot smoke fish"
+],
+"used": []
+},
+{
+"n": "hard-cured fish",
+"kg": 1,
+"food": 1.15,
+"raw": null,
+"cook": false,
+"keep": 25.5,
+"off": false,
+"made": [
+"hard curing salt fish"
+],
+"used": []
+},
+{
+"n": "hot-smoked meat",
+"kg": 1,
+"food": 0.9,
+"raw": null,
+"cook": false,
+"keep": 2.4,
+"off": true,
+"made": [
+"hot smoke meat"
+],
+"used": []
+},
+{
+"n": "hard-cured meat",
+"kg": 1,
+"food": 0.67,
+"raw": null,
+"cook": false,
+"keep": 33.8,
+"off": false,
+"made": [
+"hard curing salt meat"
+],
+"used": []
+},
+{
+"n": "cord",
+"kg": 1,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"twist cord",
+"dress and spin"
+],
+"used": [
+"hand line",
+"set lines",
+"snares",
+"gill nets",
+"dip net",
+"sack"
+]
+},
+{
+"n": "flax",
+"kg": 1,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"pull flax"
+],
+"used": [
+"ret flax"
+]
+},
+{
+"n": "retted flax",
+"kg": 1,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"retting flax"
+],
+"used": [
+"dress and spin"
+]
+},
+{
+"n": "flax seed",
+"kg": 1,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"pulling flax"
+],
+"used": []
+},
+{
+"n": "bone",
+"kg": 1,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [],
+"used": [
+"bone hook"
+]
+},
+{
+"n": "wicker trap",
+"kg": 2.5,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"wicker trap"
+],
+"used": []
+},
+{
+"n": "creel",
+"kg": 1,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"creel"
+],
+"used": []
+},
+{
+"n": "basket",
+"kg": 1.5,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"basket"
+],
+"used": []
+},
+{
+"n": "keep box",
+"kg": 8,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"keep box"
+],
+"used": []
+},
+{
+"n": "hurdle",
+"kg": 10,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"hurdle"
+],
+"used": []
+},
+{
+"n": "hand line",
+"kg": 0.05,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"hand line"
+],
+"used": []
+},
+{
+"n": "set line",
+"kg": 0.5,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"set lines"
+],
+"used": []
+},
+{
+"n": "bone hook",
+"kg": 0.005,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"bone hook"
+],
+"used": []
+},
+{
+"n": "copper hook",
+"kg": 0.005,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"copper hook"
+],
+"used": []
+},
+{
+"n": "snare",
+"kg": 0.008,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"snares"
+],
+"used": []
+},
+{
+"n": "gill net",
+"kg": 4,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"gill nets"
+],
+"used": []
+},
+{
+"n": "dip net",
+"kg": 1,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"dip net"
+],
+"used": []
+},
+{
+"n": "sack",
+"kg": 0.6,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"sack"
+],
+"used": []
+},
+{
+"n": "salting tub",
+"kg": 30,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"salting tub"
+],
+"used": []
+},
+{
+"n": "barrel",
+"kg": 25,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"barrel"
+],
+"used": []
+},
+{
+"n": "retting flax",
+"kg": 1,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"ret flax"
+],
+"used": []
+},
+{
+"n": "chest",
+"kg": 40,
+"food": 0.0,
+"raw": null,
+"cook": false,
+"keep": null,
+"off": false,
+"made": [
+"chest"
+],
+"used": []
+}
+],
+"rooms": [
+{
+"n": "small room",
+"st": "wattle",
+"floor": 6,
+"places": 2,
+"mat": [
+[
+"timber",
+36.0
+],
+[
+"withies",
+35.0
+]
+],
+"units": 6.0,
+"trade": ""
+},
+{
+"n": "small room",
+"st": "timber",
+"floor": 6,
+"places": 2,
+"mat": [
+[
+"timber",
+160.0
+],
+[
+"stone",
+60.0
+],
+[
+"withies",
+15.0
+],
+[
+"straw",
+75.0
+]
+],
+"units": 6.0,
+"trade": ""
+},
+{
+"n": "small room",
+"st": "stone",
+"floor": 6,
+"places": 2,
+"mat": [
+[
+"stone",
+1600.0
+],
+[
+"timber",
+40.0
+],
+[
+"straw",
+75.0
+]
+],
+"units": 40.0,
+"trade": "mason"
+},
+{
+"n": "medium room",
+"st": "timber",
+"floor": 12,
+"places": 4,
+"mat": [
+[
+"timber",
+270.0
+],
+[
+"stone",
+100.0
+],
+[
+"withies",
+25.0
+],
+[
+"straw",
+130.0
+]
+],
+"units": 15.0,
+"trade": "carpenter"
+},
+{
+"n": "medium room",
+"st": "stone",
+"floor": 12,
+"places": 4,
+"mat": [
+[
+"stone",
+2700.0
+],
+[
+"timber",
+70.0
+],
+[
+"straw",
+130.0
+]
+],
+"units": 90.0,
+"trade": "mason"
+},
+{
+"n": "hall",
+"st": "timber",
+"floor": 30,
+"places": 8,
+"mat": [
+[
+"timber",
+560.0
+],
+[
+"stone",
+210.0
+],
+[
+"withies",
+50.0
+],
+[
+"straw",
+260.0
+]
+],
+"units": 200.0,
+"trade": "carpenter"
+},
+{
+"n": "hall",
+"st": "stone",
+"floor": 30,
+"places": 8,
+"mat": [
+[
+"stone",
+5600.0
+],
+[
+"timber",
+140.0
+],
+[
+"straw",
+260.0
+]
+],
+"units": 250.0,
+"trade": "mason"
+}
+],
+"fit": [
+{
+"n": "beds",
+"about": "",
+"does": "housed when sleeping here, one a bed",
+"mat": [
+[
+"timber",
+1.0
+],
+[
+"straw",
+1.0
+]
+],
+"units": 1.0,
+"per": "bed",
+"trade": "",
+"spaces": 1
+},
+{
+"n": "a hearth",
+"about": "",
+"does": "warmth (burns timber), porridge and baking",
+"mat": [
+[
+"stone",
+20.0
+]
+],
+"units": 3.0,
+"per": "",
+"trade": "mason",
+"spaces": 1
+},
+{
+"n": "an owl hole",
+"about": "a gap left high in a barn's gable",
+"does": "a way in for a barn owl, which keeps the mice in the store down",
+"mat": [
+[
+"timber",
+0.1
+]
+],
+"units": 1.0,
+"per": "",
+"trade": "",
+"spaces": 0
+},
+{
+"n": "bins",
+"about": "",
+"does": "a store for dry goods (300 kg), off the damp floor",
+"mat": [
+[
+"timber",
+3.0
+]
+],
+"units": 1.0,
+"per": "",
+"trade": "",
+"spaces": 1
+},
+{
+"n": "a hand mill",
+"about": "",
+"does": "grinding grain by hand into meal (porridge, not bread)",
+"mat": [
+[
+"stone",
+2.0
+]
+],
+"units": 2.0,
+"per": "",
+"trade": "",
+"spaces": 1
+},
+{
+"n": "a granary floor",
+"about": "",
+"does": "grain, rye and beans raised and dry, off the damp (400 kg a space)",
+"mat": [
+[
+"timber",
+20.0
+]
+],
+"units": 4.0,
+"per": "",
+"trade": "",
+"spaces": 3
+},
+{
+"n": "a fire ring",
+"about": "",
+"does": "a fire in the open for warmth and cooking (burns timber)",
+"mat": [
+[
+"stone",
+4.0
+]
+],
+"units": 1.0,
+"per": "",
+"trade": "",
+"spaces": 1
+},
+{
+"n": "a stone oven",
+"about": "",
+"does": "baking bread in batches",
+"mat": [
+[
+"stone",
+60.0
+],
+[
+"timber",
+0.4
+]
+],
+"units": 12.0,
+"per": "",
+"trade": "mason",
+"spaces": 2
+},
+{
+"n": "an anvil and bellows",
+"about": "",
+"does": "a smithy: smelting and smithing",
+"mat": [
+[
+"stone",
+4.0
+],
+[
+"hide",
+2.0
+],
+[
+"timber",
+0.4
+]
+],
+"units": 4.0,
+"per": "",
+"trade": "smith",
+"spaces": 2
+},
+{
+"n": "a cellar",
+"about": "",
+"does": "food kept cool below the floor, out of the summer's heat and the frost (30 kg a space of the building's ground); grain, meal and salt take its damp",
+"mat": [
+[
+"timber",
+9.0
+]
+],
+"units": 6.0,
+"per": "",
+"trade": "mason",
+"spaces": 0
+},
+{
+"n": "dressed millstones",
+"about": "",
+"does": "an ox mill: an ox turns them (D2-61)",
+"mat": [
+[
+"stone",
+60.0
+]
+],
+"units": 10.0,
+"per": "",
+"trade": "mason",
+"spaces": 3
+},
+{
+"n": "a water wheel and leat",
+"about": "",
+"does": "a water mill: the river turns the millstones (D2-61); where fish run the river, its hatches (the gap) are set shut (full grinding, the fish held back) or open (half, the fish let past)",
+"mat": [
+[
+"timber",
+300.0
+],
+[
+"stone",
+140.0
+],
+[
+"copper",
+2.0
+]
+],
+"units": 250.0,
+"per": "",
+"trade": "carpenter",
+"spaces": 0
+},
+{
+"n": "stalls",
+"about": "",
+"does": "beasts housed in winter, one a stall: less fodder, dung kept, not driven off without coming in",
+"mat": [
+[
+"timber",
+2.0
+]
+],
+"units": 1.0,
+"per": "stall",
+"trade": "",
+"spaces": 2
+},
+{
+"n": "a woodshed",
+"about": "",
+"does": "a lean-to against the building: about 9,600 kg of timber and firewood kept dry",
+"mat": [
+[
+"timber",
+20.0
+],
+[
+"straw",
+15.0
+]
+],
+"units": 1.0,
+"per": "",
+"trade": "",
+"spaces": 0
+},
+{
+"n": "smoke racks",
+"about": "hurdles over a smouldering fire",
+"does": "a smokehouse: a set of racks holds about 250 kg hung over a smouldering fire, tended daily (a keeping smoke a night; a hard cure 3 nights in timber or stone); its fire can catch the house, a wattle one most",
+"mat": [
+[
+"withies",
+2.0
+],
+[
+"timber",
+2.0
+]
+],
+"units": 2.0,
+"per": "set",
+"trade": "",
+"spaces": 1
+},
+{
+"n": "a brine pan",
+"about": "a shallow pan over a furnace, for boiling salt",
+"does": "boiling brine from the spring beside it into salt (about 1 firewood a salt)",
+"mat": [
+[
+"copper",
+10.0
+],
+[
+"stone",
+4.0
+]
+],
+"units": 4.0,
+"per": "",
+"trade": "salter",
+"spaces": 2
+},
+{
+"n": "a vault",
+"about": "",
+"does": "a stone room of its own on the ground floor: 30 kg a space kept, safe from fire (D2-49)",
+"mat": [
+[
+"stone",
+3000.0
+]
+],
+"units": 30.0,
+"per": "",
+"trade": "mason",
+"spaces": 4
+},
+{
+"n": "a smoke loft",
+"about": "hooks in the roof over the hearth",
+"does": "hooks in the roof over the hearth: cured, salt and dried goods hung out of the damp and the flies (40 kg a space of the room's floor)",
+"mat": [
+[
+"timber",
+2.0
+]
+],
+"units": 1.0,
+"per": "",
+"trade": "",
+"spaces": 0
+}
+],
+"crops": [
+{
+"n": "grain",
+"seed": "grain",
+"gives": "grain",
+"share": 0.25,
+"growth": {
+"spring": 1.0,
+"summer": 1.0,
+"autumn": 0.5,
+"winter": 0.0
+},
+"hardy": false
+},
+{
+"n": "winter grain",
+"seed": "rye",
+"gives": "rye",
+"share": 0.33,
+"growth": {
+"spring": 1.0,
+"summer": 1.0,
+"autumn": 0.6,
+"winter": 0.1
+},
+"hardy": true
+},
+{
+"n": "legumes",
+"seed": "beans",
+"gives": "beans",
+"share": 0.17,
+"growth": {
+"spring": 0.8,
+"summer": 1.0,
+"autumn": 0.4,
+"winter": 0.0
+},
+"hardy": false
+},
+{
+"n": "flax",
+"seed": "flax seed",
+"gives": "flax",
+"share": 0.27,
+"growth": {
+"spring": 1.0,
+"summer": 1.0,
+"autumn": 0.5,
+"winter": 0.0
+},
+"hardy": false
+}
+],
+"year": 32,
+"units": {
+"summer": 7,
+"autumn": 6,
+"winter": 5,
+"spring": 6
+}
+}

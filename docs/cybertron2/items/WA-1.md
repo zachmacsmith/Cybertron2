@@ -7,8 +7,11 @@ state: active
 created: "2026-12-08"
 seq: 128
 parent: ["W-112"]
+relates: ["L-156"]
 next: proposal written (proposals/goods_with_identity.md, discussion); Zach to read it; its 6 open questions; then step 1 waits on the stored replays (OA-1)
 notes: started
+pins: [{"version": "overhaul", "want": "redesign", "said": "Ping the bug fixes. Redesign yes. Yeah move L-106 as well.", "on": "2027-01-02", "by": "critic"}]
+relates_why: ["L-156: maybe the same idea returning (found by a model, checked by critic, 27 Dec): Generalises the deferred locked chest and key into goods with identity"]
 started: 8 Dec
 table: in_progress
 touched: 8 Dec

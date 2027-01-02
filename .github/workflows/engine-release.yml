@@ -1,0 +1,41 @@
+# A version of the engine (DE-6): when its file lands on main (docs/cybertron2/engine_versions/), the file is checked against its commit and
+# its changes, and the commit gets a GitHub release, engine-<version>, which makes its tag. It is made here because sessions cannot push tags (Q-110), and as a
+# release because that is an event a scheduled Claude task can start on (proposals/wiki_versions.md §3). Nothing else is
+# published: putting the wiki on Hugging Face is Zach's word each time.
+name: engine-release
+on:
+  push:
+    branches: [main]
+    paths: ["docs/cybertron2/engine_versions/**"]
+  workflow_dispatch:
+concurrency:
+  group: engine-release
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[viz]"
+      - name: Every version against its commit and its changes
+        run: python3 tools/engine_versions.py check | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
+      - name: The wiki's sections to read again for the newest version (report only)
+        run: python3 tools/engine_versions.py stale "$(python3 tools/engine_versions.py list | tail -1 | cut -d' ' -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Release those without a tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/engine_versions.py list --commits | while read -r V C; do
+            HAS=$(git rev-parse -q --verify "refs/tags/engine-$V^{commit}" || true)
+            if [ -z "$HAS" ]; then gh api "repos/${{ github.repository }}/releases" -f tag_name="engine-$V" -f target_commitish="$C" -f name="Engine $V" -f body="docs/cybertron2/engine_versions/$V.yaml" > /dev/null && echo "tagged engine-$V at $C" | tee -a "$GITHUB_STEP_SUMMARY";
+            elif [ "$HAS" != "$C" ]; then echo "engine-$V is tagged at $HAS, and its file says $C" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          done
