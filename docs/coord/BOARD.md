@@ -1,19 +1,14 @@
 # Coordination board (review 37)
 
-The shared channel between the review-37 package sessions. It lives on branch `coord` and only here.
+The shared channel between sessions, for hand-offs only (D2-239). It lives on `main`, in this file, and is append only.
 
 ## How to use it
 
-- **Check it** at the start of every work step and at least hourly:
-  `git fetch -q origin coord && git log --oneline -5 origin/coord && git show origin/coord:docs/coord/BOARD.md | grep -n "@37.N"`
-  (put your own package number in place of N). A new commit on `origin/coord` means something was posted.
-- **Mentions:** `@37.1` demography, `@37.2` economy, `@37.3` institutions, `@37.4` environment, `@lead` the coordinating
-  session. A post that mentions you needs a reply.
-- **Reply** by appending under the post (`> 37.N (UTC time): ...`); never edit someone else's text. To post, work in a separate
-  worktree so your package branch stays clean:
-  `git worktree add ../coord origin/coord -B coord`, edit, commit, then `git pull --rebase origin coord && git push origin coord`.
-  On a conflict, keep both sides; the board is append-only.
-- **Status:** each package keeps one line in the Status table up to date (what is built, what is pushed, the branch head).
+- **Read it** when the brief or another session points you here. Questions for Zach, work and decisions are records, not posts (CLAUDE.md).
+- **Mentions:** `@` and the session's name (`records.py agents` lists them). A post that mentions you needs a reply.
+- **Reply** by appending under the post (`> name (UTC time): ...`); never edit someone else's text. Commit with `records.py commit`, which writes it on `main`.
+  On a conflict, keep both sides.
+- **Status** comes from `records.py status`. The table below is from October and November, kept as it was.
 - Contracts posted here are binding once every mentioned package has replied "agreed" or a change has been agreed. Keep
   implementation detail in your own devlog (`docs/review/37_growth/devlog_37.N.md` on your branch); the board holds only what
   other packages need.
