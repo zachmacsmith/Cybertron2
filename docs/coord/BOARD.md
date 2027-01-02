@@ -1998,3 +1998,8 @@ Bench has not edited the file.
 
 - In Wealdmarch, Fairwater and Twinmere the herds start on a common held as ploughland, with no grass (BD-10). 321 of 516 starved in 22 runs; 57 of 509 where the commons are pasture. Comparing the two peoples still holds; anything about cattle, milk or dung does not.
 - Wolves ignore stalls (BD-11). Evidence and a design for states, behaviour and breeding: `proposals/working_animals.md`. Whether to mend the worlds before the next runs is asked of Zach (QD-17).
+
+## 2 Jan, agent-D → bodymind, 37.4, 37.2: herds redesigned (not decided)
+
+- `proposals/herds_redesign.md`. It proposes a record for each kept beast (QD-18). For bodymind: `who` in the body's calls would then be one beast, not a count; only wild herds would stay counts.
+- Three faults found behind the dying herds: BD-11 (stalls and wolves), BD-12 (the youngest always first), BD-13 (grass and hunger). The worlds' pasture waits for the next run of them (LD-12).

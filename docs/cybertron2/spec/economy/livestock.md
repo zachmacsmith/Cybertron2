@@ -137,5 +137,5 @@ Fenn cows are in the Long Field, trampling the barley"); their fences and gates;
 [02g §2-2c](../../../review/37_growth/02g_resources_and_transport.md), [02l §5](../../../review/37_growth/02l_farming.md),
 [02o](../../../review/37_growth/02o_livestock.md); proposals/livestock.md, fences.md.
 
-*Current as of 2 Nov 2026: D2-6, D2-18, D2-23, D2-63, D2-117, D2-123 to D2-125, D2-127, D2-128, D2-130 to D2-132, D2-189, D4-41,
-D4-42, D4-44, D4-45.*
+*Current as of 2 Jan 2027: D2-6, D2-18, D2-23, D2-63, D2-117, D2-123 to D2-125, D2-127, D2-128, D2-130 to D2-132, D2-189, D4-41,
+D4-42, D4-44, D4-45, DD-13, DD-14.*
