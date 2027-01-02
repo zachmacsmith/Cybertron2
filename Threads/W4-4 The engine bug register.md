@@ -93,6 +93,7 @@ started
 - under it: [[BD-15 A village's land is cut to what its starting families need, not what…|A village's land is cut to what its starting families need, not what… (BD-15)]] (open)
 - under it: [[BD-16 People are told a dog will turn boar and other raiders, and can name…|People are told a dog will turn boar and other raiders, and can name… (BD-16)]] (open)
 - under it: [[BD-17 A cat is a good in the store|A cat is a good in the store (BD-17)]] (open)
+- under it: [[BD-18 the weir's scripted trial no longer begins the weir, so…|the weir's scripted trial no longer begins the weir, so… (BD-18)]] (open)
 - under it: [[BG-1 The engine reads its own sentences back as facts|The engine reads its own sentences back as facts (BG-1)]] (open)
 - under it: [[BG-2 The list of one's people marks kin dead for everyone in the village…|The list of one's people marks kin dead for everyone in the village… (BG-2)]] (open)
 - under it: [[BG-3 Maybe the morning message says who is Gone from here since, though…|Maybe: the morning message says who is "Gone from here since", though… (BG-3)]] (open)
@@ -152,4 +153,4 @@ started
 - [[BC-9 Hunting parties never form|Hunting parties never form (BC-9)]]
 - [[BC-10 Every household head is shown other households' rule breaches|Every household head is shown other households' rule breaches (BC-10)]]
 - [[BC-11 A herded herd stops trampling but the sign still says it is trampling|A herded herd stops trampling but the sign still says it is trampling (BC-11)]]
-- … and 57 more
+- … and 58 more
