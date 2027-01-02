@@ -21,4 +21,6 @@ updated: "2027-01-01"
 
 
 ## Mentioned by
+- [[QG-3 Whether every death is announced to those there and to the household…|Whether every death is announced to those there and to the household… (QG-3)]]
+- [[Proposal the body and the mind closed behind declared interfaces, as…|Proposal: the body and the mind closed behind declared interfaces, as…]]
 - [[82. The world list and the first journal rules what they found|82. The world list and the first journal rules: what they found]]

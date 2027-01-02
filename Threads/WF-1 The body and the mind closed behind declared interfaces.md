@@ -1,13 +1,15 @@
 ---
 id: WF-1
 kind: thread
-state: queued
+state: active
 updated: "2027-01-02"
 ---
 
 # The body and the mind closed behind declared interfaces (WF-1)
 
-*queued · bodymind · touched 2 Jan (365 days ago)*
+*active · bodymind · touched 2 Jan (365 days ago)*
+
+> **Next:** Zach chooses which of three ways the body and mind get one interface ([[QG-1 Which of three ways the body and the mind are brought behind one…|QG-1]]); then the first pull request, the body's questions
 
 ## What it is
 Zach, 2 Jan: 'rather than building yourself can you create another child chat of yours ... Probably a sub thread of the reteucturw?'; 'I guess first step is for this agent to map out all the current existing interfaz in and out of the body and mind and explore what are the best ways to consolidate them into an actual interface?' The spike
@@ -26,10 +28,16 @@ started
 ## Linked
 - parent: [[W-112 Priority thread b|Priority thread b (W-112)]]
 - under it: [[DF-3 Closing the body and the mind behind declared interfaces is the…|Closing the body and the mind behind declared interfaces is the… (DF-3)]] (live)
+- under it: [[QG-1 Which of three ways the body and the mind are brought behind one…|Which of three ways the body and the mind are brought behind one… (QG-1)]] (open)
+- under it: [[QG-2 Whether people simply know what is in their own home while they are…|Whether people simply know what is in their own home while they are… (QG-2)]] (open)
+- under it: [[QG-3 Whether every death is announced to those there and to the household…|Whether every death is announced to those there and to the household… (QG-3)]] (open)
 
 
 ## Mentioned by
 - [[DF-3 Closing the body and the mind behind declared interfaces is the…|Closing the body and the mind behind declared interfaces is the… (DF-3)]]
+- [[QG-1 Which of three ways the body and the mind are brought behind one…|Which of three ways the body and the mind are brought behind one… (QG-1)]]
+- [[QG-2 Whether people simply know what is in their own home while they are…|Whether people simply know what is in their own home while they are… (QG-2)]]
+- [[QG-3 Whether every death is announced to those there and to the household…|Whether every death is announced to those there and to the household… (QG-3)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[LF-5 The mind as its own system, closed inside as the body is, with one…|The mind as its own system, closed inside as the body is, with one… (LF-5)]]
 - [[Proposal a fever with causes, a course and ways to answer it, in…|Proposal: a fever with causes, a course and ways to answer it, in…]]

@@ -78,7 +78,7 @@ started
 - under it: [[WA-5 Levels of abstraction|Levels of abstraction (WA-5)]] (queued)
 - under it: [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]] (benched)
 - under it: [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]] (paused)
-- under it: [[WF-1 The body and the mind closed behind declared interfaces|The body and the mind closed behind declared interfaces (WF-1)]] (queued)
+- under it: [[WF-1 The body and the mind closed behind declared interfaces|The body and the mind closed behind declared interfaces (WF-1)]] (active)
 
 
 ## Mentioned by

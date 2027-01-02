@@ -99,7 +99,7 @@
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]] (active)
 - [[WE-1 Records reach main by themselves|Records reach main by themselves (WE-1)]] (active)
-- [[WF-1 The body and the mind closed behind declared interfaces|The body and the mind closed behind declared interfaces (WF-1)]] (queued)
+- [[WF-1 The body and the mind closed behind declared interfaces|The body and the mind closed behind declared interfaces (WF-1)]] (active)
 - [[WR-1 Record-keeping to enforcement redesign|Record-keeping to enforcement redesign (WR-1)]] (active)
 
 ## Closed (113)
