@@ -181,6 +181,7 @@
 - [[L-10 Irrigation|Irrigation (L-10)]] (open)
 - [[LA-10 Plots changing hands|Plots changing hands (LA-10)]] (open)
 - [[LD-10 Road levels cleared track and made road, built from both ends, with…|Road levels: cleared track and made road, built from both ends, with… (LD-10)]] (open)
+- [[LF-10 The test bots look at only the first ten things they could do, in the…|The test bots look at only the first ten things they could do, in the… (LF-10)]] (open)
 - [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]] (open)
 - [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|Disease (mortality, the sick, immunity, nursing, a healer) (L-9)]] (open)
 - [[LA-9 Tests set a building's fields straight into the store|Tests set a building's fields straight into the store (LA-9)]] (open)
