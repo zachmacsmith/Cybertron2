@@ -22,6 +22,7 @@ conversation (28 Nov: "they shouldn't have the lines added on top, they should b
 
 ## Mentioned by
 - [[W-206 The craft lines triaged to soft limits by level, shorter for the 87…|The craft lines triaged to soft limits by level, shorter for the 87… (W-206)]]
+- [[Which acts a person sees a short list that grows with them, names…|Which acts a person sees: a short list that grows with them, names…]]
 - [[Each craft's lines by familiarity|Each craft's lines by familiarity]]
 - [[Brief each craft's description, what the act is for (W-207, D5-13)|Brief: each craft's description, what the act is for (W-207, D5-13)]]
 - [[The craft lines, by familiarity (D5-12, W-206; draft for Zach)|The craft lines, by familiarity (D5-12, W-206; draft for Zach)]]

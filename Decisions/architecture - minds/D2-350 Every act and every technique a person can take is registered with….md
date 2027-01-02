@@ -25,6 +25,7 @@ conversation (24 Nov: "we should add new actions, and each action should require
 - [[DV-2 A craft a person brought by marriage from their birth house|A craft a person brought by marriage from their birth house (DV-2)]]
 - [[QA-5 Whether every feature declares a manifest|Whether every feature declares a manifest (QA-5)]]
 - [[Acts on animals a few general acts, said in natural words, and the…|Acts on animals: a few general acts, said in natural words, and the…]]
+- [[Which acts a person sees a short list that grows with them, names…|Which acts a person sees: a short list that grows with them, names…]]
 - [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[Proposal world generation as one history, with pins met in the loop|Proposal: world generation as one history, with pins met in the loop]]

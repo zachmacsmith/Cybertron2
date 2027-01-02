@@ -77,7 +77,7 @@
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]  
   next: Zach: how people cross a river (QD-8), the size at which it becomes parcels (QD-7), day or night travel (QD-6)
 - [[WD-3 Cats and dogs|Cats and dogs (WD-3)]]  
-  next: Zach: how acts on animals are made (QD-31), and wait, track and with (QD-32)
+  next: Zach: acts on animals (QD-31), wait, track and with (QD-32), which acts a person sees (QD-33)
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  

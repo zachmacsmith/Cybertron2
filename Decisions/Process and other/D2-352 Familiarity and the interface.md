@@ -31,6 +31,7 @@ conversation (24 Nov: "Ok maybe aware doesn't need the full interface you took t
 - [[Q-230 Whether some of the 87 crafts everyone knows|Whether some of the 87 crafts everyone knows (Q-230)]]
 - [[W-109 The prompt's interface restored|The prompt's interface restored (W-109)]]
 - [[L-204 D5-2's 'every technique with what it does' not met|D5-2's 'every technique with what it does' not met (L-204)]]
+- [[Which acts a person sees a short list that grows with them, names…|Which acts a person sees: a short list that grows with them, names…]]
 - [[Each craft's lines by familiarity|Each craft's lines by familiarity]]
 - [[Brief each craft's lines by familiarity (W-205)|Brief: each craft's lines by familiarity (W-205)]]
 - [[Brief the craft lines triaged to soft limits (W-206)|Brief: the craft lines triaged to soft limits (W-206)]]
