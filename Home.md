@@ -74,7 +74,7 @@
 
 **agent-D**
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]  
-  next: Zach: the wheel's design (QD-12); then the barrow, handcart and ox cart on it, then boats
+  next: Zach: settle the wheel for barrow, handcart and ox cart, spinning wheel later (QD-12); then those three in…
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]  
   next: Zach: how people cross a river (QD-8), the size at which it becomes parcels (QD-7), day or night travel (QD-6)
 

@@ -12,7 +12,7 @@ updated: "2027-01-02"
 ## The question
 **The wheel: one skill, two sizes, bound with nothing, rawhide or copper; greased with tallow, loads tied with cord; and a spinning wheel**
 
-**Recommended:** yes, built together with hauling at home, which is where the demand for wheels comes from
+**Recommended:** yes, for barrow, handcart and ox cart, built with hauling at home; the spinning wheel waits for cloth or fine nets
 
 
 ## Linked

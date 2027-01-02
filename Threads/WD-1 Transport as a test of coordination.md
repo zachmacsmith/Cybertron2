@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach: the wheel's design ([[QD-12 The wheel one skill, two sizes, bound with nothing, rawhide or a…|QD-12]]); then the barrow, handcart and ox cart on it, then boats
+> **Next:** Zach: settle the wheel for barrow, handcart and ox cart, spinning wheel later ([[QD-12 The wheel one skill, two sizes, bound with nothing, rawhide or a…|QD-12]]); then those three in detail; then boats
 
 ## What it is
 Transport as a test of coordination: what people move and how in the runs, and which ways of moving goods need several parties to act together
