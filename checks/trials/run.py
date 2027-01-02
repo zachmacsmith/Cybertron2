@@ -1,4 +1,4 @@
-"""Run a trial at a level: python -m checks trials [NAME...] [--levels script,told] [--models claude-haiku-5-5] [--times N] [--out DIR] [--json FILE]
+"""Run a trial at a level: python -m checks trials [NAME...] [--levels script,told] [--models claude-sonnet-5-6] [--times N] [--out DIR] [--json FILE]
 
 Only the people the trial is about are played by the model; the rest are the engine's scripted bots, so a trial costs a few calls.
 The script level calls no model."""
@@ -57,7 +57,8 @@ def one(name, level, model, out, n=0) -> dict:
         def with_offers(w, who, *a, **k):
             out = plan(w, who, *a, **k)
             talk = a[0] if a else k.get("talk")
-            return {**out, "offers": t.offers[who]} if who in t.offers and w.d == 0 and not talk else out
+            mine = [{k: v for k, v in o.items() if k != "day"} for o in t.offers.get(who) or [] if o.get("day", 1) == w.d + 1]
+            return {**out, "offers": mine} if mine and not talk else out
         R.bot_plan = with_offers
     row = {"trial": name, "level": level, "model": model if level != "script" else "script", "n": n, "dir": str(d)}
     try:

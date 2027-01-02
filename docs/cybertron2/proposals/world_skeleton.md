@@ -302,12 +302,46 @@ aspects"). The idea, with the review session's working out:
 - **Inputs** are needs met or missed, and things that happen to it: a wound, a cold night, an infection, a remedy.
 - **A step** works out every change from the state as it stood, then applies them together, so the result does not depend on which
   condition was looked at first. What one condition does to another shows at the next step.
+- **A need's shortfall** goes to a condition, or to a modifier as shelter's does (DA-15).
 - **Consequences** are declared on the condition: less work, less milk, a smaller yield, a death, a sign others can sense, a line felt.
 - **How often** is declared. Today people, herds and wildlife all step once a day; a need may come due less often.
 - **A group** steps as one with a count, so a consequence may take one head and not all.
 - Never a feeling the person did not choose (the senses guide).
 
 Today hunger is written three ways: a person's, a herd's nights without enough, and a wild kind's share of what it needed.
+
+**The body grows inside and stays closed outside.** Zach, 2 Jan (spelling corrected): "the internals of people's bodily functions could grow
+in complexity over time as I add new diseases or different health requirements ... in a way that does interact with the world but is
+somewhat enclosed to editing that internal system itself". The review session's working out, not decided:
+
+| Crosses the edge | What |
+|---|---|
+| in | what was eaten or drunk; work done; the night (cold, sheltered, slept); a wound; an exposure (close to the sick, foul water, a bite); a remedy or care |
+| out | what it needs now; how much it can do; what the person feels; what others can sense; that it died; what it gives off to others |
+
+- **Already decided (DA-14, 8 Dec):** the body is apart from the person, written only by its own processes, and read three ways: felt lines to oneself,
+  signs to others, full state to analyses. The table and rules here add to that; [mind_and_body.md](mind_and_body.md) compares the two.
+- **In play, nothing outside asks which condition a person has** (analyses may). Work asks how much they can do, never whether they are wounded. What others know
+  comes only as signs, so this agrees with public facts: what shows is public, the cause is not.
+- **Inside, conditions meet through a few shared amounts** (strength, reserves, warmth, and the like; decided, DF-2, with a named
+  link only where really needed), and do not name each other. A fever
+  lowers strength and raises the food needed; so does a wound; the two together need no rule. Otherwise every new disease must be written
+  against all the others. A special pairing may be written inside the body where it truly matters.
+- **A disease has two halves.** What it does to a body is inside. How it travels (water, rats, closeness) is the world's: it ends in an
+  exposure at the edge.
+- **The test:** a new disease is one file inside the body and its words, with no edit outside, if it uses the exposures and effects there
+  are. A new kind of exposure or need (thirst) adds one line to the edge, and that is a change to look at.
+- **The main risk is choosing the wrong shared amounts,** since every condition is built on them. Start with very few, and try them on paper
+  against hunger, a wound, a pregnancy, a fever and old age before building.
+- **One body for people and beasts** lets a disease pass between them and hunger be written once. The cost: a change made for people can change herds,
+  so each kind says which conditions it can have, and the herds' results are checked when the body changes.
+- **How features plug in is learned here.** Zach pinned that features should be pluggable, "not yet sure how". Build the body and living things, add a
+  fever and a named dog, write down each list they had to join, and design the plug-in from that. New features use the lists from the start,
+  since agents copy the style they find; existing ones move when touched.
+- **Today** people's hunger, wounds and missed meals are read directly in the night's step, yields, signs, the prompt, the household book and
+  foraging, and a death from hunger is worked out in the night's step. What they want to know comes to the few things in the table.
+- **Still open:** which shared amounts; how clear-headed the body leaves the mind, as one of them. Beasts use the same
+  body (Zach, 2 Jan: "I think animals should share the same body system"). The mind, and the door between: [mind_and_body.md](mind_and_body.md).
 
 **Not fitted to bees.** Other features that could come, tried on paper:
 
@@ -409,6 +443,10 @@ measures), `spec/core/world_schema.md` (fields gain a level, a type and a unit),
 - **2 Jan 2027:** brought to main with Zach's yes, still under discussion. DA-19 to DA-22, DA-24 and DA-25 marked unconfirmed
   (QF-1; `docs/review/41_architecture/unconfirmed_rulings_2jan.md`). Nothing in the design changed.
 
+- **2 Jan 2027, compared:** section 11's body set beside DA-14, DA-15 and the overhaul's section 6, which it had not cited.
+- **2 Jan 2027, mind and body:** the body's risk, its sharing with beasts and how plug-ins are to be learned from it added; the mind in its own proposal.
+- **2 Jan 2027, last:** the body closed outside and free to grow inside, at Zach's wish; its edge and its shared amounts are proposals. Zach
+  pinned public facts, and features being pluggable with the how left open.
 - **2 Jan 2027, later still:** Zach confirmed types of thing for the overhaul ("1 yes"), and needs as one table ("5 definitely"), with
   needs by state and kind and living things as small state machines. Section 11 gains that and six features tried on paper, after "we
   don;t want to now overfit to bees as our example"; two of them changed the design. The details are the review session's, not decided.

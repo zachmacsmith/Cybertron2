@@ -8,7 +8,11 @@ Written by the agents at work on it, or by a model from the thread's entries whe
 
 **1. How people in the runs really move goods** (1 Jan). Zach wanted new transport to test cooperation, so we first had to know how goods move today and what goes unused. The weight limit turned out to bind hard, after Zach doubted a first reading that it did not. People with handcarts were told the wrong limit, and oxen were barely explained. We stopped measuring and started designing, because Zach asked for the fixes to be scoped and the next kinds of transport chosen.
 
-**2. Designing transport that several households must share** (1 Jan to 2 Jan, still under way). To choose the next ways of moving goods by the cooperation each one demands, and to fix how loads are packed.
+**2. Designing transport that several households must share** (1 Jan to 2 Jan). To choose the next ways of moving goods by the cooperation that using each one demands, and to fix how loads are packed. Journeys name their load, roads gained levels, wear and risk, and hauling heavy goods at home will cost labour. Zach said that sharing and hiring are already possible between people, so we stopped choosing by how a thing is used and started choosing by what it unlocks and who must make it.
+
+**3. Finding physical things whose making joins people** (2 Jan). To add vehicles that make new loads or places possible, or need materials and skills from several households. Wheels, the handcart and the ox cart were designed in detail. Hauling inside a village was put off. We turned to the animals that pull carts because Zach asked whether any animal could do such work, and runs showed nearly all cattle dying.
+
+**4. Making herds that can live and work** (2 Jan, still under way). To redesign cattle so that they can be fed, bred, trained and worked, after stored runs showed herds dying from hunger and wolves whatever people did.
 
 ## 1. How people in the runs really move goods
 
@@ -22,7 +26,29 @@ Planned and left: How far the faults held down handcart use was not measured; it
 
 ## 2. Designing transport that several households must share
 
-*To choose the next ways of moving goods by the cooperation each one demands, and to fix how loads are packed.*
+*To choose the next ways of moving goods by the cooperation that using each one demands, and to fix how loads are packed.*
+
+- 2.1 **Hauling heavy goods inside a village costs labour** Instead of: Free carrying at home (DD-8)
+  Why: Most weight moves at home, so carts and bridges had no use there
+- 2.2 **Roads with levels, priced by the land and worn by carts** Instead of: A fixed yes or no for a track (DD-9)
+  Why: Zach wanted upkeep by traffic, with condition and land setting the risk
+
+Planned and left: The ox cart's details, rafts and boats are sketched and not settled; they wait on the wheel. The sled is kept only as a cheap extra for snow and woods.
+22 other entries, mostly smaller work: records open WD-1 chapter 2 entries
+
+## 3. Finding physical things whose making joins people
+
+*To add vehicles that make new loads or places possible, or need materials and skills from several households.*
+
+- 3.1 **One ox may pull a cart with a smaller load** Instead of: always requiring two oxen (DD-12)
+  Why: Requiring two forced households to cooperate by a rule, which Zach had already rejected.
+
+Planned and left: Boats, ropes and pulleys in detail, and the barrow: boats come after cattle at Zach's word; the barrow waits for hauling at home.
+9 other entries, mostly smaller work: records open WD-1 chapter 3 entries
+
+## 4. Making herds that can live and work
+
+*To redesign cattle so that they can be fed, bred, trained and worked, after stored runs showed herds dying from hunger and wolves whatever people did.*
 
 
-5 other entries, mostly smaller work: records open WD-1 chapter 2 entries
+5 other entries, mostly smaller work: records open WD-1 chapter 4 entries
