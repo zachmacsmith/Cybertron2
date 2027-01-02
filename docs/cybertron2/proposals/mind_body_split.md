@@ -11,7 +11,7 @@ Zach, 2 Jan: "can you scope out specifically declaring the interface for body / 
 own distinct step for the overhaul that we could do before others?"
 
 Yes, it can come before the others. It moves code and changes nothing in play. Writes already go through one place; what is left is mostly reads: 46
-of the body's hidden state from 12 files, and about 21 of skill. Five pull requests. It waits only on the overhaul branch reaching main, since the
+of the body's hidden state from 12 files, and about 15 of skill. Five pull requests. It waits only on the overhaul branch reaching main, since the
 owners it builds on are there.
 
 ## What crosses today (the overhaul branch, 115e6968d)
@@ -22,7 +22,7 @@ owners it builds on are there.
 | the rule for how hunger moves | written 3 times | `night.py` (meals, cold), `features/wild/foraging.py` (poison), `settle.py` (a wound) |
 | how much a person can do | asked well already, by `units` and `yield_mult`, but worked out in `state.py`, `life.py` and `labour.py` | |
 | strength in a fight | read by field name | `settle._strength` |
-| skill (`s["know"]`) read or written directly | 21 in 13 files | the wild 5, `knowledge.py` 4, `life.py` 2 and others |
+| skill (`s["know"]`) read or written directly | 21 in 14 files, 6 of them in its own modules | `knowledge.py` 4 and `learning.py` 2 (its own); the wild 6, `here.py`, `life.py` and `settle.py` 2 each, three others |
 | a mind's store written by features and the core | `world.py` (birth), `roads`, `herds`, `life`, `things`, `layout`, `tags`, `verbs`, `foraging`, `hunting` | |
 | physics asking a mind | whether a landmark or way is known, practice at finding, familiarity with a kind | `roads`, `layout`, `things`, `hunting` |
 | the world read round the gateway | 73 | the wild 37, `book.py` 8, `perceive.py` 6, `signs.py` 5, others |
@@ -81,7 +81,7 @@ practice at a crossing or at finding, go here too, since physics uses them.
 |---|---|---|
 | 1 | **The body's questions:** `can`, `feels`, `shows`, `need`, `fate`, `whole`; the 46 reads moved; the body's sign rows into its folder | no read of a hidden field outside the body; a check fails a new one |
 | 2 | **The body's events:** `night`, `worked`, `hurt`, `exposed`; the three hunger rules made one place, the results as now | `harm` is called only from the body |
-| 3 | **Skill:** one module, its calls; the 21 direct uses moved | `s["know"]` named in one module |
+| 3 | **Skill:** one module, its calls; the 15 direct uses outside it moved | `s["know"]` named in one module |
 | 4 | **The mind:** `sensed` and `recall`; features' direct writes and the birth's moved; the eight fields on the person's record moved into the store | `s["mind"]` and those fields named only in the minds part |
 | 5 | **The gateway check** (LF-6): each of the 73 sorted into allowed (building the view), moved, or listed with a reason | the list may only shrink |
 
