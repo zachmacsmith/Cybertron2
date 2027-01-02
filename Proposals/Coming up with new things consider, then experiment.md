@@ -448,6 +448,7 @@ Since free looks are hardly used, the same chance is also rolled **without askin
 
 ## History
 
+- 2 Jan 2027: accepted in part: [[DD-31 Using a thing is never a discovery of its own|DD-31]] (Using a thing is never a discovery of its own: whoever can make it, or has one i).
 - 2 Jan 2027: accepted in part: [[DD-30 The aim of a craft dawns on a person by chance, likelier with each…|DD-30]] (The aim of a craft dawns on a person by chance, likelier with each piece they ho).
 - 2 Jan 2027: accepted in part: [[DD-29 What a discovery needs is written as always these, and any one of…|DD-29]] (What a discovery needs is written as always these, and any one of these sets; ea).
 - 2 Jan 2027, later that night: [[DD-28 Each idea and piece is one row with a description of it that a…|DD-28]]. Routes to fit rarity in place of "at least two"; a description for matching; always-and-one-of needs; many triggers sharing one total; the aim dawning from held pieces; tried in a second model. Broad and niche triggers added from Zach's next message.

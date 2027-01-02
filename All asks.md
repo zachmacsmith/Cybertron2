@@ -82,6 +82,7 @@
 - [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]] (open)
 - [[Q-45 The generation redesign|The generation redesign (Q-45)]] (open)
 - [[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|Whether confinement to Here and Mind is enforced by a check rather… (QA-45)]] (open)
+- [[QD-45 Whether a knack stays as a further thing to find before a craft can…|Whether a knack stays as a further thing to find before a craft can… (QD-45)]] (open)
 - [[QA-44 How the 33 worlds without the wild layer|How the 33 worlds without the wild layer (QA-44)]] (open)
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]] (open)
 - [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]] (open)

@@ -20,7 +20,11 @@ started
 
 ## Linked
 - parent: [[WD-5 Learning and discovery|Learning and discovery (WD-5)]]
+- under it: [[DD-31 Using a thing is never a discovery of its own|Using a thing is never a discovery of its own (DD-31)]] (live)
+- under it: [[QD-45 Whether a knack stays as a further thing to find before a craft can…|Whether a knack stays as a further thing to find before a craft can… (QD-45)]] (open)
 
 
 ## Mentioned by
+- [[DD-31 Using a thing is never a discovery of its own|Using a thing is never a discovery of its own (DD-31)]]
+- [[QD-45 Whether a knack stays as a further thing to find before a craft can…|Whether a knack stays as a further thing to find before a craft can… (QD-45)]]
 - [[Coming up with new things consider, then experiment|Coming up with new things: consider, then experiment]]
