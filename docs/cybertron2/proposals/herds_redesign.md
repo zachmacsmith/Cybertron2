@@ -288,6 +288,8 @@ About twenty files read herds today. The old counts go entirely (DR-1).
 
 ## History
 
+- 2 Jan 2027: accepted in part: DD-20 (Each animal comes to know the people who tend it, so it strays less and one pers).
+- 2 Jan 2027: accepted in part: DD-19 (Animals fatten on good feed and last longer hungry, give meat by their condition).
 - 2 Jan 2027: accepted in part: DD-16 (People can take a whole herd to another place on purpose: animals are named amon).
 - 2 Jan 2027: accepted in part: DD-15 (Each kept animal is a record of its own, with its own body, age, training and ow).
 - 2 Jan 2027, last: Zach decided DD-15, DD-16 and DD-17, and asked for fattening (§3b) and animals that know people (§3c). Leading a herd on purpose was never decided or built before: D2-127 covers only one found loose on a road, D2-128 how many a drover holds.
