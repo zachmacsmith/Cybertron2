@@ -155,6 +155,7 @@
 - [[LA-19 Herding's last outside reads|Herding's last outside reads (LA-19)]] (open)
 - [[LR-19 Ploughing uses only one's own oxen unless another's are named|Ploughing uses only one's own oxen unless another's are named (LR-19)]] (open)
 - [[L-18 An institution's stamp on coin|An institution's stamp on coin (L-18)]] (open)
+- [[LD-18 Wonderings that point at a craft the sought one rests on|Wonderings that point at a craft the sought one rests on (LD-18)]] (open)
 - [[LR-18 Signs that carry between places, such as distant smoke, added as data|Signs that carry between places, such as distant smoke, added as data (LR-18)]] (open)
 - [[L-17 Aims (cybertron 1's goals, edited)|Aims (cybertron 1's goals, edited) (L-17)]] (open)
 - [[LA-17 The set things' owner into the wild, with the laid gear and the take…|The set things' owner into the wild, with the laid gear and the take… (LA-17)]] (open)

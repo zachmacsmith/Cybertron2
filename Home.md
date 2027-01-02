@@ -81,7 +81,7 @@
 - [[WD-5 Learning and discovery|Learning and discovery (WD-5)]]  
   next: Zach: more than one way to a discovery (QD-43), the aim dawning from held pieces (QD-44), which acts a person…
 - [[WD-6 A trial of discovery|A trial of discovery (WD-6)]]  
-  next: six live runs playing (three worlds, goal and none, 12 days each); publish each when it stops; analyse who…
+  next: Zach: knacks (QD-45); then mend the two design faults the runs showed and run the copper world longer
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  

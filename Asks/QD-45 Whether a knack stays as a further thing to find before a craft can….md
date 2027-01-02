@@ -21,3 +21,8 @@ updated: "2027-01-02"
 
 ## Linked
 - parent: [[WD-6 A trial of discovery|A trial of discovery (WD-6)]]
+
+
+## Mentioned by
+- [[WD-6 A trial of discovery|A trial of discovery (WD-6)]]
+- [[Coming up with new things consider, then experiment|Coming up with new things: consider, then experiment]]
