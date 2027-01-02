@@ -29,7 +29,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (67)
+### Standing (68)
 
 **Animals**
 
@@ -116,6 +116,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Property**
 
+- A village's land is cut to what its starting families need, not what lies within a day's reach, so nothing beyond about 11 to 23 plots can be grazed, mown or cleared (BD-15; engine, suspected, large; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
 - A thief can be named to the household by accident (BC-27; engine, suspected, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 
 **Signs**
@@ -213,4 +214,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:a84a29eec4-->
+<!--made:bf5f7241f7-->
