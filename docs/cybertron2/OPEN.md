@@ -396,6 +396,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QC-3~~<!--r:101698--> | **(Closed 1 Jan: merged 1 Jan as pull request 207.)** **Whether to merge the records tooling on claude/records-build: one sweep for the checks, loose notes on threads, and the now page with work in flight, waits and past plans** | | Zach |
 | QC-4<!--r:53c4f9--> | **Whether the sweep of the records runs weekly by itself, or when the critic's brief says enough is new** | | Zach |
 | ~~QC-5~~<!--r:3c54a1--> | **(Closed 2 Jan: merged as pull request 208.)** **Whether to merge pull request 208: what Zach wants pinned to engine versions, moved on his words, and settled before a release** | | Zach |
+| QC-6<!--r:5a7ec7--> | **Whether to merge pull request 209: the engine's version registry and the wiki read changes and bugs from the records** | | Zach |
 
 ## Offers and promises
 
