@@ -7,6 +7,7 @@ state: open
 created: "2027-01-02"
 seq: 220
 parent: ["W-112"]
+next: "Narrowed 2 Jan after Zach asked why it has to be every feature: a new feature can join every list (its state, allowed writes and prompt lines still cannot be joined); existing features move only when touched. Waits on Zach"
 suggested: [{"version": "overhaul", "want": "redesign", "why": "the mechanism is half built on the branch; finishing it is what lets new things be added in one folder", "on": "2027-01-02", "by": "review"}]
 table: deferred
 ---

@@ -140,7 +140,15 @@ it, and who may read it.
 4. **An act returns a result, not a sentence** (20). Small, and time within the day, effort and counted refusals wait on it.
 5. **Needs as one table** (15). Already ruled by Zach; the body's redesign writes into it.
 
-Proposed for the overhaul, as suggestions until Zach says so: LF-1, LF-2, LF-3, LF-4 and WA-10. All five redo parts the overhaul already
+**2 Jan, later.** Zach: "1 yes, 4 definitely, 5 definitely". LF-1, LF-4 and WA-10 are pinned. He asked why 2 has to be so, and how certain 3
+is. Looked at again, both were put too strongly:
+- **2 (LF-2).** It need not be every feature. In the replay of 95 commits, plugging in everything moved 18 to 33 in one folder: some gain,
+  and calls by name are easier to follow. What is needed is that a *new* feature can join each list; existing ones move when touched.
+- **3 (LF-3).** The principle is his and sound. "The soil goes back to the parcel" is not certain: fertility is kept for each holder's part of a
+  field, only farming changes it, and anyone can already ask for it. The sure part is to stop counting reads of public facts as faults.
+- **The test** is no longer bees alone (`world_skeleton.md` §11).
+
+Proposed for the overhaul at first, as suggestions until Zach says so: LF-1, LF-2, LF-3, LF-4 and WA-10. All five redo parts the overhaul already
 rebuilt or planned, so they fit DR-10. For the version after: signs that carry between places (LR-18), with layers as its frame (QA-47).
 
 **The order:** 4 and 3 are small and independent. 1 comes before 2, or every plug-in point is shaped round the feature that needed it

@@ -7,6 +7,7 @@ state: open
 created: "2027-01-02"
 seq: 221
 parent: ["W-112"]
+next: "2 Jan, Zach asked how certain: the principle yes, moving the soil no (fertility is kept per holder's part of a field, and only farming changes it). Proposed: a rule on what is counted, settled with QF-1, and no move of the soil. Waits on Zach"
 suggested: [{"version": "overhaul", "want": "redesign", "why": "Zach's own objection of 10 Dec, never carried to the branch; small, and undoes a wrong turn", "on": "2027-01-02", "by": "review"}]
 table: deferred
 ---
