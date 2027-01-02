@@ -1,6 +1,6 @@
 # Herds redesigned: what killed them, what is a bug, and the scope of the new one
 
-**Status:** partly accepted: DD-15 (each kept animal a record), DD-16 (whole herds taken to other places; winter grass feeds nothing). Asks: QD-20 (fattening, winter), QD-21 (knowing people). Design only. Takes in DD-13 (work by strength) and DD-14 (growing up).
+**Status:** partly accepted: DD-15 (each kept animal a record), DD-16 (whole herds taken to other places; winter grass feeds nothing), DD-19 (fattening, and winter), DD-20 (animals know people). Design only. Takes in DD-13 (work by strength) and DD-14 (growing up).
 **Owner:** agent-D (author). Cattle are 37.2's, the herd code 37.4's, the body bodymind's (WF-1).
 **Thread:** WD-1. The evidence, the states and the behaviours are in [working_animals.md](working_animals.md); this file says how it is put together and built.
 
@@ -115,7 +115,7 @@ Zach, 2 Jan: could people take the herd to neighbouring fields, or "herding them
 - **Failing** (under 0.2): cannot work; 25% a day to die.
 - Within a herd the strong eat first, so the weak fall behind. That picks who dies, with no rule about calves.
 
-### 3b. Fattening, and winter (QD-20)
+### 3b. Fattening, and winter (DD-19)
 
 Zach, 2 Jan: would better feed "fatten them up over time up to some amount (which is visible in that they look fatter) which allows them to last a good amount longer without food as they skinny down (maybe [it should] also give more food?)". Yes to all, with one thing added to keep it a challenge.
 
@@ -140,7 +140,7 @@ Zach, 2 Jan: would better feed "fatten them up over time up to some amount (whic
 - And a well kept herd doubles in three years, which is the room to grow Zach asked for.
 - **Kinds differ,** as rows: pigs fatten fastest and most, sheep and cattle slowly, horses little.
 
-### 3c. Knowing people (QD-21)
+### 3c. Knowing people (DD-20)
 
 Zach, 2 Jan: should herds "recognise people that lead / feed them more often and be less likely to stray", show it, and let those people lead more; built up over time, and differing by kind?
 
@@ -279,8 +279,7 @@ About twenty files read herds today. The old counts go entirely (DR-1).
 
 ## Open questions
 
-- Fattening, meat by condition, and winter out of doors (QD-20).
-- Animals knowing people (QD-21).
+- None for Zach; numbers to calibrate, by kind.
 
 ## Affects
 
