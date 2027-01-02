@@ -317,31 +317,39 @@ Zach: do they have to build tracks within a parcel; one a parcel, or between par
 
 **For coordination:** a sled pulled by one person lets a household manage alone, so by itself it lowers the need for others. The ox is what must be borrowed.
 
-## Which means of transport are worth adding (2 Jan)
+## Which means of transport are worth adding (2 Jan, rewritten the same day)
 
-Zach: "Is the sled worth adding? If so, are there any other potential types of transport we could consider? What are those that bring interesting coordination or capability mechanisms?"
+Zach first asked whether the sled is worth adding and what else would be. The first answer listed carrying for others and shared carts. He answered: "Carrying for others is already possible socially ... I'm asking about
+actual new things that unlock new capabilities, not ways of using things ... what's wrong with one person carrying more? It could also be helpful if it requires skills to build or specific resources to make, that makes more
+of an economy."
 
-**The test:** does it make people need someone else, wait for them, trust them, or plan for them? A thing one person uses alone to carry more fails it, however real.
+**The test, corrected.** A thing earns its place in one of two ways:
+1. **It unlocks something** nobody could move, or could move there, before.
+2. **Making it joins people up:** parts, materials and skills that no one house has. It does not matter that one person then uses it alone.
 
-**The sled fails it** as a thing of its own: one person uses it alone, and a handcart beats it on open ground. What it does that a cart cannot is reach into woods, and run on snow. The author withdraws "sleds from the start".
-**Instead, an ox with a harness can drag timber and stone at home,** through woods too, with no new item. The ox is what has to be borrowed. Sleds on snow wait for a world where winter hauling is the point.
+**Where things stand.** A handcart is 2 timber and one skill, so any house with a wood can make its own: it passes the first test and fails the second. The materials for real chains are in the engine already: copper comes
+from few places, tallow and hides from those with cattle, cord from those who grow flax.
 
-| | What it asks of people | New engine work | When |
+| Thing | Unlocks | Made from (first guess) | Who is joined |
 |---|---|---|---|
-| **Carrying for others** | trust: my goods leave with you, and you come back with the price | an agreement to deliver; in the spec, not in the code | first |
-| **Lifting together** | being at one place on one day: a beam, a millstone, a great kill no one can move alone | a thing with a least number of carriers | first |
-| **A shared cart** | turns, mending and blame for a thing many own | hardly any: a cart that belongs to several | first, with the ox cart |
-| **Ferry** | someone must be there; one keeper can hold everyone to ransom, until a bridge is built | a boat, and a service at a crossing | with rivers |
-| **Raft** | a crew, a season, and the weir owner's leave to pass | rafts; weirs opened | with rivers |
-| **Passing goods on** | a place between buys, stores and sells on, or keeps goods for others | keeping goods for someone; worlds of two days or more across | when worlds have places between |
-| **Horse and rider** | news that outruns goods: who knows a price or a raid first | horses, feed, two roads a day | later |
-| **Convoy** | going together for safety, and who pays the guards | danger on the way | with bandits |
-| **Canal, towpath, lock** | many villages build, one can block | much | later |
-| **Railway** | everyone's pieces must fit: one gauge, one timetable, pooled money | much | towns |
-| **Motor car or lorry** | fuel, parts and roads made by others | much | towns |
-| sled, wheelbarrow, better packs | nothing | little | no |
+| **Wheel** (a part) | everything below that rolls; later pulleys and gears | timber, 1 copper for the rim and pins; greased with tallow or it wears fast. Without copper: cheaper, breaks sooner | wood, copper, cattle |
+| **Wheelbarrow** | about 50 kg **on a plain path, with no track** | 1 wheel, 1 timber | the wheel's makers |
+| **Handcart** (changed) | 125 kg on a track | 2 wheels, 2 timber | the same |
+| **Ox cart** | 350 kg on a track | 2 stronger wheels, 8 timber, harness of hide | the same, and owners of oxen |
+| **Hide boat** | water; about 100 kg; light enough to carry home on the back | withies, 2 hides, tallow to seal it | cattle, willow |
+| **Plank boat** | water; 300 to 600 kg | timber, cord, tallow or pitch, copper nails | wood, copper, flax |
+| **Rope, pulley and windlass** | **things in one piece too heavy to lift:** long beams, millstones; so longer bridge spans and upper floors | much cord, a wheel, timber | flax, the wheel's makers |
+| **Barrel** (exists, unused) | **liquids** (brine, ale, oil), and goods kept dry on water | as now: timber, withies | whoever learns it |
+| **Sled** | woods, and roads under snow | 0.5 timber | nobody |
+| **Horse** (later) | **speed:** two roads a day | bred; eats grain | those with grain to spare |
 
-The first three add little new physics and ask the most of people. They are about who carries, not what with.
+**The wheel is the one to add first.** One new part, used by three things at once and by pulleys after. It can be traded by itself, it wears out, so the trade goes on, and a house without copper still has the poor version.
+
+**Cautions**
+- A chain joins people only if its materials or skills are in different hands. Where one village has wood, copper and cattle, it is only more steps. That is for the world's design.
+- It must still pay. A cart trip saves about 12 units (§2), so a cart that costs much over 60 units to make, with its copper, will seldom be made.
+- The sled is worth a cheap row, for snow and woods, and no more: it unlocks something and joins nobody.
+- Later things follow the same test: the railway and the motor car unlock load and speed, and bring coal, iron, fuel and parts.
 
 ## Alternatives considered
 
@@ -396,6 +404,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
   condition. A plain half raised from 30 to 60 units.
 - 2 Jan 2027, later: Zach: "surely sleds are slower". Yes: trips corrected by speed for sleds, carts and oxen.
 - 2 Jan 2027, later: **Zach agreed** to hauling at home (DD-8) and the roads (DD-9). He asked whether the sled is worth it and what else is: section added; the author now advises against the sled.
+- 2 Jan 2027, later: Zach: physical things, not ways of using them (DD-10), and making can be what joins people. "Which means of transport" rewritten: the wheel, boats, lifting gear.
 
 ## Sources
 
