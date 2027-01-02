@@ -72,9 +72,7 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
         A("fish by hand|angle|snare|cut withies|guard the field", "After a long wait at the water for little"), G("wicker trap"), H("rods_weave|funnel", .1),
         X("try:the river|try:water|leave:the river"), S(r"few fish|no fish|fish are (thin|few)", "You heard how poor the fishing was", p=.08),
         leads=(("must someone stand here all day for every fish?", "leave"),))
-    knack("knack_wicker", "the turn of a trap's mouth", "You have the way of it: the inner mouth is woven tight and springy, its points just closing.",
-          "how tight or springy to weave the funnel mouth of a fish trap so that it works; trying out a woven trap", "usual", X("shape:withies|try:water|join:withies"))
-    craft("wicker trap", "aim_wicker_trap", "rods_weave", "funnel", knack="knack_wicker")
+    craft("wicker trap", "aim_wicker_trap", "rods_weave", "funnel")
     aim("aim_keep_box", "a keep box", "Fish could be kept alive in the water, in a box of wicker, until they are wanted.",
         "a wicker box sunk in the water to keep caught fish alive and fresh", "usual",
         A("fish by hand|salt fish|angle", "With more fish than could be eaten"), A("fish by hand", "You left a fish penned in a pool, and found it living the next day", rep="same", p=.06),
@@ -87,9 +85,7 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
     aim("aim_weir", "a fish weir", "A fence across the river could turn all the fish into traps at its gap.",
         "a great fence of stakes and wattle across the river with traps in its gap to take the whole run of fish", "rare",
         A("fish by hand|trap in water|fence", "Looking across the water"), H("narrows_gather", .06), H("aim_wicker_trap", .02), X("try:the river|try:water"))
-    knack("knack_weir", "staking a river bed", "You have the way of it: the stakes go in leaning upstream, close set, the wattle let down to the bed.",
-          "how to set stakes firmly in a river bed against the current for a weir", "rare", X("try:the river|try:water|join:timber|join:stakes"))
-    craft("weir", "aim_weir", "narrows_gather", "funnel", "rods_weave", knack="knack_weir")
+    craft("weir", "aim_weir", "narrows_gather", "funnel", "rods_weave")
 
     piece("mesh", "a mesh stops what is too big for it", "Cord knotted in squares lets the water by, and stops whatever is bigger than the squares.",
           "knotting cord into an open mesh or net which lets water or air through but holds fish or birds", "usual",
@@ -103,9 +99,7 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
     aim("aim_gill_make", "a standing net", "A wall of mesh hung in open water would hold the fish that swim into it.",
         "a net hung in open water that fish swim into and stick in by the gills", "rare",
         A("fish by hand|angle|twist cord|trap in water", "Watching fish you could not reach"), H("mesh", .05), H("mesh|sinks_floats", .1), G("gill net"), X("try:water|try:the river"))
-    knack("knack_net", "an even mesh", "You have the way of it: every knot over the same flat stick, so all the squares are of one size.",
-          "how to knot a net evenly, all meshes the same size, with a gauge", "usual", X("join:cord|shape:cord"))
-    craft("gill nets", "aim_gill_make", "mesh", "sinks_floats", knack="knack_net")
+    craft("gill nets", "aim_gill_make", "mesh", "sinks_floats")
     aim("aim_dip_net", "a dip net", "A bag of mesh on a pole could lift fish out at the bank.",
         "a small hoop net on a pole for scooping fish up at the edge", "plain",
         A("fish by hand|angle|cut withies", "As a fish slid through your fingers"), H("mesh", .15), G("dip net"), X("join:cord|try:water"))
@@ -184,9 +178,7 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
     aim("aim_charcoal", "charcoal", "Wood could be charred on purpose, in a covered heap, and kept for a hotter fire.",
         "making charcoal: burning a heap of wood slowly under cover to get a better, lighter fuel", "usual",
         A("fell|firewood|clear|burn", "As you looked at how much wood a fire eats"), H("smothered_wood", .12), H("char_hot", .1), G("charcoal"), X("heat:timber|heat:wood"))
-    knack("knack_clamp", "tending a covered heap", "You have the way of it: the heap is closed wherever it breaks, and opened only when the smoke runs thin and blue.",
-          "how to keep a covered wood fire smouldering without letting it burn up, when to open it", "usual", X("heat:timber|heat:firewood|heat:wood"))
-    craft("charcoal", "aim_charcoal", "smothered_wood", knack="knack_clamp")
+    craft("charcoal", "aim_charcoal", "smothered_wood")
     piece("blown_fire", "a blown fire whitens", "A fire that is blown on goes from red to white.",
           "blowing air into a fire, with breath, wind or a skin bag, makes it much hotter: bellows", "usual",
           A("fire ring|hearth|bread|tend the smoke|hot smoke meat|make tallow lights", "As you blew up the fire"), S(r"wind|gale|storm", "The wind got into the fire and it roared white", p=.08), X("heat:hide|join:hide|heat:firewood|heat:timber|heat:charcoal"), A("slaughter", "You trod on a bladder by the fire, and the embers leapt", rep="same", p=.04),
@@ -198,9 +190,7 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
     aim("aim_smelt", "getting metal out of stone", "Metal could be got out of the green stone.",
         "copper or metal could be obtained from stone or ore, by any means: smelting", "rare",
         A("mine|crude tool|quarry", "As the green dust stained your hands"), H("metal_in_stone", .3), G("copper|copper tool|coin", "Wondering what the red metal was made from"), X("heat:copper ore|heat:green stone|heat:ore"))
-    knack("knack_smelt", "when to draw the metal", "You have the way of it: when the fire's edge burns green and the slag runs, it is time.",
-          "how long to heat the ore and when to draw the metal; signs in the fire that copper is ready", "rare", X("heat:copper ore|heat:green stone|heat:ore"))
-    craft("smelt", "aim_smelt", "craft:mine", "metal_in_stone", "blown_fire", one_of=(("char_hot",), ("smothered_wood", "closed_heat")), knack="knack_smelt")
+    craft("smelt", "aim_smelt", "craft:mine", "metal_in_stone", "blown_fire", one_of=(("char_hot",), ("smothered_wood", "closed_heat")))
     piece("metal_beats", "metal spreads under a blow", "The red metal does not break when it is struck: it spreads, and grows hard.",
           "copper can be hammered into shape on a stone and hardens as it is beaten", "usual",
           A("smelt|crude tool|mine", "As your tool struck the metal"), X("shape:copper|break:copper|heat:copper|break:coin|shape:coin"), G("copper tool|copper hook|coin"), S(r"copper", "You turned the red metal over in your hand", p=.05),
@@ -212,9 +202,7 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
     aim("aim_copper_tool", "a tool of metal", "A tool could be made of metal, and would keep an edge that stone does not.",
         "a hand tool, axe, knife or blade made of copper metal instead of stone", "usual",
         A("crude tool|fell|reap|crude weapon|mine", "As your tool went blunt again"), S(r"worn|blunt|broke", "You looked at your worn tool", p=.05), G("copper tool|copper"), H("metal_beats", .15), X("shape:copper"))
-    knack("knack_edge", "drawing out an edge", "You have the way of it: beat, warm, beat again, and the edge last of all.",
-          "how to hammer and re-heat copper without it cracking, to make a good edge", "usual", X("shape:copper|heat:copper"))
-    craft("copper tool", "aim_copper_tool", "metal_beats", "craft:smelt", knack="knack_edge")
+    craft("copper tool", "aim_copper_tool", "metal_beats", "craft:smelt")
     aim("aim_copper_hook", "hooks of metal", "A fish hook could be bent out of a sliver of metal, and not snap.",
         "fish hooks made of copper instead of bone", "plain",
         A("bone hook|angle|set lines|hand line", "As another hook snapped"), G("copper hook"), H("metal_beats", .1), X("shape:copper"))
@@ -253,9 +241,7 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
         "turning milk into a solid food which can be stored a long time: cheese", "usual",
         A("milk|salt meat|dry meat|care", "As the milk went to waste again"), S(r"sour|milk|rot", "You poured away the spoilt milk", p=.12), H("curd", .06), H("curd|press_dry", .12), G("cheese"), X("leave:milk|join:milk|heat:milk"),
         leads=(("must it all be drunk the day it is drawn?", "leave"),))
-    knack("knack_cheese", "turning the curd", "You have the way of it: the curd is cut small and warmed slowly, pressed, salted and turned every day.",
-          "how to treat curd: cutting, warming, pressing, salting and turning it so it does not go bad", "usual", X("break:milk|heat:milk|join:milk|join:salt|leave:milk|break:curd|shape:curd|join:curd"))
-    craft("cheese", "aim_cheese", "craft:milk", "curd", "press_dry", "craft:cellar", knack="knack_cheese")
+    craft("cheese", "aim_cheese", "craft:milk", "curd", "press_dry", "craft:cellar")
     piece("brine_dries", "the spring leaves white when it dries", "Where the bitter spring dries, or is boiled off, a white crust of salt is left.",
           "boiling or drying salty spring water or sea water leaves salt", "usual",
           A("do:gather|salt meat|bread|hearth", "As you wiped the white from the pot"), S(r"brine|salt spring|white crust|salt", "You licked your fingers by the spring", p=.1), X("heat:brine|heat:water|heat:spring|leave:brine|leave:water|heat:sea"), G("salt"),
@@ -292,9 +278,7 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
     aim("aim_barrel", "a barrel", "Shaped boards hooped at both ends would hold anything, wet or dry, and roll.",
         "a barrel of staves and hoops to store and carry wet or dry goods", "usual",
         A("salt meat|salt fish|boil salt|salting tub", "As you wished the tub had a second end"), W("", "When the load was too much to lift", .05), H("hoop_holds|boards", .05), G("barrel"), X("join:boards|join:timber"))
-    knack("knack_staves", "the belly of a stave", "You have the way of it: each board wide at the waist and narrow at the ends, bent over a fire.",
-          "how to shape and bend staves so that a barrel closes tightly", "usual", X("shape:timber|heat:timber|shape:boards|join:timber"))
-    craft("barrel", "aim_barrel", "hoop_holds", "boards", knack="knack_staves")
+    craft("barrel", "aim_barrel", "hoop_holds", "boards")
     piece("rollers", "what rolls is light to push", "A heavy thing set on something round goes along at a push.",
           "a load on rollers or wheels moves easily; round logs under a load", "usual",
           A("fell|clear for building|quarry|small room|repair", "As a log got away from you down the slope"), W("", "As you strained at a load that would not move", None), X("try:timber|try:log|try:stone|shape:timber|join:timber"), G("handcart"), A("fell", "A stone you were dragging rode up on a round branch, and ran", rep="same", p=.05),
@@ -313,9 +297,7 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
     aim("aim_hall", "a hall", "One roof could be raised wide enough for everyone at once.",
         "a great hall for the whole village to meet, eat or store in", "rare",
         A("medium room|do:meet|do:come|granary", "As you stood talking in the cold"), H("aim_medium|beam_post", .03), S(r"meeting|gather", "When there was nowhere for all to sit", p=.05), X("join:timber"))
-    knack("knack_truss", "raising a wide frame", "You have the way of it: the frames are pinned flat on the ground, and reared one by one.",
-          "how to lift and join big roof frames over a wide span", "rare", X("join:timber|try:timber"))
-    craft("hall", "aim_hall", "craft:medium room", "beam_post", knack="knack_truss")
+    craft("hall", "aim_hall", "craft:medium room", "beam_post")
     piece("arch", "stones leaning together hold each other up", "Stones set leaning to one another over a gap hold one another up, and bear weight.",
           "an arch or vault: wedge shaped stones over an opening support each other", "rare",
           A("wall|oven|quarry|cairn", "As you closed the top of it"), X("join:stone"), S(r"cave|ruin|rockfall", "You stood under two great stones that had fallen together", p=.1), H("dry_bond|closed_heat", .01), leads=(("what holds a stone up, with nothing beneath it?", "join"),))
@@ -343,9 +325,7 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
     aim("aim_plough", "a plough", "A great hoe could be dragged through the ground by beasts, and turn it over as it went.",
         "a plough: a tool pulled by oxen that turns the soil", "rare",
         A("dig a strip|hoe|sow|harness", "At the end of a long row"), H("turned_soil|shoulder_pull", .1), G("wooden plough"), X("try:ox|try:field|shape:timber"))
-    knack("knack_share", "the set of the blade", "You have the way of it: the blade goes in at a slant, and a board behind it lays the sod over.",
-          "the angle and shape of a plough's blade and board", "rare", X("shape:timber|try:field|shape:copper"))
-    craft("wooden plough", "aim_plough", "turned_soil", "metal_beats", "craft:smelt", knack="knack_share")
+    craft("wooden plough", "aim_plough", "turned_soil", "metal_beats", "craft:smelt")
     piece("water_falls", "water goes by the lowest way", "Standing water leaves by any cut lower than itself.",
           "water drains away through a ditch or channel dug lower than it", "plain",
           A("dig a strip|clear the leat|weed|hoe", "As your trench filled and ran"), S(r"flood|wet ground|standing water|waterlogged|rain", "You saw where the puddle found its way out", p=.08), X("try:field|break:ground|try:water|wet:ground"), leads=(("where would this water go, if it were let?", "try"),))
@@ -386,9 +366,7 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
     aim("aim_wheel", "a wheel the river turns", "The river could turn the millstones.",
         "a water wheel: using a river to turn a mill", "very rare",
         A("millstones|mill", "As the ox went round and round"), H("water_pushes|rollers", .03), H("aim_millstones|water_pushes", .08), X("try:the river|try:river|try:water"))
-    knack("knack_gear", "turning a turn on its side", "You have the way of it: pegs in one wheel catch the pegs of another set across it.",
-          "gears: pegs on wheels to carry the turning of a wheel round to the millstone", "very rare", X("join:timber|shape:timber"))
-    craft("water wheel", "aim_wheel", "water_pushes", "rollers", "craft:millstones", "craft:smelt", knack="knack_gear")
+    craft("water wheel", "aim_wheel", "water_pushes", "rollers", "craft:millstones", "craft:smelt")
 
     # ================================================================== the hunt, and hiding
     piece("downwind", "beasts smell before they see", "A beast that has the wind of you is gone; one that has not will let you come close.",
