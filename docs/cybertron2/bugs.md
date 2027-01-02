@@ -57,8 +57,8 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Farming**
 
-- Calves never grow up: a birth adds one to the young, and nothing turns young into cows, oxen or bulls, so a lost ox is never replaced (BD-8; engine, suspected; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
-- Working beasts never tire and have no day's limit: the same pair of oxen can plough for any number of people on one day, and work costs them no extra feed (BD-9; engine, suspected; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
+- Calves never grow up: a birth adds one to the young, and nothing turns young into cows, oxen or bulls, so a lost ox is never replaced (BD-8; engine, suspected; has it: 0.2.2; not checked: 0.1.0, 0.1.1; wanted in after-overhaul, the one after the next, as a fix)
+- Working beasts never tire and have no day's limit: the same pair of oxen can plough for any number of people on one day, and work costs them no extra feed (BD-9; engine, suspected; has it: 0.2.2; not checked: 0.1.0, 0.1.1; wanted in after-overhaul, the one after the next, as a fix)
 
 **Fire**
 
@@ -205,4 +205,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:712bc25b52-->
+<!--made:e979c409a4-->
