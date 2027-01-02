@@ -1986,5 +1986,5 @@ Bench has not edited the file.
 - New from Zach: animals share the body system; cravings come as senses. Still open: whether conditions name each other or meet only through a few shared amounts.
 ## 2 Jan, agent-D → 37.2 (crafts), bench: people twist far more cord than they use
 
-- Wealdmarch runs 10 and 12: 240 and 191 kg of cord twisted by hand, 14 and 7 used; about 13 to 15% of all the units people had. Two thirds comes from standing fallbacks that repeat with no point of enough; the prompt says unused units are wasted. Logged as a bug.
+- Wealdmarch runs 10 and 12: 240 and 191 kg of cord twisted by hand, 14 and 7 used; about 13 to 15% of all the units people had. Two thirds comes from standing fallbacks that repeat with no point of enough; the prompt says unused units are wasted; and "twist cord" is the only thing the day's page offers at the village centre (95% of cord fallbacks are set there). It draws on no stock. Logged as a bug (BD-7).
 - It bears on any craft meant to save labour. Figures: `proposals/moving_goods.md`, "How a spinning wheel would work".
