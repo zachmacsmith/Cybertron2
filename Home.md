@@ -74,9 +74,9 @@
 
 **agent-D**
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]  
-  next: waits on where travel happens (WD-2) before tracks and bridges go further; then who may close one (QD-4)
+  next: the ox cart design on two-ended tracks (moving_goods.md §2); who may close a track or bridge (QD-4); then the…
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]  
-  next: Zach: are places given by the designer or made by people (B for Society Eval, F as Cybertron's direction)…
+  next: Zach: day or night travel (QD-6) and where a river becomes water parcels (QD-7); the spec's road files are…
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  
@@ -192,8 +192,9 @@
 ## Queued and paused (37)
 [[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-73 Fishing, hunting and their materials developed together|W-73]] Fishing, hunting and their materials developed together, [[W-76 The timber economy|W-76]] The timber economy, [[W-85 The wave's integrated design|W-85]] The wave's integrated design, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed, [[W-112 Priority thread b|W-112]] Priority thread b, [[W-210 Design the first bicultural world|W-210]] Design the first bicultural world, [[W-211 Marchwater's first runs|W-211]] Marchwater's first runs, [[W-225 The Scattering, Fable 5.2 heads with Haiku 5.5 rest|W-225]] The Scattering, Fable 5.2 heads with Haiku 5.5 rest, [[W-230 Wealdmarch Sonnet 5.5 heads runs, one after the other, each to day…|W-230]] Wealdmarch Sonnet 5.5 heads runs, one after the other, each to day…, [[W-234 Repeat runs for spread|W-234]] Repeat runs for spread, [[W-235 Why World 1's Opus 5.6 village did so well|W-235]] Why World 1's Opus 5.6 village did so well, [[WA-4 The society layer and what the engine may know about a society|WA-4]] The society layer and what the engine may know about a society, [[WA-5 Levels of abstraction|WA-5]] Levels of abstraction, [[WA-6 Checks and CI for the overhaul|WA-6]] Checks and CI for the overhaul, [[WA-7 The overhaul's build plan|WA-7]] The overhaul's build plan, [[WA-11 Building wave 1 of the overhaul's build plan|WA-11]] Building wave 1 of the overhaul's build plan, [[WA-21 The locality queue|WA-21]] The locality queue, [[WV-4 The land generator redesigned, scoped|WV-4]] The land generator redesigned, scoped, [[WV-5 An audit for over-fitting|WV-5]] An audit for over-fitting, [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|WV-9]] A sweep of about 100 generated worlds, looked over for gaps, [[WV-12 Design (no build)|WV-12]] Design (no build)
 
-## Decided this week (27)
+## Decided this week (28)
 - [[D4-137 The sorter runs at most once a day, and only when a lead waits for it|The sorter runs at most once a day, and only when a lead waits for it (D4-137)]]
+- [[DD-2 Every road is one day long and joins two places|Every road is one day long and joins two places (DD-2)]]
 - [[DD-1 A journey names the load it takes|A journey names the load it takes (DD-1)]]
 - [[DF-1 Text one of our own agents drafts for Zach to paste is that agent's…|Text one of our own agents drafts for Zach to paste is that agent's… (DF-1)]]
 - [[D4-136 The trials' results are kept|The trials' results are kept (D4-136)]]
@@ -207,7 +208,6 @@
 - [[D4-128 The checks start with two steps, then stop to be judged|The checks start with two steps, then stop to be judged (D4-128)]]
 - [[DR-11 What Zach wants in an engine version is pinned to it, as an existing…|What Zach wants in an engine version is pinned to it, as an existing… (DR-11)]]
 - [[DR-10 The next engine version is the overhaul, its bug fixes, and redesigns…|The next engine version is the overhaul, its bug fixes, and redesigns… (DR-10)]]
-- [[DE-7 Every published run has page files, runsrunsite|Every published run has page files, `runs/<run>/site/` (DE-7)]]
 
 ## The world, by area
 - **agents**: [[agents - actions|actions]], [[agents - aims|aims]], [[agents - models|models]], [[agents - modifiers|modifiers]], [[agents - standing_orders|standing_orders]], [[agents - work|work]]

@@ -1,7 +1,7 @@
 ---
 id: docs/cybertron2/spec/world/edges.md
 kind: spec
-updated: "2026-10-23"
+updated: "2027-01-02"
 ---
 # Edges and travel
 
@@ -27,6 +27,7 @@ arrives, and decides there. Waypoints are real nodes.
   landmarks behaves as below.
 - [[D4-47 Some places start unexplored|D4-47]]: some places start unexplored: from where its road starts the way is seen only as an unexplored way; whoever follows it
   learns the place, and others learn it by being told or led there.
+- [[DD-2 Every road is one day long and joins two places|DD-2]]: Every road is one day long and joins two places; a longer journey goes from place to place, and what happens on the way (crossings, inns, tolls, meetings) happens in those places. A work on a road is built from its two ends, each at its own place
 
 ## Mechanics
 

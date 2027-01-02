@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach: are places given by the designer or made by people (B for Society Eval, F as Cybertron's direction); then [[QD-5 Whether roads hold nothing and every day of a journey ends in a…|QD-5]]
+> **Next:** Zach: day or night travel ([[QD-6 Travel by day or by night|QD-6]]) and where a river becomes water parcels ([[QD-7 Where a river stops being a border between parcels and becomes water…|QD-7]]); the spec's road files are 37.4's to update for [[DD-2 Every road is one day long and joins two places|DD-2]]
 
 ## What it is
 Where travel happens: whether anything takes place on a road, or only in places a day apart, and where rivers lie
@@ -25,11 +25,18 @@ started
 - parent: [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
 - relates: [[L-33 Growth to towns fixed nodes, faster edges, reach by place|Growth to towns: fixed nodes, faster edges, reach by place (L-33)]]
 - relates: [[L-105 Forays as their own track|Forays as their own track (L-105)]]
-- under it: [[QD-5 Whether roads hold nothing and every day of a journey ends in a…|Whether roads hold nothing and every day of a journey ends in a… (QD-5)]] (open)
+- under it: [[DD-2 Every road is one day long and joins two places|Every road is one day long and joins two places (DD-2)]] (live)
+- under it: [[LD-3 One continuous land, where people make the places|One continuous land, where people make the places (LD-3)]] (open)
+- under it: [[QD-5 Whether roads hold nothing and every day of a journey ends in a…|Whether roads hold nothing and every day of a journey ends in a… (QD-5)]] (closed)
+- under it: [[QD-6 Travel by day or by night|Travel by day or by night (QD-6)]] (open)
+- under it: [[QD-7 Where a river stops being a border between parcels and becomes water…|Where a river stops being a border between parcels and becomes water… (QD-7)]] (open)
 
 
 ## Mentioned by
+- [[DD-2 Every road is one day long and joins two places|Every road is one day long and joins two places (DD-2)]]
 - [[QD-5 Whether roads hold nothing and every day of a journey ends in a…|Whether roads hold nothing and every day of a journey ends in a… (QD-5)]]
-- [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
+- [[QD-6 Travel by day or by night|Travel by day or by night (QD-6)]]
+- [[QD-7 Where a river stops being a border between parcels and becomes water…|Where a river stops being a border between parcels and becomes water… (QD-7)]]
+- [[LD-3 One continuous land, where people make the places|One continuous land, where people make the places (LD-3)]]
 - [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]

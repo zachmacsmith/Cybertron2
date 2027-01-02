@@ -137,9 +137,10 @@
 - [[Q4-7 What counts as a fair reason in a mechanic trial, and which mechanics…|What counts as a fair reason in a mechanic trial, and which mechanics… (Q4-7)]] (open)
 - [[QA-7 Whether each feature declares the state keys it writes and reads…|Whether each feature declares the state keys it writes and reads… (QA-7)]] (open)
 - [[QC-7 Whether to leave the loose past work unsorted, after the 50-item test…|Whether to leave the loose past work unsorted, after the 50-item test… (QC-7)]] (open)
+- [[QD-7 Where a river stops being a border between parcels and becomes water…|Where a river stops being a border between parcels and becomes water… (QD-7)]] (open)
 - [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|Whether the generator may shape the land, near where it is wanted, to… (QV-7)]] (open)
+- [[QD-6 Travel by day or by night|Travel by day or by night (QD-6)]] (open)
 - [[QA-5 Whether every feature declares a manifest|Whether every feature declares a manifest (QA-5)]] (open)
-- [[QD-5 Whether roads hold nothing and every day of a journey ends in a…|Whether roads hold nothing and every day of a journey ends in a… (QD-5)]] (open)
 - [[QV-5 Whether the generator should keep each parcel in one piece|Whether the generator should keep each parcel in one piece (QV-5)]] (open)
 - [[QA-4 Whether the overdue promotions|Whether the overdue promotions (QA-4)]] (open)
 - [[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|Whether the sweep of the records runs weekly by itself, or when the… (QC-4)]] (open)
@@ -156,7 +157,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (210)
+## Closed (211)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -337,6 +338,7 @@
 - [[Q-5 (Closed 2 Nov|(Closed 2 Nov (Q-5)]]
 - [[Q4-5 Whether the first journal rules earned going on|Whether the first journal rules earned going on (Q4-5)]]
 - [[QC-5 Whether to merge pull request 208|Whether to merge pull request 208 (QC-5)]]
+- [[QD-5 Whether roads hold nothing and every day of a journey ends in a…|Whether roads hold nothing and every day of a journey ends in a… (QD-5)]]
 - [[QE-5 Private answers in the morning's talk mostly never reach the person…|Private answers in the morning's talk mostly never reach the person… (QE-5)]]
 - [[QR-5 Whether commits on the overhaul branch that claim only to move code…|Whether commits on the overhaul branch that claim only to move code… (QR-5)]]
 - [[Q-4 (Closed 2 Nov|(Closed 2 Nov (Q-4)]]

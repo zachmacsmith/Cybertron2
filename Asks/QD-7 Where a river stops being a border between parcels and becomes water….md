@@ -1,18 +1,18 @@
 ---
-id: QD-5
+id: QD-7
 kind: ask
 state: open
 updated: "2027-01-02"
 ---
 
-# Whether roads hold nothing and every day of a journey ends in a… (QD-5)
+# Where a river stops being a border between parcels and becomes water… (QD-7)
 
 *open · agent-D*
 
 ## The question
 
 
-**Recommended:** yes: it is close to what was decided on one-day roads, and people are awake wherever something happens
+**Recommended:** yes: width belongs to the border; only water one needs a boat to cross is parcels
 
 
 ## Linked

@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** waits on where travel happens ([[WD-2 Where travel happens|WD-2]]) before tracks and bridges go further; then who may close one ([[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|QD-4]])
+> **Next:** the ox cart design on two-ended tracks (moving_goods.md §2); who may close a track or bridge ([[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|QD-4]]); then the river
 
 ## What it is
 Transport as a test of coordination: what people move and how in the runs, and which ways of moving goods need several parties to act together

@@ -202,6 +202,7 @@
 - [[LR-4 The behaviour check compares against the merge base of --base and…|The behaviour check compares against the merge base of --base and… (LR-4)]] (open)
 - [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|Rewinding or forking a run with an evening or a night's urgent call… (LA-3)]] (open)
 - [[LB-3 The behaviour CI job takes 10 to 15 minutes since 9 Dec|The behaviour CI job takes 10 to 15 minutes since 9 Dec (LB-3)]] (open)
+- [[LD-3 One continuous land, where people make the places|One continuous land, where people make the places (LD-3)]] (open)
 - [[LE-3 Comparing runs on the website|Comparing runs on the website (LE-3)]] (open)
 - [[LF-3 Facts of the world are public and only a rule's own bookkeeping is…|Facts of the world are public and only a rule's own bookkeeping is… (LF-3)]] (open)
 - [[LR-3 A thread has no log of reports|A thread has no log of reports (LR-3)]] (open)
