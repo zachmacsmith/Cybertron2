@@ -1,0 +1,13 @@
+---
+id: LF-4
+kind: deferred
+title: An act returns a result (done or refused, a code, the time and effort spent, what was moved), not a sentence other code reads
+owner: review
+state: open
+created: "2027-01-02"
+seq: 222
+parent: ["W-112"]
+suggested: [{"version": "overhaul", "want": "redesign", "why": "a planned wave nothing tracks; time within the day, already pinned, needs it", "on": "2027-01-02", "by": "review"}]
+table: deferred
+---
+**An act returns a result (done or refused, a code, the time and effort spent, what was moved), not a sentence other code reads**: The build plan's wave 3 (proposals/overhaul_build_plan.md step 3.1), left behind when the work moved to one long branch on 9 Dec, with no record of its own. Time within the day (LR-15, DA-7) needs the time and effort; refusals can then be counted. The words people read do not change. Whether it carries pieces is QA-40. Ledger idea 20
