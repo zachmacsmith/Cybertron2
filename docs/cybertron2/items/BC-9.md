@@ -17,6 +17,7 @@ reader_what: People can ask to hunt with others. The request is dropped without 
 seen: [{"run": "wealdmarch_4_ash-heads-fable52_reed-heads-opus55", "day": "15", "who": "Herbert", "version": "0.1.1", "commit": "2a8e87795d27", "note": "journal rule: 28 in this run", "on": "2027-01-01"}, {"run": "m5_opus56_s2312", "day": "31", "who": "Piers", "version": "0.1.0", "commit": "3672813beec4", "note": "journal rule: 12 in this run", "on": "2027-01-01"}, {"run": "m1b_sonnet55", "day": "45", "who": "Ralf", "version": "0.1.0", "commit": "008566ebe3cb", "note": "journal rule: 1 in this run", "on": "2027-01-01"}]
 size: large
 sources: ["docs/review/44_wiki_check/v0.1.0/faults.json"]
+suggested: [{"version": "overhaul", "want": "fix", "why": "large and confirmed; still in the newest engine", "on": "2027-01-02", "by": "critic"}]
 sure: confirmed
 sure_by: site, read in both engines 27 Dec
 type: engine
