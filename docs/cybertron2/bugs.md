@@ -29,7 +29,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (71)
+### Standing (72)
 
 **Animals**
 
@@ -65,6 +65,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Farming**
 
+- A crop's standing area is changed at night outside the step that should record it, so replaying the steps from the run's record gives a different field (BG-5; engine, suspected, small; not checked: 0.1.0, 0.1.1, 0.2.2)
 - Calves never grow up: a birth adds one to the young, and nothing turns young into cows, oxen or bulls, so a lost ox is never replaced (BD-8; engine, suspected; has it: 0.2.2; not checked: 0.1.0, 0.1.1; wanted in after-overhaul, the one after the next, as a fix)
 - Working beasts never tire and have no day's limit: the same pair of oxen can plough for any number of people on one day, and work costs them no extra feed (BD-9; engine, suspected; has it: 0.2.2; not checked: 0.1.0, 0.1.1; wanted in after-overhaul, the one after the next, as a fix)
 
@@ -217,4 +218,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:91d8aacb98-->
+<!--made:428ee18a61-->
