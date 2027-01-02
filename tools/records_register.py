@@ -6,7 +6,7 @@
   bug confirm B --why "..." | bug shut B --why "..." [--same-as B2]
   bugs [--version V] [--part P] [--open] [--json]
   change new "what, in a reader's words" --line frozen|next --type number|rule|message|fix --part P [--size headline|detail]
-         [--from X --to Y] [--fixes B,..] [--part-fixes "B: what is left"] [--guard TEST | "none: why"] [--touches T,..] [--commits C,..]
+         [--from X --to Y] [--fixes B,..] [--fulfils ID,..] [--part-fixes "B: what is left"] [--guard TEST | "none: why"] [--touches T,..] [--commits C,..]
   change import FILE.yaml --version V   |  change release V --line L      fills the version of that line's changes that have none
   changes [--version V] [--json]
   change-check --base REF [--body FILE]   a change to the engine's files names a change entry, or says "no change to the rules"
@@ -245,7 +245,7 @@ def change_new(a) -> int:
     items = R.load_items()
     it = {"id": R.next_id("E" + R.session_code()), "kind": "change", "title": a.what, "owner": R.agent_name(), "state": "made", "created": str(R.TODAY),
           "parent": R.as_list(a.parent), "line": a.line, "type": a.type, "part": a.part, "size": a.size, "from": getattr(a, "from"), "to": a.to, "label": a.label,
-          "fixes": R.as_list(a.fixes), "fixes_in_part": [a.part_fixes] if a.part_fixes else [], "guard": a.guard, "touches": R.as_list(a.touches),
+          "fixes": R.as_list(a.fixes), "fulfils": R.as_list(a.fulfils), "fixes_in_part": [a.part_fixes] if a.part_fixes else [], "guard": a.guard, "touches": R.as_list(a.touches),
           "commits": R.as_list(a.commits), "seq": _seq(items, "change"), "body": a.text}
     _save(it, opens=True)
     print(it["id"])
@@ -317,6 +317,7 @@ def problems(it, items) -> list:
         out.append(f"line is one of {', '.join(LINES)}")
     named = R.as_list(it.get("fixes")) + [x.split(":")[0].strip() for x in R.as_list(it.get("fixes_in_part"))]
     out += [f"fixes {b}, which is not a bug" for b in named if (items.get(b) or {}).get("kind") != "bug"]
+    out += [f"fulfils {x}, which is no record here" for x in R.as_list(it.get("fulfils")) if x not in items]
     if it.get("type") == "fix":
         if not named and not it.get("version"):
             out.append("a fix names the bug it fixes (--fixes, or --part-fixes \"B: what is left\")")
@@ -353,7 +354,12 @@ def change_check(base, body="") -> int:
 # ---------------------------------------------------------------------- reading
 def row(i, items, vs=None) -> str:
     b = items[i]
-    return f"{R.title_of(b)} ({i}; {b['type']}, {b['sure']}{', ' + b['size'] if b.get('size') else ''}; {summary(i, items, vs)})"
+    return f"{R.title_of(b)} ({i}; {b['type']}, {b['sure']}{', ' + b['size'] if b.get('size') else ''}; {summary(i, items, vs)}" + (f"; {wanted}" if (wanted := _wanted(i, items)) else "") + ")"
+
+
+def _wanted(i, items) -> str:
+    import records_pins
+    return records_pins.wanted(i, items)
 
 
 def pick(items, version="", part="", still=False) -> list:
@@ -401,10 +407,11 @@ def page(i, items) -> list:
         if it.get("from"):
             out.append(f"  {it.get('label') or 'from'}: {it['from']} to {it['to']}")
         out += [f"  fixes {b}: {R.title_of(items[b])}" for b in R.as_list(it.get("fixes")) if b in items]
+        out += [f"  brings {x}, which was wanted: {R.title_of(items[x])}" for x in R.as_list(it.get("fulfils")) if x in items]
         out += [f"  fixes in part {x}" for x in R.as_list(it.get("fixes_in_part"))]
         return out + [f"  {k}: {', '.join(R.as_list(it[k])) if isinstance(it[k], list) else it[k]}" for k in ("guard", "touches", "commits", "decision", "causes") if it.get(k)]
     out = [f"{R.title_of(it)} ({i})", f"  {it['type']} bug, {it['part']}; {it['sure']} ({it.get('sure_by', '')})" + (f"; {it['size']}" if it.get("size") else "")
-           + ("" if it.get("state") == "open" else "; shut" + (f": the same as {it['same_as']}" if it.get("same_as") else "")), "  " + summary(i, items)]
+           + ("" if it.get("state") == "open" else "; shut" + (f": the same as {it['same_as']}" if it.get("same_as") else "")), "  " + summary(i, items), *([f"  {w}"] if (w := _wanted(i, items)) else [])]
     ev = [(s.get("on", ""), f"seen in {s.get('run', 'a run')}" + (f", day {s['day']}" if s.get("day") else "") + (f", {s['who']}" if s.get("who") else "")
            + f" (engine {s['version']}{', ' + s['commit'] if s.get('commit') else ''})" + (f": {s['note']}" if s.get("note") else "")) for s in as_rows(it.get("seen"))]
     ev += [(c.get("on", ""), f"{'in' if c['has'] == 'yes' else 'not in'} {c['version']}, read at {c.get('where', '')} by {c.get('by', '')}") for c in as_rows(it.get("checked"))]
@@ -504,7 +511,7 @@ def add_parsers(sub):
     p.add_argument("--type", required=True, choices=TYPES["change"])
     p.add_argument("--part", required=True, choices=PARTS)
     p.add_argument("--size", default="detail", choices=SIZES["change"])
-    for f in ("from", "to", "label", "fixes", "part-fixes", "guard", "touches", "commits", "parent", "text"):
+    for f in ("from", "to", "label", "fixes", "fulfils", "part-fixes", "guard", "touches", "commits", "parent", "text"):
         p.add_argument("--" + f, default="")
     p = s.add_parser("import")
     p.add_argument("file")

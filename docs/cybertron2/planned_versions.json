@@ -1,0 +1,15 @@
+[
+ {
+  "name": "overhaul",
+  "about": "The engine's overhaul, its bug fixes, and redesigns only of parts the overhaul already rebuilds",
+  "expected": "0.2.0",
+  "takes": [
+   "fix",
+   "redesign"
+  ]
+ },
+ {
+  "name": "after-overhaul",
+  "about": "New features, kept out of the overhaul; to be named when Zach says what it is for"
+ }
+]

@@ -42,7 +42,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Building**
 
-- A member who chooses to sleep at home sleeps outdoors when the beds are full (BC-6; engine, confirmed, large; has it: 0.1.0, 0.1.1)
+- A member who chooses to sleep at home sleeps outdoors when the beds are full (BC-6; engine, confirmed, large; has it: 0.1.0, 0.1.1; wanted in overhaul, the next version, as a fix)
 - A guest who finds no bed sleeps outdoors and is not told why (B4-2; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
 - What a builder knows of a weir's cost is a small river's: on a large river it costs two and a half times as much (B4-13; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
 - A mended house still shows "a fresh crack" beside "is sound" (BC-8; interface, confirmed, some; has it: 0.1.0, 0.1.1)
@@ -75,7 +75,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Households**
 
-- Households are not told reliably that a child has grown, and caring for the youth is refused with a wrong reason (BC-7; interface, confirmed, large; has it: 0.1.0, 0.1.1)
+- Households are not told reliably that a child has grown, and caring for the youth is refused with a wrong reason (BC-7; interface, confirmed, large; has it: 0.1.0, 0.1.1; wanted in overhaul, the next version, as a fix)
 - Every household head is shown other households' rule breaches (BC-10; engine, confirmed, small; has it: 0.1.0, 0.1.1)
 - The dead keep running their standing rules, and can die twice (BC-14; engine, confirmed, small; has it: 0.1.0, 0.1.1)
 - Resending the plan at talk time adds the household's rules a second time (BC-17; engine, confirmed, small; has it: 0.1.0, 0.1.1)
@@ -84,7 +84,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Hunting**
 
-- Hunting parties never form: companions on a hunt are silently dropped (BC-9; engine, confirmed, large; has it: 0.1.0, 0.1.1)
+- Hunting parties never form: companions on a hunt are silently dropped (BC-9; engine, confirmed, large; has it: 0.1.0, 0.1.1; wanted in overhaul, the next version, as a fix)
 - "make snares" tends the household's line instead (BC-19; interface, confirmed, small; has it: 0.1.0, 0.1.1)
 
 **Knowledge**
@@ -93,7 +93,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Memory**
 
-- A person whose model changes loses the memory they wrote, most often on becoming head (B4-5; engine, confirmed, large; has it: 0.1.1; not checked: 0.1.0)
+- A person whose model changes loses the memory they wrote, most often on becoming head (B4-5; engine, confirmed, large; has it: 0.1.1; not checked: 0.1.0; wanted in overhaul, the next version, as a fix)
 - A memory over its limit is cut off and the person is not told (B4-6; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
 - A Haiku villager's memory of a stretch is cut at 150 words, mid-sentence, and they are not told (B4-17; interface, suspected, some; has it: 0.1.1; not checked: 0.1.0)
 - Childhood memories are not shown to most models (BC-28; engine, confirmed, some; has it: 0.1.0, 0.1.1)
@@ -120,8 +120,8 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Talk**
 
-- A person's fourth private message in one reply is dropped without a word (B4-9; engine, suspected, large; has it: 0.1.1; not checked: 0.1.0)
-- A private answer given in the morning's talk mostly never reaches the person who asked (BC-24; engine, confirmed, large; has it: 0.1.0, 0.1.1)
+- A person's fourth private message in one reply is dropped without a word (B4-9; engine, suspected, large; has it: 0.1.1; not checked: 0.1.0; wanted in overhaul, the next version, as a fix)
+- A private answer given in the morning's talk mostly never reaches the person who asked (BC-24; engine, confirmed, large; has it: 0.1.0, 0.1.1; wanted in overhaul, the next version, as a fix)
 - "Here today" leaves out the people one is dealing with (BC-4; interface, confirmed, some; has it: 0.1.0, 0.1.1)
 - Spoken and private words past 600 letters are cut off without a word (B4-7; interface, suspected, small; has it: 0.1.0; probably has it: 0.1.1)
 - The evening does not say how many private messages are left (BC-26; interface, confirmed, small; has it: 0.1.0, 0.1.1)
@@ -147,28 +147,28 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Births**
 
-- Children born in a run grow up without a goal (BC-34; engine, confirmed, large; has it: 0.1.0; does not have it: 0.1.1)
+- Children born in a run grow up without a goal (BC-34; engine, confirmed, large; has it: 0.1.0; fixed: 0.1.1)
 
 **Farming**
 
-- Ploughing a sown field destroys the crop (BC-35; engine, confirmed, large; has it: 0.1.0; does not have it: 0.1.1)
+- Ploughing a sown field destroys the crop (BC-35; engine, confirmed, large; has it: 0.1.0; fixed: 0.1.1)
 
 **Food**
 
-- Hungry people are not told a household rule kept the food back (BC-38; interface, confirmed, some; has it: 0.1.0; does not have it: 0.1.1)
-- A rule to keep some food back keeps too much (BC-39; engine, suspected, some; has it: 0.1.0; does not have it: 0.1.1)
+- Hungry people are not told a household rule kept the food back (BC-38; interface, confirmed, some; has it: 0.1.0; fixed: 0.1.1)
+- A rule to keep some food back keeps too much (BC-39; engine, suspected, some; has it: 0.1.0; fixed: 0.1.1)
 
 **Illness**
 
-- Rats cause sudden illness at full strength in every home (BC-36; engine, confirmed, some; has it: 0.1.0; does not have it: 0.1.1)
+- Rats cause sudden illness at full strength in every home (BC-36; engine, confirmed, some; has it: 0.1.0; fixed: 0.1.1)
 
 **Property**
 
-- Claiming someone's house or herd gives full rights to it (BC-37; engine, suspected, some; has it: 0.1.0; does not have it: 0.1.1)
+- Claiming someone's house or herd gives full rights to it (BC-37; engine, suspected, some; has it: 0.1.0; fixed: 0.1.1)
 
 **Travel**
 
-- Overloaded travellers can never set out (BC-40; engine, confirmed, some; has it: 0.1.0; does not have it: 0.1.1)
+- Overloaded travellers can never set out (BC-40; engine, confirmed, some; has it: 0.1.0; fixed: 0.1.1)
 
 ## Design questions the sweep raised (not faults)
 
@@ -198,4 +198,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:77343c1c95-->
+<!--made:d807c6dcd4-->

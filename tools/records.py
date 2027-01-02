@@ -14,6 +14,7 @@ Agents' verbs (each one call; see .claude/skills/records/SKILL.md):
   sweep | sweep --finish   (by hand: tools/records_sweep.py)
   returns [--since DATE] | returns --take ANSWERS   (ideas that come back: tools/records_returns.py)
   bug new|seen|check|confirm|shut | bugs [--version V] | change new|import|release | changes   (tools/records_register.py)
+  pin ID --for next|after|later | version [NAME] | version new|release NAME                         (tools/records_pins.py)
   tree ID | area NAME | find WORDS | surface ID | status [--owner O] [--differ] | brief | digest
   new KIND --title T [--owner O] [--parent P] [--text X] [field=value ...]
   set ID field=value ...  |  link ID EDGE OTHER [--reason R]  |  close ID --by agent|zach|default|relayed [--note N]
@@ -820,6 +821,11 @@ def cmd_brief(web):
     import records_hooks
     for t in records_hooks.missed():
         print(f"! Your context was summarised before {t}'s chapter was written. While the summary is fresh: python3 tools/records.py chapter {t}")
+    import records_sweep
+    if me == records_sweep.SWEEPER:
+        why = records_sweep.due(web.items)
+        if why:
+            print(f"! A sweep is due: {why}. When nothing of Zach's waits on you: python3 tools/records.py sweep (two agents of the middle model)")
     import records_flags
     flags = records_flags.pooled(records_flags.for_me(records_flags.load()))
     if flags:
@@ -1180,6 +1186,7 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
         raise SystemExit(f"commit: two versions are still in {', '.join(marked)}: settle the lines between <<<<<<< and >>>>>>>")
     for_code = text(code, {} if rec else p) if code else ""                                    # refused, if it is, before anything is sent
     landed = True
+    noted = {os.path.basename(f)[:-3]: parse_item(git("show", f"{'origin/main' if off else 'HEAD'}:{f}")).get("next", "") for f in staged if f.startswith(os.path.relpath(ITEMS, ROOT) + "/W")}
     if rec:
         git("reset", "-q", "--", *rec)
         landed = _straight_to_main(rec, text(rec, p or {"threads": threads}))
@@ -1197,6 +1204,9 @@ def cmd_commit(msg, typ, thread, paths, body, builds):
         bring_up(rec)
     import records_history
     records_history.say_due(threads)
+    if noted:
+        import records_now
+        records_now.say(noted, load_items())
     return 0
 
 
@@ -1331,7 +1341,7 @@ def _attribution(agent: str = "") -> list:
 
 # ---------------------------------------------------------------------- land (WB-3; DR-2 (2); DE-5)
 # What a records-only pull request may hold: records-automerge.yml merges one that touches nothing else (`records scope`).
-RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides|histories|leads)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json)$"
+RECORD_RE = re.compile(r"^(docs/cybertron2/(items|agents|flags|spec|proposals|guides|histories|leads)/|docs/cybertron2/((OPEN|WORK|DECISIONS|README|bugs)\.md|run_threads\.yaml|published_runs\.json|planned_versions\.json)$"
                        r"|docs/coord/BOARD\.md$|docs/review/)")
 
 
@@ -1671,6 +1681,8 @@ def check(strict=False) -> int:
         if it["kind"] == "decision" and it.get("created", "") >= "2026-11-20" and not it.get("area") \
                 and "[no spec]" not in it.get("body", ""):
             soft.append(f"{it['id']}: a decision with no area")
+    import records_pins
+    hard += records_pins.problems(items)
     for f in hard:
         print("ERROR " + f)
     for f in soft:
@@ -2067,7 +2079,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("open", help="a thread, item, document or entry: one page, more on demand")
     s.add_argument("id")
-    s.add_argument("depth", nargs="?", default="page", choices=["page", "chapters", "chapter", "now", "entries", "threads", "links", "full"])
+    s.add_argument("depth", nargs="?", default="page", choices=["page", "chapters", "chapter", "now", "plans", "entries", "threads", "links", "full"])
     s.add_argument("rest", nargs="*", help="after chapter: its number, then entries; after chapters: full; after entries: all")
     sub.add_parser("why", help="FILE:LINE, a file, an id or words in the code: what led to it").add_argument("x")
     s = sub.add_parser("since", help="what changed on your threads since you last asked")
@@ -2121,7 +2133,10 @@ def main(argv=None) -> int:
     s.add_argument("old")
     s.add_argument("--by", required=True)
     s.add_argument("--part", default="", help="what no longer holds, when the rest does")
-    s = sub.add_parser("place", help="commits filed on the wrong thread, or on none, put on theirs")
+    s = sub.add_parser("loose", help="open items on no thread: writes a model's task, then --take puts each on its thread as a guess")
+    s.add_argument("--dir", default="")
+    s.add_argument("--take", default="")
+    s = sub.add_parser("place", help="commits filed on the wrong thread, or on none, put on theirs; an item's guess taken back (--on none) or put right")
     s.add_argument("entries", nargs="+")
     s.add_argument("--on", required=True)
     s.add_argument("--why", required=True)
@@ -2133,6 +2148,9 @@ def main(argv=None) -> int:
     s.add_argument("--dir", default="")
     import records_register
     records_register.add_parsers(sub)
+    import records_pins
+    records_pins.add_parsers(sub)
+    s.add_argument("--due", action="store_true", help="only say whether enough is new to be worth it")
     s = sub.add_parser("reply")
     s.add_argument("id")
     s.add_argument("text")
@@ -2283,6 +2301,9 @@ def _run(a) -> int:
         return {"flags": lambda: F.cmd_flags(a.x, a.all, a.sources), "flag": lambda: F.cmd_flag(a), "reply": lambda: F.cmd_reply(a.id, a.text, a.to),
                 "settle": lambda: F.cmd_end("settle", a.ids, a.why, a.asked), "reject": lambda: F.cmd_end("reject", a.ids, a.why),
                 "group": lambda: F.cmd_group(a.name, a.ids)}[c]()
+    if c in ("pin", "version"):
+        import records_pins
+        return records_pins.run(a)
     if c in ("bug", "bugs", "change", "changes", "change-check"):
         import records_register
         return records_register.run(a)
@@ -2291,17 +2312,17 @@ def _run(a) -> int:
         return records_precedents.cmd_precedent(a.question, a.n)
     if c == "sweep":
         import records_sweep
-        return records_sweep.cmd_sweep(a.dir, a.finish)
+        return records_sweep.cmd_sweep(a.dir, a.finish, a.due)
     if c == "returns":
         import records_returns
         return records_returns.cmd_returns(a.since, a.dir, a.take)
     if c in ("overruled", "replaced"):
         import records_overruled as V
         return V.cmd_overruled(a.since, a.dir, a.take) if c == "overruled" else V.mark(a.old, a.by, a.part) or 0
-    if c in ("history", "chapter", "place"):
+    if c in ("history", "chapter", "place", "loose"):
         import records_history as Y
         return {"history": lambda: Y.cmd_history(a.thread, a.dir, a.take), "chapter": lambda: Y.cmd_chapter(a.thread, a.file, a.same, a.mend, a.merge),
-                "place": lambda: Y.cmd_place(a.entries, a.on, a.why)}[c]()
+                "place": lambda: Y.cmd_place(a.entries, a.on, a.why), "loose": lambda: Y.cmd_loose(a.dir, a.take)}[c]()
     if c == "runs":
         import records_runs
         return records_runs.cmd_runs(a.thread, a.refresh)
