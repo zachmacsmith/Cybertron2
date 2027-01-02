@@ -20,6 +20,7 @@ those signs as written (signs.py)
 
 
 ## Mentioned by
+- [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]
 - [[Proposal the senses across every system|Proposal: the senses across every system]]
 - [[Events and their aftermath show themselves|Events and their aftermath show themselves]]
 - [[No invented acts in signs; one's beasts kept short|No invented acts in signs; one's beasts kept short]]

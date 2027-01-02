@@ -26,6 +26,7 @@ target.md §19 (the memory encapsulation) and contracts.md §5. It is also where
 
 
 ## Mentioned by
+- [[LF-5 The mind as its own system, closed inside as the body is, with one…|The mind as its own system, closed inside as the body is, with one… (LF-5)]]
 - [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]

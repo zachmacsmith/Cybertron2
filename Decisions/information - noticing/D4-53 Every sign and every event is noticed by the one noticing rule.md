@@ -23,6 +23,7 @@ the older bundles (crops, fields, pastures, wild land, herds, buildings, people,
 - [[Proposal crops grow by the season; can apart from works; what a…|Proposal: crops grow by the season; "can" apart from "works"; what a…]]
 - [[Every perceived line by the one noticing rule|Every perceived line by the one noticing rule]]
 - [[A beast one leads stays with one until let go|A beast one leads stays with one until let go]]
+- [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]
 - [[Signs for the newer systems|Signs for the newer systems]]
 - [[One noticing rule for every sign and event, each reaching as far as…|One noticing rule for every sign and event, each reaching as far as…]]
 - [[River signs the water as people sense it|River signs: the water as people sense it]]

@@ -29,6 +29,7 @@ conversation ("are these senses being given direct chances? Are they not using t
 - [[How much lies there heaps seen by their bulk, counted when attended…|How much lies there: heaps seen by their bulk, counted when attended…]]
 - [[A herd seen its sighting at the spec's own, and presence next door…|A herd seen: its sighting at the spec's own, and presence next door…]]
 - [[Hunting that pays a beginner, snares that are lifted, and predators…|Hunting that pays a beginner, snares that are lifted, and predators…]]
+- [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]
 - [[Proposal objects placed in the world|Proposal: objects placed in the world]]
 - [[One noticing rule for every sign and event, each reaching as far as…|One noticing rule for every sign and event, each reaching as far as…]]
 - [[River signs the water as people sense it|River signs: the water as people sense it]]

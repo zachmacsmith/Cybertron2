@@ -25,6 +25,7 @@ conversation ("Animals can add specific mechanisms / code but it should just be 
 - [[The engine as a small core and feature packages design specification|The engine as a small core and feature packages: design specification]]
 - [[Forays going out from the village and coming back|Forays: going out from the village and coming back]]
 - [[Methods and encounters people answer the wild by general methods…|Methods and encounters: people answer the wild by general methods…]]
+- [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]
 - [[Proposal wild behaviour, kinds composed of facets, each a module of…|Proposal: wild behaviour, kinds composed of facets, each a module of…]]
 - [[Proposal the wild layer, one general system for ecosystems and…|Proposal: the wild layer, one general system for ecosystems and…]]
 - [[Raiders, displacement and set works what every village meets|Raiders, displacement and set works: what every village meets]]
