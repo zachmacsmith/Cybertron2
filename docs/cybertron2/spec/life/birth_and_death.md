@@ -34,6 +34,8 @@ life/life_stages.md (D4-19).
 - D4-19, D4-20: short childhoods in days; one agent, one model, for life.
 - D4-117: in a world that gives its households models, a youth takes its household's model; a household founded in the run takes
   its founder's.
+- DF-4: The random death by fever is replaced by a real fever, built in the overhaul as an exception to DR-10: a person falls ill, is ill for a few days, some things make recovery likelier and some make it much worse, each state has signs for the sick person and for others, and it may end in death
+- DF-5: Most things that happen to people have some way for them to respond to it or affect it, and are not wholly out of their control
 
 ## Mechanics
 
