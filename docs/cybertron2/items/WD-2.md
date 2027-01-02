@@ -8,7 +8,7 @@ created: "2027-01-02"
 seq: 212
 parent: ["WD-1"]
 relates: ["L-33", "L-105"]
-next: "Zach, still thinking: places a day apart or not (QD-5); rivers between parcels"
+next: "Zach: are places given by the designer or made by people (B for Society Eval, F as Cybertron's direction); then QD-5"
 notes: started
 relates_why: ["L-33: reach across several places, the later step", "L-105: forays meet the same question of space"]
 started: 2 Jan
