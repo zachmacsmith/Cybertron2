@@ -404,6 +404,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QD-5~~<!--r:9fdfb2--> | **(Closed 2 Jan: DD-2.)** **Whether roads hold nothing and every day of a journey ends in a place, with tracks built from their two ends** | | agent-D |
 | QD-6<!--r:675cb6--> | **Travel by day or by night: by day one arrives for the evening; by night one goes without sleep and pays for it the next day; nobody sleeps on a road** | | agent-D |
 | QD-7<!--r:2a4beb--> | **Where a river stops being a border between parcels and becomes water parcels: when it can no longer be bridged and needs a boat** | | agent-D |
+| QD-8<!--r:347704--> | **How people cross a river at home: asked before the first crossing, then crossing by themselves while the river is no worse than they agreed to; loads limited without a bridge** | | agent-D |
 
 ## Offers and promises
 
