@@ -639,6 +639,7 @@ and correct them in place.**
 | DG-3<!--r:04573e--> | 2 Jan | **Every death is recorded, whatever its cause; who learns of it depends on how and where it happened: one far off has to be discovered, one in the night in the household is noticed by everyone in it** | conversation (2 Jan: "All death shoukd definitely be recorded, and noticing shoukd depend on how they die. If they die far off then no, they have to discover. If they die in the night in the household, then everyone shoukd be told becuase they notice.") | |
 | DD-14<!--r:11ce4b--> | 2 Jan | **A calf is grown at about half the time a person takes (about 12 days in a 64-day life), scaling with the lifespan setting. Number to calibrate** | conversation (2 Jan: "Yes to 2.") | |
 | DF-7<!--r:219d5a--> | 2 Jan | **The results of acts are built now, by the session building the body and the mind, as part of that build** | conversation (2 Jan: "Can you scope out the act results as a build then pass it on to the agent building right now with the appraise order") | |
+| DF-8<!--r:fec2e6--> | 2 Jan | **Zach pressing stop means only that he has a message to pass on; it says nothing about the work that was running, which goes on after his message is dealt with unless he says otherwise** | conversation (2 Jan: "Don't take me saying stop as anything about the specific things pressing the button just says stop when I want to pass on my next message. That is a quirk of the ui.") | |
 
 ## Directions (Zach's stated aims recorded in the notes; designs follow them; checked by 37.2, 22 Oct)
 
