@@ -2,7 +2,7 @@
 id: D2-247
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-02"
 ---
 
 # A process of bulk goods has a most it takes at once, not a least (D2-247)
@@ -17,7 +17,7 @@ conversation (20 Nov: "just as hearths should have 8 as a max for hanging meat, 
 
 
 ## Linked
-- parent: [[W-69 Nutrition worlds|Nutrition worlds (W-69)]]
+- parent: [[W-75 Gates checked and recipes shown|Gates checked and recipes shown (W-75)]]
 
 
 ## Mentioned by

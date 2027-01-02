@@ -34,7 +34,6 @@ started
 - under it: [[D2-281 Tanning comes in this build, with bark as a new good|Tanning comes in this build, with bark as a new good (D2-281)]] (live)
 - under it: [[D2-282 Standing rules support conditional actions conditioned on state…|Standing rules support conditional actions conditioned on state… (D2-282)]] (live)
 - under it: [[D2-283 Salting fish runs at about 20 kg an hour with gutting, at 1 kg of…|Salting fish runs at about 20 kg an hour with gutting, at 1 kg of… (D2-283)]] (live)
-- under it: [[D2-284 A smokehouse's capacity comes from the racks fitted, about 250 kg of…|A smokehouse's capacity comes from the racks fitted, about 250 kg of… (D2-284)]] (live)
 - under it: [[D2-286 The list of what one could do today|The list of what one could do today (D2-286)]] (live)
 - under it: [[D2-287 Reviewing past runs|Reviewing past runs (D2-287)]] (live)
 - under it: [[D2-288 Bulk goods are counted in handling units of a stated weight and every…|Bulk goods are counted in handling units of a stated weight and every… (D2-288)]] (live)
@@ -89,7 +88,6 @@ started
 - [[D2-281 Tanning comes in this build, with bark as a new good|Tanning comes in this build, with bark as a new good (D2-281)]]
 - [[D2-282 Standing rules support conditional actions conditioned on state…|Standing rules support conditional actions conditioned on state… (D2-282)]]
 - [[D2-283 Salting fish runs at about 20 kg an hour with gutting, at 1 kg of…|Salting fish runs at about 20 kg an hour with gutting, at 1 kg of… (D2-283)]]
-- [[D2-284 A smokehouse's capacity comes from the racks fitted, about 250 kg of…|A smokehouse's capacity comes from the racks fitted, about 250 kg of… (D2-284)]]
 - [[D2-286 The list of what one could do today|The list of what one could do today (D2-286)]]
 - [[D2-287 Reviewing past runs|Reviewing past runs (D2-287)]]
 - [[D2-288 Bulk goods are counted in handling units of a stated weight and every…|Bulk goods are counted in handling units of a stated weight and every… (D2-288)]]
@@ -119,5 +117,6 @@ started
 - [[W-74 The crafts and techniques design evaluated|The crafts and techniques design evaluated (W-74)]]
 - [[W-76 The timber economy|The timber economy (W-76)]]
 - [[W-77 Design wave part 1, the physical basis|Design wave part 1, the physical basis (W-77)]]
-- … and 62 more
+- [[W-78 Design wave part 4, the people|Design wave part 4, the people (W-78)]]
+- … and 61 more
 - *and 8 index or audit notes*

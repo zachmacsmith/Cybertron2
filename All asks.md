@@ -107,9 +107,7 @@
 - [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]] (open)
 - [[QV-22 The range tool's scope|The range tool's scope (QV-22)]] (open)
 - [[QA-21 Whether new code reads the season and daylight through a per-place…|Whether new code reads the season and daylight through a per-place… (QA-21)]] (open)
-- [[QD-21 Whether each animal comes to know the people who tend it, so it…|Whether each animal comes to know the people who tend it, so it… (QD-21)]] (open)
 - [[QV-21 The generator's knobs|The generator's knobs (QV-21)]] (open)
-- [[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|Whether animals fatten on good feed, last longer hungry, give more… (QD-20)]] (open)
 - [[QV-20 The design for sites as data, land shaped by pinned places and one…|The design for sites as data, land shaped by pinned places and one… (QV-20)]] (open)
 - [[Q-19 Overlapping fuse events in more depth|Overlapping fuse events in more depth (Q-19)]] (open)
 - [[QA-19 Whether behaviour|Whether behaviour (QA-19)]] (open)
@@ -134,7 +132,6 @@
 - [[QV-10 Whether every person is meant to set wicker traps at known once a…|Whether every person is meant to set wicker traps at known once a… (QV-10)]] (open)
 - [[Q-9 37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k|37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k (Q-9)]] (open)
 - [[QA-8 Whether the players and readers keep two contracts|Whether the players and readers keep two contracts (QA-8)]] (open)
-- [[QC-8 Whether to merge pull request 212, the mark for work a model sorted…|Whether to merge pull request 212, the mark for work a model sorted… (QC-8)]] (open)
 - [[QD-8 How people cross a river at home|How people cross a river at home (QD-8)]] (open)
 - [[QE-8 Whether to list the runs published on 25 Dec that no table, chart or…|Whether to list the runs published on 25 Dec that no table, chart or… (QE-8)]] (open)
 - [[QV-8 Whether a place is stated by its livelihoods|Whether a place is stated by its livelihoods (QV-8)]] (open)
@@ -147,6 +144,7 @@
 - [[QV-5 Whether the generator should keep each parcel in one piece|Whether the generator should keep each parcel in one piece (QV-5)]] (open)
 - [[QA-4 Whether the overdue promotions|Whether the overdue promotions (QA-4)]] (open)
 - [[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|Whether the sweep of the records runs weekly by itself, or when the… (QC-4)]] (open)
+- [[QG-4 Whether the body and mind branch goes into the overhaul branch now|Whether the body and mind branch goes into the overhaul branch now (QG-4)]] (open)
 - [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]] (open)
 - [[QV-3 Whether the generator's roads should cost the grade along the way|Whether the generator's roads should cost the grade along the way (QV-3)]] (open)
 - [[Q4-2 One engine before any card or test|One engine before any card or test (Q4-2)]] (open)
@@ -159,7 +157,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (229)
+## Closed (232)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -307,8 +305,10 @@
 - [[Q-22 Built for Package D|Built for Package D (Q-22)]]
 - [[QD-22 Whether the open country already stored round each village becomes…|Whether the open country already stored round each village becomes… (QD-22)]]
 - [[Q-21 Built for Package C|Built for Package C (Q-21)]]
+- [[QD-21 Whether each animal comes to know the people who tend it, so it…|Whether each animal comes to know the people who tend it, so it… (QD-21)]]
 - [[Q-20 Built for Package A and B|Built for Package A and B (Q-20)]]
 - [[QA-20 Whether time within a day goes into the target and its build order as…|Whether time within a day goes into the target and its build order as… (QA-20)]]
+- [[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|Whether animals fatten on good feed, last longer hungry, give more… (QD-20)]]
 - [[QD-19 Whether whole herds can be taken to graze at other places, and winter…|Whether whole herds can be taken to graze at other places, and winter… (QD-19)]]
 - [[Q-18 D2-74 amends D4-35|D2-74 amends D4-35 (Q-18)]]
 - [[QD-18 Whether each kept beast becomes a record of its own, with its own…|Whether each kept beast becomes a record of its own, with its own… (QD-18)]]
@@ -339,6 +339,7 @@
 - [[QV-9 The build order of the fill-and-repair generator|The build order of the fill-and-repair generator (QV-9)]]
 - [[Q-8 (Closed 2 Nov|(Closed 2 Nov (Q-8)]]
 - [[Q4-8 Which goal of several steps to try next in the trials|Which goal of several steps to try next in the trials (Q4-8)]]
+- [[QC-8 Whether to merge pull request 212, the mark for work a model sorted…|Whether to merge pull request 212, the mark for work a model sorted… (QC-8)]]
 - [[QR-8 Whether moving features into packages first|Whether moving features into packages first (QR-8)]]
 - [[Q-7 (Closed 2 Nov|(Closed 2 Nov (Q-7)]]
 - [[QC-7 Whether to leave the loose past work unsorted, after the 50-item test…|Whether to leave the loose past work unsorted, after the 50-item test… (QC-7)]]

@@ -26,11 +26,9 @@ done: seed 5, 45 people; herds kept; Highpool's larder ([[D2-230 Highpool's lard
 
 ## Linked
 - under it: [[D2-241 The runs world for the model-per-household run as built and run|The runs world for the model-per-household run as built and run (D2-241)]] (live)
-- under it: [[D2-242 Subsistence test worlds|Subsistence test worlds (D2-242)]] (live)
 
 
 ## Mentioned by
 - [[D2-241 The runs world for the model-per-household run as built and run|The runs world for the model-per-household run as built and run (D2-241)]]
-- [[D2-242 Subsistence test worlds|Subsistence test worlds (D2-242)]]
 - [[Thread tracking a registry, hooks, checks and a commit schema|Thread tracking: a registry, hooks, checks and a commit schema]]
 - *and 3 index or audit notes*

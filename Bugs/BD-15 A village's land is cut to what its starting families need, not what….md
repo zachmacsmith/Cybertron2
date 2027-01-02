@@ -15,6 +15,7 @@ updated: "2027-01-02"
 
 ## Linked
 - parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+- waits on: [[WV-6 The generator redesign|The generator redesign (WV-6)]]
 - relates: [[LD-14 The open country round a village can be grazed, mown and cleared, so…|The open country round a village can be grazed, mown and cleared, so… (LD-14)]]
 
 

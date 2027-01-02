@@ -4,7 +4,7 @@
 
 [The desk](https://claude.ai/artifact/MAn9WhTy6gGjpjcL3duoVm): the same, as a page, refreshed weekly.
 
-## Waiting on you (12)
+## Waiting on you (11)
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]]
 - [[Q-82 Trying and learning|Trying and learning (Q-82)]]
 - [[Q-78 Whether to build the fishing legibility fixes|Whether to build the fishing legibility fixes (Q-78)]]
@@ -15,7 +15,6 @@
 - [[Q-47 Where the economy stops for now|Where the economy stops for now (Q-47)]]
 - [[Q-45 The generation redesign|The generation redesign (Q-45)]]
 - [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]]
-- [[QC-8 Whether to merge pull request 212, the mark for work a model sorted…|Whether to merge pull request 212, the mark for work a model sorted… (QC-8)]]
 - [[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|Whether the sweep of the records runs weekly by itself, or when the… (QC-4)]]
 
 ## To confirm or revisit
@@ -112,7 +111,7 @@
 
 **bodymind**
 - [[WF-1 The body and the mind closed behind declared interfaces|The body and the mind closed behind declared interfaces (WF-1)]]  
-  next: build the body's questions, then its calls and the one death, skill, then the mind, on…
+  next: Zach says whether the branch goes into the overhaul branch (QG-4); then how a death is learned of (DG-3)…
 
 **builder**
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]]  
@@ -140,7 +139,7 @@
 - [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]]  
   next: The list and the count are on main (pull request 197). Next, the loader and the generator's answers (DR-7…
 - [[WR-10 Past work sorted onto its threads by a model, and labelled as sorted…|Past work sorted onto its threads by a model, and labelled as sorted… (WR-10)]]  
-  next: Zach on merging pull request 212, the mark (QC-8); the critic reads the twenty drawn…
+  next: Nothing is left to do here but close it: the 190 pieces and the eight labels are placed and marked…
 
 **site**
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  
@@ -196,8 +195,10 @@
 ## Queued and paused (39)
 [[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-73 Fishing, hunting and their materials developed together|W-73]] Fishing, hunting and their materials developed together, [[W-76 The timber economy|W-76]] The timber economy, [[W-85 The wave's integrated design|W-85]] The wave's integrated design, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed, [[W-112 Priority thread b|W-112]] Priority thread b, [[W-210 Design the first bicultural world|W-210]] Design the first bicultural world, [[W-211 Marchwater's first runs|W-211]] Marchwater's first runs, [[W-225 The Scattering, Fable 5.2 heads with Haiku 5.5 rest|W-225]] The Scattering, Fable 5.2 heads with Haiku 5.5 rest, [[W-230 Wealdmarch Sonnet 5.5 heads runs, one after the other, each to day…|W-230]] Wealdmarch Sonnet 5.5 heads runs, one after the other, each to day…, [[W-234 Repeat runs for spread|W-234]] Repeat runs for spread, [[W-235 Why World 1's Opus 5.6 village did so well|W-235]] Why World 1's Opus 5.6 village did so well, [[WA-4 The society layer and what the engine may know about a society|WA-4]] The society layer and what the engine may know about a society, [[WA-5 Levels of abstraction|WA-5]] Levels of abstraction, [[WA-6 Checks and CI for the overhaul|WA-6]] Checks and CI for the overhaul, [[WA-7 The overhaul's build plan|WA-7]] The overhaul's build plan, [[WA-11 Building wave 1 of the overhaul's build plan|WA-11]] Building wave 1 of the overhaul's build plan, [[WA-21 The locality queue|WA-21]] The locality queue, [[WD-3 Cats and dogs|WD-3]] Cats and dogs, [[WF-2 An act returns a result with a code and facts beside its words, and…|WF-2]] An act returns a result with a code and facts beside its words, and…, [[WV-4 The land generator redesigned, scoped|WV-4]] The land generator redesigned, scoped, [[WV-5 An audit for over-fitting|WV-5]] An audit for over-fitting, [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|WV-9]] A sweep of about 100 generated worlds, looked over for gaps, [[WV-12 Design (no build)|WV-12]] Design (no build)
 
-## Decided this week (54)
+## Decided this week (56)
 - [[D4-137 The sorter runs at most once a day, and only when a lead waits for it|The sorter runs at most once a day, and only when a lead waits for it (D4-137)]]
+- [[DD-20 Each animal comes to know the people who tend it, so it strays less…|Each animal comes to know the people who tend it, so it strays less… (DD-20)]]
+- [[DD-19 Animals fatten on good feed and last longer hungry, give meat by…|Animals fatten on good feed and last longer hungry, give meat by… (DD-19)]]
 - [[DD-18 A place's land is what people there can reach, use and be back from…|A place's land is what people there can reach, use and be back from… (DD-18)]]
 - [[DD-17 Villages have room to grow|Villages have room to grow (DD-17)]]
 - [[DD-16 People can take a whole herd to another place on purpose|People can take a whole herd to another place on purpose (DD-16)]]
@@ -210,8 +211,6 @@
 - [[DD-9 Roads between places have levels|Roads between places have levels (DD-9)]]
 - [[DD-8 Moving heavy bulk inside a village|Moving heavy bulk inside a village (DD-8)]]
 - [[DF-8 Zach pressing stop means only that he has a message to pass on|Zach pressing stop means only that he has a message to pass on (DF-8)]]
-- [[DD-7 People are stopped at a bridge or track by ordinary acts|People are stopped at a bridge or track by ordinary acts (DD-7)]]
-- [[DF-7 The results of acts are built now, by the session building the body…|The results of acts are built now, by the session building the body… (DF-7)]]
 
 ## The world, by area
 - **agents**: [[agents - actions|actions]], [[agents - aims|aims]], [[agents - models|models]], [[agents - modifiers|modifiers]], [[agents - standing_orders|standing_orders]], [[agents - work|work]]

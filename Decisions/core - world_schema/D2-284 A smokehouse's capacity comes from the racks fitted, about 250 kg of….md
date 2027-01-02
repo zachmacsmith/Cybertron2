@@ -2,7 +2,7 @@
 id: D2-284
 kind: decision
 state: live
-updated: "2026-11-22"
+updated: "2027-01-02"
 ---
 
 # A smokehouse's capacity comes from the racks fitted, about 250 kg of… (D2-284)
@@ -17,7 +17,7 @@ conversation (22 Nov: "2. yes")
 
 
 ## Linked
-- parent: [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]]
+- parent: [[W-80 Design wave part 3a, keeping|Design wave part 3a, keeping (W-80)]]
 - decides: [[Q-83 Whether the smoke racks hold a real hut's load|Whether the smoke racks hold a real hut's load (Q-83)]]
 
 

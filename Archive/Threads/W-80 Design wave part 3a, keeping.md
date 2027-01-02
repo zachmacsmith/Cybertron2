@@ -23,9 +23,11 @@ done 23 Nov: the design part is carried into the integrated design set (proposal
 
 ## Linked
 - parent: [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]]
+- under it: [[D2-284 A smokehouse's capacity comes from the racks fitted, about 250 kg of…|A smokehouse's capacity comes from the racks fitted, about 250 kg of… (D2-284)]] (live)
 
 
 ## Mentioned by
+- [[D2-284 A smokehouse's capacity comes from the racks fitted, about 250 kg of…|A smokehouse's capacity comes from the racks fitted, about 250 kg of… (D2-284)]]
 - [[L-115 Dried fish in the economy spec|Dried fish in the economy spec (L-115)]]
 - [[L-154 The scale gap in stores|The scale gap in stores (L-154)]]
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]]

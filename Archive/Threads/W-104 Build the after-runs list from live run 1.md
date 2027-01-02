@@ -23,9 +23,11 @@ done 23 Nov: merged 034e61ea: [[D2-340 Passing on through care|D2-340]] care's p
 
 ## Linked
 - parent: [[W-101 Live run 1 two sets of small runs|Live run 1: two sets of small runs (W-101)]]
+- under it: [[D2-343 Teaching is settled before the evening, so a lesson's outcome can be…|Teaching is settled before the evening, so a lesson's outcome can be… (D2-343)]] (live)
 
 
 ## Mentioned by
+- [[D2-343 Teaching is settled before the evening, so a lesson's outcome can be…|Teaching is settled before the evening, so a lesson's outcome can be… (D2-343)]]
 - [[L-177 AB prompt replay|A/B prompt replay (L-177)]]
 - [[After live run 1 the build (W-104)|After live run 1: the build (W-104)]]
 - [[What else the wave broke an audit against the engine before it…|What else the wave broke: an audit against the engine before it…]]

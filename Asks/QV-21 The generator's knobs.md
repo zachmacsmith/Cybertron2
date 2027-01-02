@@ -26,4 +26,5 @@ updated: "2026-12-08"
 - [[DV-16 The generator may simulate an economy|The generator may simulate an economy (DV-16)]]
 - [[QV-22 The range tool's scope|The range tool's scope (QV-22)]]
 - [[WV-11 The ensemble tool|The ensemble tool (WV-11)]]
+- [[LD-14 The open country round a village can be grazed, mown and cleared, so…|The open country round a village can be grazed, mown and cleared, so… (LD-14)]]
 - [[Proposal the range tool what worlds a statement makes, read over…|Proposal: the range tool: what worlds a statement makes, read over…]]

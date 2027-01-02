@@ -2,7 +2,7 @@
 id: D2-243
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-02"
 ---
 
 # The verbs and the livelihood archetypes are reshaped first, as their… (D2-243)
@@ -17,7 +17,7 @@ conversation (20 Nov: "I think fixing verb list and engine should be distinct. I
 
 
 ## Linked
-- parent: [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]
+- parent: [[W-70 What everyone knows, and how many verbs there are|What everyone knows, and how many verbs there are (W-70)]]
 
 
 ## Mentioned by

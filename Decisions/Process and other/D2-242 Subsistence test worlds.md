@@ -2,7 +2,7 @@
 id: D2-242
 kind: decision
 state: live
-updated: "2026-11-20"
+updated: "2027-01-02"
 ---
 
 # Subsistence test worlds (D2-242)
@@ -17,7 +17,7 @@ conversation (20 Nov: "can a village survive off just runs (should be possible?)
 
 
 ## Linked
-- parent: [[W-59 The runs world for the model-per-household run|The runs world for the model-per-household run (W-59)]]
+- parent: [[W-69 Nutrition worlds|Nutrition worlds (W-69)]]
 
 
 ## Mentioned by

@@ -17,6 +17,8 @@ updated: "2027-01-02"
 
 ## Linked
 - parent: [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
+- waits on: [[WV-6 The generator redesign|The generator redesign (WV-6)]]
+- relates: [[QV-21 The generator's knobs|The generator's knobs (QV-21)]]
 - bears on: [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
 
 

@@ -22,6 +22,7 @@ scope (20 Nov): the verb list ([[Q-27 Keep the 38 built verbs, or fold them back
 ## Linked
 - waits on: [[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Keep the 38 built verbs, or fold them back to about 22 to 24 (Q-27)]]
 - under it: [[C-12 The river run seeded a scored goal|The river run seeded a scored goal (C-12)]] (open)
+- under it: [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|The verbs and the livelihood archetypes are reshaped first, as their… (D2-243)]] (live)
 - under it: [[D2-251 Every technique, fitting and thing to build says what it does and why…|Every technique, fitting and thing to build says what it does and why… (D2-251)]] (live)
 - under it: [[D2-266 Knowledge in their own words|Knowledge in their own words (D2-266)]] (live)
 - under it: [[D2-268 The founders' starting knowledge|The founders' starting knowledge (D2-268)]] (live)
@@ -32,6 +33,7 @@ scope (20 Nov): the verb list ([[Q-27 Keep the 38 built verbs, or fold them back
 
 
 ## Mentioned by
+- [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|The verbs and the livelihood archetypes are reshaped first, as their… (D2-243)]]
 - [[D2-251 Every technique, fitting and thing to build says what it does and why…|Every technique, fitting and thing to build says what it does and why… (D2-251)]]
 - [[D2-266 Knowledge in their own words|Knowledge in their own words (D2-266)]]
 - [[D2-268 The founders' starting knowledge|The founders' starting knowledge (D2-268)]]

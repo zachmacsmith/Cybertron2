@@ -10,7 +10,7 @@ updated: "2027-01-02"
 > the body and the mind closed behind declared interfaces, as the overhaul's first step: what crosses today, the calls, five pull requests
 
 
-**Status:** partly accepted: [[DF-3 Closing the body and the mind behind declared interfaces is the…|DF-3]] (the overhaul's first step), [[DG-1 The body and the mind are brought behind one interface by named calls…|DG-1]] (way 1 with a list of looks), [[DG-2 People simply know what is in their own home while they are in it|DG-2]] (home), [[DG-3 Every death is recorded, whatever its cause|DG-3]] (deaths). Nothing is built.
+**Status:** partly accepted: [[DF-3 Closing the body and the mind behind declared interfaces is the…|DF-3]], [[DG-1 The body and the mind are brought behind one interface by named calls…|DG-1]], [[DG-2 People simply know what is in their own home while they are in it|DG-2]], [[DG-3 Every death is recorded, whatever its cause|DG-3]]. The body, skill and most of the mind are built on `claude/body-mind-split`, not merged; what is left is listed under "Built".
 **Owner:** bodymind ([[WF-1 The body and the mind closed behind declared interfaces|WF-1]]), a thread under the overhaul ([[W-112 Priority thread b|W-112]]).
 **Carries out:** [[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]] (the body apart, three reads), [[QA-38 Whether a person's mind is written and read only through one memory…|QA-38]] (the mind behind one interface; physics never reads it), [[DF-2 A body's conditions affect each other through a few shared amounts|DF-2]]. It finishes steps 2.2
 and 2.3 of [overhaul_build_plan.md](overhaul_build_plan.md). The design behind it: [mind_and_body.md](mind_and_body.md).
@@ -183,6 +183,28 @@ shown, which replaces four separate pieces of bookkeeping and the second path ta
 **Steps** (replacing the table further down): the body's questions; the body's calls and the one death; skill; facts beside the sentences; then the mind in three parts (talk and writing, what
 features teach, results and looks); the gateway check last. Each leaves play unchanged, except how deaths are learned of, which is a change of its own.
 
+### Built (2 Jan, `claude/body-mind-split`, off the overhaul branch)
+
+| Part | Where | Held by |
+|---|---|---|
+| **The body** | `engine/body/`: the calls above, `can`, `need`, `feels`, `shows`, `passes`, and `dies`, the one way a person dies. Its signs are beside it | `tests/test_arch_body.py` |
+| **Skill** | `knowledge.py`, with `learning.py`: `how_well`, `level_of`, `held`, `brought_up`, `taught_days`, `used_to`, `fade` | `tests/test_arch_mind.py` |
+| **The mind** | `minds.py`: `takes_in`, `hears`, `reads`, `knows` and the rest; each kind of knowledge is a row | the same |
+| **Looks** | `engine/looks.py`: every fact a message takes straight from the world, each under a reason | the same |
+
+Play is unchanged: twelve bot worlds (records, every message, reply forms, final state) and the act tour are identical to the overhaul branch.
+
+**The fever tried in a throwaway copy:** felt, seen by others, two units less work, more food, and a chance of dying, with edits to the two files of `engine/body/` only. It showed one fault, now fixed: the
+night announced any such death as hunger. How a fever is caught from others, and nursing an adult, were not tried; both need a call from outside, as expected.
+
+**Differs from what was proposed:**
+- `looks` is a checked list, not a call. The writers of messages read as before, but only through names on the list.
+- `slept` does not pass who slept near, since nothing uses it yet. `struck` and `swallowed` are told whether the blow kills; the odds stay with the hunt, the fight and the plant.
+- The fields stay on the person's record and the mind's seven on theirs, behind the calls. Moving them would change the saved world for no gain in play.
+- Speech goes in by one call that answers how it reads now. The four marks of what has been shown already are in one place but not merged.
+
+**Left:** results of one's own acts going into the mind (waits on [[BG-1 The engine reads its own sentences back as facts|BG-1]], done elsewhere); how a death is learned of ([[DG-3 Every death is recorded, whatever its cause|DG-3]], changes play); the 73 reads round the gateway ([[LF-6 People know only what they sense, held by a check|LF-6]]); herds.
+
 ### How a death is learned of ([[DG-3 Every death is recorded, whatever its cause|DG-3]])
 
 Zach, 2 Jan: "noticing shoukd depend on how they die. If they die far off then no, they have to discover. If they die in the night in the household, then everyone shoukd be told becuase they notice."
@@ -302,6 +324,7 @@ true wherever that person is, listed as an exception.
 - 2 Jan 2027: accepted in part: [[DG-1 The body and the mind are brought behind one interface by named calls…|DG-1]] (The body and the mind are brought behind one interface by named calls for what h).
 - 2 Jan 2027: accepted in part: [[DF-3 Closing the body and the mind behind declared interfaces is the…|DF-3]] (Closing the body and the mind behind declared interfaces is the overhaul's first).
 - **2 Jan 2027:** written at Zach's request, from a count of every crossing.
+- **2 Jan 2027, built:** the body, skill, the mind's door and the list of looks, at Zach's word ("go ahead with the body / mind restructure build based on the interface we agreed on").
 - **2 Jan 2027, after the map:** Zach chose way 1 with looks ([[DG-1 The body and the mind are brought behind one interface by named calls…|DG-1]]) and home as now ([[DG-2 People simply know what is in their own home while they are in it|DG-2]]), and ruled on deaths ([[DG-3 Every death is recorded, whatever its cause|DG-3]]). How a death is learned of added. That the engine reads its own
   sentences back is a bug for the overhaul to fix ([[BG-1 The engine reads its own sentences back as facts|BG-1]]).
 - **2 Jan 2027, last:** every way in and out mapped by three methods (body_mind_map.md). Three ways compared on the same four cases; way 1 criticised and mended. The counts in the

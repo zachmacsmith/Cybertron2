@@ -26,7 +26,7 @@ updated: "2026-11-22"
 - replaces: [[W-22 Hunting against farming and gathering in generated worlds|Hunting against farming and gathering in generated worlds (W-22)]]
 - relates: [[W-54 The twelve calibration worlds and an audit of the generator across…|The twelve calibration worlds and an audit of the generator across… (W-54)]]
 - relates: [[W-64 Food, weight and work on one basis|Food, weight and work on one basis (W-64)]]
-- under it: [[D2-247 A process of bulk goods has a most it takes at once, not a least|A process of bulk goods has a most it takes at once, not a least (D2-247)]] (live)
+- under it: [[D2-242 Subsistence test worlds|Subsistence test worlds (D2-242)]] (live)
 - under it: [[D2-255 A very skilled hunter brings in a disproportionate amount of food…|A very skilled hunter brings in a disproportionate amount of food… (D2-255)]] (live)
 - under it: [[D2-256 A hunting trip is travelling out to a wild node, camping there…|A hunting trip is travelling out to a wild node, camping there… (D2-256)]] (live)
 - under it: [[D2-257 The nutrition worlds|The nutrition worlds (D2-257)]] (live)
@@ -47,7 +47,7 @@ updated: "2026-11-22"
 
 
 ## Mentioned by
-- [[D2-247 A process of bulk goods has a most it takes at once, not a least|A process of bulk goods has a most it takes at once, not a least (D2-247)]]
+- [[D2-242 Subsistence test worlds|Subsistence test worlds (D2-242)]]
 - [[D2-255 A very skilled hunter brings in a disproportionate amount of food…|A very skilled hunter brings in a disproportionate amount of food… (D2-255)]]
 - [[D2-256 A hunting trip is travelling out to a wild node, camping there…|A hunting trip is travelling out to a wild node, camping there… (D2-256)]]
 - [[D2-257 The nutrition worlds|The nutrition worlds (D2-257)]]

@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · bodymind · touched 2 Jan (365 days ago)*
 
-> **Next:** build the body's questions, then its calls and the one death, skill, then the mind, on claude/body-mind-split; results of acts wait on [[BG-1 The engine reads its own sentences back as facts|BG-1]]
+> **Next:** Zach says whether the branch goes into the overhaul branch ([[QG-4 Whether the body and mind branch goes into the overhaul branch now|QG-4]]); then how a death is learned of ([[DG-3 Every death is recorded, whatever its cause|DG-3]]), then the reads round the gateway ([[LF-6 People know only what they sense, held by a check|LF-6]])
 
 ## What it is
 Zach, 2 Jan: 'rather than building yourself can you create another child chat of yours ... Probably a sub thread of the reteucturw?'; 'I guess first step is for this agent to map out all the current existing interfaz in and out of the body and mind and explore what are the best ways to consolidate them into an actual interface?' The spike
@@ -34,6 +34,7 @@ started
 - under it: [[QG-1 Which of three ways the body and the mind are brought behind one…|Which of three ways the body and the mind are brought behind one… (QG-1)]] (closed)
 - under it: [[QG-2 Whether people simply know what is in their own home while they are…|Whether people simply know what is in their own home while they are… (QG-2)]] (closed)
 - under it: [[QG-3 Whether every death is announced to those there and to the household…|Whether every death is announced to those there and to the household… (QG-3)]] (closed)
+- under it: [[QG-4 Whether the body and mind branch goes into the overhaul branch now|Whether the body and mind branch goes into the overhaul branch now (QG-4)]] (open)
 
 
 ## Mentioned by
@@ -44,6 +45,7 @@ started
 - [[QG-1 Which of three ways the body and the mind are brought behind one…|Which of three ways the body and the mind are brought behind one… (QG-1)]]
 - [[QG-2 Whether people simply know what is in their own home while they are…|Whether people simply know what is in their own home while they are… (QG-2)]]
 - [[QG-3 Whether every death is announced to those there and to the household…|Whether every death is announced to those there and to the household… (QG-3)]]
+- [[QG-4 Whether the body and mind branch goes into the overhaul branch now|Whether the body and mind branch goes into the overhaul branch now (QG-4)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WF-2 An act returns a result with a code and facts beside its words, and…|An act returns a result with a code and facts beside its words, and… (WF-2)]]
 - [[LF-5 The mind as its own system, closed inside as the body is, with one…|The mind as its own system, closed inside as the body is, with one… (LF-5)]]

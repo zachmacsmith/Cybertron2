@@ -21,13 +21,11 @@ done 27 Dec: taken up by the engine overhaul ([[W-112 Priority thread b|W-112]])
 
 
 ## Linked
-- under it: [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|The verbs and the livelihood archetypes are reshaped first, as their… (D2-243)]] (live)
 - under it: [[D2-244 The engine's reworking into feature packages|The engine's reworking into feature packages (D2-244)]] (replaced)
 - under it: [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]] (closed)
 
 
 ## Mentioned by
-- [[D2-243 The verbs and the livelihood archetypes are reshaped first, as their…|The verbs and the livelihood archetypes are reshaped first, as their… (D2-243)]]
 - [[D2-244 The engine's reworking into feature packages|The engine's reworking into feature packages (D2-244)]]
 - [[DR-9 A pull request is merged by one command, which refuses unless every…|A pull request is merged by one command, which refuses unless every… (DR-9)]]
 - [[Q-49 Engine bugs found by the package inventory|Engine bugs found by the package inventory (Q-49)]]

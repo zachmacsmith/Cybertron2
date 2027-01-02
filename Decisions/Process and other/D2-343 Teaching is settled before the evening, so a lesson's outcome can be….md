@@ -2,7 +2,7 @@
 id: D2-343
 kind: decision
 state: live
-updated: "2026-11-23"
+updated: "2027-01-02"
 ---
 
 # Teaching is settled before the evening, so a lesson's outcome can be… (D2-343)
@@ -17,7 +17,7 @@ conversation (23 Nov: "I agree we should move teaching before the evenings tho n
 
 
 ## Linked
-- parent: [[W-101 Live run 1 two sets of small runs|Live run 1: two sets of small runs (W-101)]]
+- parent: [[W-104 Build the after-runs list from live run 1|Build the after-runs list from live run 1 (W-104)]]
 - decides: [[L-175 Teaching, partnerships and joins settled before the evening, so a…|Teaching, partnerships and joins settled before the evening, so a… (L-175)]]
 
 

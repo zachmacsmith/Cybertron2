@@ -23,6 +23,7 @@ conversation (2 Jan: "All death shoukd definitely be recorded, and noticing shou
 
 ## Mentioned by
 - [[QG-3 Whether every death is announced to those there and to the household…|Whether every death is announced to those there and to the household… (QG-3)]]
+- [[WF-1 The body and the mind closed behind declared interfaces|The body and the mind closed behind declared interfaces (WF-1)]]
 - [[Proposal an act returns a result, and the engine stops reading its…|Proposal: an act returns a result, and the engine stops reading its…]]
 - [[Proposal the body and the mind closed behind declared interfaces, as…|Proposal: the body and the mind closed behind declared interfaces, as…]]
 - [[Perception what an agent sees and knows|Perception: what an agent sees and knows]]

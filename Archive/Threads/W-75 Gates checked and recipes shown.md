@@ -18,9 +18,11 @@ dropped 22 Nov: opened in error: Zach's go of 22 Nov was for the batch sizes onl
 
 ## Linked
 - parent: [[W-74 The crafts and techniques design evaluated|The crafts and techniques design evaluated (W-74)]]
+- under it: [[D2-247 A process of bulk goods has a most it takes at once, not a least|A process of bulk goods has a most it takes at once, not a least (D2-247)]] (live)
 
 
 ## Mentioned by
+- [[D2-247 A process of bulk goods has a most it takes at once, not a least|A process of bulk goods has a most it takes at once, not a least (D2-247)]]
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]]
 - [[The building clock what pricing lasting things on the year clock…|The building clock: what pricing lasting things on the year clock…]]
 - [[What the founders should know knowledge from the runs, the…|What the founders should know: knowledge from the runs, the…]]
