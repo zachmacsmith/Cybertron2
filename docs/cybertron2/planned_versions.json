@@ -11,5 +11,9 @@
  {
   "name": "after-overhaul",
   "about": "New features, kept out of the overhaul; to be named when Zach says what it is for"
+ },
+ {
+  "name": "hunting",
+  "about": "Hunting fleshed out (speculative, Zach 2 Jan): the version after the transport one"
  }
 ]
