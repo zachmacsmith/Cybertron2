@@ -4,7 +4,7 @@
 
 > Cattle and horses are kinds of one livestock system: animals in herds that breed, are never made, graze, and need fodder. Wild herds live on grassland. On the farm, oxen pull the plough and their dung keeps the soil. A herd stays put if it is herded or fenced in; otherwise it wanders across the vill
 
-## Decided (27)
+## Decided (29)
 - [[D2-6 One livestock system, bred not made|One livestock system, bred not made (D2-6)]]
 - [[D2-18 Cattle on the farm|Cattle on the farm (D2-18)]]
 - [[D2-23 The tool set|The tool set (D2-23)]]
@@ -32,6 +32,8 @@
 - [[DD-16 People can take a whole herd to another place on purpose|People can take a whole herd to another place on purpose (DD-16)]]
 - [[DD-19 Animals fatten on good feed and last longer hungry, give meat by…|Animals fatten on good feed and last longer hungry, give meat by… (DD-19)]]
 - [[DD-20 Each animal comes to know the people who tend it, so it strays less…|Each animal comes to know the people who tend it, so it strays less… (DD-20)]]
+- [[DD-21 Every kind of animal is tamed by the same three things|Every kind of animal is tamed by the same three things (DD-21)]]
+- [[DD-22 Some households start with dogs|Some households start with dogs (DD-22)]]
 
 ## Open here
 - [[L-2 Scavengers, with wild animals that attack herds and hunters and are…|Scavengers, with wild animals that attack herds and hunters and are… (L-2)]] (open)

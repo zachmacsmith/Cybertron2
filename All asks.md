@@ -97,15 +97,15 @@
 - [[QV-29 Where Zach's decisions on the world format disagree with each other|Where Zach's decisions on the world format disagree with each other (QV-29)]] (open)
 - [[Q-28 The economy check counts crops that winter will clear|The economy check counts crops that winter will clear (Q-28)]] (open)
 - [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]] (open)
+- [[QD-28 Whether there is one pen for all animals, judged by its size, gaps…|Whether there is one pen for all animals, judged by its size, gaps… (QD-28)]] (open)
 - [[QV-28 The 53 world files under cybertron2specs|The 53 world files under cybertron2/specs/ (QV-28)]] (open)
+- [[QD-27 Whether a dog follows the person it knows best by itself whenever…|Whether a dog follows the person it knows best by itself whenever… (QD-27)]] (open)
 - [[QV-27 Whether the world format groups each person|Whether the world format groups each person (QV-27)]] (open)
-- [[QD-25 Whether some households start with dogs, and a wolf becomes a dog…|Whether some households start with dogs, and a wolf becomes a dog… (QD-25)]] (open)
+- [[QD-26 How a wild animal is won over|How a wild animal is won over (QD-26)]] (open)
 - [[QV-25 The world format|The world format (QV-25)]] (open)
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]] (open)
-- [[QD-24 Whether every kind of animal is tamed by the same three things|Whether every kind of animal is tamed by the same three things (QD-24)]] (open)
 - [[QV-24 The world format schema, revised after review|The world format schema, revised after review (QV-24)]] (open)
 - [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]] (open)
-- [[QD-23 Whether to look into why people starve while grain lies in other…|Whether to look into why people starve while grain lies in other… (QD-23)]] (open)
 - [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]] (open)
 - [[QV-22 The range tool's scope|The range tool's scope (QV-22)]] (open)
 - [[QA-21 Whether new code reads the season and daylight through a per-place…|Whether new code reads the season and daylight through a per-place… (QA-21)]] (open)
@@ -159,7 +159,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (232)
+## Closed (235)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -300,9 +300,12 @@
 - [[QV-26 Whether three versions are a standing rule, each recorded with every…|Whether three versions are a standing rule, each recorded with every… (QV-26)]]
 - [[Q-25 Zach's decisions now open, in one list|Zach's decisions now open, in one list (Q-25)]]
 - [[QA-25 Whether the timeline is always on in one engine|Whether the timeline is always on in one engine (QA-25)]]
+- [[QD-25 Whether some households start with dogs, and a wolf becomes a dog…|Whether some households start with dogs, and a wolf becomes a dog… (QD-25)]]
 - [[Q-24 Built for the building package|Built for the building package (Q-24)]]
 - [[Q-24a Q-24 settled in part by Zach|Q-24 settled in part by Zach (Q-24a)]]
+- [[QD-24 Whether every kind of animal is tamed by the same three things|Whether every kind of animal is tamed by the same three things (QD-24)]]
 - [[Q-23 Built for Package F|Built for Package F (Q-23)]]
+- [[QD-23 Whether to look into why people starve while grain lies in other…|Whether to look into why people starve while grain lies in other… (QD-23)]]
 - [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]]
 - [[Q-22 Built for Package D|Built for Package D (Q-22)]]
 - [[QD-22 Whether the open country already stored round each village becomes…|Whether the open country already stored round each village becomes… (QD-22)]]

@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** boats, after cats and dogs ([[WD-3 Cats and dogs|WD-3]]); Zach: why people starve beside grain ([[QD-23 Whether to look into why people starve while grain lies in other…|QD-23]])
+> **Next:** boats, after cats and dogs ([[WD-3 Cats and dogs|WD-3]])
 
 ## What it is
 Transport as a test of coordination: what people move and how in the runs, and which ways of moving goods need several parties to act together
@@ -78,7 +78,7 @@ started
 - under it: [[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|Whether animals fatten on good feed, last longer hungry, give more… (QD-20)]] (closed)
 - under it: [[QD-21 Whether each animal comes to know the people who tend it, so it…|Whether each animal comes to know the people who tend it, so it… (QD-21)]] (closed)
 - under it: [[QD-22 Whether the open country already stored round each village becomes…|Whether the open country already stored round each village becomes… (QD-22)]] (closed)
-- under it: [[QD-23 Whether to look into why people starve while grain lies in other…|Whether to look into why people starve while grain lies in other… (QD-23)]] (open)
+- under it: [[QD-23 Whether to look into why people starve while grain lies in other…|Whether to look into why people starve while grain lies in other… (QD-23)]] (closed)
 - under it: [[WD-2 Where travel happens|Where travel happens (WD-2)]] (active)
 - under it: [[WD-3 Cats and dogs|Cats and dogs (WD-3)]] (active)
 

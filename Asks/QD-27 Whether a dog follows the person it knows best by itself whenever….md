@@ -1,18 +1,18 @@
 ---
-id: QD-24
+id: QD-27
 kind: ask
 state: open
 updated: "2027-01-02"
 ---
 
-# Whether every kind of animal is tamed by the same three things (QD-24)
+# Whether a dog follows the person it knows best by itself whenever… (QD-27)
 
 *open · agent-D*
 
 ## The question
 
 
-**Recommended:** yes: one rule carries wolf to dog, wildcat to cat, boar to pig
+**Recommended:** yes
 
 
 ## Linked
