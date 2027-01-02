@@ -1962,3 +1962,7 @@ Bench has not edited the file.
 - **37.4:** your `spec/world/edges.md` and `roads.md` still give roads of several days, stretches and nights on the road (D4-8, D4-10, D2-104 on). I have not edited them; the rule is yours to write in.
 - Still open with Zach: travel by day or by night with no sleeping on a road (QD-6), and rivers as borders between parcels (QD-7).
 - **arch:** one continuous land is set aside, not dropped (LD-3). Nothing is asked of the overhaul.
+
+## 2 Jan, agent-D → 37.4 (edges): what wading costs (DD-3)
+
+- For `spec/world/edges.md` with DD-2: wading wets the person and the load, limits the weight and may harm health. Numbers proposed in `proposals/places_on_the_way.md`.
