@@ -295,7 +295,7 @@ def before_summary_tell() -> int:
     was["told"] = True
     json.dump(was, open(_held_path(), "w", encoding="utf-8"))
     ts = was["threads"]
-    say = (f"Your context is about to be summarised, and what you know of why things were done goes with it. The summary is being held back for a few chapters so that you can write it down. "
+    say = (f"Your context is about to be summarised, and what you know of why things were done goes with it. The summary is being held back for a few actions so that you can write it down. "
            f"Do this next, before going on: run `python3 tools/records.py chapter {ts[0]}`" + (f", and the same for {ts[1]}" if len(ts) > 1 else "")
            + ". It shows what is written of the chapter that thread is in, what is new since, and the form. If the work has moved on to another purpose, end that chapter there and begin the next. "
            f"If nothing is worth adding, `--same`. Then `python3 tools/records.py commit --type record --thread {ts[0]} -m \"its chapter written\"`, and carry on with what you were doing.")

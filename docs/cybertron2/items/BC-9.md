@@ -10,6 +10,7 @@ parent: ["W4-4"]
 checked: [{"version": "0.1.0", "commit": "00c8cb9b6dba", "has": "yes", "where": "run.py:1041; parties.py:20", "by": "site", "on": "2026-12-27"}, {"version": "0.1.1", "commit": "1c7681be53f5", "has": "yes", "where": "run.py:1070; parties.py:20", "by": "site", "on": "2026-12-27"}]
 note: The register's 'one You set out ... with line in all five runs' conflicts with opus_runs.md, which says none; I wrote none, and found none in the two runs I scanned. The v0.0 run scanned had 144 hunts with company asked for and no party. An act written in the older form ('gather' plus the method) would still work; none was seen.
 part: hunting
+pins: [{"version": "overhaul", "want": "fix", "said": "Ping the bug fixes. Redesign yes. Yeah move L-106 as well.", "on": "2027-01-02", "by": "critic"}]
 reader_care: Every hunt in these runs was in effect a solo hunt. Do not read the lack of group hunting as a choice not to cooperate. Large game was harder to take than intended.
 reader_seen: In the five World 2 runs where it was counted, 783 hunts asked for company and no party formed.
 reader_title: Hunting parties never form

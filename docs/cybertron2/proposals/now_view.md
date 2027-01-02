@@ -1,6 +1,6 @@
 # The "now" view: what is true of a thread, and of the project, at this moment
 
-**Status:** discussion (1 Jan 2027). A first now view is built by the build chat on `claude/records-build`, not merged (WR-5); this file says what it should gain.
+**Status:** the additions accepted by Zach and sent to the build chat (1 Jan 2027; OR-13), not built. A first now view is built by the build chat on `claude/records-build`, not merged (WR-5); this file says what it should gain.
 **Owner:** critic · **Thread:** WR-3. **Builds on:** `threads_as_history.md` ("Now is separate from then"), the written histories (WR-5, OC-3).
 
 ## Summary
@@ -146,6 +146,8 @@ How it got here is the history's, which is written, because the past does not ch
 - **1 Jan 2027, later:** now is only a view, at Zach's correction; the written standing and next are gone, and the view was tried by script on the live threads.
 - **1 Jan 2027, later still:** the next note kept, dated, with its past versions shown, at Zach's word.
 - **1 Jan 2027, evening:** links in next notes, and where past plans are seen, at Zach's questions; the build chat's own view found, so this becomes additions to it.
+- **1 Jan 2027, night:** built with all the additions (WR-5), and read by critic on W-28 and W-73: right, and too long. Zach: shorten it "how u see appropriate". The page is to fit in about 250 words: in flight, waiting and the next note whole; three decisions, those built in the files in flight, else the newest; what is put off and threads under it as a count and
+  three titles; the chapter under way in two sentences, without its choices. The rest is one step away.
 
 ## Sources
 

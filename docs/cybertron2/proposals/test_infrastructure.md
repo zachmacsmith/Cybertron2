@@ -35,7 +35,7 @@ It starts with two pieces that do not wait for the overhaul: the world list and 
 | Merging | one command, which refuses unless every check passed (DR-9, pull request 196) |
 | Settings count; code no test world reaches (`tools/world_settings.py`, `tools/unreached.py`) | nightly, reports only |
 | World list and the first ten journal rules (`checks/`) | on `main` since 1 Jan (pull request 202); results in `docs/review/38_space_engine/82_journal_rules.md` |
-| Twenty more journal rules and six mechanic trials | on `claude/blind-rules` (pull request 204, to be merged on Zach's word of 1 Jan); `docs/review/38_space_engine/83_blind_rules.md`, `mechanic_trials.md` |
+| Twenty more journal rules and six mechanic trials | on `main` since 1 Jan (pull request 204); `docs/review/38_space_engine/83_blind_rules.md`, `mechanic_trials.md` |
 
 ## The proposal
 

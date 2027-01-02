@@ -32,6 +32,8 @@ ID = re.compile(r"\b(" + R.ID_RE + r")\b")
 SKIP = re.compile(r"docs/cybertron2/(OPEN|WORK|DECISIONS)\.md$|docs/coord/BOARD\.md$|docs/cybertron2/items/")
 DONE = re.compile(r"(?i)^\W*(?:all )?(?:done|finished|complete[d]?|nothing left)\b(?!\s*(?:when|if|once|:?\s*nothing))")
 
+GUESSED = " [on this thread by a model's guess]"
+
 SCHEMA = """
 create table entries(id text primary key, at text, thread text, type text, line text, text text, placed text, agent text,
                      on_main int, commits text);
@@ -220,13 +222,16 @@ def build(c):
     changes = [(e, when[e], i, f, v) for e, d in ch.items() if len({i for i, _ in d}) <= BULK for (i, f), v in d.items()]
     # the items, each an entry on its parent thread
     links = []
+    guess = records_history.guessed()
     for i, it in items.items():
         for e in R.EDGES:
             links += [(i, e, o) for o in R.as_list(it.get(e))]
-        links += [(i, "fixes", b) for b in R.as_list(it.get("fixes"))]
+        links += [(i, e, b) for e in ("fixes", "fulfils") for b in R.as_list(it.get(e))]
         up = [i] if it.get("kind") == "thread" else [p for p in R.as_list(it.get("parent")) if p[:1] == "W"]
+        by_guess = not up and it.get("kind") != "thread" and guess.get(i)
+        up = [by_guess] if by_guess else up
         day = str(it.get("created") or R.iso(str(it.get("started", ""))) or R.iso(str(it.get("date", ""))) or "")
-        ents.append((i, day, (up or [""])[0], "decision" if it.get("kind") == "decision" else it.get("kind", ""), R.title_of(it), "", "item",
+        ents.append((i, day, (up or [""])[0], "decision" if it.get("kind") == "decision" else it.get("kind", ""), R.title_of(it) + (GUESSED if by_guess else ""), "", "item",
                      it.get("owner", ""), int(not it["_branch"]), "[]"))
         et += [(i, t) for t in up]
     import records_runs
@@ -369,6 +374,9 @@ def resolve(c, x) -> tuple:
 
 
 def cmd_open(x, depth="page", rest=()) -> int:
+    if x == "offers":
+        import records_now
+        return records_now.cmd_offers()
     c = db()
     what, i = resolve(c, x)
     if not what:
@@ -380,7 +388,7 @@ def cmd_open(x, depth="page", rest=()) -> int:
     if what == "run":
         import records_runs
         return cap(records_runs.page(i), "")
-    if depth in ("chapters", "chapter", "now", "threads"):
+    if depth in ("chapters", "chapter", "now", "plans", "threads"):
         if what != "thread":
             print(f"{x} is no thread: only a thread has {depth}")
             return 1
@@ -463,7 +471,7 @@ def _open_thread(c, i) -> int:
             out.append(f"    {s[0][1][5:10]} to {s[-1][1][5:10]} ({kinds}): from \"{cut(s[0][3], 60)}\" to \"{cut(s[-1][3], 60)}\"")
     out.append("  last entries:")
     out += [row(e, 95) for e in reversed(es[-6:])]
-    return cap(out, f"More: open {i} entries | now | chapters | threads | links | full; open <entry id>; since --thread {i}")
+    return cap(out, f"More: open {i} entries | now | plans | chapters | threads | links | full; open <entry id>; since --thread {i}")
 
 
 def stretches(es, gap=4) -> list:
@@ -503,6 +511,15 @@ def _open_item(c, i) -> int:
         out.append(f"  {e}: {cut(_title(c, d), 90)} ({d})")
     for s, e in c.execute("select src, edge from links where dst=? and (edge!='relates' or ?='deferred') limit 6", (i, kind)):
         out.append(f"  {'taken up by' if e == 'relates' else e.replace('_', ' ') + ' of'}: {cut(_title(c, s), 90)} ({s})")
+    import records_pins
+    want = records_pins.wanted(i, R.load_items())
+    if want:
+        out.append(f"  {want}")
+    if kind in ("offer", "deferred", "ask"):
+        import records_now
+        on = records_now.next_of(i)
+        if on or kind == "offer" and state == "open":
+            out.append("  the next step of: " + (", ".join(f"{cut(_title(c, t), 70)} ({t})" for t in on[:4]) or "no thread"))
     n = c.execute("select count(*) from entries where placed!='item' and type!='published run' and names(line || ' ' || text, ?)", (i,)).fetchone()[0]
     return cap(out, f"{n} commits name it. More: open {i} full | links; why {i}")
 
