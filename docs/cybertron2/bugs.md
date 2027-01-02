@@ -29,7 +29,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (65)
+### Standing (66)
 
 **Animals**
 
@@ -146,6 +146,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 - A traveller still over the limit after one chance to set goods down is kept home, often for a kilo or two, without being asked again (BD-5; engine, suspected, some; has it: 0.1.1; not checked: 0.1.0, 0.2.2)
 - The weight limit is checked when the journey is chosen, not at departure (BC-23; engine, confirmed, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 - A ford on a road runs high by its own rule (recent heavy rain), while weirs and traps read the river's flow: the same river can be in flood at the weir and low at the ford (BD-6; engine, suspected; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
+- Maybe: the morning message says who is "Gone from here since", though nobody is ever to be told that someone is missing (D2-4) (BG-3; interface, suspected; has it: 0.1.1; not checked: 0.1.0, 0.2.2)
 
 **Work**
 
@@ -211,4 +212,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:4c1ebf5258-->
+<!--made:dbcf76668f-->
