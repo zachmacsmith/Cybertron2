@@ -62,6 +62,7 @@ WHO = {
     "herds": lambda here: __import__("cybertron2.engine.verbs", fromlist=["when_holds"]).when_holds(here, "herds"),
     "gap": _gap,
     "sets": _sets,
+    "discovery": lambda here: "discovery" in here.packs,
     "never": lambda here: False,
 }
 
@@ -395,6 +396,11 @@ def lines(here, mind, first=()) -> list:
     from cybertron2.engine import knowledge as KN, shapes as SH
     from cybertron2.engine.data import MODIFIERS, TECHNIQUES
     by = familiar(here, mind)
+    un = set()
+    if "discovery" in here.packs:                                             # what only an undiscovered craft gives is not named
+        from cybertron2.engine import discovery as DISC
+        un = DISC.unheard(here._w, here.name)
+        by = {sh: [x for x in xs if not (x[2] and DISC.need_unheard(x[0], un))] for sh, xs in by.items()}
     stated = {}
     out = ['What you can do. Name the craft or the act in "do", and what it acts on ("?": you may leave it out):']
     for sh, row in SH.SHAPES.items():
@@ -421,4 +427,4 @@ def lines(here, mind, first=()) -> list:
             continue
         out.append(f"{sh} {row['args']}: {row['line']}.")
         out += body
-    return out
+    return [DISC.hush(x, un) for x in out] if un else out

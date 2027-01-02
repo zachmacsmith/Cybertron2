@@ -1257,6 +1257,9 @@ def seed_knowledge(w, spec) -> None:
         KN.seed(w, name, a)
         PC.seed(w, name, a)
     KN.seed_world(w)                                                    # dibbling known to someone (D2-129)
+    if "discovery" in w.packs:
+        from cybertron2.engine import discovery as DISC
+        DISC.seed(w)
     PC.seed_knowledge(w)
     from cybertron2.engine import things as TH
     for who, cid in w.s.pop("_seed_things", []):                        # who knows where a seeded thing lies

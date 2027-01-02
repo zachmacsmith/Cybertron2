@@ -69,4 +69,5 @@ talk: [minds, told, "what is said aloud or privately reaches those it was meant 
 memory: [minds, told, "what a person writes down comes back to them", [], [], []]
 noticing: [minds, told, "people sense what is near and true, and not the rest", [], [], []]
 teaching and learning: [minds, act, "a craft passes by teaching, watching and practice", [teach, learn, watch], [], [lesson]]
+discovery: [minds, act, "a person works out by thought and trial a craft nobody has shown them", [consider, experiment], [], []]
 being told what came of it: [minds, told, "each act is done, or the person is told why not", [], [], []]

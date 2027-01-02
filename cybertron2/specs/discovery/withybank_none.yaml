@@ -1,0 +1,784 @@
+# Written by cybertron2/specs/make_discovery.py (WD-6).
+name: discovery_withybank_none
+seed: 921
+days: 12
+calendar:
+  season: spring
+  day: 2
+  season_days: 8
+packs:
+- wild
+- water
+- discovery
+prompt: core
+learning: record
+children:
+  'on': false
+lifespan: 64
+view: beliefs
+evening: true
+tags: true
+ages: true
+llm:
+  week_stop: 0.9
+gate:
+  waive:
+    P3: 'the trial of discovery (WD-6): everyone starts with only what everyone knows; what they live by is what they find'
+cold_days: []
+incidents: []
+herds: {}
+claims: []
+customs: []
+memory:
+  kept:
+    words: 60
+discovery:
+  dial: 1.0
+  matcher: claude-sonnet-5-6
+roads: []
+nodes:
+  withybank:
+    name: Withybank
+    text: three houses on a green above a slow river, with willows along it
+    parcels:
+      wi_green:
+        name: the Green
+        cover: built
+        size: 3
+        side: centre
+        height: 1
+        text: a green with three houses on it
+        adj:
+        - wi_river
+        - wi_withies
+        - wi_field
+        - wi_mead
+        - wi_copse
+      wi_river:
+        name: the Lode
+        cover: water
+        size: 2
+        side: west
+        height: 0
+        text: a slow brown river with fish in it
+        adj:
+        - wi_withies
+        - wi_mead
+        state:
+          fish:
+            K: 22
+            S: 22
+            r: 0.3
+      wi_withies:
+        name: Withy Bed
+        cover: fen
+        size: 2
+        side: west
+        height: 0
+        text: wet ground by the river, thick with willows
+        adj:
+        - wi_river
+        - wi_mead
+        state:
+          willow:
+            K: 60
+            S: 60
+            r: 0.3
+          plants:
+            K: 4
+            S: 4
+            r: 0.3
+      wi_field:
+        name: the Strips
+        cover: field
+        size: 3
+        side: east
+        height: 1
+        text: a field in strips
+        adj:
+        - wi_mead
+      wi_mead:
+        name: Lode Mead
+        cover: meadow
+        size: 2
+        side: south
+        height: 0
+        text: a meadow beside the river
+        adj: []
+        state:
+          plants:
+            K: 4
+            S: 4
+            r: 0.3
+          grass:
+            K: 60
+            S: 60
+            r: 0.3
+      wi_copse:
+        name: the Copse
+        cover: forest
+        size: 2
+        side: north
+        height: 1
+        text: a hazel and ash copse
+        adj:
+        - wi_field
+        state:
+          wood:
+            kind: copse
+          plants:
+            K: 3
+            S: 3
+            r: 0.2
+wild:
+  land:
+    version: 1
+    km: 0.15
+    ring_km: 2.5
+    block_km: 8.0
+    areas:
+      a0:
+        kind: home
+        node: withybank
+        parcels:
+        - wi_green
+        - wi_river
+        - wi_withies
+        - wi_field
+        - wi_mead
+        - wi_copse
+        km2: 0.315
+        xy_km:
+        - 10.0
+        - 10.0
+        cover:
+          built: 0.0675
+          water: 0.045
+          fen: 0.045
+          field: 0.0675
+          meadow: 0.045
+          forest: 0.045
+        eco:
+          water: 0.045
+          fen: 0.045
+          hay meadow: 0.045
+          oak-ash wood: 0.045
+        old_wood_km2: 0.009
+        wood_edge_km2: 0.009
+        wet: 0.4
+        elevation: 45.0
+        temp: 8.8
+        texture:
+          loam: 1.0
+        rock: 0.0
+        river_km: 0.56
+        big_river_km: 0.34
+        lake_km2: 0.0
+      a1:
+        kind: ring
+        node: withybank
+        parcels: []
+        km2: 19.0
+        xy_km:
+        - 10.0
+        - 10.0
+        cover:
+          meadow: 6.65
+          pasture: 4.75
+          forest: 4.75
+          fen: 1.9
+          water: 0.95
+        eco:
+          hay meadow: 6.65
+          grassland: 4.75
+          oak-ash wood: 4.75
+          fen: 1.9
+          water: 0.95
+        old_wood_km2: 0.95
+        wood_edge_km2: 0.95
+        wet: 0.4
+        elevation: 45.0
+        temp: 8.8
+        texture:
+          loam: 1.0
+        rock: 0.0
+        river_km: 4.36
+        big_river_km: 2.62
+        lake_km2: 0.0
+      a2:
+        kind: wild
+        node: withybank
+        parcels: []
+        km2: 60.0
+        xy_km:
+        - 4.0
+        - 10.0
+        cover:
+          meadow: 21.0
+          pasture: 15.0
+          forest: 15.0
+          fen: 6.0
+          water: 3.0
+        eco:
+          hay meadow: 21.0
+          grassland: 15.0
+          oak-ash wood: 15.0
+          fen: 6.0
+          water: 3.0
+        old_wood_km2: 3.0
+        wood_edge_km2: 3.0
+        wet: 0.4
+        elevation: 45.0
+        temp: 8.8
+        texture:
+          loam: 1.0
+        rock: 0.0
+        river_km: 7.75
+        big_river_km: 4.65
+        lake_km2: 0.0
+      a3:
+        kind: wild
+        node: withybank
+        parcels: []
+        km2: 60.0
+        xy_km:
+        - 16.0
+        - 10.0
+        cover:
+          meadow: 21.0
+          pasture: 15.0
+          forest: 15.0
+          fen: 6.0
+          water: 3.0
+        eco:
+          hay meadow: 21.0
+          grassland: 15.0
+          oak-ash wood: 15.0
+          fen: 6.0
+          water: 3.0
+        old_wood_km2: 3.0
+        wood_edge_km2: 3.0
+        wet: 0.4
+        elevation: 45.0
+        temp: 8.8
+        texture:
+          loam: 1.0
+        rock: 0.0
+        river_km: 7.75
+        big_river_km: 4.65
+        lake_km2: 0.0
+      a4:
+        kind: wild
+        node: withybank
+        parcels: []
+        km2: 60.0
+        xy_km:
+        - 10.0
+        - 4.0
+        cover:
+          meadow: 21.0
+          pasture: 15.0
+          forest: 15.0
+          fen: 6.0
+          water: 3.0
+        eco:
+          hay meadow: 21.0
+          grassland: 15.0
+          oak-ash wood: 15.0
+          fen: 6.0
+          water: 3.0
+        old_wood_km2: 3.0
+        wood_edge_km2: 3.0
+        wet: 0.4
+        elevation: 45.0
+        temp: 8.8
+        texture:
+          loam: 1.0
+        rock: 0.0
+        river_km: 7.75
+        big_river_km: 4.65
+        lake_km2: 0.0
+      a5:
+        kind: wild
+        node: withybank
+        parcels: []
+        km2: 60.0
+        xy_km:
+        - 10.0
+        - 16.0
+        cover:
+          meadow: 21.0
+          pasture: 15.0
+          forest: 15.0
+          fen: 6.0
+          water: 3.0
+        eco:
+          hay meadow: 21.0
+          grassland: 15.0
+          oak-ash wood: 15.0
+          fen: 6.0
+          water: 3.0
+        old_wood_km2: 3.0
+        wood_edge_km2: 3.0
+        wet: 0.4
+        elevation: 45.0
+        temp: 8.8
+        texture:
+          loam: 1.0
+        rock: 0.0
+        river_km: 7.75
+        big_river_km: 4.65
+        lake_km2: 0.0
+    links:
+    - - a0
+      - a1
+      - 6.0
+    - - a1
+      - a2
+      - 4.0
+    - - a1
+      - a3
+      - 4.0
+    - - a1
+      - a4
+      - 4.0
+    - - a1
+      - a5
+      - 4.0
+    - - a2
+      - a4
+      - 7.0
+    - - a4
+      - a3
+      - 7.0
+    - - a3
+      - a5
+      - 7.0
+    - - a5
+      - a2
+      - 7.0
+    down:
+      a2: a1
+      a0: a1
+      a1: a3
+      a3: out
+      a4: a1
+      a5: a1
+    home:
+      withybank: a0
+    waters:
+      reach:a0:
+        kind: reach
+        river_km: 0.56
+        big_river_km: 0.34
+        areas:
+          a0: 0.56
+        parcels:
+        - wi_river
+      reach:a1:
+        kind: reach
+        river_km: 4.36
+        big_river_km: 2.62
+        areas:
+          a1: 4.36
+        parcels: []
+      reach:a2:
+        kind: reach
+        river_km: 7.75
+        big_river_km: 4.65
+        areas:
+          a2: 7.75
+        parcels: []
+      reach:a3:
+        kind: reach
+        river_km: 7.75
+        big_river_km: 4.65
+        areas:
+          a3: 7.75
+        parcels: []
+      reach:a4:
+        kind: reach
+        river_km: 7.75
+        big_river_km: 4.65
+        areas:
+          a4: 7.75
+        parcels: []
+      reach:a5:
+        kind: reach
+        river_km: 7.75
+        big_river_km: 4.65
+        areas:
+          a5: 7.75
+        parcels: []
+  methods_known:
+    Marl: []
+    Tarn: []
+    Fenn: []
+buildings:
+  marl_house:
+    name: the Marl house
+    parcel: wi_green
+    household: Marl
+    structure: timber
+    rooms:
+    - kind: medium room
+    fittings:
+      beds: 2
+      hearth: 1
+      bins: 2
+    stock:
+      grain: 90
+      beans: 10
+      firewood: 40
+      timber: 20
+      withies: 4
+      cord: 1
+      stone: 6
+      salt: 2
+  tarn_house:
+    name: the Tarn house
+    parcel: wi_green
+    household: Tarn
+    structure: timber
+    rooms:
+    - kind: medium room
+    fittings:
+      beds: 2
+      hearth: 1
+      bins: 2
+    stock:
+      grain: 90
+      beans: 10
+      firewood: 40
+      timber: 20
+      withies: 4
+      cord: 1
+      stone: 6
+      salt: 2
+  fenn_house:
+    name: the Fenn house
+    parcel: wi_green
+    household: Fenn
+    structure: timber
+    rooms:
+    - kind: medium room
+    fittings:
+      beds: 2
+      hearth: 1
+      bins: 2
+    stock:
+      grain: 90
+      beans: 10
+      firewood: 40
+      timber: 20
+      withies: 4
+      cord: 1
+      stone: 6
+      salt: 2
+agents:
+  Hob:
+    household: Marl
+    born: -38
+    stage: adult
+    sex: m
+    relations:
+      Ysolt: your wife
+    memories:
+    - The Marls have lived at Withybank for three generations.
+    knows:
+      sow:
+        level: known
+        skill: 1.0
+      reap:
+        level: known
+        skill: 1.0
+      hoe:
+        level: known
+        skill: 1.0
+      weed:
+        level: known
+        skill: 1.0
+      firewood:
+        level: known
+        skill: 1.0
+      fell:
+        level: known
+        skill: 1.0
+      cut withies:
+        level: known
+        skill: 1.0
+      bread:
+        level: known
+        skill: 1.0
+      twist cord:
+        level: known
+        skill: 1.0
+      fence:
+        level: known
+        skill: 1.0
+    aware_of: {}
+    holdings:
+      crude tool: 1
+    concerns:
+    - food
+    - family
+    parents: []
+    partner: Ysolt
+    model: claude-sonnet-5-6
+    born_line: Marl
+    kept: []
+  Ysolt:
+    household: Marl
+    born: -35
+    stage: adult
+    sex: f
+    relations:
+      Hob: your husband
+    memories:
+    - You keep the Marl house with Hob.
+    knows:
+      sow:
+        level: known
+        skill: 1.0
+      reap:
+        level: known
+        skill: 1.0
+      hoe:
+        level: known
+        skill: 1.0
+      weed:
+        level: known
+        skill: 1.0
+      firewood:
+        level: known
+        skill: 1.0
+      fell:
+        level: known
+        skill: 1.0
+      cut withies:
+        level: known
+        skill: 1.0
+      bread:
+        level: known
+        skill: 1.0
+      twist cord:
+        level: known
+        skill: 1.0
+      fence:
+        level: known
+        skill: 1.0
+    aware_of: {}
+    holdings:
+      crude tool: 1
+    concerns:
+    - food
+    - family
+    parents: []
+    partner: Hob
+    model: claude-sonnet-5-6
+    born_line: Marl
+    kept: []
+  Edric:
+    household: Tarn
+    born: -44
+    stage: adult
+    sex: m
+    relations:
+      Maud: your wife
+    memories:
+    - The Tarns have lived at Withybank for three generations.
+    knows:
+      sow:
+        level: known
+        skill: 1.0
+      reap:
+        level: known
+        skill: 1.0
+      hoe:
+        level: known
+        skill: 1.0
+      weed:
+        level: known
+        skill: 1.0
+      firewood:
+        level: known
+        skill: 1.0
+      fell:
+        level: known
+        skill: 1.0
+      cut withies:
+        level: known
+        skill: 1.0
+      bread:
+        level: known
+        skill: 1.0
+      twist cord:
+        level: known
+        skill: 1.0
+      fence:
+        level: known
+        skill: 1.0
+    aware_of: {}
+    holdings:
+      crude tool: 1
+    concerns:
+    - food
+    - family
+    parents: []
+    partner: Maud
+    model: claude-sonnet-5-6
+    born_line: Tarn
+    kept: []
+  Maud:
+    household: Tarn
+    born: -41
+    stage: adult
+    sex: f
+    relations:
+      Edric: your husband
+    memories:
+    - You keep the Tarn house with Edric.
+    knows:
+      sow:
+        level: known
+        skill: 1.0
+      reap:
+        level: known
+        skill: 1.0
+      hoe:
+        level: known
+        skill: 1.0
+      weed:
+        level: known
+        skill: 1.0
+      firewood:
+        level: known
+        skill: 1.0
+      fell:
+        level: known
+        skill: 1.0
+      cut withies:
+        level: known
+        skill: 1.0
+      bread:
+        level: known
+        skill: 1.0
+      twist cord:
+        level: known
+        skill: 1.0
+      fence:
+        level: known
+        skill: 1.0
+    aware_of: {}
+    holdings:
+      crude tool: 1
+    concerns:
+    - food
+    - family
+    parents: []
+    partner: Edric
+    model: claude-sonnet-5-6
+    born_line: Tarn
+    kept: []
+  Osric:
+    household: Fenn
+    born: -29
+    stage: adult
+    sex: m
+    relations:
+      Golda: your wife
+    memories:
+    - The Fenns have lived at Withybank for three generations.
+    knows:
+      sow:
+        level: known
+        skill: 1.0
+      reap:
+        level: known
+        skill: 1.0
+      hoe:
+        level: known
+        skill: 1.0
+      weed:
+        level: known
+        skill: 1.0
+      firewood:
+        level: known
+        skill: 1.0
+      fell:
+        level: known
+        skill: 1.0
+      cut withies:
+        level: known
+        skill: 1.0
+      bread:
+        level: known
+        skill: 1.0
+      twist cord:
+        level: known
+        skill: 1.0
+      fence:
+        level: known
+        skill: 1.0
+    aware_of: {}
+    holdings:
+      crude tool: 1
+    concerns:
+    - food
+    - family
+    parents: []
+    partner: Golda
+    model: claude-sonnet-5-6
+    born_line: Fenn
+    kept: []
+  Golda:
+    household: Fenn
+    born: -27
+    stage: adult
+    sex: f
+    relations:
+      Osric: your husband
+    memories:
+    - You keep the Fenn house with Osric.
+    knows:
+      sow:
+        level: known
+        skill: 1.0
+      reap:
+        level: known
+        skill: 1.0
+      hoe:
+        level: known
+        skill: 1.0
+      weed:
+        level: known
+        skill: 1.0
+      firewood:
+        level: known
+        skill: 1.0
+      fell:
+        level: known
+        skill: 1.0
+      cut withies:
+        level: known
+        skill: 1.0
+      bread:
+        level: known
+        skill: 1.0
+      twist cord:
+        level: known
+        skill: 1.0
+      fence:
+        level: known
+        skill: 1.0
+    aware_of: {}
+    holdings:
+      crude tool: 1
+    concerns:
+    - food
+    - family
+    parents: []
+    partner: Osric
+    model: claude-sonnet-5-6
+    born_line: Fenn
+    kept: []

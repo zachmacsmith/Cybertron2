@@ -201,6 +201,11 @@ def turn(here, mind, opening=True) -> str:
         ch = _changes(here, mind, last)
         L.append("## Since your last morning\n" + ("\n".join(f"- {x}" for x in ch) if ch else "Nothing here has changed that you can see."))
     L.append(_self(here, mind, a, full))
+    if "discovery" in here.packs:
+        from cybertron2.engine import discovery as DISC
+        ideas = DISC.lines(here._w, here.name)
+        if ideas:
+            L.append(ideas)
     offers = [AG.offer_text(here, oid) for oid, o in here.offers().items() if o["by"] != here.name and o["to"] in (None, here.name)]
     mine = [AG.offer_text(here, oid) for oid, o in here.offers().items() if o["by"] == here.name]
     if offers or mine:

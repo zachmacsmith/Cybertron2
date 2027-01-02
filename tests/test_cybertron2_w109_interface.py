@@ -114,6 +114,10 @@ def test_the_loader_check_passes_and_refuses_an_undescribed_act_craft_or_way():
 
 # ---------------------------------------------------------------------- coverage
 def test_every_handler_with_every_argument_and_option_reaches_someone_who_can_use_it(cast):
+    import yaml                                                              # the acts of the pack discovery (WD-6)
+    from cybertron2.engine.world import World
+    disc = World(yaml.safe_load(open("cybertron2/specs/discovery/withybank_none.yaml")))
+    cast = cast + [("disc:Hob", disc, "Hob", PR.system_prompt(Here(disc, "Hob"), Mind(disc, "Hob")))]
     allp = "\n".join(sp for *_, sp in cast)
     for v, d in V.VERB.items():
         for f in d["iface"]:

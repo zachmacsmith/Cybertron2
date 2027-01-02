@@ -113,6 +113,10 @@ def schema_for(here, mind) -> dict:
     if over:                                                                   # pushing on past the day's units (Q-2, D4-103)
         s["properties"]["overwork"] = {"type": "integer", "enum": list(range(over + 1))}
     a["when"] = {"type": "string", "enum": ["morning", "nightfall"]}
+    if "discovery" in here.packs:                                              # consider and experiment (discovery.py)
+        from cybertron2.engine import discovery as DISC
+        a.update(kind={"type": "string", "enum": list(DISC.KINDS)}, idea={"type": "string"}, thought={"type": "string"})
+        s["properties"]["explain"]["items"]["properties"]["what"].pop("enum", None)        # a piece is told by its name too
     for k in ("do", "what"):                                                   # u9 §1.3: "do" free (a craft or an act, the shapes
         a[k].pop("enum", None)                                                 # resolve it); on trouble in the alphabet's order; rule
     s["properties"]["look_up"]["items"].pop("enum", None)                      # a free act; look_up back in the reply (W-109)
