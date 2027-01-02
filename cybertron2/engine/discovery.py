@@ -30,6 +30,7 @@ THINK = {"plain": 0.7, "usual": 0.4, "rare": 0.2, "very rare": 0.08}            
 SEE = {"plain": 0.4, "usual": 0.25, "rare": 0.12, "very rare": 0.05}             # a finished thing before one's eyes
 NEAR = {"exactly": 1.0, "closely": 0.7, "loosely": 0.25}
 DAWN = {"all": 0.2, "all but one": 0.02, "some": 0.003}                          # DD-30
+UNASKED = 0.2                                                                     # the most a night brings of itself, all findings together
 HELP_MOST = 5.0
 FOLLOWED = 1.5                                                                   # an experiment that follows a lead one had
 UNITS = {"consider": 1, "experiment": 2}
@@ -194,7 +195,28 @@ def have_all(w, name, c: Craft) -> bool:
 def crafts_live(w) -> dict:
     from cybertron2.engine import packs as PK
     from cybertron2.engine.data import TECHNIQUES
-    return {t: c for t, c in CRAFTS.items() if PK.on(TECHNIQUES[t], w.packs)}
+    return {t: c for t, c in CRAFTS.items() if PK.on(TECHNIQUES[t], w.packs) and grounded(w, t)}
+
+
+def grounded(w, tech) -> bool:
+    """Whether this world holds what a craft rests on: its ground, its seam or spring, the beasts' sites, and the fitting it is done at.
+    What cannot be done anywhere is not there to be found."""
+    from cybertron2.engine.data import FITTINGS, TECHNIQUES
+    t, ps = TECHNIQUES[tech], w.s["parcels"].values()
+    at, draws = t.get("at") or {}, t.get("draws")
+    if at.get("covers") and not any(p["cover"] in at["covers"] for p in ps):
+        return False
+    if draws in ("seam", "quarry") and not any(draws in p["res"] for p in ps):
+        return False
+    if (FITTINGS.get(tech) or {}).get("spring") and not any(FITTINGS[tech]["spring"] in p["res"] for p in ps):
+        return False
+    if draws == "site" and not (w.s.get("wild") or {}).get("sites"):
+        return False
+    if draws == "herd" and not any(h["count"] > 0 for h in w.s["herds"].values()):
+        return False
+    if any(f in CRAFTS and not grounded(w, f) for f in at.get("fittings") or []):
+        return False
+    return all(grounded(w, x[6:]) for x in CRAFTS[tech].always if x.startswith("craft:") and x[6:] in CRAFTS)
 
 
 def _done(w, name, tech) -> bool:
@@ -366,7 +388,7 @@ def settle(w, today) -> dict:
             if lv == "aware" and c.aim not in s["found"]:
                 lines += give(w, name, c.aim, str(w.s["know"][name][t].get("source") or "heard of it"))
         seen, goods = _noticed(w, name), _seen_goods(w, name)
-        cands = []
+        odds = {}                                                                 # finding: (its chance tonight, how it came)
         for i, f in F.items():
             if i in s["found"] or f.kind == "knack" or not met(w, name, f.always, f.one_of):
                 continue
@@ -374,13 +396,12 @@ def settle(w, today) -> dict:
             for k, t in enumerate(f.triggers):
                 if t.kind == "try":
                     continue
-                times = _happened(w, name, s, f, t, seen, goods)
-                for j in range(min(3, times)):
+                for _ in range(min(3, _happened(w, name, s, f, t, seen, goods))):
                     base = t.chance if t.chance is not None else SEE[f.rarity] if t.kind == "see" else DAILY[f.rarity] / max(1, broad)
-                    p = min(0.9, dial * base * _shape(t.repeat, _count(s, f"{i}|{k}|{t.repeat}")) * _helped(w, name, f))
-                    if _draw(w, name, i, k, j) < p:
-                        cands.append((i, t.words or "It came to you"))
-                        break
+                    p = min(0.9, base * _shape(t.repeat, _count(s, f"{i}|{k}|{t.repeat}")) * _helped(w, name, f))
+                    was, how, most = odds.get(i, (0.0, "", 0.0))
+                    odds[i] = (was + p - was * p, (t.words or "It came to you") if p > most else how, max(p, most))
+        come = None
         for t, c in crafts_live(w).items():                                        # the aim dawns (DD-30)
             if c.aim in s["found"] or not met(w, name, FINDINGS[c.aim].always, FINDINGS[c.aim].one_of):
                 continue
@@ -389,14 +410,21 @@ def settle(w, today) -> dict:
             if not got:
                 continue
             p = DAWN["all"] if have_all(w, name, c) else DAWN["all but one"] if got >= len(need) - 1 and len(need) > 1 else DAWN["some"]
-            if _draw(w, name, "dawn", t) < dial * p:
-                cands.append((c.aim, "It came together in your mind"))
-        if cands:
-            i, how = cands[int(_draw(w, name, "which") * len(cands))]
-            got = give(w, name, i, how)
-            lines += [f"{how}: {got[0]}"] + got[1:] if got else []
+            if come is None and _draw(w, name, "dawn", t) < dial * p:
+                come = (c.aim, "It came together in your mind")
+        total = sum(x[0] for x in odds.values())                                  # unasked, something comes about one night in five at
+        if come is None and odds and _draw(w, name, "tonight") < dial * min(UNASKED, total):        # most, however many could
+            r = _draw(w, name, "which") * total
+            for i, (p, how, _) in odds.items():
+                r -= p
+                if r <= 0:
+                    break
+            come = (i, how)
+        if come:
+            got = give(w, name, *come)
+            lines += [f"{come[1]}: {got[0]}"] + got[1:] if got else []
         ld = _lead(w, name, F, "night", 0.15)
-        if ld and not cands:
+        if ld and not come:
             lines.append(ld)
         if lines:
             out[name] = lines

@@ -81,7 +81,7 @@ nodes:
             S: 120
             r: 0.0
             ore: copper ore
-          stone:
+          quarry:
             K: 500
             S: 500
             r: 0.0

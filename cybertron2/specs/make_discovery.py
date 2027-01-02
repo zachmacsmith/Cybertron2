@@ -68,7 +68,7 @@ WORLDS = {
         "parcels": lambda: {
             "green": parcel("the Green", "built", 3, "centre", 1, "a green with three houses on it", ["scar", "field", "mead", "wood"]),
             "scar": parcel("the Green Scar", "rock", 2, "north", 3, "a crag of grey rock with green stains down it", ["wood"],
-                           {"seam": {"K": 120, "S": 120, "r": 0.0, "ore": "copper ore"}, "stone": {"K": 500, "S": 500, "r": 0.0}}),
+                           {"seam": {"K": 120, "S": 120, "r": 0.0, "ore": "copper ore"}, "quarry": {"K": 500, "S": 500, "r": 0.0}}),
             "field": parcel("the Strips", "field", 3, "east", 1, "a field in strips", ["mead"]),
             "mead": parcel("Scar Mead", "meadow", 2, "south", 1, "a hay meadow", [], {"plants": {"K": 4, "S": 4, "r": 0.3}, "grass": {"K": 60, "S": 60, "r": 0.3}}),
             "wood": parcel("Scar Wood", "forest", 4, "west", 2, "an oak wood under the crag", ["mead"], {"wood": {"kind": "copse"}, "plants": {"K": 3, "S": 3, "r": 0.2}})},
