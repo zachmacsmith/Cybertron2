@@ -4,7 +4,7 @@
 
 [The desk](https://claude.ai/artifact/MAn9WhTy6gGjpjcL3duoVm): the same, as a page, refreshed weekly.
 
-## Waiting on you (11)
+## Waiting on you (12)
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]]
 - [[Q-82 Trying and learning|Trying and learning (Q-82)]]
 - [[Q-78 Whether to build the fishing legibility fixes|Whether to build the fishing legibility fixes (Q-78)]]
@@ -15,6 +15,7 @@
 - [[Q-47 Where the economy stops for now|Where the economy stops for now (Q-47)]]
 - [[Q-45 The generation redesign|The generation redesign (Q-45)]]
 - [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]]
+- [[QC-8 Whether to merge pull request 212, the mark for work a model sorted…|Whether to merge pull request 212, the mark for work a model sorted… (QC-8)]]
 - [[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|Whether the sweep of the records runs weekly by itself, or when the… (QC-4)]]
 
 ## To confirm or revisit
@@ -139,7 +140,7 @@
 - [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]]  
   next: The list and the count are on main (pull request 197). Next, the loader and the generator's answers (DR-7…
 - [[WR-10 Past work sorted onto its threads by a model, and labelled as sorted…|Past work sorted onto its threads by a model, and labelled as sorted… (WR-10)]]  
-  next: The build chat sorts the loose pieces from 10 Nov on, firm answers only, each marked as a retrospective sort…
+  next: Zach on merging pull request 212, the mark (QC-8); the critic reads the twenty drawn…
 
 **site**
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  

@@ -134,6 +134,7 @@
 - [[QV-10 Whether every person is meant to set wicker traps at known once a…|Whether every person is meant to set wicker traps at known once a… (QV-10)]] (open)
 - [[Q-9 37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k|37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k (Q-9)]] (open)
 - [[QA-8 Whether the players and readers keep two contracts|Whether the players and readers keep two contracts (QA-8)]] (open)
+- [[QC-8 Whether to merge pull request 212, the mark for work a model sorted…|Whether to merge pull request 212, the mark for work a model sorted… (QC-8)]] (open)
 - [[QD-8 How people cross a river at home|How people cross a river at home (QD-8)]] (open)
 - [[QE-8 Whether to list the runs published on 25 Dec that no table, chart or…|Whether to list the runs published on 25 Dec that no table, chart or… (QE-8)]] (open)
 - [[QV-8 Whether a place is stated by its livelihoods|Whether a place is stated by its livelihoods (QV-8)]] (open)
