@@ -18,5 +18,6 @@ The morning says how many private messages one has (three to six), but the engin
 
 
 ## Mentioned by
+- [[Proposal an act returns a result, and the engine stops reading its…|Proposal: an act returns a result, and the engine stops reading its…]]
 - [[Mechanic trials small worlds that force one mechanic, and place a…|Mechanic trials: small worlds that force one mechanic, and place a…]]
 - [[83. Twenty rules written blind from the wiki what they found, and…|83. Twenty rules written blind from the wiki: what they found, and…]]

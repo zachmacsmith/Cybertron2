@@ -32,6 +32,7 @@ conversation (8 Dec: "It doesn't matter that much if the worlds are 'byte-identi
 - [[LR-22 The older separate wear tracking replaced when goods become pieces|The older separate wear tracking replaced when goods become pieces (LR-22)]]
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
 - [[OV-28 Before the world format's design is changed again|Before the world format's design is changed again (OV-28)]]
+- [[Proposal an act returns a result, and the engine stops reading its…|Proposal: an act returns a result, and the engine stops reading its…]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[Claims as culture, and use limited by doors, keys and people|Claims as culture, and use limited by doors, keys and people]]

@@ -45,6 +45,7 @@ started
 - [[QG-2 Whether people simply know what is in their own home while they are…|Whether people simply know what is in their own home while they are… (QG-2)]]
 - [[QG-3 Whether every death is announced to those there and to the household…|Whether every death is announced to those there and to the household… (QG-3)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
+- [[WF-2 An act returns a result with a code and facts beside its words, and…|An act returns a result with a code and facts beside its words, and… (WF-2)]]
 - [[LF-5 The mind as its own system, closed inside as the body is, with one…|The mind as its own system, closed inside as the body is, with one… (LF-5)]]
 - [[BG-1 The engine reads its own sentences back as facts|The engine reads its own sentences back as facts (BG-1)]]
 - [[Proposal a fever with causes, a course and ways to answer it, in…|Proposal: a fever with causes, a course and ways to answer it, in…]]

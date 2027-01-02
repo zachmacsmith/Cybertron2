@@ -29,4 +29,5 @@ updated: "2027-01-02"
 
 
 ## Mentioned by
+- [[Proposal an act returns a result, and the engine stops reading its…|Proposal: an act returns a result, and the engine stops reading its…]]
 - [[83. Twenty rules written blind from the wiki what they found, and…|83. Twenty rules written blind from the wiki: what they found, and…]]

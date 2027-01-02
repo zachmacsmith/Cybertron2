@@ -95,6 +95,7 @@
 - [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]] (active)
 - [[WB-2 The replay safety net|The replay safety net (WB-2)]] (active)
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]] (active)
+- [[WF-2 An act returns a result with a code and facts beside its words, and…|An act returns a result with a code and facts beside its words, and… (WF-2)]] (queued)
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]] (active)
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]] (active)
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]] (active)

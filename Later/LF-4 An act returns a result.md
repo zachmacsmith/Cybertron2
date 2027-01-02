@@ -19,5 +19,6 @@ The build plan's wave 3 (proposals/overhaul_build_plan.md step 3.1), left behind
 
 ## Mentioned by
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
+- [[Proposal an act returns a result, and the engine stops reading its…|Proposal: an act returns a result, and the engine stops reading its…]]
 - [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]
 - [[Proposal the body and the mind closed behind declared interfaces, as…|Proposal: the body and the mind closed behind declared interfaces, as…]]

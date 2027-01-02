@@ -1,0 +1,31 @@
+---
+id: WF-2
+kind: thread
+state: queued
+updated: "2027-01-02"
+---
+
+# An act returns a result with a code and facts beside its words, and… (WF-2)
+
+*queued · bodymind · touched 2 Jan (365 days ago)*
+
+## What it is
+Zach, 2 Jan: 'Can you scope out the act results as a build then pass it on to the agent building right now with the appraise order'. Scope and order: proposals/act_results.md. Before the mind's step of [[WF-1 The body and the mind closed behind declared interfaces|WF-1]].
+
+## Done so far, and what is left
+started
+
+## Where
+- `docs/cybertron2/proposals/act_results.md`
+
+
+## Linked
+- parent: [[W-112 Priority thread b|Priority thread b (W-112)]]
+- under it: [[DF-7 The results of acts are built now, by the session building the body…|The results of acts are built now, by the session building the body… (DF-7)]] (live)
+
+
+## Mentioned by
+- [[DF-7 The results of acts are built now, by the session building the body…|The results of acts are built now, by the session building the body… (DF-7)]]
+- [[W-112 Priority thread b|Priority thread b (W-112)]]
+- [[LF-4 An act returns a result|An act returns a result (LF-4)]]
+- [[Proposal an act returns a result, and the engine stops reading its…|Proposal: an act returns a result, and the engine stops reading its…]]

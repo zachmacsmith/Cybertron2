@@ -28,6 +28,7 @@ conversation (8 Dec: "Yes"), answering [[QA-26 Whether acts are planned as an or
 - [[LF-4 An act returns a result|An act returns a result (LF-4)]]
 - [[OA-7 Revise the overhaul's build plan|Revise the overhaul's build plan (OA-7)]]
 - [[OA-8 Write the architecture itself as spec records in specarchitecture|Write the architecture itself as spec records in spec/architecture/ (OA-8)]]
+- [[Proposal an act returns a result, and the engine stops reading its…|Proposal: an act returns a result, and the engine stops reading its…]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[Time within a day|Time within a day]]

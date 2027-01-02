@@ -22,4 +22,5 @@ updated: "2027-01-02"
 
 ## Mentioned by
 - [[B4-3 Company named for work or a walk is dropped without a word|Company named for work or a walk is dropped without a word (B4-3)]]
+- [[Proposal an act returns a result, and the engine stops reading its…|Proposal: an act returns a result, and the engine stops reading its…]]
 - [[82. The world list and the first journal rules what they found|82. The world list and the first journal rules: what they found]]

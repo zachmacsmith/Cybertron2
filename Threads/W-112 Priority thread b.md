@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *paused · 37.2 · touched 2 Jan (365 days ago)*
 
-> **Next:** First step under way: the map of every way in and out of the body and mind ([[WF-1 The body and the mind closed behind declared interfaces|WF-1]], a session of its own). Before the branch merges: Zach's answers on the rules agents wrote ([[QF-1 Which clauses of the six restructure rulings written by agents|QF-1]]), and his word to resume the merge ([[OF-1 Record the go-ahead, the fever and the missed routes, then finish the…|OF-1]]). Then the build plan is rewritten; then how an act works ([[LF-4 An act returns a result|LF-4]])
+> **Next:** Being built by the body and mind session: body and mind ([[WF-1 The body and the mind closed behind declared interfaces|WF-1]]), then the results of acts ([[WF-2 An act returns a result with a code and facts beside its words, and…|WF-2]]) before the mind's step, in act_results.md's order. Before the branch merges: Zach's answers on the rules agents wrote ([[QF-1 Which clauses of the six restructure rulings written by agents|QF-1]]), and his word to resume the merge ([[OF-1 Record the go-ahead, the fever and the missed routes, then finish the…|OF-1]]). Then the build plan is rewritten; then the rest of how an act works ([[LF-4 An act returns a result|LF-4]])
 
 ## What it is
 Priority thread b: the engine's architecture overhauled: general mechanisms over typed rows, systems owning only their own specifics, the shared core (registry checks, one condition grammar, one resolver, the phase list), guards and process, built on feature_packages.md and engine_overhaul.md ([[D4-103 The engine overhaul goes ahead, in phases|D4-103]])
@@ -79,6 +79,7 @@ started
 - under it: [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]] (benched)
 - under it: [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]] (paused)
 - under it: [[WF-1 The body and the mind closed behind declared interfaces|The body and the mind closed behind declared interfaces (WF-1)]] (active)
+- under it: [[WF-2 An act returns a result with a code and facts beside its words, and…|An act returns a result with a code and facts beside its words, and… (WF-2)]] (queued)
 
 
 ## Mentioned by
@@ -122,5 +123,5 @@ started
 - [[W-103 Signs and what people can know of the state of things|Signs and what people can know of the state of things (W-103)]]
 - [[W-108 The waters calibrated across many generated environments|The waters calibrated across many generated environments (W-108)]]
 - [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]]
-- … and 66 more
+- … and 68 more
 - *and 3 index or audit notes*

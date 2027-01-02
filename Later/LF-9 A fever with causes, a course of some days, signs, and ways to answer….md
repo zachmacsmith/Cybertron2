@@ -22,4 +22,5 @@ Zach, 2 Jan. What he decided and what is open: proposals/fever.md. Built after t
 ## Mentioned by
 - [[DF-4 The random death by fever is replaced by a real fever, built in the…|The random death by fever is replaced by a real fever, built in the… (DF-4)]]
 - [[DF-5 Most things that happen to people have some way for them to respond…|Most things that happen to people have some way for them to respond… (DF-5)]]
+- [[Proposal an act returns a result, and the engine stops reading its…|Proposal: an act returns a result, and the engine stops reading its…]]
 - [[Proposal a fever with causes, a course and ways to answer it, in…|Proposal: a fever with causes, a course and ways to answer it, in…]]

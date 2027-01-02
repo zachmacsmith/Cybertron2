@@ -29,6 +29,7 @@ target.md §21 redesign 1, corrected by the proposal (gear's pieces already exis
 - [[LE-1 Claims leave the engine and become what people say, mark or write|Claims leave the engine and become what people say, mark or write (LE-1)]]
 - [[LF-4 An act returns a result|An act returns a result (LF-4)]]
 - [[LR-22 The older separate wear tracking replaced when goods become pieces|The older separate wear tracking replaced when goods become pieces (LR-22)]]
+- [[Proposal an act returns a result, and the engine stops reading its…|Proposal: an act returns a result, and the engine stops reading its…]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[Society a thin part between the physical world and the minds, and…|Society: a thin part between the physical world and the minds, and…]]

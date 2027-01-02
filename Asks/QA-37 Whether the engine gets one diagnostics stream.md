@@ -25,6 +25,7 @@ target.md §7 and contracts.md §5 (the 'nothing fails silently' invariant). Pro
 
 ## Mentioned by
 - [[LF-8 One record of what the engine skips, defaults or refuses, so nothing…|One record of what the engine skips, defaults or refuses, so nothing… (LF-8)]]
+- [[Proposal an act returns a result, and the engine stops reading its…|Proposal: an act returns a result, and the engine stops reading its…]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[The run harness|The run harness]]
 - [[The kernel|The kernel]]
