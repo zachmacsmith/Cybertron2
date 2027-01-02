@@ -422,11 +422,14 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QD-20~~<!--r:1e596c--> | **(Closed 2 Jan: DD-19.)** **Whether animals fatten on good feed, last longer hungry, give more meat, and lose condition faster outdoors in winter** | | agent-D |
 | ~~QD-21~~<!--r:df840c--> | **(Closed 2 Jan: DD-20.)** **Whether each animal comes to know the people who tend it, so it strays less and one person can lead more** | | agent-D |
 | ~~QD-22~~<!--r:61f407--> | **(Closed 2 Jan: DD-18.)** **Whether the open country already stored round each village becomes land people can graze, mow and clear** | | agent-D |
-| QD-23<!--r:ce855e--> | **Whether to look into why people starve while grain lies in other houses' stores, before or beside opening the land** | | agent-D |
+| ~~QD-23~~<!--r:182ef4--> | **Whether to look into why people starve while grain lies in other houses' stores, before or beside opening the land** | | agent-D |
 | QG-4<!--r:a08b3b--> | **Whether the body and mind branch goes into the overhaul branch now** | | bodymind |
 | ~~QC-8~~<!--r:86fd13--> | **(Closed 2 Jan: merged as pull request 212.)** **Whether to merge pull request 212, the mark for work a model sorted onto threads, after which 190 pieces are placed** | | Zach |
-| QD-24<!--r:dd8e22--> | **Whether every kind of animal is tamed by the same three things: what it is born like, how it was raised, and whom it knows** | | agent-D |
-| QD-25<!--r:d1be6d--> | **Whether some households start with dogs, and a wolf becomes a dog only over about ten generations** | | agent-D |
+| ~~QD-24~~<!--r:74e93a--> | **(Closed 2 Jan: DD-21.)** **Whether every kind of animal is tamed by the same three things: what it is born like, how it was raised, and whom it knows** | | agent-D |
+| ~~QD-25~~<!--r:af6bbe--> | **(Closed 2 Jan: DD-22.)** **Whether some households start with dogs, and a wolf becomes a dog only over about ten generations** | | agent-D |
+| QD-26<!--r:80c2a6--> | **How a wild animal is won over: food left out makes it easy with a place first then with a person, and a line turns tame over generations only if people keep the gentlest and shut them in** | | agent-D |
+| QD-27<!--r:3cf9a9--> | **Whether a dog follows the person it knows best by itself whenever they leave, unless told to stay, tied or shut in** | | agent-D |
+| QD-28<!--r:357c63--> | **Whether there is one pen for all animals, judged by its size, gaps, roof and floor, in place of a kennel, sty, coop and fold each with its own rules** | | agent-D |
 
 ## Offers and promises
 
