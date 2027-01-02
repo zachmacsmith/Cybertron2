@@ -1,18 +1,18 @@
 ---
-id: QD-36
+id: QD-38
 kind: ask
 state: open
 updated: "2027-01-02"
 ---
 
-# Whether every craft is a short list of pieces that experimenting… (QD-36)
+# Whether thinking toward something new takes a unit of the day, each… (QD-38)
 
 *open · agent-D*
 
 ## The question
 
 
-**Recommended:** yes; difficulty from materials, tools and earlier steps, not from hiding recipes
+**Recommended:** yes
 
 
 ## Linked

@@ -79,7 +79,7 @@
 - [[WD-3 Cats and dogs|Cats and dogs (WD-3)]]  
   next: Zach: acts on animals (QD-31), wait, track and with (QD-32), which acts a person sees (QD-33)
 - [[WD-5 Coming up with new things|Coming up with new things (WD-5)]]  
-  next: Zach: matching thoughts to ideas (QD-34), two steps (QD-35), crafts as pieces with ways to be found (QD-36)
+  next: Zach: pieces held and taught singly (QD-37), a unit for thinking (QD-38), matching thoughts to ideas (QD-34)
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  
