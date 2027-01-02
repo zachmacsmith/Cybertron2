@@ -10,7 +10,7 @@ updated: "2027-01-02"
 > mind and body as two closed systems with one narrow door: senses in, intentions out through the body; animals share the body and have a simpler decider
 
 
-**Status:** discussion (2 Jan 2027). Only the words quoted from Zach are his; the rest is the review session's.
+**Status:** discussion (2 Jan 2027); mind and body both pinned to the overhaul by Zach ([[LF-5 The mind as its own system, closed inside as the body is, with one…|LF-5]], [[LR-14 Each person's body state gets one owner and one interface, as the…|LR-14]]), the design itself undecided. Only the words quoted from Zach are his; the rest is the review session's.
 **Owner:** none yet (arch the natural owner, [[W-112 Priority thread b|W-112]]).
 **Extends:** [world_skeleton.md](world_skeleton.md) section 11 (the body) and [architecture_minds.md](architecture_minds.md) (the minds part).
 
@@ -51,7 +51,11 @@ world <--act---- body: tries <-------intention----- mind
 Nothing else crosses. Neither reads the other's conditions. `clear-headed` is one amount the body works out (sleep, fever, hunger, drink) and
 the mind uses without knowing why.
 
-**3. Being told something, and reading, are senses too:** heard, seen. So there is no second way in from the world.
+**3. Everything the mind learns comes as a sense, outward or inward.** Being told something and reading are heard and seen. What the body feels is
+an inward sense: hunger, pain, tiredness and cravings (Zach, 2 Jan, of cravings: "I think cravings would come through as senses?", spelling
+corrected). So the mind has one kind of input, and a feature that adds something felt adds a row to the same list as one that adds something
+seen. An inward sense states what the body feels and how strongly; it never says what to do or what emotion it is. `Clear-headed` is the one
+thing that is not a sense: it changes how well the others are noticed, and the person may not know.
 
 **4. The mind's parts.**
 
@@ -90,6 +94,19 @@ wildlife kept only as numbers.
 one (practice ...) becomes state of its own". Recommended: skill belongs to the mind's side but is asked for through one question at the act, "how
 well can this person do this?", which joins skill with what the body can do today. What a person believes of their own skill is separate.
 
+**10. What the overhaul builds, and what waits** (recommended).
+
+| In the overhaul | Later |
+|---|---|
+| the door: senses outward and inward, intentions, clear-headedness | dementia, hallucination, delirium, drink and dependence |
+| one home for skill, and one question asked of it | the mind affecting the body other than by intention |
+| `perceive.relevance` parted into what the body lets through and what the mind notices | agent-controlled memory ([[L-106 MAJOR what the engine remembers and settles for agents, and…|L-106]], already the version after) |
+| what the body feels written once, for the prompt, the view and the day's lines | |
+| herds deciding by rows, as wild kinds do | |
+
+The body's edge and the mind's door are designed together, since each is half of the other. What an agent reads should not change by accident
+while this is built: prompt snapshots before and after, and any changed words shown to Zach.
+
 ## Is "mind" one thing?
 
 As a boundary, yes: nearly everything inside is private to one person, arrives one way and leaves one way. As a mechanism, no: a body can
@@ -124,7 +141,7 @@ skill, and herds using rows.
 | a named dog | same body as a wolf, its own rows; knowing its owner is a memory, so an animal's store must be able to hold a person |
 | grief | **does not fit as a condition**, and should not: the person learns of the death and the model does the rest |
 | fear that keeps one awake | **strains it**: mind affecting body other than by intention. Leave out until a feature needs it |
-| habit, or craving for drink | **strains it**: body pressing on choice. Felt as a craving, never forced |
+| habit, or craving for drink | fits, as Zach put it: the body holds the dependence and its timing, the mind gets a felt line of a strength, and the choice stays free. For an animal the same strength is a drive in its rows |
 
 ## Alternatives considered
 
@@ -147,6 +164,8 @@ skill, and herds using rows.
 
 ## History
 
+- **2 Jan 2027, later:** Zach pinned mind and body to the overhaul, and held that cravings come as senses. Point 3 widened to inward senses; cravings
+  no longer strain the design. Point 10 (what is built now, what waits) added by the review session.
 - **2 Jan 2027:** written at Zach's request to mark it down and consider it. He said animals should share the body system. The rest is undecided.
 
 ## Sources

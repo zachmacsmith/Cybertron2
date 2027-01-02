@@ -15,3 +15,7 @@ Zach, 2 Jan: 'also mind should be its own system as well that interfaces ... Mar
 
 ## Linked
 - parent: [[W-112 Priority thread b|Priority thread b (W-112)]]
+
+
+## Mentioned by
+- [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]
