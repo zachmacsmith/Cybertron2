@@ -58,6 +58,7 @@
 - [[O-5 Reconcile the audits into the records|Reconcile the audits into the records (O-5)]] (open)
 - [[OB-5 Cut the behaviour job back to about 3 minutes|Cut the behaviour job back to about 3 minutes (OB-5)]] (open)
 - [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
+- [[OF-2 Take out any of the six demonstration changes Zach does not want…|Take out any of the six demonstration changes Zach does not want… (OF-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
 - [[OF-1 Record the go-ahead, the fever and the missed routes, then finish the…|Record the go-ahead, the fever and the missed routes, then finish the… (OF-1)]] (open)

@@ -187,6 +187,7 @@
 - [[LF-8 One record of what the engine skips, defaults or refuses, so nothing…|One record of what the engine skips, defaults or refuses, so nothing… (LF-8)]] (open)
 - [[LR-8 Ideas Zach is likely to come back to marked as such when he says…|Ideas Zach is likely to come back to marked as such when he says… (LR-8)]] (open)
 - [[L-7 Waiting on a road for camps, tolls, patrols and ambushes|Waiting on a road for camps, tolls, patrols and ambushes (L-7)]] (open)
+- [[LD-7 Hauling heavy bulk at home|Hauling heavy bulk at home (LD-7)]] (open)
 - [[LE-7 The spec and the engine disagree in 67 listed places, and some…|The spec and the engine disagree in 67 listed places, and some… (LE-7)]] (open)
 - [[LF-7 Noticing drawn for each sign on its own, so a new sign does not…|Noticing drawn for each sign on its own, so a new sign does not… (LF-7)]] (open)
 - [[LR-7 Reasons asked of Zach and kept as looking-back notes on earlier…|Reasons asked of Zach and kept as looking-back notes on earlier… (LR-7)]] (open)

@@ -23,5 +23,6 @@ conversation (2 Jan: "I agree with that.")
 
 ## Mentioned by
 - [[QD-9 Whether moving heavy goods inside a village costs labour, with the…|Whether moving heavy goods inside a village costs labour, with the… (QD-9)]]
+- [[LD-7 Hauling heavy bulk at home|Hauling heavy bulk at home (LD-7)]]
 - [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Transport|Transport]]

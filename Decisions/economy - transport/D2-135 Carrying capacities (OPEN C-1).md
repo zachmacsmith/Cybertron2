@@ -26,6 +26,7 @@ review 02u
 - [[The engine overhaul the process model, its calibration, and the…|The engine overhaul: the process model, its calibration, and the…]]
 - [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Proposal transport and lodging|Proposal: transport and lodging]]
+- [[Working animals any beast does any work its strength allows|Working animals: any beast does any work its strength allows]]
 - [[Transport|Transport]]
 - [[02t the next region world, designed from dependence and checked with…|02t: the next region world, designed from dependence and checked with…]]
 - [[02zu chains, capital and actions; decay and scavenging (9 Nov)|02zu: chains, capital and actions; decay and scavenging (9 Nov)]]

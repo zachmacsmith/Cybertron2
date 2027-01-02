@@ -21,6 +21,7 @@ updated: "2026-11-20"
 - [[Proposal farming|Proposal: farming]]
 - [[Proposal livestock|Proposal: livestock]]
 - [[Proposal recipes for the first worlds|Proposal: recipes for the first worlds]]
+- [[Working animals any beast does any work its strength allows|Working animals: any beast does any work its strength allows]]
 - [[Goods|Goods]]
 - [[Livestock|Livestock]]
 - [[Production foraging, farming and tools|Production: foraging, farming and tools]]

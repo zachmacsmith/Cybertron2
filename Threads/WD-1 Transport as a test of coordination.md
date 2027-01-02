@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach: whether one ox can pull the ox cart alone ([[QD-14 Whether one ox can pull the ox cart alone with a smaller load, 200 kg…|QD-14]]); then boats
+> **Next:** Zach: whether any animal may do any work its strength allows ([[QD-15 Whether any animal may do any work its strength allows, so that a cow…|QD-15]]); then boats
 
 ## What it is
 Transport as a test of coordination: what people move and how in the runs, and which ways of moving goods need several parties to act together
@@ -39,11 +39,13 @@ started
 - under it: [[DD-9 Roads between places have levels|Roads between places have levels (DD-9)]] (live)
 - under it: [[DD-10 Transport adds physical things only. How people share, hire or carry…|Transport adds physical things only. How people share, hire or carry… (DD-10)]] (live)
 - under it: [[DD-11 Wheels are made by one skill, in a small and a large size, plain…|Wheels are made by one skill, in a small and a large size, plain… (DD-11)]] (live)
+- under it: [[DD-12 One ox can pull the ox cart alone with a smaller load|One ox can pull the ox cart alone with a smaller load (DD-12)]] (live)
 - under it: [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]] (open)
 - under it: [[LD-2 A journey names the load it takes, and the rest stays behind|A journey names the load it takes, and the rest stays behind (LD-2)]] (open)
 - under it: [[LD-4 The engine still refuses work to people who have not learned it, and…|The engine still refuses work to people who have not learned it, and… (LD-4)]] (open)
 - under it: [[LD-5 Redesign cord|Redesign cord (LD-5)]] (open)
 - under it: [[LD-6 One list of actions|One list of actions (LD-6)]] (open)
+- under it: [[LD-7 Hauling heavy bulk at home|Hauling heavy bulk at home (LD-7)]] (open)
 - under it: [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]] (closed)
 - under it: [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]] (closed)
 - under it: [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]] (closed)
@@ -52,7 +54,8 @@ started
 - under it: [[QD-10 Roads between places|Roads between places (QD-10)]] (closed)
 - under it: [[QD-11 Which physical means of transport come next|Which physical means of transport come next (QD-11)]] (closed)
 - under it: [[QD-12 The wheel one skill, two sizes, bound with nothing, rawhide or a…|The wheel: one skill, two sizes, bound with nothing, rawhide or a… (QD-12)]] (closed)
-- under it: [[QD-14 Whether one ox can pull the ox cart alone with a smaller load, 200 kg…|Whether one ox can pull the ox cart alone with a smaller load, 200 kg… (QD-14)]] (open)
+- under it: [[QD-14 Whether one ox can pull the ox cart alone with a smaller load, 200 kg…|Whether one ox can pull the ox cart alone with a smaller load, 200 kg… (QD-14)]] (closed)
+- under it: [[QD-15 Whether any animal may do any work its strength allows, so that a cow…|Whether any animal may do any work its strength allows, so that a cow… (QD-15)]] (open)
 - under it: [[WD-2 Where travel happens|Where travel happens (WD-2)]] (active)
 
 
@@ -65,6 +68,7 @@ started
 - [[DD-9 Roads between places have levels|Roads between places have levels (DD-9)]]
 - [[DD-10 Transport adds physical things only. How people share, hire or carry…|Transport adds physical things only. How people share, hire or carry… (DD-10)]]
 - [[DD-11 Wheels are made by one skill, in a small and a large size, plain…|Wheels are made by one skill, in a small and a large size, plain… (DD-11)]]
+- [[DD-12 One ox can pull the ox cart alone with a smaller load|One ox can pull the ox cart alone with a smaller load (DD-12)]]
 - [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]]
 - [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]]
 - [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]]
@@ -74,12 +78,14 @@ started
 - [[QD-11 Which physical means of transport come next|Which physical means of transport come next (QD-11)]]
 - [[QD-12 The wheel one skill, two sizes, bound with nothing, rawhide or a…|The wheel: one skill, two sizes, bound with nothing, rawhide or a… (QD-12)]]
 - [[QD-14 Whether one ox can pull the ox cart alone with a smaller load, 200 kg…|Whether one ox can pull the ox cart alone with a smaller load, 200 kg… (QD-14)]]
+- [[QD-15 Whether any animal may do any work its strength allows, so that a cow…|Whether any animal may do any work its strength allows, so that a cow… (QD-15)]]
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]
 - [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]]
 - [[LD-2 A journey names the load it takes, and the rest stays behind|A journey names the load it takes, and the rest stays behind (LD-2)]]
 - [[LD-4 The engine still refuses work to people who have not learned it, and…|The engine still refuses work to people who have not learned it, and… (LD-4)]]
 - [[LD-5 Redesign cord|Redesign cord (LD-5)]]
 - [[LD-6 One list of actions|One list of actions (LD-6)]]
+- [[LD-7 Hauling heavy bulk at home|Hauling heavy bulk at home (LD-7)]]
 - [[BD-1 People are never told what one unit of each good weighs until they…|People are never told what one unit of each good weighs until they… (BD-1)]]
 - [[BD-2 Someone with a handcart who is over the limit on a cart track is told…|Someone with a handcart who is over the limit on a cart track is told… (BD-2)]]
 - [[BD-3 Leading a pack ox is explained wrongly or not at all|Leading a pack ox is explained wrongly or not at all (BD-3)]]
@@ -87,3 +93,4 @@ started
 - [[BD-5 A traveller still over the limit after one chance to set goods down…|A traveller still over the limit after one chance to set goods down… (BD-5)]]
 - [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]
+- [[Working animals any beast does any work its strength allows|Working animals: any beast does any work its strength allows]]

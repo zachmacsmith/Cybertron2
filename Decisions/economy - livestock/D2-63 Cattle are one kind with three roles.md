@@ -23,4 +23,5 @@ four kinds (cows, bulls, oxen, calves) as separate goods
 - [[D4-41 Oxen are a role within cattle, not a kind|Oxen are a role within cattle, not a kind (D4-41)]]
 - [[D4-44 Breeding happens on its own|Breeding happens on its own (D4-44)]]
 - [[Proposal livestock|Proposal: livestock]]
+- [[Working animals any beast does any work its strength allows|Working animals: any beast does any work its strength allows]]
 - [[Livestock|Livestock]]
