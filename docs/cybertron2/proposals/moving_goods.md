@@ -82,20 +82,54 @@ that would seem more like changing a different path that takes less time."
 - **In two halves** (DD-2). Each half is built, worn and mended at the place it leaves from, by whoever is there.
 - **All or nothing for carts.** A cart needs both halves. Half a track is worth nothing to it, so each side must trust the other to build.
 - **Through an empty place,** its halves are nobody's job: someone must go and stay there to build them.
-- **Cost follows the land** the half crosses:
+- **Three levels** (Zach, 2 Jan: "cleared vs paved etc?"). A path is what every road starts as; each level is built on the one below.
 
-| Land | Units a half (calibrate) | Materials |
+| Level | What it is | Carts |
 |---|---|---|
-| plain, farmland | 30 | none |
-| woodland | 60 | none; gives timber to whoever fells it |
-| hills | 50 | stone 10 |
-| marsh | 90 | timber 20 (a causeway) |
+| path | trodden, nobody built it | flat open land only, half a load, when dry; otherwise no |
+| cleared track | trees, stones and banks out of the way, soft spots filled | full load when dry; hard going when wet |
+| made road | raised, drained, gravelled | full load in any weather; wears a third as fast |
+| paved | dressed stone throughout | not for villages: 20 km is more stone than they could ever move. Later, for towns |
 
-  A plain day's road is then 60 units: about 10 days' work for one person, 3 for a household of three or four, a day for ten people. A woodland road is twice
-  that.
-- **Use wears it.** Each half has a condition, as a building has. Carts wear it, an ox cart more than a handcart, and wet weather doubles that. At the
-  bottom it stops carts until mended. Walkers and pack oxen are never stopped, and do not wear it.
-- So those who gain most also do the damage, while anyone may mend: a commons as well as a public good.
+- **Cost of a half,** by the land it crosses (first guesses; the land changes the price, the load and what goes wrong):
+
+| Land | Cleared track | Made road | A cart's load | What goes wrong |
+|---|---|---|---|---|
+| plain, farmland | 60 units | 180 units, 60 stone | full | mud: stuck |
+| woodland | 120, gives timber | 240, 60 stone | full | fallen trees, roots: a wheel breaks |
+| hills | 100, 10 stone | 300, 100 stone | three quarters | slopes: tips over, runs away |
+| marsh | 180, 40 timber | 360, 120 timber | full | sinks; the timber rots |
+| mountain pass | 240, 40 stone | 600, 200 stone | half | slides, rockfall, shut by snow |
+
+- **Is that the right size?** Checked against the 129 cart trips in Wealdmarch runs 10 and 12. A usual cart load there was 54 to 86 kg, three packs' worth, so a cart trip saves about two days' walking, 12 units. A
+  plain track (two halves, 120 units) pays for itself in about 10 cart trips. The busiest tracked road had 31 in 99 days, the next few 9 to 28. So it pays on the best roads and not on the rest, and one
+  house alone would need 10 days' work for its half. At the earlier 30 a half it paid after 5 trips, too easily to need anyone else.
+
+**Wear and mending**
+- **What wears it:** a loaded handcart about 1 unit of mending over the whole road, an ox cart 2; three times that in the wet. Weather and growth: about 10 units a year, more in a wood. Walkers do no harm.
+- **Mending** is work anyone can do, from either end, each half by itself. A busy road (30 carts in a run) wants about 50 to 70 units in that time.
+- **Left alone** it slips down a level in the end, to a path.
+- So those who cart most do the damage, while anyone may mend: a commons as well as a public good.
+
+**What condition does to a journey**
+
+| Trouble in a loaded cart's journey (first guess) | Dry | Wet |
+|---|---|---|
+| good | 1% | 3% |
+| worn | 5% | 15% |
+| bad | 15% | 40% |
+
+Overloading and steep ground double it; a made road has a third of it. When there is trouble, one of these, by the land:
+
+| Trouble | What it costs |
+|---|---|
+| stuck | arrive after dark, tired: 2 units off the next day |
+| tips over | a fifth of the load lost or spoiled |
+| a wheel or axle breaks | arrive, or come home, with what can be carried; the rest waits with the cart at the nearer end until it is mended |
+| cannot get through | home again that night, the day lost |
+
+- **No call in mid-road:** the engine settles it and tells them on arrival, so DD-2 holds. They choose beforehand what to do in trouble (`on trouble`: press on or turn back).
+- **People see it before they go,** in words: "the track to Millford is rutted and soft after the rain; a loaded cart may not get through." Those who just came that way can say more.
 
 #### A bridge: two different things
 
@@ -250,7 +284,7 @@ Zach: do they have to build tracks within a parcel; one a parcel, or between par
 **Measured** (the eight villages with houses, Wealdmarch run 10): 6 to 10 parcels each. A field and a wood always touch the houses, and nearly all land is within two parcels. A usual parcel is about 6 hectares, some
 250 m across.
 
-**No tracks to build at home, in the first version.** Half a road is 30 units for about 10 km (§2). At the same rate a parcel is about 1 unit, 2 in a wood: a chore, not something people must agree on.
+**No tracks to build at home, in the first version.** Half a road is 60 units for about 10 km (§2). At the same rate a parcel is about 2 units, 3 in a wood: a chore, not something people must agree on.
 **The ground decides instead:**
 
 | Ground | On the back | Sled | Cart |
@@ -327,6 +361,8 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 - 2 Jan 2027, later: Zach asked how it all works now and what is missing. Section added from the code; hauling at home found to be the largest gap. Guard and barrier taken for the first
   version (DD-7).
 - 2 Jan 2027, later: Zach asked about tracks at home and sleds. Section added: ground decides, no tracks at home at first, sleds from the start.
+- 2 Jan 2027, later: Zach asked what roads should cost, whether there are levels, and for wear, risk and the land to matter. §2 rewritten: three levels, costs by land, wear by carts, trouble by
+  condition. A plain half raised from 30 to 60 units.
 
 ## Sources
 

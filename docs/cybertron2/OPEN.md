@@ -406,6 +406,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QD-7<!--r:2a4beb--> | **Where a river stops being a border between parcels and becomes water parcels: when it can no longer be bridged and needs a boat** | | agent-D |
 | QD-8<!--r:347704--> | **How people cross a river at home: asked before the first crossing, then crossing by themselves while the river is no worse than they agreed to; loads limited without a bridge** | | agent-D |
 | QD-9<!--r:60c8c0--> | **Whether moving heavy goods inside a village should cost labour, so that carts, tracks and bridges matter at home** | | agent-D |
+| QD-10<!--r:f67fab--> | **Roads between places: path, cleared track and made road, priced by the land, worn by carts, with the risk to a loaded cart set by condition and weather** | | agent-D |
 
 ## Offers and promises
 
