@@ -7,7 +7,7 @@ of a version is worked out from them, and so is how far each is. Planned version
   pin suggest ID.. --for .. --want .. --why ".."   an agent's: kept apart and never counted, until Zach says yes
   version                                    the planned versions, in order
   version NAME|next|after|later [--design]   its list; --design: only what still needs designing
-  version new NAME --after NAME --about ".." one more, anywhere in the order
+  version new NAME --after NAME --about ".." [--takes fix,redesign]   one more, anywhere in the order
   version release NAME --number 0.2.0 [--move-open-to after --said ".."]"""
 from __future__ import annotations
 
@@ -258,9 +258,12 @@ def cmd_pin(a) -> int:
             n = moves(it)
             print(f"{name}: " + (f"moved from {was['version']} to" if was and was["version"] != to else "pinned to") + f" {called(to, vs)}" + (f". Moved {n} times now: is it still wanted?" if n > 1 else ""))
         _write(it)
-    about = next((v.get("about") for v in vs if v["name"] == to), "")
-    if about and verb != "drop":
-        print(f"  {to} is for: {about}")
+    goal = next((v for v in vs if v["name"] == to), {})
+    if goal and verb != "drop":
+        print(f"  {to} is for: {goal['about']}")
+        out = [i for i in ids if (G.as_rows(items[i].get("suggested" if verb == "suggest" else "pins")) or [{}])[-1].get("want") not in goal.get("takes", WANTS)]
+        if out:
+            print(f"  ! It takes only {' and '.join(goal['takes'])}, and {', '.join(out)} is something else. Tell Zach; to move it: pin {out[0]} --for after")
     R.render()
     return 0
 
@@ -318,12 +321,15 @@ def cmd_version(name, design=False) -> int:
 
 
 # ---------------------------------------------------------------------- a version made, and released
-def cmd_new(name, after, about, expected) -> int:
+def cmd_new(name, after, about, expected, takes) -> int:
     vs = planned()
     if not re.fullmatch(r"[a-z][a-z0-9-]{1,30}", name) or name in TAKEN or name in [v["name"] for v in vs]:
         raise SystemExit("version: a new, short name of small letters and hyphens, and none of: " + ", ".join(sorted(TAKEN)))
     if not about:
         raise SystemExit("version: say in one sentence what it is for (--about)")
+    takes = R.as_list(takes)
+    if set(takes) - set(WANTS):
+        raise SystemExit(f"version: --takes is some of {', '.join(WANTS)}; left out, it takes all")
     at = len(vs)
     if after:
         if after not in [v["name"] for v in vs]:
@@ -331,7 +337,7 @@ def cmd_new(name, after, about, expected) -> int:
         at = [v["name"] for v in vs].index(after) + 1
     if at < len(vs) and vs[at].get("number"):
         raise SystemExit(f"version: {vs[at]['name']} is released, so nothing can come before it")
-    vs.insert(at, {k: x for k, x in (("name", name), ("about", about), ("expected", expected)) if x})
+    vs.insert(at, {k: x for k, x in (("name", name), ("about", about), ("expected", expected), ("takes", takes)) if x})
     _keep(vs)
     print("In order: " + ", ".join(v["name"] for v in ahead(vs)) + ", later. Nothing pinned has moved")
     return 0
@@ -371,7 +377,10 @@ def cmd_release(name, number, to, said) -> int:
             _write(it)
     v.update(number=number, on=str(R.TODAY))
     _keep(vs)
+    made = [c for c in G.changes_of(look.items).values() if c.get("line") == LINE and not c.get("version")]
     G.change_release(number, LINE)
+    if not made:
+        print(f"! No change is logged for it, so its changelog is empty. Log what was done (change new ... --line {LINE}), then: change release {number} --line {LINE}")
     print(f"{v['name']} is {number}. Its file in the registry: python3 tools/engine_versions.py release {number} --commit <sha>, by a pull request (docs/cybertron2/engine_versions/README.md)")
     return 0
 
@@ -387,7 +396,7 @@ def add_parsers(sub):
     s = sub.add_parser("version", help="the planned engine versions and what is wanted in each")
     s.add_argument("name", nargs="*", help="a version; or new NAME, release NAME")
     s.add_argument("--design", action="store_true", help="only what still needs designing")
-    for f in ("after", "about", "expected", "number", "move-open-to", "said"):
+    for f in ("after", "about", "expected", "takes", "number", "move-open-to", "said"):
         s.add_argument("--" + f, default="")
 
 
@@ -399,5 +408,5 @@ def run(a) -> int:
     if a.name[0] in ("new", "release"):
         if len(a.name) != 2:
             raise SystemExit(f"version: {a.name[0]} NAME")
-        return cmd_new(a.name[1], a.after, a.about, a.expected) if a.name[0] == "new" else cmd_release(a.name[1], a.number, a.move_open_to, a.said)
+        return cmd_new(a.name[1], a.after, a.about, a.expected, a.takes) if a.name[0] == "new" else cmd_release(a.name[1], a.number, a.move_open_to, a.said)
     return cmd_version(a.name[0], a.design)
