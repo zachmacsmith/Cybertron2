@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · bodymind · touched 2 Jan (365 days ago)*
 
-> **Next:** build the first step: a fact carried beside each sentence, so the engine stops reading its own words ([[BG-1 The engine reads its own sentences back as facts|BG-1]]), and the body's questions
+> **Next:** build the body's questions, then its calls and the one death, skill, then the mind, on claude/body-mind-split; results of acts wait on [[BG-1 The engine reads its own sentences back as facts|BG-1]]
 
 ## What it is
 Zach, 2 Jan: 'rather than building yourself can you create another child chat of yours ... Probably a sub thread of the reteucturw?'; 'I guess first step is for this agent to map out all the current existing interfaz in and out of the body and mind and explore what are the best ways to consolidate them into an actual interface?' The spike
@@ -46,6 +46,7 @@ started
 - [[QG-3 Whether every death is announced to those there and to the household…|Whether every death is announced to those there and to the household… (QG-3)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[LF-5 The mind as its own system, closed inside as the body is, with one…|The mind as its own system, closed inside as the body is, with one… (LF-5)]]
+- [[BG-1 The engine reads its own sentences back as facts|The engine reads its own sentences back as facts (BG-1)]]
 - [[Proposal a fever with causes, a course and ways to answer it, in…|Proposal: a fever with causes, a course and ways to answer it, in…]]
 - [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Proposal the body and the mind closed behind declared interfaces, as…|Proposal: the body and the mind closed behind declared interfaces, as…]]

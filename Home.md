@@ -112,7 +112,7 @@
 
 **bodymind**
 - [[WF-1 The body and the mind closed behind declared interfaces|The body and the mind closed behind declared interfaces (WF-1)]]  
-  next: build the first step: a fact carried beside each sentence, so the engine stops reading its own words (BG-1)…
+  next: build the body's questions, then its calls and the one death, skill, then the mind, on…
 
 **builder**
 - [[WB-1 Report-only CI for code|Report-only CI for code (WB-1)]]  

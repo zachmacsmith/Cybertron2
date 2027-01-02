@@ -20,6 +20,7 @@ the phase-0 "not seen for N rounds" line
 
 
 ## Mentioned by
+- [[BG-3 Maybe the morning message says who is Gone from here since, though…|Maybe: the morning message says who is "Gone from here since", though… (BG-3)]]
 - [[Carcasses, decay and what comes to them|Carcasses, decay and what comes to them]]
 - [[Proposal exchange and money|Proposal: exchange and money]]
 - [[Forays going out from the village and coming back|Forays: going out from the village and coming back]]
