@@ -20,6 +20,7 @@ replaced in part by [[D2-63 Cattle are one kind with three roles|D2-63]] (three 
 
 
 ## Mentioned by
+- [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Proposal livestock|Proposal: livestock]]
 - [[Cattle and other working animals their work, states, behaviour and…|Cattle and other working animals: their work, states, behaviour and…]]
 - [[Livestock|Livestock]]

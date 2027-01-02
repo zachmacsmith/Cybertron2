@@ -18,4 +18,5 @@ updated: "2027-01-02"
 
 
 ## Mentioned by
+- [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Cattle and other working animals their work, states, behaviour and…|Cattle and other working animals: their work, states, behaviour and…]]

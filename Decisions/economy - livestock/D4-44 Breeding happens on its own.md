@@ -19,6 +19,7 @@ wherever a bull is with the cows and the herd is fed; keeping the bull apart (an
 ## Mentioned by
 - [[Proposal the hidden state of places and things (shared variables…|Proposal: the hidden state of places and things (shared variables…]]
 - [[Proposal fences, hedges and walls|Proposal: fences, hedges and walls]]
+- [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Proposal livestock|Proposal: livestock]]
 - [[Proposal the verbs, and what each agent is shown|Proposal: the verbs, and what each agent is shown]]
 - [[Livestock|Livestock]]

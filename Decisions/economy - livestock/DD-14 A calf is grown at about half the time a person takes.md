@@ -23,5 +23,6 @@ conversation (2 Jan: "Yes to 2.")
 
 ## Mentioned by
 - [[QD-16 How fast cattle grow up|How fast cattle grow up (QD-16)]]
+- [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Cattle and other working animals their work, states, behaviour and…|Cattle and other working animals: their work, states, behaviour and…]]
 - [[Livestock|Livestock]]

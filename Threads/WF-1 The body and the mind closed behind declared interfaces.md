@@ -47,4 +47,5 @@ started
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[LF-5 The mind as its own system, closed inside as the body is, with one…|The mind as its own system, closed inside as the body is, with one… (LF-5)]]
 - [[Proposal a fever with causes, a course and ways to answer it, in…|Proposal: a fever with causes, a course and ways to answer it, in…]]
+- [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Proposal the body and the mind closed behind declared interfaces, as…|Proposal: the body and the mind closed behind declared interfaces, as…]]

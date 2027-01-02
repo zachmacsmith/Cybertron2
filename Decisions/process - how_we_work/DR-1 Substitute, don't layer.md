@@ -36,6 +36,7 @@ conversation (8 Dec: "It doesn't matter that much if the worlds are 'byte-identi
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[Claims as culture, and use limited by doors, keys and people|Claims as culture, and use limited by doors, keys and people]]
 - [[Engine lines a frozen version for benchmark runs beside the one…|Engine lines: a frozen version for benchmark runs beside the one…]]
+- [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Proposal the range tool what worlds a statement makes, read over…|Proposal: the range tool: what worlds a statement makes, read over…]]
 - [[Every optional setting is answered by every world, never silently…|Every optional setting is answered by every world, never silently…]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]

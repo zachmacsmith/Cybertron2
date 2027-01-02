@@ -23,5 +23,6 @@ conversation (2 Jan: "Yes to both.")
 
 ## Mentioned by
 - [[QD-15 Whether any animal may do any work its strength allows, so that a cow…|Whether any animal may do any work its strength allows, so that a cow… (QD-15)]]
+- [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Cattle and other working animals their work, states, behaviour and…|Cattle and other working animals: their work, states, behaviour and…]]
 - [[Livestock|Livestock]]

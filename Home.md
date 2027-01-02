@@ -74,7 +74,7 @@
 
 **agent-D**
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]  
-  next: Zach: how fast cattle grow up (QD-16), pasture in the two-peoples worlds (QD-17); then boats
+  next: Zach: whether each kept beast is a record of its own (QD-18), and pinning the three herd bugs; then boats
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]  
   next: Zach: how people cross a river (QD-8), the size at which it becomes parcels (QD-7), day or night travel (QD-6)
 

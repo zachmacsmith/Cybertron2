@@ -19,6 +19,7 @@ conversation ("the cattle eat too ... if there are too many cattle on a field ..
 ## Mentioned by
 - [[Proposal fences, hedges and walls|Proposal: fences, hedges and walls]]
 - [[Proposal the generator, stage 1 (a spec for review before it is…|Proposal: the generator, stage 1 (a spec for review before it is…]]
+- [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Proposal livestock|Proposal: livestock]]
 - [[Livestock|Livestock]]
 - [[02s build brief for 37.4 the parcel graph, herds, fences, hidden…|02s: build brief for 37.4: the parcel graph, herds, fences, hidden…]]

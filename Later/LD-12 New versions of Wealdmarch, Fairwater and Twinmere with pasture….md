@@ -19,3 +19,7 @@ updated: "2027-01-02"
 - parent: [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
 - relates: [[BD-10 In Wealdmarch, Fairwater and Twinmere nearly all the cattle start on…|In Wealdmarch, Fairwater and Twinmere nearly all the cattle start on… (BD-10)]]
 - bears on: [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
+
+
+## Mentioned by
+- [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]

@@ -19,3 +19,4 @@ updated: "2027-01-02"
 - parent: [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
 - relates: [[BD-8 Calves never grow up|Calves never grow up (BD-8)]]
 - relates: [[BD-9 Working beasts never tire and have no day's limit|Working beasts never tire and have no day's limit (BD-9)]]
+- relates: [[BD-13 A herd can graze a pasture down to a twentieth, where it hardly…|A herd can graze a pasture down to a twentieth, where it hardly… (BD-13)]]
