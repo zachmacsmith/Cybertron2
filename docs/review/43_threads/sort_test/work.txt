@@ -1,0 +1,130 @@
+N001 (change, 2026-11-22) design wave part 1, the physical basis: draft in progress (kept durably; the agent is still writing). [files: docs/review/37_growth/02zzzh_hunt_fish/wave1_physical_basis.md]
+
+N002 (change, 2026-11-24) target.md §11 a feature's folder and §12 documentation as data, explored from Zach's questions; ask . [files: docs/cybertron2/proposals/architecture_overhaul.md, docs/review/41_architecture/target.md]
+
+N003 (change, 2026-10-24) Rewrite mode's end-of-stretch request includes what the agent saw that day (the old request left it out); review 38.36: round 4 (the length note fills the budget and does not steady Haiku; keep_future loses the self-correction), recommendation. [files: cybertron2/engine/memory.py, cybertron2/engine/prompt.py, docs/review/38_space_engine/36_memory_rewrite.md]
+
+N004 (change, 2026-11-20) the food values on one basis applied : goods and kills at the checked values, runs at a real river's size, holds in kg, gathering at real picking rates, larders re-sized. Goods: the lookup's 26 values (02zzu_lookup.md). Kills: goods a head on the meat (1,500 kcal) and fish (1,150 kcal) units; the slaughtered beasts on a medieval carcass (cow 150, ox and bull 210, young 48). The egg good is a kilogram of eggs; hens lay EGG_KG an egg. Levers, each named beside the data: resident fish x 2.2; the eel's recruitment b 3.0 with the silver eels' year 0.6; the salmon spawning along the big river at 6 a km; the lamprey x 3; the weir's wattle section 100 kg, timber 70, a set trap 10 kg (20 heads); the gathering's kg a unit for greens, cress and samphire x 5, berries and mushrooms x 3.3; the plant niche's floor 0.03; the legacy hunt's kill x 2.5; capacity.WILD 10 ... [files: cybertron2/engine/capacity.py, cybertron2/engine/data.py, cybertron2/engine/run.py, cybertron2/engine/signs.py, cybertron2/engine/wild.py, cybertron2/specs/make_fishing_probe.py, cybertron2/specs/make_food_probe.py, cybertron2/specs/make_frontier.py, cybertron2/specs/make_peoples.py, cybertron2/specs/make_plenty.py, cybertron2/specs/make_water_worlds.py, cybertron2/specs/make_wild_region.py and 14 more]
+
+N005 (decision, 2026-10-23) Building on landmarks later, flagged (OPEN
+
+N006 (decision, 2026-11-22) A smokehouse's capacity comes from the racks fitted, about 250 kg of fish a set; the building caps how many sets fit (a wattle hut one; timber or stone by room size, with tiers and a loft); material sets the depths allowed, the building's life and its fire risk; a deeper cure holds its racks longer (a keeping smoke 1 night, a hard cure 2 to 3 after salting).
+
+N007 (change, 2026-11-22) design wave part 3b, taking: acts on gear, the fishing bugs traced, river signs' leads, worked nights (note). [files: docs/review/37_growth/02zzzh_hunt_fish/wave3_taking.md]
+
+N008 (note, 2026-11-19) Wildlife pack K5: wood and frontier: the sounder's route graph, matriarch and splitting; the mast's two years and pannage; boar and bear hunts with crews; red deer's herd and browse; the wolf's circuit, switching, dispersers and the dangerous yearling; the bear's year; wild bees and bee trees; eyries; the badger; veteran trees; oak caterpillar years; the jay planting oaks; bracken and gorse; the deer park; the pine marten; wasps; the starling roost (brief 4c's wolf and bear range is a sliver of it)
+
+N009 (decision, 2026-11-20) A hearth, fire ring or smoke rack dries one batch at a time; the hearth rack's loss of a glut stays as built (23 to 30% of 40 meat)
+
+N010 (change, 2026-11-22) Zach's go: the batch fix, the gate check and recipes shown, built together; the trying-and-learning proposal to write.
+
+N011 (change, 2026-11-20) Zach's go: 37.2 merges the water work , the data change, the switches, the bots, the remake and the low and high live runs.
+
+N012 (note, 2026-11-19) Wildlife pack K3: forays, methods and knowing: forays, places in memory and names, land features, cord and the coppice's products, nets, bow and arrows, stalking into the wind, sentinels (jays, crows that remember people), the nutting race, flight lines, hares' forms, roe and red deer craft, quirks and places that remember, emergent legends, decoys and calls, records and teaching, lore as tested belief
+
+N013 (decision, 2026-10-23) Travellers can wait out a block (a flooded ford, a snowed pass), as a choice at departure ("wait up to N days, then turn back") or in a fuse call, each day costing a night out; the cost in food is shown
+
+N014 (change, 2026-11-09) Expert readings for every wild kind, load, marker, disease and plant (L3; 02zq). - hunt notices: an expert reads about how many, their condition, their wariness, their hunger, from the state - presence: owl pellets in a vole year, the crash, a barn owl at the ricks, rats breeding in the thatch, one pack's range, the rubbing trees, the ravens' crags; carcasses: what a kill means for the herd (wolves, bear, murrain, swine fever) - traces: the sounder's return and getting used to a scare; deer kept off by hunting the wood by day - loads: the fly and the ladybirds' lag; the deadly mushrooms; diseases: immunity, sweeps and burning out - markers early or late against the usual day; oak before ash read as a warm spring only (the lore's truth) - plants: an expert gatherer reads a heavy or light year in the kind being worked [files: cybertron2/engine/signs.py, cybertron2/engine/wild.py, cybertron2/wild/kinds.py, cybertron2/wild/plants.py, tests/test_cybertron2_wild.py]
+
+N015 (change, 2026-11-25) 18:50: the Scattering at day 30 for four arms; the first winter. [files: docs/review/39_monoculture/mono_population.png]
+
+N016 (ask, 2026-12-27) The human player's first interface: the terminal or a local web page. (Closed 27 Dec: closed as dead after the triage, with Zach's yes in conversation. : "A page for playing an agent: `serve`"; run.py has `play` and `serve` commands.) The human player's first interface: the terminal or a local web page
+
+N017 (change, 2026-11-24) ask: trying for a child as its own act shape.
+
+N018 (change, 2026-11-22) records: a commit with no agent name is refused (never Agent: unknown); 24 decisions given back their owner, 37.2. [files: tools/records.py]
+
+N019 (decision, 2026-11-20) The runs world for the model-per-household run as built and run: lifespan 64 with a 16-year history on the old people generator (founders 45 to 47 days old, elder on days 17 to 19); seeded heirs by ; fields on the floodplain at Middleham and Lowstrand (reversing brief 5's runs-only world); the brine spring at Highpool and the water mill at Middleham; three places to expand into (Stanwood, Hartcliffe, Thornholt) [no spec]
+
+N020 (change, 2026-11-25) the hourly checks ended after 12 hours; final status.
+
+N021 (change, 2026-11-25) Fallowmere and the Scattering rebuilt on main's engine; households matched to the generator's land; P17 waived on Haiku monoculture arms. Households were renamed in name order, so Fallowmere's field and plough went to the builders (Colle) and the farmers (Ashby) held nothing; now the farmer takes the household with most field, the herder the most meadow. The all-Haiku gate check (P17) is waived with its reason in every Haiku monoculture arm (default taken on . Adds w0_compare.py, the World 0b broken-vs-fixed prompt behaviour comparison . [files: cybertron2/specs/make_mono_worlds.py, cybertron2/specs/make_world0.py, cybertron2/specs/mono/m1.check.json, cybertron2/specs/mono/m1.yaml, cybertron2/specs/mono/m5.check.json, cybertron2/specs/mono/m5.yaml, cybertron2/specs/mono/mono_m1_haiku55.yaml, cybertron2/specs/mono/mono_m5_haiku55.yaml, cybertron2/specs/mono/world0b_haiku45.yaml, cybertron2/specs/mono/world0b_haiku55.yaml, docs/review/39_monoculture/w0_compare.py]
+
+N022 (change, 2026-11-23) ask: road networks as meshes, a rule for every world?.
+
+N023 (change, 2026-11-25) the gate's all-Haiku check (P17) reads the weakest tier as the cast's 'rest' model's family, any version: an all-Haiku 4.5 world had passed while an all-Haiku 5.5 one was refused. [files: cybertron2/landgen/gate_check.py, tests/test_cybertron2_start_gate.py]
+
+N024 (change, 2026-10-24) Package F: forests as trees, young growth and dead wood; firewood; fuel in heat by the household's order; shared open fires, hearths warming floor; eating raw; signs; capacity by yearly flows (02zb, ; 9 tests. [files: cybertron2/engine/capacity.py, cybertron2/engine/data.py, cybertron2/engine/forests.py, cybertron2/engine/knowledge.py, cybertron2/engine/night.py, cybertron2/engine/perceive.py, cybertron2/engine/prompt.py, cybertron2/engine/run.py, cybertron2/engine/signs.py, cybertron2/engine/verbs.py, cybertron2/engine/world.py, tests/test_cybertron2_farm.py and 1 more]
+
+N025 (change, 2026-11-23) Zach's go for stage 5 after the livelihoods' lines merge, and live run 2 after stage 5 .
+
+N026 (change, 2026-10-23) cybertron2 M1: village descriptions generated from what each node holds (houses, land and what it gives, fittings, cows in milk, its people's trades), in the system prompt, the map and Here. [files: cybertron2/m1/prompt.py]
+
+N027 (change, 2026-11-01) land held in plot shares within a parcel; space inside a parcel is a count shown used and free; OPEN distance inside a node (later). [files: docs/cybertron2/spec/economy/buildings.md]
+
+N028 (change, 2026-11-23) test : every line on a mixed fixture village, its figures, its conditions, the cap. A village holding each built livelihood with its holdings (fields, an ox team, a herd and a cellar, a mill, an oven, a forge, a weir, a smokehouse, a salt house, a saltmarsh); a bare one where every conditional line drops; every id wanted can produce has a template; each holding's keeper gets its keeper line; every founder fits 20 lines and 800 words; Eelmouth's lines unchanged. [files: tests/test_cybertron2_lines.py]
+
+N029 (note, 2026-11-19) Disease (mortality, the sick, immunity, nursing, a healer); rot's risk feeds it
+
+N030 (change, 2026-11-22) own rules and fallbacks over household chores, rest for unused units ; nine benched threads ; daily herding flagged to timed actions . [files: docs/cybertron2/proposals/store_rules.md]
+
+N031 (change, 2026-11-23) placed gear set from the hands and tended (u2 §3, §4; fault 12; : set lays held gear, tend takes all one's own there, up and to, the set record with its household, pieces and state, theft named; gill net and set line; the livelihood bots make, set, tend and mend. [files: cybertron2/engine/bots_livelihood.py, cybertron2/engine/here.py, cybertron2/engine/placed.py, cybertron2/engine/things.py, cybertron2/engine/verbs.py, cybertron2/engine/wild.py, cybertron2/wild/methods.py]
+
+N032 (ask, 2026-11-22) One book of standing rules per household and person for eating and stores (go, keep, hold back, first, eat, move), with ten minimal defaults and labour only for moving between buildings. (Closed 22 Nov: .) One book of standing rules per household and person for eating and stores (go, keep, hold back, first, eat, move), with ten minimal defaults and labour only for moving between buildings: store_management.md (22 Nov). Six asks there: one book with this grammar; the store-for-a-kind default (D6); putting away at night (D7); the labour rates; chores out of spare units and the rule cap; who may change the household's rules and whether they pass to a new household. Found: work for a household goes to its first-claimed building (here.party_container), so a granary built later never receives a harvest (pw1: 10 grain in the Reed Granary while 96 lay outside the house).
+
+N033 (decision, 2026-11-20) A process of bulk goods has a most it takes at once, not a least: one may process less for the same work, which is less worth it, and asking for more processes the most (the drying rack's up-to batch, brief 4c §6.1, made the rule for milling, baking, salting, drying hay, leaching, charcoal and cheese); making a whole thing (a tool, a plough, a tent) still takes its inputs whole
+
+N034 (decision, 2026-11-20) The engine's reworking into feature packages (proposals/feature_packages.md) is postponed, and flagged so that every engine change until then keeps to its seams: a feature added now is written as its own unit with its data, verbs, signs and processes listed, so the cut can move it whole [no spec] (replaced by
+
+N035 (decision, 2026-11-20) Subsistence test worlds: a village must be able to live off the runs alone, and off hunting alone; at medium skill and capital it survives, and with more skill or capital it makes a surplus up to some bound, since a surplus in isolation is what makes specialisation and trade possible; built as a set of calibration worlds, beside the calibration suite [no spec]
+
+N036 (decision, 2026-11-20) The calibration suite is all twelve worlds of proposals/calibration_worlds.md (lowland river country, dry east, wet west, coast under mountains, upland and moor, high mountains, cold north, fen basin, estuary and saltmarsh, chalk and clay, sand and heath, lake country), two seeds each, with no people except where a check needs them [no spec]
+
+N037 (change, 2026-11-17) calibration_worlds.md : a suite of twelve diverse worlds with expectations and checks; WORK floodplains, the suite and audit; OPEN . [files: docs/cybertron2/proposals/README.md, docs/cybertron2/proposals/calibration_worlds.md]
+
+N038 (change, 2026-11-24) trying for a child with no 'with' names one's partner if here (the act shape marks 'with' optional; the one try in 14 days of World 0b was refused as 'nobody called None'). [files: cybertron2/engine/verbs.py]
+
+N039 (note, 2026-11-19) Wildlife pack K6: keeping: dogs with types, training bonds and the kennel; hens, ducks and geese kept, geese as watchers; pigs on pannage; the warren, ferrets, purse nets; the dovecote; the fishpond; the apiary; hawks and falconry; tame decoys; breeding; tamed young; feral mixing; sheep, folds and lambs; swans; oxen and ponies carrying bulk takes; swine fever in kept pigs
+
+N040 (note, 2026-11-20) News of a famine does not travel: Corneby never learned that Holtham starved; news does not spread between villages (02zzs; has the same for a death); found by the wild region run, 10 Nov
+
+N041 (decision, 2026-11-23) Poles are timber for now; poles and cordwood as a good of their own, apart from great timber, with cleaving timber into stakes, come with the timber thread .
+
+N042 (change, 2026-10-23) cybertron2 M1: one-node slice (knowledge levels, perception with notice and attending, notes, talk step, verbs) and the founders spec. [files: cybertron2/m1/__init__.py, cybertron2/m1/__main__.py, cybertron2/m1/act.py, cybertron2/m1/data.py, cybertron2/m1/knowledge.py, cybertron2/m1/perceive.py, cybertron2/m1/prompt.py, cybertron2/m1/run.py, cybertron2/m1/world.py, cybertron2/specs/m1_founders.yaml, tests/test_cybertron2_m1.py]
+
+N043 (decision, 2026-10-23) `for` and the sowing method are modifiers
+
+N044 (change, 2026-11-10) hunt_followups.md: party members split off when their units run out; followers accepted by default; a circle led by the better hunter (Zach, 10 Nov). [files: docs/cybertron2/proposals/hunt_followups.md]
+
+N045 (decision, 2026-11-20) The verbs and the livelihood archetypes are reshaped first, as their own work, distinct from the engine's reworking into feature packages: the verb list and households seeded by livelihood archetype with proper specialisation (proposals/livelihood_archetypes.md), built with the later rework in mind, which will subsume it [no spec]
+
+N046 (decision, 2026-11-20) The Obsidian vault is a local folder Zach opens whenever he likes, kept up to date automatically to match the live records, with nothing to download: a generated branch (vault) that the push check rebuilds after every push to main, cloned once and pulled by Obsidian's Git plugin; its .obsidian settings stay local. The generated branch is exempt from 's rule on branches
+
+N047 (change, 2026-10-23) : visibility for sight and sound, loud things mask, smell later and simple, conspicuousness split; visibility read from the land's state. [files: docs/cybertron2/proposals/README.md, docs/cybertron2/proposals/environment_state.md, docs/cybertron2/proposals/things_in_places.md, docs/cybertron2/proposals/visibility.md]
+
+N048 (change, 2026-11-24) the waters made general: item 0, the river's size carried from the land to the world. [files: docs/cybertron2/proposals/waters_general.md]
+
+N049 (decision, 2026-10-24) The merchant in the next region run starts with a pack ox, not an ox cart; the pack ox (an ox with a harness carrying about 60, on any road, led) is to be built; the ox cart later
+
+N050 (change, 2026-11-25) Fallowmere starts with one wattle weir section, the Colles' (Zach); the maker seeds it; the forge's possessive name renamed. [files: cybertron2/specs/make_mono_worlds.py, docs/cybertron2/spec/agents/aims.md]
+
+N051 (decision, 2026-11-03) The generator's first stage writes today's world format plus the mesh, with no engine change; its input is the world file with a `generate:` block and a vocabulary of words mapped to ranges (generator_stage1.md §1); it generates seas, coasts and lakes as well as land and rivers; every number in it is a world setting with a default, so worlds can be much larger
+
+N052 (note, 2026-11-10) Forays as their own track (Zach, 10 Nov: "building proper forays can be deferred ... we will split that off into its own thing"): the foray act with a route module, guided exploration over the land (constraints from the person's intent; steps weighed by its tendencies, the signs it notices, the land's ease and what it meets; the story with signs, encounters, outcomes, reasons and paths not taken; every foray returns home for now); animals placed on the land by habitat and time of day; perception by skill; caching a kill at a place in the far land and fetching it later (Zach, 10 Nov; brief 4b leaves it here)
+
+N053 (change, 2026-11-25) next step: the pending fixes, the full suite, the tag.
+
+N054 (change, 2026-11-25) the food check after the fixes. [files: docs/review/39_monoculture/m1_m5_food_check.md]
+
+N055 (decision, 2026-11-20) With a mill's gap open (its hatches up, the river let past the wheel), the mill grinds at half its rate
+
+N056 (change, 2026-11-23) Eelmouth small, two households (the Marshes at the weir, the Brooks at the salt), for live run 1's longer and smaller set . [files: cybertron2/specs/make_eelmouth_small.py, cybertron2/specs/nutrition/eelmouth_small.yaml, cybertron2/specs/nutrition/eelmouth_small_old.yaml]
+
+N057 (decision, 2026-10-24) The nursing gap is about 4 days; pregnancy adds about 0.3 food a day to the mother's need (partly replaced by : 's 5-day pregnancy and 4-day gap)
+
+N058 (change, 2026-11-14) Wild brief 4c follow-up (37.2): the boar's range 40 km2 and least group 2 (calibrate). [files: cybertron2/wild/kinds.py]
+
+N059 (change, 2026-11-21) signs of the river: the audit of every state of the water against what people sense, and the proposal (bundles by state, acts that report the water, fishers' lore). [files: docs/cybertron2/proposals/river_signs.md, docs/review/37_growth/02zzz2_river_signs_audit.md]
+
+N060 (note, 2026-10-23) Compile the generator into spec/world/generation.md (current as of 23 Oct, only): , stage 1 as built (02zj), the temperate landscapes , the economy and gate checks (02zl, 02zn)
+
+N061 (change, 2026-11-22) household skills answered: experts by size or world, two chokepoints only when asked, apprentices tried, traders without prices, the tanner row now, couplings off only by explicit setting.
+
+N062 (change, 2026-11-24) World 0b rebuilt on the merged engine (the livelihood lines): five arms and the gate report. [files: cybertron2/specs/mono/world0b.report.json, cybertron2/specs/mono/world0b_haiku45.yaml, cybertron2/specs/mono/world0b_haiku55.yaml, cybertron2/specs/mono/world0b_sonnet45.yaml, cybertron2/specs/mono/world0b_sonnet5.yaml, cybertron2/specs/mono/world0b_sonnet55.yaml]
+
+N063 (decision, 2026-11-23) Teaching is settled before the evening, so a lesson's outcome can be talked over that evening; partnerships stay settled after it, as now.
+
+N064 (change, 2026-11-20) the Obsidian vault rebuilt on its own branch after every push to main, for a local clone the Git plugin pulls; no zip . [files: .github/workflows/records.yml, tools/records.py]
+
+N065 (change, 2026-11-15) 02zzk: where to draw the border for now (the medieval village), tiers from the full map, the domains it misses, and a scope guard; 02zzj marked a map, not a plan; OPEN ; WORK . [files: docs/review/37_growth/02zzj_economy_research/README.md, docs/review/37_growth/02zzj_economy_research/visual/README.md, docs/review/37_growth/02zzk_medieval_border.md]
+
