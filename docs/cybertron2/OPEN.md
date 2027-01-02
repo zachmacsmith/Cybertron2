@@ -419,8 +419,8 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QG-3~~<!--r:da8d3e--> | **(Closed 2 Jan: DG-3.)** **Whether every death is announced to those there and to the household, whatever its cause** | | bodymind |
 | ~~QD-18~~<!--r:2bcbb4--> | **(Closed 2 Jan: DD-15.)** **Whether each kept beast becomes a record of its own, with its own body, age, training and owner, and a herd only those standing together** | | agent-D |
 | ~~QD-19~~<!--r:ab0349--> | **(Closed 2 Jan: DD-16.)** **Whether whole herds can be taken to graze at other places, and winter grass feeds nothing, as part of the herd redesign** | | agent-D |
-| QD-20<!--r:62be39--> | **Whether animals fatten on good feed, last longer hungry, give more meat, and lose condition faster outdoors in winter** | | agent-D |
-| QD-21<!--r:0ec876--> | **Whether each animal comes to know the people who tend it, so it strays less and one person can lead more** | | agent-D |
+| ~~QD-20~~<!--r:1e596c--> | **(Closed 2 Jan: DD-19.)** **Whether animals fatten on good feed, last longer hungry, give more meat, and lose condition faster outdoors in winter** | | agent-D |
+| ~~QD-21~~<!--r:df840c--> | **(Closed 2 Jan: DD-20.)** **Whether each animal comes to know the people who tend it, so it strays less and one person can lead more** | | agent-D |
 | ~~QD-22~~<!--r:61f407--> | **(Closed 2 Jan: DD-18.)** **Whether the open country already stored round each village becomes land people can graze, mow and clear** | | agent-D |
 | QD-23<!--r:ce855e--> | **Whether to look into why people starve while grain lies in other houses' stores, before or beside opening the land** | | agent-D |
 | QG-4<!--r:a08b3b--> | **Whether the body and mind branch goes into the overhaul branch now** | | bodymind |
