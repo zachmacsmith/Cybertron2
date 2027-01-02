@@ -380,13 +380,15 @@ something? ... How do tallow, hides and cord fit in here?"
 |---|---|---|---|
 | **tallow** (4 from a cow or ox killed) | lights only | grease for the axle, about 0.05 a trip; sealing a hide boat | without grease wheels wear twice as fast, and squeal: heard before the cart is seen |
 | **hide** (3.5 to 4 from a cow or ox) | packs, bedrolls, tents, harness, bellows | binding wheels; the ox cart's harness; a boat's skin | used up as bindings wear |
-| **cord** (spun from flax) | lines, nets, snares, sacks | tying down a load; rope for pulleys, boats and towing | a load not tied is twice as likely to spill |
+| **cord** (spun from flax, or twisted from bark) | lines, nets, snares, sacks | tying down a load; rope for pulleys, boats and towing | a load not tied is twice as likely to spill |
 | **copper** | tools, ploughs, coin | studs, pins, boat nails | each wheel is a tool or 10 coins not made |
 
 Only cattle give hides and tallow, and only when killed, so both compete with keeping the animal.
 
 **Who is joined.** In the Wealdmarch world as it stands, smelting is known to the Smith house only; spinning flax to the Angler and Fisher houses; harness to the Cowherd and Hayward houses; handcarts to the Carpenter, Miller,
-Reeve and Tiller houses. A good cart would need something from four kinds of household, with no change to the world.
+Reeve and Tiller houses. So a good cart
+draws on three or four kinds of household with no change to the world: wheels and frame, copper, and hide and tallow from those with cattle. Cord can also be twisted by hand from bark (`twist cord`), so the flax spinners matter only
+where a lot of it is wanted, as for rope.
 
 **What else a wheel does**
 
