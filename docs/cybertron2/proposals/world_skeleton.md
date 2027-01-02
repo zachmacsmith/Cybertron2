@@ -327,6 +327,13 @@ somewhat enclosed to editing that internal system itself". The review session's 
   exposure at the edge.
 - **The test:** a new disease is one file inside the body and its words, with no edit outside, if it uses the exposures and effects there
   are. A new kind of exposure or need (thirst) adds one line to the edge, and that is a change to look at.
+- **The main risk is choosing the wrong shared amounts,** since every condition is built on them. Start with very few, and try them on paper
+  against hunger, a wound, a pregnancy, a fever and old age before building.
+- **One body for people and beasts** lets a disease pass between them and hunger be written once. The cost: a change made for people can change herds,
+  so each kind says which conditions it can have, and the herds' results are checked when the body changes.
+- **How features plug in is learned here.** Zach pinned that features should be pluggable, "not yet sure how". Build the body and living things, add a
+  fever and a named dog, write down each list they had to join, and design the plug-in from that. New features use the lists from the start,
+  since agents copy the style they find; existing ones move when touched.
 - **Today** people's hunger, wounds and missed meals are read directly in the night's step, yields, signs, the prompt, the household book and
   foraging, and a death from hunger is worked out in the night's step. What they want to know comes to the few things in the table.
 - **Still open:** which shared amounts; how clear-headed the body leaves the mind, as one of them. Beasts use the same
@@ -432,6 +439,7 @@ measures), `spec/core/world_schema.md` (fields gain a level, a type and a unit),
 - **2 Jan 2027:** brought to main with Zach's yes, still under discussion. DA-19 to DA-22, DA-24 and DA-25 marked unconfirmed
   (QF-1; `docs/review/41_architecture/unconfirmed_rulings_2jan.md`). Nothing in the design changed.
 
+- **2 Jan 2027, mind and body:** the body's risk, its sharing with beasts and how plug-ins are to be learned from it added; the mind in its own proposal.
 - **2 Jan 2027, last:** the body closed outside and free to grow inside, at Zach's wish; its edge and its shared amounts are proposals. Zach
   pinned public facts, and features being pluggable with the how left open.
 - **2 Jan 2027, later still:** Zach confirmed types of thing for the overhaul ("1 yes"), and needs as one table ("5 definitely"), with
