@@ -5,12 +5,12 @@ updated: "2027-01-02"
 ---
 # Cats and dogs: what they are, how they live with people, and what they do
 
-*proposal · partly accepted: DD-21, DD-22 · `docs/cybertron2/proposals/cats_and_dogs.md`*
+*proposal · partly accepted: DD-21 to DD-24 · `docs/cybertron2/proposals/cats_and_dogs.md`*
 
 > cats and dogs as single animals with body and mind; winning over by food, breeding, pens; their uses
 
 
-**Status:** partly accepted: [[DD-21 Every kind of animal is tamed by the same three things|DD-21]] (one rule of taming), [[DD-22 Some households start with dogs|DD-22]] (some households start with dogs). Default taken on winning over, following and pens ([[QD-26 How a wild animal is won over|QD-26]] to [[QD-28 Whether there is one pen for all animals, judged by its size, gaps…|QD-28]]). The wild life (§1e) and catching (§1f) under discussion ([[QD-29 How wolves, wildcats and dogs gone wild live|QD-29]], [[QD-30 Catching a grown wild animal with food in a pen and a dropped gate|QD-30]]). **For:** the same version as the herds (Zach, 2 Jan); only a dog's part in a hunt is fleshed out with the hunting version ([[LD-15 Dogs in hunting, in detail|LD-15]]). Design only.
+**Status:** partly accepted: [[DD-21 Every kind of animal is tamed by the same three things|DD-21]] (one rule of taming), [[DD-22 Some households start with dogs|DD-22]] (some households start with dogs). Default taken on winning over, following and pens ([[QD-26 How a wild animal is won over|QD-26]] to [[QD-28 Whether there is one pen for all animals, judged by its size, gaps…|QD-28]]). [[DD-23 Wolves and wildcats and dogs gone wild live by a yearly round with…|DD-23]] (the wild life, dens that move and can be found), [[DD-24 A grown wild animal can be caught with food in a pen and a gate…|DD-24]] (catching with a pen). How it is acted: [acts_on_animals.md](acts_on_animals.md). **For:** the same version as the herds (Zach, 2 Jan); only a dog's part in a hunt is fleshed out with the hunting version ([[LD-15 Dogs in hunting, in detail|LD-15]]). Design only.
 **Owner:** agent-D (author). The wild kinds and cats as built are 37.2's ([cats.md](cats.md)), the body and mind are bodymind's. **Thread:** [[WD-3 Cats and dogs|WD-3]].
 
 ## Summary
@@ -164,7 +164,7 @@ What exists: a fence round a whole plot (a herd gets through a whole wood one 0.
 | **autumn** | the young hunt with the pack | the young leave to find their own ground | |
 | **winter** | some young leave, **alone** | | comes into the village for food |
 
-- **The den is a real spot** on a parcel, chosen by the ground, and the same one is used again if left in peace. Disturbed, the mother carries the young to another within a day or two.
+- **The den is a small feature of the land,** in use or old, that can be found. Animals move and make new ones: [acts_on_animals.md](acts_on_animals.md), "Dens".
 - **Finding it:** tracks that come and go by one path, scraps and bones, whimpering heard close by, or following a mother in milk home. A dog set on her scent finds it sooner. What one person finds they can tell, sell or keep quiet.
 - **The lone wolf is the one people can deal with.** It has no pack and no ground, it is hungry, and it comes near houses. A lone wolf and a stray dog may pair; so may a house dog and a wolf. Their pups are between the two.
 - **House cats and wildcats mate** too, so wild blood keeps coming in, as §1c says.
@@ -270,7 +270,7 @@ Rows of what draws it and how strongly, as for wild kinds, and a small store: pe
 | a beast hurt and fled | follows the blood | no |
 | after | eats the offal; may run on and come home next day, or not | may eat the kill |
 
-*Finding.* `Set it on` a thing that smells of what is sought. It leads along the trail, and the chance falls with each day and with rain and water crossed. It stops where the trail does: at a river, at a door. Everyone who sees it stop there sees it.
+*Finding.* One tracks with the dog, from a thing that smells of what is sought. It leads along the trail, and the chance falls with each day and with rain and water crossed. It stops where the trail does: at a river, at a door. Everyone who sees it stop there sees it.
 
 *Guarding a herd.* It is left with the herd and stays if raised with it. At night each pack or thief that comes meets the dog first: it barks, which wakes anyone in hearing, and most turn away. It is fed there, or comes home.
 
@@ -308,7 +308,7 @@ Good dogs then become something one house has and others want, passed on by gift
 
 ## 6. What people can do
 
-The acts for every kept animal, nothing for dogs alone: **leave food out, feed, tend, train, take along** (named among what a journey takes, [[DD-16 People can take a whole herd to another place on purpose|DD-16]]), **leave with** (a house, a herd), **tie or shut in, let out, keep apart or put together, take a young one, give or sell, drive off, kill.** One new act: **set it on** something, for hunting, a scent, or a person.
+The ordinary acts, said in natural words, with the animal as what they act on: [acts_on_animals.md](acts_on_animals.md). Nothing for dogs alone.
 
 **What they are told:** one line for an animal of their own ("Bran, your herding dog, lean, lies at the door; knows you and Hugh"), and signs for others'. What each can do is in the common knowledge of those who keep them.
 
@@ -335,7 +335,7 @@ Waits on the shared body and the animals' mind, and on each kept cattle being a 
 
 ## Open questions
 
-- How dogs, wolves and cats live in the wild ([[QD-29 How wolves, wildcats and dogs gone wild live|QD-29]]); catching a grown one with food in a pen ([[QD-30 Catching a grown wild animal with food in a pen and a dropped gate|QD-30]]).
+- The acts ([[QD-31 How acts on animals are made|QD-31]], [[QD-32 Whether to add three general things|QD-32]]).
 - Whether company matters to people. Left out: a model may say it loves its dog; the engine gives no reward for it.
 
 ## Affects
@@ -344,6 +344,8 @@ Waits on the shared body and the animals' mind, and on each kept cattle being a 
 
 ## History
 
+- 2 Jan 2027: accepted in part: [[DD-24 A grown wild animal can be caught with food in a pen and a gate…|DD-24]] (A grown wild animal can be caught with food in a pen and a gate dropped behind i).
+- 2 Jan 2027: accepted in part: [[DD-23 Wolves and wildcats and dogs gone wild live by a yearly round with…|DD-23]] (Wolves and wildcats and dogs gone wild live by a yearly round with real dens; th).
 - 2 Jan 2027: how they live in the wild (§1e) and catching a grown one (§1f), at Zach's questions ("how they act in the wild? Their dens or patterns of living? Can you somehow capture an adult?"). Hunting with dogs moved to the hunting version on his word.
 - 2 Jan 2027: extended at Zach's questions ("how do you lead it to you", "leaving out food", "how would these actually work", "what about pens"): winning over (§1b), nature over generations (§1c), pens (§1d), each use step by step (§4), what else belongs (§4b). The wildcat's nature went from 0.05 to 0.25, so that it can be tamed at all; the time for a wolf line from 10 generations or more to about 8.
 - 2 Jan 2027: accepted in part: [[DD-22 Some households start with dogs|DD-22]] (Some households start with dogs: one or two each for herders and hunters).

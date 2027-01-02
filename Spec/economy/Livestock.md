@@ -41,6 +41,8 @@ unless someone finds it. One person can hold only so many head; beyond that a he
 - [[DD-20 Each animal comes to know the people who tend it, so it strays less…|DD-20]]: Each animal comes to know the people who tend it, so it strays less and one person can lead more; how fast and how deeply differs by kind of animal
 - [[DD-21 Every kind of animal is tamed by the same three things|DD-21]]: Every kind of animal is tamed by the same three things: what it is born like, how it was raised, and whom it knows
 - [[DD-22 Some households start with dogs|DD-22]]: Some households start with dogs: one or two each for herders and hunters
+- [[DD-23 Wolves and wildcats and dogs gone wild live by a yearly round with…|DD-23]]: Wolves and wildcats and dogs gone wild live by a yearly round with real dens; they move and make new dens; dens in use and old ones are small features of the land that can be found
+- [[DD-24 A grown wild animal can be caught with food in a pen and a gate…|DD-24]]: A grown wild animal can be caught with food in a pen and a gate dropped behind it; the pen speeds taming and its own nature still sets the limit
 
 ## Mechanics
 
@@ -154,4 +156,4 @@ Fenn cows are in the Long Field, trampling the barley"); their fences and gates;
 [02o](../../../review/37_growth/02o_livestock.md); proposals/livestock.md, fences.md.
 
 *Current as of 2 Jan 2027: [[D2-6 One livestock system, bred not made|D2-6]], [[D2-18 Cattle on the farm|D2-18]], [[D2-23 The tool set|D2-23]], [[D2-63 Cattle are one kind with three roles|D2-63]], [[D2-117 Herds can wander far|D2-117]], [[D2-123 Herds wander on the node|D2-123]] to [[D2-125 searching is a travel modifier known to all|D2-125]], [[D2-127 Driving a found herd|D2-127]], [[D2-128 Herd size and splitting|D2-128]], [[D2-130 Fences go round a parcel for now a parcel is fenced or not|D2-130]] to [[D2-132 Gates open and close by themselves|D2-132]], [[D2-189 Rough grazing on the waste covers|D2-189]], [[D4-41 Oxen are a role within cattle, not a kind|D4-41]],
-[[D4-42 Winter fodder|D4-42]], [[D4-44 Breeding happens on its own|D4-44]], [[D4-45 Cattle eat|D4-45]], [[DD-13 Any animal may do any work its strength allows|DD-13]] to [[DD-16 People can take a whole herd to another place on purpose|DD-16]], [[DD-19 Animals fatten on good feed and last longer hungry, give meat by…|DD-19]] to [[DD-22 Some households start with dogs|DD-22]].*
+[[D4-42 Winter fodder|D4-42]], [[D4-44 Breeding happens on its own|D4-44]], [[D4-45 Cattle eat|D4-45]], [[DD-13 Any animal may do any work its strength allows|DD-13]] to [[DD-16 People can take a whole herd to another place on purpose|DD-16]], [[DD-19 Animals fatten on good feed and last longer hungry, give meat by…|DD-19]] to [[DD-24 A grown wild animal can be caught with food in a pen and a gate…|DD-24]].*

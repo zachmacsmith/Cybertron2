@@ -18,6 +18,7 @@ proposals/verbs.md, knowledge.md
 
 ## Mentioned by
 - [[D2-185 Heath, moor, fen and saltmarsh are covers|Heath, moor, fen and saltmarsh are covers (D2-185)]]
+- [[Acts on animals a few general acts, said in natural words, and the…|Acts on animals: a few general acts, said in natural words, and the…]]
 - [[What an agent is shown the world and its rules, not choices made for…|What an agent is shown: the world and its rules, not choices made for…]]
 - [[Proposal buildings people make their own (descriptions and lines…|Proposal: buildings people make their own (descriptions and lines…]]
 - [[The economy as a web of chains of different shapes|The economy as a web of chains of different shapes]]

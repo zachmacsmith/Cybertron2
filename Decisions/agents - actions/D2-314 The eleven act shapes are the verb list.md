@@ -26,6 +26,7 @@ conversation (23 Nov: "1. A3 yes")
 - [[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Keep the 38 built verbs, or fold them back to about 22 to 24 (Q-27)]]
 - [[Q-216 The rebuilt prompt hides acts and options|The rebuilt prompt hides acts and options (Q-216)]]
 - [[QV-13 The design package's five decisions beyond QV-12|The design package's five decisions beyond QV-12 (QV-13)]]
+- [[Acts on animals a few general acts, said in natural words, and the…|Acts on animals: a few general acts, said in natural words, and the…]]
 - [[A grammar of acting a few universal verbs, the thing as the target…|A grammar of acting: a few universal verbs, the thing as the target…]]
 - [[The build plan|The build plan]]
 - [[The integrated design's open questions, in one place|The integrated design's open questions, in one place]]

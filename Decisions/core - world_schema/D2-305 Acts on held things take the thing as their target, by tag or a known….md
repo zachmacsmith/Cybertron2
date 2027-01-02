@@ -24,6 +24,7 @@ conversation (23 Nov: "2. Sure for now")
 - [[Q-218 Ploughing works anyone's oxen when one has none here|Ploughing works anyone's oxen when one has none here (Q-218)]]
 - [[L-189 Interface and resolver faults from World 0b's refusals|Interface and resolver faults from World 0b's refusals (L-189)]]
 - [[LR-19 Ploughing uses only one's own oxen unless another's are named|Ploughing uses only one's own oxen unless another's are named (LR-19)]]
+- [[Acts on animals a few general acts, said in natural words, and the…|Acts on animals: a few general acts, said in natural words, and the…]]
 - [[Acts on held things take the thing as their target, and default to…|Acts on held things take the thing as their target, and default to…]]
 - [[The integrated design's open questions, in one place|The integrated design's open questions, in one place]]
 - [[U2. Taking set and tend on one's own placed gear, every act of…|U2. Taking: set and tend on one's own placed gear, every act of…]]

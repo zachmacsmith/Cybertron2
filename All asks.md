@@ -93,9 +93,9 @@
 - [[Q-35 Run findings with no owner yet|Run findings with no owner yet (Q-35)]] (open)
 - [[QA-33 Whether simple crafts should start lower now every world learns by…|Whether simple crafts should start lower now every world learns by… (QA-33)]] (open)
 - [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|Whether to rebuild the people of the peoples world w4 and the… (QA-32)]] (open)
-- [[QD-30 Catching a grown wild animal with food in a pen and a dropped gate|Catching a grown wild animal with food in a pen and a dropped gate (QD-30)]] (open)
+- [[QD-32 Whether to add three general things|Whether to add three general things (QD-32)]] (open)
+- [[QD-31 How acts on animals are made|How acts on animals are made (QD-31)]] (open)
 - [[QV-30 Whether the world format is frozen while arch restructures the engine|Whether the world format is frozen while arch restructures the engine (QV-30)]] (open)
-- [[QD-29 How wolves, wildcats and dogs gone wild live|How wolves, wildcats and dogs gone wild live (QD-29)]] (open)
 - [[QV-29 Where Zach's decisions on the world format disagree with each other|Where Zach's decisions on the world format disagree with each other (QV-29)]] (open)
 - [[Q-28 The economy check counts crops that winter will clear|The economy check counts crops that winter will clear (Q-28)]] (open)
 - [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]] (open)
@@ -158,7 +158,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (238)
+## Closed (240)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -290,8 +290,10 @@
 - [[QA-31 The old prompt and the old learning path|The old prompt and the old learning path (QA-31)]]
 - [[Q-30 livestock.md's fence upkeep (D2-130) and D4-114|livestock.md's fence upkeep (D2-130) and D4-114 (Q-30)]]
 - [[QA-30 How the overhaul's code reaches main|How the overhaul's code reaches main (QA-30)]]
+- [[QD-30 Catching a grown wild animal with food in a pen and a dropped gate|Catching a grown wild animal with food in a pen and a dropped gate (QD-30)]]
 - [[Q-29 scheduler.md and the weather scheduler (D4-109)|scheduler.md and the weather scheduler (D4-109) (Q-29)]]
 - [[QA-29 Whether the process splits Zach's decisions from engineering that…|Whether the process splits Zach's decisions from engineering that… (QA-29)]]
+- [[QD-29 How wolves, wildcats and dogs gone wild live|How wolves, wildcats and dogs gone wild live (QD-29)]]
 - [[QD-28 Whether there is one pen for all animals, judged by its size, gaps…|Whether there is one pen for all animals, judged by its size, gaps… (QD-28)]]
 - [[Q-27 Keep the 38 built verbs, or fold them back to about 22 to 24|Keep the 38 built verbs, or fold them back to about 22 to 24 (Q-27)]]
 - [[QA-27 Landing the overhaul's work|Landing the overhaul's work (QA-27)]]
