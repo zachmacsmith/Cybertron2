@@ -1,6 +1,6 @@
 # Can a model put past work on its thread? The 50-item test (WR-10, 2 Jan)
 
-**Result: no, not well enough. Both parts of the bar are missed, in both readings.** Nothing was placed, and nothing was retuned.
+**Result: no, not well enough. Both parts of the bar are missed, in both readings.** Nothing was placed, and nothing was retuned. (Read by hand afterwards, its firm answers hold up: last section.)
 
 | The bar, set before the result | Needed | Reading 1 | Reading 2 |
 |---|---|---|---|
@@ -68,3 +68,32 @@ were not tried.
 One model, one wording, one draw; 50 pieces. 14 of the 15 decisions and notes are from 10 to 20 November, nine of them from one day.
 
 Script, key, both readings and the full score: `sort_test.py`, `sort_test/`. The key was on `main` (91caeec89) before a model read.
+
+## Read by hand, 2 Jan (critic): the firm answers hold up, and the scoring does not
+
+Zach, 2 Jan: "go and actually read what they decided, and their justification, and see if you agree, rather than relying on our labels" (spelling corrected). All 65 pieces, both readings and the model's reasons were read. The scores
+above stand as the result against the bar; this says what they measured.
+
+**Firm answers (sure or likely), 32 in each reading: none clearly wrong.** The 22 and 23 that match our label are right. Of the 10 pieces that do not match:
+
+| Piece | The model's thread | Our label | The critic's reading |
+|---|---|---|---|
+| D2-284, a smokehouse's capacity | W-80, whose title names the smokehouse | W-73, the whole effort | the model's: narrower |
+| 27f0843c, go for the batch fix, gate check and recipes | W-75, which this commit opens | W-74 | the model's |
+| 2908e1fd, go for stage 5, then live run 2 | W-106, stage 5 and then live run 2 | W-85 | the model's |
+| D2-247, a most and not a least for a batch | W-75, whose title cites D2-247 | W-69 | the model's; "unrelated" above is mistaken |
+| D2-242, living off runs or hunting alone | W-69, that question | W-59 | the model's |
+| df48a819, twelve calibration worlds | W-54, those worlds | W-53 | the model's |
+| D2-243, verbs and archetypes reshaped first | W-70, which had that name until 27 Dec | W-43 | the model's |
+| D2-343, teaching before the evening | W-104, whose title cites D2-343 | W-101 | the model's |
+| 178c018e, Fallowmere's one weir section | W-203, building Fallowmere | W-204, its runs | either |
+| a61d5ad0, household skills answered (reading 1) | W-78, whose title names household skills | W-70 | either |
+
+**Guesses are weak,** and the task says a guess is not filed: 2755da58 and 6480287f are wrong, D2-248 fits neither the guess nor our label well, L-9 is better on the model's W-87.
+
+**"None" on the loose ones rests on dates.** Eleven of the fifteen are from October, before the first listed thread, and nearly every reason given is that date, as the task told it to weigh. So they say that October work was
+done for no listed thread, not that no thread would want it, and say nothing much about later loose work: only four of the fifteen are from 2 Nov on.
+
+Limits: one reader, not blind (our labels and the scores were seen first), and a model judging a model.
+
+Loose now, by date: before 2 Nov, 639 commits and runs and 240 notes; 2 to 9 Nov, 340 and 93; from 10 Nov, where the test's known pieces come from, 242 and 48.
