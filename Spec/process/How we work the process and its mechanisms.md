@@ -93,6 +93,7 @@ decision, or the rule it was first written in. A new process decision is added h
 - [[DR-10 The next engine version is the overhaul, its bug fixes, and redesigns…|DR-10]]: The next engine version is the overhaul, its bug fixes, and redesigns only of parts the overhaul already rebuilds; new features go to the version after it
 - [[DR-11 What Zach wants in an engine version is pinned to it, as an existing…|DR-11]]: What Zach wants in an engine version is pinned to it, as an existing record; by the version's release each pin is built, moved on or dropped. Agents pin and move on his words. Planned versions are an order (next, the one after, later), numbered only at release
 - [[DF-1 Text one of our own agents drafts for Zach to paste is that agent's…|DF-1]]: Text one of our own agents drafts for Zach to paste is that agent's, whatever voice it is written in, as another model's text already is ([[DV-9 Text Zach pastes from another model|DV-9]]): it is never quoted as his words, never tells its reader to record it as his decision, and each rule in it that would bind later work is put to him as a question and needs his own yes
+- [[D4-137 The sorter runs at most once a day, and only when a lead waits for it|D4-137]]: The sorter runs at most once a day, and only when a lead waits for it; on a day with none, no session starts.
 
 ## Sources
 

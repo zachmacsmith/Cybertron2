@@ -4,7 +4,7 @@
 
 > Every rule Zach has set about how the work is done, in one place (D2-253): how things are recorded and tracked, how he is asked and shown things, how code, commits and branches go, what may be built or run without him, where documents go. Each line cites its decision, or the rule it was first writte
 
-## Decided (60)
+## Decided (61)
 - [[D2-232 The records as items|The records as items (D2-232)]]
 - [[D2-233 One tool for the records|One tool for the records (D2-233)]]
 - [[D2-234 Documents in the web|Documents in the web (D2-234)]]
@@ -36,6 +36,7 @@
 - [[D4-134 Salt fish, which one house cannot make without another's goods, is…|Salt fish, which one house cannot make without another's goods, is… (D4-134)]]
 - [[D4-135 The sorter of leads runs by itself, and the investigator that gathers…|The sorter of leads runs by itself, and the investigator that gathers… (D4-135)]]
 - [[D4-136 The trials' results are kept|The trials' results are kept (D4-136)]]
+- [[D4-137 The sorter runs at most once a day, and only when a lead waits for it|The sorter runs at most once a day, and only when a lead waits for it (D4-137)]]
 - [[D5-11 A suspected engine fault found while reading runs is not sent to…|A suspected engine fault found while reading runs is not sent to… (D5-11)]]
 - [[D5-27 Every run played by models is published to the Hugging Face dataset…|Every run played by models is published to the Hugging Face dataset… (D5-27)]]
 - [[D5-36 Every bicultural comparison is run as a swapped pair|Every bicultural comparison is run as a swapped pair (D5-36)]]
