@@ -430,6 +430,7 @@ An agent that goes ahead on a default closes the ask with `--by default`, so Zac
 | ~~QD-30~~<!--r:0f27d5--> | **(Closed 2 Jan: DD-24.)** **Catching a grown wild animal with food in a pen and a dropped gate: the pen speeds taming but its own nature still sets the limit, and its young raised by people are the better way** | | agent-D |
 | QD-31<!--r:d99dcc--> | **How acts on animals are made: what the animal does is no act, the same deed is the same act with an animal as its target, and natural words (feed, lead, train) are shown above one shared mechanism** | | agent-D |
 | QD-32<!--r:09e665--> | **Whether to add three general things: wait (be still and see what comes), track (follow a trail), and 'with' (who or what you do an act with)** | | agent-D |
+| QD-33<!--r:6963ec--> | **Whether a person sees in full only the basics and what they are skilled at, use often or have newly met, with the other acts by name, and a free 'consider' to see the ways of relating to a thing** | | agent-D |
 
 ## Offers and promises
 
