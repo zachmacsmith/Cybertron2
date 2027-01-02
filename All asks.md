@@ -110,6 +110,7 @@
 - [[QV-20 The design for sites as data, land shaped by pinned places and one…|The design for sites as data, land shaped by pinned places and one… (QV-20)]] (open)
 - [[Q-19 Overlapping fuse events in more depth|Overlapping fuse events in more depth (Q-19)]] (open)
 - [[QA-19 Whether behaviour|Whether behaviour (QA-19)]] (open)
+- [[QD-19 Whether whole herds can be taken to graze at other places, and winter…|Whether whole herds can be taken to graze at other places, and winter… (QD-19)]] (open)
 - [[QV-19 Which of the generator's structural limits found by the two 100-world…|Which of the generator's structural limits found by the two 100-world… (QV-19)]] (open)
 - [[QA-18 Where the line is for what the engine may know about a society|Where the line is for what the engine may know about a society (QA-18)]] (open)
 - [[QD-18 Whether each kept beast becomes a record of its own, with its own…|Whether each kept beast becomes a record of its own, with its own… (QD-18)]] (open)

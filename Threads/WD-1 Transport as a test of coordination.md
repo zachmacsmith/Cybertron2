@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach: whether each kept beast is a record of its own ([[QD-18 Whether each kept beast becomes a record of its own, with its own…|QD-18]]), and pinning the three herd bugs; then boats
+> **Next:** Zach: each kept beast a record ([[QD-18 Whether each kept beast becomes a record of its own, with its own…|QD-18]]), taking herds to other grass ([[QD-19 Whether whole herds can be taken to graze at other places, and winter…|QD-19]]), pinning the four herd bugs ([[BD-11 Beasts shut in stalls are as open to wolves as beasts outside|BD-11]] to [[BD-14 A herd cannot be taken on the road on purpose|BD-14]]); then boats
 
 ## What it is
 Transport as a test of coordination: what people move and how in the runs, and which ways of moving goods need several parties to act together
@@ -66,6 +66,7 @@ started
 - under it: [[QD-16 How fast cattle grow up|How fast cattle grow up (QD-16)]] (closed)
 - under it: [[QD-17 Whether to give the cattle villages in Wealdmarch, Fairwater and…|Whether to give the cattle villages in Wealdmarch, Fairwater and… (QD-17)]] (closed)
 - under it: [[QD-18 Whether each kept beast becomes a record of its own, with its own…|Whether each kept beast becomes a record of its own, with its own… (QD-18)]] (open)
+- under it: [[QD-19 Whether whole herds can be taken to graze at other places, and winter…|Whether whole herds can be taken to graze at other places, and winter… (QD-19)]] (open)
 - under it: [[WD-2 Where travel happens|Where travel happens (WD-2)]] (active)
 
 
@@ -94,6 +95,7 @@ started
 - [[QD-16 How fast cattle grow up|How fast cattle grow up (QD-16)]]
 - [[QD-17 Whether to give the cattle villages in Wealdmarch, Fairwater and…|Whether to give the cattle villages in Wealdmarch, Fairwater and… (QD-17)]]
 - [[QD-18 Whether each kept beast becomes a record of its own, with its own…|Whether each kept beast becomes a record of its own, with its own… (QD-18)]]
+- [[QD-19 Whether whole herds can be taken to graze at other places, and winter…|Whether whole herds can be taken to graze at other places, and winter… (QD-19)]]
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]
 - [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]]
 - [[LD-2 A journey names the load it takes, and the rest stays behind|A journey names the load it takes, and the rest stays behind (LD-2)]]
@@ -109,5 +111,4 @@ started
 - [[BD-1 People are never told what one unit of each good weighs until they…|People are never told what one unit of each good weighs until they… (BD-1)]]
 - [[BD-2 Someone with a handcart who is over the limit on a cart track is told…|Someone with a handcart who is over the limit on a cart track is told… (BD-2)]]
 - [[BD-3 Leading a pack ox is explained wrongly or not at all|Leading a pack ox is explained wrongly or not at all (BD-3)]]
-- [[BD-4 Too heavy to leave|Too heavy to leave (BD-4)]]
-- … and 5 more
+- … and 6 more

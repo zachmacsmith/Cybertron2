@@ -74,7 +74,7 @@
 
 **agent-D**
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]  
-  next: Zach: whether each kept beast is a record of its own (QD-18), and pinning the three herd bugs; then boats
+  next: Zach: each kept beast a record (QD-18), taking herds to other grass (QD-19), pinning the four herd bugs…
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]  
   next: Zach: how people cross a river (QD-8), the size at which it becomes parcels (QD-7), day or night travel (QD-6)
 

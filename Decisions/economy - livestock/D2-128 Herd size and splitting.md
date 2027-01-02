@@ -17,6 +17,7 @@ livestock.md
 
 
 ## Mentioned by
+- [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Proposal what people make of wild things economies, husbandry…|Proposal: what people make of wild things: economies, husbandry…]]
 - [[Proposal livestock|Proposal: livestock]]
 - [[Livestock|Livestock]]

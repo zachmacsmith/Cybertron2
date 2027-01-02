@@ -89,6 +89,7 @@ started
 - under it: [[BD-11 Beasts shut in stalls are as open to wolves as beasts outside|Beasts shut in stalls are as open to wolves as beasts outside (BD-11)]] (open)
 - under it: [[BD-12 Hunger and wolves always take a calf first, then a cow, then an ox…|Hunger and wolves always take a calf first, then a cow, then an ox… (BD-12)]] (open)
 - under it: [[BD-13 A herd can graze a pasture down to a twentieth, where it hardly…|A herd can graze a pasture down to a twentieth, where it hardly… (BD-13)]] (open)
+- under it: [[BD-14 A herd cannot be taken on the road on purpose|A herd cannot be taken on the road on purpose (BD-14)]] (open)
 - under it: [[BG-1 The engine reads its own sentences back as facts|The engine reads its own sentences back as facts (BG-1)]] (open)
 - under it: [[BG-2 The list of one's people marks kin dead for everyone in the village…|The list of one's people marks kin dead for everyone in the village… (BG-2)]] (open)
 - under it: [[BG-3 Maybe the morning message says who is Gone from here since, though…|Maybe: the morning message says who is "Gone from here since", though… (BG-3)]] (open)
@@ -146,4 +147,4 @@ started
 - [[BC-9 Hunting parties never form|Hunting parties never form (BC-9)]]
 - [[BC-10 Every household head is shown other households' rule breaches|Every household head is shown other households' rule breaches (BC-10)]]
 - [[BC-11 A herded herd stops trampling but the sign still says it is trampling|A herded herd stops trampling but the sign still says it is trampling (BC-11)]]
-- … and 51 more
+- … and 52 more
