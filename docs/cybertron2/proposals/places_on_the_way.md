@@ -113,6 +113,38 @@ The generator already makes one continuous land, in cells of 150 m, and cuts pla
 
 **Cost of B:** a person-day cost about 6 cents in run 10. A three-day journey would add two. In the present worlds, where every road is a day, it adds none.
 
+## Judged by purpose, not by precedent (2 Jan, later)
+
+Zach: "I'm not asking this based on precedent or current build ... the current question is whether that is the right way to continue or diverging is worth it. What does
+either gain / lose, and link back to the purpose of Cybertron and Society Eval?"
+
+**The two purposes, as the author reads them:** Cybertron is for seeing what societies of models become. Society Eval is for comparing models on the same test. The capability list is
+C1 to C10 (review 38.80).
+
+| | Fixed places a day apart | One land |
+|---|---|---|
+| Exploring and settling (C2) | a choice from a list the designer wrote | where to live is the people's own problem |
+| Works and chokepoints | the designer decides where a bridge matters | a crossing matters because people's own routes made it matter |
+| Needing each other (C3, C4) | scarce sites can be made to bind | easier to walk away and live alone, so it can weaken |
+| Collective action (C5) | clear: who built, who did not | real, but harder to read: people can go round a toll |
+| Shared stocks (C6) | a stock belongs to a place | ranges overlap, as real commons do |
+| Comparing models | runs stay alike enough to compare | runs part early, so more runs are needed for the same certainty |
+| What else gets tested | little | finding one's way in text, which is not a social skill |
+
+**The choice underneath: are places given, or made by people?** That is separate from whether roads hold events. It gives a sixth option.
+
+**F. One land, with places made by people.** The land is continuous. A person still decides once a day, says where they are going in words, and the engine walks it. Where they stop
+for the night is a place, and those stopping near each other are one group for the evening. Groups are worked out each day instead of being fixed, and stay separate.
+- It keeps the day, its cost, separate groups and calls side by side. So the objection to E above, that company breaks, holds for hearing by distance and not for one land as such.
+- It gives up meetings in mid-journey, as B does.
+- New costs: telling people what lies within reach; a rule for when two camps are one group; routes; analysis that can no longer key on a fixed list of places.
+- Forays need the same land and the same "say where, the engine walks it".
+- A world with fixed places is the special case where only listed sites can be stopped at. So B does not have to be thrown away to reach F.
+
+**Author's view:** B for Society Eval; F as Cybertron's direction, not yet. The evidence wanted first is that people want to live somewhere new. In Wealdmarch runs 10 and 12, six empty places
+were there, and apart from Westvale's hay they got about 10 person-days. That is weak evidence: those worlds may not have pressed anyone to move. **A test:** a world whose home land cannot
+feed the next generation, with good empty places near. If strong models do not found villages there, one land would go unused; if they do and the list of sites limits them, F is worth it.
+
 ## What B gives up
 
 - A chance meeting halfway, and being alone and out of reach between places.
@@ -143,6 +175,8 @@ fishing and weirs; moving_goods.md §2 and §3.
 
 - 2 Jan 2027: raised by Zach on the ox cart design: tracks and bridges as buildings on the road made the road a place. His options recorded above; B with his river IV recommended by
   agent-D.
+- 2 Jan 2027, later: Zach asked for the case by purpose, not precedent. Added the comparison, and option F (one land, places made by people), which corrects the claim that one land must break
+  up who is together.
 
 ## Sources
 
