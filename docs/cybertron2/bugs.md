@@ -29,7 +29,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (70)
+### Standing (71)
 
 **Animals**
 
@@ -139,6 +139,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 - "Here today" leaves out the people one is dealing with (BC-4; interface, confirmed, some; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 - Spoken and private words past 600 letters are cut off without a word (B4-7; interface, suspected, small; has it: 0.1.0; probably has it: 0.1.1; not checked: 0.2.2)
 - The evening does not say how many private messages are left (BC-26; interface, confirmed, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
+- Speaking at a morning meeting is said to be free but takes a unit of the day's work each time (BG-4; engine, suspected; has it: 0.1.1; not checked: 0.1.0, 0.2.2)
 
 **Travel**
 
@@ -216,4 +217,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:3f2ead27f3-->
+<!--made:91d8aacb98-->
