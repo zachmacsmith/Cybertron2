@@ -29,7 +29,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (68)
+### Standing (70)
 
 **Animals**
 
@@ -38,6 +38,8 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 - Beasts shut in stalls are as open to wolves as beasts outside: the attack looks at the ground's fence and a herder, never at the building (BD-11; engine, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1; wanted in after-overhaul, the one after the next, as a fix)
 - Hunger and wolves always take a calf first, then a cow, then an ox, then the bull, so a herd loses its future first (BD-12; engine, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1; wanted in after-overhaul, the one after the next, as a fix)
 - A herd cannot be taken on the road on purpose: drive only works inside one place, and leading takes one ox, so families that planned to graze a hungry herd a day away had no way to do it (BD-14; engine, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1; wanted in after-overhaul, the one after the next, as a fix)
+- People are told a dog will turn boar and other raiders, and can name a dog for a watch, but no dog can be had: none was in any of 99 stored runs and nothing in the engine gives one (BD-16; interface, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
+- A cat is a good in the store: it never eats, ages, breeds or has kittens, though people promise each other kittens (BD-17; engine, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
 - A herded herd stops trampling but the sign still says it is trampling (BC-11; report, confirmed, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 - Winter stalls for cattle are poorly explained (BC-31; interface, suspected, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 
@@ -214,4 +216,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:bf5f7241f7-->
+<!--made:3f2ead27f3-->
