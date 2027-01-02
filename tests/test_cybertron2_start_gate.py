@@ -5,6 +5,7 @@ import io
 
 import pytest
 
+from cybertron2.engine import results as RS
 from cybertron2.engine import day as DY
 
 from cybertron2 import start_checks as SC
@@ -75,11 +76,11 @@ def test_run_refuses_before_writing(tmp_path, monkeypatch):
 
 def test_gear_wanted_in_hand_is_a_shut_gate_unless_it_can_be_had():
     from cybertron2.landgen import gates as GAT
-    assert not GAT.situational("Refused: gather: You have no wicker traps in hand.")
-    assert GAT.situational("Refused: gather: You have no wicker traps in hand (wicker traps are made: make making wicker traps)")
-    assert GAT.situational("Refused: work: mending the pan takes 1 copper in hand")
-    res = {"gates": {"a": {"trap in water": {"result": "Refused: gather: You have no wicker traps in hand."},
-                           "angle": {"result": "You took 1.2 fish at the Mere."}}}, "roads": []}
+    assert not GAT.situational(RS.Result("act", "Refused: gather: You have no wicker traps in hand.", ok=False, code="short"))
+    assert GAT.situational(RS.Result("act", "Refused: gather: You have no wicker traps in hand (wicker traps are made: make making wicker traps)", ok=False, code="short"))
+    assert GAT.situational(RS.Result("act", "Refused: work: mending the pan takes 1 copper in hand", ok=False, code="short"))
+    res = {"gates": {"a": {"trap in water": {"result": RS.Result("act", "Refused: gather: You have no wicker traps in hand.", ok=False, code="short")},
+                           "angle": {"result": RS.Result("act", "You took 1.2 fish at the Mere.")}}}, "roads": []}
     assert GAT.summary(res)["shut everywhere"] == ["trap in water"]
 
 

@@ -237,7 +237,7 @@ def test_a_party_hunt_is_settled_once_after_the_acts_and_replays_exactly(generat
         plans = {"H0": [{"do": "gather", "what": "stalk", "at": wood, "range": "the wood around"}],
                  "H1": [{"do": "gather", "what": "stalk", "at": wood, "with": "H0"}]}
         HP.resolve(w, plans)
-        words = {n: V.do(Here(w, n), Mind(w, n), plans[n][0]) for n in ("H0", "H1")}
+        words = {n: V.do(Here(w, n), Mind(w, n), plans[n][0]).text for n in ("H0", "H1")}
         return words, HP.settle(w)
     w1, w2 = copy.deepcopy(w0), copy.deepcopy(w0)
     words, res = day(w1)

@@ -66,13 +66,13 @@ def sow(here, mind, tech, key, place_name, out, fam, a, f) -> tuple:
     have = KN.available(here, seed_good, extra=extra)
     want = min(float(a.get("qty") or have), have)
     if want <= 1e-9:
-        raise Refused(f"you have no {seed_good} to sow")
+        raise Refused(f"you have no {seed_good} to sow", code="short")
     held = [x for x in targets if FM.plots_of(here, key, x) > 0 and (x is not None or FM.whole(fr))]   # None: the field held whole
     if not held:
-        raise Refused(f"you hold no plots of {par['name']} to sow a strip on")
+        raise Refused(f"you hold no plots of {par['name']} to sow a strip on", code="not_here")
     h = held[0]
     if strip_of(fr, h, fam):
-        raise Refused(f"there is a strip of {fam} on {FM.the_part(FM.names_of(here), here, key, h)} already")
+        raise Refused(f"there is a strip of {fam} on {FM.the_part(FM.names_of(here), here, key, h)} already", code="already")
     room = float(CROPS[fam]["strip"])
     kg = round(min(want, room * float(CROPS[fam]["seed_kg"])), 3)
     area = area_of(fam, kg)
@@ -146,8 +146,8 @@ def _ripe_strip(here, key, a, fam):
             return h, c
     c = next((strip_of(fr, h, fam) for h in FM.own_records(here, key, a) if strip_of(fr, h, fam)), None)
     if c:
-        raise Refused(f"the {c['kind']} in {par['name']} is not ripe yet")
-    raise Refused(f"there is no strip of {fam} of yours in {par['name']}")
+        raise Refused(f"the {c['kind']} in {par['name']} is not ripe yet", code="not_now")
+    raise Refused(f"there is no strip of {fam} of yours in {par['name']}", code="not_here")
 
 
 def dig(here, mind, tech, key, place_name, m, a, f) -> tuple:
@@ -156,13 +156,13 @@ def dig(here, mind, tech, key, place_name, m, a, f) -> tuple:
     par, fr = here.parcels()[key], FM.field(here, key)
     held = [x for x in FM.own_records(here, key, a) if FM.plots_of(here, key, x) > 0]
     if not held:
-        raise Refused(f"you hold no plots of {par['name']}")
+        raise Refused(f"you hold no plots of {par['name']}", code="not_here")
     h = held[0]
     most = max(float(CROPS[x]["strip"]) for x in strip_crops())
     rec = _rec(fr, h)
     have = float(rec.get("strip_dug") or 0.0)
     if have >= most - 1e-9:
-        raise Refused(f"a strip of {par['name']} is dug already, as large as a strip is")
+        raise Refused(f"a strip of {par['name']} is dug already, as large as a strip is", code="already")
     add = min(most - have, float(DIG["plots"]) * m)
     here.do(HL.strip_dug_now, key, h, round(have + add, 4))
     return 0.0, None, f"You broke the turf of a strip of {place_name}, about {_share_words(have + add)} of a plot, ready to sow.", ("parcel", key)

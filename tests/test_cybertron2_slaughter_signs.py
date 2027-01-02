@@ -22,9 +22,9 @@ def _slaughter_day(weather="clear"):
     s["weather"] = {1: weather}
     w = World(s)
     w.s["today"] = DY.blank_today()
-    out = V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "work", "what": "slaughter", "at": "the Common", "item": "cow"})
+    out = V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "work", "what": "slaughter", "at": "the Common", "item": "cow"}).text
     assert out.startswith("You slaughtered a cow"), out
-    assert V.do(Here(w, "Margery"), Mind(w, "Margery"), {"do": "work", "what": "herd", "at": "the Common"}).startswith("You watched")
+    assert V.do(Here(w, "Margery"), Mind(w, "Margery"), {"do": "work", "what": "herd", "at": "the Common"}).text.startswith("You watched")
     return w
 
 
@@ -121,7 +121,7 @@ def test_herding_a_field_whose_beasts_are_all_watched_today_says_so():
     from cybertron2.engine.features.farming import api as FM
     w = World(load_spec(SPEC))
     w.s["today"] = DY.blank_today()
-    assert V.do(Here(w, "Margery"), Mind(w, "Margery"), {"do": "work", "what": "herd", "at": "the Common"}).startswith("You watched")
+    assert V.do(Here(w, "Margery"), Mind(w, "Margery"), {"do": "work", "what": "herd", "at": "the Common"}).text.startswith("You watched")
     here = Here(w, "Ivo")
     pid = here.parcel("the Common")
     assert FM.ready(here, "herd", pid).startswith("the beasts there are watched today")

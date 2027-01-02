@@ -33,7 +33,7 @@ def test_a_claim_on_anothers_house_is_a_dispute_with_no_rights():
     w = _world()
     bid = _hale_house(w)
     who = _claimer(w, bid)
-    res = V.do(Here(w, who), Mind(w, who), {"do": "claim", "thing": "Hale House"})
+    res = V.do(Here(w, who), Mind(w, who), {"do": "claim", "thing": "Hale House"}).text
     assert "dispute" in res and "no right" in res, res
     assert not ({"access", "withdrawal", "management", "exclusion"} & w.rights(who, ("building", bid)))
     assert any(c["claimant"] == who and c["grounds"] == "disputed" and c["rights"] == [] for c in w.claims_on(("building", bid)))
@@ -49,6 +49,6 @@ def test_a_household_that_dies_out_leaves_its_house_to_be_claimed():
         w.s["people"][m]["alive"] = False
         LF.on_death(w, m)
     assert not [c for c in w.claims_on(("building", bid)) if c["claimant"] == hh]
-    res = V.do(Here(w, who), Mind(w, who), {"do": "claim", "thing": "Hale House"})
+    res = V.do(Here(w, who), Mind(w, who), {"do": "claim", "thing": "Hale House"}).text
     assert "dispute" not in res, res
     assert "withdrawal" in w.rights(who, ("building", bid))

@@ -98,7 +98,7 @@ def _life(item, w) -> float:
 def p_transfer(w, src, dst, item, qty):
     g = w.goods(src)
     if g.get(item, 0.0) + 1e-9 < qty:
-        raise Refused(f"there is only {show(g.get(item, 0.0))} {item} there")
+        raise Refused(f"there is only {show(g.get(item, 0.0))} {item} there", code="short")
     b_src, b_dst = g[item], w.goods(dst).get(item, 0.0)
     g[item] = round(g[item] - qty, 6)
     add(w.goods(dst), item, qty)

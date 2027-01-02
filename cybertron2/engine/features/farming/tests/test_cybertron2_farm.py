@@ -35,7 +35,7 @@ def world(physics=None, **patch):
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def give(w, who, **goods):

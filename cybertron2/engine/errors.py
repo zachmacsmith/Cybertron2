@@ -2,7 +2,11 @@
 
 
 class Refused(Exception):
-    """An act the world does not allow (the agent is told why)."""
+    """An act the world does not allow (the agent is told why). `code`: why, in one word (results.CODES)."""
+
+    def __init__(self, *args, code="unsorted"):
+        super().__init__(*args)
+        self.code = code
 
 
 class PlaceError(Exception):

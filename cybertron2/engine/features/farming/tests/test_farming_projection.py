@@ -19,7 +19,7 @@ def test_a_sowing_gives_what_the_model_expects():
     from cybertron2.engine.world import SEASONS
     w.start = (SEASONS.index("spring"), -w.d)                                       # grain's sowing window
     w.s["containers"][w.hands("Edric")]["goods"]["grain"] = float(PHYSICS["farming"]["plot_seed"])
-    V.do(Here(w, "Edric"), Mind(w, "Edric"), {"do": "work", "what": "sow", "at": "Long Field", "item": "grain"})
+    V.do(Here(w, "Edric"), Mind(w, "Edric"), {"do": "work", "what": "sow", "at": "Long Field", "item": "grain"}).text
     c = FMS.field(w.s, "long_field")["crop"]
     lv = LVL.LEVELS["standing"]
     fert = FMS.field(w.s, "long_field")["fertility"]

@@ -25,7 +25,7 @@ def world(**patch):
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def adult_at(w, node, k=0):

@@ -23,5 +23,5 @@ def test_a_kill_on_several_of_ones_own_needs_its_target():
     _HESTATE.part(w, h["node"], hid, new, {"cows": 1}, 0.0)                            # a cow driven apart, on the same parcel
     w.apply("claim", h["node"], thing=("herd", new), claimant=holder, rights="all", grounds="seeded")
     PE.placed(w.s, who, h["node"])
-    r = V.do(Here(w, who), Mind(w, who), {"do": "work", "what": "slaughter", "at": w.s["parcels"][h["parcel"]]["name"]})
+    r = V.do(Here(w, who), Mind(w, who), {"do": "work", "what": "slaughter", "at": w.s["parcels"][h["parcel"]]["name"]}).text
     assert r.startswith("Refused") and ("more than one herd" in r or "say which" in r), r   # unnamed: refused, listing them (D2-304)

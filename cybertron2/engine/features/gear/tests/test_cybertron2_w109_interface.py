@@ -48,7 +48,7 @@ def eel():
 @pytest.fixture(scope="module")
 def lone():
     w = build(W0B)
-    r = V.do(Here(w, "Alice"), Mind(w, "Alice"), {"do": "leave_household"})
+    r = V.do(Here(w, "Alice"), Mind(w, "Alice"), {"do": "leave_household"}).text
     assert not r.startswith("Refused"), r
     assert Here(w, "Alice").household() is None
     return w
@@ -203,13 +203,13 @@ def test_only_what_one_is_familiar_with_is_shown(w0b):
 def test_an_act_refused_for_a_missing_argument_shows_it_as_required(w0b):
     here, mind = Here(w0b, "Osric"), Mind(w0b, "Osric")
     sp = PR.system_prompt(here, mind)
-    tried = [V.do(Here(w0b, "Osric"), Mind(w0b, "Osric"), {"do": "sow", "at": p["name"]}) for p in here.parcels().values()
+    tried = [V.do(Here(w0b, "Osric"), Mind(w0b, "Osric"), {"do": "sow", "at": p["name"]}).text for p in here.parcels().values()
              if p["cover"] in TECHNIQUES["sow"]["at"]["covers"]]
     assert any(r.startswith("Refused") and "say which seed" in r for r in tried), tried
     assert '- sow {"item": the seed to sow' in sp                            # required: no "?"
     for case, needs in (({"do": "meet"}, '"at"'), ({"do": "write"}, '"at"'), ({"do": "erase", "at": "Field House"}, '"line"'),
                         ({"do": "travel"}, '"to"'), ({"do": "name"}, '"heir"')):
-        r = V.do(Here(w0b, "Osric"), Mind(w0b, "Osric"), case)
+        r = V.do(Here(w0b, "Osric"), Mind(w0b, "Osric"), case).text
         assert r.startswith("Refused"), (case, r)
         word = next(f["word"] for f in V.VERB[case["do"]]["iface"] if f.get("word"))
         line = next(x for x in section(sp).splitlines() if x.startswith(f'- {word} {{"do": "{word}"'))
@@ -329,7 +329,7 @@ def test_a_techniques_name_needs_hints_and_world_are_fields_rendered_together(w0
 
 # ---------------------------------------------------------------------- World 0b's refusals (session bench, L-189)
 def _did(w, name, act):
-    return V.do(Here(w, name), Mind(w, name), dict(act))
+    return V.do(Here(w, name), Mind(w, name), dict(act)).text
 
 
 def test_sleep_with_no_building_named_is_sleep_at_home_and_home_is_ones_house():
@@ -373,7 +373,7 @@ def test_a_rules_for_my_household_or_the_households_name_is_read():
     w = build(W0B)
     for f, whose in (("my household", "the household"), ("the Fields", "the household"), ("me", "yours"), ("myself", "yours")):
         r = BK.apply_rules(Here(w, "Osric"), [{"rule": "keep", "goods": "grain", "in": "Field House", "at least": 5, "for": f}])
-        assert r and f"({whose})" in r[0], (f, r)
+        assert r and f"({whose})" in r[0].text, (f, r)
 
 
 def test_bury_is_the_craft_of_burying_the_dead_and_every_face_names_an_act(w0b):
@@ -404,7 +404,7 @@ def test_say_and_other_reply_fields_put_among_the_actions_are_read_as_those_fiel
     assert out["say"] == [{"to": "everyone", "text": "the barley is in"}]
     assert out["tell"] == [{"to": "Orabel", "text": "come home early"}] and out["look_up"] == ["mine"]
     assert out["actions"] == [{"do": "gather", "what": "firewood"}, {"do": "drop", "item": "coin", "qty": 1}]   # an alias stays
-    assert len(notes) == 3 and all('not in "actions"' in x for x in notes)
+    assert len(notes) == 3 and all('not in "actions"' in x.text and x.kind == "came" for x in notes)
 
 
 def test_a_lesson_or_an_act_without_its_fields_is_told_them_from_the_registry(w0b):

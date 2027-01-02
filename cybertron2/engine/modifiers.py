@@ -50,14 +50,14 @@ def resolve(here, mind, verb, a, tech=None, place=False) -> dict:
         m = next((c for c in cands if _match(c, key, a[key])), None)
         if m is None:
             vals = ", ".join(TECHNIQUES[c]["value"] for c in cands)
-            raise Refused(f"{key} can be {vals} here")
+            raise Refused(f"{key} can be {vals} here", code="unclear")
         d = TECHNIQUES[m]
         lvl = KN.level(mind, m)
         if lvl in (None, "aware"):
             if d.get("untaught") != "tryable":
                 if lvl is None:
                     here.apply("learn", person=mind.name, tech=m, level="aware", source="you thought of it")
-                raise Refused(f"you do not know how to do it by {d['label']}; someone could show you")
+                raise Refused(f"you do not know how to do it by {d['label']}; someone could show you", code="not_able")
             here.apply("learn", person=mind.name, tech=m, level="rough", source="you tried it untaught")
             out["_untaught"].append(m)
         elif lvl == "rough":

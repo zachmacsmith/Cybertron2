@@ -223,7 +223,7 @@ def _party_hunt(w, names, act):
     from cybertron2.engine.here import Here, Mind
     plans = {names[0]: [dict(act)], **{n: [dict(act, **{"with": names[0]})] for n in names[1:]}}
     HP.resolve(w, plans)
-    out = [V.do(Here(w, n), Mind(w, n), plans[n][0]) for n in names]
+    out = [V.do(Here(w, n), Mind(w, n), plans[n][0]).text for n in names]
     return out + [x for lines in HP.settle(w).values() for x in lines]
 
 
@@ -232,7 +232,7 @@ def _do(w, who, a):
     from cybertron2.engine.here import Here, Mind
     from cybertron2.engine.world import Refused
     try:
-        return V.do(Here(w, who), Mind(w, who), a)
+        return V.do(Here(w, who), Mind(w, who), a).text
     except Refused as e:
         return f"REFUSED {e}"
 

@@ -12,7 +12,8 @@ from __future__ import annotations
 
 import re
 
-from cybertron2.engine import memory as MEM, minds as MD, perceive as PC, verbs as V
+from cybertron2.engine import results as RS
+from cybertron2.engine import minds as MD, perceive as PC, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.errors import Refused
 from cybertron2.engine import agreements as AG
@@ -72,7 +73,7 @@ def prompt(w, n, results, left, place, others, arrived, saw=None) -> str:
     L = ["## This evening"]
     L.append(f"You are {place} for the evening" + (f", having come in at nightfall from {arrived}" if arrived else "") + ". "
              + (f"With you: {', '.join(others)}." if others else "Nobody else is with you."))
-    did = [x for x in results if not x.startswith(MEM.SPEECH)]
+    did = RS.deeds(results)
     L.append("## Your day\n" + ("\n".join(f"- {x}" for x in did) if did else "You did nothing today."))
     if saw is not None:                                                        # what one noticed today (D4-82)
         L.append("## What you saw today\n" + ("\n".join(saw) if saw else "Nothing stood out today."))
@@ -121,39 +122,40 @@ def apply(w, n, reply, gather, names, results, left, box) -> int:
             heard = MD.hears(w, m, n, text, "at the hearth")
             if re.search(rf"\b{re.escape(m)}\b", text):
                 box[m]["heard"].append(heard)
-        results.append(f"You said (in the evening): {text}")
+        results.append(RS.said("in the evening", text))
     for t in [t for t in (reply.get("tell") or []) if isinstance(t, dict)][:MAX]:
         text, to = str(t.get("text", ""))[:600], here.person(t.get("to"))
         if not to or to not in names or to == n:
-            results.append(f"Refused: tell: nobody called {t.get('to')!r} is here to hear you")
+            results.append(RS.refused("tell", f"nobody called {t.get('to')!r} is here to hear you", "not_here", "told"))
             continue
         lim = w.s["people"][n]["messages"]
-        if sum(1 for y in results if y.startswith("You told ")) >= lim:
-            results.append(f"Refused: tell: you have sent your {lim} private messages for today")
+        if RS.count(results, "told") >= lim:
+            results.append(RS.refused("tell", f"you have sent your {lim} private messages for today", "too_many", "told"))
             continue
         box.setdefault(to, {"heard": [], "asked": []})["heard"].append(MD.hears(w, to, n, text, "told at the hearth"))
-        results.append(f"You told {to}: {text}")
+        results.append(RS.told(to, text))
     spent = 0
     for a in [a for a in (reply.get("actions") or []) if isinstance(a, dict)][:8]:
         try:                                                                    # the shapes: a free act is read before it is judged
             a = SH.normalize(here, mind, a)                                     # (W-102: "change" a door, a rule, "put" were refused
         except Refused as e:                                                    # as work by their shape's word)
-            results.append(f"Refused: {str(a.get('do') or 'action').strip()}: {e}")
+            results.append(RS.refused(str(a.get("do") or "action").strip(), e, e.code))
             continue
         verb = str(a.get("do", "")).lower()
         if verb not in NIGHT_VERBS:                                             # a free act runs whatever the units (W-102)
-            results.append(f"Refused: {verb}: the day's work is done; that waits for tomorrow")
+            results.append(RS.refused(verb, "the day's work is done; that waits for tomorrow", "not_now"))
             continue
         if verb == "travel" and str(a.get("when") or "").lower() == "morning":
-            results.append("Refused: travel: to set off in the morning, put it first in tomorrow's plan")
+            results.append(RS.refused("travel", "to set off in the morning, put it first in tomorrow's plan", "not_now"))
             continue
         c = V.cost(here, a)
         if c > left - spent:
-            results.append(f"Not done: {verb}: it takes {c} units and you have {max(0, left - spent)} left today")
+            results.append(RS.not_done(verb, verb, c, max(0, left - spent)))
             continue
         res = V.do(here, mind, a)
-        if not res.startswith("Refused"):
+        if res.ok:
             spent += c
+            res.units = c
             if verb == "host":                                                  # a guest let in tonight sleeps there
                 guest = here.person(a.get("person") or a.get("to"))
                 if guest and guest not in w.s["today"]["sleep"]:

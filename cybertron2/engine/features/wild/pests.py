@@ -126,8 +126,8 @@ def pest(here, key, place_name, a) -> str:
                            or want in (r.get("taken") or {}).get("family", []))), None)
             if raider:
                 raise Refused(f"{a.get('looking for')} are not worked off a crop like a pest: a watch on the field (guard the field) "
-                              "or something to scare them keeps them off")
-            raise Refused(f"you know of no pest called {a.get('looking for')!r} on a crop")
+                              "or something to scare them keeps them off", code="not_able")
+            raise Refused(f"you know of no pest called {a.get('looking for')!r} on a crop", code="unknown")
         load = named[0]
     else:
         m = WL.model(w) if (w.s.get("wild") or {}).get("state") else None

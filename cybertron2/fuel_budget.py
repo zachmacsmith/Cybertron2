@@ -237,14 +237,14 @@ def run(world_path, days=None, smokehouse=None, salter=None, glut=40.0, every=8,
                 if used[n] + c > budget[n]:
                     continue
                 res = V.do(here, mind, a)
-                if not res.startswith("Refused"):
+                if res.ok:
                     used[n] += c
                     if n == (sm or {}).get("who") and a.get("what") == f"smoke {catch}":
                         made["batches"] += 1
                     if n == (sm or {}).get("who") and a.get("what") == "tend the smoke":
                         made["tended"] += 1
                     if n == (st or {}).get("who") and a.get("what") == "boil salt":
-                        made["salt"] += sum(float(x.split(" salt")[0].split()[-1]) for x in res.split("You made ")[1:] if " salt" in x)
+                        made["salt"] += sum(float(x.split(" salt")[0].split()[-1]) for x in res.text.split("You made ")[1:] if " salt" in x)
         LA.close_day(w, today, used, budget, names)
         AG.settle(w)
         rec = N.night(w)

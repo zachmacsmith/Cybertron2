@@ -24,7 +24,7 @@ def world():
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def test_each_household_has_one_model_its_own_way_and_its_own_aim():

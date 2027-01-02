@@ -420,14 +420,14 @@ def claim_plots(here, key, claimant, plots) -> str:
     Farming's act (DA-25 3a), where verbs assembled it from LAND, holdings, names_of and possessive."""
     par = here.parcels()[key]
     if par["cover"] not in LAND:
-        raise Refused(f"{par['name']} is not held in plots; claim it whole")
+        raise Refused(f"{par['name']} is not held in plots; claim it whole", code="not_allowed")
     try:
         n = int(float(plots))
     except (TypeError, ValueError):
-        raise Refused("plots must be a whole number")
+        raise Refused("plots must be a whole number", code="unclear")
     size = int(par["size"])
     if n < 1:
-        raise Refused("claim at least one plot")
+        raise Refused("claim at least one plot", code="unclear")
     n = min(n, size)
     hold = holdings(here.claims(("parcel", key)), size)
     free = max(0, size - sum(hold.values()))
@@ -498,7 +498,7 @@ def on_holder(here, key, x):
         if low in {h.lower(), h.lower() + "s", nm, nm.removeprefix("the ")}:
             return None if h in whole(fr) else h
     held = ", ".join(who_words(names, h) for h in whole(fr) + [r["holder"] for r in shares(fr)])
-    raise Refused(f"nobody called {x!r} holds plots of {par['name']}" + (f" (it is held by {held})" if held else " (nobody holds any of it)"))
+    raise Refused(f"nobody called {x!r} holds plots of {par['name']}" + (f" (it is held by {held})" if held else " (nobody holds any of it)"), code="not_here")
 
 
 def _why(here, key, holder, y, f) -> str:
@@ -539,7 +539,7 @@ def target(here, key, y, a, f):
         h = on_holder(here, key, a["on"])
         why = _why(here, key, h, y, f)
         if why:
-            raise Refused(why)
+            raise Refused(why, code="not_now")
         return h
     crop_work = y in ("crop", "tend", "select")
     relevant = (lambda h, r: bool(r.get("crop"))) if crop_work else (lambda h, r: plots_of(here, key, h) > 0)
@@ -550,7 +550,7 @@ def target(here, key, y, a, f):
         for h, _ in own:
             if not _why(here, key, h, y, f):
                 return h
-        raise Refused(_why(here, key, own[0][0], y, f))
+        raise Refused(_why(here, key, own[0][0], y, f), code="not_now")
     rest = [(h, r) for h, r in recs if relevant(h, r) and h not in mine]
     ok = [h for h, _ in rest if not _why(here, key, h, y, f)]
     if None in ok:
@@ -559,11 +559,11 @@ def target(here, key, y, a, f):
         return ok[0]
     if not ok:
         if rest:
-            raise Refused(_why(here, key, rest[0][0], y, f))
-        raise Refused(f"there is no crop in {par['name']}" if crop_work else f"there is no ground of {par['name']} to work")
+            raise Refused(_why(here, key, rest[0][0], y, f), code="not_now")
+        raise Refused(f"there is no crop in {par['name']}" if crop_work else f"there is no ground of {par['name']} to work", code="not_here")
     names = names_of(here)
     raise Refused(f"more than one holding in {par['name']} could be worked so: say whose with \"on\" ("
-                  + ", ".join(who_words(names, h) for h in ok) + ")")
+                  + ", ".join(who_words(names, h) for h in ok) + ")", code="unclear")
 
 
 def against(here, key, holder) -> str:
@@ -661,7 +661,7 @@ def act(here, mind, tech, key, place_name, out, m, tm, a) -> tuple:
         return 0.0, None, f"You spread dung on {the_part(names, here, key, h)}: the soil will be the better for it.", ("parcel", key)
     if k == "crop":
         return _reap(here, tech, key, place_name, out, m * tm, f, y, h)
-    raise Refused(f"{tech} cannot be done that way")
+    raise Refused(f"{tech} cannot be done that way", code="unclear")
 
 
 def ground_mult(p, x, pid) -> float:
@@ -754,11 +754,11 @@ def _works_word(y) -> str:
 def _sow(here, mind, tech, key, place_name, out, m, a, f):
     par, fr = here.parcels()[key], field(here, key)
     if not a.get("item"):
-        raise Refused(f"say which seed to sow (item: {', '.join(sorted(SEED_CROP))})")
+        raise Refused(f"say which seed to sow (item: {', '.join(sorted(SEED_CROP))})", code="unclear")
     seed_good = str(a.get("item")).lower()
     fam = SEED_CROP.get(seed_good) or CROP_OF.get(seed_good)
     if fam is None:
-        raise Refused(f"{seed_good!r} is not seed; one sows {', '.join(sorted(SEED_CROP))}")
+        raise Refused(f"{seed_good!r} is not seed; one sows {', '.join(sorted(SEED_CROP))}", code="unknown")
     seed_good = CROPS[fam]["seed"]
     if CROPS[fam].get("strip"):                                                # a strip's worth or less: a strip (u3 §1.3; farming/strips.py)
         from cybertron2.engine.features.farming import strips as STR
@@ -798,7 +798,7 @@ def _sow(here, mind, tech, key, place_name, out, m, a, f):
         if want <= 1e-9:
             break
     if not parts:
-        raise Refused(why or _sow_why(here, key, a) or f"{par['name']} is sown as thick as it will take")
+        raise Refused(why or _sow_why(here, key, a) or f"{par['name']} is sown as thick as it will take", code="not_now")
     AC.consume(here, {seed_good: round(sum(s for _, s in parts), 2)}, extra=extra)
     year = here.year_days()
     words = []
@@ -945,7 +945,7 @@ def _break(here, tech, key, place_name, out, mult, f, h=None):
         here.do(dead_now, key, h, None)
     plots = round(min(room, float(y["plots"]) * mult), 4)
     if plots <= 1e-9:
-        raise Refused(f"{the_part(names_of(here), here, key, h)} is already broken and ready for sowing")
+        raise Refused(f"{the_part(names_of(here), here, key, h)} is already broken and ready for sowing", code="already")
     here.do(broken_now, key, h, round(float(rec.get("broken") or 0.0) + plots, 4))
     stone = round(float(y.get("stone", 0.0)) * plots, 2)
     if stone > 0:
@@ -970,7 +970,7 @@ def _reap(here, tech, key, place_name, out, mult, f, y, h=None):
     names = names_of(here)
     c = dict(record(field(here, key), h)["crop"])
     if c.get("failed") and c.get("shown_failed"):
-        raise Refused(f"{the_crop(names, here, key, h, c)} in {place_name} has failed: there is nothing to reap")
+        raise Refused(f"{the_crop(names, here, key, h, c)} in {place_name} has failed: there is nothing to reap", code="not_now")
     c = started(c, here.day)
     plots = min(c["area_left"], float(y["plots"]) * mult)
     left = crop_left(f, c)

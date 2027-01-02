@@ -51,7 +51,7 @@ def test_fishing_at_either_parcel_lowers_the_one_stock(lake):
     before = b["fish"]["S"]
     w.apply("create", w.s["people"][who]["at"], dst=w.s["people"][who]["hands"], item="hand line", qty=1.0, why="test")
     for p in pids:                                             # a line reaches the body's fish; the edge, the parcel's shallows (u1)
-        r = V.do(Here(w, who), Mind(w, who), {"do": "gather", "what": "angle", "at": w.s["parcels"][p]["name"]})
+        r = V.do(Here(w, who), Mind(w, who), {"do": "gather", "what": "angle", "at": w.s["parcels"][p]["name"]}).text
         assert "fish" in r, r
     assert b["fish"]["S"] < before
     assert all(w.s["parcels"][p]["res"]["fish"]["S"] == b["fish"]["S"] for p in pids)

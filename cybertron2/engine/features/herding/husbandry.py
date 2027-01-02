@@ -40,7 +40,7 @@ def act(here, mind, tech, key, place_name, out, m, tm, a) -> tuple:
         return round(n * float(y["each"]) * m, 2), "milk", "", ("herd", hid)
     if k == "slaughter":
         return _slaughter(here, key, out, a, y)
-    raise Refused(f"{tech} cannot be done that way")
+    raise Refused(f"{tech} cannot be done that way", code="unclear")
 
 
 YIELDS = dict.fromkeys(KINDS, act)              # herding's yields for the act table (verbs): kind -> act
@@ -80,7 +80,7 @@ def _herd_on(here, key, a, role=None, consume=False):
                                                                                str(PL.herds_here(here)[hid].get("base_name") or "").lower())
                                                 or (named and named == PL.herds_here(here)[hid].get("tag")))), None)
     if not hs:
-        raise Refused("there are no beasts there")
+        raise Refused("there are no beasts there", code="not_here")
     if pick:
         return pick
     def listed(ids):
@@ -95,11 +95,11 @@ def _herd_on(here, key, a, role=None, consume=False):
     if consume:                                                            # a kill names its target (D2-304, Zach: "Killing herds
         beast = ROLE_OF.get(str(a.get("item") or "").lower().strip()) or ROLE_OF.get(want)   # ... should need target"): the herd,
         if not beast:                                                      # or the beast (cow, ox, bull, calf) from one's own herd
-            raise Refused("say which beast (\"item\": cow, ox, bull or calf) or which herd (\"thing\"): " + listed(hs))
+            raise Refused("say which beast (\"item\": cow, ox, bull or calf) or which herd (\"thing\"): " + listed(hs), code="unclear")
         if len(own) > 1:
-            raise Refused("you have more than one herd here: say which (\"thing\"): " + listed(own))
+            raise Refused("you have more than one herd here: say which (\"thing\"): " + listed(own), code="unclear")
     if not own:
-        raise Refused("none of the beasts here are yours: " + listed(hs) + "; name the herd (\"thing\") if you mean another's")
+        raise Refused("none of the beasts here are yours: " + listed(hs) + "; name the herd (\"thing\") if you mean another's", code="unclear")
     return own[0]
 
 
@@ -109,7 +109,7 @@ def _slaughter(here, key, out, a, y):
     want = ROLE_OF.get(str(a.get("item") or "").lower().strip()) or ROLE_OF.get(str(a.get("thing") or "").lower().strip())
     role = want or next(r for r in ("young", "cows", "oxen", "bulls") if int(h.get(r, 0)) > 0)
     if int(h.get(role, 0)) <= 0:
-        raise Refused(f"there is no {ROLE_WORD[role][0]} in {h['name']} ({herd_words(h)})")
+        raise Refused(f"there is no {ROLE_WORD[role][0]} in {h['name']} ({herd_words(h)})", code="not_here")
     here.do(HG.lose, hid, role)
     gives = y["gives"][role]
     for item, q in gives.items():
@@ -124,27 +124,27 @@ def drive(here, a, party) -> str:
     held as the first was; beasts brought to a herd held the same way join it."""
     hid = PL.herd_meant(here, a.get("thing") or a.get("what") or "")
     if hid is None:
-        raise Refused("there is no herd here by that name")
+        raise Refused("there is no herd here by that name", code="not_here")
     h = PL.herds_here(here)[hid]
     to = here.parcel(a.get("to") or a.get("at") or "")
     if to is None:
-        raise Refused(f"there is no place called {a.get('to')!r} here to drive them to")
+        raise Refused(f"there is no place called {a.get('to')!r} here to drive them to", code="not_here")
     if here.parcels()[to]["cover"] not in ("pasture", "meadow", "field", "scrub", "forest", "built", "heath", "moor", "fen", "saltmarsh"):
-        raise Refused(f"beasts cannot be kept on {here.parcels()[to]['name']}")
+        raise Refused(f"beasts cannot be kept on {here.parcels()[to]['name']}", code="not_able")
     if here.calendar()["season"] == "winter":                                  # housed in stalls: not driven off without coming in
         mine = {c["claimant"] for c in here.claims(("herd", hid))}
         held = [bid for bid in BL.ids(here) if mine & {c["claimant"] for c in here.claims(("building", bid))}]
         share, bid = BL.stall_share(here, h.get("parcel"), held, head(h))
         if share > 0 and not here.can_enter(bid):
-            raise Refused(f"{h['name']} are in the stalls of {BL.name_of(here, bid)}, behind its barred door")
+            raise Refused(f"{h['name']} are in the stalls of {BL.name_of(here, bid)}, behind its barred door", code="not_able")
     word = str(a.get("item") or "").lower().strip()
     roles = list(ROLES) if word in ("", "all", "the herd", "herd", "them") else [ROLE_OF.get(word)]
     if roles == [None]:
-        raise Refused(f"{word!r} is not a kind of beast in a herd (cow, ox, bull, calf, or all)")
+        raise Refused(f"{word!r} is not a kind of beast in a herd (cow, ox, bull, calf, or all)", code="unclear")
     qty = a.get("qty")
     moving = {r: int(h.get(r, 0)) if qty is None or len(roles) > 1 else min(int(h.get(r, 0)), int(qty)) for r in roles}
     if sum(moving.values()) <= 0:
-        raise Refused(f"{h['name']} has none of those ({herd_words(h)})")
+        raise Refused(f"{h['name']} has none of those ({herd_words(h)})", code="not_here")
     claims = [(c["claimant"], c["rights"], c["grounds"]) for c in here.claims(("herd", hid))]
     whole = all(moving.get(r, 0) == int(h.get(r, 0)) for r in ROLES)
     dest = next((x for x, g in PL.herds_here(here).items() if x != hid and g["parcel"] == to and g["kind"] == h["kind"]

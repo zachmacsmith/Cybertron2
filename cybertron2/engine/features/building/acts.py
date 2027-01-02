@@ -105,7 +105,7 @@ def _mason(mind):
     lv = KN.level(mind, "wall")
     if lv not in ("rough", "capable", "known"):
         raise Refused("building in stone is stone walling, a mason's craft you have not learned (watch a mason, be taught, or have it "
-                      "explained)")
+                      "explained)", code="not_able")
     return lv
 
 
@@ -132,11 +132,11 @@ def _ground_check(here, pid, need, what):
     total = BL.ground_total(par)
     if total <= 0:
         raise Refused(f"{par['name']} is {par['cover']}, not ground for building: build on built ground or scrub, or clear it first "
-                      "(work clear for building)")
+                      "(work clear for building)", code="not_now")
     free = BL.ground_free(pid, par, here.buildings())
     if free < need:
         raise Refused(f"there is no room left to build on {par['name']}: {total - free} of its {total} spaces are taken, and {what} "
-                      f"needs {need} (build up in stone, build elsewhere, or clear more ground)")
+                      f"needs {need} (build up in stone, build elsewhere, or clear more ground)", code="no_room")
 
 
 def build(here, mind, a, party):
@@ -154,7 +154,7 @@ def build(here, mind, a, party):
         a = {**a, "storey": a.get("storey") or (3 if "third" in str(a.get("what")) else 2)}
     if what not in BLUEPRINTS and what not in FITTINGS and what not in MONUMENTS:
         raise Refused(f"{a.get('what')!r} is not something you build (rooms: {', '.join(r for r in BLUEPRINTS)}; fittings: "
-                      f"{', '.join(FITTINGS)}; monuments: {', '.join(MONUMENTS)}; or upgrade a building)")
+                      f"{', '.join(FITTINGS)}; monuments: {', '.join(MONUMENTS)}; or upgrade a building)", code="unclear")
     owner = party or here.name
     at = a.get("at")
     if what in BLUEPRINTS or what in MONUMENTS:
@@ -167,12 +167,12 @@ def build(here, mind, a, party):
         if bid and what in BLUEPRINTS and what != "camp":
             return _add_room(here, mind, a, party, bid, what)
         if bid:
-            raise Refused(f"{at} is a building: say a place on built ground or scrub here to put up a new one")
+            raise Refused(f"{at} is a building: say a place on built ground or scrub here to put up a new one", code="unclear")
         pid = here.parcel(at) if at else None
         if pid is None:
             lots = [p for p, x in here.parcels().items() if BL.ground_total(x) > 0]
             raise Refused(f"say where to build: a place on built ground or scrub here ({', '.join(here.parcels()[p]['name'] for p in lots) or 'none'})"
-                          " or, to add a room, a building here")
+                          " or, to add a room, a building here", code="unclear")
         if what in MONUMENTS:
             return _monument(here, mind, a, party, pid, what)
         return _new_building(here, mind, a, party, pid, what, owner)
@@ -186,9 +186,9 @@ def _new_building(here, mind, a, party, pid, what, owner):
     if bp.get("structure") == "camp":                                        # a camp goes up anywhere but on water (D2-68)
         lvl = AC.need_craft(mind, what)
         if par["cover"] == "water":
-            raise Refused("you cannot camp on water")
+            raise Refused("you cannot camp on water", code="not_here")
         if BL.ground_total(par) > 0 and BL.ground_free(pid, par, here.buildings()) < int(SPACE["camp_floor"]):
-            raise Refused(f"there is no room left to camp on {par['name']}")
+            raise Refused(f"there is no room left to camp on {par['name']}", code="no_room")
         mats = dict(PHYSICS["wear"]["camp_build"]) if levels_here(here) else bp["materials"]   # cheap in levels (brief 4 §3)
         AC.consume(here, mats, TRY[lvl]["inputs"], here.party_container(party) if party else None)
         name = str(a.get("name") or "").strip()[:40] or f"{who}'s camp on {par['name']}"
@@ -200,9 +200,9 @@ def _new_building(here, mind, a, party, pid, what, owner):
         return _build_work(here, mind, bid, lvl, started=True)
     structure = AC.STRUCTURE_WORDS.get(str(a.get("structure") or bp["structure"]).strip().lower())
     if structure is None:
-        raise Refused(f"a building is wattle, timber or stone, not {a.get('structure')!r}")
+        raise Refused(f"a building is wattle, timber or stone, not {a.get('structure')!r}", code="unclear")
     if structure not in ROOMS[what]:
-        raise Refused(f"a {what} is too large for wattle: build it in timber (on a stone footing) or in stone")
+        raise Refused(f"a {what} is too large for wattle: build it in timber (on a stone footing) or in stone", code="not_able")
     how, mods = _how(here, mind, a)
     lvl = _lvl_for(mind, what, structure)
     floor = int(ROOMS[what]["floor"])
@@ -231,10 +231,10 @@ def _monument(here, mind, a, party, pid, what):
     if d.get("site"):                                                         # a monument's own site (`monuments`): a weir across a river
         fn = PKG.keyed("monuments", what).get("site")
         if fn is None:
-            raise Refused(f"{d['label'][2:]} cannot be built here")
+            raise Refused(f"{d['label'][2:]} cannot be built here", code="not_here")
         site = fn(here, mind, a, pid, d)
     elif par["cover"] == "water":
-        raise Refused("a monument cannot stand in water")
+        raise Refused("a monument cannot stand in water", code="not_here")
     how, mods = _how(here, mind, a)
     lvl = _lvl_for(mind, what)
     if BL.ground_total(par) > 0:
@@ -260,9 +260,9 @@ def _monument(here, mind, a, party, pid, what):
 def _usable(here, bid):
     b = here.buildings()[bid]
     if b.get("unfinished"):
-        raise Refused(f"{b['name']} is not finished")
+        raise Refused(f"{b['name']} is not finished", code="not_now")
     if not here.can_enter(bid):
-        raise Refused(f"you cannot get into {b['name']}")
+        raise Refused(f"you cannot get into {b['name']}", code="not_able")
     return b
 
 
@@ -270,27 +270,27 @@ def _add_room(here, mind, a, party, bid, what):
     """A room added to a building: a quarter less (D2-154); on an upper storey in stone only, at 1.5 and 2 times (D2-3)."""
     b = _usable(here, bid)
     if b.get("monument"):
-        raise Refused(f"{b['name']} is a monument: it has no rooms")
+        raise Refused(f"{b['name']} is a monument: it has no rooms", code="not_able")
     if b["structure"] == "camp":
-        raise Refused(f"{b['name']} is a camp: build a house to add rooms to")
+        raise Refused(f"{b['name']} is a camp: build a house to add rooms to", code="not_able")
     storey = max(1, int(AC.qty(a.get("storey"), 1)))
     wk = b.get("works")
     if wk:
         if wk.get("kind") == "room" and wk.get("room") == what and int(wk.get("storey", 1)) == storey:
             return _works_progress(here, mind, bid)
-        raise Refused(f"{works_words(wk)} is under way at {b['name']}: finish it first")
+        raise Refused(f"{works_words(wk)} is under way at {b['name']}: finish it first", code="already")
     if what not in ROOMS or b["structure"] not in ROOMS[what]:
-        raise Refused(f"a {what} is too large for a wattle building: upgrade {b['name']} to timber or stone first")
+        raise Refused(f"a {what} is too large for a wattle building: upgrade {b['name']} to timber or stone first", code="not_able")
     floor = int(ROOMS[what]["floor"])
     if storey > 1:
         if b["structure"] != "stone":
-            raise Refused(f"only a stone building takes an upper storey (D2-3): {b['name']} is {b['structure']}; upgrade it to stone first")
+            raise Refused(f"only a stone building takes an upper storey (D2-3): {b['name']} is {b['structure']}; upgrade it to stone first", code="not_able")
         if storey > max(SPACE["storeys"]):
-            raise Refused(f"a building stands at most {max(SPACE['storeys'])} storeys")
+            raise Refused(f"a building stands at most {max(SPACE['storeys'])} storeys", code="not_able")
         below = BL.floor(b, storey - 1)
         if BL.floor(b, storey) + floor > below:
             raise Refused(f"storey {storey} of {b['name']} can hold no more floor than the one below it ({below} spaces; "
-                          f"{BL.floor(b, storey)} built)")
+                          f"{BL.floor(b, storey)} built)", code="not_able")
     else:
         _ground_check(here, b["parcel"], floor, f"a {what}")
     how = BL.tier(b)
@@ -309,25 +309,25 @@ def _upgrade(here, mind, a, party):
     at = a.get("at")
     bid = here.building(at) if at else (here.homes_here() or [None])[0]
     if bid is None:
-        raise Refused("say which building here to upgrade (\"at\")")
+        raise Refused("say which building here to upgrade (\"at\")", code="unclear")
     b = _usable(here, bid)
     if b["structure"] == "camp":
-        raise Refused(f"{b['name']} is a camp: it cannot be rebuilt")
+        raise Refused(f"{b['name']} is a camp: it cannot be rebuilt", code="not_able")
     wk = b.get("works")
     to = AC.STRUCTURE_WORDS.get(str(a.get("to") or a.get("structure") or "").strip().lower())
     how = str(a.get("how") or "").strip().lower() or None
     if wk:
         if wk.get("kind") in ("upgrade", "tier"):
             return _works_progress(here, mind, bid)
-        raise Refused(f"{works_words(wk)} is under way at {b['name']}: finish it first")
+        raise Refused(f"{works_words(wk)} is under way at {b['name']}: finish it first", code="already")
     if to and how:
-        raise Refused("one thing at a time: a new structure (\"to\") or a finer tier (\"how\")")
+        raise Refused("one thing at a time: a new structure (\"to\") or a finer tier (\"how\")", code="unclear")
     if how:
         mods = MOD.resolve(here, mind, "build", a)
         how = mods.get("tier") or how
         if how not in TIERS or not BL.tier_up(how, BL.tier(b)):
             raise Refused(f"{b['name']} is already {BL.tier(b)}; it can be raised to " +
-                          (", ".join(t for t in TIERS if BL.tier_up(t, BL.tier(b))) or "nothing finer"))
+                          (", ".join(t for t in TIERS if BL.tier_up(t, BL.tier(b))) or "nothing finer"), code="already")
         cost = BL.tier_cost(b, how)
         tech = b.get("monument") or (b["rooms"][0]["kind"] if b.get("rooms") else "small room")
         lvl = _lvl_for(mind, tech, b["structure"] if b["structure"] == "stone" else None)
@@ -340,14 +340,14 @@ def _upgrade(here, mind, a, party):
     if said is not None:
         return said
     if b.get("monument"):
-        raise Refused(f"{b['name']} is a monument: raise its tier (\"how\") instead")
+        raise Refused(f"{b['name']} is a monument: raise its tier (\"how\") instead", code="unclear")
     order = SPACE["order"]
     if to is None:
         nxt = order[order.index(b["structure"]) + 1] if b["structure"] in order[:-1] else None
         raise Refused(f"say what to upgrade {b['name']} to: \"to\": " + (nxt or "nothing: it is stone already")
-                      + "; or \"how\": fine, rich or grand")
+                      + "; or \"how\": fine, rich or grand", code="unclear")
     if order.index(to) <= order.index(b["structure"]):
-        raise Refused(f"{b['name']} is {b['structure']} already")
+        raise Refused(f"{b['name']} is {b['structure']} already", code="already")
     cost = BL.upgrade_cost(b, to)
     big = next((r["kind"] for r in b["rooms"] if r["kind"] in ("hall", "medium room")), "small room")
     lvl = _mason(mind) if to == "stone" else AC.need_craft(mind, big)
@@ -416,33 +416,33 @@ def _fitting(here, mind, a, party, what):
     if bid is None:
         inside = ", ".join(x["name"] for x in here.buildings().values() if not x.get("unfinished"))
         raise Refused(f"{f['label']} is fitted inside a building, not built on open ground: say which building in \"at\""
-                      + (f" ({inside})" if inside else " (there is none here yet: build a small room first)"))
+                      + (f" ({inside})" if inside else " (there is none here yet: build a small room first)"), code="unclear")
     b = _usable(here, bid)
     if b.get("monument"):
-        raise Refused(f"{b['name']} is a monument: nothing is fitted in it")
+        raise Refused(f"{b['name']} is a monument: nothing is fitted in it", code="not_able")
     lvl = _lvl_for(mind, what)
     if f.get("needs") and not b["fittings"].get(f["needs"]):
-        raise Refused(f"{f['label']} needs {FITTINGS[f['needs']]['label']} first")
+        raise Refused(f"{f['label']} needs {FITTINGS[f['needs']]['label']} first", code="not_able")
     if f.get("structure") and b["structure"] != f["structure"]:                # an oven only in stone, for its fire (D4-97)
         raise Refused(f"{f['label']} is built only in a {f['structure']} building ({b['name']} is {b['structure']}): "
-                      f"build it in one, or raise one")
+                      f"build it in one, or raise one", code="not_able")
     if f.get("apart") and any(b["fittings"].get(x) for x in ("beds", "hearth")):    # a smokehouse stands apart (brief 5 §4a.1)
         raise Refused(f"{f['label']} go in a building of their own, not in a house with beds or a hearth: build a small room for them "
-                      "(on another parcel than the houses, a fire there reaches none of them)")
+                      "(on another parcel than the houses, a fire there reaches none of them)", code="not_able")
     if what in ("beds", "hearth") and any(b["fittings"].get(x) for x, d in FITTINGS.items() if d.get("apart")):
-        raise Refused(f"{b['name']} is a smokehouse: people do not sleep or keep a hearth in it")
+        raise Refused(f"{b['name']} is a smokehouse: people do not sleep or keep a hearth in it", code="not_able")
     if f.get("spring"):                                                      # at or beside a spring (brief 5 §4b.2)
         if not here.near_spring(b["parcel"], f["spring"]):
-            raise Refused(f"{f['label']} is set where the {f['spring']} is: at or beside a {f['spring']} spring, and {b['name']} is not")
+            raise Refused(f"{f['label']} is set where the {f['spring']} is: at or beside a {f['spring']} spring, and {b['name']} is not", code="not_here")
     if f.get("site") and not any(here.parcels()[x]["cover"] == f["site"] for x in [b["parcel"]] + here.parcels()[b["parcel"]]["adj"]
                                  if x in here.parcels()):
-        raise Refused(f"{f['label']} needs a building by {f['site']}")
+        raise Refused(f"{f['label']} needs a building by {f['site']}", code="not_here")
     under = dict(b.get("fitting_work") or {})
     if what in under:                                                          # carry on one under way: no more materials (02zg)
         return _fitting_work(here, mind, bid, what, lvl)
     camp = b["structure"] == "camp"
     if camp and what not in ("beds", "fire ring"):                             # a lean-to keeps 10 weight: no stores, no hearth (D4-94)
-        raise Refused(f"{b['name']} is a camp: it takes only beds and a fire ring (a store or a hearth needs a building)")
+        raise Refused(f"{b['name']} is a camp: it takes only beds and a fire ring (a store or a hearth needs a building)", code="not_able")
     sp = int(f.get("spaces", 0)) - int(f.get("room", 0))                       # a vault brings its own room
     free = BLD.free_floor(b, here.stock(bid)) if not camp else 99
     n = max(1, int(AC.qty(a.get("qty"), 1))) if f.get("per") else 1
@@ -450,19 +450,19 @@ def _fitting(here, mind, a, party, what):
         n = min(n, PROC.sets_fit(b, free))
         if n <= 0:
             raise Refused(f"{b['name']}'s floor takes no more sets of racks: it needs {PROC.work_floor(b)} space"
-                          f"{'s' if PROC.work_floor(b) != 1 else ''} free to work and keep the fire ({BLD.space_words(b, here.stock(bid))})")
+                          f"{'s' if PROC.work_floor(b) != 1 else ''} free to work and keep the fire ({BLD.space_words(b, here.stock(bid))})", code="no_room")
     elif f.get("per"):
         n = min(n, free // sp) if sp > 0 else n
         if n <= 0:
             raise Refused(f"{b['name']} has no free floor for {f['label']} ({sp} space{'s' if sp != 1 else ''} a {f['per']}): "
-                          f"{BLD.space_words(b, here.stock(bid))}. Add a room, or make room")
+                          f"{BLD.space_words(b, here.stock(bid))}. Add a room, or make room", code="no_room")
     elif b["fittings"].get(what):
-        raise Refused(f"{b['name']} already has {f['label']}")
+        raise Refused(f"{b['name']} already has {f['label']}", code="already")
     elif sp > free:
         raise Refused(f"{b['name']} has no free floor for {f['label']} (it takes {sp} space{'s' if sp != 1 else ''}): "
-                      f"{BLD.space_words(b, here.stock(bid))}. Add a room, or make room")
+                      f"{BLD.space_words(b, here.stock(bid))}. Add a room, or make room", code="no_room")
     if f.get("heavy") and not camp and BLD.fitting_spaces(b, heavy=True) + int(f.get("spaces", 0)) * n > BLD.footprint(b) + int(f.get("room", 0)):
-        raise Refused(f"{f['label']} goes on the ground floor, and {b['name']}'s ground floor has no room for it")
+        raise Refused(f"{f['label']} goes on the ground floor, and {b['name']}'s ground floor has no room for it", code="no_room")
     if f.get("ground") or f.get("room"):
         _ground_check(here, b["parcel"], int(f.get("ground", 0)) + int(f.get("room", 0)) * n, f["label"])
     AC.consume(here, f["materials"], TRY[lvl]["inputs"] * n, b["stock"] if here.may_take(b["stock"]) else None)
@@ -534,14 +534,14 @@ def _writing_site(here, at):
     bid = here.building(at) if at else None
     if bid is None:
         names = ", ".join(b["name"] for b in here.buildings().values() if not b.get("unfinished")) or "none"
-        raise Refused(f"say which building or monument here to write on (\"at\": {names})")
+        raise Refused(f"say which building or monument here to write on (\"at\": {names})", code="unclear")
     b = here.buildings()[bid]
     if b.get("unfinished"):
-        raise Refused(f"{b['name']} is not finished")
+        raise Refused(f"{b['name']} is not finished", code="not_now")
     if b["condition"] <= 0:
-        raise Refused(f"{b['name']} is a ruin: there is nothing left to write on")
+        raise Refused(f"{b['name']} is a ruin: there is nothing left to write on", code="not_now")
     if b["structure"] == "camp":
-        raise Refused(f"{b['name']} is a lean-to of branches: there is nothing to write on")
+        raise Refused(f"{b['name']} is a lean-to of branches: there is nothing to write on", code="not_able")
     return bid, b
 
 
@@ -565,7 +565,7 @@ def _write_how(b, a):
     how = str(a.get("how") or "paint").strip().lower()
     how = {"painted": "paint", "painting": "paint", "carved": "carve", "carving": "carve", "cut": "carve", "engrave": "carve"}.get(how, how)
     if how not in ("paint", "carve"):
-        raise Refused("a line is painted (\"how\": \"paint\") or carved (\"how\": \"carve\", with a tool)")
+        raise Refused("a line is painted (\"how\": \"paint\") or carved (\"how\": \"carve\", with a tool)", code="unclear")
     return "stone" if how == "carve" and b["structure"] == "stone" else how
 
 
@@ -598,7 +598,7 @@ def write(here, mind, a, party):
     if a.get("description") is not None and a.get("text") is None:           # the description replaced (D2-169)
         text = BL.cap_text(a["description"], "description")
         if not text:
-            raise Refused("say what to write (\"description\": text)")
+            raise Refused("say what to write (\"description\": text)", code="unclear")
         old = b.get("description") or {}
         AC.at_work(here, bid)
         here.do(BL.described, bid, text, here.name, was=old.get("text"))
@@ -610,21 +610,21 @@ def write(here, mind, a, party):
         return f"You wrote on {b['name']}: “{text}”."
     text = BL.cap_text(a.get("text"), "line")
     if not text:
-        raise Refused("say what to write (\"text\")")
+        raise Refused("say what to write (\"text\")", code="unclear")
     how = _write_how(b, a)
     lines = [dict(x) for x in b.get("lines") or []]
     k = _slot_of(b, a.get("line"))
     if k == -1:
-        raise Refused(f"{b['name']} has {BL.places(b)} places for lines: say one by its number (1 to {BL.places(b)}) or where it is")
+        raise Refused(f"{b['name']} has {BL.places(b)} places for lines: say one by its number (1 to {BL.places(b)}) or where it is", code="unclear")
     if k is None:
         used = {int(x["slot"]) for x in lines}
         k = next((i for i in range(BL.places(b)) if i not in used), None)
         if k is None:
-            raise Refused(f"every place on {b['name']} is written on ({BL.places(b)}): replace one (\"line\": its number) or erase one")
+            raise Refused(f"every place on {b['name']} is written on ({BL.places(b)}): replace one (\"line\": its number) or erase one", code="no_room")
     if how in ("carve", "stone"):
         tool, m = here.best_tool(LINES["carve_tools"])
         if tool is None:
-            raise Refused("carving needs a tool in your hands")
+            raise Refused("carving needs a tool in your hands", code="short")
         if how == "stone":
             _mason(mind)
         here.apply("wear", container=here.hands, item=tool, uses=float(LINES["carve_wear"]))
@@ -649,11 +649,11 @@ def erase(here, mind, a, party):
     ln = next((x for x in b.get("lines") or [] if int(x["slot"]) == k), None) if k is not None else None
     if ln is None:
         have = "; ".join(f"{int(x['slot']) + 1}: {BL.spot_words(b, int(x['slot']))}" for x in b.get("lines") or []) or "none"
-        raise Refused(f"say which line of {b['name']} to scratch out (\"line\": {have})")
+        raise Refused(f"say which line of {b['name']} to scratch out (\"line\": {have})", code="unclear")
     if ln.get("how") in ("carve", "stone"):
         tool, m = here.best_tool(LINES["carve_tools"])
         if tool is None:
-            raise Refused("scratching out a carved line needs a tool in your hands")
+            raise Refused("scratching out a carved line needs a tool in your hands", code="short")
         here.apply("wear", container=here.hands, item=tool, uses=float(LINES["carve_wear"]))
     AC.at_work(here, bid)
     here.do(BL.line_gone, bid, k)

@@ -29,7 +29,7 @@ def test_a_gift_topped_up_from_the_stores_leaves_what_the_book_holds_back(eel):
     home = Here(eel, "Peter").homes_here()[0]
     eel.s["containers"][eel.s["buildings"][home]["stock"]]["goods"]["grain"] = 40.0
     BK.act(Here(eel, "Peter"), {"rule": "keep", "goods": "grain", "at least": 50, "words": "keep the seed grain"})
-    r = V.do(Here(eel, "Peter"), Mind(eel, "Peter"), {"do": "give", "to": "Nichola", "item": "grain", "qty": 5})
+    r = V.do(Here(eel, "Peter"), Mind(eel, "Peter"), {"do": "give", "to": "Nichola", "item": "grain", "qty": 5}).text
     assert r.startswith("Refused") and "only 0 grain to give" in r, r
     assert eel.goods(eel.s["buildings"][home]["stock"])["grain"] == 40.0
 

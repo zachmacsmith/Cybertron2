@@ -53,7 +53,8 @@ def play(w, names, chores=False):
     out = {n: [] for n in names}
     _play(w, names, plans, used, out)
     if chores:
-        BK.spare_units(w, names, list(names), {n: BO.can(w, n).units for n in names}, used, out)
+        BK.spare_units(w, names, list(names), {n: BO.can(w, n).units for n in names}, used, res := {n: [] for n in names})
+        out = {n: out[n] + [x.text for x in res[n]] for n in names}
     return out
 
 
@@ -64,7 +65,7 @@ def _play(w, names, plans, used, out):
                 c = V.cost(Here(w, n), plans[n][i])
                 if used[n] + c > BO.can(w, n).units:
                     continue
-                r = V.do(Here(w, n), Mind(w, n), plans[n][i])
+                r = V.do(Here(w, n), Mind(w, n), plans[n][i]).text
                 if not r.startswith("Refused"):
                     used[n] += c
                 out[n].append(r)
@@ -113,7 +114,7 @@ def test_a_smokehouse_fire_reaches_no_house_and_its_smoked_fish_is_brought_home(
     sh = "marsh_smokehouse"
     w.s["containers"][w.s["buildings"][sh]["stock"]]["goods"]["firewood"] = 30.0
     w.s["containers"][w.hands(head)]["goods"]["fish"] = 24.0
-    V.do(Here(w, head), Mind(w, head), {"do": "make", "what": "smoke fish"})
+    V.do(Here(w, head), Mind(w, head), {"do": "make", "what": "smoke fish"}).text
     N.night(w)                                                                # done: it stays on the racks (u4 B8)
     w = at_day(w, AUTUMN + 1)
     done = sum(PROC.done_kg(c) for c in PROC.lots(w.s["containers"], sh, done=True).values())

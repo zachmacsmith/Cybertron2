@@ -28,7 +28,7 @@ def _world(weather="clear", spec=VALLEY, cold=False):
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def _at(w, name, parcels):

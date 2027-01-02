@@ -353,8 +353,10 @@ def play(args) -> int:
     prompts = {f"{key}": zlib.decompress(blobs[sha]).decode() for key, sha in
                con.execute("SELECT key, message_sha FROM requests WHERE attempt = 1 AND message_sha IS NOT NULL") if sha in blobs}
     con.close()
+    sys.path.insert(0, str(ROOT))
+    from cybertron2.engine import results as RS
     for line in (out / "turns.jsonl").read_text().splitlines():
-        counts["acts refused"] += sum(1 for x in json.loads(line).get("results") or [] if str(x).startswith("Not done"))
+        counts["acts refused"] += sum(1 for x in RS.of_turn(json.loads(line)) if not x.ok)
     for line in (out / "days.jsonl").read_text().splitlines():
         counts["deaths"] += len(json.loads(line).get("deaths") or [])
     run = json.loads((out / "run.json").read_text())

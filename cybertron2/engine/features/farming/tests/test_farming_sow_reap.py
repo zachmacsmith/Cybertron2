@@ -21,7 +21,7 @@ def world(**over):
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def test_farming_sow_ripen_reap_and_rot():

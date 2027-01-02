@@ -26,7 +26,7 @@ def world(**patch):
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def give(w, who, **goods):
@@ -174,7 +174,7 @@ def test_defending_wakes_the_house_and_a_hand_over_ends_the_raid_without_a_fight
     woke = FUS.plan(w, w.s["today"])
     x = woke["Sibyl"]
     lines = FUS.answer(w, w.s["today"], "Sibyl", x, {"actions": [{"do": "alarm"}, {"do": "defend"}, {"do": "stay"}, {"do": "flee"}]})
-    assert any("woke the house" in y for y in lines) and "There was time for only 3 things." in lines
+    assert any("woke the house" in y.text for y in lines) and [y.text for y in lines if y.code == "too_many"] == ["There was time for only 3 things."]
     assert "Edric" in w.s["today"]["awake"]
     w2 = world()
     _raid(w2, "stone")

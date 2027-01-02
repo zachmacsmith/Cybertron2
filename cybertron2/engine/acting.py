@@ -18,9 +18,9 @@ def qty(x, default=1.0) -> float:
     try:
         q = float(x)
     except (TypeError, ValueError):
-        raise Refused("qty must be a number")
+        raise Refused("qty must be a number", code="unclear")
     if q <= 0:
-        raise Refused("qty must be positive")
+        raise Refused("qty must be positive", code="unclear")
     return q
 
 
@@ -42,7 +42,7 @@ def party_of(here, x):
     if low in SELF_NAMES["home"]:                                             # one's own words for it (data.SELF_NAMES)
         hh = here.household()
         if not hh:
-            raise Refused("you belong to no household")
+            raise Refused("you belong to no household", code="not_allowed")
         return hh
     who = here.person(s)
     if who:
@@ -50,7 +50,7 @@ def party_of(here, x):
     for iid, h in here.households().items():
         if low in (iid.lower(), iid.lower() + "s", h["name"].lower(), h["name"].lower().removeprefix("the ")):
             return iid
-    raise Refused(f"there is no one called {s!r} to act for")
+    raise Refused(f"there is no one called {s!r} to act for", code="not_here")
 
 
 def source(here, party, out):
@@ -63,9 +63,9 @@ def source(here, party, out):
 def need_craft(mind, tech) -> str:
     lvl = KN.level(mind, tech)
     if lvl is None:
-        raise Refused(f"{KN.label(tech)} is not among your crafts: you have never learned it")
+        raise Refused(f"{KN.label(tech)} is not among your crafts: you have never learned it", code="unknown")
     if lvl == "aware":
-        raise Refused(f"you know of {KN.label(tech)}, but have no idea how it is done (watch someone, ask to be taught, or have it explained)")
+        raise Refused(f"you know of {KN.label(tech)}, but have no idea how it is done (watch someone, ask to be taught, or have it explained)", code="not_able")
     return lvl
 
 
@@ -76,7 +76,7 @@ def consume(here, needs: dict, mult=1.0, extra=None):
     for item, q in needs.items():                                            # all or nothing: check before taking any
         have = KN.available(here, item, extra=extra)
         if have + 1e-9 < q * mult:
-            raise Refused(f"it needs {q * mult:g} {item}; you have {show(have)} to hand" + short_note(here, item))
+            raise Refused(f"it needs {q * mult:g} {item}; you have {show(have)} to hand" + short_note(here, item), code="short")
     for item, q in needs.items():                                            # from hands, a store, or what lies at its door (D4-89),
         need = round(q * mult, 6)                                            # less what the book holds back (u6 §4 moment 3)
         got, took = here.do(GO.use_up, order, [item], need, free=here.free, why="used")
@@ -84,7 +84,7 @@ def consume(here, needs: dict, mult=1.0, extra=None):
             if cid != here.hands:
                 drawn(here, cid, item, take)
         if need - got > 1e-6:
-            raise Refused(f"it needs {q * mult:g} {item}")
+            raise Refused(f"it needs {q * mult:g} {item}", code="short")
 
 
 def short_note(here, item) -> str:

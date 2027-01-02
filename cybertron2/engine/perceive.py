@@ -17,6 +17,7 @@ from types import SimpleNamespace
 
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import parcels as PA
+from cybertron2.engine import results as RS
 from cybertron2.engine import memory as MEM, minds as MD
 from cybertron2.engine import knowledge as KN, signs as SG
 from cybertron2.engine.features.herding import api as HG
@@ -700,13 +701,12 @@ def close_day(w, name, did: list, night_lines: list) -> None:
     saw = t["dawn"] + t["concerned"] + t["notice"] + t["felt"] + t["learned"]
     if t["attended"]:
         saw.append(f"(attending to {t['attended']['target']}) " + "; ".join(t["attended"]["lines"]))
-    acts = [x for x in did if not x.startswith(MEM.SPEECH)]
-    shown = m.pop("evening_shown", None)
-    if shown:                                                                   # already read at the hearth (D4-65)
-        seen = set(shown)
-        acts = [x for x in acts if x not in seen]
-    said = [x.removeprefix("You ") for x in did if x.startswith(("You told ", "You said "))]
-    m["days"].append({"day": w.d, "did": acts + night_lines, "said": said, "heard": list(t["heard"]), "saw": saw, "glimpse": list(t["glimpse"]),
+    shown = set(m.pop("evening_shown", None) or [])                            # already read at the hearth (D4-65)
+    new = [x for x in did if not x.speech and x.text not in shown]
+    acts = [x.text for x in new]
+    said = [x.text.removeprefix("You ") for x in did if x.ok and x.kind in ("said", "told")]
+    rested = next((x.facts["units"] for x in new if x.kind == "rested"), 0)
+    m["days"].append({"day": w.d, "did": acts + night_lines, **({"rested": rested} if rested else {}), "said": said, "heard": list(t["heard"]), "saw": saw, "glimpse": list(t["glimpse"]),
                       "saw_day": m.pop("saw_day", [])})                         # what was shown at the hearth (D4-82)
     for line in t["concerned"] + t["learned"] + night_lines:
         low = line.lower()
@@ -752,13 +752,13 @@ def apply_notes(mind, reply) -> list:
         title = str(n["title"]).strip()[:60]
         text = " ".join(str(n.get("text", "")).split()[: int(nt["words"])])
         if title not in notes and len(notes) >= int(nt["max"]):
-            out.append(f"Refused: note: you already keep {nt['max']} notes; forget one first")
+            out.append(RS.refused("note", f"you already keep {nt['max']} notes; forget one first", "too_many", "noted"))
             continue
         notes[title] = text
-        out.append(f"You noted “{title}”.")
+        out.append(RS.Result("noted", f"You noted “{title}”."))
     for title in reply.get("forget") or []:
         if notes.pop(str(title), None) is not None:
-            out.append(f"You let go of the note “{title}”.")
+            out.append(RS.Result("let go", f"You let go of the note “{title}”."))
             if mind.person["pinned"] == title:
                 mind.person["pinned"] = None
     pin = reply.get("pin")
@@ -779,5 +779,5 @@ def apply_notes(mind, reply) -> list:
         if str(pin) in notes:
             mind.person["pinned"] = str(pin)
         else:
-            out.append(f"Refused: pin: you have no note called “{pin}”")
+            out.append(RS.refused("pin", f"you have no note called “{pin}”", "unknown", "noted"))
     return out

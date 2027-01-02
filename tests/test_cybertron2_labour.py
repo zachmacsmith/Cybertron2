@@ -25,7 +25,7 @@ def world(labour=None):
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def test_work_raises_the_nights_need_and_the_least_one_must_eat():

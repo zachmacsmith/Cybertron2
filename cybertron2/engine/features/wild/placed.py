@@ -114,12 +114,12 @@ def lay(here, mind, tech, key, place_name, qty=None) -> str:
             craft = GE.craft_of(item)
             if craft and KN.level(mind, craft) in ("rough", "capable", "known"):
                 why += f" ({noun(tech)} are made: make {craft})"
-        raise Refused(why.rstrip(".") + ".")
+        raise Refused(why.rstrip(".") + ".", code="short")
     if tech in WATER and here.parcels()[key]["cover"] not in ("water", "fen"):
         waters = ", ".join(p["name"] for p in here.parcels().values() if p["cover"] in ("water", "fen")) or "nowhere"
-        raise Refused(f"{noun(tech, 2).capitalize()} are set in water: here that is {waters}.")
+        raise Refused(f"{noun(tech, 2).capitalize()} are set in water: here that is {waters}.", code="not_here")
     if tech in WATER and here.wild.ice(key) != "open":
-        raise Refused(_iced_words(here, key, tech))
+        raise Refused(_iced_words(here, key, tech), code="not_now")
     most = int(GE.SET_MOST.get(item, 1))
     want = most if qty in (None, "", 0) else max(1, int(float(qty)))
     n = min(want, most, have)
@@ -273,30 +273,30 @@ def tend_verb(here, mind, a) -> str:
     if a.get("to"):
         to = here.parcel(a["to"])
         if to is None:
-            raise Refused(f"there is no place called {a['to']!r} here")
+            raise Refused(f"there is no place called {a['to']!r} here", code="not_here")
     ref = a.get("thing") or a.get("what") or ""
     tag = TG.tag_in(str(ref))
     if tag or (a.get("thing") and here.find_thing(a["thing"]) is not None):
         cid = here.find_thing(a["thing"] if a.get("thing") else ref)
         c = here.thing(cid) if cid else None
         if not c or c.get("kind") != "set":
-            raise Refused(f"you know of no set gear called {ref} here")
+            raise Refused(f"you know of no set gear called {ref} here", code="not_here")
         if (c.get("set") or {}).get("weir"):
             return tend_weir(here, mind, cid)
         if not here.owns_set(c):
             return tend_one(here, mind, cid, theft=True)
         if to and (c.get("set") or {}).get("method") != "snare":
-            raise Refused("only snares are moved as they are tended (\"to\"); traps and nets are taken up and set again")
+            raise Refused("only snares are moved as they are tended (\"to\"); traps and nets are taken up and set again", code="not_able")
         return tend_one(here, mind, cid, up=up, to=to)
     tech = KN.set_method(a.get("what"), here.packs) if a.get("what") else None
     if a.get("what") and tech is None and str(a.get("what")).strip().lower() in ("weir", "the weir", "weir traps", "the weir's traps"):
         cid = next((x for x, c in standing(here, None, None, own=True, include_weir=True) if (c.get("set") or {}).get("weir")), None)
         if cid is None:
-            raise Refused("you work no weir here")
+            raise Refused("you work no weir here", code="not_here")
         return tend_weir(here, mind, cid)
     pid = here.parcel(a.get("at")) if a.get("at") else None
     if a.get("at") and pid is None:
-        raise Refused(f"there is no place called {a.get('at')!r} here")
+        raise Refused(f"there is no place called {a.get('at')!r} here", code="not_here")
     mine = standing(here, tech, pid)
     weir = [x for x in standing(here, None, pid, own=True, include_weir=True) if (x[1].get("set") or {}).get("weir")] if tech in (None, "trap in water") else []
     if not mine and weir and not a.get("what"):
@@ -310,14 +310,14 @@ def tend_verb(here, mind, a) -> str:
         mine_any = standing(here, tech)
         if mine_any and pid:
             out += f" Elsewhere {_standing_words(here, tech, mine_any)}."
-        raise Refused(out)
+        raise Refused(out, code="not_here")
     places = sorted({c["parcel"] for _, c in mine})
     if len(places) > 1 and not pid:
         names = "; ".join(f"{here.parcels()[p]['name']} ({', '.join(_tag(here, c) for _, c in mine if c['parcel'] == p and _tag(here, c))})"
                           for p in places)
-        raise Refused(f"your {noun(tech) if tech else 'gear'} stand in more than one place: say which (\"at\"): {names}")
+        raise Refused(f"your {noun(tech) if tech else 'gear'} stand in more than one place: say which (\"at\"): {names}", code="unclear")
     if to and any((c.get("set") or {}).get("method") != "snare" for _, c in mine):
-        raise Refused("only snares are moved as they are tended (\"to\"); traps and nets are taken up and set again")
+        raise Refused("only snares are moved as they are tended (\"to\"); traps and nets are taken up and set again", code="not_able")
     return " ".join(tend_one(here, mind, cid, up=up, to=to) for cid, _ in mine)
 
 
@@ -329,7 +329,7 @@ def tend_weir(here, mind, cid) -> str:
     goods = {i: float(q) for i, q in c["goods"].items() if float(q) > 1e-9}
     if not here.owns_set(c):
         holders = ", ".join(c.get("crew") or []) or "its crew"
-        raise Refused(f"the weir's traps at {name} are {holders}'" + (f" ({tag})" if tag else "") + "; you are not of its crew")
+        raise Refused(f"the weir's traps at {name} are {holders}'" + (f" ({tag})" if tag else "") + "; you are not of its crew", code="not_allowed")
     catch = here.catch_words(c)
     tended(here, c)
     for it, q in sorted(goods.items()):

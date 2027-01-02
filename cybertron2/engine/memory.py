@@ -20,9 +20,8 @@ import re
 
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.rows.life import lifespan
+from cybertron2.engine import results as RS
 from cybertron2.engine import minds as MD
-
-SPEECH = ("You told ", "You said", "You noted", "You let go of the note")   # the day's lines that are speech or notes, not acts
 
 DEFAULTS = {"lo": 150, "hi": 800, "k": 3.0, "words_per_token": 0.75, "cap": 1.15, "prompt": "keep_change"}
 APPEND_MODELS = ("claude-haiku",)                                          # weak models keep the queue (review 38.36: Haiku rewrites
@@ -96,7 +95,7 @@ def current(mind) -> str:
 def request(w, name, mind, did, night, span, variant=None) -> str:
     """The end of a stretch: what happened last, the memory as it stands, and the instruction."""
     b = budget(w, name)
-    L = ["## The day is over", "You did: " + (" ".join(x for x in did if not x.startswith(SPEECH)) or "nothing")]
+    L = ["## The day is over", "You did: " + (" ".join(RS.deeds(did)) or "nothing")]
     if night:
         L.append("In the night: " + " ".join(night))
     L.append(f"This is the end of a stretch of days ({span}). Tomorrow you will remember only your memory, your notes, what you "

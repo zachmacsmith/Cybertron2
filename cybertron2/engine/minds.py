@@ -13,8 +13,8 @@ Out:
   knows       what one knows of a kind of thing, or of one of them; a missing one is None
   planned, home_seen, shown, noticed_lately
 
-The world's rules never ask a mind how practised one is: knowledge.used_to answers that. What one's own acts came to still goes to a list
-beside the mind (the day's results), until each line carries its fact (BG-1).
+The world's rules never ask a mind how practised one is: knowledge.used_to answers that. What one's own acts came to is taken in
+when the day closes (perceive.close_day), as results with their facts (results.py), never as sentences to be read back.
 
 A new kind of knowledge is a row in KINDS. A leaf: it imports nothing of the engine, so any module may use it."""
 from __future__ import annotations

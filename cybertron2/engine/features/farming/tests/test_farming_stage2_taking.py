@@ -28,7 +28,7 @@ def test_a_small_sowing_of_flax_is_a_strip_beside_the_main_crop():
     PE.placed(w.s, who, par["node"])
     _give(w, who, "flax seed", 1.0)
     before = copy.deepcopy(rec["crop"])
-    r = V.do(Here(w, who), Mind(w, who), {"do": "work", "what": "sow", "item": "flax seed", "qty": 0.3, "at": par["name"]})
+    r = V.do(Here(w, who), Mind(w, who), {"do": "work", "what": "sow", "item": "flax seed", "qty": 0.3, "at": par["name"]}).text
     assert "in a strip of" in r and "of a plot" in r, r
     rec = FMS.record(FMS.field(w, pid), h)
     assert rec["crop"]["kind"] == before["kind"] and rec["crop"]["seed"] == before["seed"]   # the main crop stands

@@ -49,7 +49,7 @@ def water(w, node):
 
 
 def do(w, who, act):
-    return V.do(Here(w, who), Mind(w, who), act)
+    return V.do(Here(w, who), Mind(w, who), act).text
 
 
 def refused(w, who, act, words):

@@ -85,9 +85,9 @@ def test_goods_left_at_a_door_stay_the_houses_to_use_sell_and_lose_by_theft():
     assert cid in w.takeable("Tom") and cid not in w.takeable("Wat")              # the Hearnes' (D4-89)
     assert KN.available(Here(w, "Tom"), "grain") >= 50                             # so they may offer and sell it
     TH.remember(w, "Wat", cid, "saw", text="a heap of something at the Green")
-    out = V.do(Here(w, "Wat"), Mind(w, "Wat"), {"do": "take", "item": "grain", "qty": 5, "from": "the Green"})
+    out = V.do(Here(w, "Wat"), Mind(w, "Wat"), {"do": "take", "item": "grain", "qty": 5, "from": "the Green"}).text
     assert "not yours to take from" in out and w.s["today"]["thefts"][-1]["building"] == "hearne_hut"
-    out = V.do(Here(w, "Tom"), Mind(w, "Tom"), {"do": "take", "item": "grain", "qty": 5, "from": "the Green"})
+    out = V.do(Here(w, "Tom"), Mind(w, "Tom"), {"do": "take", "item": "grain", "qty": 5, "from": "the Green"}).text
     assert out.startswith("You took 5 grain") and "not yours" not in out
 
 

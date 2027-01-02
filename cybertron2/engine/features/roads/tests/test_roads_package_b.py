@@ -237,7 +237,7 @@ def test_in_one_call_a_take_goes_to_the_find_not_the_meeting(monkeypatch):
     woke = FUS.plan(w, w.s["today"])
     n = next(k for k, x in woke.items() if len(x["events"]) == 2)
     out = FUS.answer(w, w.s["today"], n, woke[n], {"actions": [{"do": "take"}, {"do": "go on"}]})
-    assert out[0].startswith("You took") and w.goods(w.hands(n)).get("grain", 0) >= 4.0
+    assert out[0].ok and out[0].text.startswith("You took") and w.goods(w.hands(n)).get("grain", 0) >= 4.0
 
 
 def test_a_party_that_chose_not_to_stop_passes_a_meeting_on_its_own(monkeypatch):

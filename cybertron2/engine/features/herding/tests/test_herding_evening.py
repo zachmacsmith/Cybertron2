@@ -24,7 +24,7 @@ def test_split_herds_get_their_own_tags_and_a_name_is_known_to_the_household():
     assert w.s["herds"][new]["tag"] == "H2" and w.s["herds"][new]["name"].endswith("(H2)")
     here = Here(w, "Ivo")
     assert HG.herd_meant(here, "H2") == new and HG.herd_meant(here, "the herd (H1)") == h1
-    out = V.do(here, Mind(w, "Ivo"), {"do": "name", "thing": "H2", "as": "the Brook strays"})
+    out = V.do(here, Mind(w, "Ivo"), {"do": "name", "thing": "H2", "as": "the Brook strays"}).text
     assert out.startswith("You named H2") and TG.names_of(w, "Margery").get("H2") == "the Brook strays"
     assert HG.herd_meant(Here(w, "Margery"), "the Brook strays") == new
     assert TG.render(w, "Margery", "cows on the Common (H2)") == "cows on the Common (H2: the Brook strays)"

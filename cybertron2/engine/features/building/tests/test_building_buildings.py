@@ -27,7 +27,7 @@ def world(spec=None, **give):
 
 
 def do(w, n, **a):
-    return V.do(Here(w, n), Mind(w, n), a)
+    return V.do(Here(w, n), Mind(w, n), a).text
 
 
 def test_a_painted_line_on_wattle_fades_with_a_break_in_levels_as_without(monkeypatch):

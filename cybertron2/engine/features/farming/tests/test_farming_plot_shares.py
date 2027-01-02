@@ -48,7 +48,7 @@ def world(*a, **k):
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def par(w):
@@ -207,7 +207,7 @@ def test_an_offer_leg_of_2_plots_of_long_field_accepted_moves_the_claim_and_the_
     w = world(claims=[("Reed", 3), ("Webb", 2)])
     FM.record(par(w), "Reed")["fertility"], FM.record(par(w), "Webb")["fertility"] = 1.3, 0.9
     assert AG.parse_legs("2 plots of Long Field", 0, packs=w.packs)[0]["plots"] == 2
-    line_ = AG.make_offer(Here(w, "Rafe"), Mind(w, "Rafe"), {"to": "Wat", "give": "2 plots of Long Field", "get": "10 grain", "for": "my household"})
+    line_ = AG.make_offer(Here(w, "Rafe"), Mind(w, "Rafe"), {"to": "Wat", "give": "2 plots of Long Field", "get": "10 grain", "for": "my household"}).text
     assert line_.startswith("You offered"), line_
     oid = line_.split()[2].rstrip(":")
     r = do(w, "Wat", do="accept", offer=oid, **{"for": "my household"})
@@ -216,7 +216,7 @@ def test_an_offer_leg_of_2_plots_of_long_field_accepted_moves_the_claim_and_the_
     assert FM.record(par(w), "Webb")["fertility"] == 1.1                              # the soil goes with the plots
     assert "held: Reeds 1, Webbs 4; 1 unclaimed" in line(w), line(w)
     with pytest.raises(Exception, match="may not part"):                              # a member may not sell the household's land
-        AG.make_offer(Here(w, "Rose"), Mind(w, "Rose"), {"to": "Wat", "give": "1 plot of Long Field", "get": "1 grain", "for": "my household"})
+        AG.make_offer(Here(w, "Rose"), Mind(w, "Rose"), {"to": "Wat", "give": "1 plot of Long Field", "get": "1 grain", "for": "my household"}).text
 
 
 # ---------------------------------------------------------------------- 8. worlds held whole run as they did

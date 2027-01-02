@@ -7,6 +7,7 @@ import json
 
 import pytest
 
+from cybertron2.engine import results as RS
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import agreements as AG, knowledge as KN, night as N, perceive as PC, prompt as PR, run as RUN, settle as ST
@@ -28,7 +29,7 @@ def world(**over):
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def next_day(w):
@@ -77,7 +78,7 @@ def test_goods_are_conserved_except_by_create_and_destroy():
         for n in w.agents_acting():
             for a in DY.bot_plan(w, n)["actions"]:
                 if n not in w.s["today"]["travel"] and w.at(n):
-                    V.do(Here(w, n), Mind(w, n), a)
+                    V.do(Here(w, n), Mind(w, n), a).text
         AG.settle(w)
         N.night(w)
     assert abs(total() - (start + delta["n"])) < 1e-4
@@ -186,7 +187,7 @@ def test_a_guest_needs_a_free_bed():
 def test_a_promise_is_paid_where_both_are_and_falls_into_arrears_apart():
     w = world()
     h = Here(w, "Edric")
-    line = AG.make_offer(h, Mind(w, "Edric"), {"to": "anyone", "give": "2 grain", "get": "1 timber by day 2"})
+    line = AG.make_offer(h, Mind(w, "Edric"), {"to": "anyone", "give": "2 grain", "get": "1 timber by day 2"}).text
     oid = line.split()[2].rstrip(":")
     w.s["containers"][w.hands("Hamo")]["goods"]["timber"] = 0
     w.s["containers"]["stock:hale_house"]["goods"]["timber"] = 0
@@ -204,7 +205,7 @@ def test_a_promise_is_paid_where_both_are_and_falls_into_arrears_apart():
 def test_work_legs_are_met_by_work_done_for_the_payee():
     w = world()
     h = Here(w, "Edric")
-    line = AG.make_offer(h, Mind(w, "Edric"), {"to": "Cecily", "give": "1 bread", "get": "work 1 days"})
+    line = AG.make_offer(h, Mind(w, "Edric"), {"to": "Cecily", "give": "1 bread", "get": "work 1 days"}).text
     oid = line.split()[2].rstrip(":")
     assert do(w, "Cecily", do="accept", offer=oid).startswith("You accepted")
     assert do(w, "Cecily", do="gather", what="fell", at="Alder Copse", **{"for": "Edric"}).startswith("You took")
@@ -238,7 +239,7 @@ def test_only_direct_speech_wakes_and_messages_are_rationed():
     w.s["people"]["Edric"]["messages"] = 2
     results = {n: [] for n in names}
     DY.talk(w, names, replies, results)
-    assert sum(x.startswith("You told") for x in results["Edric"]) == 2
+    assert RS.count(results["Edric"], "told") == 2 and [x.code for x in results["Edric"] if not x.ok] == ["too_many"]
 
 
 def test_bot_run_is_deterministic(tmp_path):
@@ -250,7 +251,7 @@ def test_bot_run_is_deterministic(tmp_path):
 def test_accepting_reads_the_offerers_goods_not_ones_own():
     w = world()
     PE.placed(w.s, "Warin", "ashwood")
-    line = AG.make_offer(Here(w, "Warin"), Mind(w, "Warin"), {"to": "anyone", "give": "1 copper tool", "get": "4 wild food"})
+    line = AG.make_offer(Here(w, "Warin"), Mind(w, "Warin"), {"to": "anyone", "give": "1 copper tool", "get": "4 wild food"}).text
     oid = line.split()[2].rstrip(":")
     w.s["containers"][w.hands("Simkin")]["goods"]["wild food"] = 4
     assert do(w, "Simkin", do="accept", offer=oid).startswith("You accepted")

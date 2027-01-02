@@ -129,8 +129,5 @@ def rest_line(mind) -> str:
     days = mind.store.get("days") or []
     if not days:
         return ""
-    for x in days[-1].get("did") or []:
-        if str(x).startswith("You rested "):
-            n = str(x).removeprefix("You rested ").split(" ")[0]
-            return f"You rested {n} unit{'s' if n != '1' else ''} yesterday."
-    return ""
+    n = int(days[-1].get("rested") or 0)
+    return f"You rested {n} unit{'s' if n != 1 else ''} yesterday." if n else ""

@@ -28,7 +28,7 @@ def _build(w, what, qty=None):
     a = {"do": "build", "what": what, "at": "Hobb House"}
     if qty:
         a["qty"] = qty
-    return V.do(Here(w, "Ivo"), Mind(w, "Ivo"), a)
+    return V.do(Here(w, "Ivo"), Mind(w, "Ivo"), a).text
 
 
 def _fits(w):
@@ -82,5 +82,5 @@ def test_ground_is_shown_used_and_free_and_fields_by_their_plots():
     assert "built ground; 5 buildings, 48 of 48 spaces used, no room left" in next(x for x in lines if x.startswith("- the Green ("))
     w.s["today"] = DY.blank_today()
     w.apply("create", "combe", dst=w.s["buildings"]["hobb_house"]["stock"], item="timber", qty=20, why="test")
-    out = V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "build", "what": "small room", "at": "the Green"})
+    out = V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "build", "what": "small room", "at": "the Green"}).text
     assert out.startswith("Refused: build: there is no room left to build on the Green: 48 of its 48 spaces are taken")

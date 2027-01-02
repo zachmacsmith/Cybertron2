@@ -26,7 +26,7 @@ def world(roads=None, **patch):
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def next_day(w):
@@ -228,7 +228,7 @@ def test_an_offer_to_a_child_goes_to_the_childs_parent():
     replies[offerer] = {"offers": [{"to": child, "give": "2 grain", "get": "1 timber"}]}
     results = {n: [] for n in names}
     box = DY.talk(w, names, replies, results)
-    assert any("goes to" in x and child in x for x in results[offerer])
+    assert any("goes to" in x.text and child in x.text for x in results[offerer])
     assert box[parent]["offers"] and any(o["to"] in (parent,) for o in w.s["offers"].values() if o["by"] == offerer)
 
 

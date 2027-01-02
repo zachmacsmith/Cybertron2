@@ -34,7 +34,7 @@ def smokehouse(parcel="mb_green", household="Reed", structure="wattle", wood=60,
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def hand(w, who, **goods):
@@ -288,7 +288,7 @@ def test_the_spare_units_phase_hangs_by_rule_what_the_day_brought_in_a_members_s
     store(w, RP["house"])["fish"] = 120.0                                      # brought home at midday
     agnes = next(n for n in RP["mates"] if n != head)
     rec, used, results, budget = _day(w, {agnes: 2})                            # she planned 2 of her units; the rest planned all
-    hung = [x for x in results[agnes] if x.startswith("By the household's rule 1: You hung")]
+    hung = [x for x in [y.text for y in results[agnes]] if x.startswith("By the household's rule 1: You hung")]
     assert hung and used[agnes] <= budget[agnes] and store(w, RP["house"]).get("fish", 0.0) < 120.0 - 1e-6, results[agnes]
 
 
@@ -304,7 +304,7 @@ def test_a_rule_on_a_lasting_state_waits_when_no_one_has_units_and_fires_the_nex
     assert any(m["rule"] == 1 for m in rec["missed"]), rec
     assert any("Waiting today:" in x for x in BK.morning_lines(w, head))
     rec, used, results, _ = _day(w, {head: 0})
-    assert any("You took down" in x for x in results[head]), results[head]
+    assert any("You took down" in x for x in [y.text for y in results[head]]), results[head]
 
 
 def test_ones_own_standing_fallback_comes_before_the_households_rule_and_unset_units_are_rest():
@@ -321,9 +321,9 @@ def test_ones_own_standing_fallback_comes_before_the_households_rule_and_unset_u
     used = {n: (budget[n] if n not in (joan, head) else 0) for n in names}
     results = {n: [] for n in names}
     BK.spare_units(w, names, sorted(names), budget, used, results)
-    assert any("(your fallback)" in x for x in results[joan])                   # her own fallback first (D2-301)
-    assert any("By the household's rule 1: You tended the fire" in x for x in results[head]), results[head]
-    assert not any("tended" in x for x in results[joan])
+    assert any("(your fallback)" in x for x in [y.text for y in results[joan]])                   # her own fallback first (D2-301)
+    assert any("By the household's rule 1: You tended the fire" in x for x in [y.text for y in results[head]]), results[head]
+    assert not any("tended" in x for x in [y.text for y in results[joan]])
     w2 = book_world()
     names = [n for n in w2.living() if w2.at(n) is not None]
     budget = {n: BO.can(w2, n).units for n in names}

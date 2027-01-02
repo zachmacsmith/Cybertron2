@@ -14,6 +14,7 @@ import sys
 
 sys.path.insert(0, __file__.rsplit("/cybertron2/", 1)[0])
 from cybertron2.engine import day as DY
+from cybertron2.engine import results as RS  # noqa: E402
 from cybertron2.engine import verbs as V  # noqa: E402
 from cybertron2.engine.here import Here, Mind  # noqa: E402
 from cybertron2.engine.owners import goods as GO  # noqa: E402
@@ -30,11 +31,11 @@ def act(w, who, a):
     try:
         return V.do(Here(w, who), Mind(w, who), a)
     except Exception as e:                                                 # noqa: BLE001 (a crash is a finding)
-        return f"CRASH {type(e).__name__}: {e}"
+        return RS.Result("act", f"CRASH {type(e).__name__}: {e}", ok=False, code="unsorted")
 
 
 def ok(r):
-    return not str(r).startswith(("Refused", "CRASH", "Not done"))
+    return r.ok
 
 
 def probe(spec):
@@ -71,7 +72,7 @@ def probe(spec):
                 if done is None or done():
                     break
             fine = (done() if done else ok(r)) if good else False
-            steps.append((label, fine, str(r)[:160]))
+            steps.append((label, fine, r.text[:160] if r else "None"))
             return fine
         knower = lambda tech: next((n for n, a in spec.get("agents", {}).items() if tech in (a.get("knows") or {})
                                     and n in w.s["people"]), settler)
@@ -86,7 +87,7 @@ def probe(spec):
             step("build a room", {"do": "build", "what": "small room", "at": w.s["buildings"][house()]["name"]}, times=20,
                  done=lambda: not w.s["buildings"][house()].get("unfinished"))
         else:
-            steps.append(("build a room", False, str(first)[:160]))
+            steps.append(("build a room", False, first.text[:160]))
         bld = house()
         bname = w.s["buildings"][bld]["name"] if bld else None
         if bname:

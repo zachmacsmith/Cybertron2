@@ -21,6 +21,7 @@ import time
 import zlib
 from pathlib import Path
 
+from cybertron2.engine import results as RS
 from cybertron2.engine import body as BO
 from cybertron2.engine import journal as JN, views as VW
 from cybertron2.engine.features.farming import api as FM
@@ -136,13 +137,10 @@ def view_tables(run) -> dict:
                            "grounds": cl.get("grounds"), "until": cl.get("until")})
         res = JN.unslim(((cp.get("runner") or {}).get("carry") or {}).get("results") or {}, Path(run) / "run.db")
         for who, lines in res.items():
-            for line in lines:
-                if line.startswith("You told "):
-                    to, text = line[len("You told "):].split(":", 1)
-                    messages.append({"day": day, "from": who, "to": to, "where": "private", "text": text.strip()})
-                elif line.startswith("You said ("):
-                    where, text = line[len("You said ("):].split("):", 1)
-                    messages.append({"day": day, "from": who, "to": None, "where": where, "text": text.strip()})
+            for x in map(RS.load, lines):
+                if x.ok and x.kind in ("said", "told"):
+                    messages.append({"day": day, "from": who, "to": x.facts.get("to"), "where": x.facts.get("where", "private"),
+                                     "text": x.facts["words"].strip()})
     return {"people_days": people, "holdings": holdings, "buildings": buildings, "parcels": parcels, "claims": claims,
             "messages": messages, "calls": VW.calls(run), "layout": VW.layout(run), "frames": VW.frames(run)}
 

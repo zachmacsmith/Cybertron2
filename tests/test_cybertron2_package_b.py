@@ -10,7 +10,7 @@ SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 WOOD = {"terrain": "woodland"}

@@ -20,7 +20,7 @@ def world(**over):
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def test_taking_without_the_right_is_theft_and_using_against_a_claim_is_seen():

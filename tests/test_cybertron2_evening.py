@@ -22,8 +22,8 @@ def test_a_thing_lying_about_is_tagged_and_taken_by_its_tag():
     w = _world(tags=True)
     here = Here(w, "Ivo")
     w.apply("move", "combe", src=w.hands("Ivo"), dst=w.hands("Ivo"), item="grain", qty=0) if False else None
-    V.do(here, Mind(w, "Ivo"), {"do": "take", "item": "grain", "qty": 3, "from": "Hobb House"})
-    out = V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "give", "to": "the Common", "item": "grain", "qty": 3})
+    V.do(here, Mind(w, "Ivo"), {"do": "take", "item": "grain", "qty": 3, "from": "Hobb House"}).text
+    out = V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "give", "to": "the Common", "item": "grain", "qty": 3}).text
     assert not out.startswith("Refused"), out
     cid, c = next((k, v) for k, v in w.s["containers"].items() if v.get("kind") == "pile")
     assert c["tag"] == "T1"
@@ -108,7 +108,7 @@ def test_the_beast_to_slaughter_may_be_named_in_thing_when_tags_free_it():
     hid = next(iter(w.s["herds"]))
     pid = w.s["herds"][hid]["parcel"]
     bulls = int(w.s["herds"][hid]["bulls"])
-    out = V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "work", "what": "slaughter", "at": w.s["parcels"][pid]["name"], "thing": "bull"})
+    out = V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "work", "what": "slaughter", "at": w.s["parcels"][pid]["name"], "thing": "bull"}).text
     assert out.startswith("You slaughtered a bull"), out
     assert int(w.s["herds"][hid]["bulls"]) == bulls - 1
 
@@ -120,18 +120,18 @@ def test_slaughter_says_where_the_meat_went_and_taking_from_a_place_searches_it(
     hid = next(iter(w.s["herds"]))
     pid = w.s["herds"][hid]["parcel"]
     pname = w.s["parcels"][pid]["name"]
-    out = V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "work", "what": "slaughter", "at": pname, "item": "calf"})
+    out = V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "work", "what": "slaughter", "at": pname, "item": "calf"}).text
     assert out.endswith("(now in your hands)."), out
-    V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "give", "to": pname, "item": "meat", "qty": 10})   # put down in the open
+    V.do(Here(w, "Ivo"), Mind(w, "Ivo"), {"do": "give", "to": pname, "item": "meat", "qty": 10}).text   # put down in the open
     cid = next(k for k, c in w.s["containers"].items() if c.get("kind") == "pile")
     assert cid not in TH.known_here(w, "Margery", "combe")
     assert NT.search_chance(w, "Margery", w.s["containers"][cid]) >= 0.99           # a fresh heap in the open: found
-    got = V.do(Here(w, "Margery"), Mind(w, "Margery"), {"do": "take", "item": "meat", "qty": 5, "from": pname})
+    got = V.do(Here(w, "Margery"), Mind(w, "Margery"), {"do": "take", "item": "meat", "qty": 5, "from": pname}).text
     assert got.startswith("You took"), got
     assert cid in TH.known_here(w, "Margery", "combe")
     buried = dict(w.s["containers"][cid], hidden="buried")
     assert NT.search_chance(w, "Margery", buried) < 0.3                             # well buried: seldom found
-    nothing = V.do(Here(w, "Margery"), Mind(w, "Margery"), {"do": "take", "item": "stone", "qty": 1, "from": pname})
+    nothing = V.do(Here(w, "Margery"), Mind(w, "Margery"), {"do": "take", "item": "stone", "qty": 1, "from": pname}).text
     assert nothing.startswith("Refused: take: you looked over") and "found no stone" in nothing
 
 

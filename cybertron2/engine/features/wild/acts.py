@@ -116,10 +116,10 @@ def check(here, tech, t, a, lead) -> dict:
     if a["_mods"].get("lead"):
         ox = HG.pack_ox(here, a.get("lead"))
         if ox is None:
-            raise Refused("to lead a pack ox on the hunt you need an ox here and a harness in your hands")
+            raise Refused("to lead a pack ox on the hunt you need an ox here and a harness in your hands", code="short")
         a = {**a, "_mods": {**a["_mods"], "_ox": ox}}
     if t.get("crew") and not lead:
-        raise Refused(f"{KN.label(tech)} needs others with you: hunt with someone (\"with\": who leads), or have others hunt with you")
+        raise Refused(f"{KN.label(tech)} needs others with you: hunt with someone (\"with\": who leads), or have others hunt with you", code="not_able")
     return a
 
 

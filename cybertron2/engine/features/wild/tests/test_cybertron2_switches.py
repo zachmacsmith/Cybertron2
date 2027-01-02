@@ -42,7 +42,7 @@ def _spec(path, **extra):
 
 def _do(w, who, a):
     try:
-        r = V.do(Here(w, who), Mind(w, who), a)
+        r = V.do(Here(w, who), Mind(w, who), a).text
     except Refused as e:
         return f"REFUSED {e}"
     return f"REFUSED {r}" if r.startswith("Refused") else r
@@ -106,7 +106,7 @@ def test_a_world_keeps_its_own_packs_when_another_is_built_after_it():
     r = _do(off, sorted(off.living())[0], {"do": "work", "what": "sow"})
     assert "no way to work called 'sow'" in r, r
     try:                                                                               # on's view, made before off's: on still sows
-        r = V.do(here, mind, {"do": "work", "what": "sow"})                            # (the old module global read off's packs)
+        r = V.do(here, mind, {"do": "work", "what": "sow"}).text                            # (the old module global read off's packs)
     except Refused as e:
         r = str(e)
     assert "say which seed to sow" in r, r

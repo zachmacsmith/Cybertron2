@@ -170,7 +170,7 @@ def p_lay(w, src, dst, item, qty):
     s, d = w.s["containers"][src], w.s["containers"][dst]
     n = int(qty)
     if sound_count(s, item, w) < n:
-        raise Refused(f"there are only {sound_count(s, item, w)} sound {item} there")
+        raise Refused(f"there are only {sound_count(s, item, w)} sound {item} there", code="short")
     sp = dict(d.get("set") or {})
     gear = dict(sp.get("gear") or {})
     pcs = {k: list(v) for k, v in (sp.get("pieces") or {}).items()}

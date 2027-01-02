@@ -22,7 +22,7 @@ def world():
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def test_each_household_holds_its_own_way():

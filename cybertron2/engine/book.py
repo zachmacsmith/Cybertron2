@@ -30,6 +30,7 @@ One feature unit (D2-244; feature_packages.md §9.1, §10):
   - what each sees: `rules_block` (the system prompt), `reading`, `morning_lines`, the day's record in today["book"].
 """
 from __future__ import annotations
+from cybertron2.engine import results as RS
 from cybertron2.engine import body as BO
 from cybertron2.engine import minds as MD
 from cybertron2.engine.features.building import api as BL
@@ -369,17 +370,17 @@ def _own_place(here, v) -> None:
     bid = tg.get("bid") or _building(w, here.node, v)
     if bid is None:
         if tg.get("kind") in ("racks", "tub", "hearth"):
-            raise Refused("your household has no " + {"racks": "smoke racks", "tub": "house to salt in", "hearth": "hearth"}[tg["kind"]] + " here")
-        raise Refused(f"could not read the place {v!r} ({PLACE_FORM})")
+            raise Refused("your household has no " + {"racks": "smoke racks", "tub": "house to salt in", "hearth": "hearth"}[tg["kind"]] + " here", code="not_here")
+        raise Refused(f"could not read the place {v!r} ({PLACE_FORM})", code="unclear")
     if not _holds(w, hh, bid) and bid not in here.homes_here():
-        raise Refused(f"{BL.name_of(w, bid)} is not your household's")
+        raise Refused(f"{BL.name_of(w, bid)} is not your household's", code="not_allowed")
 
 
 def cond(here, x, field):
     """A `when` or `unless` as one of D2-339's condition objects, checked; None for none. Raises Refused naming the field's form."""
     if x in (None, "", {}):
         return None
-    bad = lambda why: Refused(f"could not read \"{field}\": {_wrote(x) if isinstance(x, dict) else repr(x)} ({why}; it is {COND_FORM})")
+    bad = lambda why: Refused(f"could not read \"{field}\": {_wrote(x) if isinstance(x, dict) else repr(x)} ({why}; it is {COND_FORM})", code="unclear")
     if not isinstance(x, dict):
         raise bad("not an object")
     c = {str(k).strip().lower(): v for k, v in x.items()}
@@ -519,7 +520,7 @@ def _goods_field(here, r, f, a, many=False):
     for y in xs:
         t = GOOD_SYNONYMS.get(str(y).strip().lower(), str(y).strip().lower()) if isinstance(y, str) else y
         if not isinstance(t, str) or not goods_of(here._w, here.name, t):
-            raise Refused(f"could not read \"{f}\": {y!r} ({GOODS_FORM}); you wrote {_wrote(a)}")
+            raise Refused(f"could not read \"{f}\": {y!r} ({GOODS_FORM}); you wrote {_wrote(a)}", code="unclear")
         out.append(t)
     return out if (many or len(out) > 1) else out[0]
 
@@ -530,7 +531,7 @@ def _people_field(here, r, f, a, many=False):
     for y in xs:
         builtin = str(y).strip().lower() in PEOPLE_SETS + ("me", "anyone", "the children", "the adults", "the elders", "all")
         if not isinstance(y, str) or (people_of(here._w, here.name, y) == [] and not builtin):
-            raise Refused(f"could not read \"{f}\": {y!r} ({PEOPLE_FORM}); you wrote {_wrote(a)}")
+            raise Refused(f"could not read \"{f}\": {y!r} ({PEOPLE_FORM}); you wrote {_wrote(a)}", code="unclear")
     return list(xs) if (many or len(xs) > 1) else xs[0]
 
 
@@ -538,16 +539,16 @@ def _act_field(here, act, a):
     """A `do` rule's act: an ordinary act, read as the actions are (the shapes when on); never travel or a free act."""
     from cybertron2.engine import shapes as SH, verbs as V
     if not isinstance(act, dict) or not act.get("do"):
-        raise Refused(f"could not read \"act\": an act is {{\"do\": a craft or an act, ...}} as in \"actions\"; you wrote {_wrote(a)}")
+        raise Refused(f"could not read \"act\": an act is {{\"do\": a craft or an act, ...}} as in \"actions\"; you wrote {_wrote(a)}", code="unclear")
     try:
         x = SH.normalize(here, here.mind(), act)
     except Refused as e:
-        raise Refused(f"could not read \"act\": {e}; you wrote {_wrote(a)}")
+        raise Refused(f"could not read \"act\": {e}; you wrote {_wrote(a)}", code="unclear")
     v = str(x.get("do") or "").strip().lower()
     if v not in V.VERB:
-        raise Refused(f"could not read \"act\": {act.get('do')!r} is no act; you wrote {_wrote(a)}")
+        raise Refused(f"could not read \"act\": {act.get('do')!r} is no act; you wrote {_wrote(a)}", code="unclear")
     if v in FREE_OR_TRAVEL:
-        raise Refused("a rule's act is work done with units left over: travel and free acts cannot be one")
+        raise Refused("a rule's act is work done with units left over: travel and free acts cannot be one", code="unclear")
     return {k: val for k, val in x.items() if not str(k).startswith("_")}
 
 
@@ -574,16 +575,16 @@ def read(here, a) -> dict:
     if legacy({**a, "rule": kind}):
         conv = convert({**a, "rule": kind})
         if conv is None:
-            raise Refused(f"could not read this rule as one of {' | '.join(KINDS)}; you wrote {_wrote(a)}. As {EXAMPLE}")
+            raise Refused(f"could not read this rule as one of {' | '.join(KINDS)}; you wrote {_wrote(a)}. As {EXAMPLE}", code="unclear")
         a, kind = conv, conv["rule"]
     if kind not in KINDS:
-        raise Refused(f"a rule names its kind in \"rule\": {' | '.join(KINDS)}; you wrote {_wrote(a)}. As {EXAMPLE}")
+        raise Refused(f"a rule names its kind in \"rule\": {' | '.join(KINDS)}; you wrote {_wrote(a)}. As {EXAMPLE}", code="unclear")
     if "goods" not in a and a.get("item"):
         a["goods"] = a.pop("item")
     for f in NEEDS[kind]:
         if a.get(f) in (None, "", [], {}) and not (kind == "do" and a.get("acts")):
             form = {"goods": GOODS_FORM, "name": "the set's name", "act": 'an act, as in "actions"', "n": "the rule's number"}[f]
-            raise Refused(f"'{kind}' needs \"{f}\" ({form}); you wrote {_wrote(a)}")
+            raise Refused(f"'{kind}' needs \"{f}\" ({form}); you wrote {_wrote(a)}", code="unclear")
     r = {"rule": kind}
     for f in ("for", "words", "n", "standing"):
         if a.get(f) not in (None, ""):
@@ -591,14 +592,14 @@ def read(here, a) -> dict:
     if r.get("for") not in (None, "household", "me"):                         # one's own words for them (data.SELF_NAMES; the
         r["for"] = _whose(here, r["for"])                                       # household's name; L-189: "my household")
     if r.get("for") not in (None, "household", "me"):
-        raise Refused(f"could not read \"for\": {r['for']!r} (household or me)")
+        raise Refused(f"could not read \"for\": {r['for']!r} (household or me)", code="unclear")
     if kind == "set":
         nm = str(a["name"]).strip()
         if nm.lower() in PEOPLE_SETS or nm.lower() in kind_goods():
-            raise Refused(f"could not read \"name\": {nm!r} is a set the engine has already")
+            raise Refused(f"could not read \"name\": {nm!r} is a set the engine has already", code="unclear")
         r["name"] = nm
         if not any(a.get(f) for f in ("people", "goods", "places")):
-            raise Refused(f"'set' needs \"people\", \"goods\" or \"places\" (lists); you wrote {_wrote(a)}")
+            raise Refused(f"'set' needs \"people\", \"goods\" or \"places\" (lists); you wrote {_wrote(a)}", code="unclear")
         if a.get("people"):
             r["people"] = _people_field(here, a, "people", a, many=True)
         if a.get("goods"):
@@ -607,27 +608,27 @@ def read(here, a) -> dict:
             ps = a["places"] if isinstance(a["places"], (list, tuple)) else [a["places"]]
             for p in ps:
                 if here.building(p) is None and here.parcel(p) is None:
-                    raise Refused(f"could not read \"places\": {p!r} (a building or a place here); you wrote {_wrote(a)}")
+                    raise Refused(f"could not read \"places\": {p!r} (a building or a place here); you wrote {_wrote(a)}", code="unclear")
             r["places"] = list(ps)
     elif kind == "keep":
         r["goods"] = _goods_field(here, a, "goods", a)
         if a.get("in") not in (None, ""):
             if not _place_ok(here, a["in"]):
-                raise Refused(f"could not read \"in\": {a['in']!r} ({PLACE_FORM}); you wrote {_wrote(a)}")
+                raise Refused(f"could not read \"in\": {a['in']!r} ({PLACE_FORM}); you wrote {_wrote(a)}", code="unclear")
             _own_place(here, a["in"])
             r["in"] = a["in"]
         if a.get("at least") not in (None, ""):
             v = a["at least"]
             if str(v).strip().lower() != "all" and _num(v) is None:
-                raise Refused(f"could not read \"at least\": {v!r} (a number, or all)")
+                raise Refused(f"could not read \"at least\": {v!r} (a number, or all)", code="unclear")
             r["at least"] = "all" if str(v).strip().lower() == "all" else float(_num(v))
         if "in" not in r and "at least" not in r:
-            raise Refused(f"'keep' needs \"in\" ({PLACE_FORM}) or \"at least\" (a number, or all); you wrote {_wrote(a)}")
+            raise Refused(f"'keep' needs \"in\" ({PLACE_FORM}) or \"at least\" (a number, or all); you wrote {_wrote(a)}", code="unclear")
     elif kind == "first":
         r["goods"] = _goods_field(here, a, "goods", a, many=True)
     elif kind == "share":
         if not any(a.get(f) not in (None, "", []) for f in ("order", "who", "qty", "goods")):
-            raise Refused(f"'share' needs \"order\", \"who\", \"qty\" or \"goods\"; you wrote {_wrote(a)}")
+            raise Refused(f"'share' needs \"order\", \"who\", \"qty\" or \"goods\"; you wrote {_wrote(a)}", code="unclear")
         if a.get("order"):
             r["order"] = _people_field(here, a, "order", a, many=True)
         if a.get("who"):
@@ -635,12 +636,12 @@ def read(here, a) -> dict:
         if a.get("qty") not in (None, ""):
             q = _share_qty(a["qty"])
             if q is None:
-                raise Refused(f"could not read \"qty\": {a['qty']!r} (full, half, or a fraction such as 0.75)")
+                raise Refused(f"could not read \"qty\": {a['qty']!r} (full, half, or a fraction such as 0.75)", code="unclear")
             r["qty"] = q
         if a.get("goods"):
             r["goods"] = _goods_field(here, a, "goods", a)
             if not r.get("who"):
-                raise Refused(f"'share' with \"goods\" needs \"who\" gets them ({PEOPLE_FORM}); you wrote {_wrote(a)}")
+                raise Refused(f"'share' with \"goods\" needs \"who\" gets them ({PEOPLE_FORM}); you wrote {_wrote(a)}", code="unclear")
     elif kind == "do":
         if a.get("acts"):
             r["acts"] = [_act_field(here, x, a) for x in (a["acts"] if isinstance(a["acts"], list) else [a["acts"]])][:3]
@@ -650,11 +651,11 @@ def read(here, a) -> dict:
             r["who"] = _people_field(here, a, "who", a)
     elif kind == "drop":
         if _num(a.get("n")) is None:
-            raise Refused(f"could not read \"n\": {a.get('n')!r} (the rule's number)")
+            raise Refused(f"could not read \"n\": {a.get('n')!r} (the rule's number)", code="unclear")
     for f in ("when", "unless"):
         if a.get(f) not in (None, "", {}):
             if kind in ("set", "drop"):
-                raise Refused(f"'{kind}' takes no \"{f}\"")
+                raise Refused(f"'{kind}' takes no \"{f}\"", code="unclear")
             r[f] = cond(here, a[f], f)
             if r[f].get("in"):
                 _own_place(here, r[f]["in"])
@@ -767,9 +768,9 @@ def apply_rules(here, xs) -> list:
     out = []
     for x in [x for x in (xs or []) if isinstance(x, dict)][:8]:
         try:
-            out.append(act(here, x))
+            out.append(RS.Result("rule", act(here, x)))
         except Refused as e:
-            out.append(f"Refused: rule: {e}")
+            out.append(RS.refused("rule", e, e.code, "rule"))
     return out
 
 
@@ -786,7 +787,7 @@ def act(here, a) -> str:
     if kind == "do" and whose == "me" and r.get("who") not in (None, "me", here.name):
         whose = "household"
     if whose == "household" and not hh:
-        raise Refused("you belong to no household: a rule of yours goes in your own book (\"for\": \"me\")")
+        raise Refused("you belong to no household: a rule of yours goes in your own book (\"for\": \"me\")", code="not_allowed")
     key = f"household:{hh}" if whose == "household" else f"person:{here.name}"
     bk = book(w, key)
     rs = rules(w, key)
@@ -794,7 +795,7 @@ def act(here, a) -> str:
         n = int(_num(r.get("n"), 0) or 0)
         hit = [x for x in rs if int(x["n"]) == n]
         if not hit:
-            raise Refused(f"there is no rule {n} in {'the household' if whose == 'household' else 'your'} book")
+            raise Refused(f"there is no rule {n} in {'the household' if whose == 'household' else 'your'} book", code="not_here")
         if whose == "household" and w.head(hh) != here.name:
             return _propose(here, key, bk, {**hit[0], "drop": True}, f"drop rule {n}")
         _write(w, here.node, key, {**bk, "rules": [x for x in bk["rules"] if int(x["n"]) != n]})
@@ -803,7 +804,7 @@ def act(here, a) -> str:
     if r.get("n") not in (None, ""):
         n = int(_num(r["n"], 0) or 0)
         if not any(int(x["n"]) == n for x in bk["rules"]):
-            raise Refused(f"there is no rule {n} to change")
+            raise Refused(f"there is no rule {n} to change", code="not_here")
         r["n"] = n
     else:
         r["n"] = int(bk.get("n", 1))
@@ -1293,24 +1294,24 @@ def _run(w, d, r, n, own, fallback=False) -> bool:
                 res = V.do(here, mind, a)
             finally:
                 gave = watch.close()
-            if res.startswith("Refused"):
+            if not res.ok:
                 if not did and (r.get("when") or r.get("unless")):
-                    d.rec["missed"].append({"rule": r["n"], "person": n, "household": None if own else hh, "what": reading(w, r), "why": res})
+                    d.rec["missed"].append({"rule": r["n"], "person": n, "household": None if own else hh, "what": reading(w, r), "why": res.text})
                 continue
             d.used[n] += c
             if standing:
-                line = res + " (your fallback)"
+                line = res.text + " (your fallback)"
             elif fallback:
-                line = res + f" (the household's rule {r['n']}: units left over)"
+                line = res.text + f" (the household's rule {r['n']}: units left over)"
             else:
-                line = _line(r, own, res)
+                line = _line(r, own, res.text)
             if not gave:                                                      # stopped for the day, and shown (W-104)
                 d.empty.add((n, _act_key(a)))
                 line += " It gave nothing, so it was not tried again today."
                 d.rec.setdefault("empty", []).append({"rule": r["n"], "person": n, "own": own, "household": None if own else hh,
                                                       "fallback": standing, "act": _act_words(a)})
-            d.results.setdefault(n, []).append(line)
-            d.rec["fired"].append({"rule": r["n"], "person": n, "own": own, "units": c, "words": res, "fallback": standing or fallback})
+            d.results.setdefault(n, []).append(res.worded(line, units=c, facts={**res.facts, "rule": r["n"], "own": own}))
+            d.rec["fired"].append({"rule": r["n"], "person": n, "own": own, "units": c, "words": res.text, "fallback": standing or fallback})
             done = did = True
         if not done:
             break

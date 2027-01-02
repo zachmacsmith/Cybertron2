@@ -242,7 +242,7 @@ def test_one_act_makes_up_to_its_batch_of_pieces(hamlet):
     hands = w.s["containers"][Here(w, name).hands]["goods"]
     hands.update(timber=10, stone=10)
     hands.pop("crude tool", None)
-    r = V.do(Here(w, name), Mind(w, name), {"do": "make", "what": "crude tool", "qty": 3})
+    r = V.do(Here(w, name), Mind(w, name), {"do": "make", "what": "crude tool", "qty": 3}).text
     assert r.startswith("You made 3 crude tool"), r
     assert hands.get("crude tool") == 3
 

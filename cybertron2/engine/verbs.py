@@ -14,6 +14,7 @@ from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners import sets as SE
 
 import math
+from cybertron2.engine import results as RS
 from cybertron2.engine import renewal as RN, yields as YD
 from cybertron2.engine import knowledge as KN, modifiers as MOD, perceive as PC, things as TH
 from cybertron2.engine import workable as WK
@@ -492,11 +493,12 @@ def _thing_site(here, at, graves=False, kinds=("body",)):
     return None
 
 
-def do(here, mind, a) -> str:
+def do(here, mind, a) -> RS.Result:
+    """One act, tried. The one place an act's result is made."""
     try:                                                                      # the shapes (u9 §3; D2-314): a craft or an act in "do"
         a = SH.normalize(here, mind, a)
     except Refused as e:
-        return f"Refused: {str((a or {}).get('do') or 'action').strip()}: {e}"
+        return RS.refused(str((a or {}).get("do") or "action").strip(), e, e.code)
     v = str((a or {}).get("do", "")).lower().strip()
     if v in ALIASES and ALIASES[v](a) is not None:                            # leaving, putting down and hiding are giving (D2-111)
         a = ALIASES[v](a)
@@ -505,17 +507,18 @@ def do(here, mind, a) -> str:
         a, v = _as_tend(a), "tend"                                            # lift, check, empty, walk, collect: tend (D2-294)
     try:
         if v not in VERBS:
-            raise Refused(f"unknown verb {v!r}; the verbs are {', '.join(VERBS)}")
+            raise Refused(f"unknown verb {v!r}; the verbs are {', '.join(VERBS)}", code="unknown")
         if not verb_here(here, v):
-            raise Refused(f"there is no {v} in this world")
+            raise Refused(f"there is no {v} in this world", code="unknown")
         party = AC.party_of(here, a.get("for")) if a.get("for") and v in ("gather", "work", "make", "build", "give", "accept", "claim") else None
         drew = SR.drew_reset(here)
         with here.cause(v, party):
             out = HANDLERS[v](here, mind, a, party)
-        return out + SR.drew_words(here, drew)                                   # what it took from the stores (D4-96)
+        out = out if isinstance(out, RS.Result) else RS.Result("act", out)
+        return out.worded(out.text + SR.drew_words(here, drew), verb=v)          # what it took from the stores (D4-96)
     except Refused as e:
         miss = _missing(here, v, a) if "None" in str(e) else None              # the gap read as a value: say what is missing
-        return f"Refused: {v or 'action'}: {miss or e}"
+        return RS.refused(v or "action", miss or e, "unclear" if miss else e.code)
 
 
 def _missing(here, v, a):
@@ -541,7 +544,7 @@ def item_of(x, packs) -> str:
              "tool": "crude tool", "tools": "crude tool", "wood": "timber", "ore": "copper ore", "hides": "hide",
              "stones": "stone"}.get(i, i)
     if i not in ITEMS or not PK.on(ITEMS[i], packs):
-        raise Refused(f"there is no such thing as {x!r} (goods: {', '.join(PK.items(packs))})")
+        raise Refused(f"there is no such thing as {x!r} (goods: {', '.join(PK.items(packs))})", code="unknown")
     return i
 
 
@@ -554,7 +557,7 @@ def _out(here, party) -> str:
         if party == here.household():                                       # away from home: one carries it back oneself
             return here.hands
         raise Refused(f"work done for {party} goes into their store, and they have no house or store here, and nobody of theirs "
-                      f"is here to take it: do it for yourself and carry it to them, or work where they live")      # D4-95
+                      f"is here to take it: do it for yourself and carry it to them, or work where they live", code="not_allowed")      # D4-95
     return cid                                                              # putting into another's store is a gift (D4-23)
 
 
@@ -587,8 +590,8 @@ def _site(here, mind, tech, at, a=None):
             done = next((c for c in here.things().values() if c.get("body") and c.get("cairn")
                          and str(at or "").strip().lower() in (c["of"].lower(), here.spot_name(c).lower())), None)
             if done:
-                raise Refused(f"the grave of {done['of']} already has a cairn")
-            raise Refused(f"there is no body or grave here called {at!r}" if at else "there is no body or grave here")
+                raise Refused(f"the grave of {done['of']} already has a cairn", code="already")
+            raise Refused(f"there is no body or grave here called {at!r}" if at else "there is no body or grave here", code="not_here")
         c = here.thing(cid)
         return "thing", cid, (f"the grave of {c['of']} at {here.spot_name(c)}" if c.get("buried") is not None
                               else f"the body of {c['of']} at {here.spot_name(c)}")
@@ -597,14 +600,14 @@ def _site(here, mind, tech, at, a=None):
         cid = _thing_site(here, at, kinds=kinds)
         what = "body or dead beast" if len(kinds) > 1 else ("dead beast" if kinds == ("carcass",) else "body")
         if cid is None:
-            raise Refused(f"there is no {what} here called {at!r}" if at else f"there is no {what} here")
+            raise Refused(f"there is no {what} here called {at!r}" if at else f"there is no {what} here", code="not_here")
         return "thing", cid, next(s[2] for s in sites if s[1] == cid)
     if not sites and (TECHNIQUES[tech].get("at") or {}).get("things"):
-        raise Refused("there is no dead beast lying here" if _dead_kinds(tech) == ("carcass",) else "there is no one lying unburied here")
+        raise Refused("there is no dead beast lying here" if _dead_kinds(tech) == ("carcass",) else "there is no one lying unburied here", code="not_here")
     if at:
         key = here.parcel(at) or here.building(at)
         if key is None:
-            raise Refused(f"there is no place called {at!r} here")
+            raise Refused(f"there is no place called {at!r} here", code="not_here")
         where = [s for s in sites if s[0] == "parcel"]
         on = [s for s in sites if s[1] == key]
         if not on and BL.exists(here, key):                                    # work done on the ground, named by a building on it:
@@ -613,7 +616,7 @@ def _site(here, mind, tech, at, a=None):
         if not sites:                                                          # where here it is done, by the land (D4-95)
             names = list(dict.fromkeys(here.parcels()[s[1]]["name"] for s in where if s[1] in here.parcels()))
             raise Refused(f"{KN.label(tech)} is not done at {at}" + (f"; here it is done at {', '.join(names)}" if names else
-                                                                   "; there is nowhere here for it"))
+                                                                   "; there is nowhere here for it"), code="not_here")
     ok = [s for s in sites if not WK.ready(here, tech, s[0], s[1], a)]
     if not ok:
         why = WK.ready(here, tech, sites[0][0], sites[0][1], a) if sites else f"there is nowhere here for {KN.label(tech)}"
@@ -627,7 +630,7 @@ def _site(here, mind, tech, at, a=None):
                     w_.append(sites[0][1])
             except KeyError:
                 pass
-        raise Refused(why)
+        raise Refused(why, code="not_now")
     return ok[0]
 
 
@@ -748,7 +751,7 @@ def _y_mend(w) -> None:                                                        #
     here, y = w.here, w.y
     need = y.get("inputs") or {}
     if any(here.carried().get(i, 0.0) + 1e-9 < q for i, q in need.items()):
-        raise Refused(f"{KN.label(w.tech)} takes " + ", ".join(f"{q:g} {i}" for i, q in need.items()) + " in hand")
+        raise Refused(f"{KN.label(w.tech)} takes " + ", ".join(f"{q:g} {i}" for i, q in need.items()) + " in hand", code="short")
     for i, q in need.items():
         here.apply("destroy", src=here.hands, item=i, qty=q, why=w.tech)
     w.word = f"You worked on the {y['fitting']} at {w.place_name}: {BL.mend_fitting(here, w.key, y['fitting'])}."
@@ -770,9 +773,9 @@ def _technique(here, mind, a, party, verb):
     tech = KN.resolve(a.get("what"), verb, packs=here.packs)
     if tech is None or TECHNIQUES[tech]["verb"] != verb:
         if "wild" in here.packs:                                               # the catalogue is not listed (D2-204 §7)
-            raise Refused(f"{a.get('what')!r} is not a way of working you know; you {verb} by the ways your crafts list names")
+            raise Refused(f"{a.get('what')!r} is not a way of working you know; you {verb} by the ways your crafts list names", code="unclear")
         names = PK.techniques(here.packs, verb=verb)
-        raise Refused(f"{a.get('what')!r} is not something you {verb} ({verb}: {', '.join(names)})")
+        raise Refused(f"{a.get('what')!r} is not something you {verb} ({verb}: {', '.join(names)})", code="unclear")
     tech, a = _as_modified(tech, verb, a)
     t = TECHNIQUES[tech]
     lead = next((x for f in PKG.hook("work.lead") if (x := f(here, t, a))), None)   # who leads it (`work.lead`): a party's hunt
@@ -794,7 +797,7 @@ def _technique(here, mind, a, party, verb):
             w_ = here.today()["worked"].setdefault(here.name, [])
             if key not in w_:
                 w_.append(key)
-        raise Refused(why)
+        raise Refused(why, code="short")
     out = _out(here, party)
     y = t["yield"]
     m = _skill_mult(here, mind, tech)
@@ -880,13 +883,13 @@ def _load_lot(here, mind, a, party, tech, lvl):
     sites = KN.where(here, tech)
     if not sites:
         why = WK.shortfall(here, mind, tech, 1.0, extra=extra)
-        raise Refused(why)
+        raise Refused(why, code="short")
     if sites[0][0] == "building":
         sites = sorted(sites, key=lambda x: (bool(PROC.refuse_load(here, tech, x[1])), x[1] not in here.homes_here(),
                                              not here.may_take(BL.store_of(here, x[1])), x[1]))
         why = PROC.refuse_load(here, tech, sites[0][1])
         if why:
-            raise Refused(why)
+            raise Refused(why, code="no_room")
     site = sites[0]
     if a.get("at"):                                                            # a place or building named
         named = _parcel_named(here, a["at"]) if site[0] == "parcel" else next((x[1] for x in sites if x[2].lower() == str(a["at"]).strip().lower()
@@ -897,9 +900,9 @@ def _load_lot(here, mind, a, party, tech, lvl):
             if site[0] == "building":
                 why = PROC.refuse_load(here, tech, site[1])
                 if why:
-                    raise Refused(why)
+                    raise Refused(why, code="no_room")
     if site[0] == "parcel" and not r.get("covers", {}).get(here.parcels()[site[1]]["cover"]):
-        raise Refused(f"{KN.label(tech)} is done in still water or on the grass")
+        raise Refused(f"{KN.label(tech)} is done in still water or on the grass", code="not_here")
     item, need = next(iter(t["inputs"].items()))
     have = KN.available(here, item, extra=extra)
     kg = min(float(need) * units, have, float(a.get("_kg") or 1e12))         # a chore's load: as much as its spare work (u6 §5)
@@ -907,7 +910,7 @@ def _load_lot(here, mind, a, party, tech, lvl):
         kg = min(kg, PROC.room(here, site[1], proc))
     if kg < float(BATCH_LEAST) - 1e-9:
         raise Refused(f"there is no {item} to hand" + AC.short_note(here, item) if have <= 1e-9 else
-                      f"there is too little to make a batch ({round(have, 2):g} {item}): it takes at least {BATCH_LEAST:g}")
+                      f"there is too little to make a batch ({round(have, 2):g} {item}): it takes at least {BATCH_LEAST:g}", code="short")
     used_units = max(1, int(math.ceil(kg / float(need) - 1e-9)))
     mult = LR.try_row(here, tech, lvl)["inputs"]
     start = SR.drew_reset(here)
@@ -940,7 +943,7 @@ def _make(here, mind, a, party):
     tech = KN.resolve(a.get("what"), "make", packs=here.packs)
     if tech is None or TECHNIQUES[tech]["verb"] != "make":
         names = PK.techniques(here.packs, verb="make")
-        raise Refused(f"{a.get('what')!r} is not something you make (recipes: {', '.join(names)})")
+        raise Refused(f"{a.get('what')!r} is not something you make (recipes: {', '.join(names)})", code="unclear")
     if TECHNIQUES[tech].get("mend_gear"):                                     # mending gear (u3 §3.4): gear's act
         return GE.mend_gear(here, mind, a, item_of(a.get("item"), here.packs) if a.get("item") else None)
     lvl = AC.need_craft(mind, tech)
@@ -963,7 +966,7 @@ def _make(here, mind, a, party):
     out = _out(here, party)
     extra = AC.source(here, party, out)
     qty = max(1, int(AC.qty(a.get("qty"), 1)))
-    res = []
+    res, stop = [], None                                                       # what was made, and why no more of it was
     at_fits = (t.get("at") or {}).get("fittings") or []
     per = CK.batch_of(t, here) if t.get("hours") else 1                   # pieces an act makes, up to its batch (u3 §2.1)
     acts = math.ceil(qty / per) if t.get("hours") else qty                   # `qty` is pieces for a row with hours, else acts
@@ -981,14 +984,14 @@ def _make(here, mind, a, party):
         mult *= k
         why = WK.shortfall(here, mind, tech, mult, extra=extra)
         if why:
-            res.append(f"Refused: make {tech}: {why}")
+            stop = RS.refused("make", why, "short", named=f"make {tech}")
             break
         share = KN.batch_share(here, tech, mult, extra)                        # whatever one has, up to the batch (brief 4c §6.1)
         if t.get("batch"):                                                     # not a batch of almost nothing (38.75): a hare's
             ins = {i: float(q) * mult * share for i, q in (t.get("inputs") or {}).items() if isinstance(q, (int, float))}
             if ins and sum(ins.values()) < float(BATCH_LEAST) - 1e-9:          # meat (0.7) still hangs (brief 4c §6.1)
                 have = ", ".join(f"{round(q, 2):g} {i}" for i, q in ins.items())
-                res.append(f"Refused: make {tech}: there is too little to make a batch ({have}): it takes at least {BATCH_LEAST:g}")
+                stop = RS.refused("make", f"there is too little to make a batch ({have}): it takes at least {BATCH_LEAST:g}", "short", named=f"make {tech}")
                 break
         AC.consume(here, t.get("inputs") or {}, mult * share, extra)
         BL.wore(here, bid, at_fits, sum(v for v in (t.get("inputs") or {}).values() if isinstance(v, (int, float))) * fac * share)
@@ -1026,7 +1029,9 @@ def _make(here, mind, a, party):
         here.event("make", f"{here.name} was {KN.label(tech)}" + ("" if ok else ", and it went wrong"), actor=here.name,
                    about=[f"{site[0]}:{site[1]}"] if site[0] in ("building", "parcel") else [], salience=0.2, tags=t["tags"], tech=tech)
         here.record("make", tech, party)
-    return " ".join(res)
+    if stop and not res:
+        return stop
+    return " ".join(res + ([stop.text] if stop else []))
 
 
 def _setter(a):
@@ -1039,14 +1044,14 @@ def _store_here(here, at=None) -> str:
     if at:
         bid = here.building(at)
         if bid is None:
-            raise Refused(f"there is no building called {at!r} here")
+            raise Refused(f"there is no building called {at!r} here", code="not_here")
     else:
         mine = [b for b in here.homes_here()] or [b for b in BL.ids(here) if here.may_take(BL.store_of(here, b))]
         if not mine:
-            raise Refused("there is no store here that is yours to use")
+            raise Refused("there is no store here that is yours to use", code="not_allowed")
         bid = mine[0]
     if not here.may_take(BL.store_of(here, bid)):
-        raise Refused(f"{BL.name_of(here, bid)}'s store is not yours to use (to take without the right is theft; to put, leave)")
+        raise Refused(f"{BL.name_of(here, bid)}'s store is not yours to use (to take without the right is theft; to put, leave)", code="not_allowed")
     return bid
 
 
@@ -1055,7 +1060,7 @@ def _take_down(here, a, party):
     household here (`to`), at 120 kg a unit (quantity work)."""
     src = _container_at(here, {"from": a.get("from")}, kinds=("smoke racks", "hearth", "fire ring"))
     if src is None:
-        raise Refused(f"there are no racks called {a.get('from')!r} here")
+        raise Refused(f"there are no racks called {a.get('from')!r} here", code="not_here")
     item = item_of(a.get("item"), here.packs) if a.get("item") and str(a.get("item")).strip().lower() not in ("all", "everything", "it") else None
     to = str(a.get("to") or "").strip()
     dst = None
@@ -1064,9 +1069,9 @@ def _take_down(here, a, party):
     elif to and here.own_word(to) != "store":
         dst = here.building(to)
         if dst is None:
-            raise Refused(f"there is no building called {to!r} here")
+            raise Refused(f"there is no building called {to!r} here", code="not_here")
         if not here.may_take(BL.store_of(here, dst)):
-            raise Refused(f"{BL.name_of(here, dst)}'s store is not yours to use")
+            raise Refused(f"{BL.name_of(here, dst)}'s store is not yours to use", code="not_allowed")
     qty = None if a.get("qty") in (None, "all") else AC.qty(a.get("qty"), None)
     units = a.get("_units_cap")
     got, words = PROC.take_down(here, src, item, qty, dst, units=units)
@@ -1110,13 +1115,13 @@ def _move_from_store(here, a, src_bid):
         if dst is None and to.lower() in HOME_WORDS:
             dst = (here.homes_here() or [None])[0]
         if dst is None:
-            raise Refused(f"there is no building called {to!r} here")
+            raise Refused(f"there is no building called {to!r} here", code="not_here")
     st, nm = BL.store_of(here, src_bid), BL.name_of(here, src_bid)
     if not here.may_take(st):
         return _take(here, here.mind(), {"item": item, "qty": a.get("qty"), "from": nm}, None)
     have = here.free(st, item)
     if have <= 1e-9:
-        raise Refused(f"there is no {item} in {nm}" + AC.short_note(here, item))
+        raise Refused(f"there is no {item} in {nm}" + AC.short_note(here, item), code="short")
     if dst == src_bid:
         return f"The {item} is already in {nm}."
     q = round(min(AC.qty(a.get("qty"), have), have), 6)
@@ -1213,8 +1218,8 @@ def _move(here, mind, a, party):
             where = [(c, q) for c, q in where if q > 1e-9]
             raise Refused(f"there is no {item} in your hands" + (
                 "; " + ", ".join(f"{SR.store_name(here, c)} holds {show(q)}" for c, q in where)
-                + " (work done for your household puts what it gives straight into its store)" if where else AC.short_note(here, item)))
-        raise Refused(f"there is no {item} in {b_nm}" + AC.short_note(here, item))
+                + " (work done for your household puts what it gives straight into its store)" if where else AC.short_note(here, item)), code="short")
+        raise Refused(f"there is no {item} in {b_nm}" + AC.short_note(here, item), code="short")
     q = round(min(AC.qty(a.get("qty"), have), have), 6)
     full = _full_note(here, b_st, item, q) if verb == "put" else ""      # what does not fit lies at its door (D2-155, D4-94)
     here.apply("transfer", src=src, dst=dst, item=item, qty=q)
@@ -1274,7 +1279,7 @@ def _tend(here, mind, a, party):
     tech = KN.set_method(a.get("what"), here.packs) if a.get("what") else None              # one's own gear is tended by its owners, craft or none
     fns = PKG.hook("work.tend")                                                # a package's placed things (`work.tend`): set gear
     if not fns:
-        raise Refused("there is nothing here that you tend")
+        raise Refused("there is nothing here that you tend", code="not_here")
     out = fns[0](here, mind, a)
     here.record("tend", tech, party)
     return out
@@ -1307,21 +1312,21 @@ def _take(here, mind, a, party):
             if rem is not None and (here.thing(rem) or {}).get("kind") == "set":
                 return _lift(here, mind, rem)
         if rem is None and any(x in src_name.lower() for x in ("snare", "trap", "noose")):
-            raise Refused("you know of no such set snares or traps here; name the place: {\"from\": \"the snares at <place>\"}")
+            raise Refused("you know of no such set snares or traps here; name the place: {\"from\": \"the snares at <place>\"}", code="unclear")
     item = item_of(a.get("item"), here.packs)
     if not src_name.strip() and not a.get("_thing"):
-        raise Refused('take needs "from": the building, or the place where the things lie (a field, the Green, the Street)')
+        raise Refused('take needs "from": the building, or the place where the things lie (a field, the Green, the Street)', code="unclear")
     rem = a.get("_thing") or here.find_thing(src_name, item)    # what one knows lies here (D2-87: nobody's)
     tag = TG.tag_in(src_name)
     if rem is None and tag and here.building(src_name) is None:              # a thing named by its tag: say why not (D4-94)
         if not (HG.tagged_here(here, tag) or here.tagged_here(tag)):
-            raise Refused(f"you know of nothing called {tag} here")
-        raise Refused(f"{tag} holds no {item}" if item else f"{tag} holds nothing")
+            raise Refused(f"you know of nothing called {tag} here", code="not_here")
+        raise Refused(f"{tag} holds no {item}" if item else f"{tag} holds nothing", code="short")
     pid = _parcel_named(here, src_name) if rem is None else None
     if rem is None and pid is not None and here.building(src_name) is None:
         rem = here.search_thing(here.parcels()[pid]["name"], item)   # not known of: one looks, as it is seen or hidden (D4-70)
         if rem is None:
-            raise Refused(f"you looked over {here.parcels()[pid]['name']} and found no {item} lying there")
+            raise Refused(f"you looked over {here.parcels()[pid]['name']} and found no {item} lying there", code="short")
     if rem and not tag and (here.thing(rem) or {}).get("kind") == "pile":     # several of one's own piles there, none named: a
         c0 = here.thing(rem)                                                   # take uses them up, so it names which (D2-304)
         mine = [cid for cid, c in here.things().items() if c.get("kind") == "pile" and c.get("parcel") == c0.get("parcel")
@@ -1329,7 +1334,7 @@ def _take(here, mind, a, party):
                 and c["goods"].get(item, 0.0) > 1e-9 and not c.get("hidden")]
         if len(mine) > 1 and rem in mine:
             raise Refused(f"you have more than one heap with {item} at {here.spot_name(c0)}: say which (\"from\": its tag): "
-                          + ", ".join(here.thing(x).get("tag") or x for x in sorted(mine)))
+                          + ", ".join(here.thing(x).get("tag") or x for x in sorted(mine)), code="unclear")
     if rem:
         c = here.thing(rem)
         for f in PKG.hook("work.meet") if c.get("cached") else ():              # what lies up by its kill (`work.meet`)
@@ -1350,15 +1355,15 @@ def _take(here, mind, a, party):
     else:
         bid = here.building(src_name)
         if bid is None:
-            raise Refused(f"there is no building called {src_name!r} here")
+            raise Refused(f"there is no building called {src_name!r} here", code="not_here")
         b_st, b_nm = BL.store_of(here, bid), BL.name_of(here, bid)
         if not here.can_enter(bid):
-            raise Refused(f"{b_nm}'s door is barred")
+            raise Refused(f"{b_nm}'s door is barred", code="not_able")
         src, label, theft = b_st, b_nm, not here.may_take(b_st)
         have = here.stock(bid).get(item, 0.0)
     q = round(min(AC.qty(a.get("qty"), have), have), 6)
     if q <= 1e-9:
-        raise Refused(f"you find no {item} in {label}" + (AC.short_note(here, item) if not rem else ""))
+        raise Refused(f"you find no {item} in {label}" + (AC.short_note(here, item) if not rem else ""), code="short")
     here.apply("transfer", src=src, dst=here.hands, item=item, qty=q)
     if not rem:
         AC.drawn(here, src, item, q)
@@ -1401,26 +1406,26 @@ def _give(here, mind, a, party):
     item, q = item_of(a.get("item"), here.packs), AC.qty(a.get("qty"))
     if to and to != here.name:
         if party and party != here.name and party != here.household() and not here.works_for(party):
-            raise Refused(f"'for' gives from that household's store, which is not yours: to give to {party}, give with 'to' instead")
+            raise Refused(f"'for' gives from that household's store, which is not yours: to give to {party}, give with 'to' instead", code="not_allowed")
         src = here.hands if not party or party == here.name else _out(here, party)
         if src == here.hands:
             _top_up(here, item, q)                                             # from the stores here one may use (D4-96)
         have = here.carried().get(item, 0.0) if src == here.hands else here.stock(src[len("stock:"):]).get(item, 0.0)
         if have + 1e-9 < q:
-            raise Refused(f"there is only {show(have)} {item} to give" + AC.short_note(here, item))
+            raise Refused(f"there is only {show(have)} {item} to give" + AC.short_note(here, item), code="short")
         here.apply("transfer", src=src, dst=here.hands_of(to), item=item, qty=q)
         here.event("give", f"{here.name} gave {q:g} {item} to {to}", actor=here.name, target=to, about=[f"person:{to}"], salience=0.35,
                    tags=["food"] if ITEMS[item]["food"] else [], concerns=[to])
         here.record("give", None, party, to=to, item=item, qty=q)
         return f"You gave {q:g} {item} to {to}."
     if party and party != here.name and party != here.household() and not here.works_for(party):
-        raise Refused("'for' gives from that household's store, which is not yours")
+        raise Refused("'for' gives from that household's store, which is not yours", code="not_allowed")
     src = here.hands if not party or party == here.name else _out(here, party)      # from one's household's store (D2-37)
     if src == here.hands and here.person(to_raw) is None and here.building(to_raw) is None:
         _top_up(here, item, q)                                                 # left at a place: from the stores here too (D4-96)
     have = here.carried().get(item, 0.0) if src == here.hands else here.stock(src[len("stock:"):]).get(item, 0.0)
     if have + 1e-9 < q:
-        raise Refused(f"you carry only {show(have)} {item}" if src == here.hands else f"there is only {show(have)} {item} in the store")
+        raise Refused(f"you carry only {show(have)} {item}" if src == here.hands else f"there is only {show(have)} {item} in the store", code="short")
     if src != here.hands:                                                     # into one's hands first, then given on
         here.apply("transfer", src=src, dst=here.hands, item=item, qty=q)
     pid = here.parcel(to_raw)
@@ -1443,7 +1448,7 @@ def _give(here, mind, a, party):
             if bid is not None:
                 return _put_down(here, mind, a, item, q, BL.parcel_of(here, bid), door=bid)
         if bid is None:
-            raise Refused(f"there is nobody, no household's house and no place called {to_raw!r} here")
+            raise Refused(f"there is nobody, no household's house and no place called {to_raw!r} here", code="not_here")
     if here.may_take(BL.store_of(here, bid)) or here.can_enter(bid):
         return _into_store(here, bid, item, q, party, hh)
     return _put_down(here, mind, a, item, q, BL.parcel_of(here, bid), door=bid)
@@ -1534,16 +1539,16 @@ def _as_tend(a):
 def _house_for_grant(here, at):
     bid = here.building(at) if at else (here.homes_here() or [None])[0]
     if bid is None:
-        raise Refused("say which house here")
+        raise Refused("say which house here", code="unclear")
     if not here.may_grant(("building", bid)):
-        raise Refused(f"you may not let people into {BL.name_of(here, bid)}")
+        raise Refused(f"you may not let people into {BL.name_of(here, bid)}", code="not_allowed")
     return bid
 
 
 def _host(here, mind, a, party):
     who = here.person(a.get("person") or a.get("to"))
     if who is None or who == here.name:
-        raise Refused(f"there is nobody called {a.get('person') or a.get('to')!r} here")
+        raise Refused(f"there is nobody called {a.get('person') or a.get('to')!r} here", code="not_here")
     bid = _house_for_grant(here, a.get("at"))
     feed = str(a.get("feed", "")).lower() in ("true", "yes", "1")
     here.apply("claim", thing=("building", bid), claimant=who, rights=["access", "withdrawal"] if feed else ["access"], grounds="granted",
@@ -1575,7 +1580,7 @@ def _revoke(here, mind, a, party):
     who = "anyone" if to_raw.lower() in ("anyone", "everyone", "all") else (here.person(to_raw) or to_raw)
     ended = [cid for cid, c in here.claim_records(("building", bid)) if c["claimant"] == who and c["grounds"] == "granted"]
     if not ended:
-        raise Refused(f"{who} has no grant to {BL.name_of(here, bid)}")
+        raise Refused(f"{who} has no grant to {BL.name_of(here, bid)}", code="not_allowed")
     for cid in ended:
         here.apply("end_claim", claim=cid)
     return f"You ended {who}'s use of {BL.name_of(here, bid)}."
@@ -1585,9 +1590,9 @@ def _revoke(here, mind, a, party):
 def _join(here, mind, a, party):
     hh = AC.party_of(here, a.get("household"))
     if hh not in here.households():
-        raise Refused(f"{a.get('household')!r} is not a household")
+        raise Refused(f"{a.get('household')!r} is not a household", code="not_allowed")
     if hh == here.household():
-        raise Refused("you already belong to it")
+        raise Refused("you already belong to it", code="already")
     here.today()["joins"].append({"by": here.name, "household": hh})
     return f"You asked to be taken into {here.households()[hh]['name']}; it happens if one of them who may admit you does so today."
 
@@ -1596,10 +1601,10 @@ def _admit(here, mind, a, party):
     who = here.person(a.get("person") or a.get("to"))
     hh = here.household()
     if who is None or hh is None:
-        raise Refused("there is nobody by that name here, or you have no household")
+        raise Refused("there is nobody by that name here, or you have no household", code="not_here")
     rule = here.institution(hh)["rules"].get("admit", "head")
     if rule == "head" and here.head(hh) != here.name:
-        raise Refused(f"only the head of {here.institution(hh)['name']} may take someone in")
+        raise Refused(f"only the head of {here.institution(hh)['name']} may take someone in", code="not_allowed")
     here.today()["admits"].append({"by": here.name, "person": who, "household": hh})
     return f"You agreed to take {who} into {here.institution(hh)['name']}, if {who} asks today."
 
@@ -1607,7 +1612,7 @@ def _admit(here, mind, a, party):
 def _leave_household(here, mind, a, party):
     hh = here.household()
     if hh is None:
-        raise Refused("you belong to no household")
+        raise Refused("you belong to no household", code="not_allowed")
     here.apply("leave", person=here.name, inst=hh)
     here.event("household", f"{here.name} left {here.institution(hh)['name']}", actor=here.name, salience=0.6, tags=["household"],
                concerns=here.institution(hh)["members"])
@@ -1632,13 +1637,13 @@ def _claim(here, mind, a, party):
     if key is None:
         key, kind = HG.herd_meant(here, x) if x else None, "herd"
     if key is None:
-        raise Refused(f"there is no field, building or herd called {x!r} here")
+        raise Refused(f"there is no field, building or herd called {x!r} here", code="not_here")
     claimant = party or here.name
     plots = a.get("plots")
     if plots not in (None, "") and kind == "parcel":                          # plots of a field, pasture or meadow (D2-163)
         return FM.claim_plots(here, key, claimant, plots)
     if plots not in (None, ""):
-        raise Refused("only a field, pasture or meadow is held in plots")
+        raise Refused("only a field, pasture or meadow is held in plots", code="not_able")
     held = [c for c in here.claims((kind, key)) if kind in ("building", "herd") and c["claimant"] not in (claimant, "anyone")
             and c.get("grounds") != "granted" and {"exclusion", "alienation"} & set(c.get("rights") or ())]
     if held:                                                                  # another's building or herd: a dispute, no rights (D5-20;
@@ -1665,13 +1670,13 @@ def _sleep(here, mind, a, party):
     if a.get("at") in (None, ""):
         bid = (here.homes_here() or [None])[0]
         if bid is None:
-            raise Refused('say where in "at": a building here (you have no home here)')
+            raise Refused('say where in "at": a building here (you have no home here)', code="unclear")
     else:
         bid = here.building(a.get("at"))
     if bid is None:
-        raise Refused(f"there is no building called {a.get('at')!r} here")
+        raise Refused(f"there is no building called {a.get('at')!r} here", code="not_here")
     if not here.can_enter(bid):
-        raise Refused(f"{BL.name_of(here, bid)}'s door is barred")
+        raise Refused(f"{BL.name_of(here, bid)}'s door is barred", code="not_able")
     here.today()["sleep"][here.name] = bid
     note = "" if "access" in here.rights(("building", bid)) else " (nobody let you in: those who hold it will know)"
     return f"You mean to sleep at {BL.name_of(here, bid)} tonight, if a bed is free{note}."
@@ -1684,20 +1689,20 @@ def _set(here, mind, a, party):
     if a.get("what") and not a.get("thing"):                                  # lay gear from the hands (u2 §3; fault 12)
         tech = KN.set_method(a.get("what"), here.packs)
         if tech is None or not TECHNIQUES[tech].get("set"):
-            raise Refused(f"{a.get('what')!r} is not set gear: set wicker traps, snares, a gill net or a set line, or a door or a gap")
+            raise Refused(f"{a.get('what')!r} is not set gear: set wicker traps, snares, a gill net or a set line, or a door or a gap", code="unknown")
         return _technique(here, mind, {**a, "what": tech, "_new_set": True}, party, "gather")
     bid = here.building(a.get("at")) if a.get("at") else (here.homes_here() or [None])[0]
     if bid is None:
-        raise Refused("say which building")
+        raise Refused("say which building", code="unclear")
     if "management" not in here.rights(("building", bid)):                   # who does, by the claims (D4-95)
         who = [x for x in here.people() if "management" in here.rights(("building", bid), x)]
         hh = here.households().get(BL.kept(here, bid, "household") or "", {}).get("name") if BL.kept(here, bid, "household") else None
         raise Refused(f"only those who manage {BL.name_of(here, bid)} set its door: its holder's head"
                       + (f" ({hh})" if hh else "") + (f"; here today: {', '.join(who)}" if who else "; none of them is here")
-                      + ". A member may use it but not bar or open it")
+                      + ". A member may use it but not bar or open it", code="not_allowed")
     to = str(a.get("to") or "").lower()
     if to not in ("open", "barred"):
-        raise Refused('set {"thing": "door", "to": "open" or "barred"}')
+        raise Refused('set {"thing": "door", "to": "open" or "barred"}', code="unclear")
     here.do(BL.door, bid, to)
     return f"{BL.name_of(here, bid)}'s door is now {to}."
 
@@ -1708,7 +1713,7 @@ def _travel(here, mind, a, party):
         a = {**{k: v for k, v in a.items() if k != "stop at"}, "to": a["stop at"]}   # a way named as the stop: it is where one goes
     if not str(a.get("to") or "").strip():
         ways = ", ".join(f"{n} ({k} day{'s' if k > 1 else ''})" for _, n, k, _t in here.roads())
-        raise Refused(f'say where in "to" (a place, or a way as the roads name it); from here: {ways or "nowhere"}')
+        raise Refused(f'say where in "to" (a place, or a way as the roads name it); from here: {ways or "nowhere"}', code="unclear")
     r = here.road_to(a.get("to"))
     if r is None:
         pid = here.parcel(a.get("to"))
@@ -1720,15 +1725,15 @@ def _travel(here, mind, a, party):
         if pid is not None:                                                     # a place in this village, not a road away (38.75)
             nm = here.parcels()[pid]["name"]
             raise Refused(f"{nm} is here at {here.node_name}, not a road away: name it as where you work in the act itself "
-                          f"(\"at\": \"{nm}\"), and you go there to do it")
+                          f"(\"at\": \"{nm}\"), and you go there to do it", code="not_here")
         ways = ", ".join(f"{n} ({k} day{'s' if k > 1 else ''})" for _, n, k, _t in here.roads())
-        raise Refused(f"there is no way from here to {a.get('to')!r}; from here you can go to {ways or 'nowhere'}")
+        raise Refused(f"there is no way from here to {a.get('to')!r}; from here you can go to {ways or 'nowhere'}", code="not_here")
     to, days, track = r
     ox = None
     if a.get("lead") not in (None, "", False):                                # a pack ox (D2-136)
         ox = HG.pack_ox(here, a.get("lead"))
         if ox is None:
-            raise Refused("to lead a pack ox you need an ox here and a harness in your hands")
+            raise Refused("to lead a pack ox you need an ox here and a harness in your hands", code="short")
         if not HG.own_or_free(here, ox):                                       # another's ox: allowed and seen (D4-114)
             FM.beasts_note(here, {"animals": {"oxen": 1}})
     load, cap = LF.load_here(here), HG.capacity_here(here, track, oxen=1 if ox else None)
@@ -1736,7 +1741,7 @@ def _travel(here, mind, a, party):
         cart = any(ITEMS[i].get("track") for i, q in here.carried().items() if q >= 1)
         raise Refused(f"you carry {math.ceil(load * 10 - 1e-9) / 10:g} weight; you can carry {cap:g} on this road, so set down "
                       f"at least {math.ceil((load - cap) * 10 - 1e-9) / 10:g}"
-                      + (" (a cart needs a road with a track, and this one has none)" if cart and not track else ""))
+                      + (" (a cart needs a road with a track, and this one has none)" if cart and not track else ""), code="too_heavy")
     morning = str(a.get("when") or "").lower() == "morning"
     if morning:                                                               # set off in the morning, in by nightfall (D4-67)
         here.today().setdefault("travel_morning", {})[here.name] = to
@@ -1758,7 +1763,7 @@ def _travel(here, mind, a, party):
 def _watch(here, mind, a, party):
     who = here.person(a.get("person") or a.get("to") or a.get("target"))
     if who is None or who == here.name:
-        raise Refused(f"there is nobody called {a.get('person')!r} here to watch")
+        raise Refused(f"there is nobody called {a.get('person')!r} here to watch", code="not_here")
     here.today()["watch"][here.name] = who
     return f"You spend the day working beside {who}, watching how they do things."
 
@@ -1767,11 +1772,11 @@ def _teach(here, mind, a, party):
     to = here.person(a.get("to"))
     tech = KN.resolve(a.get("what"), packs=here.packs)
     if to is None or to == here.name:
-        raise Refused(f"there is nobody called {a.get('to')!r} here to teach")
+        raise Refused(f"there is nobody called {a.get('to')!r} here to teach", code="not_here")
     if tech is None:
-        raise Refused(f"{a.get('what')!r} is not something you can teach")
+        raise Refused(f"{a.get('what')!r} is not something you can teach", code="unclear")
     if KN.level(mind, tech) != "known":
-        raise Refused(f"you do not know {KN.label(tech)} well enough to teach it")
+        raise Refused(f"you do not know {KN.label(tech)} well enough to teach it", code="not_able")
     here.today()["teach"].append({"by": here.name, "to": to, "tech": tech})
     return f"You set aside time to teach {to} {KN.label(tech)}; it happens if {to} also sets aside time to learn."
 
@@ -1780,9 +1785,9 @@ def _learn(here, mind, a, party):
     frm = here.person(a.get("from"))
     tech = KN.resolve(a.get("what"), packs=here.packs)
     if frm is None or frm == here.name:
-        raise Refused(f"there is nobody called {a.get('from')!r} here to learn from")
+        raise Refused(f"there is nobody called {a.get('from')!r} here to learn from", code="not_here")
     if tech is None:
-        raise Refused(f"{a.get('what')!r} is not something you can learn")
+        raise Refused(f"{a.get('what')!r} is not something you can learn", code="unclear")
     here.today()["learn"].append({"by": here.name, "from": frm, "tech": tech})
     return f"You set aside time to learn {KN.label(tech)} from {frm}; it happens if {frm} also sets aside time to teach."
 
@@ -1798,12 +1803,12 @@ def _attack(here, mind, a, party):
     bid = here.building(tgt)
     if bid:
         if bid in here.homes_here():
-            raise Refused("that is your own house")
+            raise Refused("that is your own house", code="not_able")
         here.today()["fights"].append({"kind": "raid", "by": here.name, "building": bid, "node": here.node, "aim": aim})
         if aim == "hurt":                                                      # D4-101: break in and set on those inside
             return f"You make ready to break into {BL.name_of(here, bid)} tonight and set on those inside."
         return f"You make ready to break into {BL.name_of(here, bid)} tonight."
-    raise Refused(f"no person or building called {tgt!r} here")
+    raise Refused(f"no person or building called {tgt!r} here", code="not_here")
 
 
 def _guard(here, mind, a, party):
@@ -1817,7 +1822,7 @@ def _guard(here, mind, a, party):
         hid = HG.herd_meant(here, at)
         pid = _parcel_named(here, at) if hid is None else HG.herd_parcel(here, hid)
         if pid is None:
-            raise Refused(f"there is no building, place or herd called {at!r} here to watch over")
+            raise Refused(f"there is no building, place or herd called {at!r} here to watch over", code="not_here")
         name = HG.herd_names(here)[hid] if hid else here.parcels()[pid]["name"]
         if when == "day":
             w_ = here.today()["worked"].setdefault(here.name, [])
@@ -1855,7 +1860,7 @@ def _fire(here, mind, a, party):
     need, have = float(here.p["heat"]["open"]), FL.heat_of(here.carried())
     if have + 1e-9 < need:
         raise Refused(f"a fire in the open takes {need:g} heat from what you carry ({FL.fuel_words(need)}); "
-                      f"you carry {show(have)} heat of fuel")
+                      f"you carry {show(have)} heat of fuel", code="short")
     here.today().setdefault("fire", {})[here.name] = True
     return f"You mean to light a fire tonight if you sleep out ({need:g} heat: {FL.fuel_words(need)})."
 
@@ -1924,13 +1929,13 @@ def _units(x) -> int:
     try:
         return max(1, int(float(x if x is not None else 1)))
     except (TypeError, ValueError):
-        raise Refused("units must be a number")
+        raise Refused("units must be a number", code="unclear")
 
 
 def _here_person(here, x, what="person"):
     who = here.person(x)
     if who is None or who == here.name:
-        raise Refused(f"there is nobody called {x!r} here")
+        raise Refused(f"there is nobody called {x!r} here", code="not_here")
     return who
 
 
@@ -1941,9 +1946,9 @@ def _grown(here, who) -> bool:
 def _partner(here, mind, a, party):
     who = _here_person(here, a.get("with") or a.get("person"))
     if not _grown(here, here.name) or not _grown(here, who):
-        raise Refused(f"{who} is a child")
+        raise Refused(f"{who} is a child", code="not_able")
     if here.body(here.name)["partner"] == who:
-        raise Refused(f"{who} is your partner already")
+        raise Refused(f"{who} is your partner already", code="already")
     here.today().setdefault("partner", []).append({"by": here.name, "with": who})
     return f"You chose {who} as your partner; it is so if {who} chooses you too today."
 
@@ -1951,7 +1956,7 @@ def _partner(here, mind, a, party):
 def _part(here, mind, a, party):
     who = here.body(here.name)["partner"]
     if not who:
-        raise Refused("you have no partner")
+        raise Refused("you have no partner", code="not_now")
     here.apply("partner", person=here.name, other=who, on=False)
     here.event("household", f"{here.name} and {who} have parted", actor=here.name, target=who, salience=0.6, tags=["family"],
                concerns=[who])
@@ -1965,18 +1970,18 @@ def _try(here, mind, a, party):
         if mate and mate in here.people(me=False):                          # days of a run was refused as "nobody called None")
             x = mate
         else:
-            raise Refused('say who with: "with": a grown person of the other sex here' + (f" (your partner {mate} is not here)" if mate else ""))
+            raise Refused('say who with: "with": a grown person of the other sex here' + (f" (your partner {mate} is not here)" if mate else ""), code="unclear")
     who = _here_person(here, x)
     me, them = here.body(here.name), here.body(who)
     if not me["sex"] or me["sex"] == them["sex"]:
-        raise Refused("a child needs a man and a woman")
+        raise Refused("a child needs a man and a woman", code="not_able")
     if me["stage"] != "adult" or them["stage"] != "adult":
-        raise Refused("you must both be grown adults")
+        raise Refused("you must both be grown adults", code="not_able")
     woman = here.name if me["sex"] == "f" else who
     if LF.status(here, woman)["with_child"]:
-        raise Refused(f"{'you are' if woman == here.name else woman + ' is'} with child already")
+        raise Refused(f"{'you are' if woman == here.name else woman + ' is'} with child already", code="not_now")
     if woman == here.name and LF.status(here)["gap"]:
-        raise Refused("you gave birth lately and cannot conceive yet")
+        raise Refused("you gave birth lately and cannot conceive yet", code="not_now")
     units = _units(a.get("units"))
     here.today().setdefault("try", []).append({"by": here.name, "with": who, "units": units})
     return f"You spent {units} unit{'s' if units > 1 else ''} trying for a child with {who}; it counts only if {who} tries with you today."
@@ -1989,19 +1994,19 @@ def _care(here, mind, a):
     if who is None and len(young) == 1 and not x:
         who = young[0]
     if who not in young:
-        raise Refused(f"there is no child called {x!r} here" + (f"; the children here: {', '.join(young)}" if young else ""))
+        raise Refused(f"there is no child called {x!r} here" + (f"; the children here: {', '.join(young)}" if young else ""), code="not_here")
     gift, bits = {"by": here.name}, []                                         # food from one's hands, and a sentence passed on (D4-64)
     item = a.get("item")
     if item:
         if item not in ITEMS or not float(ITEMS[item]["food"]):
-            raise Refused(f"{item!r} is not food")
+            raise Refused(f"{item!r} is not food", code="unclear")
         have = float(here.carried().get(item, 0.0))
         if have <= 1e-9:                                                       # where it is, as move says it (W-111: World 0b's live
             where = [(c, here.contents(c).get(item, 0.0)) for c in here.takeable() if c != here.hands]   # check, 16 such refusals)
             where = [(c, q) for c, q in where if q > 1e-9]
             raise Refused(f"you carry no {item}: a child is fed from your hands" + (
                 "; " + ", ".join(f"{SR.store_name(here, c)} holds {show(q)}" for c, q in where)
-                + f" (take it into your hands first: move {item} to your hands)" if where else ""))
+                + f" (take it into your hands first: move {item} to your hands)" if where else ""), code="short")
         qty = min(have, float(a.get("qty") or have))
         gift.update(item=item, qty=qty)
         bits.append(f"you mean to give {who} {show(qty)} {item} tonight")
@@ -2025,12 +2030,12 @@ def _name_thing(here, a):
     """Naming a group of beasts or a thing by its tag (D4-68): the name is known to the namer, everyone here and the household."""
     new = " ".join(str(a.get("as") or "").split())[:40]
     if not new:
-        raise Refused('say the name in "as"')
+        raise Refused('say the name in "as"', code="unclear")
     x = a.get("thing") or a.get("what") or a.get("at")
     tag = here.tag_of(x)
     tag = HG.herd_tag(here, x) if tag is None else tag                         # a herd here meant by its name
     if not tag or not (HG.tagged_here(here, tag) or here.tagged_here(tag)):
-        raise Refused(f"there is nothing here tagged or called {x!r} that you know of; name a group of beasts or a thing here by its tag")
+        raise Refused(f"there is nothing here tagged or called {x!r} that you know of; name a group of beasts or a thing here by its tag", code="not_here")
     who = here.give_name(tag, new)
     here.event("name", f"{here.name} named {tag} {new}", actor=here.name, salience=0.2, sense="sound")
     others = [m for m in who if m != here.name]
@@ -2042,35 +2047,35 @@ def _name(here, mind, a, party):
         return _name_thing(here, a)
     hh = here.household()
     if hh is None:
-        raise Refused("you belong to no household")
+        raise Refused("you belong to no household", code="not_allowed")
     members = here.institution(hh)["members"]
     pick = lambda x: next((m for m in members if m.lower() == str(x or "").strip().lower()), None)
     dead = lambda x: (mind.kin().get(x) or {}).get("alive") is False             # dead, as one knows it (D4-95; the engine's
                                                                                 # succession counts only the living either way)
     if a.get("heir"):
         if here.head(hh) != here.name:
-            raise Refused(f"only the head of {here.institution(hh)['name']} names its heir")
+            raise Refused(f"only the head of {here.institution(hh)['name']} names its heir", code="not_allowed")
         who = pick(a["heir"])
         if who is None or who == here.name:
-            raise Refused(f"{a['heir']!r} is not of your household")
+            raise Refused(f"{a['heir']!r} is not of your household", code="not_allowed")
         if dead(who):
-            raise Refused(f"{who} is dead: only the living can head a household")
+            raise Refused(f"{who} is dead: only the living can head a household", code="not_able")
         here.apply("office", inst=hh, field="heir", value=who, by=here.name)
         return f"You named {who} to head {here.institution(hh)['name']} after you."
     if a.get("head"):
         sc = here.household_rules()["succession"]
         if not sc:
-            raise Refused("the household has a head; only when a head has died do its members name the next")
+            raise Refused("the household has a head; only when a head has died do its members name the next", code="not_now")
         if not _grown(here, here.name) or here.body(here.name)["stage"] == "youth":
-            raise Refused("only the grown members name the head")
+            raise Refused("only the grown members name the head", code="not_allowed")
         who = pick(a["head"])
         if who is None:
-            raise Refused(f"{a['head']!r} is not of your household")
+            raise Refused(f"{a['head']!r} is not of your household", code="not_allowed")
         if dead(who):
-            raise Refused(f"{who} is dead: only the living can head a household")
+            raise Refused(f"{who} is dead: only the living can head a household", code="not_able")
         here.apply("office", inst=hh, field="named", value=who, by=here.name)
         return f"You named {who} as the head of {here.institution(hh)['name']}; the one most named heads it."
-    raise Refused('say "heir" or "head"' + (', or "thing" and "as" to name a group of beasts or a thing'))
+    raise Refused('say "heir" or "head"' + (', or "thing" and "as" to name a group of beasts or a thing'), code="unclear")
 
 
 def _meet(here, mind, a, party):
@@ -2079,7 +2084,7 @@ def _meet(here, mind, a, party):
     bid = here.building(at)
     pid = None if bid else here.parcel(at)
     if bid is None and pid is None:
-        raise Refused(f"say where to meet: a building or a place here, not {at!r}")
+        raise Refused(f"say where to meet: a building or a place here, not {at!r}", code="unclear")
     name = BL.name_of(here, bid) if bid else here.parcels()[pid]["name"]
     about = " ".join(str(a.get("about") or "").split())[:160]
     here.apply("set", ref=("building", bid) if bid else ("parcel", pid), field="meeting",
@@ -2093,21 +2098,21 @@ def _meet(here, mind, a, party):
 def _come(here, mind, a, party):
     m = here.meeting_today()
     if m is None:
-        raise Refused("no meeting has been called here for this morning")
+        raise Refused("no meeting has been called here for this morning", code="not_here")
     return f"You went to the meeting at {m['at']} this morning."
 
 
 def _order(here, mind, a, party):
     hh = here.household()
     if hh is None or here.head(hh) != here.name:
-        raise Refused("only the head of a household sets its children's work")
+        raise Refused("only the head of a household sets its children's work", code="not_allowed")
     what = str(a.get("what") or "").strip().lower()
     if what in ("nothing", "none", "rest", ""):
         here.apply("office", inst=hh, field="order", value=None, by=here.name)
         return "Your household's children do no work now."
     tech = KN.resolve(what, None, packs=here.packs)
     if tech not in LIFE["children_work"]:
-        raise Refused(f"children can do only {', '.join(t for t in LIFE['children_work'] if PK.on(TECHNIQUES[t], here.packs))}")
+        raise Refused(f"children can do only {', '.join(t for t in LIFE['children_work'] if PK.on(TECHNIQUES[t], here.packs))}", code="not_able")
     at = a.get("at")
     if at:
         _site(here, mind, tech, at)                                           # a place here it can be done

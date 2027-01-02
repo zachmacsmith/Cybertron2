@@ -264,10 +264,10 @@ def tend(here, bid) -> str:
     wait = [c for c in lots(here.at_building(bid), bid, done=False).values() if PROCESSES[c["lot"]["process"]].get("fire")]
     if not wait:
         if lots(here.at_building(bid), bid):
-            raise Refused(f"nothing is smoking in {nm}: what hangs there is done, and needs no fire")
-        raise Refused(f"nothing is hanging in the smoke in {nm}: hang a lot first (make smoke fish, or smoke meat)")
+            raise Refused(f"nothing is smoking in {nm}: what hangs there is done, and needs no fire", code="not_now")
+        raise Refused(f"nothing is hanging in the smoke in {nm}: hang a lot first (make smoke fish, or smoke meat)", code="not_now")
     if (BL.kept(here, bid, "smoke") or {}).get("tended") == here.day:
-        raise Refused(f"the fire in {nm} is already tended for tonight")
+        raise Refused(f"the fire in {nm} is already tended for tonight", code="already")
     need, fed = fuel_tonight(here.at_building(bid), bid), ""
     short = need - fuel_have(here, bid)
     if short > 1e-9:
@@ -297,13 +297,13 @@ def take_down(here, bid, item=None, qty=None, to=None, units=None) -> tuple:
     mine = here.household()
     on = [(cid, c) for cid, c in lots(here.at_building(bid), bid, done=True).items() if done_kg(c) > 1e-6 and (item is None or c["lot"]["into"] == item)]
     if not on:
-        raise Refused(f"nothing done hangs in {nm} to take down" + (f" ({item})" if item else ""))
+        raise Refused(f"nothing done hangs in {nm} to take down" + (f" ({item})" if item else ""), code="not_now")
     own = [(cid, c) for cid, c in on if c["lot"].get("household") == mine or c["lot"].get("by") == here.name]
     if not own:
         c = on[0][1]
         who = c["lot"].get("by")
         raise Refused(f"the {c['lot']['into']} on the racks in {nm} is {who}'s" + (f", of {c['lot']['household']}" if c["lot"].get("household") else "")
-                      + ": take it by name (take) if you mean to")
+                      + ": take it by name (take) if you mean to", code="not_allowed")
     if to is None:
         dst = BL.store_of(here, bid)
         dname = "into its store"
@@ -321,7 +321,7 @@ def take_down(here, bid, item=None, qty=None, to=None, units=None) -> tuple:
         here.apply("transfer", src=cid, dst=dst, item=c["lot"]["into"], qty=q)
         got += q
     if got <= 1e-9:
-        raise Refused("nothing taken down")
+        raise Refused("nothing taken down", code="not_now")
     what = " and ".join(sorted({c["lot"]["into"] for _, c in own}))
     return got, f"You took down {_n(got)} kg of {what} from the racks in {nm} {dname} ({round(got / WORK['take down'], 2):g} units of work)."
 
@@ -573,7 +573,7 @@ def salt(here, tech, bid, kg) -> str:
     want = float(kg)
     kg = round(min(want, have_i, have_s / per), 4)
     if kg <= 1e-6:
-        raise Refused(f"there is no {item} to hand" if have_i <= 1e-9 else f"there is no salt to hand: it takes 1 kg of salt to {1 / per:g} of {item}")
+        raise Refused(f"there is no {item} to hand" if have_i <= 1e-9 else f"there is no salt to hand: it takes 1 kg of salt to {1 / per:g} of {item}", code="short")
     nm = BL.name_of(here, bid) if bid else None
     start = SR.drew_reset(here)
     AC.consume(here, {item: kg, "salt": round(kg * per, 4)}, 1.0, None)

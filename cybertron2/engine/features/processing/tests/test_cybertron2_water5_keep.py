@@ -34,7 +34,7 @@ def smokehouse(parcel="mb_green", household="Reed", structure="wattle", wood=10,
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def hand(w, who, **goods):
@@ -225,7 +225,7 @@ def test_a_neighbour_pays_to_use_it_and_its_batch_waits_for_them():
     hand(w, "Hamo", meat=40)
     r = do(w, "Hamo", do="make", what="smoke meat")
     assert r.startswith("Refused") and "smoke racks" in r, r                  # the door barred: no racks he can use
-    oid_line = AG.make_offer(Here(w, "Odo"), Mind(w, "Odo"), {"to": "Hamo", "get": "4 meat"})   # the rent: 4 meat
+    oid_line = AG.make_offer(Here(w, "Odo"), Mind(w, "Odo"), {"to": "Hamo", "get": "4 meat"}).text   # the rent: 4 meat
     oid = next(o for o, x in w.s["offers"].items() if x["by"] == "Odo" and x["open"])
     assert "Refused" not in oid_line
     r = do(w, "Hamo", do="accept", offer=oid)

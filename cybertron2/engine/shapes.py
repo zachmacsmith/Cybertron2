@@ -22,6 +22,7 @@ from cybertron2.engine.here import Refused
 from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine import packs as PK
+from cybertron2.engine import results as RS
 from cybertron2.engine.data import TECHNIQUES
 
 # Each shape: its arguments, the grammar line, the registry handlers its faces map to (face word -> verb), and which technique verbs
@@ -168,7 +169,7 @@ def _lesson(here, mind, a, face) -> dict:
     if face is None:                                                         # the two faces as the prompt says them (L-189)
         from cybertron2.engine import iface as IF, verbs as V
         said = [IF.args_words(here, f["args"], do=f["word"]) for v in ("teach", "learn") for f in V.VERB[v]["iface"] if f.get("word")]
-        raise Refused("say the lesson as " + " or ".join(said))
+        raise Refused("say the lesson as " + " or ".join(said), code="unclear")
     rest = {k: v for k, v in a.items() if k not in PEOPLE_KEYS + CRAFT_KEYS}
     out = {**rest, "do": face, ("to" if face == "teach" else "from"): who or a.get("with") or a.get("person") or a.get("to")
            or a.get("from")}
@@ -264,7 +265,7 @@ def normalize(here, mind, a) -> dict:
     a = _keys(a)
     do = str(a.get("do") or "").strip().lower()
     if not do:
-        raise Refused('name the craft or the act in "do"')
+        raise Refused('name the craft or the act in "do"', code="unclear")
     if do in SHAPES and do in ("gather", "make", "work", "build") and not a.get("what"):   # the craft in another field ("thing")
         x = next((a[k] for k in ("thing", "craft", "line", "technique") if a.get(k) and craft_in(mind, a[k])), None)
         if x is not None:
@@ -343,9 +344,9 @@ def normalize(here, mind, a) -> dict:
             if fw and fw[0] in FACE and fw[0] not in SHAPES:                 # a face's act said as the craft ("gather", "check the
                 return normalize(here, mind, {**{k: v for k, v in a.items() if k != "what"}, "do": what})   # snares"): that act
             if t is None:
-                raise Refused(f"you know no way to {do} called {a.get('what')!r}. Yours: {_nearest(mind, what) or 'none yet'}")
+                raise Refused(f"you know no way to {do} called {a.get('what')!r}. Yours: {_nearest(mind, what) or 'none yet'}", code="unknown")
             return {**a, "do": TECHNIQUES[t]["verb"], "what": t}
-        raise Refused(f'say what to {do} in "what" (a craft you know)')
+        raise Refused(f'say what to {do} in "what" (a craft you know)', code="unclear")
     if do in ("door", "gap"):
         return _door(a) if do == "door" else {**a, "do": "set", "thing": do}
     if do in FACE and do not in KEEP:                                        # a face word on its own: lift, check, lay, put ...
@@ -385,10 +386,10 @@ def normalize(here, mind, a) -> dict:
         rest = do.split(" ", 1)[1] if " " in do else ""                      # a word of one's own first: "cut firewood"
         t = resolve(mind, rest) if rest else None
         if t is None:
-            raise Refused(f"you know no craft called {a.get('do')!r}. Your crafts: {_nearest(mind, do) or 'none yet'}")
+            raise Refused(f"you know no craft called {a.get('do')!r}. Your crafts: {_nearest(mind, do) or 'none yet'}", code="unknown")
     v = TECHNIQUES[t]["verb"]
     if v == "modifier":
-        raise Refused(f"{a.get('do')!r} is a way of doing another craft: name the craft, with this as its way")
+        raise Refused(f"{a.get('do')!r} is a way of doing another craft: name the craft, with this as its way", code="unclear")
     return {**a, "do": v, "what": t}
 
 
@@ -486,7 +487,8 @@ MEMORY_FIELDS = ("memory", "keep", "drop")            # the reply's fields for t
 def reply_fields(reply) -> tuple:
     """(reply, notes): acts whose "do" names a field of the reply format rather than an act ({"do": "say", "to": "everyone",
     "text": ...}; World 0b's "say" among the actions, L-189) moved into that field, read from the reply schema (prompt.SCHEMA):
-    its item's properties from the act's fields, a field the act left out from its one other word; the notes say what was moved."""
+    its item's properties from the act's fields, a field the act left out from its one other word; the notes, results of the day
+    (results.came), say what was moved."""
     from cybertron2.engine import verbs as V
     from cybertron2.engine.prompt import SCHEMA
     if not isinstance(reply, dict) or not isinstance(reply.get("actions"), list):
@@ -516,6 +518,6 @@ def reply_fields(reply) -> tuple:
                 keep.append(a)
                 continue
             out[field] = list(out.get(field) or []) + [val] if spec.get("type") == "array" else val
-        notes.append(f'(Your "{a.get("do")}" among the actions was read as the reply\'s "{field}": put it there, not in "actions".)')
+        notes.append(RS.came(f'(Your "{a.get("do")}" among the actions was read as the reply\'s "{field}": put it there, not in "actions".)'))
     out["actions"] = keep
     return out, notes

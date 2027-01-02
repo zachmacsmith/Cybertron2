@@ -683,12 +683,12 @@ def pick_scare(here, y, a=None) -> dict:
         if have(s):
             return s
         if s.get("home_fittings"):
-            raise Refused(f"a watch with {s['with']} needs a dog at home, and you keep no dog")
-        raise Refused(f"a watch with {s['with']} needs " + ", ".join(f"{q:g} {i}" for i, q in s["uses"].items()) + " to hand")
+            raise Refused(f"a watch with {s['with']} needs a dog at home, and you keep no dog", code="not_here")
+        raise Refused(f"a watch with {s['with']} needs " + ", ".join(f"{q:g} {i}" for i, q in s["uses"].items()) + " to hand", code="short")
     for s in scares:
         if have(s):
             return s
-    raise Refused("you have nothing to scare them off with: wood for a fire, clappers, a horn, or a dog at home")
+    raise Refused("you have nothing to scare them off with: wood for a fire, clappers, a horn, or a dog at home", code="short")
 
 
 def watch(here, pid, y, place_name, a=None) -> str:

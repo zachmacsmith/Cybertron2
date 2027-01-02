@@ -517,7 +517,7 @@ def _ch_crossing(w, today, name, e, a):
 def _ch_take(w, today, name, e, a):
     c = w.s["containers"].get(e["thing"])
     if not c:
-        raise Refused("it is gone")
+        raise Refused("it is gone", code="not_here")
     cap = HG.capacity(w, name, w.s["roads"][e["road"]].get("track", False))
     took = []
     for item, q in sorted(c["goods"].items(), key=lambda kv: ITEMS[kv[0]]["weight"]):
@@ -542,7 +542,7 @@ def _ch_take(w, today, name, e, a):
 def _ch_bury(w, today, name, e, a):
     c = w.s["containers"].get(e["thing"])
     if not c or not c.get("body"):
-        raise Refused("there is no body to bury")
+        raise Refused("there is no body to bury", code="not_here")
     DE.by_the_road(w, e["road"], e["thing"], w.d)
     return f"You buried {c['of']} by the road."
 
@@ -589,10 +589,10 @@ def _ch_give(w, today, name, e, a):
     other = [x for p in e["parties"] for x in p if x != name]
     to = next((x for x in other if x.lower() == str(a.get("to") or "").lower()), None)
     if not to:
-        raise Refused(f"there is nobody called {a.get('to')!r} in the meeting")
+        raise Refused(f"there is nobody called {a.get('to')!r} in the meeting", code="not_here")
     item, q = str(a.get("item") or "").lower(), float(a.get("qty") or 0)
     if w.goods(w.hands(name)).get(item, 0.0) + 1e-9 < q or q <= 0:
-        raise Refused(f"you carry only {w.goods(w.hands(name)).get(item, 0.0):g} {item}")
+        raise Refused(f"you carry only {w.goods(w.hands(name)).get(item, 0.0):g} {item}", code="short")
     w.apply("transfer", e["road"], src=w.hands(name), dst=w.hands(to), item=item, qty=q)
     return f"You gave {q:g} {item} to {to}."
 

@@ -55,13 +55,13 @@ def the(day, agent, want, wave=None):
 def work(w, who, a):
     here, mind = Here(w, who), Mind(w, who)
     a2 = SH.quiet(here, a)
-    return V.do(here, mind, a2), V.cost(here, a2)
+    return V.do(here, mind, a2).text, V.cost(here, a2)
 
 
 def evening(w, who, a, left=4):
     out = []
     EVN.apply(w, who, {"actions": [a]}, {who: "x"}, [who], out, left, {})
-    return out[-1]
+    return out[-1].text
 
 
 # ---------------------------------------------------------------------- fault 1: rules, D2-339's grammar (fields, not words)
@@ -69,7 +69,7 @@ def rules(w, who, *xs):
     """Rules as the reply's own field sets them (D2-339), at the evening."""
     out = []
     EVN.apply(w, who, {"rules": list(xs)}, {who: "x"}, [who], out, 0, {})
-    return out
+    return [x.text for x in out]
 
 
 def test_the_runs_rule_attempts_are_refused_naming_the_field():
@@ -269,7 +269,7 @@ def test_day_9s_run_offers_the_run_rows_and_the_weirs_catch_is_seen_carried_home
     assert any(t.startswith("dark eels moving in the slack water under the banks of the Isel") for t in got), got
     assert any(t.startswith("an eel run in the Isel") for t in got), got
     w = at(OLD, "d9.talk.0")                                                    # Peter empties the weir (his day 9), then is seen
-    r = V.do(Here(w, "Peter"), Mind(w, "Peter"), {"do": "tend", "what": "weir", "at": "the Isel"})
+    r = V.do(Here(w, "Peter"), Mind(w, "Peter"), {"do": "tend", "what": "weir", "at": "the Isel"}).text
     assert r.startswith("You emptied the weir's traps at the Isel"), r
     from cybertron2.engine.features.wild import api as RV
     seen = []

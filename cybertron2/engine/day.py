@@ -18,6 +18,7 @@ import os
 import time
 from dataclasses import dataclass
 
+from cybertron2.engine import results as RS
 from cybertron2.engine import minds as MD
 from cybertron2.engine import fuel as FL
 from cybertron2.engine.features.roads import api as RD
@@ -318,69 +319,69 @@ def talk(w, names, replies, results) -> dict:
         here, mind = Here(w, n), Mind(w, n)
         for x in [x for x in (r.get("say") or []) if isinstance(x, dict) and str(x.get("text", "")).strip()][:MAX_SAY]:
             text, to = str(x["text"])[:600], str(x.get("to") or "everyone")
-            said = sum(1 for y in results[n] if y.startswith("You said ("))
+            said = RS.count(results[n], "said")
             if (said + 1) * int(w.p["say_units"]) > here.can().units:
-                results[n].append("Refused: say: speaking takes a unit of work, and you have none left for it today")
+                results[n].append(RS.refused("say", "speaking takes a unit of work, and you have none left for it today", "no_units", "said"))
                 continue
             bid = here.building(to) if to.lower() not in ("everyone", "all", "the town", "town") else None
             if bid and "access" not in here.rights(("building", bid)):
-                results[n].append(f"Refused: say: you have no access to {here.buildings()[bid]['name']}")
+                results[n].append(RS.refused("say", f"you have no access to {here.buildings()[bid]['name']}", "not_allowed", "said"))
                 continue
             hearers = [m for m in here.people(me=False) if m in names and (not bid or "access" in here.rights(("building", bid), m))]
             where = f"in {here.buildings()[bid]['name']}" if bid else "to everyone"
             for m in hearers:
                 box[m]["also"].append(MD.hears(w, m, n, text, "aloud", where))
             _mentions(w, here, n, hearers, text)
-            results[n].append(f"You said ({where}): {text}")
+            results[n].append(RS.said(where, text))
             here.event("speech", f"{n} spoke {where}", actor=n, salience=0.1, sense="sound", about=[f"building:{bid}"] if bid else [])
         for t in [t for t in (r.get("tell") or []) if isinstance(t, dict)][:MAX_SAY]:
             text, to = str(t.get("text", ""))[:600], here.person(t.get("to"))
             if to and to not in names and w.s["people"][to]["stage"] == "child":
-                results[n].append(f"Refused: tell: {to} is a child and takes no part in the talk; say it aloud, or tell someone else")
+                results[n].append(RS.refused("tell", f"{to} is a child and takes no part in the talk; say it aloud, or tell someone else", "not_able", "told"))
                 continue
             if not to or to not in names or to == n:
-                results[n].append(f"Refused: tell: nobody called {t.get('to')!r} is here to hear you")
+                results[n].append(RS.refused("tell", f"nobody called {t.get('to')!r} is here to hear you", "not_here", "told"))
                 continue
             lim = w.s["people"][n]["messages"]
-            sent = sum(1 for y in results[n] if y.startswith("You told "))
+            sent = RS.count(results[n], "told")
             if sent >= lim:
-                results[n].append(f"Refused: tell: you have sent your {lim} private messages for today: 0 left, so every further tell "
-                                  "today will fail too; the count resets tomorrow")
+                results[n].append(RS.refused("tell", f"you have sent your {lim} private messages for today: 0 left, so every further tell "
+                                             "today will fail too; the count resets tomorrow", "too_many", "told"))
                 continue
             box[to]["heard"].append(MD.hears(w, to, n, text, "told"))
             _mentions(w, here, n, [to], text)
-            results[n].append(f"You told {to}: {text}" + (" (That was your last private message today.)" if sent + 1 >= lim else ""))
+            results[n].append(RS.told(to, text, last=sent + 1 >= lim))
         for x in [x for x in (r.get("explain") or []) if isinstance(x, dict)][:2]:
             to, tech = here.person(x.get("to")), KN.resolve(x.get("what"), packs=w.packs)
             if not to or to not in names or tech is None:
-                results[n].append(f"Refused: explain: {x.get('to')!r} or {x.get('what')!r} not found")
+                results[n].append(RS.refused("explain", f"{x.get('to')!r} or {x.get('what')!r} not found", "not_here", "explained"))
                 continue
             if KN.level(mind, tech) != "known":
-                results[n].append(f"Refused: explain: you do not know {KN.label(tech)} well enough to explain it")
+                results[n].append(RS.refused("explain", f"you do not know {KN.label(tech)} well enough to explain it", "not_able", "explained"))
                 continue
             if KN.level(Mind(w, to), tech) in ("rough", "capable", "known"):
-                results[n].append(f"Refused: explain: {to} already has more than a rough idea of {KN.label(tech)}")
+                results[n].append(RS.refused("explain", f"{to} already has more than a rough idea of {KN.label(tech)}", "already", "explained"))
                 continue
             here.apply("learn", person=to, tech=tech, level="rough", source=f"{n} explained it")
-            results[n].append(f"You explained {KN.label(tech)} to {to}.")
+            results[n].append(RS.Result("explained", f"You explained {KN.label(tech)} to {to}.", facts={"to": to, "craft": tech}))
             box[to]["also"].append(MD.hears(w, to, n, KN.label(tech), "explained"))
         for o in [o for o in (r.get("offers") or []) if isinstance(o, dict)][:3]:
             kid = here.person(o.get("to"))
             if kid and kid not in names and w.s["people"][kid]["stage"] == "child":
                 guardian = _guardian(w, kid, names, w.at(n))                  # an offer to a child goes to its parent (D4-55)
                 if guardian is None:
-                    results[n].append(f"Refused: offer: {kid} is a child, and no parent of {kid}'s is here to take the offer")
+                    results[n].append(RS.refused("offer", f"{kid} is a child, and no parent of {kid}'s is here to take the offer", "not_here", "offered"))
                     continue
-                results[n].append(f"{kid} is a child: your offer goes to {kid}'s parent, {guardian}.")
+                results[n].append(RS.came(f"{kid} is a child: your offer goes to {kid}'s parent, {guardian}."))
                 o = {**o, "to": guardian}
             try:
                 line = AG.make_offer(here, mind, o)
             except Refused as e:
-                results[n].append(f"Refused: offer: {e}")
+                results[n].append(RS.refused("offer", e, e.code, "offered"))
                 continue
             results[n].append(line)
-            if line.startswith("You offered "):
-                oid = line[len("You offered "):].split(":")[0]
+            oid = line.facts.get("offer")
+            if oid:
                 text = AG.offer_text(here, oid)
                 tgt = here.offer(oid)["to"]
                 for m in ([tgt] if tgt else [m for m in here.people(me=False) if m in names]):
@@ -516,7 +517,7 @@ def evening_step(w, names, results, budget, used, talk_log, openings, systems, b
     keys = {n: g[0] for n, g in gather.items()}
     left = {n: max(0, budget.get(n, 0) - used.get(n, 0)) for n in called}
     for n in called:
-        MD.showed(w, n, "evening_shown", [x for x in results[n] if not x.startswith(MEM.SPEECH)])
+        MD.showed(w, n, "evening_shown", RS.deeds(results[n]))
     texts = {}
     fold = [n for n in called if conv.ends(n, w.d) and w.d < w.days - 1] \
         if (w.spec or {}).get("memory_at_evening") else []                        # off by default: D4-80 (the evening's acts were lost)
@@ -620,7 +621,7 @@ def meeting_step(w, names, replies, results, talk_log, openings, systems, backen
                 for x in [x for x in (r.get("say") or []) if isinstance(x, dict) and str(x.get("text", "")).strip()][:MAX_SAY]:
                     line = f"{n}: {str(x['text'])[:600]}"
                     said.append(line)
-                    results[n].append(f"You said (at the meeting): {str(x['text'])[:600]}")
+                    results[n].append(RS.said("at the meeting", str(x["text"])[:600]))
                     for h in present:
                         if h != n:
                             MD.hears(w, h, n, str(x["text"])[:600], "at a meeting")
@@ -629,11 +630,11 @@ def meeting_step(w, names, replies, results, talk_log, openings, systems, backen
                     try:
                         line = AG.make_offer(Here(w, n), Mind(w, n), o)
                     except Refused as e:
-                        results[n].append(f"Refused: offer: {e}")
+                        results[n].append(RS.refused("offer", e, e.code, "offered"))
                         continue
                     results[n].append(line)
-                    if line.startswith("You offered "):
-                        oid = line[len("You offered "):].split(":")[0]
+                    oid = line.facts.get("offer")
+                    if oid:
                         EVN.witness(w, present, f"{n} offered {AG.offer_text(Here(w, n), oid)}")
                         said.append(f"{n} offered: {AG.offer_text(Here(w, n), oid)}")
                         spoke = True
@@ -749,12 +750,12 @@ def fuse_calls(w, today, woke, results, talk_log, openings, systems, backend, co
             replies.update(ask(texts))
     for n, x in woke.items():
         lines = FUS.answer(w, today, n, x, replies.get(n) or {})
-        results.setdefault(n, []).extend([("On the road: " if w.at(n) is None else "In the night: ") + y for y in lines])
+        results.setdefault(n, []).extend([y.worded(("On the road: " if w.at(n) is None else "In the night: ") + y.text) for y in lines])
     for e in meetings.values():
         for f in RD.settle_meeting(w, e):
             for n in (f.get("by"), f.get("target")):
                 if n:
-                    results.setdefault(n, []).append(f"On the road: {f['by']} set on {f['target']}: {f['outcome']}.")
+                    results.setdefault(n, []).append(RS.came(f"On the road: {f['by']} set on {f['target']}: {f['outcome']}."))
 
 
 CARRY = ("today", "names", "at_day", "systems", "openings", "users", "replies", "meta", "errors", "first", "results", "woken", "talk_log",
@@ -808,7 +809,10 @@ class Day:
 
     def carried(self) -> dict:
         """The fields the checkpoint keeps, those set so far."""
-        return {k: getattr(self, k) for k in CARRY if getattr(self, k) is not UNSET}
+        out = {k: getattr(self, k) for k in CARRY if getattr(self, k) is not UNSET}
+        if "results" in out:
+            out["results"] = {n: [x.json() for x in lines] for n, lines in out["results"].items()}
+        return out
 
 
 @dataclass
@@ -868,7 +872,7 @@ def decide_step(r: Run, d: Day, day: int):
     for n, plan in planned.items():
         d.replies[n], d.meta[n] = plan, {"sent": "(no morning call: planned at the hearth)"}
     d.first = {n: dict(d.replies[n]) for n in d.names}
-    d.results = {n: ([f"(Your reply could not be used, so you did nothing: {d.errors[n][:160]})"] if n in d.errors else []) for n in d.names}
+    d.results = {n: ([RS.Result("unread", f"(Your reply could not be used, so you did nothing: {d.errors[n][:160]})", ok=False, code="unclear")] if n in d.errors else []) for n in d.names}
     for n in d.names:
         d.replies[n], moved = SHAPES.reply_fields(d.replies[n])            # a reply field put among the acts (L-189)
         d.results[n] += moved
@@ -888,7 +892,7 @@ def talk_step(r: Run, d: Day, day: int):
     d.talked = set()
     if d.woken:                                                           # one wave of answers, then the evening (D4-65)
         texts = {n: TG.render(w, n, PR.talk_prompt(Here(w, n), Mind(w, n), b["heard"], b["also"], b["offers"], b["opened"], b["cards"],
-                                   sum(1 for x in d.results[n] if x.startswith("You told ")))) for n, b in d.woken.items()}
+                                   RS.count(d.results[n], "told"))) for n, b in d.woken.items()}
         rr, mm, ee = _parallel(lambda n: decide(w, n, texts[n], d.openings[n] + "\n\n" + texts[n], d.systems[n], backend, conv, d.woken[n],
                                                 kind="talk"),
                                {n: (n,) for n in d.woken}, workers, d.tally)
@@ -930,7 +934,7 @@ def work_step(r: Run, d: Day, day: int):
         f(w, d.plans)                                                    # with whom, declared (brief 4b §3.1)
     order = list(d.names)
     w.rng("order", day).shuffle(order)
-    spoke = {n: sum(1 for y in d.results[n] if y.startswith("You said (")) * int(w.p["say_units"]) for n in d.names}
+    spoke = {n: RS.count(d.results[n], "said") * int(w.p["say_units"]) for n in d.names}
     d.budget = {n: max(0, BO.can(w, n).units - spoke[n]) for n in d.names}
     d.used = {n: 0 for n in d.names}
     LB = w.p.get("labour") or {}
@@ -949,8 +953,8 @@ def work_step(r: Run, d: Day, day: int):
             a = SHAPES.quiet(here, a)                                   # the shapes: a craft or an act in "do" (D2-314)
             morning = str(a.get("do", "")).lower() == "travel" and str(a.get("when") or "").lower() == "morning"
             if morning and d.used[n] > 0:                                # setting off in the morning: the day's first act (D4-67)
-                d.results[n].append("Refused: travel: to set off in the morning, make it your first act; to go after the day's "
-                                  "work, set off at nightfall")
+                d.results[n].append(RS.refused("travel", "to set off in the morning, make it your first act; to go after the day's "
+                                               "work, set off at nightfall", "not_now"))
                 continue
             sig = json.dumps(a, sort_keys=True, default=str)
             if sig in refused_sig.setdefault(n, {}):                    # refused once today: not tried again (D4-97)
@@ -963,24 +967,25 @@ def work_step(r: Run, d: Day, day: int):
                 c = c2
             if d.used[n] + c > d.budget[n] + over_ok[n]:
                 if c and d.used[n] < d.budget[n] + over_ok[n]:
-                    d.results[n].append(f"Not done: {a.get('do')} {a.get('what') or ''}".rstrip() + f": it takes {c} units and you had "
-                                      f"{d.budget[n] + over_ok[n] - d.used[n]} left")
+                    d.results[n].append(RS.not_done(a.get("do"), f"{a.get('do')} {a.get('what') or ''}".rstrip(), c,
+                                                    d.budget[n] + over_ok[n] - d.used[n], today=False))
                 continue
             res = V.do(here, mind, a)
-            if res.startswith("Refused: travel: you carry"):
+            if res.code == "too_heavy":
                 d.heavy[n] = a
                 continue
-            if not res.startswith("Refused"):
+            if res.ok:
                 d.used[n] += c
+                res.units = c
                 if n in d.today.get("travel_morning", {}):
                     d.used[n] = d.budget[n]                                 # the day spent walking
                 d.results[n].append(res)
-            elif res in d.results[n]:
-                d.rep[n][res] = d.rep[n].get(res, 1) + 1
-                refused_sig[n][sig] = res
+                continue
+            refused_sig[n][sig] = res.text
+            if any(x.text == res.text for x in d.results[n]):
+                d.rep[n][res.text] = d.rep[n].get(res.text, 1) + 1
             else:
                 d.results[n].append(res)
-                refused_sig[n][sig] = res
     BK.spare_units(w, d.names, order, d.budget, d.used, d.results, d.replies,   # own rules and standing fallback, then the household's
                    skip={n for n in d.names if n in d.today["travel"] or n in d.heavy or n in d.today.get("travel_morning", {})})   # chores
     if d.heavy:                                                        # too heavy to set off: what to leave, and with whom (D4-32)
@@ -992,26 +997,27 @@ def work_step(r: Run, d: Day, day: int):
             d.talk_log[n].append({"wave": "lighten", "prompt": texts[n], "reply": lr.get(n) or {}, "usage": (lm.get(n) or {}).get("usage")})
             acts = lighten_acts(w, n, (lr.get(n) or {}).get("actions") or [])
             if not any(v == "travel" for _, v in acts):
-                d.results[n].append(f"You did not set off for {d.heavy[n].get('to')}: too heavy to carry.")
+                d.results[n].append(RS.Result("act", f"You did not set off for {d.heavy[n].get('to')}: too heavy to carry.", ok=False, code="too_heavy", verb="travel"))
             for x, v in acts:
                 res = V.do(Here(w, n), Mind(w, n), x)
                 d.results[n].append(res)
                 if v == "travel":
                     break
     for n in d.names:
-        d.results[n] = [(f"{x} (listed {d.rep[n][x]} times; tried once, not again)" if x.startswith("Refused") else f"{x} (x{d.rep[n][x]})")
-                      if x in d.rep[n] else x for x in d.results[n]]
+        d.results[n] = [x.worded(f"{x.text} (listed {d.rep[n][x.text]} times; tried once, not again)") if x.text in d.rep[n] else x
+                        for x in d.results[n]]
         if d.used[n] < d.budget[n]:                                          # units left are rest (D2-301)
             k = d.budget[n] - d.used[n]
-            d.results[n].append(f"You rested {k} unit{'s' if k != 1 else ''}.")
+            d.results[n].append(RS.Result("rested", f"You rested {k} unit{'s' if k != 1 else ''}.", facts={"units": k}))
         elif d.used[n] > d.budget[n]:
-            d.results[n].append(f"You pushed on {d.used[n] - d.budget[n]} unit{'s' if d.used[n] - d.budget[n] != 1 else ''} past your strength: "
-                              "it costs double food tonight, and you will be tired tomorrow.")
+            k = d.used[n] - d.budget[n]
+            d.results[n].append(RS.Result("pushed on", f"You pushed on {k} unit{'s' if k != 1 else ''} past your strength: it costs double "
+                                          "food tonight, and you will be tired tomorrow.", facts={"units": k}))
     for f in PKG.hook("day.after_acts"):                                  # after the day's acts (`day.after_acts`): the parties' hunts (4b §3.1)
         for n, lines in f(w).items():
-            d.results.setdefault(n, []).extend(lines)
+            d.results.setdefault(n, []).extend(RS.came(x) for x in lines)
     for n, lines in ST.settle_teaching(w, d.today).items():              # lessons, before the evening: talked over at it (D2-343)
-        d.results.setdefault(n, []).extend(lines)
+        d.results.setdefault(n, []).extend(RS.came(x) for x in lines)
     if d.today.get("travel_morning"):                                    # set off this morning: in by nightfall (D4-67)
         morning_departures(w, d.today)
     LY.routes(w, d.today)                                             # each one's day as a chain of parcels (D4-62)
@@ -1037,10 +1043,10 @@ def settle_step(r: Run, d: Day, day: int):
     """The day's settle step."""
     w = r.w
     d.today["partners"] = LF.settle(w, d.today)                             # partnerships both chose (D2-140)
-    d.today["children_work"] = {n: V.do(Here(w, n), Mind(w, n), act) for n, act in LF.children_orders(w).items()}   # the head's standing order (D2-148)
+    d.today["children_work"] = {n: V.do(Here(w, n), Mind(w, n), act).text for n, act in LF.children_orders(w).items()}   # the head's standing order (D2-148)
     d.settled = AG.settle(w)
     for n, lines in ST.settle_joins(w, d.today).items():                 # joins and partnerships after the evening (D2-343)
-        d.results.setdefault(n, []).extend(lines)
+        d.results.setdefault(n, []).extend(RS.came(x) for x in lines)
     ST.settle_thefts(w, d.today, d.attend)
     w.s["left"] = [x for x in w.s.get("left", []) if x["day"] >= day - 1] + [{**x, "day": day} for x in d.today["left"]]
 
@@ -1083,7 +1089,8 @@ def night_record_step(r: Run, d: Day, day: int):
         r.files["turns"].write(json.dumps({
             "day": day, "agent": n, "model": w.s["people"][n]["model"], "units": d.budget[n], "used": d.used[n], "at": d.at_day[n],
             "household": w.household_of(n), "prompt": m.get("sent", d.users[n]), "opening": m.get("opening"), "reply": d.first[n],
-            "thinking": m.get("thinking"), "talk": d.talk_log[n], "plan": d.plans[n], "attend": d.attend.get(n), "results": d.results[n],
+            "thinking": m.get("thinking"), "talk": d.talk_log[n], "plan": d.plans[n], "attend": d.attend.get(n), "results": [x.text for x in d.results[n]],
+            "outcomes": [{"kind": x.kind, **x.outcome()} for x in d.results[n]],
             "night": d.nights.get(n, []), "usage": m.get("usage"), "seconds": m.get("seconds"), "error": d.errors.get(n)}) + "\n")
         PC.close_day(w, n, d.results[n], d.nights.get(n, []))
 
@@ -1129,7 +1136,8 @@ def memory_step(r: Run, d: Day, day: int):
     d.extra_cost[0] = 0.0
     for n in set(d.talk_log) - set(d.names):                                # calls to travellers on the road
         files["turns"].write(json.dumps({"day": day, "agent": n, "model": w.s["people"][n]["model"], "on_road": True,
-                                         "talk": d.talk_log[n], "results": d.results.get(n, [])}) + "\n")
+                                         "talk": d.talk_log[n], "results": [x.text for x in d.results.get(n, [])],
+                                         "outcomes": [{"kind": x.kind, **x.outcome()} for x in d.results.get(n, [])]}) + "\n")
     files["days"].write(json.dumps(d.rec, default=str) + "\n")
     for f in files.values():
         f.flush()

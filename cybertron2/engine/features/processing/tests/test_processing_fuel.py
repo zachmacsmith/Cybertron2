@@ -30,7 +30,7 @@ def smokehouse(parcel="mb_green", household="Reed", structure="wattle", wood=60,
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def hand(w, who, **goods):

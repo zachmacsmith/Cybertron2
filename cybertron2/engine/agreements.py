@@ -16,6 +16,7 @@ from __future__ import annotations
 import re
 
 from cybertron2.engine.here import Refused, show
+from cybertron2.engine import results as RS
 from cybertron2.engine import acting as AC
 from cybertron2.engine import fuse as FUS
 from cybertron2.engine.features.farming import api as FM
@@ -64,7 +65,7 @@ def parse_legs(text, day, cal=None, *, packs) -> list:
         if not m:
             raise Refused(f"could not read {part!r}: write goods as '2 bread', a promise as '1 copper tool by day 10', payments as "
                           f"'2 grain every 3 days for 4 times', work as 'work 2 days' or 'work 2 days on the water wheel', land as "
-                          f"'2 plots of Long Field'")
+                          f"'2 plots of Long Field'", code="unclear")
         qty, item = float(m.group(1)), m.group(2).strip()
         item = item_of(item, packs)
         if m.group(3):
@@ -107,7 +108,7 @@ def _land(here, legs) -> None:
         if "plots" in leg:
             pid = here.parcel(leg["of"])
             if pid is None or here.parcels()[pid]["cover"] not in FM.LAND:
-                raise Refused(f"there is no field, pasture or meadow called {leg['of']!r} here")
+                raise Refused(f"there is no field, pasture or meadow called {leg['of']!r} here", code="not_here")
             leg["parcel"], leg["of"] = pid, here.parcels()[pid]["name"]
 
 
@@ -134,28 +135,29 @@ def _offer_goods(here, legs, party) -> str:
     return ""
 
 
-def make_offer(here, mind, o) -> str:
+def make_offer(here, mind, o) -> RS.Result:
     """An offer from the talk step (D2-25, D2-26): {to, give, get, lots?, for?, until?}. Returns the result line."""
     to_raw = str(o.get("to") or "anyone").strip()
     to = None if to_raw.lower() in ("anyone", "all", "everyone", "") else here.person(to_raw)
     if to_raw.lower() not in ("anyone", "all", "everyone", "") and to is None:
-        raise Refused(f"{to_raw} is not here; an offer is made face to face")
+        raise Refused(f"{to_raw} is not here; an offer is made face to face", code="not_here")
     party = AC.party_of(here, o["for"]) if o.get("for") else None
     give, get = parse_legs(o.get("give"), here.day, here.calendar, packs=here.packs), parse_legs(o.get("get"), here.day, here.calendar, packs=here.packs)
     _land(here, give + get)
     if not give and not get:
-        raise Refused("an offer needs something given or got")
+        raise Refused("an offer needs something given or got", code="unclear")
     why = _offer_goods(here, give, party)
     if why:
-        raise Refused(why)
+        raise Refused(why, code="short")
     lots = max(1, int(float(o.get("lots") or 1)))
     same = next((oid for oid, x in here.offers().items() if x["by"] == here.name and x["to"] == to and x["give"] == give and x["get"] == get), None)
     if same:
-        return f"Your offer {same} is already open."
+        return RS.came(f"Your offer {same} is already open.")
     road = here.node is None                                                # in a meeting on the road: open while it lasts (D2-120)
     until = here.day if to or road else (int(o["until"]) - 1 if o.get("until") else None)
     oid = here.new_offer({"for": party, "to": to, "give": give, "get": get, "lots": lots, "taken": 0, "until": until, "open": True})
-    return "You offered " + offer_text(here, oid) + (" (open while you meet)" if road else " (open today)" if to else " (open while you stay here)")
+    words = " (open while you meet)" if road else " (open today)" if to else " (open while you stay here)"
+    return RS.Result("offered", "You offered " + offer_text(here, oid) + words, facts={"offer": oid})
 
 
 def offer_text(here, oid) -> str:
@@ -180,35 +182,35 @@ def accept(here, mind, a, party) -> str:
     oid = str(a.get("offer", "")).strip()
     o = here.offers().get(oid)
     if o is None:
-        raise Refused(f"there is no open offer {oid!r} here")
+        raise Refused(f"there is no open offer {oid!r} here", code="not_here")
     if o["to"] not in (None, here.name):
-        raise Refused(f"offer {oid} was made to {o['to']}, not you")
+        raise Refused(f"offer {oid} was made to {o['to']}, not you", code="not_allowed")
     by = o["by"]
     if by == here.name:
-        raise Refused("that is your own offer")
+        raise Refused("that is your own offer", code="not_allowed")
     if by not in here.people():
-        raise Refused(f"{by} is not here; an offer is taken face to face")
+        raise Refused(f"{by} is not here; an offer is taken face to face", code="not_here")
     lots = max(1, min(int(float(a.get("lots") or 1)), o["lots"] - o["taken"]))
     if lots <= 0:
-        raise Refused(f"offer {oid} is all taken")
+        raise Refused(f"offer {oid} is all taken", code="short")
     me = party or here.name
     src_them = here.party_container(o["for"]) if o.get("for") else None
     src_me = here.party_container(party) if party else None
     for leg in o["give"]:
         if "item" in leg and leg["when"].get("now") and KN.available(here, leg["item"], who=by, extra=src_them) + 1e-9 < leg["qty"] * lots:
-            raise Refused(f"{by} no longer has {leg['qty'] * lots:g} {leg['item']}; nothing was exchanged")
+            raise Refused(f"{by} no longer has {leg['qty'] * lots:g} {leg['item']}; nothing was exchanged", code="short")
     for leg in o["get"]:
         if "item" in leg and leg["when"].get("now") and KN.available(here, leg["item"], extra=src_me) + 1e-9 < leg["qty"] * lots:
-            raise Refused(f"you have only {show(KN.available(here, leg['item'], extra=src_me))} {leg['item']} to hand; nothing was exchanged")
+            raise Refused(f"you have only {show(KN.available(here, leg['item'], extra=src_me))} {leg['item']} to hand; nothing was exchanged", code="short")
         if "plots" in leg:
             why = _plots_short(here, me, leg, lots)
             if why or "alienation" not in here.rights(("parcel", leg["parcel"])):
-                raise Refused((why or f"you may not part with {leg['of']}") + "; nothing was exchanged")
+                raise Refused((why or f"you may not part with {leg['of']}") + "; nothing was exchanged", code="short")
     for leg in o["give"]:
         if "plots" in leg:
             why = _plots_short(here, o.get("for") or by, leg, lots)
             if why:
-                raise Refused(why + "; nothing was exchanged")
+                raise Refused(why + "; nothing was exchanged", code="short")
     giver, getter = o.get("for") or by, me
     legs = [{**leg, "from": giver, "to": getter} for leg in o["give"]] + [{**leg, "from": getter, "to": giver} for leg in o["get"]]
     for leg in legs:                                                        # lots multiply the goods
@@ -247,7 +249,7 @@ def _pay(here, payer, frm, to, item, qty, extra=None):
     dst = here.hands_of(to) if to in here.people() else here.party_container(to)
     if dst is None:                                                            # why, and what to do (D4-95)
         raise Refused(f"{to} must receive goods here, but is not a person here and has no house or store here: accept for "
-                      f"yourself (leave out \"for\"), or make the exchange where they live")
+                      f"yourself (leave out \"for\"), or make the exchange where they live", code="not_allowed")
     left = qty
     for cid in order:
         if left <= 1e-9:
@@ -258,14 +260,14 @@ def _pay(here, payer, frm, to, item, qty, extra=None):
             here.apply("transfer", src=cid, dst=dst, item=item, qty=q)
             left -= q
     if left > 1e-6:
-        raise Refused(f"{payer} has only part of the {item}")
+        raise Refused(f"{payer} has only part of the {item}", code="short")
 
 
 def withdraw(here, a) -> str:
     oid = str(a.get("offer", "")).strip()
     o = here.offers().get(oid)
     if o is None or o["by"] != here.name:
-        raise Refused(f"you have no open offer {oid!r} here")
+        raise Refused(f"you have no open offer {oid!r} here", code="not_here")
     here.apply("close_offer", offer=oid, why="withdrawn")
     return f"You withdrew offer {oid}."
 
@@ -276,11 +278,11 @@ def release(here, mind, a) -> str:
     aid = str(a.get("agreement") or a.get("offer") or "").strip()
     ag = here.agreements().get(aid)
     if ag is None:
-        raise Refused(f"you are party to no agreement {aid!r}")
+        raise Refused(f"you are party to no agreement {aid!r}", code="not_allowed")
     mine = {here.name, here.household()}
     legs = [(i, l) for i, l in enumerate(ag["legs"]) if l["to"] in mine and not _met(l)]
     if not legs:
-        raise Refused(f"nothing is owed to you on {aid}")
+        raise Refused(f"nothing is owed to you on {aid}", code="not_allowed")
     for i, l in legs:
         if "work" in l:
             here.apply("leg", agreement=aid, leg=i, done=l["work"], released_by=here.name)
@@ -461,6 +463,6 @@ def meeting_talk(w, e, replies) -> tuple:
             except Refused as err:
                 e.setdefault("refused", []).append(f"{n}: {err}")
                 continue
-            if line.startswith("You offered "):
-                offers.append(line.removeprefix("You offered ").split(" (open")[0])
+            if line.facts.get("offer"):
+                offers.append(offer_text(here, line.facts["offer"]))
     return said, offers

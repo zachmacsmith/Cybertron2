@@ -117,7 +117,7 @@ def _hold_found(w, name, e):
 def _ch_drive(w, today, name, e, a):
     h = w.s["herds"].get(e["herd"])
     if not h or h["node"] != e["road"] or h.get("with"):
-        raise Refused("the beasts are not there to drive")
+        raise Refused("the beasts are not there to drive", code="not_here")
     t = w.s["people"][name]["transit"]
     back = str(a.get("do")).lower() == "drive back"
     toward = t["from"] if back else t["to"]
@@ -134,7 +134,7 @@ def _ch_drive(w, today, name, e, a):
 def _ch_accompany(w, today, name, e, a):
     h = w.s["herds"].get(e["herd"])
     if not h or h["node"] != e["road"] or h.get("with"):
-        raise Refused("the beasts are not there to take")
+        raise Refused("the beasts are not there to take", code="not_here")
     t = w.s["people"][name]["transit"]
     to = str(a.get("to") or "").strip().lower()
     if to in ("back", "home", w.s["nodes"][t["from"]]["name"].lower()):
@@ -159,7 +159,7 @@ def _ch_after(w, today, name, e, a):
     """Rounding them up costs the party a day; the group rejoins the herd it broke from."""
     new, hid = w.s["herds"].get(e["new"]), w.s["herds"].get(e["herd"])
     if not new or not hid or new["node"] != e["road"]:
-        raise Refused("they are gone")
+        raise Refused("they are gone", code="not_here")
     HG.merge(w, e["road"], e["herd"], e["new"])
     for n in e["members"]:
         RD.delay(w, n, 1)

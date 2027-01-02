@@ -60,11 +60,11 @@ def part(here, mind, a, party, part):
     A part begun is finished before another is begun."""
     bid = _the_weir(here, a.get("at"))
     if not bid or not BL.exists(here, bid) or not WMI.is_weir(here, bid) or not BL.built(here, bid):
-        raise Refused("say which weir here to add to (\"at\": the weir)")
+        raise Refused("say which weir here to add to (\"at\": the weir)", code="unclear")
     if part == "section":
         part = AC.STRUCTURE_WORDS.get(str(a.get("structure") or a.get("material") or "timber").strip().lower())
         if part not in GR.MATERIALS:
-            raise Refused(f"a weir's section is wattle or timber, not {a.get('structure') or a.get('material')!r}")
+            raise Refused(f"a weir's section is wattle or timber, not {a.get('structure') or a.get('material')!r}", code="unclear")
     nm, pid = BL.name_of(here, bid), BL.parcel_of(here, bid)
     if here.name not in (BL.kept(here, bid, "crew") or []):                   # its crew works on it under one who knows it (bug 4)
         AC.need_craft(mind, "weir")
@@ -73,21 +73,21 @@ def part(here, mind, a, party, part):
     if not wk:
         if part in GR.MATERIALS:
             if len(secs) - 1 >= GR.most_added():
-                raise Refused(f"{nm} has all its sections: {len(secs)}")
+                raise Refused(f"{nm} has all its sections: {len(secs)}", code="no_room")
             c = GR.cost(len(secs), part, water=_water(here, pid))
         elif part == "footing":
             if all(sc.get("foot") for sc in secs):
-                raise Refused(f"every section of {nm} stands on a stone footing")
+                raise Refused(f"every section of {nm} stands on a stone footing", code="already")
             c = {"materials": WATER_WORKS["weir"]["footing"]["materials"], "units": WATER_WORKS["weir"]["footing"]["units"]}
         else:
             if not any(sc["m"] == "wattle" for sc in secs):
-                raise Refused(f"every section of {nm} is timber already")
+                raise Refused(f"every section of {nm} is timber already", code="already")
             c = GR.upgrade_cost("wattle", "timber", j=next(i for i, sc in enumerate(secs) if sc["m"] == "wattle"),
                                 water=_water(here, pid))
         AC.consume(here, c["materials"], 1.0, here.party_container(party) if party else None)
         wk = {"part": part, "units_left": float(c["units"])}
     elif wk["part"] != part:
-        raise Refused(f"{nm} has {PART_WORDS.get(wk['part'], 'a part')} under way: finish that first")
+        raise Refused(f"{nm} has {PART_WORDS.get(wk['part'], 'a part')} under way: finish that first", code="already")
     AC.at_work(here, bid)
     wk["units_left"] = round(max(0.0, float(wk["units_left"]) - AC.build_act(here, mind, "weir", wk["units_left"])), 2)
     what = PART_WORDS[part]
@@ -115,23 +115,23 @@ def river_site(here, mind, a, pid, d) -> dict:
     (W-69, D2-302), and the fields it is raised with."""
     par = here.parcels()[pid]
     if not here.wild.river_parcel(pid):
-        raise Refused(f"{d['label'][2:]} is built across a river: at a place of water on a river here")
+        raise Refused(f"{d['label'][2:]} is built across a river: at a place of water on a river here", code="not_here")
     have = next((x for x in BL.ids(here) if WMI.is_weir(here, x) and BL.parcel_of(here, x) == pid), None)
     if have is not None:                                                      # what one may build at it instead, from the parts' words
         full = len(WMI.sections(here, have)) - 1 >= GR.most_added()                 # (W-111: Fallowmere's "second weir" was refused unexplained)
         raise Refused(f"there is a weir across {par['name']} already" + (
             f": to add to it, build {and_list(sorted(set(PART_WORDS.values())), 'or')} at it" if not full else
-            f"; it has all its sections, but you can build {PART_WORDS['footing']} or {PART_WORDS['upgrade']} at it"))
+            f"; it has all its sections, but you can build {PART_WORDS['footing']} or {PART_WORDS['upgrade']} at it"), code="already")
     crew = []
     for x in AC.names(a.get("with")):
         n_ = here.person(x)                                                   # a living person here (at the node)
         if n_ and n_ != here.name and n_ not in crew:
             crew.append(n_)
     if len(crew) + 1 < int(d.get("crew", 1)):
-        raise Refused(f"{d['label'][2:]} is crew work: name who builds it with you (\"with\": one or more people here)")
+        raise Refused(f"{d['label'][2:]} is crew work: name who builds it with you (\"with\": one or more people here)", code="unclear")
     first = AC.STRUCTURE_WORDS.get(str(a.get("structure") or a.get("material") or "wattle").strip().lower())
     if first not in GR.MATERIALS:
-        raise Refused(f"a weir's section is wattle or timber, not {a.get('structure') or a.get('material')!r}")
+        raise Refused(f"a weir's section is wattle or timber, not {a.get('structure') or a.get('material')!r}", code="unclear")
     c = GR.cost(0, first, water=_water(here, pid))
     return {"materials": c["materials"], "units": float(c["units"]),
             "rec": {"crew": [here.name] + crew, "gap": "shut",
@@ -190,7 +190,7 @@ def gap_site(here, at):
         bid = gaps[0]
     if bid is None or bid not in gaps:
         names = ", ".join(BL.name_of(here, x) for x in gaps) or "none here"
-        raise Refused(f"say which weir or mill's gap (\"at\"): {names}")
+        raise Refused(f"say which weir or mill's gap (\"at\"): {names}", code="unclear")
     return bid
 
 
@@ -218,12 +218,12 @@ def set_gap(here, mind, a):
     nm = BL.name_of(here, bid)
     to = _to(a)
     if to not in ("open", "shut"):
-        raise Refused('set {"thing": "gap", "to": "open" or "shut", "at": the weir or the mill}')
+        raise Refused('set {"thing": "gap", "to": "open" or "shut", "at": the weir or the mill}', code="unclear")
     weir = WMI.is_weir(here, bid)
     may = "management" in here.rights(("building", bid)) or (weir and here.name in (BL.kept(here, bid, "crew") or []))
     if not may:
         who = "its crew or those who manage it" if weir else "those who manage the water wheel"
-        raise Refused(f"the gap of {nm} is set by {who}")
+        raise Refused(f"the gap of {nm} is set by {who}", code="not_allowed")
     if WMI.gap(here, bid) == to:
         return f"The gap of {nm} is already {to}."
     here.apply("set", ref=("building", bid), field="gap", value=to)

@@ -23,8 +23,8 @@ def mend_gear(here, mind, a, item=None):
         cid = here.find_thing(ref)
         c = here.thing(cid) if cid else None
         if not c or c.get("kind") != "set" or not here.owns_set(c):
-            raise Refused(f"you know of no gear of yours called {ref} here")
-        raise Refused("set gear is mended in hand: tend it (up) to bring it home first")
+            raise Refused(f"you know of no gear of yours called {ref} here", code="unknown")
+        raise Refused("set gear is mended in hand: tend it (up) to bring it home first", code="not_able")
     hands = here.hands
     worn = {}
     for it in sorted(here.carried()):
@@ -36,10 +36,10 @@ def mend_gear(here, mind, a, item=None):
             worn[it] = k
     if item and item not in worn:
         if not pieced(item) or not (LIVES.get(item) or {}).get("mends"):
-            raise Refused(f"{item} is not mended: it is made again")
-        raise Refused(f"you hold no {plural(item)} that want mending")
+            raise Refused(f"{item} is not mended: it is made again", code="not_here")
+        raise Refused(f"you hold no {plural(item)} that want mending", code="short")
     if not worn:
-        raise Refused("you hold no gear that wants mending (traps, nets, lines and the like, in your hands)")
+        raise Refused("you hold no gear that wants mending (traps, nets, lines and the like, in your hands)", code="short")
     it = sorted(worn, key=lambda x: (-worn[x], x))[0]
     n = worn[it]
     craft = craft_of(it)

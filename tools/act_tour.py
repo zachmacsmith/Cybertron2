@@ -191,8 +191,8 @@ def attempt(w, state_json: str, name: str, act: dict) -> dict:
         c = V.cost(here, a)
         res = V.do(here, mind, a)
     except Exception as e:  # noqa: BLE001 -- a crash is a finding, recorded as the act's result
-        return {"r": f"ERROR {type(e).__name__}: {e}", "c": None, "h": None}
-    return {"r": res, "c": c, "h": hashlib.sha256(canonical(w.s).encode()).hexdigest()[:12]}
+        return {"r": f"ERROR {type(e).__name__}: {e}", "ok": None, "c": None, "h": None}
+    return {"r": res.text, "ok": res.ok, "code": res.code, "c": c, "h": hashlib.sha256(canonical(w.s).encode()).hexdigest()[:12]}
 
 
 def stocked(w, state_json: str, name: str, qty: float = 2.0) -> str:
@@ -234,8 +234,8 @@ def tour(run_dir, people: int = 3, per_face: int = 6) -> dict:
         for a in acts:
             results[f"stocked {n} | {canonical(a)}"] = attempt(w, rich, n, a)
     counts = {"attempts": len(results),
-              "refused": sum(1 for r in results.values() if str(r["r"]).startswith("Refused")),
-              "errors": sum(1 for r in results.values() if str(r["r"]).startswith("ERROR")),
+              "refused": sum(1 for r in results.values() if r.get("ok") is False),
+              "errors": sum(1 for r in results.values() if r.get("ok") is None),
               "state changed": sum(1 for r in results.values() if r["h"] and r["h"] != _base_hash(state))}
     return {"step": step, "people": who, "gaps": sorted(gaps), "results": results, "counts": counts}
 

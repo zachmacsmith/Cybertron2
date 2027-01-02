@@ -34,7 +34,7 @@ def world(spec=None, **give):
 
 
 def do(w, n, **a):
-    return V.do(Here(w, n), Mind(w, n), a)
+    return V.do(Here(w, n), Mind(w, n), a).text
 
 
 def finish(w, n, k=400, **a):

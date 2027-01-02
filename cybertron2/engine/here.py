@@ -41,7 +41,7 @@ class Here:
         self.name = name
         self.node = w.at(name)
         if self.node is None and not transit:                                  # on the road: only for an urgent call (D2-81)
-            raise Refused(f"{name} is on the road")
+            raise Refused(f"{name} is on the road", code="not_here")
         self.place = self.node if self.node is not None else w.place_of(("person", name))   # a node, or the road one is on
 
     def table(self, key) -> dict:
@@ -138,7 +138,7 @@ class Here:
     def shows(self, x):
         """What can be sensed of the body of someone here (body.shows)."""
         if x not in self.people():
-            raise Refused(f"{x} is not here")
+            raise Refused(f"{x} is not here", code="not_here")
         return BO.shows(self._w, x)
 
     def best_tool(self, table):
@@ -164,13 +164,13 @@ class Here:
 
     def hands_of(self, x) -> str:
         if x not in self.people():
-            raise Refused(f"{x} is not here")
+            raise Refused(f"{x} is not here", code="not_here")
         return self._w.s["people"][x]["hands"]
 
     def body(self, x) -> dict:
         """Who someone here plainly is: stage, sex, family, what they carry. How their body is: `shows`."""
         if x not in self.people():
-            raise Refused(f"{x} is not here")
+            raise Refused(f"{x} is not here", code="not_here")
         a = self._w.s["people"][x]
         return {"stage": a["stage"], "carried": dict(self._w.goods(a["hands"])),
                 "sex": a.get("sex", ""), "partner": a.get("partner"), "widowed_of": a.get("widowed_of"),
@@ -179,7 +179,7 @@ class Here:
     def kept_of(self, x) -> dict:
         """What a child here holds to keep for good, as its carers know it (D4-64): {lines: [(text, source)], room}."""
         if x not in self.people():
-            raise Refused(f"{x} is not here")
+            raise Refused(f"{x} is not here", code="not_here")
         k = MEM.kept(self._w, x)
         return {"lines": [(l["text"], l["source"]) for l in k["lines"]],
                 "room": max(0, int(MEM.kept_settings(self._w)["childhood"])
@@ -291,13 +291,13 @@ class Here:
     def offer(self, oid) -> dict:
         o = self._w.s["offers"][oid]
         if o["node"] != self.place:
-            raise Refused(f"offer {oid} is not here")
+            raise Refused(f"offer {oid} is not here", code="not_here")
         return o
 
     def contents(self, cid) -> dict:
         """What is in a container here (hands of someone here, a store here)."""
         if self._w.place_of(("container", cid)) != self.place:
-            raise Refused("that is not here")
+            raise Refused("that is not here", code="not_here")
         return dict(self._w.goods(cid))
 
     def events(self) -> list:

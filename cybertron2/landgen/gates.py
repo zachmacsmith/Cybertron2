@@ -18,6 +18,7 @@ import json
 import math
 import sys
 
+from cybertron2.engine import results as RS
 from cybertron2.engine import day as DY, verbs as V
 from cybertron2.engine.data import ITEMS, TECHNIQUES, WATER_WORKS
 from cybertron2.engine.here import Here, Mind
@@ -41,17 +42,19 @@ SITUATIONAL = ("not ripe", "has a crop in it", "say which", "you have 0.0 to han
                "you hold no plots", "no line to fish with", "here you can use")
 
 
-def situational(r: str) -> bool:
+def _crash(e) -> RS.Result:
+    """A crash in place of a result: a finding."""
+    return RS.Result("act", f"CRASH {type(e).__name__}: {e}", ok=False, code="unsorted", verb="crash")
+
+
+def situational(res) -> bool:
     """A refusal that is the moment or the inputs, not a shut gate. Gear or inputs wanted in hand count only where the refusal says
     the person can get them: inputs to bring ("takes ... in hand") or gear they can make ("are made: make ..."); "no traps in hand"
     with no one able to make them is a shut gate (wave_regressions.md findings 1, 9; W-111)."""
+    r = res.text
     if any(k in r for k in SITUATIONAL):
         return True
     return "in hand" in r and (" takes " in r or "are made: make" in r)
-
-
-def _ok(out: str) -> bool:
-    return not out.startswith(("Refused", "CRASH", "Not done"))
 
 
 def probe(spec: dict) -> dict:
@@ -68,7 +71,7 @@ def probe(spec: dict) -> dict:
         try:
             return V.do(Here(w, who), Mind(w, who), a)
         except Exception as e:                                             # noqa: BLE001 (a crash is a finding)
-            return f"CRASH {type(e).__name__}: {e}"
+            return _crash(e)
 
     gates = collections.defaultdict(dict)
     for nid, node in base.s["nodes"].items():
@@ -76,7 +79,7 @@ def probe(spec: dict) -> dict:
         for tech in techs:
             want = set((TECHNIQUES[tech].get("at") or {}).get("covers") or [])
             if want and not want & covers_here:                            # no such ground here: nothing to gate
-                gates[node["name"]][tech] = {"who": None, "walked in": False, "result": "Refused: nowhere here: no such ground"}
+                gates[node["name"]][tech] = {"who": None, "walked in": False, "result": RS.refused("nowhere here", "no such ground", "not_here")}
                 continue
             w = copy.deepcopy(base)
             tool = lambda n: any(q >= 1 and (ITEMS.get(i) or {}).get("tool") for i, q in w.goods(w.hands(n)).items())
@@ -128,14 +131,14 @@ def probe(spec: dict) -> dict:
 
 def summary(res: dict) -> dict:
     """What works where; the techniques no one can do anywhere; crashes; roads that refuse."""
-    works = {node: sorted(t for t, r in g.items() if _ok(r["result"])) for node, g in res["gates"].items()}
+    works = {node: sorted(t for t, r in g.items() if r["result"].ok) for node, g in res["gates"].items()}
     anywhere = set().union(*works.values()) if works else set()
     every = set(t for g in res["gates"].values() for t in g)
     moment = {t for g in res["gates"].values() for t, r in g.items() if situational(r["result"])}
     nowhere = every - anywhere
     return {"works": works, "shut everywhere": sorted(nowhere - moment), "only the moment or inputs": sorted(nowhere & moment),
-            "crashes": [(n, t, r["result"]) for n, g in res["gates"].items() for t, r in g.items() if r["result"].startswith("CRASH")],
-            "roads refused": [(r["from"], r["to"], r["as"], r["result"]) for r in res["roads"] if not _ok(r["result"])]}
+            "crashes": [(n, t, r["result"]) for n, g in res["gates"].items() for t, r in g.items() if r["result"].verb == "crash"],
+            "roads refused": [(r["from"], r["to"], r["as"], r["result"]) for r in res["roads"] if not r["result"].ok]}
 
 
 # ---------------------------------------------------------------------------------------------------------------------- making
@@ -372,9 +375,9 @@ def probe_making(w) -> list:
                 with contextlib.redirect_stdout(io.StringIO()):
                     r = V.do(Here(w2, who), Mind(w2, who), {"do": "make", "what": tech})
             except Exception as e:                                             # noqa: BLE001 (a crash is a finding)
-                r = f"CRASH {type(e).__name__}: {e}"
-            if r.startswith("CRASH") or (r.startswith("Refused") and not (situational(r) or any(k in r for k in ("spring", "racks", "full")))):
-                out.append(Finding("M8", "report", w.s["nodes"][nid]["name"], None, f"{KN.label(tech)}: {r[:200]}"))
+                r = _crash(e)
+            if r.verb == "crash" or (not r.ok and not (situational(r) or any(k in r.text for k in ("spring", "racks", "full")))):
+                out.append(Finding("M8", "report", w.s["nodes"][nid]["name"], None, f"{KN.label(tech)}: {r.text[:200]}"))
     return out
 
 
@@ -398,7 +401,7 @@ def main(argv=None) -> int:
     print("roads refused:", s["roads refused"] or "none")
     if len(argv) > 1:
         with open(argv[1], "w") as f:
-            json.dump(res, f, indent=1)
+            json.dump(res, f, indent=1, default=lambda x: x.text)
     return 1 if s["crashes"] or s["roads refused"] or s["shut everywhere"] else 0
 
 

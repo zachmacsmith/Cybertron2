@@ -17,7 +17,7 @@ def _w():
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 def test_a_fire_in_the_open_burns_firewood_by_its_heat():

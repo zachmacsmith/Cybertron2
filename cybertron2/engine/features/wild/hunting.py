@@ -134,7 +134,7 @@ def hunt(here, members, tech, key, place_name, y, a) -> dict:
     takes = dict(y["takes"])
     if a.get("looking for") and str(a.get("looking for")).strip().lower() not in ("anything", "whatever comes", "game", "any") \
             and not _wanted(a.get("looking for"), [k for k, r in RESOURCES.items() if r.get("taken")]):
-        raise Refused(f"you know of no beast called {a.get('looking for')!r}")      # a target resolves whether or not it is here (D2-207)
+        raise Refused(f"you know of no beast called {a.get('looking for')!r}", code="unknown")      # a target resolves whether or not it is here (D2-207)
     want = _wanted(a.get("looking for"), takes)
     rng = here.rng("wild-take", here.day, here.name, tech)
     ring_i = next((i for i in areas if land["areas"][m.ids[i]]["kind"] == "ring"), areas[0] if areas else None)

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from cybertron2.engine.data import FUSE, ITEMS
 from cybertron2.engine.errors import Refused
+from cybertron2.engine import results as RS
 from cybertron2.engine import signs as SG
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here
@@ -111,18 +112,18 @@ def answer(w, today, name, x, reply) -> list:
         fn = CHOICES.get((e["kind"], do))
         if fn:
             try:
-                lines.append(fn(w, today, name, e, a))
+                lines.append(RS.Result("act", fn(w, today, name, e, a), verb=do))
             except Refused as err:
-                lines.append(f"Refused: {do}: {err}")
+                lines.append(RS.refused(do, err, err.code))
         elif do in FUSE[e["kind"]].get("also", []):
             lines.append(V.do(Here(w, name), Mind(w, name), a))
         else:
             can = list(dict.fromkeys(c for ev in x["events"] for c in FUSE[ev["kind"]]["choices"] + FUSE[ev["kind"]].get("also", [])))
-            lines.append(f"Refused: {do}: now you can only {', '.join(can)}")
+            lines.append(RS.refused(do, f"now you can only {', '.join(can)}", "not_now"))
     if not acts:
-        lines.append("You did nothing.")
+        lines.append(RS.came("You did nothing."))
     if len([a for a in (reply.get("actions") or []) if isinstance(a, dict)]) > x["acts"]:
-        lines.append(f"There was time for only {x['acts']} thing{'s' if x['acts'] > 1 else ''}.")
+        lines.append(RS.Result("act", f"There was time for only {x['acts']} thing{'s' if x['acts'] > 1 else ''}.", ok=False, code="too_many"))
     return lines
 
 
@@ -206,7 +207,7 @@ def _hand_over(w, today, name, e, a) -> str:
     item = str(a.get("item") or "").strip().lower() or next((i for i, q in w.goods(b["stock"]).items() if q > 1e-9 and ITEMS[i]["food"] > 0), "")
     have = w.goods(b["stock"]).get(item, 0.0)
     if have <= 1e-9:
-        raise Refused(f"there is no {item or 'food'} in {b['name']} to hand over")
+        raise Refused(f"there is no {item or 'food'} in {b['name']} to hand over", code="short")
     q = min(have, float(a.get("qty") or have))
     w.apply("transfer", e["node"], src=b["stock"], dst=w.hands(e["by"]), item=item, qty=round(q, 6))
     e["fight"]["handed"] = {"by": name, "item": item, "qty": round(q, 2)}

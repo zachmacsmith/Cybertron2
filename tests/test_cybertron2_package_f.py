@@ -25,7 +25,7 @@ def world(**parcels):
 
 
 def do(w, who, **a):
-    return V.do(Here(w, who), Mind(w, who), a)
+    return V.do(Here(w, who), Mind(w, who), a).text
 
 
 COPSE = {"cover": "forest", "size": 1, "state": {"wood": {"kind": "copse"}}}

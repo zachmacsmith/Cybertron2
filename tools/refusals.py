@@ -13,6 +13,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from cybertron2.engine import results as RS  # noqa: E402
+
 
 def _names(run: Path) -> list:
     spec = json.loads((run / "run.json").read_text()).get("spec") or {}
@@ -39,10 +42,10 @@ def read(run: Path) -> dict:
     out = collections.OrderedDict()
     for line in open(run / "turns.jsonl"):
         t = json.loads(line)
-        for r in t.get("results") or []:
-            r = str(r)
-            if not r.startswith(("Refused", "CRASH", "Not done")):
+        for x in RS.of_turn(t):
+            if x.ok:
                 continue
+            r = x.text
             k = kind(r, names)
             e = out.setdefault(k, {"n": 0, "example": r[:300], "who": set(), "days": set()})
             e["n"] += 1

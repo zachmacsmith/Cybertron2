@@ -76,7 +76,7 @@ def test_an_empty_pin_written_as_quotes_is_no_pin(eel):
     """W-111 (Eelmouth's live check): "pin": '""' was refused as a note called “""”; it means no pin."""
     from cybertron2.engine import perceive as PC
     out = PC.apply_notes(Mind(eel, "Peter"), {"pin": '""'})
-    assert not any("pin:" in x for x in out)
+    assert not any(x.verb == "pin" for x in out)
 
 
 def test_a_say_among_a_talk_waves_actions_is_moved_to_say(tmp_path, monkeypatch):
@@ -229,7 +229,7 @@ def test_a_second_weir_where_one_stands_says_how_to_add_to_it(eel):
     b = next(b for b in eel.s["buildings"].values() if b.get("monument") == "weir")
     place = eel.s["parcels"][b["parcel"]]["name"]
     who = sorted(n for n, k in eel.s["know"].items() if "weir" in k)[0]
-    out = V.do(Here(eel, who), Mind(eel, who), {"do": "build", "what": "weir", "at": place, "with": ["Nigel"]})
+    out = V.do(Here(eel, who), Mind(eel, who), {"do": "build", "what": "weir", "at": place, "with": ["Nigel"]}).text
     assert "already" in out and "a wattle section" in out and "a timber section" in out, out
 
 

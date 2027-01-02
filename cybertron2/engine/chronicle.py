@@ -6,6 +6,8 @@ night; every prompt, reply and talk-step exchange behind an expander. Works on a
 """
 from __future__ import annotations
 
+from cybertron2.engine import results as RS
+
 import argparse
 import html
 import json
@@ -88,16 +90,12 @@ def build(run: Path) -> str:
             ts = ts_all
             if len(nodes) > 1:
                 out.append(f"<h3>{esc(vname.get(at, at or 'on the road'))} <span class='tag'>{', '.join(t['agent'] for t in ts)}</span></h3>")
-            speech = [(t["agent"], x) for t in ts for x in t["results"] if x.startswith(("You told ", "You said ("))]
+            speech = [(t["agent"], x) for t in ts for x in RS.of_turn(t) if x.ok and x.kind in ("said", "told")]
             if speech:
                 items = []
                 for n, x in speech:
-                    if x.startswith("You told "):
-                        to, text = x[len("You told "):].split(":", 1)
-                        items.append(f"<li>{who(n)} → {who(to.strip())}: {esc(text.strip())}</li>")
-                    else:
-                        scope, text = x[len("You said ("):].split("):", 1)
-                        items.append(f"<li>{who(n)} <span class='tag'>{esc(scope)}</span>: {esc(text.strip())}</li>")
+                    whom = f"→ {who(x.facts['to'].strip())}" if x.kind == "told" else f"<span class='tag'>{esc(x.facts['where'])}</span>"
+                    items.append(f"<li>{who(n)} {whom}: {esc(x.facts['words'].strip())}</li>")
                 woken = [t["agent"] for t in ts if t.get("talk")]
                 out.append(f"<div class='card talk'><b>Talk before work</b> <span class='tag'>woken: {', '.join(woken) or 'nobody'}</span>"
                            f"<ul>{''.join(items)}</ul></div>")
@@ -105,13 +103,13 @@ def build(run: Path) -> str:
                 n = t["agent"]
                 final = (t.get("talk") or [{}])[-1].get("reply") or t["reply"]
                 why = final.get("why") or t["reply"].get("why") or ""
-                acts = [x for x in t["results"] if not x.startswith(("You told ", "You said (", "You noted"))]
-                notes = [x for x in t["results"] if x.startswith("You noted")]
+                lines = RS.of_turn(t)
+                acts = [x for x in lines if not (x.ok and x.kind in ("said", "told", "noted"))] + [x for x in lines if x.ok and x.kind == "noted"]
                 out.append(f"<div class='card'>{who(n)} <span class='tag'>{esc(t['model'].replace('claude-', ''))} · "
                            f"{t['used']}/{t['units']} units · attends {esc(t.get('attend') or '-')}</span>"
                            f"<div>{esc(why)}</div><ul class='res'>"
-                           + "".join(f"<li class='{'ref' if x.startswith(('Refused', 'Not done', 'You left')) else ''}'>{esc(x)}</li>"
-                                     for x in acts + notes + [f'Night: {y}' for y in t.get('night') or []]) + "</ul>")
+                           + "".join(f"<li class='{'' if ok else 'ref'}'>{esc(x)}</li>"
+                                     for x, ok in [(x.text, x.ok) for x in acts] + [(f"Night: {y}", True) for y in t.get("night") or []]) + "</ul>")
                 parts = [("Morning message" + (" (opening a new stretch)" if t.get("opening") else ""), t["prompt"]),
                          ("First reply", json.dumps(t["reply"], indent=1, ensure_ascii=False))]
                 for k, x in enumerate(t.get("talk") or []):
