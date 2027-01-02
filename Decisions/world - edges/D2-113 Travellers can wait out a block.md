@@ -17,6 +17,7 @@ road_layout.md §3
 
 
 ## Mentioned by
+- [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]
 - [[Proposal the layout of a road (stretches and landmarks)|Proposal: the layout of a road (stretches and landmarks)]]
 - [[Edges and travel|Edges and travel]]
 - [[Roads stretches, landmarks, crossing and meetings|Roads: stretches, landmarks, crossing and meetings]]

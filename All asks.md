@@ -139,6 +139,7 @@
 - [[QC-7 Whether to leave the loose past work unsorted, after the 50-item test…|Whether to leave the loose past work unsorted, after the 50-item test… (QC-7)]] (open)
 - [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|Whether the generator may shape the land, near where it is wanted, to… (QV-7)]] (open)
 - [[QA-5 Whether every feature declares a manifest|Whether every feature declares a manifest (QA-5)]] (open)
+- [[QD-5 Whether roads hold nothing and every day of a journey ends in a…|Whether roads hold nothing and every day of a journey ends in a… (QD-5)]] (open)
 - [[QV-5 Whether the generator should keep each parcel in one piece|Whether the generator should keep each parcel in one piece (QV-5)]] (open)
 - [[QA-4 Whether the overdue promotions|Whether the overdue promotions (QA-4)]] (open)
 - [[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|Whether the sweep of the records runs weekly by itself, or when the… (QC-4)]] (open)

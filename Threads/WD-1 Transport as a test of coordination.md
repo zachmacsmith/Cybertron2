@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach: the ox cart design in moving_goods.md §2 (tracks and bridges as works on the road; who may close one, [[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|QD-4]]); then the river
+> **Next:** waits on where travel happens ([[WD-2 Where travel happens|WD-2]]) before tracks and bridges go further; then who may close one ([[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|QD-4]])
 
 ## What it is
 Transport as a test of coordination: what people move and how in the runs, and which ways of moving goods need several parties to act together
@@ -38,6 +38,7 @@ started
 - under it: [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]] (closed)
 - under it: [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]] (closed)
 - under it: [[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|Whether a track or bridge may be closed by whoever built it, or stays… (QD-4)]] (open)
+- under it: [[WD-2 Where travel happens|Where travel happens (WD-2)]] (active)
 
 
 ## Mentioned by
@@ -46,6 +47,7 @@ started
 - [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]]
 - [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]]
 - [[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|Whether a track or bridge may be closed by whoever built it, or stays… (QD-4)]]
+- [[WD-2 Where travel happens|Where travel happens (WD-2)]]
 - [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]]
 - [[LD-2 A journey names the load it takes, and the rest stays behind|A journey names the load it takes, and the rest stays behind (LD-2)]]
 - [[BD-1 People are never told what one unit of each good weighs until they…|People are never told what one unit of each good weighs until they… (BD-1)]]
@@ -54,3 +56,4 @@ started
 - [[BD-4 Too heavy to leave|Too heavy to leave (BD-4)]]
 - [[BD-5 A traveller still over the limit after one chance to set goods down…|A traveller still over the limit after one chance to set goods down… (BD-5)]]
 - [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
+- [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]

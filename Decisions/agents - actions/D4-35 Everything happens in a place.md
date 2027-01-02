@@ -39,6 +39,7 @@ M1's per-feature node filters
 - [[One noticing rule for every sign and event, each reaching as far as…|One noticing rule for every sign and event, each reaching as far as…]]
 - [[Proposal phase 3 of the engine overhaul, variance and risk (the…|Proposal: phase 3 of the engine overhaul, variance and risk (the…]]
 - [[Place as the engine's foundation everything is somewhere, and an…|Place as the engine's foundation: everything is somewhere, and an…]]
+- [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]
 - [[Short tags for things one can act on that have no unique name|Short tags for things one can act on that have no unique name]]
 - [[Proposal meetings on the road (travellers, lost herds, ambushes)|Proposal: meetings on the road (travellers, lost herds, ambushes)]]
 - [[Proposal things left in places, and who finds them|Proposal: things left in places, and who finds them]]
@@ -59,6 +60,5 @@ M1's per-feature node filters
 - [[02zzi how an economy could scale beyond the medieval village (15 Nov…|02zzi: how an economy could scale beyond the medieval village (15 Nov…]]
 - [[09 Mapping economic layers onto the engine, from foragers to the…|09: Mapping economic layers onto the engine, from foragers to the…]]
 - [[14 War, force and the economy (16 Nov 2026)|14: War, force and the economy (16 Nov 2026)]]
-- [[Stage 1 of the fishing, hunting and materials wave the basis in code…|Stage 1 of the fishing, hunting and materials wave: the basis in code…]]
-- … and 8 more
+- … and 9 more
 - *and 4 index or audit notes*

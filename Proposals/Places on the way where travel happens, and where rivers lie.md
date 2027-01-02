@@ -1,0 +1,159 @@
+---
+id: docs/cybertron2/proposals/places_on_the_way.md
+kind: proposal
+updated: "2027-01-02"
+---
+# Places on the way: where travel happens, and where rivers lie
+
+*proposal · discussion (2 Jan 2027) · `docs/cybertron2/proposals/places_on_the_way.md`*
+
+> whether anything happens on a road or only in places a day apart; rivers along the borders of parcels; one continuous land later
+
+
+**Status:** discussion, exploration (2 Jan 2027). Nothing decided, nothing to build. Zach: "Idk I still rethink but make sure to record my thinking."
+**Owner:** agent-D (author). Places, roads and the day are 37.4's; the overhaul's side is arch's (time_of_day.md, within_day_wakes.md).
+**Thread:** [[WD-2 Where travel happens|WD-2]], from the ox cart's tracks and bridges ([moving_goods.md](moving_goods.md) §2, [[WD-1 Transport as a test of coordination|WD-1]]).
+
+## Summary
+
+Building tracks and bridges "on the road" needs a road to be a place. The engine's first idea was the opposite: nodes are where people are awake, and a road is
+where they are not, which keeps runs cheap. This lays out the ways to settle that. The author's view: **every day of a journey ends in a place, roads hold
+nothing, and a river lies along the borders between a place's parcels.** That is close to what was decided already ([[D2-182 Roads are mostly a day long|D2-182]]), and it keeps the way open to
+one continuous land later.
+
+## Zach's thinking (2 Jan, his words, spelling tidied)
+
+- **The contradiction:** "(a) the original envisioned purpose, which is the abstraction of nodes being active and edges being travel between, where the models
+  don't have to be active, as a way to be more cost efficient and simplified / elegant, and (b) the messier reality that a lot of interesting challenges emerge
+  while travelling, travelling has important infrastructure etc."
+- **A. Less on the road:** "reduce realism / any things happening on the road and keep to the original design."
+- **B. Fit the designs to minimal travel:** "a road section is something only built on either end, so they only need to be in one place or the other, a road is
+  only ever one day, and then middle roads is about travelling to the node between and building the roads there (tbh for this this might actually work
+  better??). Multiple days of travel just are actual travelling through multiple days of places?"
+- **C. Sudden events:** "make anything happening on the road be like a sudden random event, or whatever we designed earlier, like being attacked." (These are
+  fuse events, or urgent calls: [[D2-80 Fuse events are rare|D2-80]], [[D2-81 Which events have a fuse in the first worlds|D2-81]].)
+- **D. Roads as rich places:** "like a sequence of parcels so different things can happen along them ... like a place stretched out between places."
+- **E. No nodes or edges:** "generalised space, where what a person sees is ... based on a distance around their location on a much larger grid of parcels."
+  For: people could settle a new place, choose new ways as works allow, bridge a cliff and "naturally unlock" what lies beyond; it connects with forays. Against:
+  "how do you decide what they say / what they can act on / when are they woken up again?"; it could "completely throw away the ~day unit of action that
+  makes things semi-affordable", though "the current day abstraction does have a bunch of challenges either way".
+- **Rivers:** are they (II) in a place, (III) in the edges between, or (IV) "ON a place, but ... on the edges between parcels, and so they would cut a node's
+  worth of parcels and people can cross them (unless very harsh), and this could go with the one where each day's trip is to a new node, if a river in a node is
+  what blocks a road cart without a bridge, meaning all events there just happen in a place"? "I think I might like this one." Edges might still hold something
+  abstract, "'there IS a river crossing' and a bridge built on it, but no sense of where it is really? or maybe just not?"
+
+## What exists and what was measured
+
+- **Decided already:** roads are mostly one day; a longer journey is several roads through places; where there is no settlement the generator puts a stopping
+  place, "a wild stop at a spring, a ford or a meadow" ([[D2-182 Roads are mostly a day long|D2-182]]). A node is "a village, a valley or a camp" ([[D4-2 A node is a village, a valley or a camp|D4-2]]). A hunting trip is travel to a wild
+  place and camping there ([[D2-256 A hunting trip is travelling out to a wild node, camping there…|D2-256]]). So B is mostly the existing direction; stretches and landmarks ([[D2-104 Roads have stretches|D2-104]] on) pull the other way.
+- **Little happens on roads.** The two Opus 5.6 Wealdmarch runs (10 and 12): 660 trips, about 54,000 model calls, and 31 of those calls on a road.
+- **Every road is one day** in all nine world designs looked at. Setting off in the morning one arrives by nightfall, with no night on the road ([[D4-67 Setting off in the morning or at nightfall|D4-67]]).
+  508 of 916 choices to travel in those runs were for the morning; the rest set off at nightfall and slept on the road.
+- **Empty places can matter, if they hold something.** In run 10 people spent 89 person-days at Westvale, which has no houses, for its hay. The other five empty
+  places had 10 between them, and run 12 had 1 in all.
+- **A river is now a chain of water parcels** (spec world/parcel_graph.md), while its fish already belong to the whole reach, not to a parcel (`engine/waters.py`).
+
+## The proposal
+
+### 1. Every day ends in a place
+
+- A road is one day and holds nothing: no stretch, no landmark, no one asleep on it.
+- A longer journey goes from place to place. A place on the way may be empty, a camp, an inn or a village, and can become any of these.
+- What was on the road moves into the places:
+
+| Was on the road | Becomes |
+|---|---|
+| a ford, bridge, pass or narrows | a feature of a place; the generator puts a stopping place there, as [[D2-182 Roads are mostly a day long|D2-182]] allows |
+| a meeting | two parties at one place the same evening, in the ordinary evening talk |
+| an ambush, a toll, a guard | people who are at that place, awake, with a day to spend on it |
+| a night out | a night at an empty place, with or without a camp |
+| weather, a lame ox, a lost load | settled by the engine and told on arrival, as now |
+
+- **Fuse events stay** for what cannot wait, such as an attack in the night, but they happen in a place.
+
+### 2. A track is built from its two ends
+
+Each road has two halves, each built at the place it leaves from, by whoever is there. Carts pass when both are done. This replaces the four sections of moving_goods.md §2.
+
+- Between two villages: each can only build its own half, and half a track is worth nothing. Will either go first?
+- Through an empty place: its two halves are nobody's job, and someone must spend days away to build them.
+
+### 3. Rivers lie between parcels (Zach's IV)
+
+- A river is a line along the borders of a place's parcels, splitting them into banks. Parcels on it are riverside: one fishes, sets traps and builds a weir from
+  them. The stock stays with the reach, as now.
+- **Crossing it by size:**
+
+| River | On foot | Carts | Bridge |
+|---|---|---|---|
+| brook | free | free | not needed |
+| medium | free, unless high | only at a ford | opens it |
+| large | only at a ford or by boat | only at a ford, and not when high | opens it |
+
+- **Roads leave from a bank.** One who comes in on the west bank and leaves from the east must cross. So a bridge is built in a place, by people who live there or stay
+  there, and it can be watched, tolled or burned by them.
+- It matters at home too: fields over the river.
+- A river with no place on it gets one, at the crossing. Nothing has to be "somewhere on the edge".
+
+### 4. Keeping the way open to one land (E)
+
+The generator already makes one continuous land, in cells of 150 m, and cuts places out of it. Three habits keep E possible:
+- every place, parcel and river line keeps its true position;
+- a new place can be cut from the land during a run, where people camp or settle, rather than all being fixed at the start;
+- "what is within reach today" is asked of one function, so that it can later span places ([[L-33 Growth to towns fixed nodes, faster edges, reach by place|L-33]]).
+
+## Why
+
+**What is really being traded:**
+
+| | Gains | Costs |
+|---|---|---|
+| A. Less on the road | cheapest, simplest | nothing on the way to build or hold |
+| **B. Places a day apart** | everything that happens has people awake there; clean chokepoints; uses what exists | distance only in whole days; empty places need a reason to exist |
+| C. Fuse events | keeps surprise | single calls to people who did not plan; nobody can build, wait or hold ground |
+| D. Roads as strips of parcels | rich roads | a second kind of place with its own rules; once people can act and camp there, it is a node |
+| E. One land | new settlements and routes anywhere; distance and sight are real | who is together is no longer clear-cut (below) |
+
+- **D turns into B.** A stretch where one can stop, camp, build and meet has everything a place has.
+- **E's hard part is not time but company.** One could still decide once a day, and act on whatever lies within a day's reach. What breaks is the group. Today those at one node
+  hear each other, share an evening and are kept from all news elsewhere ([[D4-35 Everything happens in a place|D4-35]]); calls run side by side because the groups do not overlap. With distance instead, A hears B and B
+  hears C but A does not hear C. Talk, secrecy, and the order of calls all rest on groups being separate.
+- **For a benchmark, B is the clearer instrument.** Whether two villages each build their half is a question with a readable answer.
+
+**Cost of B:** a person-day cost about 6 cents in run 10. A three-day journey would add two. In the present worlds, where every road is a day, it adds none.
+
+## What B gives up
+
+- A chance meeting halfway, and being alone and out of reach between places.
+- Distances finer than a day: a better road cannot save two hours ([[L-33 Growth to towns fixed nodes, faster edges, reach by place|L-33]]).
+- Setting off after a day's work. Under the strict form everyone leaves in the morning, so a trip costs a whole day instead of half of one. Nearly half of the trips chosen were of
+  the other kind, so trade would fall unless something makes up for it.
+- People can settle only where there is a place, until new ones can be cut from the land.
+
+## Alternatives considered
+
+A, C, D and E, above. Also the abstract crossing on an edge (Zach's "there IS a river crossing"): simplest to build, but nobody lives at it, so nobody can hold it, mend it or
+charge for it, which is most of the point of a bridge.
+
+## Open questions
+
+1. Whether roads hold nothing and every day ends in a place (B) ([[QD-5 Whether roads hold nothing and every day of a journey ends in a…|QD-5]]).
+2. Setting off at nightfall: dropped, or kept with the night counted at the place one left?
+3. Whether rivers move from water parcels to the borders between parcels (§3), and what that does to fishing, traps, weirs and the wild layer.
+4. What gives an empty place a reason to be visited: hay, fuel, a ford, shelter?
+5. Whether new places can be cut from the land during a run in the first version, or later.
+
+## Affects
+
+spec/world/roads.md and edges.md ([[D2-104 Roads have stretches|D2-104]] to [[D2-110 A meeting on the road is a fuse event with a short conversation|D2-110]], [[D2-113 Travellers can wait out a block|D2-113]], [[D2-121 Where parties crossing on a road meet varies|D2-121]], [[D4-8 Arrive, then decide|D4-8]], [[D4-10 Both kinds of distance|D4-10]], [[D4-67 Setting off in the morning or at nightfall|D4-67]] would change), parcel_graph.md, generation.md; conflict/fuse_events.md; the generator;
+fishing and weirs; moving_goods.md §2 and §3.
+
+## History
+
+- 2 Jan 2027: raised by Zach on the ox cart design: tracks and bridges as buildings on the road made the road a place. His options recorded above; B with his river IV recommended by
+  agent-D.
+
+## Sources
+
+[[D2-104 Roads have stretches|D2-104]], [[D2-182 Roads are mostly a day long|D2-182]], [[D2-256 A hunting trip is travelling out to a wild node, camping there…|D2-256]], [[D4-2 A node is a village, a valley or a camp|D4-2]], [[D4-8 Arrive, then decide|D4-8]], [[D4-10 Both kinds of distance|D4-10]], [[D4-35 Everything happens in a place|D4-35]], [[D4-67 Setting off in the morning or at nightfall|D4-67]], [[D2-80 Fuse events are rare|D2-80]], [[D2-81 Which events have a fuse in the first worlds|D2-81]]; [[L-33 Growth to towns fixed nodes, faster edges, reach by place|L-33]], [[L-35 Distance inside a node|L-35]], [[L-105 Forays as their own track|L-105]]; forays.md; within_day_wakes.md; time_of_day.md; road_layout.md.

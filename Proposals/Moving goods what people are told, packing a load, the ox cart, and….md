@@ -252,6 +252,9 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 - 2 Jan 2027: Zach decided that a journey names its load ([[DD-1 A journey names the load it takes|DD-1]]), for the first version after the overhaul, and that the ox cart comes next. §2 written from his
   idea of tracks and bridges as buildings on the road; "tracks and rivers" in his message is read as tracks and bridges.
 
+- 2 Jan 2027: Zach: building on the road makes the road a place, against the engine's first idea. Opened as [places_on_the_way.md](places_on_the_way.md) ([[WD-2 Where travel happens|WD-2]]). If its proposal is
+  taken, §2's four sections become two halves built from the ends, and bridges stand in places.
+
 ## Sources
 
 `docs/review/37_growth/02zzzr_transport/README.md`; 02g §3; river_and_water.md (the weir, the mill's gap); [[L-5 Building on landmarks|L-5]], [[L-34 Works on the land's physical facts wait for the landscape generator|L-34]], [[L-38 Travel by water|L-38]], [[L-53 Transport and traders, built out|L-53]], [[L-125 Brief 5's fen and boats half (pack K4's rest)|L-125]]; [[W-92 Boats, barrels and the cooper|W-92]].

@@ -24,6 +24,7 @@ devlog #10, 05 §2
 - [[Proposal what travellers see on the way|Proposal: what travellers see on the way]]
 - [[Proposal livestock|Proposal: livestock]]
 - [[Place as the engine's foundation everything is somewhere, and an…|Place as the engine's foundation: everything is somewhere, and an…]]
+- [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]
 - [[Proposal meetings on the road (travellers, lost herds, ambushes)|Proposal: meetings on the road (travellers, lost herds, ambushes)]]
 - [[Proposal the layout of a road (stretches and landmarks)|Proposal: the layout of a road (stretches and landmarks)]]
 - [[Proposal things left in places, and who finds them|Proposal: things left in places, and who finds them]]

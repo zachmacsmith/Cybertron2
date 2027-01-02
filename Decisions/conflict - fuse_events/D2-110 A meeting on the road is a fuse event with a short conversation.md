@@ -22,6 +22,7 @@ a meeting as one wave of decisions
 ## Mentioned by
 - [[D4-51 A traveller can decide at departure not to stop for others|A traveller can decide at departure not to stop for others (D4-51)]]
 - [[Passing by on the road choosing at departure not to stop for others|Passing by on the road: choosing at departure not to stop for others]]
+- [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]
 - [[Proposal meetings on the road (travellers, lost herds, ambushes)|Proposal: meetings on the road (travellers, lost herds, ambushes)]]
 - [[Proposal the layout of a road (stretches and landmarks)|Proposal: the layout of a road (stretches and landmarks)]]
 - [[Proposal the verbs, and what each agent is shown|Proposal: the verbs, and what each agent is shown]]

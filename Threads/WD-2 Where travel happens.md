@@ -1,0 +1,35 @@
+---
+id: WD-2
+kind: thread
+state: active
+updated: "2027-01-02"
+---
+
+# Where travel happens (WD-2)
+
+*active · agent-D · touched 2 Jan (365 days ago)*
+
+> **Next:** Zach, still thinking: places a day apart or not ([[QD-5 Whether roads hold nothing and every day of a journey ends in a…|QD-5]]); rivers between parcels
+
+## What it is
+Where travel happens: whether anything takes place on a road, or only in places a day apart, and where rivers lie
+
+## Done so far, and what is left
+started
+
+## Where
+- `docs/cybertron2/proposals/places_on_the_way.md`
+
+
+## Linked
+- parent: [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
+- relates: [[L-33 Growth to towns fixed nodes, faster edges, reach by place|Growth to towns: fixed nodes, faster edges, reach by place (L-33)]]
+- relates: [[L-105 Forays as their own track|Forays as their own track (L-105)]]
+- under it: [[QD-5 Whether roads hold nothing and every day of a journey ends in a…|Whether roads hold nothing and every day of a journey ends in a… (QD-5)]] (open)
+
+
+## Mentioned by
+- [[QD-5 Whether roads hold nothing and every day of a journey ends in a…|Whether roads hold nothing and every day of a journey ends in a… (QD-5)]]
+- [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
+- [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
+- [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]

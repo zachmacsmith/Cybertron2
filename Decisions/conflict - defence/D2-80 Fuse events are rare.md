@@ -20,6 +20,7 @@ conversation ("They shouldn't be that common")
 - [[D2-105 Travel decides itself most of the time|Travel decides itself most of the time (D2-105)]]
 - [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]]
 - [[Proposal fuse events (time to respond)|Proposal: fuse events (time to respond)]]
+- [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]
 - [[Proposal the layout of a road (stretches and landmarks)|Proposal: the layout of a road (stretches and landmarks)]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[Reacting within the day what wakes a person, and how a sudden moment…|Reacting within the day: what wakes a person, and how a sudden moment…]]

@@ -32,7 +32,7 @@
 - [[DA-24 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-24)]]: revisit: Zach rules clause by clause (QF-1)
 - [[DA-25 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-25)]]: revisit: Zach rules clause by clause (QF-1)
 
-## Active threads (46)
+## Active threads (47)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -74,7 +74,9 @@
 
 **agent-D**
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]  
-  next: Zach: the ox cart design in moving_goods.md §2 (tracks and bridges as works on the road; who may close one…
+  next: waits on where travel happens (WD-2) before tracks and bridges go further; then who may close one (QD-4)
+- [[WD-2 Where travel happens|Where travel happens (WD-2)]]  
+  next: Zach, still thinking: places a day apart or not (QD-5); rivers between parcels
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  
