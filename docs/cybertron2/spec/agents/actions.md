@@ -25,6 +25,7 @@ the world, not from a complete manual. Moving house is one of the things agents 
 - DD-28: Each idea and piece is one row with a description of it that a thought can be matched to, a good variety of triggers, and as many routes as fit how rare and complex it is
 - DD-29: What a discovery needs is written as always these, and any one of these sets; each set is a real different method
 - DD-30: The aim of a craft dawns on a person by chance, likelier with each piece they hold, and comes at once to whoever considers the right pieces together
+- DD-31: Using a thing is never a discovery of its own: whoever can make it, or has one in hand, can use it
 
 ## Mechanics
 
