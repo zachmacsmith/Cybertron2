@@ -21,5 +21,6 @@ conversation (2 Jan: "Can you scope out the act results as a build then pass it 
 
 
 ## Mentioned by
+- [[BG-1 The engine reads its own sentences back as facts|The engine reads its own sentences back as facts (BG-1)]]
 - [[Proposal an act returns a result, and the engine stops reading its…|Proposal: an act returns a result, and the engine stops reading its…]]
 - *and 1 index or audit notes*

@@ -161,6 +161,7 @@
 - [[LR-17 Moments acts that meet resistance, pressing on, and fights decided…|Moments: acts that meet resistance, pressing on, and fights decided… (LR-17)]] (open)
 - [[L-16 Reflexes, fallbacks and policies as standing orders|Reflexes, fallbacks and policies as standing orders (L-16)]] (open)
 - [[LA-16 The woods' table|The woods' table (LA-16)]] (open)
+- [[LD-16 Instruments of discovery|Instruments of discovery (LD-16)]] (open)
 - [[LR-16 Starting knowledge that differs more between people, a limit on what…|Starting knowledge that differs more between people, a limit on what… (LR-16)]] (open)
 - [[L-15 Hiding in a building|Hiding in a building (L-15)]] (open)
 - [[LA-15 The woods' signs|The woods' signs (LA-15)]] (open)

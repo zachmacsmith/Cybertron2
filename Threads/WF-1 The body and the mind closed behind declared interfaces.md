@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · bodymind · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach says whether the branch goes into the overhaul branch ([[QG-4 Whether the body and mind branch goes into the overhaul branch now|QG-4]]); then how a death is learned of ([[DG-3 Every death is recorded, whatever its cause|DG-3]]), then the reads round the gateway ([[LF-6 People know only what they sense, held by a check|LF-6]])
+> **Next:** results of acts go into the mind once [[WF-2 An act returns a result with a code and facts beside its words, and…|WF-2]]'s lines carry their facts; whether the branch goes into the overhaul branch ([[QG-4 Whether the body and mind branch goes into the overhaul branch now|QG-4]]); then deaths ([[DG-3 Every death is recorded, whatever its cause|DG-3]])
 
 ## What it is
 Zach, 2 Jan: 'rather than building yourself can you create another child chat of yours ... Probably a sub thread of the reteucturw?'; 'I guess first step is for this agent to map out all the current existing interfaz in and out of the body and mind and explore what are the best ways to consolidate them into an actual interface?' The spike
@@ -49,7 +49,6 @@ started
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WF-2 An act returns a result with a code and facts beside its words, and…|An act returns a result with a code and facts beside its words, and… (WF-2)]]
 - [[LF-5 The mind as its own system, closed inside as the body is, with one…|The mind as its own system, closed inside as the body is, with one… (LF-5)]]
-- [[BG-1 The engine reads its own sentences back as facts|The engine reads its own sentences back as facts (BG-1)]]
 - [[Proposal a fever with causes, a course and ways to answer it, in…|Proposal: a fever with causes, a course and ways to answer it, in…]]
 - [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Proposal the body and the mind closed behind declared interfaces, as…|Proposal: the body and the mind closed behind declared interfaces, as…]]

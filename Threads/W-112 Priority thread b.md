@@ -81,7 +81,7 @@ started
 - under it: [[WA-6 Checks and CI for the overhaul|Checks and CI for the overhaul (WA-6)]] (benched)
 - under it: [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]] (paused)
 - under it: [[WF-1 The body and the mind closed behind declared interfaces|The body and the mind closed behind declared interfaces (WF-1)]] (active)
-- under it: [[WF-2 An act returns a result with a code and facts beside its words, and…|An act returns a result with a code and facts beside its words, and… (WF-2)]] (queued)
+- under it: [[WF-2 An act returns a result with a code and facts beside its words, and…|An act returns a result with a code and facts beside its words, and… (WF-2)]] (active)
 
 
 ## Mentioned by

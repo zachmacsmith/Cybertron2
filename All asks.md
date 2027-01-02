@@ -90,6 +90,7 @@
 - [[QA-39 Whether the experiment becomes its own layer|Whether the experiment becomes its own layer (QA-39)]] (open)
 - [[QA-37 Whether the engine gets one diagnostics stream|Whether the engine gets one diagnostics stream (QA-37)]] (open)
 - [[QA-36 Whether a mechanism has a lifecycle|Whether a mechanism has a lifecycle (QA-36)]] (open)
+- [[QD-36 Whether every craft is a short list of pieces that experimenting…|Whether every craft is a short list of pieces that experimenting… (QD-36)]] (open)
 - [[Q-35 Run findings with no owner yet|Run findings with no owner yet (Q-35)]] (open)
 - [[QD-35 Whether considering|Whether considering (QD-35)]] (open)
 - [[QD-34 How a thought in words is matched to acts and crafts|How a thought in words is matched to acts and crafts (QD-34)]] (open)
