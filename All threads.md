@@ -66,6 +66,7 @@
 - [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]] (paused)
 - [[WV-11 The ensemble tool|The ensemble tool (WV-11)]] (waiting)
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]] (active)
+- [[WR-10 Past work sorted onto its threads by a model, and labelled as sorted…|Past work sorted onto its threads by a model, and labelled as sorted… (WR-10)]] (active)
 - [[WV-10 Design (no build)|Design (no build) (WV-10)]] (waiting)
 - [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]] (active)
 - [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|A sweep of about 100 generated worlds, looked over for gaps (WV-9)]] (paused)

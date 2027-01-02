@@ -39,6 +39,7 @@ started
 - under it: [[OR-13 Rebuild the now view as a view only|Rebuild the now view as a view only (OR-13)]] (accepted)
 - under it: [[OR-14 Version lists|Version lists (OR-14)]] (closed)
 - under it: [[OR-15 The engine version registry reads changes from the records, so a…|The engine version registry reads changes from the records, so a… (OR-15)]] (accepted)
+- under it: [[WR-10 Past work sorted onto its threads by a model, and labelled as sorted…|Past work sorted onto its threads by a model, and labelled as sorted… (WR-10)]] (active)
 
 
 ## Mentioned by
@@ -46,6 +47,7 @@ started
 - [[DR-11 What Zach wants in an engine version is pinned to it, as an existing…|What Zach wants in an engine version is pinned to it, as an existing… (DR-11)]]
 - [[W-65 The records system|The records system (W-65)]]
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]]
+- [[WR-10 Past work sorted onto its threads by a model, and labelled as sorted…|Past work sorted onto its threads by a model, and labelled as sorted… (WR-10)]]
 - [[LR-5 Experiments linked to threads|Experiments linked to threads (LR-5)]]
 - [[LR-6 Gaps flagged in the guide layer|Gaps flagged in the guide layer (LR-6)]]
 - [[LR-7 Reasons asked of Zach and kept as looking-back notes on earlier…|Reasons asked of Zach and kept as looking-back notes on earlier… (LR-7)]]

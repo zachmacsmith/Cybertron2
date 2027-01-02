@@ -31,7 +31,7 @@
 - [[DA-24 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-24)]]: revisit: Zach rules clause by clause (QF-1)
 - [[DA-25 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-25)]]: revisit: Zach rules clause by clause (QF-1)
 
-## Active threads (45)
+## Active threads (46)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -132,6 +132,8 @@
   next: Zach on whether the sweep runs weekly or when the critic's brief says it is due (QC-4). Then a fresh agent…
 - [[WR-6 Every optional setting answered by every world, and counted|Every optional setting answered by every world, and counted (WR-6)]]  
   next: The list and the count are on main (pull request 197). Next, the loader and the generator's answers (DR-7…
+- [[WR-10 Past work sorted onto its threads by a model, and labelled as sorted…|Past work sorted onto its threads by a model, and labelled as sorted… (WR-10)]]  
+  next: The build chat runs the 50-item test; its result goes to Zach, who says whether the rest is sorted
 
 **site**
 - [[W-28 The Cybertron 2 website|The Cybertron 2 website (W-28)]]  
