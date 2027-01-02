@@ -1,0 +1,122 @@
+[
+ {
+  "id": 1,
+  "answer": "false alarm",
+  "bug": null,
+  "title": "Carried amounts are rounded down on purpose",
+  "cause": "show() floors to one decimal so nobody is told more than they hold, and the 'You carry' line drops amounts of 0.05 or less. The rule expects the exact figure.",
+  "where": "engine/cybertron2/engine/world.py:65-66; prompt.py:785",
+  "sure": "high",
+  "evidence": "Run 11, morning messages rebuilt from the journal: 24,743 item lines match exactly or sit under 0.1 below the truth. The other 420 are all fishing gear (rod, hand line, set line), where my rebuild of holdings is incomplete (it goes negative). A small sliver, e.g. 'told 0 cord, carries 0.09', is the wording item already in BC-33."
+ },
+ {
+  "id": 2,
+  "answer": "new",
+  "bug": null,
+  "title": "A fourth or later private word in one reply is dropped without a word",
+  "cause": "Delivery slices the reply's tells to MAX_SAY=3 while a person's daily ration is 3 to 10. The rest are neither sent nor refused, and the reply instructions name no per-reply limit.",
+  "where": "engine/cybertron2/engine/run.py:29,319; evening.py:22,135",
+  "sure": "high",
+  "evidence": "Runs 10-14: 883 replies carried more than 3 tells, 1,132 tells dropped; in nearly all the morning cases the sender had 4 or more private messages."
+ },
+ {
+  "id": 3,
+  "answer": "new",
+  "bug": null,
+  "title": "A weir (and a cairn) has a store that takes any amount of goods",
+  "cause": "Every building gets a stock container, monuments too. exempt() makes a monument's room infinite, move and give do not refuse it, and the vermin passes skip monuments. So it is an unlimited store the rats do not touch, and its holders are told 'Also yours here: the weir (store: empty)'.",
+  "where": "engine/cybertron2/engine/world.py:331-340; buildings.py:23-25,174-175; verbs.py:2220-2236,2468-2476; stores.py:338; wild.py:2866,3003",
+  "sure": "high",
+  "evidence": "Run 10, days 31-32: the Fishers put 35 hot-smoked fish, then 70 fresh fish and firewood into stock:fisher_weir, and were told 'You put ... into the weir'. The same messages speak of the weir's daub, thatch and bins."
+ },
+ {
+  "id": 4,
+  "answer": "false alarm",
+  "bug": null,
+  "title": "A building may fall more than one level in a night, by design",
+  "cause": "Serious damage takes as many levels as its cause is severe; only minor wear takes one. A fire also does more.",
+  "where": "engine/cybertron2/engine/night.py:814-816 (docstring, brief 4 \u00a73), 857-879",
+  "sure": "high",
+  "evidence": "Fisher House day 14 (runs 10, 12, 14): d13.night sets level 5 to 3 with a 'broke' record; it was mended next day."
+ },
+ {
+  "id": 5,
+  "answer": "false alarm",
+  "bug": null,
+  "title": "The weir act was refused whole, and Elena was told",
+  "cause": "Nothing was built, so no company formed. The refusal ('fish weir is built across a river: at a place of water on a river here', listed 4 times, tried once) is in Elena's own day. A build refused this way says nothing about the companions.",
+  "where": "engine/cybertron2/engine/verbs.py:1466-1468",
+  "sure": "high",
+  "evidence": "Run 10, d5: Elena's talk plan had 'weir' at Saltmouth Water with Martin and Jocelin; her results carry the refusal. Martin's own build got the same one."
+ },
+ {
+  "id": 6,
+  "answer": "new",
+  "bug": null,
+  "title": "A gift to someone who then sets off that day is never told to them",
+  "cause": "give() writes a result line only for the giver. The receiver learns of it only by noticing at day's end. A morning traveller is moved before that pass, so it runs at the new place. A nightfall traveller not asked in the evening has it wiped when the night's perception resets 'today'.",
+  "where": "engine/cybertron2/engine/verbs.py:2426-2435; run.py:1157-1164,1190-1193; perceive.py:409-444",
+  "sure": "high",
+  "evidence": "Runs 10-14, gifts in the work phase: 1,113 to people who stayed, all told; all 125 untold ones went to people who left later that day (12 leavers were told). Thomas, run 10 d22: given a tool, then moved to Ashby."
+ },
+ {
+  "id": 7,
+  "answer": "known",
+  "bug": "BC-38",
+  "title": "Hungry, and not told a household rule kept the food back (with BC-39)",
+  "cause": "Maud's rule 'keep at least 4 grain' held back 4 of beans as well as grain (BC-39), and Robert was told only 'there was not enough for everyone' (BC-38). m1b ran an engine from before both fixes; 0.1.1 has them, so this is not a return.",
+  "where": "old engine; in 0.1.1 fixed around engine/cybertron2/engine/night.py:516-539",
+  "sure": "middling",
+  "evidence": "m1b d39: Reeve store had 4.2 beans and 3.9 grain; exactly 0.2 beans were eaten, leaving 4.0, and the grain was untouched. Only this example of the 5 breaks was checked."
+ },
+ {
+  "id": 8,
+  "answer": "new",
+  "bug": null,
+  "title": "A starvation death on a road leaves no event, so the household is not told",
+  "cause": "The starvation path writes the death event only if the place is a village (place in s['nodes']), although event() accepts roads. The concerns list computed for the household is thrown away. BC-12 has a similar look but a different cause (paths that never write an event; it says starvation does).",
+  "where": "engine/cybertron2/engine/night.py:180-186; world.py:505-508",
+  "sure": "high",
+  "evidence": "All the breaks are starvation deaths at road:... places (e.g. Bartholomew run 10 day 40, Benet run 14 day 49)."
+ },
+ {
+  "id": 9,
+  "answer": "new",
+  "bug": null,
+  "title": "One who chose another's house and found no bed sleeps out and is not told why",
+  "cause": "The choice is accepted with 'if a bed is free' (even the Mill, which has no beds). At night a guest with no free bed, or barred out, is left outdoors, and the night line says only 'You slept out'. BC-6 is a different cause: members choosing their own home and missing the floor fallback.",
+  "where": "engine/cybertron2/engine/night.py:404-426; run.py (night_lines, about 668); verbs.py:2737-2741",
+  "sure": "middling",
+  "evidence": "Ancel (Fisher House, run 10), Thomas (Salter House, run 14), Hugh (the Mill, run 12): accepted, slept out, no reason. Breaks D4-126. The 113 were not each split into full beds and barred door."
+ },
+ {
+  "id": 10,
+  "answer": "new",
+  "bug": null,
+  "title": "The even split values the store as raw food when the first member by name slept without a fire",
+  "cause": "even_shares counts each household store once, using the fire of whichever member reaches it first in name order. If that one slept out, beans count 0 and grain 0.2, so a split is imposed on a house with plenty by its lit hearth; all are rationed and told there was not enough.",
+  "where": "engine/cybertron2/engine/night.py:669-682 (hearth per member, 'seen' set)",
+  "sure": "high",
+  "evidence": "Run 13 d36: Bennet (first Carpenter by name) slept out. The house fire was lit, with 22.4 beans and 14.5 grain; no beans and only 2.7 grain were given out, and several went hungry. No keep or share rule was in force that night."
+ },
+ {
+  "id": 11,
+  "answer": "new",
+  "bug": null,
+  "title": "A person moved to a stronger model loses the memory written before the move",
+  "cause": "Haiku players keep an appended list of their own memories; others keep one rewritten text. When a new head's seat changes the model, openings show only the rewritten text, which is empty, and the next rewrite starts from '(nothing yet)'. BC-28 looks alike but concerns childhood memories.",
+  "where": "engine/cybertron2/engine/prompt.py:952-965; memory.py:50-56; life.py:143-167",
+  "sure": "high",
+  "evidence": "Odo, Juliana and Cristina each changed from Haiku (d36, d46, d28) right after writing the lost memory. Across runs 10-14 I found 40 lost memories followed by such a switch."
+ },
+ {
+  "id": 12,
+  "answer": "known",
+  "bug": "BC-24",
+  "title": "A private answer given in the second round of talk never reaches the person it is for",
+  "cause": "Words told in the evening's answer round go to a box nobody reads, and the next morning leaves out direct words as 'answered at the time'. BC-24 names the evening path (read there, not measured); this measures it. It is still in 0.1.1.",
+  "where": "engine/cybertron2/engine/run.py:643-650; evening.py:145; prompt.py:591-593",
+  "sure": "high",
+  "evidence": "Runs 10-14: of evening tells never shown, about 3,600 were sent in the answer round and 432 in the first round, where 419 senders were shown a tell refusal the next morning and 13 were not asked again, so the rule is wrong on those."
+ }
+]

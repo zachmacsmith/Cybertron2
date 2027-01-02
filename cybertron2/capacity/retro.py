@@ -13,17 +13,18 @@ import glob
 import json
 import os
 import sqlite3
-import zlib
 from concurrent.futures import ProcessPoolExecutor
+
+from cybertron2.engine import journal as JN
 
 
 def _final_state(d):
     db = os.path.join(d, "run.db")
     if os.path.exists(db):
         c = sqlite3.connect(db)
-        row = c.execute("SELECT z FROM checkpoints ORDER BY rowid DESC LIMIT 1").fetchone()
+        row = c.execute("SELECT step, attempt FROM checkpoints ORDER BY rowid DESC LIMIT 1").fetchone()
         spec = json.loads(c.execute("SELECT value FROM meta WHERE key = 'spec'").fetchone()[0])
-        st = json.loads(zlib.decompress(row[0]))["world"] if row else None
+        st = JN.checkpoint(db, *row)["world"] if row else None
         return spec, st
     rj = os.path.join(d, "run.json")
     if not os.path.exists(rj):

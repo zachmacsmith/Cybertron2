@@ -7,7 +7,7 @@ from cybertron2.engine import looks, minds
 
 ENGINE = pathlib.Path(__file__).resolve().parents[1] / "cybertron2" / "engine"
 MINDS = {"minds.py", "perceive.py", "memory.py", "prompt.py", "view.py", "core.py"}     # the minds' own modules
-VIEWS = {"here.py", "views.py"}                                                 # a person's view of themselves; analyses of a saved run
+VIEWS = {"here.py", "views.py", "tables.py"}                                    # a person's view of themselves; analyses of a saved run
 SKILL = {"knowledge.py", "learning.py"}
 
 

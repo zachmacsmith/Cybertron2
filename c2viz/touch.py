@@ -6,6 +6,7 @@ the engine no longer has, and the tests run it.
 """
 from __future__ import annotations
 
+import copy
 from cybertron2.engine import data as _DT, journal as _JN, layout as _LY, signs as _SG
 from cybertron2.engine.features.roads import api as _RD
 from cybertron2.engine import body as _BO
@@ -48,8 +49,17 @@ def checkpoint(db, step) -> dict:
     return _JN.checkpoint(db, step)
 
 
+_BUILT = [None, None]                                                        # the last spec opened, and its world without its state
+
+
 def world(spec, state) -> _World:
-    w = _World(spec)
+    """The world of `spec` holding `state`. Building one seeds it whole (a generated land's wildlife is settled over years: seconds), and all
+    that is replaced by `state`; so one is built for each spec and every state gets a copy of it (its own rules, hooks and models)."""
+    if _BUILT[0] is not spec:
+        w = _World(spec)
+        w.s = None
+        _BUILT[:] = [spec, w]
+    w = copy.deepcopy(_BUILT[1])
     w.s = state
     return w
 

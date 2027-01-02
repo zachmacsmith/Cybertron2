@@ -34,7 +34,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "claims": 6,
     "containers": 185,   # 191 -> 185 (10 Dec): fallen with DA-25 item 2's moves;   # 192 -> 191 (10 Dec, gear, DA-25 R1): the wild's bot asks gear's broken pieces by the hands' id, where it fetched their record
     "events": 9,
-    "institutions": 44,
+    "institutions": 45,   # 44 -> 45 (2 Jan, W-112): main merged; its run naming (DE-3) reads who heads a household, to name a run
     "know": 5,   # 18 -> 5 (2 Jan, DG-1)
     "mind": 0,   # 3 -> 0 (2 Jan, DG-1)
     "nodes": 78,
@@ -316,7 +316,9 @@ READS = {  # per record kind: places that reach it from outside its owner
 # here, world); signs reads data's tables through the module, since its upper-case names are frozen as sign tables.
 # imports inside functions 176 -> 148 (10 Dec, WA-21): the same in book, twenty feature modules and five core modules; iface's check
 # (its imports fill in parameters) and woods' forests (renewal resolves the packages while it loads) keep theirs.
-OTHER = {"core modules standing on a feature": 7, "two-way core modules": 3, "imports inside functions": 148,
+# imports inside functions 148 -> 176 (2 Jan, W-112): main merged; the 28 came with its run naming, tables, run card and experiments
+# (W-28, DE-3), written before this count reached main: mostly libraries a run does not need (pyarrow, huggingface_hub), loaded on use.
+OTHER = {"core modules standing on a feature": 7, "two-way core modules": 3, "imports inside functions": 176,
          "core reads of the packages": 37}
 
 

@@ -39,6 +39,7 @@ is in proposals.
 - D2-271: Smoking in three depths: a hot smoke (hours; keeps days to a couple of weeks) at a hearth or open fire, a keeping smoke (keeps about a season) in a smoke hut, a hard cure (salted first, then a long cold smoke; keeps most of a year and travels) only in a timber or stone smokehouse; a wattle smoke hut takes hot and keeping smokes and can burn with its batch, a timber or stone smokehouse all three, holds more a space (tiers, an upper storey) and seldom burns; smoke racks are made with withies and a timber
 - D2-278: The next wave of the fishing, hunting and materials network (W-73) is designed in full before it is built: coupled mechanics (materials, gear, keeping, stores, knowledge, learning, the clocks, signs) fleshed out together in waves along the edges that couple them, then built and tested
 - D2-281: Tanning comes in this build, with bark as a new good; the withy pack basket and the leather-strapped frame replace today's pack; pollution from retting and tanning now, middens later with vermin, disease and sanitation; the building factor's target is about 1/7 of real hours, reached in stages from today's (about 1/40) through about 1/15, read with bots between
+- DD-5: No work is gated on a trade: there are no masons or carpenters in the world, only skills that people may become good at; anyone may try any work, and skill changes how well it goes
 
 ## Mechanics
 

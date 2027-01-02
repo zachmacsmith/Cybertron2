@@ -15,6 +15,7 @@ ALLOWED = {
     ("world.py", "frailty"): "PHYSICS frailty: the range a person's is drawn from",
     ("features/wild/groups.py", "hunger"): "a wild kind's drive", ("features/wild/conditions.py", "wounded"): "a wounded beast",
 }
+ANALYSES = {"tables.py"}                                                      # tables made from a saved run of any engine version (DA-14: analyses read all)
 # BODY: its groups of signs; body: what body.whole answered
 RECORDS = {"rec", "log", "d.rec", "n.rec", "self.rec"}                        # the night's and the book's records: "missed" is a list there
 
@@ -22,7 +23,7 @@ RECORDS = {"rec", "log", "d.rec", "n.rec", "self.rec"}                        # 
 def _trees():
     for p in sorted(ENGINE.rglob("*.py")):
         rel = p.relative_to(ENGINE)
-        if "tests" not in rel.parts and rel.parts[0] != "body":
+        if "tests" not in rel.parts and rel.parts[0] != "body" and str(rel) not in ANALYSES:
             yield str(rel), ast.parse(p.read_text())
 
 

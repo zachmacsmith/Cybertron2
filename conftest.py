@@ -26,6 +26,8 @@ def pytest_collection_modifyitems(config, items):
 
 @pytest.fixture(autouse=True)
 def _no_start_gate(request, monkeypatch):
+    if request.module.__name__.startswith("test_records"):
+        return                                                # no run is started there, and their CI job has no engine installed
     if request.node.get_closest_marker("gate") or request.module.__name__.endswith("test_cybertron2_start_gate"):
         return
     from cybertron2.engine import run as RUN

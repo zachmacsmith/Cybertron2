@@ -34,6 +34,8 @@ life/life_stages.md (D4-19).
 - D4-19, D4-20: short childhoods in days; one agent, one model, for life.
 - D4-117: in a world that gives its households models, a youth takes its household's model; a household founded in the run takes
   its founder's.
+- DF-4: The random death by fever is replaced by a real fever, built in the overhaul as an exception to DR-10: a person falls ill, is ill for a few days, some things make recovery likelier and some make it much worse, each state has signs for the sick person and for others, and it may end in death
+- DF-5: Most things that happen to people have some way for them to respond to it or affect it, and are not wholly out of their control
 
 ## Mechanics
 
@@ -128,7 +130,8 @@ days at the default). At the default a child born on day 0 is an agent on day 6,
 - **Death** each night, beyond hunger, cold and wounds (as built): an adult **0.001**; an elder **0.01, doubling every (20 x
   lifespan / 32) days into old age** (at the default about a third to a half of elders die in a 24-day run). Tuned later to a chosen
   life expectancy under each health regime; disease adds to them when it exists (OPEN L-9).
-- A death is seen by those present and never announced (D2-4); the dead leave everything where they die (D2-87).
+- Every death is recorded. Who learns of it depends on how and where it happened: one in the night in the household is noticed by
+  everyone in it; one far off has to be discovered (DG-3), and is never announced (D2-4). The dead leave everything where they die (D2-87).
 
 ### Inheritance and succession (D2-143)
 

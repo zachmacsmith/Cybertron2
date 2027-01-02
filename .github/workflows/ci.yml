@@ -11,17 +11,75 @@
 name: ci
 on:
   push:
-    paths: ["cybertron2/**", "c2viz/**", "tests/**", "tools/**", "pyproject.toml", ".github/workflows/ci.yml"]
+    branches: [main]
+    paths: ["cybertron2/**", "c2viz/**", "tests/**", "tools/**", "checks/**", "pyproject.toml", ".github/workflows/ci.yml"]
   pull_request:
     branches: [main]
   workflow_dispatch:
-concurrency:                                   # a push its own run (it is checked against the push before it); a pull
-  group: ci-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'pr' }}   # request's superseded run cancelled
-  cancel-in-progress: true
+# Every run stands alone: none is stopped or put out of the queue by a later one (WR-8; Zach, 1 Jan: "stop cancelling the checks on previous ones").
+# So there is no concurrency group here: GitHub keeps one waiting run a group and cancels the others, whatever cancel-in-progress says. A branch's
+# code is checked once, by its pull request; a branch with none, by starting this by hand (workflow_dispatch). A push of documents alone takes the
+# verdict of the code before it (`carry`, FE-1).
 permissions:
   contents: read
+  actions: read
 jobs:
+  # scope: does this change touch anything a world is played with? If not (records tools, documents), the load check, the bot worlds and
+  #        the engine's tests are left out and the records' own tests run instead (Zach, 27 Dec). Any doubt runs everything.
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      engine: ${{ steps.carry.outputs.carry && 'carried' || steps.scope.outputs.engine }}
+      carry: ${{ steps.carry.outputs.carry }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: What the change touches
+        id: scope
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then B="origin/${{ github.base_ref }}";
+          elif [ "${{ github.ref }}" = "refs/heads/main" ] && [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then B="${{ github.event.before }}";
+          else B="origin/main"; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "engine=true" | tee -a "$GITHUB_OUTPUT";
+          else python3 tools/arch_checks.py scope --base "$B" | tee -a "$GITHUB_OUTPUT"; fi
+      - name: Documents alone since the last push?
+        id: carry
+        if: github.event_name == 'pull_request' && github.event.action == 'synchronize'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/arch_checks.py carry --before "${{ github.event.before }}" --head "${{ github.event.pull_request.head.sha }}" | tee -a "$GITHUB_OUTPUT"
+  # records-on-main: a pull request carries no records main lacks (WR-8). For a clone without the hooks, or a commit made past them.
+  records-on-main:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git checkout -q "${{ github.event.pull_request.head.sha }}"
+          if git grep -q cmd_on_main "origin/${{ github.base_ref }}" -- tools/records.py; then git checkout -q "origin/${{ github.base_ref }}" -- tools; fi     # main's own copy: a pull request cannot loosen it
+          python3 tools/records.py on-main "origin/${{ github.base_ref }}" | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
+  records-tests:
+    needs: scope
+    if: needs.scope.outputs.engine == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest pytest-xdist pyyaml
+      - run: python3 -m pytest -n auto -q -p no:cacheprovider tests/test_records*.py
   checks:
+    needs: scope
+    if: needs.scope.outputs.engine != 'carried'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -41,14 +99,24 @@ jobs:
           else B="origin/main"; fi
           echo "base=$B" >> "$GITHUB_OUTPUT"
       - name: Load check (held-out worlds)
+        if: needs.scope.outputs.engine == 'true'
         run: python3 tools/arch_checks.py load | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
       - name: Changes to the checks (report-only)
         if: always()
         run: python3 tools/arch_checks.py guard --base "${{ steps.base.outputs.base }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: An engine change says what it changed (report-only; DR-5)
+        if: always() && github.event_name == 'pull_request' && needs.scope.outputs.engine == 'true'
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
+          python3 tools/records.py change-check --base "${{ steps.base.outputs.base }}" --body "$RUNNER_TEMP/body.md" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Hygiene and ruff against the merge base (report-only)
         if: always()
         run: python3 tools/arch_checks.py compare --base "${{ steps.base.outputs.base }}" | tee -a "$GITHUB_STEP_SUMMARY"
   behaviour:
+    needs: scope
+    if: needs.scope.outputs.engine == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -67,6 +135,8 @@ jobs:
           else B="origin/main"; fi
           python3 tools/arch_checks.py behaviour --base "$B" | tee -a "$GITHUB_STEP_SUMMARY"
   tests:
+    needs: scope
+    if: needs.scope.outputs.engine == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -95,3 +165,25 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           sed -n '/slowest 15 durations/,/^=/p' pytest.log | head -30 >> "$GITHUB_STEP_SUMMARY" || true
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+  # all-checks: the one name a rule on main can require (WB-1). The others will not do: a job left out by scope never reports under its own
+  #             name when it is a matrix, and a rule waiting for it would wait for ever. Left out is fine; failed or cancelled is not.
+  all-checks:
+    needs: [scope, records-on-main, records-tests, checks, behaviour, tests]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Nothing failed
+        env:
+          BAD: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS"
+          test "$BAD" = "false"
+      - uses: actions/checkout@v4
+        if: needs.scope.outputs.carry != ''
+      - name: The code before this push passed
+        if: needs.scope.outputs.carry != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/arch_checks.py carry --wait "${{ needs.scope.outputs.carry }}" | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}

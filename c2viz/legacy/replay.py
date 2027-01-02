@@ -8,6 +8,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import cybertron2.engine.day as DY
 import cybertron2.engine.run as RUN
 from cybertron2.engine import prompt as PR
 from cybertron2.engine.here import Here
@@ -84,8 +85,8 @@ def decide(w, name, text, opening, system, backend, conv, talk=None, schema=None
                  "key": key}
 
 
-ORIG = RUN.decide
-RUN.decide = decide
+ORIG = DY.decide
+DY.decide = decide
 run = json.load(open(src / "run.json"))
 spec_path = Path(a.out + ".spec.json")
 Path(a.out).mkdir(parents=True, exist_ok=True)

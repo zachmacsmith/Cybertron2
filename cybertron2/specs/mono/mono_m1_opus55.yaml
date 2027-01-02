@@ -1,5 +1,6 @@
 # mono_m1_opus55: World 1 Fallowmere: a farming village at the edge of the wild wood; every person claude-opus-5-5; made by cybertron2/specs/make_mono_worlds.py. Do not edit.
 name: mono_m1_opus55
+world: Fallowmere
 seed: 2311
 days: 200
 lifespan: 64

@@ -1,0 +1,13 @@
+{"id": "E.1", "date": "2026-12-25", "task": "Review settling and living charts", "type": "general-purpose", "model": "middle", "threads": ["W-28"], "key": "e754f4e248"}
+{"id": "E.2", "date": "2026-12-25", "task": "Review two-people charts, small worlds", "type": "general-purpose", "model": "middle", "threads": ["W-28"], "key": "3a8df5d1b8"}
+{"id": "E.3", "date": "2026-12-25", "task": "Review World 2 and wording charts", "type": "general-purpose", "model": "middle", "threads": ["W-28"], "key": "95508e2370"}
+{"id": "E.4", "date": "2026-12-25", "task": "Review one-model comparison charts", "type": "general-purpose", "model": "middle", "threads": ["W-28"], "key": "185cfb0ab2"}
+{"id": "E.5", "date": "2026-12-25", "task": "Review goal experiment charts", "type": "general-purpose", "model": "middle", "threads": ["W-28"], "key": "0357ec2d7a"}
+{"id": "E.6", "date": "2026-12-27", "task": "Wiki pages: a day, talking", "type": "general-purpose", "model": "large", "threads": ["W-28"], "key": "fb57c6bc41"}
+{"id": "E.7", "date": "2026-12-27", "task": "Wiki pages: food, farming", "type": "general-purpose", "model": "large", "threads": ["W-28"], "key": "34b29f8f94"}
+{"id": "E.8", "date": "2026-12-27", "task": "Wiki pages: memory, senses", "type": "general-purpose", "model": "large", "threads": ["W-28"], "key": "20536b1099"}
+{"id": "E.9", "date": "2026-12-27", "task": "Wiki pages: families, death", "type": "general-purpose", "model": "large", "threads": ["W-28"], "key": "64c35e8615"}
+{"id": "E.10", "date": "2026-12-27", "task": "Wiki pages: animals, building", "type": "general-purpose", "model": "large", "threads": ["W-28"], "key": "8cc20e75b0"}
+{"id": "E.11", "date": "2026-12-27", "task": "Known faults of version 0.1", "type": "general-purpose", "model": "large", "threads": ["W-28"], "key": "537376f0b9"}
+{"id": "E.12", "date": "2026-12-27", "task": "Waking Claude on a git tag", "type": "claude-code-guide", "model": "small", "threads": ["W-28"], "key": "1b7e8f520a"}
+{"id": "E.13", "date": "2026-12-27", "task": "Find Zach's own phrases in transcripts", "type": "general-purpose", "model": "middle", "threads": ["W-28"], "key": "1c5a620c32"}

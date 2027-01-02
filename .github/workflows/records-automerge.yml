@@ -11,9 +11,7 @@ permissions:
   contents: write
   pull-requests: write
   actions: write
-concurrency:
-  group: records-automerge-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+# No run is cancelled by a later one (WR-8): each merges only the commit it checked.
 jobs:
   records-only:
     if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
@@ -48,6 +46,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh pr merge "${{ github.event.pull_request.number }}" --rebase --delete-branch=false
+          gh pr merge "${{ github.event.pull_request.number }}" --rebase --delete-branch=false --match-head-commit "${{ github.event.pull_request.head.sha }}"
           # A push made with this token starts no workflow, so the records' own run on main (views, trailers, the vault) is called.
           gh workflow run records.yml --ref main

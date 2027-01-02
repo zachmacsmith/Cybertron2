@@ -1,0 +1,71 @@
+# Every setting a world's file can hold (DR-6; docs/cybertron2/proposals/settings_answered.md). The engine reading one that is not here fails
+# tests/test_world_settings.py: whoever adds a switch says here what a world loses without it. Counts: tools/world_settings.py count.
+#   feature: something built that a world has only if it says so (or, `default: on`, unless it says not)
+#   dial:    a number or choice with a working default        content: what the world is made of
+#   run:     how a run is played, not what the world is       retired: read by nothing now; a world that sets it is told nothing
+feature:
+  ages: {does: "each person is told their age and the stages of life ahead", without: "nobody is told how old they are", by: D4-69}
+  children: {does: "births, childhood and growing up", without: "nobody is born"}
+  climate: {does: "the weather scheduler: eras, seasons that differ by year, and weather that differs from place to place", without: "the older weather: one draw a day for the whole region", by: D4-109}
+  craft_lines: {does: "crafts described in written sentences", without: "crafts described by lines put together by code", by: W-205}
+  evening: {does: "`plan`: the next day is planned at the hearth. (The evening itself is always on; `true` says nothing now)", without: "the next day is planned in the morning", is: plan, by: D4-77}
+  lore: {does: "each adult starts with the lines of family lore", without: "adults start with no lore", default: on}
+  memory: {does: "people keep notes of their own, on the world's schedule and length", without: "the engine's own default for notes"}
+  memory_at_evening: {does: "memory is asked for in the evening's call", without: "memory is asked for in a call of its own at night", by: D4-80, off_on_purpose: "D4-80: the evening's acts were lost"}
+  runs_set_nights: {does: "fish runs start on set nights although the climate is on", without: "runs start on their weather", by: D2-231, off_on_purpose: "a stand-in until runs follow the river's level"}
+  shelter_levels: {does: "buildings wear and shelter in levels", without: "on wherever the pack `wild` is"}
+  skills: {does: "founders start with the crafts, tools and lines of a livelihood", without: "founders start with what the file gives each by hand", by: W-105}
+packs:
+  wild: {does: "wild animals, hunting, gathering by kind, and buildings that wear in levels", without: "the old generic game and forage", by: D2-199}
+  water: {does: "rivers, lakes, fish and fishing", without: "no fishing beyond the old kinds", by: D2-209}
+  farming: {does: "fields, ploughing, sowing and harvest", without: "no farming", default: on, by: W-69}
+dial:
+  calendar: the starting season and day, and how long a season is
+  capital_factor: how fast big durable things are made against the year clock
+  lifespan: days from birth to old age (32 if not said)
+  physics: any number of the engine's, changed for this world
+  seed: the run's dice
+content:
+  agents: the founders
+  agreements: debts at the start
+  buildings: what stands at the start
+  claims: who holds what at the start
+  cold_days: days made cold by hand
+  customs: lines everyone keeps
+  days: how long a run is
+  edges: the roads, under an older name
+  herds: the herds at the start
+  households: "false: people with no households"
+  incidents: things made to happen on a day
+  name: the region's name
+  nodes: the places
+  roads: the ways between places
+  signs: signs made to appear on a day
+  spells: wet, dry, hot or cold spells set by hand
+  things: things lying about at the start
+  tree: the families' forebears, for names
+  weather: single days' weather set by hand
+  world: the world's own name, which its runs are named after
+  wild: which wild kinds are where, and which are switched off
+run:
+  bot_livelihood: how test bots live
+  bot_reap: when test bots reap
+  bot_travel: whether test bots travel
+  bots: played by bots
+  cast: which model plays whom
+  child_model: which model plays a child who grows up
+  household_models: which model plays each household
+  llm: how models are called, and when a run stops
+  packs: "the packs that are on: see packs above"
+  packs_off: "a pack on by default, switched off: see packs above"
+  script: acts done for people in a dry run
+  seat_models: which model plays household heads
+  systems: "packs, under an older name"
+retired:
+  gates: "read by nothing in the engine"
+  learning: "`record`, the newer learning rules, are the only ones on main; older engines need it"
+  prompt: "`core`, the newer prompt, is the only one on main; older engines need it"
+  tags: "names tagged with their kind: always on"
+  view: "`beliefs`, places told as last seen or heard of, is always on"
+maker:                                    # written by the tools that made the file, for people and those tools; the engine passes them by
+  [base, bounds, generated, history, lines, made_by_maker, peoples, sim, stock_mouths]

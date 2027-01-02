@@ -1,0 +1,2 @@
+{"at": "2027-01-01T20:21:36.164102Z", "by": "4", "do": "settle", "flag": "FC-27", "why": "Right: Zach had the sorter, investigator and results store built on 1 Jan (D4-135, D4-136) after seeing the rules."}
+{"at": "2027-01-01T20:21:37.441296Z", "by": "4", "do": "settle", "flag": "FC-17", "why": "Right: D4-129 limits D4-127 to once a person a day; the rest of D4-127 stands."}

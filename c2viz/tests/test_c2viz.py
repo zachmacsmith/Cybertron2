@@ -22,10 +22,9 @@ def test_the_engine_still_has_what_c2viz_touches():
 
 @pytest.fixture(scope="module")
 def short_run(tmp_path_factory):
-    out = tmp_path_factory.mktemp("run")
-    subprocess.run([sys.executable, "-m", "cybertron2.engine", "run", str(ROOT / "cybertron2/specs/hamlet_s1.yaml"), "--out", str(out), "--bots",
-                    "--days", "2"], check=True, cwd=ROOT, capture_output=True)
-    return out
+    r = subprocess.run([sys.executable, "-m", "cybertron2.engine", "run", str(ROOT / "cybertron2/specs/hamlet_s1.yaml"), "--dir",
+                        str(tmp_path_factory.mktemp("run")), "--bots", "--days", "2"], check=True, cwd=ROOT, capture_output=True, text=True)
+    return Path(r.stdout.splitlines()[-1])                                  # the engine names the run and says where it is
 
 
 def test_a_run_builds_to_the_contract_and_replays(short_run):
@@ -84,9 +83,9 @@ def test_the_site_builds_a_run_in_parts_the_same_as_whole(short_run):
 
 def test_weather_by_place_with_the_scheduler(tmp_path):
     """A world with the weather scheduler (D4-109) gives each place its values and the region its sky, and the contract holds."""
-    out = tmp_path / "run"
-    subprocess.run([sys.executable, "-m", "cybertron2.engine", "run", str(ROOT / "cybertron2/specs/plenty/brookend.yaml"), "--out", str(out),
-                    "--bots", "--days", "2"], check=True, cwd=ROOT, capture_output=True)
+    r = subprocess.run([sys.executable, "-m", "cybertron2.engine", "run", str(ROOT / "cybertron2/specs/plenty/brookend.yaml"), "--dir", str(tmp_path),
+                        "--bots", "--days", "2"], check=True, cwd=ROOT, capture_output=True, text=True)
+    out = Path(r.stdout.splitlines()[-1])
     viz = json.loads(MD.build(out, timelines=False).read_text())
     assert schema.validate(viz) == []
     assert viz["static"]["climate_layout"]
