@@ -29,7 +29,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (56)
+### Standing (57)
 
 **Animals**
 
@@ -143,6 +143,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 - A refused act does not stop the acts that depended on it (BC-5; interface, suspected, some; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 - Company named for work or a walk is dropped without a word (B4-3; interface, suspected, small; has it: 0.1.1; not checked: 0.1.0, 0.2.2)
 - Several result messages are clumsily worded (BC-33; report, confirmed, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
+- People twist far more cord than they can use: a standing fallback repeats it every day with no point at which there is enough, and the prompt says units not used are wasted (BD-7; interface, suspected; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
 
 ### Gone from the newest version of its line (7)
 
@@ -199,4 +200,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:af3205b7f0-->
+<!--made:f6d0043018-->

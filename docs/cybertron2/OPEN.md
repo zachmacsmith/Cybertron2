@@ -408,7 +408,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QD-9~~<!--r:d54b02--> | **(Closed 2 Jan: DD-8.)** **Whether moving heavy goods inside a village should cost labour, so that carts, tracks and bridges matter at home** | | agent-D |
 | ~~QD-10~~<!--r:009912--> | **(Closed 2 Jan: DD-9.)** **Roads between places: path, cleared track and made road, priced by the land, worn by carts, with the risk to a loaded cart set by condition and weather** | | agent-D |
 | ~~QD-11~~<!--r:c71759--> | **(Closed 2 Jan: Zach: 'This could be good', and asked for the wheel's design; the order after it (boats, lifting gear) as recommended.)** **Which means of transport come next: carrying for others, lifting together and a shared cart, with no sled** | | agent-D |
-| QD-12<!--r:3b09c4--> | **The wheel: one skill, two sizes, bound with nothing, rawhide or copper; greased with tallow, loads tied with cord; and a spinning wheel** | | agent-D |
+| ~~QD-12~~<!--r:f9c721--> | **(Closed 2 Jan: DD-11.)** **The wheel: one skill, two sizes, bound with nothing, rawhide or copper; greased with tallow, loads tied with cord; and a spinning wheel** | | agent-D |
 
 ## Offers and promises
 
