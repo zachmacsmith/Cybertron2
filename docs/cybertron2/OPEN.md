@@ -418,6 +418,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QD-17~~<!--r:4e7116--> | **Whether to give the cattle villages in Wealdmarch, Fairwater and Twinmere real pasture before any more runs of them** | | agent-D |
 | ~~QG-3~~<!--r:da8d3e--> | **(Closed 2 Jan: DG-3.)** **Whether every death is announced to those there and to the household, whatever its cause** | | bodymind |
 | QD-18<!--r:5a00e4--> | **Whether each kept beast becomes a record of its own, with its own body, age, training and owner, and a herd only those standing together** | | agent-D |
+| QD-19<!--r:d5f5c3--> | **Whether whole herds can be taken to graze at other places, and winter grass feeds nothing, as part of the herd redesign** | | agent-D |
 
 ## Offers and promises
 
