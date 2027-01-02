@@ -7,6 +7,7 @@ state: open
 created: "2027-01-02"
 seq: 222
 parent: ["W-112"]
+next: "The result itself is scoped and being built (WF-2, proposals/act_results.md). Left here: the order of an act's checks, stopping part-way, what is used up on a failure; not designed"
 pins: [{"version": "overhaul", "want": "redesign", "said": "1 yes, 4 definitely, 5 definitely (2 Jan, on the list: types of thing; acts return a result; needs as one table)", "on": "2027-01-02", "by": "review"}]
 table: deferred
 ---
