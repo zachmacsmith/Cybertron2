@@ -46,7 +46,6 @@ started
 - [[QG-2 Whether people simply know what is in their own home while they are…|Whether people simply know what is in their own home while they are… (QG-2)]]
 - [[QG-3 Whether every death is announced to those there and to the household…|Whether every death is announced to those there and to the household… (QG-3)]]
 - [[QG-4 Whether the body and mind branch goes into the overhaul branch now|Whether the body and mind branch goes into the overhaul branch now (QG-4)]]
-- [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WF-2 An act returns a result with a code and facts beside its words, and…|An act returns a result with a code and facts beside its words, and… (WF-2)]]
 - [[LF-5 The mind as its own system, closed inside as the body is, with one…|The mind as its own system, closed inside as the body is, with one… (LF-5)]]
 - [[Proposal a fever with causes, a course and ways to answer it, in…|Proposal: a fever with causes, a course and ways to answer it, in…]]

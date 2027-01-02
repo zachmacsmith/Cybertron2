@@ -22,5 +22,6 @@ updated: "2027-01-02"
 
 
 ## Mentioned by
+- [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WF-1 The body and the mind closed behind declared interfaces|The body and the mind closed behind declared interfaces (WF-1)]]
 - [[WF-2 An act returns a result with a code and facts beside its words, and…|An act returns a result with a code and facts beside its words, and… (WF-2)]]

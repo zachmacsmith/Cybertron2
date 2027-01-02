@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *paused · 37.2 · touched 2 Jan (365 days ago)*
 
-> **Next:** Main is merged into the overhaul branch and pushed (e39bac321, 2 Jan): every test passes, play the same as main's. Next: Zach's answers on the rules agents wrote ([[QF-1 Which clauses of the six restructure rulings written by agents|QF-1]]), then the pull request to main. Being built meanwhile on that branch: body and mind ([[WF-1 The body and the mind closed behind declared interfaces|WF-1]]), results of acts ([[WF-2 An act returns a result with a code and facts beside its words, and…|WF-2]]). After: the build plan rewritten; the rest of how an act works ([[LF-4 An act returns a result|LF-4]])
+> **Next:** Waiting on Zach: the rules agents wrote ([[QF-1 Which clauses of the six restructure rulings written by agents|QF-1]]); the pull request of the overhaul branch (e39bac321) to main; body, mind and act results into the overhaul branch ([[QG-4 Whether the body and mind branch goes into the overhaul branch now|QG-4]]), which review checked at 318f97ffe (2 Jan: every test passes, play the same; the comparison tool to be mended there). After: the build plan rewritten; the rest of how an act works ([[LF-4 An act returns a result|LF-4]])
 
 ## What it is
 Priority thread b: the engine's architecture overhauled: general mechanisms over typed rows, systems owning only their own specifics, the shared core (registry checks, one condition grammar, one resolver, the phase list), guards and process, built on feature_packages.md and engine_overhaul.md ([[D4-103 The engine overhaul goes ahead, in phases|D4-103]])
