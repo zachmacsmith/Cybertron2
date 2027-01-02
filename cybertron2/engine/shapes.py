@@ -88,6 +88,8 @@ def resolve(mind, word, verb=None) -> str | None:
                   or x == KN.titled(t).lower())]                              # the name, or the name with its fields (D2-356)
     if not cands and verb is None:
         return None
+    if "discovery" in mind.packs and x in cands and KN.level(mind, x) in ("rough", "capable", "known"):      # the thing's own name is the
+        return x                                                           # making of it, though its use is known better (discovery.py)
     return _known_first(mind, cands) if cands else None
 
 

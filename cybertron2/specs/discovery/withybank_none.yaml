@@ -1,7 +1,7 @@
 # Written by cybertron2/specs/make_discovery.py (WD-6).
 name: discovery_withybank_none
 seed: 921
-days: 20
+days: 12
 calendar:
   season: spring
   day: 2

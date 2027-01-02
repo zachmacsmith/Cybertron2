@@ -128,3 +128,12 @@ def test_who_can_make_a_thing_or_has_one_can_use_it():
     if Here(w, "Maud").carried().get("wicker trap"):
         D.uses(w, "Maud")
         assert KN.level(Mind(w, "Maud"), "trap in water") == "capable"
+
+
+def test_what_one_worked_out_of_a_craft_is_told_by_the_crafts_name():
+    w = world("withybank")
+    assert D.tell(w, "Hob", "Ysolt", "wicker trap") == (None, None)
+    find(w, "Hob", "wicker trap")
+    said, heard = D.tell(w, "Hob", "Ysolt", "wicker trap")
+    assert said and "can try it" in heard
+    assert KN.level(Mind(w, "Ysolt"), "wicker trap") == "rough"

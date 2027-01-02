@@ -1,7 +1,7 @@
 # Written by cybertron2/specs/make_discovery.py (WD-6).
 name: discovery_highbyre_goal
 seed: 922
-days: 20
+days: 12
 calendar:
   season: spring
   day: 2

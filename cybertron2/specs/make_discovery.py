@@ -11,7 +11,7 @@ hunger does not decide it. Nobody anywhere knows any other craft, and nothing in
 - greenscar: a crag stained green, with a wood below it. The thing: a tool of copper (five crafts deep).
 
 Arms: `goal`: everyone has wanted the thing since a neighbour told of it years ago, as a line kept for good, and holds its aim as an idea; no
-word of how. `none`: the same world without the line or the aim. 20 days, from spring."""
+word of how. `none`: the same world without the line or the aim. 12 days, from spring."""
 from __future__ import annotations
 
 import os
@@ -109,7 +109,7 @@ def land(key: str, parcels: dict) -> dict:
             "down": {"a2": "a1", "a0": "a1", "a1": "a3", "a3": "out", "a4": "a1", "a5": "a1"}, "home": {key: "a0"}, "waters": waters}
 
 
-def world(key: str, arm: str, days=20, seed=None, model=SONNET, dial=1.0) -> dict:
+def world(key: str, arm: str, days=12, seed=None, model=SONNET, dial=1.0) -> dict:
     d = WORLDS[key]
     aim, line = d["aim"]
     w = {"name": f"discovery_{key}_{arm}", "seed": seed or d["seed"], "days": days, "calendar": {"season": "spring", "day": 2, "season_days": 8},

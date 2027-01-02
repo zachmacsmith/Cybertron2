@@ -673,14 +673,26 @@ def tell(w, teller, to, what) -> tuple:
     """A finding of the teller's passed on, by its name ("explain"): (line for the teller, line for the hearer), or (None, None)."""
     if not on(w.packs):
         return None, None
+    from cybertron2.engine import knowledge as KN
+    tech = KN.resolve(what, packs=w.packs)
+    tech = USES[tech][0] if tech in USES else tech
+    c = CRAFTS.get(tech)
     i = own(w, teller, what)
-    if i is None or FINDINGS[i].kind == "knack":
+    if c and any(holds(w, teller, x) for x in (c.aim, *all_of(c)) if not x.startswith("craft:")):     # a craft by its name: all one has of it
+        ids, label = [x for x in (c.aim, *all_of(c)) if not x.startswith("craft:") and holds(w, teller, x)], KN.label(tech)
+    elif i is not None:
+        ids, label = [i], FINDINGS[i].name
+    else:
         return None, None
-    f = FINDINGS[i]
-    if i in store(w, to)["found"]:
-        return f"{to} knew that already: {f.name}.", None
-    lines = give(w, to, i, f"{teller} told you")
-    return f"You explained to {to}: {f.name}.", f"{teller} explained something to you. " + " ".join(lines)
+    new = [x for x in ids if x not in store(w, to)["found"]]
+    if not new:
+        return f"{to} knew all you could say of it already: {label}.", None
+    lines = [y for x in new for y in give(w, to, x, f"{teller} told you")]
+    return f"You explained to {to} what you know of it: {label}.", f"{teller} explained something to you. " + " ".join(lines)
+
+
+def all_of(c: Craft) -> tuple:
+    return c.always + tuple(y for s in c.one_of for y in s)
 
 
 def _name(i) -> str:
