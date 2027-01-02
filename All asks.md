@@ -124,7 +124,6 @@
 - [[Q4-12 Two decisions on which model plays household heads are not in main's…|Two decisions on which model plays household heads are not in main's… (Q4-12)]] (open)
 - [[QA-12 Whether to record as a rule|Whether to record as a rule (QA-12)]] (open)
 - [[QV-12 The generator redesign's ten decisions|The generator redesign's ten decisions (QV-12)]] (open)
-- [[Q4-11 The sorter's and the investigator's scheduled tasks need the…|The sorter's and the investigator's scheduled tasks need the… (Q4-11)]] (open)
 - [[QA-11 Whether the programme's contracts are expressed as row schemas…|Whether the programme's contracts are expressed as row schemas… (QA-11)]] (open)
 - [[QV-11 After the over-fitting audit|After the over-fitting audit (QV-11)]] (open)
 - [[Q4-10 Whether the first list of 68 mechanics is at the right grain, and may…|Whether the first list of 68 mechanics is at the right grain, and may… (Q4-10)]] (open)
@@ -137,7 +136,6 @@
 - [[Q4-7 What counts as a fair reason in a mechanic trial, and which mechanics…|What counts as a fair reason in a mechanic trial, and which mechanics… (Q4-7)]] (open)
 - [[QA-7 Whether each feature declares the state keys it writes and reads…|Whether each feature declares the state keys it writes and reads… (QA-7)]] (open)
 - [[QV-7 Whether the generator may shape the land, near where it is wanted, to…|Whether the generator may shape the land, near where it is wanted, to… (QV-7)]] (open)
-- [[QC-6 Whether to merge pull request 209|Whether to merge pull request 209 (QC-6)]] (open)
 - [[QA-5 Whether every feature declares a manifest|Whether every feature declares a manifest (QA-5)]] (open)
 - [[QV-5 Whether the generator should keep each parcel in one piece|Whether the generator should keep each parcel in one piece (QV-5)]] (open)
 - [[QA-4 Whether the overdue promotions|Whether the overdue promotions (QA-4)]] (open)
@@ -155,7 +153,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (208)
+## Closed (210)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -313,6 +311,7 @@
 - [[Q-13 D4-37 (whoever is owed may release a debt|D4-37 (whoever is owed may release a debt (Q-13)]]
 - [[Q-12 Decisions made with 37.2 that belong in 37.4's spec areas and are not…|Decisions made with 37.2 that belong in 37.4's spec areas and are not… (Q-12)]]
 - [[Q-11 Who holds a plot|Who holds a plot (Q-11)]]
+- [[Q4-11 The sorter's and the investigator's scheduled tasks need the…|The sorter's and the investigator's scheduled tasks need the… (Q4-11)]]
 - [[Q-10 (Closed 2 Nov|(Closed 2 Nov (Q-10)]]
 - [[QR-10 Whether the next worlds have the varied weather on|Whether the next worlds have the varied weather on (QR-10)]]
 - [[Q4-9 May the nightly job write what the run rules find straight to main|May the nightly job write what the run rules find straight to main (Q4-9)]]
@@ -328,6 +327,7 @@
 - [[Q-6 (Closed 2 Nov|(Closed 2 Nov (Q-6)]]
 - [[Q4-6 Which of 37.4's ten changes to the leads design to take|Which of 37.4's ten changes to the leads design to take (Q4-6)]]
 - [[QA-6 Whether worlds off the standard settings|Whether worlds off the standard settings (QA-6)]]
+- [[QC-6 Whether to merge pull request 209|Whether to merge pull request 209 (QC-6)]]
 - [[QE-6 Whether to put the new site's extra files on Hugging Face|Whether to put the new site's extra files on Hugging Face (QE-6)]]
 - [[QR-6 Whether the overhaul builds record ownership|Whether the overhaul builds record ownership (QR-6)]]
 - [[QV-6 What the world generator is for|What the world generator is for (QV-6)]]

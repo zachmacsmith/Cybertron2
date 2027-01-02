@@ -32,7 +32,7 @@ Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the b
 - under it: [[QC-3 Whether to merge the records tooling on clauderecords-build|Whether to merge the records tooling on claude/records-build (QC-3)]] (accepted)
 - under it: [[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|Whether the sweep of the records runs weekly by itself, or when the… (QC-4)]] (open)
 - under it: [[QC-5 Whether to merge pull request 208|Whether to merge pull request 208 (QC-5)]] (accepted)
-- under it: [[QC-6 Whether to merge pull request 209|Whether to merge pull request 209 (QC-6)]] (open)
+- under it: [[QC-6 Whether to merge pull request 209|Whether to merge pull request 209 (QC-6)]] (accepted)
 
 
 ## Mentioned by

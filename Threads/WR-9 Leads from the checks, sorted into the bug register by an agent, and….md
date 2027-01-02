@@ -32,7 +32,7 @@ started
 - under it: [[L4-1 Teach the run rules to say when a run's record has holes, and not to…|Teach the run rules to say when a run's record has holes, and not to… (L4-1)]] (open)
 - under it: [[Q4-6 Which of 37.4's ten changes to the leads design to take|Which of 37.4's ten changes to the leads design to take (Q4-6)]] (closed)
 - under it: [[Q4-9 May the nightly job write what the run rules find straight to main|May the nightly job write what the run rules find straight to main (Q4-9)]] (closed)
-- under it: [[Q4-11 The sorter's and the investigator's scheduled tasks need the…|The sorter's and the investigator's scheduled tasks need the… (Q4-11)]] (open)
+- under it: [[Q4-11 The sorter's and the investigator's scheduled tasks need the…|The sorter's and the investigator's scheduled tasks need the… (Q4-11)]] (closed)
 
 
 ## Mentioned by
