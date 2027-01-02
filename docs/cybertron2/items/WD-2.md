@@ -8,7 +8,7 @@ created: "2027-01-02"
 seq: 212
 parent: ["WD-1"]
 relates: ["L-33", "L-105"]
-next: "Zach: are places given by the designer or made by people (B for Society Eval, F as Cybertron's direction); then QD-5"
+next: "Zach: day or night travel (QD-6) and where a river becomes water parcels (QD-7); the spec's road files are 37.4's to update for DD-2"
 notes: started
 relates_why: ["L-33: reach across several places, the later step", "L-105: forays meet the same question of space"]
 started: 2 Jan

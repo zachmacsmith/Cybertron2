@@ -70,22 +70,21 @@ that would seem more like changing a different path that takes less time."
 
 #### A track is a work on the road
 
-- **In sections.** A day's road is four sections of about two hours' walk. Each is built, worn and mended by itself, as a weir's sections are (D2-210).
-- **All or nothing for carts.** A cart needs every section. Three out of four is worth nothing to it, so someone has to see the thing through.
-- **Each village builds from its own end.** Workers walk out and back in the day. The end sections cost little walking; the two in the middle cost up to
-  4 hours' walking, a third of a day. Who does the middle is the argument worth having.
-- **Cost follows the land** the section crosses:
+- **In two halves** (DD-2). Each half is built, worn and mended at the place it leaves from, by whoever is there.
+- **All or nothing for carts.** A cart needs both halves. Half a track is worth nothing to it, so each side must trust the other to build.
+- **Through an empty place,** its halves are nobody's job: someone must go and stay there to build them.
+- **Cost follows the land** the half crosses:
 
-| Land | Units a section (calibrate) | Materials |
+| Land | Units a half (calibrate) | Materials |
 |---|---|---|
-| plain, farmland | 15 | none |
-| woodland | 30 | none; gives timber to whoever fells it |
-| hills | 25 | stone 5 |
-| marsh | 45 | timber 10 (a causeway) |
+| plain, farmland | 30 | none |
+| woodland | 60 | none; gives timber to whoever fells it |
+| hills | 50 | stone 10 |
+| marsh | 90 | timber 20 (a causeway) |
 
   A plain day's road is then 60 units: about 10 days' work for one person, 3 for a household of three or four, a day for ten people. A woodland road is twice
   that.
-- **Use wears it.** Each section has a condition, as a building has. Carts wear it, an ox cart more than a handcart, and wet weather doubles that. At the
+- **Use wears it.** Each half has a condition, as a building has. Carts wear it, an ox cart more than a handcart, and wet weather doubles that. At the
   bottom it stops carts until mended. Walkers and pack oxen are never stopped, and do not wear it.
 - So those who gain most also do the damage, while anyone may mend: a commons as well as a public good.
 
@@ -96,7 +95,7 @@ Zach's last point is right, and the two should be kept apart.
 | | **A bridge at a ford** | **A bridge where there is no crossing** |
 |---|---|---|
 | What it changes | the same road, without the waiting and the lost loads when the ford runs high | a road that did not exist, or a shorter way |
-| How it works | replaces the ford landmark on that stretch | the land already has a best path once the river can be crossed there; the bridge opens it |
+| How it works | stands in the place the ford is in, joining its two banks | the land already has a best path once the river can be crossed there; the bridge opens it |
 | Who gains | everyone already using the road | the two places it joins; the village the old road passed through loses its trade |
 
 **The general rule:** a work changes what it costs to cross a piece of land, and the road follows from that. The generator already finds roads this way: it
@@ -124,7 +123,7 @@ bridge shows its worth only where it replaces two days or more with one, or join
 | Problem | Where it shows | Not already tested because |
 |---|---|---|
 | Pooling lumpy capital | one ox each, the sowing season wanting the same team | ox-keeping houses own exactly two today |
-| A public good with a threshold | four sections, useless until the last | fences, weirs and houses serve their builders |
+| A public good with a threshold | two halves, useless until both are built | fences, weirs and houses serve their builders |
 | A commons worn by use | carts wear what all mend | fishing and grazing draw down a stock; nothing is worn by traffic |
 | Winners and losers of a new route | a bridge that passes a market village by | roads never change |
 
@@ -244,6 +243,8 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 
 - 2 Jan 2027: Zach: building on the road makes the road a place, against the engine's first idea. Opened as [places_on_the_way.md](places_on_the_way.md) (WD-2). If its proposal is
   taken, §2's four sections become two halves built from the ends, and bridges stand in places.
+- 2 Jan 2027, later: DD-2 taken. §2 rewritten: two halves, each built at its own end (the whole costs the same as the four
+  sections it replaces), and bridges stand in places. To settle in §3: a river way of two days upstream must now pass through a place, as roads do.
 
 ## Sources
 

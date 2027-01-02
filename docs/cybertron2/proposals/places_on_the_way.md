@@ -1,6 +1,7 @@
 # Places on the way: where travel happens, and where rivers lie
 
-**Status:** discussion, exploration (2 Jan 2027). Nothing decided, nothing to build. Zach: "Idk I still rethink but make sure to record my thinking."
+**Status:** partly accepted: DD-2 (2 Jan 2027: every road one day, things happen in places, works built from both ends). One land (E, F) deferred: LD-3. Rivers (QD-7) and
+day or night travel (QD-6) open. Nothing built.
 **Owner:** agent-D (author). Places, roads and the day are 37.4's; the overhaul's side is arch's (time_of_day.md, within_day_wakes.md).
 **Thread:** WD-2, from the ox cart's tracks and bridges ([moving_goods.md](moving_goods.md) §2, WD-1).
 
@@ -145,6 +146,34 @@ for the night is a place, and those stopping near each other are one group for t
 were there, and apart from Westvale's hay they got about 10 person-days. That is weak evidence: those worlds may not have pressed anyone to move. **A test:** a world whose home land cannot
 feed the next generation, with good empty places near. If strong models do not found villages there, one land would go unused; if they do and the list of sites limits them, F is worth it.
 
+## Since DD-2: rivers, nights and places on the way (2 Jan)
+
+**Rivers (QD-7).** The width belongs to the border, so one river can be narrow in one place and wide in another. The line: **if it can be bridged it is a border; if it takes a boat it is
+parcels**, because then people are on the water and things happen there.
+
+| Water | Is | Crossed by |
+|---|---|---|
+| brook | border | anyone, carts too |
+| medium river | border | on foot, unless high; carts need a ford or bridge |
+| large river | border | a ford when low, or a dear bridge |
+| great river, lake, estuary, pond | parcels | boat or ferry only; a pond is walked round |
+
+- **Mills** stand on a parcel beside the border. **A weir or a bridge touches both banks**, so where two houses hold them, both must agree.
+- The land generator has three sizes of river, all borders here. A great river would be a fourth.
+
+**Day or night (QD-6).** Nobody sleeps on a road.
+- **By day:** costs the day; one arrives for the evening and needs a bed: a host, an inn, a camp or the open.
+- **By night:** work the day, walk the night, arrive at dawn without sleep. This must cost enough, or everyone will do it: a day's walk costs 6 units, and a sleepless night on watch costs
+  2 now. First guess: 4 of the next day's 6 units, on foot only (no carts or animals), never two nights running.
+- Now, one who leaves at nightfall sleeps out and arrives at midday with 3 units left. So both new ways cost more than the cheapest trip today, and fewer trips should be expected.
+
+**Can a place on the way live off travellers?** Not from tolls alone, at today's traffic. The busiest road in Wealdmarch runs 10 and 12 carried 0.7 one-way trips a day. Someone who eats about
+one food a day would need about 1.4 food from every traveller, and nobody would mind the bridge on other days. So such a place needs **land or a resource of its own**, or **several roads
+meeting there**; tolls and beds come on top.
+
+**What to leave out for realism.** Keep a mechanic if it changes what someone decides or who they need. Speed passes without finer time: it is how many roads one covers in a day. A motor car
+is two or more roads a day and a bigger load. Plumbing passes only as labour saved, if carrying water costs labour first.
+
 ## What B gives up
 
 - A chance meeting halfway, and being alone and out of reach between places.
@@ -173,10 +202,14 @@ fishing and weirs; moving_goods.md §2 and §3.
 
 ## History
 
+- 2 Jan 2027: accepted in part: DD-2 (Every road is one day long and joins two places; a longer journey goes from plac).
 - 2 Jan 2027: raised by Zach on the ox cart design: tracks and bridges as buildings on the road made the road a place. His options recorded above; B with his river IV recommended by
   agent-D.
 - 2 Jan 2027, later: Zach asked for the case by purpose, not precedent. Added the comparison, and option F (one land, places made by people), which corrects the claim that one land must break
   up who is together.
+- 2 Jan 2027, later: **Zach decided** one-day roads with places between and works built from both ends (DD-2), and set one land aside for possible later use (LD-3): it felt "almost as big as a
+  change from Cybertron 1 to 2", and "what really matters is the measurement of the multi-agent long horizon capabilities, and I think you don't need that". He asked about river width and
+  nights; section added.
 
 ## Sources
 
