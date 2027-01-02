@@ -7,7 +7,7 @@ state: active
 created: "2027-01-02"
 seq: 218
 parent: ["WD-5"]
-next: look into the full suite's failures, then a short pilot with Sonnet, then the six runs (three own worlds, with and without the goal); publish each after the privacy check; write up
+next: six live runs playing (three worlds, goal and none, 12 days each); publish each when it stops; analyse who found what and how; write up
 notes: started
 started: 2 Jan
 table: in_progress
