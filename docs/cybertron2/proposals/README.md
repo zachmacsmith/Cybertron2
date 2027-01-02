@@ -182,6 +182,7 @@ Rebuilt from the files on 5 Nov (status and owner as each file states them; 37.2
 | [mind_and_body.md](mind_and_body.md) | mind and body as two closed systems with one narrow door: senses in, intentions out through the body; animals share the body and have a simpler decider | none yet (arch the natural owner) | discussion (2 Jan) |
 | [mind_body_split.md](mind_body_split.md) | the body and the mind closed behind declared interfaces, as the overhaul's first step: what crosses today, the calls, five pull requests | bodymind (WF-1) | partly accepted: DF-3 (2 Jan) |
 | [fever.md](fever.md) | a fever with causes, a course, signs and ways to answer it, in place of the random deaths | bodymind (LF-9) | partly accepted: DF-4 (2 Jan) |
+| [act_results.md](act_results.md) | an act returns a result with a code and facts beside its words; the engine stops reading its own sentences; the order with the body and mind | bodymind (WF-2) | partly accepted: DF-7 (2 Jan) |
 | [architecture_world_rules.md](architecture_world_rules.md) | the world rules: features as data, shared mechanisms, write ownership through named operations, the lifecycle of a mechanism, the promotion queue counted on current code, physics that reads society | arch | discussion (8 Dec, OA-8). Open: QA-2, QA-4, QA-5, QA-7, QA-11, QA-12, QA-36. |
 | [architecture_society.md](architecture_society.md) | society as its own thin part: habit, recognition, institutions; claims split three ways; agreements as speech and acts (WA-4) | arch | discussion (8 Dec, OA-8); decided beneath it: DA-5, DA-6. Open: QA-10, QA-16 to QA-18. |
 | [architecture_minds.md](architecture_minds.md) | minds: what a person sees, one memory interface, one view and one parse for model, bot and person | arch | discussion (8 Dec, OA-8). Open: QA-2, QA-8, QA-28, QA-38. |
@@ -575,3 +576,4 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 2 Jan | mind and body as two systems with a narrow door between them | discussion | [mind_and_body.md](mind_and_body.md) |
 | 2 Jan | the body and mind split as its own step | partly accepted: DF-3, the overhaul's first step | [mind_body_split.md](mind_body_split.md) |
 | 2 Jan | a real fever in place of the random deaths | partly accepted: DF-4; its design open | [fever.md](fever.md) |
+| 2 Jan | results of acts as records, not sentences | partly accepted: DF-7; its shape a draft for the builder | [act_results.md](act_results.md) |
