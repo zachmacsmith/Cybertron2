@@ -1,0 +1,52 @@
+{
+ "thread": "WD-2",
+ "aim": "To settle whether anything happens on a road or only in the places it joins, and how rivers, bridges and nights fit that. A place is a village or an empty spot where people can be awake and act.",
+ "read_to": [
+  "2027-01-02 01:38",
+  "f617e674"
+ ],
+ "chapters": [
+  {
+   "title": "Deciding that everything happens in places",
+   "for": "Building tracks and bridges on a road made the road a place, against the engine's first idea that nobody is awake while travelling.",
+   "changed": "Every road is one day between two places, rivers are borders people cross at home, and one continuous land is set aside because measuring cooperation does not need it.",
+   "moved_on": "",
+   "start_key": [
+    "2027-01-02",
+    "DD-2"
+   ],
+   "from": "2027-01-02",
+   "decisions": [
+    {
+     "chose": "One-day roads with places between",
+     "instead": "Events on the road, or one continuous land without places",
+     "entry": "DD-2",
+     "why": "People are awake wherever something happens, it stays cheap, and the long-run cooperation being measured does not need more realism",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "Wading wets people and their loads and limits the weight",
+     "instead": "Free crossing, as the engine has now",
+     "entry": "DD-3",
+     "why": "Without a cost to crossing, a bridge at home would be worth nothing",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "People stop others at a bridge by standing guard or putting up a barrier",
+     "instead": "A closed state, or a rule of ownership",
+     "entry": "DD-7",
+     "why": "Zach asked what closing could mean; ordinary acts on real things need no rule from the engine",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "by": "agent-D",
+   "written": "2027-01-02",
+   "to": "2027-01-02",
+   "count": 18
+  }
+ ],
+ "before": 0
+}
