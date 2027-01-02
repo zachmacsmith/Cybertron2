@@ -1,16 +1,12 @@
 # cybertron2: open questions and conflicts
 
-Each item has an owner (README "Who owns what") who resolves it, with Zach where it needs a decision. Resolved items move to
-[DECISIONS.md](DECISIONS.md) or into the spec, and are struck through here. Compiled 22 Oct 2026.
+Each item has an owner. This page is rendered from `docs/cybertron2/items/` by `tools/records.py`: write with the tool, never here.
 
 **What goes here, and what does not (9 Nov):** this file holds **asks** (open questions, decisions and uncertainties for Zach or an
 owner, and conflicts between documents that need a ruling) and **deferred** work ("Flagged for later": mechanics and systems to flesh
 out properly later, not started; each row names what it waits on). Work **in progress** or **paused** (started, with something already
 made) is in [WORK.md](WORK.md). Chores (spec write-ups owed, rows done but not struck through) are listed by `python3 tools/hygiene.py`.
-An agent that goes ahead on a default writes "default taken: ..." on the ask's row, so Zach can still change it.
-
-**Numbering new rows (agreed 2 Nov, after three collisions):** "Flagged for later" rows are numbered in blocks: 37.4 takes L-60 to L-99, 37.2
-takes L-100 and up. Rows below L-60 keep their numbers.
+An agent that goes ahead on a default closes the ask with `--by default`, so Zach can still change it.
 
 ## Conflicts between documents
 
@@ -422,11 +418,14 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QD-20~~<!--r:1e596c--> | **(Closed 2 Jan: DD-19.)** **Whether animals fatten on good feed, last longer hungry, give more meat, and lose condition faster outdoors in winter** | | agent-D |
 | ~~QD-21~~<!--r:df840c--> | **(Closed 2 Jan: DD-20.)** **Whether each animal comes to know the people who tend it, so it strays less and one person can lead more** | | agent-D |
 | ~~QD-22~~<!--r:61f407--> | **(Closed 2 Jan: DD-18.)** **Whether the open country already stored round each village becomes land people can graze, mow and clear** | | agent-D |
-| QD-23<!--r:ce855e--> | **Whether to look into why people starve while grain lies in other houses' stores, before or beside opening the land** | | agent-D |
+| ~~QD-23~~<!--r:182ef4--> | **Whether to look into why people starve while grain lies in other houses' stores, before or beside opening the land** | | agent-D |
 | QG-4<!--r:a08b3b--> | **Whether the body and mind branch goes into the overhaul branch now** | | bodymind |
 | ~~QC-8~~<!--r:86fd13--> | **(Closed 2 Jan: merged as pull request 212.)** **Whether to merge pull request 212, the mark for work a model sorted onto threads, after which 190 pieces are placed** | | Zach |
-| QD-24<!--r:dd8e22--> | **Whether every kind of animal is tamed by the same three things: what it is born like, how it was raised, and whom it knows** | | agent-D |
-| QD-25<!--r:d1be6d--> | **Whether some households start with dogs, and a wolf becomes a dog only over about ten generations** | | agent-D |
+| ~~QD-24~~<!--r:74e93a--> | **(Closed 2 Jan: DD-21.)** **Whether every kind of animal is tamed by the same three things: what it is born like, how it was raised, and whom it knows** | | agent-D |
+| ~~QD-25~~<!--r:af6bbe--> | **(Closed 2 Jan: DD-22.)** **Whether some households start with dogs, and a wolf becomes a dog only over about ten generations** | | agent-D |
+| QD-26<!--r:80c2a6--> | **How a wild animal is won over: food left out makes it easy with a place first then with a person, and a line turns tame over generations only if people keep the gentlest and shut them in** | | agent-D |
+| QD-27<!--r:3cf9a9--> | **Whether a dog follows the person it knows best by itself whenever they leave, unless told to stay, tied or shut in** | | agent-D |
+| QD-28<!--r:357c63--> | **Whether there is one pen for all animals, judged by its size, gaps, roof and floor, in place of a kennel, sty, coop and fold each with its own rules** | | agent-D |
 
 ## Offers and promises
 
@@ -585,9 +584,10 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~OR-13~~<!--r:f383fd--> | **(Closed 1 Jan: sent 1 Jan; built under WR-5.)** **Rebuild the now view: a short written standing, work in flight and waits worked out, and one page for the whole project**: docs/cybertron2/proposals/now_view.md, from Zach's question of 1 Jan. First step is code only: branches and pull requests on a thread, waits as links | | | critic |
 | ~~OR-14~~<!--r:702425--> | **(Closed 1 Jan: DR-11.)** **Version lists: bugs, redesigns and new features pinned to the next engine version, each built, moved on or dropped by its release**: docs/cybertron2/proposals/version_lists.md, from Zach's message of 1 Jan. First step: an agent suggests about twenty for him to keep, move or drop | | | critic |
 | ~~OR-15~~<!--r:fe29ed--> | **(Closed 2 Jan: built under WR-5.)** **The engine version registry reads changes from the records, so a version's list, its changes and its changelog are one chain**: Found 1 Jan at Zach's question whether the pins are linked to the registry: engine_versions.py reads changes/<version>.yaml, not the change entries that the pins are ticked off by; at a release, work logged only as entries would be listed as unnamed. To do: changes() reads the entries, 0.1.1's file is imported (change import) and the folder goes, and the changelog shows what was wanted. Before 0.2.0 is released | | | critic |
-| OR-16<!--r:c7d997--> | **The instructions every new agent reads brought up to date with the tooling, then tested again on a fresh agent**: Asked by Zach 2 Jan: 'is all the new tooling adequately described ... so whenever I start up a random new agent it should immediately know how to engage with the repo?' (spelling corrected). Tested on a fresh agent with ten situations: the records skill answers nearly all; CLAUDE.md does not. It tells agents to edit OPEN and WORK by hand, which the tool forbids; leaves out nothing built until Zach asks, bugs are logged and not fixed, new features on by default, versions and pins, and running the brief by hand where hooks do not load. Also docs/cybertron2/README.md (git pull --rebase, adding decisions by hand), BOARD.md's first lines, scenario_design.md's two dead links | | | critic |
+| ~~OR-16~~<!--r:6da960--> | **(Closed 2 Jan: CLAUDE.md, the cybertron2 README, the board's opening, scenario_design and the views' headers brought up to date, 2 Jan; tested on a second fresh agent with ten unseen situations. Left: the tool step that shows old spec lines when a decision is recorded..)** **The instructions every new agent reads brought up to date with the tooling, then tested again on a fresh agent**: Asked by Zach 2 Jan: 'is all the new tooling adequately described ... so whenever I start up a random new agent it should immediately know how to engage with the repo?' (spelling corrected). Tested on a fresh agent with ten situations: the records skill answers nearly all; CLAUDE.md does not. It tells agents to edit OPEN and WORK by hand, which the tool forbids; leaves out nothing built until Zach asks, bugs are logged and not fixed, new features on by default, versions and pins, and running the brief by hand where hooks do not load. Also docs/cybertron2/README.md (git pull --rebase, adding decisions by hand), BOARD.md's first lines, scenario_design.md's two dead links | | | critic |
 | ~~OF-1~~<!--r:363262--> | **(Closed 2 Jan: the stop was the button, not a ruling.)** **Record the go-ahead, the fever and the missed routes, then finish the overhaul's local merge**: Offered to Zach 2 Jan, not yet answered: (1) record his go-ahead for the body and mind split, the fever that replaces the random deaths, and the routes into mind and body the scope missed (talk, facts put straight in the prompt, act results, written text, news, birth and growing up; 11 places that kill a person directly); (2) finish the local merge of main into the overhaul branch and run its tests, without pushing. Zach stopped the merge on 2 Jan: nothing resumes without his word. | ask Zach; nothing resumes without his word | 2027-01-09 | review |
 | ~~OF-2~~<!--r:f31430--> | **(Closed 2 Jan: after the six were explained to him: all six stay (DF-6).)** **Take out any of the six demonstration changes Zach does not want, before the overhaul branch merges**: Zach's yes (DF-6) came before the six were explained to him; he asked what they were on 2 Jan and was told, with review's advice to keep all six. If he names one to drop: correct DF-6 and revert its two commits (docs/review/41_architecture/demonstrations.md) before the merge. | all six stay, as DF-6 says; confirm with Zach before the merge | 2027-01-09 | review |
+| OR-17<!--r:76e617--> | **When a decision is recorded, the tool lists the spec lines about the same subject and asks for each to be rewritten or kept** | | | critic |
 
 ## Flagged for later (deferred)
 
