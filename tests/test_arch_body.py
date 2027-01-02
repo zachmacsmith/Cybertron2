@@ -63,3 +63,16 @@ def test_a_condition_added_to_the_body_shows_with_no_other_edit():
     from cybertron2.engine.body.signs import GROUPS
     ids = {id(r) for r in SG.PERSON}
     assert all(id(r) in ids for rows in GROUPS.values() for r in rows)
+
+
+def test_a_death_of_any_cause_in_a_body_is_told_by_that_cause(monkeypatch):
+    """What a body dies of comes from the body: the night names no condition of its own."""
+    from cybertron2.engine import night as N
+    from cybertron2.engine.world import World, load_spec
+    w = World(load_spec("cybertron2/specs/valley_s5.yaml"))
+    who = w.agents_acting()[0]
+    monkeypatch.setattr(body, "passes", lambda w_, n: "a fever" if n == who else None)
+    n = N.begin(w)
+    N.bodies(n)
+    assert n.rec["deaths"] == [who] and not w.s["people"][who]["alive"]
+    assert [e["text"] for e in w.s["events"] if e["kind"] == "death"] == [f"{who} died in the night, of a fever"]

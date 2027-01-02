@@ -7,6 +7,7 @@ primitive that touches anything elsewhere fails as an engine fault.
 """
 from __future__ import annotations
 
+from cybertron2.engine import knowledge as KN
 from cybertron2.engine import minds as MD
 from cybertron2.engine.world import CONDITION, STAGES, Refused, show  # noqa: F401  (re-exported for the agent-facing modules)
 from cybertron2.engine import body as BO
@@ -374,7 +375,7 @@ class Here:
     def landmarks_known(self, nid) -> list:
         """The landmarks one knows on the road from here to `nid` (world/roads.md)."""
         r = next((rid for rid, x in self._w.s["roads"].items() if {x["a"], x["b"]} == {self.node, nid}), None)
-        lm = MD.get(self._w, self.name, "landmarks") or {}
+        lm = MD.knows(self._w, self.name, "crossing")
         return [f"{v['words']} (crossed {v['crossed']} time{'s' if v['crossed'] != 1 else ''})" for v in lm.values() if v.get("road") == r]
 
     def house_of(self, party):
@@ -614,7 +615,7 @@ def _born_trades(w, node) -> set:
             continue
         if not any(w.s["buildings"][b]["node"] == node for b in w.homes(x)):
             continue
-        out |= {t for t, r in w.s["know"].get(x, {}).items() if r["level"] == "known" and not TECHNIQUES[t].get("basic")}
+        out |= {t for t, r in KN.held(w, x).items() if r["level"] == "known" and not TECHNIQUES[t].get("basic")}
     return out
 
 
@@ -649,8 +650,11 @@ class Mind:
         self.packs = PK.of(w)                                              # the world's switched-on packs (D4-103)
         self.name = name
         self.know = w.s["know"].setdefault(name, {})
-        self.store = MD.of(w, name)
+        self.store = MD.of(w, name)                                            # its own modules' (perceive, memory, the prompt)
+        self._takes_in = lambda way, about, fact: MD.takes_in(w, name, way, about, fact)
+        self._knows = lambda kind, which: MD.knows(w, name, kind, which)
         self.person = w.s["people"][name]
+        self._home_seen = MD.home_seen(w, name)
         self._cal = w.calendar
         self.day = w.d
         self.p = w.p
@@ -660,6 +664,14 @@ class Mind:
         self.household_name = h["name"] if h else None
         self.members = [m for m in (h["members"] if h else []) if m != name]   # one knows who belongs to one's household
         self.head = h["offices"].get("head") if h else None
+
+    def takes_in(self, way, about, fact=None) -> None:
+        """Something one's own act showed one (minds.takes_in)."""
+        self._takes_in(way, about, fact)
+
+    def knows(self, kind, which=None):
+        """What one knows of a kind of thing (minds.knows)."""
+        return self._knows(kind, which)
 
     def calendar(self, day=None):
         return self._cal(self.day if day is None else day)
@@ -675,4 +687,4 @@ class Mind:
         return self.store.get("places", {})
 
     def home_seen(self):
-        return self.person.get("home_seen")
+        return self._home_seen

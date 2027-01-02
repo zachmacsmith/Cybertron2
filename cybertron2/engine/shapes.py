@@ -94,7 +94,7 @@ def resolve(mind, word, verb=None) -> str | None:
 
 def _nearest(mind, word) -> str:
     """The person's own crafts nearest a word that named none: those sharing a word with it, else their crafts (u9 §3.2)."""
-    mine = [t for t, r in sorted(mind.know.items()) if t in TECHNIQUES and isinstance(r, dict) and r.get("level") in ("rough", "capable", "known")
+    mine = [t for t, r in KN.crafts(mind) if r.get("level") in ("rough", "capable", "known")
             and not TECHNIQUES[t].get("modifies")]
     ws = {y for y in str(word).lower().replace("ing", "").split() if len(y) > 2}
     near = [t for t in mine if ws & set((t + " " + KN.label(t) + " " + " ".join(TECHNIQUES[t].get("tags", []))).lower().split())]
@@ -441,8 +441,8 @@ def crafts_by_shape(here, mind, first=()) -> dict:
         sh = shape_of(t)
         if sh is None:
             continue
-        r = mind.know.get(t)
-        lvl = r.get("level") if isinstance(r, dict) else None
+        r = KN.rec(mind, t)
+        lvl = r.get("level") if r else None
         uni = _universal(t, stage, mind.packs)
         if lvl is None and not uni:
             continue

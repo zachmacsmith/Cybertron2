@@ -2,6 +2,7 @@
 """
 from __future__ import annotations
 
+from cybertron2.engine import knowledge as KN, minds as MD
 from cybertron2.engine.owners import sets as SE
 from cybertron2.engine.features.wild import switches as SW
 from cybertron2.engine.features.gear import api as GE
@@ -13,7 +14,6 @@ from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import ITEMS, RESOURCES, TECHNIQUES, WATER_WORKS
 from cybertron2.engine.features.wild import conditions as WCN
 from cybertron2.engine.features.weather import api as EV
-from cybertron2.engine import knowledge as KN
 
 
 SET_HOLD_KG = {"trap in water": None, "gill net": {"run": 15.0, "open": 6.0}, "set line": {"run": 3.0, "open": 1.0}}   # u2 §4.4, §4.5
@@ -153,7 +153,7 @@ def _set_night(w, m, st) -> dict:
         room = (per * line if placed else int(sp.get("holds", 1))) - held   # a snare holds one beast, a wicker trap several
         meet = float(TECHNIQUES[tech].get("set", {}).get("meet", HUNT["set_meet"]))
         tries = WL._poisson(rng, meet * total * effort, max(0, room)) if total > 0 else 0   # (brief 4 §2.10:
-        skill = float(((w.s["know"].get(c.get("by")) or {}).get(tech) or {}).get("skill", KN.curve(tech, w.packs)[0]))   # the run shows)
+        skill = KN.how_well(w, c.get("by"), tech)   # the run shows)
         got = []
         cap = None
         passing = any(any(v[i] > 0 for i in areas) for k, v in run.items()) and reach > 0
@@ -218,7 +218,7 @@ def _set_night(w, m, st) -> dict:
 class SimpleMind:
     """A setter's mind store, for familiarity read away from them (a set thing catching by night)."""
     def __init__(self, w, name):
-        self.store = (w.s.get("mind") or {}).get(name) or {}
+        self.knows = lambda kind, which=None: MD.knows(w, name, kind, which)
 
 
 def _kg_of(kind) -> float:

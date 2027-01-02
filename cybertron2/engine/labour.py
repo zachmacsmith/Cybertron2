@@ -15,9 +15,7 @@
 Every value at 0 is the engine before phase 2, and then nothing here writes to the world.
 """
 from __future__ import annotations
-from cybertron2.engine import learning as LR
 from cybertron2.engine import body as BO
-from cybertron2.engine import knowledge as KN
 
 
 def L(p) -> dict:
@@ -41,27 +39,3 @@ def close_day(w, today, used, budget, names) -> None:
                   watched=n in (today.get("night_watch") or {}))                                                        # free ones
     if eat:
         today["units"] = units
-
-
-def fade(w) -> None:
-    """Each night: crafts unpractised for long lose some skill, toward a floor that keeps most of one's best (F; D4-105)."""
-    lb = L(w.p)
-    rate = float(lb.get("fade_rate", 0) or 0)
-    if not rate:
-        return
-    after, rate = LR.fade_params(w)                                            # on the life clock (u9 §4.3; D2-307)
-    keep = float(lb.get("fade_keep", 0.6))
-    for name in w.living():
-        for tech, r in sorted((w.s["know"].get(name) or {}).items()):
-            if not isinstance(r, dict) or r.get("skill") is None:
-                continue
-            lo = LR.curve_range(tech, w.packs)[0] if not KN.hard(tech) else KN.curve(tech, w.packs)[0]
-            sk = float(r["skill"])
-            best = max(float(r.get("peak", sk)), sk)
-            floor = lo + keep * (best - lo)
-            if sk <= floor + 1e-6:
-                continue
-            last = int(r.get("practised", max(0, int(r.get("since", 0) or 0))))
-            if w.d - last >= after:
-                r["peak"] = round(best, 4)
-                r["skill"] = round(floor + (sk - floor) * (1 - rate), 4)

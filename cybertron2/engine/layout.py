@@ -122,15 +122,14 @@ def way_known(w, name, rid, node) -> bool:
     hd = ROADS["hidden"]
     if not end.get("hidden") or float(hd["own"]) + float(end.get("worn", 0.0)) >= float(hd["exposed"]) - 1e-9:
         return True                                                            # worn to a path by use: everyone knows it
-    return f"{rid}@{node}" in (MD.get(w, name, "ways") or {})
+    return MD.knows(w, name, "way", f"{rid}@{node}") is not None
 
 
 def learn_way(w, name, rid, node, how) -> bool:
-    ways = MD.slot(w, name, "ways", {})
-    key = f"{rid}@{node}"
-    if key in ways:
+    if MD.knows(w, name, "way", f"{rid}@{node}") is not None:
         return False
-    ways[key] = {"day": w.d, "how": how}
+    MD.takes_in(w, name, "heard" if how.startswith("told") else "always knew" if how == "seeded" else "saw", ("way", f"{rid}@{node}"),
+                {"day": w.d, "how": how})
     return True
 
 

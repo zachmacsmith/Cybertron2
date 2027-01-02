@@ -41,12 +41,12 @@ def tag_in(text) -> str | None:
 # ---------------------------------------------------------------------- names: knowledge of who calls what by which name
 def names_of(w, person) -> dict:
     """{tag: name} this person knows."""
-    return MD.get(w, person, "names") or {}
+    return MD.knows(w, person, "name")
 
 
 def _learn(w, person, tag, name) -> None:
     if MD.has(w, person):
-        MD.slot(w, person, "names", {})[tag] = name
+        MD.takes_in(w, person, "heard", ("name", tag), name)
 
 
 def give_name(w, namer, tag, name) -> list:

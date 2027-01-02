@@ -21,7 +21,8 @@ from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine import fuel as FL
 from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine.features.herding import api as HG
-from cybertron2.engine import labour as LA
+from cybertron2.engine import knowledge as KN
+from cybertron2.engine import minds as MD
 from cybertron2.engine import layout as LY
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.features.processing import api as PROC
@@ -191,8 +192,8 @@ def meals(n: Night) -> None:
             rec["cold_falls"].append(name)
 
 
-def starvation(n: Night) -> None:
-    """Three nights missed and on: a death by hunger, by frailty, the step and the rounds (not on the run's last night)."""
+def bodies(n: Night) -> None:
+    """The night's turn of what is in each body (body.passes): who dies of it, hunger today (not on the run's last night)."""
     w, s = n.w, n.w.s
     if w.d >= w.days - 1:
         return
@@ -205,7 +206,9 @@ def starvation(n: Night) -> None:
         BO.dies(w, place, name, cause)
         n.rec["deaths"].append(name)
         if place in s["nodes"]:
-            w.event(place, "death", f"{name} died in the night, of hunger", target=name, salience=1.0, tags=["death", "food", "family"], **told)
+            of = "hunger" if cause == "starvation" else cause
+            w.event(place, "death", f"{name} died in the night, of {of}", target=name, salience=1.0,
+                    tags=["death", *(["food"] if of == "hunger" else []), "family"], **told)
 
 
 def life(n: Night) -> None:
@@ -273,7 +276,7 @@ def growth(n: Night) -> None:
 
 def fading(n: Night) -> None:
     """Skill unpractised fades (D4-103 phase 2)."""
-    LA.fade(n.w)
+    KN.fade(n.w)
 
 
 def fields_night(w) -> dict:
@@ -319,7 +322,7 @@ def logged(n: Night) -> None:
 
 CORE = (("weather", weather), ("fights", fights), ("departed", departed), ("sleep", sleep), ("house fires", house_fires),
          ("containers", containers), ("outdoor fires", outdoor_fires), ("care", care), ("meals", meals),
-         ("starvation", starvation), ("life", life), ("spoilage", spoilage), ("lots", lots), ("going off", going_off),
+         ("starvation", bodies), ("life", life), ("spoilage", spoilage), ("lots", lots), ("going off", going_off),
          ("buildings", buildings), ("growth", growth), ("fading", fading), ("fields", fields),
          ("gear rot", gear_rot), ("offers lapse", offers_lapse), ("logged", logged))   # the core's parts of the night, in order
 
@@ -349,7 +352,7 @@ def departures(w, today) -> list:
             homes = w.homes(name)
             h = next((b for b in homes if BL.node_of(w, b) == here), None)
             if h:                                                            # the house as last seen (D4-35: not watched from afar)
-                PE.saw_home(w, here, name, {"day": w.d, "building": h, "stock": dict(w.goods(BL.store_of(w, h))),
+                MD.saw_home(w, here, name, {"day": w.d, "building": h, "stock": dict(w.goods(BL.store_of(w, h))),
                                             "condition": s["buildings"][h]["condition"], "door": s["buildings"][h]["door"]})
             lead = ((today.get("travel_choices") or {}).get(name) or {}).get("lead")
             ox = HG.pack_ox_for(w, name, lead) if lead else None               # the pack ox chosen at departure (D2-136)

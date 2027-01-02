@@ -171,11 +171,6 @@ def came_in(w, at, name, day, by, came_from) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------------------- one's own
-def saw_home(w, at, name, seen) -> None:
-    """The house as last seen at leaving (D4-35: not watched from afar): day, building, stock, condition, door."""
-    _set(w, at, name, "home_seen", seen)
-
-
 def guarded(w, at, name, day, bid) -> None:
     """Standing guard tonight, over a building or none (D4-74)."""
     _set(w, at, name, "guarded", {"day": day, "at": bid})

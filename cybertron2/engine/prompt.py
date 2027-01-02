@@ -7,7 +7,8 @@ from __future__ import annotations
 import copy
 import math
 
-from cybertron2.engine import fuel as FL, knowledge as KN, memory as MEM, perceive as PC, verbs as V
+from cybertron2.engine import minds as MD
+from cybertron2.engine import fuel as FL, knowledge as KN, memory as MEM, verbs as V
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine import packs as PK
@@ -291,7 +292,7 @@ def _yesterday_record(mind, opening) -> list:
     out = ["You did: " + (" ".join(r["did"]) or "nothing")]
     if opening and r.get("said"):
         out.append("You said (words, not deeds): " + " | ".join(x[:200] for x in r["said"]))
-    heard = r["heard"] if opening else [x for x in r["heard"] if not x.startswith(PC.DIRECT)]
+    heard = r["heard"] if opening else [x for x in r["heard"] if not x.startswith(MD.DIRECT)]
     if heard:
         out.append("Heard" + ("" if opening else " (besides what was said to you, which you answered at the time)") + ":")
         out += [f"- {x}" for x in heard]

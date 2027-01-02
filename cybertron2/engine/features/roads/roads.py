@@ -117,20 +117,18 @@ def parties(w) -> dict:
 
 def experience(w, name, key) -> float:
     """Trouble at a landmark halves after about five crossings (D2-106)."""
-    n = float((MD.get(w, name, "landmarks") or {}).get(key, {}).get("crossed", 0))
-    return 0.5 ** (n / float(ROADS["experience"]))
+    return 0.5 ** (KN.used_to(w, name, "crossing", key) / float(ROADS["experience"]))
 
 
 def knows(w, name, key) -> bool:
-    return key in (MD.get(w, name, "landmarks") or {})
+    return MD.knows(w, name, "crossing", key) is not None
 
 
 def _learn(w, name, road_id, pos, lm, crossed=True):
     k = landmark_key(road_id, pos, lm["kind"])
-    rec = MD.slot(w, name, "landmarks", {}).setdefault(k, {"crossed": 0, "words": LANDMARKS[lm["kind"]]["words"],
-                                                                         "road": road_id, "pos": pos, "kind": lm["kind"]})
-    if crossed:
-        rec["crossed"] += 1
+    rec = MD.knows(w, name, "crossing", k) or {"crossed": 0, "words": LANDMARKS[lm["kind"]]["words"], "road": road_id, "pos": pos,
+                                               "kind": lm["kind"]}
+    MD.takes_in(w, name, "did" if crossed else "saw", ("crossing", k), {**rec, "crossed": rec["crossed"] + (1 if crossed else 0)})
 
 
 def note(w, name, text, first=False):
@@ -534,7 +532,7 @@ def _ch_take(w, today, name, e, a):
         if x > 1e-9:
             w.apply("transfer", e["road"], src=e["thing"], dst=w.hands(name), item=item, qty=x)
             took.append(f"{x:g} {item}")
-    MD.slot(w, name, "found", []).append(e["thing"])
+    MD.takes_in(w, name, "did", ("find", e["thing"]))
     if took:
         note(w, name, "you found something by the road and took " + ", ".join(took), first=True)
     return ("You took " + ", ".join(took) + ".") if took else "You could carry nothing more."
@@ -638,4 +636,4 @@ def arrived(w, name, t) -> None:
     lines = list(t.get("notices") or [])
     if len(lines) > int(ROADS["notices"]):
         lines = lines[: int(ROADS["notices"]) - 1] + [f"and {len(lines) - int(ROADS['notices']) + 1} other things"]
-    MD.put(w, name, "on_the_way", {"day": w.d, "lines": lines})
+    MD.showed(w, name, "on_the_way", {"day": w.d, "lines": lines})

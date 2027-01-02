@@ -9,7 +9,7 @@ from cybertron2.engine.features.wild import plants as PL
 from cybertron2.engine.features.farming import api as FM                    # the soil the wild plants grow in (farming's record)
 from cybertron2.engine.data import FENCES, ITEMS, RESOURCES
 from cybertron2.engine.features.wild import layer as WL
-from cybertron2.engine import body as BO, knowledge as KN, minds as MD
+from cybertron2.engine import body as BO, knowledge as KN
 
 
 # ---------------------------------------------------------------------- wild plants (wild_plants.md; D2-200, D2-202)
@@ -184,7 +184,7 @@ def forage(here, mind, tech, key, place_name, out, mult, y, a) -> tuple:
         here.apply("create", dst=out, item=item, qty=take, why=tech)
         got[item] = round(got.get(item, 0.0) + take, 2)
         food += take * float(ITEMS[item]["food"])
-    MD.remember_land(mind, here.day, key, "wild food", "good" if total / budget > 0.5 else "thin", "found")
+    mind.takes_in("did", ("land", f"{key}|wild food"), {"day": here.day, "state": "good" if total / budget > 0.5 else "thin", "how": "found"})
     if not got:
         return 0.0, f"You found nothing in season to gather at {place_name}."
     word = f"You gathered {', '.join(f'{v:g} {k}' for k, v in sorted(got.items()))} at {place_name}"

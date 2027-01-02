@@ -23,7 +23,7 @@ from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine.data import ITEMS, RESOURCES, WATER_WORKS
 from cybertron2.engine.features.weather import api as CL
 import copy
-from cybertron2.engine import things as TH
+from cybertron2.engine import knowledge as KN, things as TH
 
 
 # ---------------------------------------------------------------------- the river: runs, weirs, the mill's gap (brief 5 §2, §3, §3a)
@@ -333,7 +333,7 @@ def run_take(here, mind, tech, key, units, x=1.0) -> tuple:
     st2 = {"runs": copy.deepcopy(st["runs"])}
     rng = here.rng("wild-run-take", here.day, here.name, tech)
     ground = min(float(m.km2[i]), 0.2 * float(units))
-    skill = float(((w.s["know"].get(here.name) or {}).get(tech) or {}).get("skill", 1.0))
+    skill = KN.how_well(w, here.name, tech, 1.0)
     got = {}
     for k in sorted(rd):
         tk = (RESOURCES.get(k) or {}).get("taken") or {}

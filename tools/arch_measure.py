@@ -40,7 +40,8 @@ OWNERS = {
     "farming": ("engine/features/farming/state.py",),            # each parcel's crop, soil and holdings (s["farming"]["crops"], DA-24)
     "waters": ("engine/features/waters/bodies.py",),             # a water body's record and its shared stocks (D2-229)
     "wild": ("engine/features/wild/",),
-    "mind": ("engine/minds.py",),
+    "mind": ("engine/minds.py", "engine/perceive.py", "engine/memory.py"),   # the minds' own modules (DG-1)
+    "know": ("engine/knowledge.py", "engine/learning.py"),
     "roads": ("engine/features/roads/",),                     # a road's record (s["roads"]): roads' folder (the roads carve)
 }
 
@@ -53,7 +54,7 @@ FACETS = {("containers", f): "engine/owners/dead.py" for f in ("cairn", "cairn_d
          {("containers", f): "engine/owners/sets.py" for f in ("set", "catch", "caught", "robbed", "robbed_by", "parcel", "gear", "pieces",
                                                                "lost")} | \
          {("containers", "lot"): "engine/features/processing/process.py"} | \
-         {("people", "chore_carry"): "engine/book.py", ("people", "plan_next"): "engine/day.py"} | \
+         {("people", "chore_carry"): "engine/book.py", ("people", "plan_next"): "engine/minds.py", ("people", "home_seen"): "engine/minds.py"} | \
          {("people", f): "engine/body/__init__.py" for f in ("walked", "tired", "slept_out", "stage", "pregnant", "father", "gap_until",
                                                            "cared")} | \
          {("buildings", f): "engine/features/processing/process.py" for f in ("smoke", "fire_hit")} | {("buildings", "worn"): "engine/features/building/fitting_wear.py"} | \

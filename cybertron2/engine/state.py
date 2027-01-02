@@ -80,7 +80,7 @@ class State:
 
     def knows_place(self, name, nid) -> bool:
         """An unexplored place is known only to those who have been there or were told of it (D4-47)."""
-        return not self.s["nodes"][nid].get("unexplored") or nid in MD.of(self, name)["places"]
+        return not self.s["nodes"][nid].get("unexplored") or MD.knows(self, name, "place", nid) is not None
 
     def year_days(self) -> int:
         return 4 * self.season_len

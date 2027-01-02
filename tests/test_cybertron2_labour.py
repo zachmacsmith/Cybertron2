@@ -90,11 +90,11 @@ def test_an_unpractised_craft_fades_partly_and_comes_back_quickly():
     after = LR.fade_params(w)[0]                                                 # on the life clock (D2-307)
     k[tech]["practised"] = 0
     w.s["day"] = math.ceil(after) - 1
-    LA.fade(w)
+    KN.fade(w)
     assert k[tech]["skill"] == best                                              # not yet
     for d in range(math.ceil(after), 40 * w.year_days()):                        # forty years away from it
         w.s["day"] = d
-        LA.fade(w)
+        KN.fade(w)
     floor = lo + L["fade_keep"] * (best - lo)
     assert abs(k[tech]["skill"] - floor) < 0.01 and k[tech]["peak"] == best      # some is lost, never all
     here, mind = Here(w, n), Mind(w, n)

@@ -252,8 +252,8 @@ def familiar(here, mind) -> dict:
         sh = SH.shape_of(t)
         if sh is None:
             continue
-        r = mind.know.get(t)
-        lvl = r.get("level") if isinstance(r, dict) else None
+        r = KN.rec(mind, t)
+        lvl = r.get("level") if r else None
         uni = SH._universal(t, stage, mind.packs)
         if lvl is None and not uni:
             continue
@@ -310,12 +310,12 @@ def craft_line(here, mind, tech, lvl, uni) -> str:
         t = {k: v for k, v in t.items() if k != "hint"}
     args = t.get("args") or []
     if lvl == "rough":
-        inner = WK.craft_parts(tech, "rough", mind.know.get(tech), here)[1]
+        inner = WK.craft_parts(tech, "rough", KN.rec(mind, tech), here)[1]
         need = _needs_words(t)
         a = args_words(here, args, required_only=True)
         return (f"- {name}{' ' + a if a else ''}: {does} ({inner}" + (f", needs {need}" if need else "")
                 + "; you could try: about half the time it works, and it takes more)")
-    rec = mind.know.get(tech) if isinstance(mind.know.get(tech), dict) else None
+    rec = KN.rec(mind, tech)
     if SH.SHAPES[SH.shape_of(tech)].get("recipe") == "blueprint":             # a build's recipe: its materials and work (D2-263)
         head = ("known" + (f", {KN.skill_word(float(rec['skill']), tech, here)}" if rec and rec.get("skill") is not None else "")
                 if lvl == "known" else "capable") if rec else ""
@@ -336,8 +336,7 @@ def known_of(mind, techs, here=None) -> str:
     a craft's aware version after its name."""
     out = []
     for t in techs:
-        r = mind.know.get(t) or {}
-        src = r.get("source") if isinstance(r, dict) else None
+        src = (KN.rec(mind, t) or {}).get("source")
         name = TECHNIQUES[t]["label"] if TECHNIQUES[t].get("modifies") else craft_name(t)
         gist = CLN.version(t, "aware") if CLN.on(here) and not TECHNIQUES[t].get("modifies") else None
         name = f"{name}: {gist}" if gist else name

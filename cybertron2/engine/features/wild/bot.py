@@ -8,7 +8,7 @@ import math
 
 from cybertron2.engine.features.bots.api import gather_wood, policy, store_moves, wood_units
 from cybertron2.engine.data import EDIBLE, ITEMS, RESOURCES, TECHNIQUES, WATER_WORKS
-from cybertron2.engine import body as BO, clocks as CK
+from cybertron2.engine import knowledge as KN, body as BO, clocks as CK
 from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.features.wild import layer as WL
@@ -516,7 +516,7 @@ def _trap_gear(day, p, want, ahead=True) -> None:
     if short <= 0:
         return
     batch = CK.batch_of(TECHNIQUES["wicker trap"], day.here)
-    lvl = ((day.w.s["know"].get(day.name) or {}).get("wicker trap") or {}).get("level", "known")
+    lvl = KN.level_of(day.w, day.name, "wicker trap") or "known"
     need = 0.45 * (1.7 if lvl == "rough" else 1.3 if lvl == "capable" else 1.0)
     k = int(min(short, batch, withies // need))
     if k >= 1:

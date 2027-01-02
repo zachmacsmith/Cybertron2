@@ -418,9 +418,9 @@ def eye_level(w, name) -> str:
     blind, keen = float(w.p["land_blind"]), float(NOTICING["eye_keen"])
     base = 0 if u < blind else (2 if u > 1 - keen else 1)
     pr = NOTICING["eye_practice"]
-    know = w.s["know"].get(name, {})
+    know = KN.held(w, name)
     practice = sum(KN.practice_of_skill(t, float(know[t].get("skill", KN.curve(t, w.packs)[0])), w.packs) for t in pr["techs"] if t in know)
-    practice += float(pr["find"]) * len(MD.get(w, name, "found") or [])
+    practice += float(pr["find"]) * KN.used_to(w, name, "finding")
     base += sum(1 for s in pr["steps"] if practice >= float(s))
     return ("none", "ordinary", "keen")[min(2, base)]
 
@@ -451,16 +451,11 @@ def hidden_factor(c) -> float:
 
 
 # ---------------------------------------------------------------------- what one knows of things
-def known(mind) -> dict:
-    return mind.store.setdefault("things", {})
-
-
 def remember(w, name, cid, how, text=None, close=False) -> None:
     """One knows a thing is there: it put it there, or noticed it (with the day and the words it saw). What it shows in "Lying
     about" is its closest look so far, not merely the last line noticed."""
     c = w.s["containers"][cid]
-    k = MD.slot(w, name, "things", {})
-    r = k.get(cid) or {"texts": []}
+    r = MD.knows(w, name, "thing", cid) or {"texts": []}
     text = text or describe(w, c)
     near = close or how in ("put", "took")
     if near or not r.get("close"):                                             # a later glimpse does not undo a close look
@@ -469,22 +464,23 @@ def remember(w, name, cid, how, text=None, close=False) -> None:
     r["texts"] = list(dict.fromkeys(r.get("texts", []) + [text]))[-6:]
     if c.get("kind") == "set" and how != "put" and (near or how == "found"):  # a look at a set thing: what was in it, and when
         look(w, name, cid, r)                                                  # (brief 4c §4.3)
-    k[cid] = r
+    MD.takes_in(w, name, "did" if how in ("put", "took") else "saw", ("thing", cid), r)
 
 
 def look(w, name, cid, r=None) -> None:
     """One who knows a set thing looked it over: what it held then and the day, for the remembered line, and the look's words (a
     look shows again only when they change, brief 4c §4.1)."""
     c = w.s["containers"][cid]
-    r = r if r is not None else MD.slot(w, name, "things", {}).get(cid)
+    r = r if r is not None else MD.knows(w, name, "thing", cid)
     if r is None:
         return
     r["set_seen"] = {"words": seen_words(w, c), "day": w.d}
     r["look"] = look_text(w, c, "your" if c.get("by") == name else "the")
+    MD.takes_in(w, name, "saw", ("thing", cid), r)
 
 
 def known_here(w, name, node) -> dict:
-    return {cid: r for cid, r in (MD.get(w, name, "things") or {}).items() if r.get("node") == node}
+    return {cid: r for cid, r in MD.knows(w, name, "thing").items() if r.get("node") == node}
 
 
 def find(w, name, where, item=None):

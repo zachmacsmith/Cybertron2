@@ -4,6 +4,7 @@ import copy
 import json
 import re
 
+from cybertron2.engine import minds as MD
 from cybertron2.engine import day as DY
 from cybertron2.engine.data import RESOURCES, TECHNIQUES
 from cybertron2.engine.features.wild import methods as MT
@@ -50,8 +51,14 @@ def test_old_names_resolve_as_aliases():
 
 
 def test_familiarity_with_hares_raises_the_snares_hares_and_not_its_foxes_and_carries_to_kin():
+    class W:
+        s = {"mind": {"Ann": {}}}
     class M:
-        store = {}
+        def knows(self, kind, which=None):
+            return MD.knows(W, "Ann", kind, which)
+
+        def takes_in(self, way, about, fact=None):
+            MD.takes_in(W, "Ann", way, about, fact)
     class H:
         day = 3
     mind = M()

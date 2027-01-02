@@ -180,16 +180,11 @@ def come_of_age(w, name) -> None:
         model = "bot"
     PE.minded_by(w, w.place_of(("person", name)), name, model)
     MEM.come_of_age(w, name)                                                    # its childhood lines and one place more (D4-64)
-    m = MD.of(w, name)
-    lines = list(dict.fromkeys((m.get("childhood") or [])))[-6:]
-    if lines:
-        m.setdefault("lasting", []).extend(f"From when you were small: {x}" for x in lines)
-    k = w.s["know"].setdefault(name, {})
+    MD.came_of_age(w, name)
     for other in w.members(hh) if hh else []:
-        for tech, r in (w.s["know"].get(other) or {}).items():
-            if tech in TECHNIQUES and not KN.basic(tech, w.packs) and r.get("level") == "known" and tech not in k:
-                k[tech] = {"level": "aware", "skill": 0.6, "seen": 0, "wins": 0, "fails": 0,
-                           "source": f"you grew up watching {other} at it", "since": w.d}
+        for tech, r in list(KN.held(w, other).items()):
+            if tech in TECHNIQUES and not KN.basic(tech, w.packs) and r.get("level") == "known":
+                KN.brought_up(w, name, tech, "aware", 0.6, f"you grew up watching {other} at it", w.d)
     w.event(w.at(name) or w.place_of(("person", name)), "grown", f"{name} is grown now, a youth", actor=name, salience=0.4,
             tags=["family"], concerns=w.members(hh) if hh else [])
 
@@ -487,7 +482,7 @@ def _childhood(w, today, rec):
         a = w.s["people"][name]
         if a["stage"] not in MINOR or a["at"] is None:
             continue
-        m = MD.slot(w, name, "childhood", [])
+        m = []
         for who in care_by.get(name, []):
             m.append(f"{who} looked after you")
         if BO.went_hungry(w, name):
@@ -495,7 +490,7 @@ def _childhood(w, today, rec):
         for e in w.s["events"]:
             if e.get("place") == a["at"] and e.get("day") == w.d and e["kind"] in ("death", "birth", "raid", "fire", "fight", "alarm"):
                 m.append(e["text"])
-        MD.put(w, name, "childhood", m[-12:])
+        MD.lived(w, name, m)
 
 
 # ---------------------------------------------------------------------- death: succession and inheritance (D2-143)

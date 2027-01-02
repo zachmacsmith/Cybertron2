@@ -16,7 +16,6 @@ from __future__ import annotations
 from cybertron2.engine import acting as AC
 
 from cybertron2.engine import knowledge as KN
-from cybertron2.engine import minds as MD
 from cybertron2.engine.data import RESOURCES, TECHNIQUES
 from cybertron2.engine.features.wild import hunting as WHU
 from cybertron2.engine.here import Here, Mind
@@ -59,10 +58,9 @@ def _better(w, names, acts) -> str:
     def key(n):
         a = acts[n]
         tech = hunting(a, w.packs)
-        skill = float(((w.s["know"].get(n) or {}).get(tech) or {}).get("skill", 0.0))
-        fam = MD.get(w, n, "familiar") or {}
+        skill = KN.how_well(w, n, tech, 0.0)
         named = WHU._wanted(a.get("looking for"), kinds)
-        f = max([float(fam.get(k, 0.0)) for k in named] or [0.0])
+        f = max([KN.used_to(w, n, "beast", k) for k in named] or [0.0])
         elder = -float(w.s["people"][n].get("born") or 0)                     # born earlier: the elder
         return (skill, f, elder, w.rng("party-circle", w.d, n).random())
     return max(sorted(names), key=key)

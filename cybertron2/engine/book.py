@@ -31,6 +31,7 @@ One feature unit (D2-244; feature_packages.md §9.1, §10):
 """
 from __future__ import annotations
 from cybertron2.engine import body as BO
+from cybertron2.engine import minds as MD
 from cybertron2.engine.features.building import api as BL
 
 import json
@@ -1100,13 +1101,7 @@ def seen(w, hh, which) -> bool:
     Never the engine's hidden state (a run's pulses)."""
     words = SEEN.get(which, (which,))
     for m in (w.members(hh) if hh else []):
-        st = (w.s.get("mind") or {}).get(m) or {}
-        t = st.get("today") or {}
-        lines = [x for k in ("dawn", "concerned", "notice", "glimpse", "felt", "learned") for x in (t.get(k) or [])]
-        days = st.get("days") or []
-        if days and int(days[-1].get("day", -9)) >= w.d - 1:
-            lines += list(days[-1].get("saw") or [])
-        if any(any(x_ in str(line).lower() for x_ in words) for line in lines):
+        if any(any(x_ in str(line).lower() for x_ in words) for line in MD.noticed_lately(w, m)):
             return True
     return False
 

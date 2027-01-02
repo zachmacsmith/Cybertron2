@@ -294,7 +294,7 @@ def _parallel(fn, jobs: dict, workers, tally=None) -> tuple[dict, dict, dict]:
 def _guardian(w, child, names, node):
     """Who answers for a child here (D4-55): a parent taking part in the talk at this node, else its household's head, else an adult
     of its household."""
-    kin = MD.get(w, child, "kin") or {}
+    kin = MD.knows(w, child, "kin")
     here_ = [m for m in names if w.at(m) == node and w.s["people"][m]["alive"]]
     for rel in ("your mother", "your father"):
         p = next((m for m, k in kin.items() if k.get("rel") == rel and m in here_), None)
@@ -329,8 +329,7 @@ def talk(w, names, replies, results) -> dict:
             hearers = [m for m in here.people(me=False) if m in names and (not bid or "access" in here.rights(("building", bid), m))]
             where = f"in {here.buildings()[bid]['name']}" if bid else "to everyone"
             for m in hearers:
-                box[m]["also"].append(f"{n} said ({where}): {text}")
-                PC.store(w, m)["today"]["heard"].append(f"{n} said ({where}): {text}")
+                box[m]["also"].append(MD.hears(w, m, n, text, "aloud", where))
             _mentions(w, here, n, hearers, text)
             results[n].append(f"You said ({where}): {text}")
             here.event("speech", f"{n} spoke {where}", actor=n, salience=0.1, sense="sound", about=[f"building:{bid}"] if bid else [])
@@ -348,8 +347,7 @@ def talk(w, names, replies, results) -> dict:
                 results[n].append(f"Refused: tell: you have sent your {lim} private messages for today: 0 left, so every further tell "
                                   "today will fail too; the count resets tomorrow")
                 continue
-            box[to]["heard"].append(f"{n}: {text}")
-            PC.store(w, to)["today"]["heard"].append(f"{PC.DIRECT}{n} told you: {text}")
+            box[to]["heard"].append(MD.hears(w, to, n, text, "told"))
             _mentions(w, here, n, [to], text)
             results[n].append(f"You told {to}: {text}" + (" (That was your last private message today.)" if sent + 1 >= lim else ""))
         for x in [x for x in (r.get("explain") or []) if isinstance(x, dict)][:2]:
@@ -365,8 +363,7 @@ def talk(w, names, replies, results) -> dict:
                 continue
             here.apply("learn", person=to, tech=tech, level="rough", source=f"{n} explained it")
             results[n].append(f"You explained {KN.label(tech)} to {to}.")
-            box[to]["also"].append(f"{n} explained {KN.label(tech)} to you: you now have a rough idea of it.")
-            PC.store(w, to)["today"]["heard"].append(f"{n} explained {KN.label(tech)} to you.")
+            box[to]["also"].append(MD.hears(w, to, n, KN.label(tech), "explained"))
         for o in [o for o in (r.get("offers") or []) if isinstance(o, dict)][:3]:
             kid = here.person(o.get("to"))
             if kid and kid not in names and w.s["people"][kid]["stage"] == "child":
@@ -403,16 +400,16 @@ def _mentions(w, here, speaker, hearers, text):
     """Hearing a craft named makes one aware of it (knowledge.md); hearing of a place one did not know, from someone who knows it,
     tells one of it and of the way there (D4-47)."""
     low = f" {str(text).lower()} "
-    for nid, pl in PC.store(w, speaker)["places"].items():
+    for nid, pl in MD.knows(w, speaker, "place").items():
         nm = pl["name"].lower()
         if f" {nm}" in low or f" {nm.removeprefix('the ')}" in low:
             for h in hearers:
-                if nid not in PC.store(w, h)["places"]:
-                    PC.store(w, h)["places"][nid] = {**{k: v for k, v in pl.items() if k != "seen"}, "seen": None, "days": None,
-                                                     "told": speaker}
-                    PC.store(w, h)["today"]["heard"].append(f"(You had not heard of {pl['name']} before: {speaker} knows the way there.)")
+                if MD.knows(w, h, "place", nid) is None:
+                    MD.takes_in(w, h, "heard", ("place", nid), {**{k: v for k, v in pl.items() if k != "seen"}, "seen": None, "days": None,
+                                                                "told": speaker},
+                                words=f"(You had not heard of {pl['name']} before: {speaker} knows the way there.)")
     if any(x in low for x in (" way", " path", " trail", " track")) and here.node is not None:
-        for key in (MD.get(w, speaker, "ways") or {}):
+        for key in MD.knows(w, speaker, "way"):
             rid, node = key.rsplit("@", 1)
             if node != here.node:
                 continue
@@ -420,14 +417,14 @@ def _mentions(w, here, speaker, hearers, text):
             if any(w.s["parcels"][p]["name"].lower().removeprefix("the ") in low for p in end.get("parcels") or []):
                 for h in hearers:
                     if LY.learn_way(w, h, rid, node, f"told by {speaker}"):
-                        PC.store(w, h)["today"]["heard"].append(f"(You did not know of a way out from there: {speaker} has found one.)")
+                        MD.takes_in(w, h, "heard", words=f"(You did not know of a way out from there: {speaker} has found one.)")
     for tech in KN.mentions(text):
         if KN.basic(tech, w.packs):
             continue
         for h in hearers:
             if KN.level(Mind(w, h), tech) is None:
                 here.apply("learn", person=h, tech=tech, level="aware", source=f"you heard {speaker} speak of it")
-                PC.store(w, h)["today"]["heard"].append(f"(You had not heard of {KN.label(tech)} before.)")
+                MD.takes_in(w, h, "heard", words=f"(You had not heard of {KN.label(tech)} before.)")
 
 
 # ---------------------------------------------------------------------- dawn (environment/scheduler.md, D4-8)
@@ -519,7 +516,7 @@ def evening_step(w, names, results, budget, used, talk_log, openings, systems, b
     keys = {n: g[0] for n, g in gather.items()}
     left = {n: max(0, budget.get(n, 0) - used.get(n, 0)) for n in called}
     for n in called:
-        PC.store(w, n)["evening_shown"] = [x for x in results[n] if not x.startswith(MEM.SPEECH)]
+        MD.showed(w, n, "evening_shown", [x for x in results[n] if not x.startswith(MEM.SPEECH)])
     texts = {}
     fold = [n for n in called if conv.ends(n, w.d) and w.d < w.days - 1] \
         if (w.spec or {}).get("memory_at_evening") else []                        # off by default: D4-80 (the evening's acts were lost)
@@ -533,8 +530,8 @@ def evening_step(w, names, results, budget, used, talk_log, openings, systems, b
         if a.get("arrived") == w.d and a.get("arrived_by") == "nightfall" and a.get("came_from") in w.s["nodes"]:
             came = w.s["nodes"][a["came_from"]]["name"]
         others = [m for m in called if m != n and keys[m] == keys[n]]
-        PC.store(w, n)["saw_day"] = PR.saw_lines(Mind(w, n))
-        t = EVN.prompt(w, n, results[n], left[n], gather[n][1], others, came, saw=PC.store(w, n)["saw_day"])
+        MD.showed(w, n, "saw_day", PR.saw_lines(Mind(w, n)))
+        t = EVN.prompt(w, n, results[n], left[n], gather[n][1], others, came, saw=MD.shown(w, n, "saw_day"))
         if EVN.plans_at_hearth(w):
             t = t.replace(" Reply with JSON only.", " Put tomorrow's plan of work in \"actions\" too, after the night's acts (and a "
                                                      "\"fallback\"): you will be asked again at dawn only if something new has come. Reply "
@@ -559,8 +556,7 @@ def evening_step(w, names, results, budget, used, talk_log, openings, systems, b
         if EVN.plans_at_hearth(w):
             night_acts, tomorrow = EVN.split_plan(r)
             r["actions"] = night_acts
-            w.apply("set", w.at(n), ref=("person", n), field="plan_next",
-                    value={"day": w.d + 1, "actions": tomorrow, "fallback": [x for x in (r.get("fallback") or []) if isinstance(x, dict)]})
+            MD.plans(w, w.at(n), n, {"day": w.d + 1, "actions": tomorrow, "fallback": [x for x in (r.get("fallback") or []) if isinstance(x, dict)]})
         spent = EVN.apply(w, n, r, keys, called, results[n], left[n], box)
         used[n] = used.get(n, 0) + spent
         left[n] -= spent
@@ -627,7 +623,7 @@ def meeting_step(w, names, replies, results, talk_log, openings, systems, backen
                     results[n].append(f"You said (at the meeting): {str(x['text'])[:600]}")
                     for h in present:
                         if h != n:
-                            PC.store(w, h)["today"]["heard"].append(f"{n} said at the meeting: {str(x['text'])[:600]}")
+                            MD.hears(w, h, n, str(x["text"])[:600], "at a meeting")
                     spoke = True
                 for o in [o for o in (r.get("offers") or []) if isinstance(o, dict)][:3]:
                     try:
@@ -861,7 +857,7 @@ def decide_step(r: Run, d: Day, day: int):
     planned = {}
     if EVN.plans_at_hearth(w):                                          # planned at the hearth: asked at dawn only if needed
         for n in d.names:
-            pn = w.s["people"][n].get("plan_next") or {}
+            pn = MD.planned(w, n)
             if int(pn.get("day", -1)) == day and not EVN.needs_morning(w, n):
                 planned[n] = {"why": "(planned at the hearth last night)", "actions": pn.get("actions") or [],
                               "fallback": pn.get("fallback") or []}

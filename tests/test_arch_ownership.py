@@ -19,8 +19,8 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "containers": 5,
     "events": 1,
     "institutions": 17,
-    "know": 35,
-    "mind": 4,
+    "know": 7,   # 35 -> 7 (2 Jan, DG-1): what one knows how to do has an owner (knowledge.py, learning.py); those left apply `learn`
+    "mind": 0,   # 4 -> 0 (2 Jan, DG-1): minds.py, with perceive.py and memory.py, the minds' own
     "nodes": 2,
     "offers": 5,
     "parcels": 1,
@@ -35,12 +35,12 @@ READS = {  # per record kind: places that reach it from outside its owner
     "containers": 185,   # 191 -> 185 (10 Dec): fallen with DA-25 item 2's moves;   # 192 -> 191 (10 Dec, gear, DA-25 R1): the wild's bot asks gear's broken pieces by the hands' id, where it fetched their record
     "events": 9,
     "institutions": 44,
-    "know": 18,
-    "mind": 3,   # 4 -> 3 (10 Dec): fallen with DA-25 item 2's moves;
+    "know": 5,   # 18 -> 5 (2 Jan, DG-1)
+    "mind": 0,   # 3 -> 0 (2 Jan, DG-1)
     "nodes": 78,
     "offers": 9,
     "parcels": 368,   # 367 -> 368 (10 Dec, DA-25 3a): farming's act turning a cleared parcel to a field reads the parcel by id (R1), where verbs passed it the soil it computed; verbs still reads it for the work a clearing needs
-    "people": 208,   # 217 -> 208 (2 Jan, DG-1): what is in a body is asked of it;   # 218 -> 217 (10 Dec): whether one is a minor asked of the people's owner (DA-25 3b);
+    "people": 209,   # 217 -> 209 (2 Jan, DG-1): what is in a body is asked of it;   # 218 -> 217 (10 Dec): whether one is a minor asked of the people's owner (DA-25 3b);
     "unknown": 0,
 }
 # farming's record of each parcel off the parcel (9 Dec, DA-24 item 3, landing B): a new kind, s["farming"], owned by

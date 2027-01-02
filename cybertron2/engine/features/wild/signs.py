@@ -598,8 +598,8 @@ def practised(mind) -> set:
     from cybertron2.engine import knowledge as KN
     out = set()
     for t in RV.WATER_CRAFTS:
-        r = mind.know.get(t)
-        if t not in TECHNIQUES or not isinstance(r, dict) or r.get("level") not in ("rough", "capable", "known"):
+        r = KN.rec(mind, t)
+        if t not in TECHNIQUES or not r or r.get("level") not in ("rough", "capable", "known"):
             continue
         lo, hi = KN.curve(t, mind.packs)
         if KN.basic(t, mind.packs) and float(r.get("skill", lo)) < lo + 0.1:
@@ -607,7 +607,7 @@ def practised(mind) -> set:
         out.add("fish")
         if r.get("level") == "known" and float(r.get("skill", lo)) >= lo + float(NOTICING.get("expert_at", 0.8)) * (hi - lo):
             out.add("expert:fish")
-    out.update(f"familiar:{k}" for k, x in MT.familiar_of(getattr(mind, "store", None)).items()
+    out.update(f"familiar:{k}" for k, x in MT.familiar_of(mind).items()
                if not k.startswith("_") and float(x) >= float(MT.FAMILIAR["expert"]))
     return out
 

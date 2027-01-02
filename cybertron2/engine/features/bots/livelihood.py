@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import math
 
+from cybertron2.engine import knowledge as KN
 from cybertron2.engine import body as BO
 from cybertron2.engine.data import EDIBLE, TECHNIQUES
 from cybertron2.engine.features.building import api as BL
@@ -154,7 +155,7 @@ class Day:
         return sorted(own, key=lambda b: (b == self.home, b))[0] if own else None
 
     def knows(self, tech, who=None) -> bool:
-        k = ((self.w.s["know"].get(who or self.name) or {}).get(tech) or {})
+        k = (KN.held(self.w, who or self.name).get(tech) or {})
         if k:
             return k.get("level") not in (None, "aware")
         return bool(TECHNIQUES.get(tech, {}).get("basic"))

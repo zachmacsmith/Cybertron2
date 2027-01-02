@@ -10,9 +10,8 @@ from cybertron2.engine import knowledge as KN
 from cybertron2.engine.data import EDIBLE, ITEMS, TECHNIQUES
 from cybertron2.engine import learning as LR
 from cybertron2.engine import packages as PKG
-from cybertron2.engine import perceive as PC
+from cybertron2.engine import minds as MD
 from cybertron2.engine import things as TH
-from cybertron2.engine.data import LEVELS
 from cybertron2.engine.data import NOTICING
 from cybertron2.engine import noticing as NT
 
@@ -204,30 +203,16 @@ def _teach_days(w, t, label, out) -> None:
     """The hunt taught over many days (brief 4c §3.3): a day lifts the learner to a working level (capable; a youth to known) and
     closes `hunt_share` of the gap between their skill and the teacher's (twice for a youth), so each day gives less as the gap
     closes; no cap of level, refused only when the learner has the level and nothing of the gap is left."""
-    youth = w.s["people"][t["to"]]["stage"] == "youth"
-    target = "known" if youth else "capable"
-    k = w.s["know"].setdefault(t["to"], {})
-    before = k.get(t["tech"], {}).get("level") or "aware"
-    tk = w.s["know"].get(t["by"], {}).get(t["tech"], {})
-    sk_t = float(tk.get("skill", 1.0))
-    sk_l = float(k.get(t["tech"], {}).get("skill", KN.curve(t["tech"], w.packs)[0]))
-    gap = sk_t - sk_l
-    rises = LEVELS.index(before) < LEVELS.index(target)
-    if not rises and gap <= 0.01 * max(abs(sk_t), 1e-9):
+    r = KN.taught_days(w, t["by"], t["to"], t["tech"])
+    if r["nothing_left"]:
         out.setdefault(t["by"], []).append(f"{t['to']} already has {label} as well as you can teach it; you lost the day's time.")
         out.setdefault(t["to"], []).append(f"{t['by']} had nothing more to teach you of {label}; practice is what you need.")
         return
-    node = w.at(t["by"])
-    if rises:
-        w.apply("learn", node, person=t["to"], tech=t["tech"], level=target, source=f"taught by {t['by']}")
     _taught(w, t)                                                       # taught a method: the kinds the teacher knows by it (D2-204 §5)
-    r = k[t["tech"]]
-    share = float(w.p["teach"]["hunt_share"]) * (2 if youth else 1)
-    r["skill"] = round(sk_l + min(1.0, share) * max(0.0, gap), 3)
     out.setdefault(t["by"], []).append(f"You taught {t['to']} {label}.")
-    out.setdefault(t["to"], []).append(f"{t['by']} taught you {label}" + (f" ({before} -> {target})." if rises else
+    out.setdefault(t["to"], []).append(f"{t['by']} taught you {label}" + (f" ({r['before']} -> {r['after']})." if r["rises"] else
                                                                         ": a day's teaching that took you nearer their skill."))
-    w.event(node, "teach", f"{t['by']} spent the day teaching {t['to']} {label}", actor=t["by"], target=t["to"], salience=0.3,
+    w.event(w.at(t["by"]), "teach", f"{t['by']} spent the day teaching {t['to']} {label}", actor=t["by"], target=t["to"], salience=0.3,
             tags=TECHNIQUES[t["tech"]]["tags"], concerns=[t["to"]])
 
 
@@ -278,8 +263,7 @@ def settle_thefts(w, today, attend) -> None:
                     else f"{st['by']} slipped into {b['name']} and came out with {st['qty']:g} {st['item']}")   # D4-93
             w.event(node, "theft", what, actor=st["by"],
                     about=[f"building:{st['building']}"], salience=0.9, tags=["danger", "food"], concerns=seen)
-            PC.store(w, st["by"])["today"]["heard"].append(f"You think you were seen at the door of {b['name']}." if st.get("door")
-                                                            else f"You think you were seen coming out of {b['name']}.")
+            MD.takes_in(w, st["by"], "felt", words=f"You think you were seen {'at the door' if st.get('door') else 'coming out'} of {b['name']}.")
         # the loss itself is found by those of the house as anything is: the store's signs (D4-74) and its count when they look
 
 

@@ -26,7 +26,7 @@ from cybertron2.engine.features.weather import api as EV
 from cybertron2.engine import body as BO, bundles as BN
 from cybertron2.engine.errors import Refused
 import copy
-from cybertron2.engine import knowledge as KN, minds as MD, things as TH
+from cybertron2.engine import knowledge as KN, things as TH
 from types import SimpleNamespace
 
 
@@ -439,7 +439,7 @@ def _notices(here, mind, m, st, areas, key, effort) -> list:
     """What a hunter notices of the kinds in the range they hunt, met or not (kinds.HUNT_NOTICES): a process of its own, as a
     traveller's notices on the road. Each row by the one rule (D4-75): its own plainness x how likely the kind's sign is there (its
     numbers and how easily found) x the place's visibility for the sense x the eye; read by the practised or the rest (`knows`/`lay`).
-    What was seen is remembered of the place (perceive.remember_land)."""
+    What was seen is remembered of the place (minds.takes_in)."""
     rng = here.rng("wild-notice", here.day, here.name)
     eye = TH.eye(here._w, here.name)
     par = here.parcels().get(key) or {}
@@ -475,7 +475,7 @@ def _notices(here, mind, m, st, areas, key, effort) -> list:
     for k in sorted({r["kind"] for r in rows if r["text"](None) in got}):  # a sign noticed while working teaches a little (§5)
         MT.raise_familiar(here, mind, k, MT.FAMILIAR["notice"])
     if got and key in here.parcels():
-        MD.remember_land(mind, here.day, key, "the wild", "; ".join(got), "hunted")
+        mind.takes_in("did", ("land", f"{key}|the wild"), {"day": here.day, "state": "; ".join(got), "how": "hunted"})
     return got
 
 

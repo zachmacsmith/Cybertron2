@@ -12,6 +12,8 @@ build): a kind or site within the village's ring that the method can take. Famil
 """
 from __future__ import annotations
 
+from cybertron2.engine import minds as MD
+
 SIZES = ("tiny", "small", "medium", "large")
 HUNT_COVERS = ["forest", "scrub", "heath", "moor", "fen", "pasture", "meadow"]
 FIELD_COVERS = ["field", "pasture", "meadow", "forest", "scrub"]
@@ -236,12 +238,13 @@ FAMILIAR = {"take": 0.15, "notice": 0.03, "taught": 0.4, "carry": 0.5, "fade": 0
             "party": 0.5}   # a kill seen made by another of one's party: this share of `take` (brief 4c §3.3); calibrate (4c)
 
 
-def familiar_of(store) -> dict:
-    return dict((store or {}).get("familiar") or {})
+def familiar_of(mind) -> dict:
+    """{kind: how well one knows it}, a copy."""
+    return dict(mind.knows("beast kind")) if mind is not None else {}
 
 
 def familiar(mind, kind) -> float:
-    return float(familiar_of(getattr(mind, "store", None)).get(kind, 0.0))
+    return float(familiar_of(mind).get(kind, 0.0))
 
 
 def factor(mind, kind) -> float:
@@ -265,31 +268,28 @@ def kin(method, kind) -> list:
 
 def raise_familiar(here, mind, kind, by, method=None) -> None:
     """Familiarity with a kind rises (by `by`, to at most 1); it carries at half to the method's kin kinds (never to the whole method)."""
-    f = familiar_of(mind.store)
+    f = familiar_of(mind)
     f[kind] = round(min(1.0, f.get(kind, 0.0) + float(by)), 4)
     for k in (kin(method, kind) if method else []):
         f[k] = round(min(1.0, f.get(k, 0.0) + float(by) * float(FAMILIAR["carry"])), 4)
     f["_day"] = here.day
-    mind.store["familiar"] = f
+    for k, x in f.items():
+        mind.takes_in("did", ("beast kind", k), x)
 
 
 def teach_familiar(w, teacher, learner, tech) -> None:
     """Being taught a method gives the learner at least `taught` familiarity with each kind it takes that the teacher knows as well."""
     from cybertron2.engine.data import TECHNIQUES
     kinds = ((TECHNIQUES.get(tech) or {}).get("yield") or {}).get("takes") or {}
-    tf = familiar_of((w.s.get("mind") or {}).get(teacher))
-    lm = w.s.setdefault("mind", {}).setdefault(learner, {})
-    f = familiar_of(lm)
+    tf, f = MD.knows(w, teacher, "beast kind"), MD.knows(w, learner, "beast kind")
     for k in sorted(kinds):
         if float(tf.get(k, 0.0)) >= float(FAMILIAR["taught"]):
-            f[k] = max(float(f.get(k, 0.0)), float(FAMILIAR["taught"]))
-    if f:
-        lm["familiar"] = f
+            MD.takes_in(w, learner, "heard", ("beast kind", k), max(float(f.get(k, 0.0)), float(FAMILIAR["taught"])))
 
 
 def familiar_line(mind) -> str:
     """The kinds one knows, in words (§7), never as numbers."""
-    f = familiar_of(getattr(mind, "store", None))
+    f = familiar_of(mind)
     good = sorted(k for k, x in f.items() if not k.startswith("_") and float(x) >= 0.6)
     some = sorted(k for k, x in f.items() if not k.startswith("_") and 0.3 <= float(x) < 0.6)
     if not good and not some:
@@ -347,26 +347,19 @@ def seed_by_land(w) -> None:
                 methods |= {"den work", "break a dam"}
         heads = {inst.get("head")} | set((inst.get("offices") or {}).values())
         for n in members:
-            k = w.s["know"].setdefault(n, {})
             for meth in sorted(methods):
                 if meth not in TECHNIQUES or KN.basic(meth, w.packs):
                     continue
                 if meth == "hunting drive" and n not in heads and over is None:          # the drive is led by the household's head (§6)
                     continue
-                if meth not in k:
-                    k[meth] = {"level": "known", "skill": KN.curve(meth, w.packs)[0], "seen": 0, "wins": 0, "fails": 0,
-                               "source": "from your upbringing", "since": -1}
+                KN.brought_up(w, n, meth)
             start = float(FAMILIAR["start"].get(w.s["people"][n].get("stage", "adult"), 0.0))
             if start <= 0:
                 continue
-            mind = w.s.setdefault("mind", {}).setdefault(n, {})
-            f = dict(mind.get("familiar") or {})
             for meth in sorted(methods):
                 for kind in (TECHNIQUES.get(meth, {}).get("yield") or {}).get("takes") or {}:
                     if kind in present:
-                        f[kind] = max(float(f.get(kind, 0.0)), start)
-            if f:
-                mind["familiar"] = f
+                        MD.takes_in(w, n, "always knew", ("beast kind", kind), max(float(MD.knows(w, n, "beast kind", kind) or 0.0), start))
 
 
 def _present(w, m, st, land, node) -> set:

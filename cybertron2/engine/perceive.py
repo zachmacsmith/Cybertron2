@@ -288,7 +288,7 @@ def knack(mind, f) -> float:
     k = f.get("knack")
     if not k or k not in TECHNIQUES:
         return 1.0
-    r = mind.know.get(k)
+    r = KN.rec(mind, k)
     lo = KN.curve(k, mind.packs)[0]
     if r and (r.get("level") == "known" and (not KN.basic(k, mind.packs) or float(r.get("skill", lo)) >= lo + 0.05)):
         return 2.0
@@ -532,7 +532,7 @@ def evening(w, attend: dict, today: dict, skip=None) -> dict:
             if f.get("land"):
                 for sub in f["about"]:
                     if sub.startswith("parcel:"):
-                        MD.remember_land(mind, here.day, sub[7:], f["land"][0], f["land"][1], "saw")
+                        mind.takes_in("saw", ("land", f"{sub[7:]}|{f['land'][0]}"), {"day": here.day, "state": f["land"][1], "how": "saw"})
             for sub in f["about"]:
                 b = mind.store["beliefs"].setdefault(sub, {"day": here.day, "lines": [], "ids": []})
                 if b["day"] != here.day:
@@ -685,7 +685,7 @@ def named_in(here, low):
 
 
 # ---------------------------------------------------------------------- memory
-DIRECT = "(to you) "
+DIRECT = MD.DIRECT
 OWN_MAX = 6
 
 

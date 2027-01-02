@@ -39,7 +39,7 @@ import yaml
 from cybertron2.engine.errors import PlaceError, Refused  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.amounts import show, show_fine  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.amounts import NUM, and_list, num_word, plural  # noqa: F401  (read through world by most modules)
-from cybertron2.engine import body as BO
+from cybertron2.engine import body as BO, minds as MD
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.features.herding import api as HG
@@ -273,7 +273,7 @@ def p_born(w, mother, father=None):
     KN.seed(w, name, {"knows": {t: {"level": "known", "skill": LIFE["child_skill"]} for t in LIFE["children_work"]}})
     PC.seed(w, name, {})
     MEM.inherit_goal(w, name, mother)                                           # its mother's goal, kept for good (D5-22)
-    w.s["mind"][name]["places"] = copy.deepcopy(w.s["mind"][mother]["places"])   # it grows up knowing the places its mother knows
+    MD.born_to(w, name, mother)                                                  # it grows up knowing the places its mother knows
     sib = [x for x, y in w.s["people"].items() if x != name and y["alive"] and set(y.get("parents") or []) & {mother}]
     kin = {mother: ("your mother", "your son" if sex == "m" else "your daughter")}
     if father in w.s["people"]:
@@ -288,8 +288,8 @@ def p_born(w, mother, father=None):
         w.s["people"][x]["relations"][name] = mine
         homes = w.homes(x)
         lives = f"{w.s['buildings'][homes[0]]['name']}, {w.s['nodes'][w.s['buildings'][homes[0]]['node']]['name']}" if homes else "no house"
-        w.s["mind"][name]["kin"][x] = {"rel": theirs, "lives": lives, "household": w.household_of(x), "alive": True, "seen": w.d}
-        w.s["mind"][x]["kin"][name] = {"rel": mine, "lives": lives, "household": hh, "alive": True, "seen": w.d}
+        MD.takes_in(w, name, "always knew", ("kin", x), {"rel": theirs, "lives": lives, "household": w.household_of(x), "alive": True, "seen": w.d})
+        MD.takes_in(w, x, "saw", ("kin", name), {"rel": mine, "lives": lives, "household": hh, "alive": True, "seen": w.d})
     return name
 
 

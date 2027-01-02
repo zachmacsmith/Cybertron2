@@ -60,7 +60,7 @@ def count_words(here, c) -> str:
 def fishes(mind) -> bool:
     """One who fishes (u8 §0): any water craft from a rough idea up."""
     return any(KN.level(mind, t) in ("rough", "capable", "known") for t in ("trap in water", "gill net", "set line", "weir", "net",
-                                                                           "fish by hand", "angle") if t in mind.know)
+                                                                           "fish by hand", "angle") if KN.rec(mind, t))
 
 
 def standing(here, tech=None, pid=None, own=True, include_weir=False) -> list:

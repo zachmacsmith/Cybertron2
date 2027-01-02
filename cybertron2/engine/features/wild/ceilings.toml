@@ -25,6 +25,7 @@ tests = 0
 
 # Its folder's own imports and slots (tools/arch_measure.package_imports, slot_kinds).
 [structure]
-"imports out of its folder" = 126
-"modules it imports" = 32
+# 126 -> 124, 32 -> 29 (2 Jan, DG-1): a body, a mind and skill are told and asked through their interfaces
+"imports out of its folder" = 124
+"modules it imports" = 29
 "slot kinds" = 19

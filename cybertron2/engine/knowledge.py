@@ -11,6 +11,7 @@ import math
 
 from cybertron2.engine.data import KNOWN_SOMEWHERE, LIFE, NOTICING, LEVELS, SKILL, SKILL_WORDS, TECHNIQUES, TRY
 from cybertron2.engine import learning as LR
+from cybertron2.engine import minds as MD
 from cybertron2.engine import packs as PK
 from cybertron2.engine import packages as PKG
 
@@ -163,9 +164,104 @@ def _set(w, name, tech, lvl, source) -> bool:
     return False
 
 
+# ---------------------------------------------------------------------- asked by name, and what changes it: the one door to skill
+# (DG-1, QA-38). w.s["know"] is read and written here and in learning.py alone (tests/test_arch_mind.py); a person's own view of it
+# is `rec(mind, tech)`. What a mind remembers of a thing and what the body of practice makes of it stay apart: `used_to` is the
+# practice that the world's rules ask of (a crossing made before, a kind of beast known, finds made), never of a memory.
+def held(w, who) -> dict:
+    """What one knows how to do: {craft: its record}, to read."""
+    return w.s["know"].get(who) or {}
+
+
+def how_well(w, who, tech, default=None) -> float:
+    """One's skill at a craft as its record has it; `default` with no record (None: the craft's own beginning)."""
+    return float((held(w, who).get(tech) or {}).get("skill", curve(tech, PK.of(w))[0] if default is None else default))
+
+
+def level_of(w, who, tech):
+    """The level one holds a craft at by its record, or None."""
+    return (held(w, who).get(tech) or {}).get("level")
+
+
+def brought_up(w, who, tech, level="known", skill=None, source="from your upbringing", since=-1) -> bool:
+    """A craft had from growing up, unless one has it already."""
+    k = w.s["know"].setdefault(who, {})
+    if tech in k:
+        return False
+    k[tech] = {"level": level, "skill": curve(tech, PK.of(w))[0] if skill is None else skill, "seen": 0, "wins": 0, "fails": 0,
+               "source": source, "since": since}
+    return True
+
+
+def renamed(w, old, new) -> None:
+    """A craft's record under a new name as well, for all who hold it (at load)."""
+    for k in w.s["know"].values():
+        if old in k:
+            k.setdefault(new, dict(k[old]))
+
+
+def taught_days(w, teacher, learner, tech) -> dict:
+    """A day of the hunt's teaching (brief 4c §3.3): a working level at once (capable; a youth known), and `hunt_share` of the gap to the
+    teacher's skill closed (twice for a youth). {before, after, rises, nothing_left}."""
+    youth = w.s["people"][learner]["stage"] == "youth"
+    target = "known" if youth else "capable"
+    k = w.s["know"].setdefault(learner, {})
+    before = (k.get(tech) or {}).get("level") or "aware"
+    sk_t, sk_l = how_well(w, teacher, tech, 1.0), how_well(w, learner, tech)
+    gap = sk_t - sk_l
+    rises = LEVELS.index(before) < LEVELS.index(target)
+    if not rises and gap <= 0.01 * max(abs(sk_t), 1e-9):
+        return {"before": before, "after": before, "rises": False, "nothing_left": True}
+    if rises:
+        w.apply("learn", w.at(teacher), person=learner, tech=tech, level=target, source=f"taught by {teacher}")
+    share = float(w.p["teach"]["hunt_share"]) * (2 if youth else 1)
+    k[tech]["skill"] = round(sk_l + min(1.0, share) * max(0.0, gap), 3)
+    return {"before": before, "after": target, "rises": rises, "nothing_left": False}
+
+
+def used_to(w, who, what, which=None) -> float:
+    """How used one is to something, for the world's rules: times a `crossing` was made, how well a kind of `beast` is known (0 to 1),
+    finds made (`finding`)."""
+    if what == "finding":
+        return float(len(MD.knows(w, who, "find")))
+    had = MD.knows(w, who, "crossing" if what == "crossing" else "beast kind", which)
+    return float((had or {}).get("crossed", 0) if what == "crossing" else had or 0.0)
+
+
+def fade(w) -> None:
+    """Each night: crafts unpractised for long lose some skill, toward a floor that keeps most of one's best (F; D4-105)."""
+    lb = w.p.get("labour") or {}
+    rate = float(lb.get("fade_rate", 0) or 0)
+    if not rate:
+        return
+    after, rate = LR.fade_params(w)                                            # on the life clock (u9 §4.3; D2-307)
+    keep = float(lb.get("fade_keep", 0.6))
+    for name in w.living():
+        for tech, r in sorted((w.s["know"].get(name) or {}).items()):
+            if not isinstance(r, dict) or r.get("skill") is None:
+                continue
+            lo = LR.curve_range(tech, w.packs)[0] if not hard(tech) else curve(tech, w.packs)[0]
+            sk = float(r["skill"])
+            best = max(float(r.get("peak", sk)), sk)
+            floor = lo + keep * (best - lo)
+            if sk <= floor + 1e-6:
+                continue
+            last = int(r.get("practised", max(0, int(r.get("since", 0) or 0))))
+            if w.d - last >= after:
+                r["peak"] = round(best, 4)
+                r["skill"] = round(floor + (sk - floor) * (1 - rate), 4)
+
+
 # ---------------------------------------------------------------------- views
 def rec(mind, tech):
-    return mind.know.get(tech)
+    """One's own record of a craft, or None."""
+    r = mind.know.get(tech)
+    return r if isinstance(r, dict) else None
+
+
+def crafts(mind) -> list:
+    """One's own crafts by name: [(craft, its record)]."""
+    return [(t, r) for t, r in sorted(mind.know.items()) if t in TECHNIQUES and isinstance(r, dict)]
 
 
 def level(mind, tech):

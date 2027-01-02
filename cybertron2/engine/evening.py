@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 
-from cybertron2.engine import memory as MEM, perceive as PC, verbs as V
+from cybertron2.engine import memory as MEM, minds as MD, perceive as PC, verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.errors import Refused
 from cybertron2.engine import agreements as AG
@@ -118,9 +118,9 @@ def apply(w, n, reply, gather, names, results, left, box) -> int:
         text = str(x["text"])[:600]
         for m in hearth:
             box.setdefault(m, {"heard": [], "asked": []})
+            heard = MD.hears(w, m, n, text, "at the hearth")
             if re.search(rf"\b{re.escape(m)}\b", text):
-                box[m]["heard"].append(f"{n} (at the hearth): {text}")
-            PC.store(w, m)["today"]["heard"].append(f"{n} said in the evening: {text}")
+                box[m]["heard"].append(heard)
         results.append(f"You said (in the evening): {text}")
     for t in [t for t in (reply.get("tell") or []) if isinstance(t, dict)][:MAX]:
         text, to = str(t.get("text", ""))[:600], here.person(t.get("to"))
@@ -131,8 +131,7 @@ def apply(w, n, reply, gather, names, results, left, box) -> int:
         if sum(1 for y in results if y.startswith("You told ")) >= lim:
             results.append(f"Refused: tell: you have sent your {lim} private messages for today")
             continue
-        box.setdefault(to, {"heard": [], "asked": []})["heard"].append(f"{n} (to you alone): {text}")
-        PC.store(w, to)["today"]["heard"].append(f"{PC.DIRECT}{n} told you in the evening: {text}")
+        box.setdefault(to, {"heard": [], "asked": []})["heard"].append(MD.hears(w, to, n, text, "told at the hearth"))
         results.append(f"You told {to}: {text}")
     spent = 0
     for a in [a for a in (reply.get("actions") or []) if isinstance(a, dict)][:8]:
@@ -186,8 +185,7 @@ def split_plan(reply) -> tuple:
 def needs_morning(w, n) -> bool:
     """With the plan made at the hearth, one is asked again at dawn only if something new reached one: a sign at dawn, something
     that concerned one, a night that touched one's household (a birth, a death, a missed meal), or a meeting called."""
-    t = PC.store(w, n)["today"]
-    if t.get("dawn") or t.get("concerned"):
+    if MD.today(w, n, "dawn") or MD.today(w, n, "concerned"):
         return True
     log = (w.s.get("log") or [{}])[-1] if w.s.get("log") else {}
     hh = w.household_of(n)
@@ -222,6 +220,4 @@ def meeting_prompt(w, n, m, present, said) -> str:
 
 def witness(w, present, line) -> None:
     for m in present:
-        st = PC.store(w, m)
-        st["lasting"] = (st.get("lasting") or []) + [f"{PC._day(w, w.d)}: witnessed at the meeting: {line}"]
-        st["lasting"] = st["lasting"][-14:]
+        MD.witnessed(w, m, f"{PC._day(w, w.d)}: witnessed at the meeting: {line}")

@@ -17,7 +17,7 @@ from cybertron2.engine.owners import goods as GO
 import math
 
 
-from cybertron2.engine import packs as PK
+from cybertron2.engine import knowledge as KN, packs as PK
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.wild import switches as SW
 from cybertron2.engine.features.waters import api as WA
@@ -129,9 +129,7 @@ def seed(w) -> None:
     WFO._seed_plants(w)                                                       # the wild plant kinds in place of `plants` (D2-200)
     WSI._seed_sites(w)                                                        # heronries, rookeries, beaver lodges (wave 5)
     WCN._seed_legends(w)                                                      # the legendary beasts, seldom (D2-195)
-    for name, k in w.s["know"].items():                                   # the old hunt is the wild one's basic hunt, renamed (D2-204)
-        if "hunt" in k:
-            k.setdefault("hunt the wild", dict(k["hunt"]))
+    KN.renamed(w, "hunt", "hunt the wild")                                # the old hunt is the wild one's basic hunt (D2-204)
     MT.seed_by_land(w)                                                     # methods by upbringing and the land (D2-204 §6)
     for bid in BL.ids(w):                                                  # each household's hens, in its house's store; kept hens
         if not PK.on({"pack": "farming"}, PK.of(w)):                        # are farming's (W-69)

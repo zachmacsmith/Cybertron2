@@ -532,19 +532,20 @@ def remember(w, name, hid, how) -> None:
     """What one knows of one's household's beasts: how many, where, when last seen (memory, not the state: D4-35). Updated when one
     notices them or works with them; their home pasture found empty says only that they are not there."""
     h = w.s["herds"][hid]
-    k = MD.slot(w, name, "beasts", {})
+    k = MD.knows(w, name, "beasts")
     if how == "missing":
         r = k.get(hid) or {"name": h["name"], "words": HO.herd_words(h)}
         home = w.s["parcels"].get(h["home"] or "", {}).get("name", "their pasture")
-        k[hid] = {**r, "where": f"not on {home}; where they are you do not know", "day": w.d, "how": "missing"}
+        MD.takes_in(w, name, "saw", ("beasts", hid), {**r, "where": f"not on {home}; where they are you do not know", "day": w.d, "how": "missing"})
         return
     where = w.s["parcels"][h["parcel"]]["name"] if h["parcel"] in w.s["parcels"] else "on the road"
-    k[hid] = {"name": h["name"], "words": HO.herd_words(h), "where": f"on {where}" if h["parcel"] else where,
-              "day": -1 if how == "known" else w.d, "how": how}
+    MD.takes_in(w, name, {"known": "always knew", "with": "did"}.get(how, "saw"), ("beasts", hid),
+                {"name": h["name"], "words": HO.herd_words(h), "where": f"on {where}" if h["parcel"] else where,
+                 "day": -1 if how == "known" else w.d, "how": how})
     root = hid.split("-")[0]                                                    # seeing the beasts, one counts them: groups that are
-    for other in [x for x in k if x != hid and x.split("-")[0] == root]:        # no more (rejoined, led off, dead) leave one's list
+    for other in [x for x in MD.knows(w, name, "beasts") if x != hid and x.split("-")[0] == root]:        # no more (rejoined, led off, dead) leave one's list
         if HO.head(w.s["herds"].get(other) or {}) <= 0:
-            del k[other]
+            MD.unlearns(w, name, "beasts", other)
 
 
 def leading(w, name) -> list:

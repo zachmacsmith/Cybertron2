@@ -15,7 +15,7 @@ from cybertron2.engine.owners import sets as SE
 
 import math
 from cybertron2.engine import renewal as RN, yields as YD
-from cybertron2.engine import knowledge as KN, minds as MD, modifiers as MOD, perceive as PC, things as TH
+from cybertron2.engine import knowledge as KN, modifiers as MOD, perceive as PC, things as TH
 from cybertron2.engine import workable as WK
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.data import ITEMS, TECHNIQUES, THINGS
@@ -619,7 +619,7 @@ def _site(here, mind, tech, at, a=None):
         why = WK.ready(here, tech, sites[0][0], sites[0][1], a) if sites else f"there is nowhere here for {KN.label(tech)}"
         what = PC.land_word(TECHNIQUES[tech].get("draws"))
         if sites and what and sites[0][0] == "parcel" and ("picked bare" in why or "no standing timber" in why):
-            MD.remember_land(mind, here.day, sites[0][1], what, "bare", "found")         # found out by trying (D4-50)
+            mind.takes_in("did", ("land", f"{sites[0][1]}|{what}"), {"day": here.day, "state": "bare", "how": "found"})         # found out by trying (D4-50)
         if at and sites and sites[0][0] == "parcel":                           # one went and tried: one sees the place (D4-95)
             try:
                 w_ = here.today()["worked"].setdefault(here.name, [])
@@ -822,9 +822,9 @@ def _technique(here, mind, a, party, verb):
     what = PC.land_word(t.get("draws")) if kind == "parcel" and y["kind"] in ("stock", "chance") else None
     if what:                                                                    # what working it showed of the place (D4-50)
         if y["kind"] == "chance":
-            MD.remember_land(mind, here.day, key, what, "good" if got > 0 else "nothing caught", "found")
+            mind.takes_in("did", ("land", f"{key}|{what}"), {"day": here.day, "state": "good" if got > 0 else "nothing caught", "how": "found"})
         else:
-            MD.remember_land(mind, here.day, key, what, "thin" if got < 0.5 * y["base"] else "good", "found")
+            mind.takes_in("did", ("land", f"{key}|{what}"), {"day": here.day, "state": "thin" if got < 0.5 * y["base"] else "good", "how": "found"})
     if got > 0 and gives:
         suffix = _full_note(here, out, gives, got) + suffix
         here.apply("create", dst=out, item=gives, qty=got, why=tech)
@@ -1345,9 +1345,8 @@ def _take(here, mind, a, party):
                      f"at {here.spot_name(c)}")
         have = c["goods"].get(item, 0.0)
         if c.get("by") != here.name:
-            f = mind.store.setdefault("found", [])
-            if rem not in f:
-                f.append(rem)                                                   # finding things trains the eye (D2-91)
+            if not mind.knows("find", rem):
+                mind.takes_in("did", ("find", rem))                             # finding things trains the eye (D2-91)
     else:
         bid = here.building(src_name)
         if bid is None:

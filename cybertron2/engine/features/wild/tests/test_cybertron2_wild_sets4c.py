@@ -98,7 +98,7 @@ def test_one_not_at_the_parcel_sees_nothing_new():
         assert PC.chance_of(w, SETTER, look) == 0.0
         notice = _evening(w, t)[SETTER]
         assert not any("hare" in x or "snare" in x for x in notice)
-    r = TH.known(Mind(w, SETTER))[cid]
+    r = Mind(w, SETTER).knows("thing", cid)
     assert "set_seen" not in r                                                  # never told of a catch one is not at
 
 
@@ -113,7 +113,7 @@ def test_an_empty_line_shows_as_nothing_caught_only_after_a_night_and_once():
     for d in range(1, 9):
         shown.append(sum("nothing caught in your snares" in x for x in _evening(w, _day(w, d, {SETTER: MEAD}))[SETTER]))
     assert sum(shown) == 1                                                       # a change, not a standing fact
-    r = TH.known(Mind(w, SETTER))[cid]
+    r = Mind(w, SETTER).knows("thing", cid)
     assert r["set_seen"]["words"] == "nothing caught in them" and r["set_seen"]["day"] > shown.index(1) + 1   # its day kept up
 
 

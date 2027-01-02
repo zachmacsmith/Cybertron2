@@ -513,23 +513,9 @@ def read(w, name, bid, how) -> None:
     b = w.s["buildings"].get(bid)
     if not b or b.get("unfinished") or b.get("condition", 2) <= 0:            # a ruin cannot be read
         return
-    m = MD.of(w, name)
-    out = []
-    if name in people_of(w, bid):                                              # each change once, the next time they see it
-        done = set(m.get("read_changes") or [])
-        new = [ch for ch in b.get("changes") or [] if ch.get("by") != name and f"{bid}|{ch['day']}|{ch['text']}" not in done]
-        out += [ch["text"] for ch in new]
-        m["read_changes"] = (list(m.get("read_changes") or []) + [f"{bid}|{ch['day']}|{ch['text']}" for ch in new])[-40:]
-    out += [line_words(b, ln) for ln in sorted(b.get("lines") or [], key=lambda x: int(x["slot"]))]
-    if not out:
-        return
-    log = [x for x in m.get("read") or [] if int(x["day"]) >= w.d - 1]
-    have = {(x["day"], x["text"]) for x in log}
-    for t in out:
-        if (w.d, t) not in have:
-            log.append({"day": w.d, "building": bid, "how": how, "text": t})
-            have.add((w.d, t))
-    m["read"] = log
+    changes = ([(f"{bid}|{ch['day']}|{ch['text']}", ch["text"]) for ch in b.get("changes") or [] if ch.get("by") != name]
+               if name in people_of(w, bid) else None)                          # each change once, the next time its people see it
+    MD.reads(w, name, bid, how, [line_words(b, ln) for ln in sorted(b.get("lines") or [], key=lambda x: int(x["slot"]))], changes)
 
 
 def entered(w, name) -> set:
