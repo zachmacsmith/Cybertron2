@@ -10,7 +10,7 @@ updated: "2027-01-02"
 > what people are told about loads, packing a load, the ox cart with its tracks, the river shared with weir and mill, containers
 
 
-**Status:** partly accepted: [[DD-1 A journey names the load it takes|DD-1]], [[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]], [[DD-8 Moving heavy bulk inside a village|DD-8]], [[DD-9 Roads between places have levels|DD-9]] (2 Jan 2027: a journey names its load, §1's redesign); the rest discussion. Design only, nothing to build (Zach, 1 Jan: "No we are just doing design").
+**Status:** partly accepted: [[DD-1 A journey names the load it takes|DD-1]], [[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]], [[DD-8 Moving heavy bulk inside a village|DD-8]] to [[DD-11 Wheels are made by one skill, in a small and a large size, plain…|DD-11]] (2 Jan 2027: a journey names its load, §1's redesign); the rest discussion. Design only, nothing to build (Zach, 1 Jan: "No we are just doing design").
 **Owner:** agent-D (author). The carrying and travel mechanisms are 37.4's, the numbers and the river's works 37.2's.
 **Thread:** [[WD-1 Transport as a test of coordination|WD-1]], under trade between villages ([[W-89 Trade between villages markets, carriage, what flows where|W-89]]). Builds on [transport_and_lodging.md](transport_and_lodging.md) (the ladder and its costs) and
 [water_and_preservation.md](water_and_preservation.md) §8 (boats in two stages). Evidence: `docs/review/37_growth/02zzzr_transport/README.md`.
@@ -444,10 +444,20 @@ where a lot of it is wanted, as for rope.
 | as a share of six units a day for everyone awake | about 15% | about 13% |
 | flax spun | none | none |
 
-It looks like filler: work done because units are left over. A faster way to make cord would save nobody anything. It would matter with cloth ([[W-90 Textiles and clothing|W-90]]) for a need such as cold, or if fine nets needed spun thread.
+**Why so much** (run 10; run 12 is alike)
+- **Most of it is automatic.** A person's fallback is what they do with units left over, and it repeats every day until they change it. Cord was the commonest: 1,346 of the 3,397 fallbacks set named it. About two thirds of
+  the cord (4,400 of 6,600 units) came beyond what was planned for the day.
+- **When planned, it is a filler:** the last act of the day on four days in five, and most reasons speak of spare or leftover units.
+- **They are told to fill the time:** "Any units you do not use are wasted." Rest brings nothing.
+- **It is always there to do:** on almost any ground, in every season, with no tool, no material and no risk, and the nettles never run out.
+- **Nothing says enough.** A unit's cord makes about 8 snares, and a snare or a line takes next to nothing. About 212 kg was left at the end, over half of it in people's own hands.
+
+So it is filler: work done because units are left over. A faster way to make cord would save nobody anything. It would matter with cloth ([[W-90 Textiles and clothing|W-90]]) for a need such as cold, or if fine nets needed spun thread.
 
 **What this means for all of transport.** Much here is justified by the labour it saves, such as 12 units a cart trip. While people have units to spare, saved labour is worth little to them. Hauling at home ([[DD-8 Moving heavy bulk inside a village|DD-8]]) takes up some of it. What
 still counts either way is what a thing makes possible: loads, places and sizes out of reach before. The order of building should lean on that.
+
+**The other side of it:** those 6,600 units would build about 55 plain tracks (120 units each). People have the time for tracks and bridges. Whether they build them is then a matter of agreeing to, which is what we want to see.
 
 **A limit.** At today's traffic few wheels would be sold: the two Wealdmarch runs had 129 cart trips between them, so one copper pair would outlast most carts' use. Demand comes from hauling at home ([[DD-8 Moving heavy bulk inside a village|DD-8]]) and barrows.
 So the wheel should come with [[DD-8 Moving heavy bulk inside a village|DD-8]], not before it.
@@ -477,6 +487,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 
 ## History
 
+- 2 Jan 2027: accepted in part: [[DD-11 Wheels are made by one skill, in a small and a large size, plain…|DD-11]] (Wheels are made by one skill, in a small and a large size, plain, bound in rawhi).
 - 2 Jan 2027: accepted in part: [[DD-10 Transport adds physical things only. How people share, hire or carry…|DD-10]] (Transport adds physical things only. How people share, hire or carry for each ot).
 - 2 Jan 2027: accepted in part: [[DD-9 Roads between places have levels|DD-9]] (Roads between places have levels (path, cleared track, made road; paving later f).
 - 2 Jan 2027: accepted in part: [[DD-8 Moving heavy bulk inside a village|DD-8]] (Moving heavy bulk inside a village (harvest, hay, firewood, timber, stone) costs).
@@ -509,6 +520,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 - 2 Jan 2027, later: Zach: wheels as a skill, kinds of wheel, other uses, and where tallow, hides and cord fit. "The wheel" added.
 - 2 Jan 2027, later: Zach: is hide treated; more copper in a strong wheel; compare the other uses. Copper raised from studs (1) to a rim (2, or 8 for an ox cart) that can be melted down again; uses compared.
 - 2 Jan 2027, later: Zach: how could a spinning wheel work? Worked out, and withdrawn from the first version: cord is made at 17 to 29 times what is used, and flax is never spun.
+- 2 Jan 2027, later: **Zach settled the wheel** ([[DD-11 Wheels are made by one skill, in a small and a large size, plain…|DD-11]]), and asked why so much cord is made: a fallback that repeats, and being told that unused units are wasted.
 
 ## Sources
 

@@ -124,7 +124,6 @@
 - [[QV-13 The design package's five decisions beyond QV-12|The design package's five decisions beyond QV-12 (QV-13)]] (open)
 - [[Q4-12 Two decisions on which model plays household heads are not in main's…|Two decisions on which model plays household heads are not in main's… (Q4-12)]] (open)
 - [[QA-12 Whether to record as a rule|Whether to record as a rule (QA-12)]] (open)
-- [[QD-12 The wheel one skill, two sizes, bound with nothing, rawhide or a…|The wheel: one skill, two sizes, bound with nothing, rawhide or a… (QD-12)]] (open)
 - [[QV-12 The generator redesign's ten decisions|The generator redesign's ten decisions (QV-12)]] (open)
 - [[QA-11 Whether the programme's contracts are expressed as row schemas…|Whether the programme's contracts are expressed as row schemas… (QA-11)]] (open)
 - [[QV-11 After the over-fitting audit|After the over-fitting audit (QV-11)]] (open)
@@ -158,7 +157,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (215)
+## Closed (216)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -315,6 +314,7 @@
 - [[QA-14 Whether code|Whether code (QA-14)]]
 - [[Q-13 D4-37 (whoever is owed may release a debt|D4-37 (whoever is owed may release a debt (Q-13)]]
 - [[Q-12 Decisions made with 37.2 that belong in 37.4's spec areas and are not…|Decisions made with 37.2 that belong in 37.4's spec areas and are not… (Q-12)]]
+- [[QD-12 The wheel one skill, two sizes, bound with nothing, rawhide or a…|The wheel: one skill, two sizes, bound with nothing, rawhide or a… (QD-12)]]
 - [[Q-11 Who holds a plot|Who holds a plot (Q-11)]]
 - [[Q4-11 The sorter's and the investigator's scheduled tasks need the…|The sorter's and the investigator's scheduled tasks need the… (Q4-11)]]
 - [[QD-11 Which physical means of transport come next|Which physical means of transport come next (QD-11)]]

@@ -4,7 +4,7 @@
 
 > Goods, letters and people cross between nodes only by being carried, over edges that take days. What one carrier can take depends on how it travels. Merchants are the carriers of trade. Shared file: 37.4 owns the mechanism (travel, carrying, transit), 37.2 the numbers (capacities, costs).
 
-## Decided (16)
+## Decided (17)
 - [[D2-2 One merchant household with a cart is seeded in the first region|One merchant household with a cart is seeded in the first region (D2-2)]]
 - [[D2-4 Agents are never told someone is missing|Agents are never told someone is missing (D2-4)]]
 - [[D2-23 The tool set|The tool set (D2-23)]]
@@ -21,6 +21,7 @@
 - [[DD-8 Moving heavy bulk inside a village|Moving heavy bulk inside a village (DD-8)]]
 - [[DD-9 Roads between places have levels|Roads between places have levels (DD-9)]]
 - [[DD-10 Transport adds physical things only. How people share, hire or carry…|Transport adds physical things only. How people share, hire or carry… (DD-10)]]
+- [[DD-11 Wheels are made by one skill, in a small and a large size, plain…|Wheels are made by one skill, in a small and a large size, plain… (DD-11)]]
 
 ## Open here
 - [[C-6 Danger on the road|Danger on the road (C-6)]] (open)
