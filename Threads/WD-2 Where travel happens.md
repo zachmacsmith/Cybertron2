@@ -26,6 +26,7 @@ started
 - relates: [[L-33 Growth to towns fixed nodes, faster edges, reach by place|Growth to towns: fixed nodes, faster edges, reach by place (L-33)]]
 - relates: [[L-105 Forays as their own track|Forays as their own track (L-105)]]
 - under it: [[DD-2 Every road is one day long and joins two places|Every road is one day long and joins two places (DD-2)]] (live)
+- under it: [[DD-3 Wading a river carries risks|Wading a river carries risks (DD-3)]] (live)
 - under it: [[LD-3 One continuous land, where people make the places|One continuous land, where people make the places (LD-3)]] (open)
 - under it: [[QD-5 Whether roads hold nothing and every day of a journey ends in a…|Whether roads hold nothing and every day of a journey ends in a… (QD-5)]] (closed)
 - under it: [[QD-6 Travel by day or by night|Travel by day or by night (QD-6)]] (open)
@@ -35,6 +36,7 @@ started
 
 ## Mentioned by
 - [[DD-2 Every road is one day long and joins two places|Every road is one day long and joins two places (DD-2)]]
+- [[DD-3 Wading a river carries risks|Wading a river carries risks (DD-3)]]
 - [[QD-5 Whether roads hold nothing and every day of a journey ends in a…|Whether roads hold nothing and every day of a journey ends in a… (QD-5)]]
 - [[QD-6 Travel by day or by night|Travel by day or by night (QD-6)]]
 - [[QD-7 Where a river stops being a border between parcels and becomes water…|Where a river stops being a border between parcels and becomes water… (QD-7)]]

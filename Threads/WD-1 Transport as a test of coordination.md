@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** the ox cart design on two-ended tracks (moving_goods.md §2); who may close a track or bridge ([[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|QD-4]]); then the river
+> **Next:** the river as one-way trade by raft (moving_goods.md §3, [[DD-4 Travel along a river is by boat, and only downstream|DD-4]]); who may close a track or bridge ([[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|QD-4]])
 
 ## What it is
 Transport as a test of coordination: what people move and how in the runs, and which ways of moving goods need several parties to act together
@@ -32,6 +32,7 @@ started
 - relates: [[L-53 Transport and traders, built out|Transport and traders, built out (L-53)]]
 - relates: [[W-92 Boats, barrels and the cooper|Boats, barrels and the cooper (W-92)]]
 - under it: [[DD-1 A journey names the load it takes|A journey names the load it takes (DD-1)]] (live)
+- under it: [[DD-4 Travel along a river is by boat, and only downstream|Travel along a river is by boat, and only downstream (DD-4)]] (live)
 - under it: [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]] (open)
 - under it: [[LD-2 A journey names the load it takes, and the rest stays behind|A journey names the load it takes, and the rest stays behind (LD-2)]] (open)
 - under it: [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]] (closed)
@@ -43,6 +44,7 @@ started
 
 ## Mentioned by
 - [[DD-1 A journey names the load it takes|A journey names the load it takes (DD-1)]]
+- [[DD-4 Travel along a river is by boat, and only downstream|Travel along a river is by boat, and only downstream (DD-4)]]
 - [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]]
 - [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]]
 - [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]]
