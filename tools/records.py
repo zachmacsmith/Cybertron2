@@ -2133,13 +2133,17 @@ def main(argv=None) -> int:
     s.add_argument("old")
     s.add_argument("--by", required=True)
     s.add_argument("--part", default="", help="what no longer holds, when the rest does")
-    s = sub.add_parser("loose", help="open items on no thread: writes a model's task, then --take puts each on its thread as a guess")
+    s = sub.add_parser("loose", help="work on no thread: writes a model's tasks, then --take puts each firm answer on its thread, marked as sorted afterwards")
     s.add_argument("--dir", default="")
-    s.add_argument("--take", default="")
-    s = sub.add_parser("place", help="commits filed on the wrong thread, or on none, put on theirs; an item's guess taken back (--on none) or put right")
-    s.add_argument("entries", nargs="+")
-    s.add_argument("--on", required=True)
-    s.add_argument("--why", required=True)
+    s.add_argument("--take", action="store_true")
+    s.add_argument("--from", dest="start", default="", help="YYYY-MM-DD")
+    s.add_argument("--to", dest="end", default="", help="YYYY-MM-DD")
+    s = sub.add_parser("place", help="put a commit or an item on its thread; confirm, move or take back (--on none) what a model placed")
+    s.add_argument("entries", nargs="*")
+    s.add_argument("--on", default="")
+    s.add_argument("--why", default="")
+    s.add_argument("--batch", default="", help="everything one sorting placed, to take it back")
+    s.add_argument("--moves", default="", help="a file of a model's better threads for pieces that name another")
     s = sub.add_parser("precedent", help="how Zach ruled on questions like this one")
     s.add_argument("question")
     s.add_argument("-n", type=int, default=3)
@@ -2319,10 +2323,14 @@ def _run(a) -> int:
     if c in ("overruled", "replaced"):
         import records_overruled as V
         return V.cmd_overruled(a.since, a.dir, a.take) if c == "overruled" else V.mark(a.old, a.by, a.part) or 0
-    if c in ("history", "chapter", "place", "loose"):
+    if c in ("place", "loose"):
+        import records_sort
+        if c == "place" and a.moves:
+            return records_sort.cmd_moves(a.moves, a.batch)
+        return records_sort.cmd_place(a.entries, a.on, a.why, a.batch) if c == "place" else records_sort.cmd_loose(a.dir, a.take, a.start, a.end)
+    if c in ("history", "chapter"):
         import records_history as Y
-        return {"history": lambda: Y.cmd_history(a.thread, a.dir, a.take), "chapter": lambda: Y.cmd_chapter(a.thread, a.file, a.same, a.mend, a.merge),
-                "place": lambda: Y.cmd_place(a.entries, a.on, a.why), "loose": lambda: Y.cmd_loose(a.dir, a.take)}[c]()
+        return {"history": lambda: Y.cmd_history(a.thread, a.dir, a.take), "chapter": lambda: Y.cmd_chapter(a.thread, a.file, a.same, a.mend, a.merge)}[c]()
     if c == "runs":
         import records_runs
         return records_runs.cmd_runs(a.thread, a.refresh)
