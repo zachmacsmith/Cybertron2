@@ -1,0 +1,144 @@
+# Proposal: mind and body, two systems with a narrow door between them
+
+**Status:** discussion (2 Jan 2027). Only the words quoted from Zach are his; the rest is the review session's.
+**Owner:** none yet (arch the natural owner, W-112).
+**Extends:** [world_skeleton.md](world_skeleton.md) section 11 (the body) and [architecture_minds.md](architecture_minds.md) (the minds part).
+
+## Summary
+
+A living thing has a body and may have a mind. Each keeps its own state and is closed inside. The mind never touches the world: everything
+reaches it through senses, and everything it does leaves as an intention the body tries to carry out. Mind is worth treating as one
+boundary, but not as one mechanism: it has a store, a filter on the senses, and a decider, and the decider is what differs between a
+person and a cow.
+
+## What Zach asked (2 Jan)
+
+"also mind should be its own system as well that interfaces. in a simialr way ... Should mind interface with the world at all or just body?
+I guess mind has senses as inputs, which I imagine should be a clean interface ... is anything else felt from internal body states? I guess
+mind would have components? memory, skills, senses, etc. I think animals should share the same body system. Should they also have a mind
+system? Or something different? Irdecision making something that lives in the mind? ... I wodnerif htere would betimeswhere they would make
+decisions, and it goes through the body and doesn't work? ... I do think the internal minds / behaviors is osmething that would differ
+between different animals ... Should mind and body be two systems that have htier owncondtions that can differ separately and only affect
+eacho ther through some shared itnerface ... or is mind not one thing and treating it as such is a confusion? Mark this down and consdier"
+
+## The proposal
+
+**1. The path of a day.**
+
+```
+world --signs--> body's senses --what got through--> mind: notices, remembers, decides
+                 body ----------what it feels-----> mind
+world <--act---- body: tries <-------intention----- mind
+```
+
+**2. What crosses between mind and body.**
+
+| Way | What |
+|---|---|
+| body to mind | signs its senses let through; what it feels (hungry, hurt, tired); how clear-headed it is; how the last attempt went |
+| mind to body | what it means to do, in what order, and how hard to push |
+
+Nothing else crosses. Neither reads the other's conditions. `clear-headed` is one amount the body works out (sleep, fever, hunger, drink) and
+the mind uses without knowing why.
+
+**3. Being told something, and reading, are senses too:** heard, seen. So there is no second way in from the world.
+
+**4. The mind's parts.**
+
+| Part | Holds | Who has it |
+|---|---|---|
+| store | memories, places and people known, notes, names | people; a little for animals (what scared it, where it fed) |
+| skill | what one has learned to do | people; animals if a feature needs it |
+| filter | of what got through, what is noticed, by attention and knowledge | people |
+| decider | turns all this into intentions | a model, a bot, a human player, or a kind's rules |
+
+**5. A decision can fail in three places, and they stay apart.**
+
+| Where | Example | Whose |
+|---|---|---|
+| the mind had it wrong | it remembers a full store that is empty | mind |
+| the body could not | too tired, arm broken, asleep | body |
+| the world would not | the door is barred | world |
+
+The record of an act says which, in the act's result (LF-4).
+
+**6. Altered minds change what goes in, never the choice.** Dementia loses or muddles the store. A hallucination is a sense line with nothing
+behind it. Delirium lowers clear-headedness. The engine does not rewrite a decision and does not tell a person what emotion it has. Two
+things this would need: a false line marked false in the run's record, and an exception to the senses guide, which says every sign is grounded
+in state. And a model keeps its conversation for a stretch of days (`converse.py`), so wiping the store does not make it forget until the
+conversation restarts.
+
+**7. Conditions of the mind.** For people, few: only what changes the store, the filter or what goes in. No "sad: 0.7": the mood of a person is the
+model's own. For animals, more (wary, used to a scare), because no model holds them.
+
+**8. Animals** share the body system. They have a mind with the same door and a different decider: rows each kind declares, of what draws or drives
+it, when (state, season, time, weather), how strongly, and what it learns. A group decides as one. An animal's decider may read the true
+state of the land within a stated reach, in place of the whole machinery of signs. Three things have no mind: a plant, an infant (others act for it), and
+wildlife kept only as numbers.
+
+**9. Skill needs a ruling.** Zach lists it in the mind. His yes of 27 Dec (QA-38) was to "physics never reads a mind, and what it needs from
+one (practice ...) becomes state of its own". Recommended: skill belongs to the mind's side but is asked for through one question at the act, "how
+well can this person do this?", which joins skill with what the body can do today. What a person believes of their own skill is separate.
+
+## Is "mind" one thing?
+
+As a boundary, yes: nearly everything inside is private to one person, arrives one way and leaves one way. As a mechanism, no: a body can
+have one step that every condition goes through, and a mind cannot, since remembering, noticing and choosing are different kinds of work. For
+people the most important part, the choosing, is not in the engine at all. The confusion to avoid is building a second body: a list of mental
+conditions stepped each night.
+
+## What exists now (the overhaul branch, 115e6968d)
+
+| Piece | State |
+|---|---|
+| the store | one owner, `minds.py`, with eight declared keys; a few modules still reach into it directly |
+| skill | `w.s["know"]`, a second store, read directly from about 14 modules, the acts of physics among them |
+| what a person may see | `Here` and `Mind` (D4-34); `Here` also hands over facts nobody sensed, such as household stock |
+| senses | `perceive.relevance` is one sum of hunger, interests, kinship and danger: body and mind mixed |
+| what the body feels | written separately in the prompt, the view and the day's lines |
+| the decider | already swappable: `day.decide` asks a model, a bot or a human through one call |
+| the body's limits | work units fall with hunger, wounds and tiredness (`state.base_units`), never below 1; pushing on costs tomorrow |
+| herds | behaviour as code in `herds.py` (`value`, `target`, `wander`) |
+| wild kinds | behaviour as rows (`kinds.WHEN`: hungrier, bolder; season; snow), and groups that learn (`habit`, `wary`) |
+
+So the decider for people and the rows for wild animals are the two good halves. Missing are the single door between body and mind, one home for
+skill, and herds using rows.
+
+## Tried on paper
+
+| Case | Result |
+|---|---|
+| a fever | body lowers clear-headedness and work; the mind is not edited |
+| dementia | store only, and the limit of point 6 |
+| drink | body lowers clear-headedness; nothing in the mind knows of ale |
+| a named dog | same body as a wolf, its own rows; knowing its owner is a memory, so an animal's store must be able to hold a person |
+| grief | **does not fit as a condition**, and should not: the person learns of the death and the model does the rest |
+| fear that keeps one awake | **strains it**: mind affecting body other than by intention. Leave out until a feature needs it |
+| habit, or craving for drink | **strains it**: body pressing on choice. Felt as a craving, never forced |
+
+## Alternatives considered
+
+- **One system, a person.** Simplest, and how it was. Every new disease then meets memory, prompts and senses.
+- **The mind meets the world directly, beside the body.** Shorter, but sleep, darkness, blindness and fever must each be handled at every sense.
+- **Four systems, no "mind"** (memory, skill, senses, decider). Honest about the mechanisms, but gives four doors to guard, not one.
+- **Full senses for animals.** Truer, and costs much for behaviour that would look the same.
+
+## Open questions
+
+1. Skill: in the mind, asked through one question at the act (recommended), or state of its own beside both.
+2. Whether any sense line may be false. Recommended: not until a feature needs it, but leave room in the record.
+3. How much of what `Here` gives unsensed (one's own household's stock, for one) should stay free. Recommended: keep; one is taken to know one's home.
+
+## Affects
+
+LR-14 (the body), WA-10 (needs), LF-1 (types of living thing), LF-4 (act results), QA-38, QA-45, agent-controlled memory (L-106, the version after);
+37.4's memory and perception; the senses guide; `minds.py`, `here.py`, `perceive.py`, `knowledge.py`, `owners/body.py`, `features/herding`,
+`features/wild`.
+
+## History
+
+- **2 Jan 2027:** written at Zach's request to mark it down and consider it. He said animals should share the body system. The rest is undecided.
+
+## Sources
+
+The code at 115e6968d; [architecture_minds.md](architecture_minds.md); the senses guide; DA-14; QA-38.

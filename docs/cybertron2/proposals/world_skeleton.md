@@ -329,7 +329,8 @@ somewhat enclosed to editing that internal system itself". The review session's 
   are. A new kind of exposure or need (thirst) adds one line to the edge, and that is a change to look at.
 - **Today** people's hunger, wounds and missed meals are read directly in the night's step, yields, signs, the prompt, the household book and
   foraging, and a death from hunger is worked out in the night's step. What they want to know comes to the few things in the table.
-- **Still open:** which shared amounts; whether beasts use the same inside with fewer conditions (recommended) or their own.
+- **Still open:** which shared amounts; how clear-headed the body leaves the mind, as one of them. Beasts use the same
+  body (Zach, 2 Jan: "I think animals should share the same body system"). The mind, and the door between: [mind_and_body.md](mind_and_body.md).
 
 **Not fitted to bees.** Other features that could come, tried on paper:
 
