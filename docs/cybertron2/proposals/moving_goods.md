@@ -435,6 +435,11 @@ where a lot of it is wanted, as for rope.
 | flax spun | none | none |
 
 **Why so much** (run 10; run 12 is alike)
+- **It is the only thing the village centre offers.** Each place on the day's page says what "here one can" do. For built ground, where the houses stand, that list was "twist cord" and nothing else in 112 of 116 pages looked at.
+  (Crafts made in a house are not in these lists.) 1,279 of the 1,346 cord fallbacks, 95%, were set at the Green or the Street. Gathering firewood is offered only in woods and scrub, and was in 367 fallbacks. No example given to
+  people uses cord.
+- **It needs nothing and uses nothing up.** The work is counted as gathering nettle and bark and twisting them, but no nettles or bark exist as a stock anywhere: 0.04 kg of cord a unit in summer is simply made, even on a trodden
+  green. 240 kg would really take tonnes of nettles.
 - **Most of it is automatic.** A person's fallback is what they do with units left over, and it repeats every day until they change it. Cord was the commonest: 1,346 of the 3,397 fallbacks set named it. About two thirds of
   the cord (4,400 of 6,600 units) came beyond what was planned for the day.
 - **When planned, it is a filler:** the last act of the day on four days in five, and most reasons speak of spare or leftover units.
@@ -511,6 +516,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 - 2 Jan 2027, later: Zach: is hide treated; more copper in a strong wheel; compare the other uses. Copper raised from studs (1) to a rim (2, or 8 for an ox cart) that can be melted down again; uses compared.
 - 2 Jan 2027, later: Zach: how could a spinning wheel work? Worked out, and withdrawn from the first version: cord is made at 17 to 29 times what is used, and flax is never spun.
 - 2 Jan 2027, later: **Zach settled the wheel** (DD-11), and asked why so much cord is made: a fallback that repeats, and being told that unused units are wasted.
+- 2 Jan 2027, later: Zach asked whether the place list or an example causes the cord: the list does, for the village centre; and the cord comes from no stock.
 
 ## Sources
 

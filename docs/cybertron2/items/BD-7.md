@@ -7,6 +7,7 @@ state: open
 created: "2027-01-02"
 seq: 64
 parent: ["W4-4"]
+checked: [{"version": "0.2.2", "has": "yes", "where": "cybertron2/engine/data.py:498", "by": "agent-D", "on": "2027-01-02"}]
 part: work
 seen: [{"run": "10", "version": "0.2.2", "on": "2027-01-02"}]
 sure: suspected
