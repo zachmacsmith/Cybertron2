@@ -21,4 +21,5 @@ updated: "2026-11-23"
 
 
 ## Mentioned by
+- [[WD-4 Hunting fleshed out|Hunting fleshed out (WD-4)]]
 - *and 3 index or audit notes*

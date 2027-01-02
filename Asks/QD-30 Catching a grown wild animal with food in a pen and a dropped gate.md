@@ -1,11 +1,11 @@
 ---
-id: QD-27
+id: QD-30
 kind: ask
 state: open
 updated: "2027-01-02"
 ---
 
-# Whether a dog follows the person it knows best by itself whenever… (QD-27)
+# Catching a grown wild animal with food in a pen and a dropped gate (QD-30)
 
 *open · agent-D*
 

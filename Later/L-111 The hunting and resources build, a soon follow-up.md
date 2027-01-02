@@ -33,6 +33,7 @@ updated: "2026-11-22"
 - [[W-72 Signs of the river|Signs of the river (W-72)]]
 - [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]]
 - [[W-81 Design wave part 3b, taking|Design wave part 3b, taking (W-81)]]
+- [[WD-4 Hunting fleshed out|Hunting fleshed out (WD-4)]]
 - [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[River and water the runs, the weir, the mill, salt and what lives by…|River and water: the runs, the weir, the mill, salt and what lives by…]]
 - [[The build plan|The build plan]]

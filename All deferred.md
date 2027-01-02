@@ -164,6 +164,7 @@
 - [[LR-16 Starting knowledge that differs more between people, a limit on what…|Starting knowledge that differs more between people, a limit on what… (LR-16)]] (open)
 - [[L-15 Hiding in a building|Hiding in a building (L-15)]] (open)
 - [[LA-15 The woods' signs|The woods' signs (LA-15)]] (open)
+- [[LD-15 Dogs in hunting, in detail|Dogs in hunting, in detail (LD-15)]] (open)
 - [[LR-15 Time within the day|Time within the day (LR-15)]] (open)
 - [[L-14 Clothing|Clothing (L-14)]] (open)
 - [[LD-14 The open country round a village can be grazed, mown and cleared, so…|The open country round a village can be grazed, mown and cleared, so… (LD-14)]] (open)

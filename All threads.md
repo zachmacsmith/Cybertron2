@@ -85,6 +85,7 @@
 - [[WV-5 An audit for over-fitting|An audit for over-fitting (WV-5)]] (paused)
 - [[W4-4 The engine bug register|The engine bug register (W4-4)]] (active)
 - [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]] (queued)
+- [[WD-4 Hunting fleshed out|Hunting fleshed out (WD-4)]] (benched)
 - [[WR-4 Agents that register themselves, standing roles, and how agents read…|Agents that register themselves, standing roles, and how agents read… (WR-4)]] (active)
 - [[WV-4 The land generator redesigned, scoped|The land generator redesigned, scoped (WV-4)]] (paused)
 - [[W4-3 The benchmark worlds again, all Haiku, with the written craft lines on|The benchmark worlds again, all Haiku, with the written craft lines on (W4-3)]] (waiting)

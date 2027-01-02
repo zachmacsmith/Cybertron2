@@ -1,11 +1,11 @@
 ---
-id: QD-28
+id: QD-29
 kind: ask
 state: open
 updated: "2027-01-02"
 ---
 
-# Whether there is one pen for all animals, judged by its size, gaps… (QD-28)
+# How wolves, wildcats and dogs gone wild live (QD-29)
 
 *open · agent-D*
 

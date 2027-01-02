@@ -1,18 +1,18 @@
 ---
-id: QD-26
+id: QD-28
 kind: ask
-state: open
+state: closed
 updated: "2027-01-02"
 ---
 
-# How a wild animal is won over (QD-26)
+# Whether there is one pen for all animals, judged by its size, gaps… (QD-28)
 
-*open · agent-D*
+*closed, by default (provisional) · agent-D*
 
 ## The question
 
 
-**Recommended:** yes; wildcats to barn cats in about a year, wolves to dogs in about eight
+**Recommended:** yes
 
 
 ## Linked
@@ -20,5 +20,4 @@ updated: "2027-01-02"
 
 
 ## Mentioned by
-- [[WD-3 Cats and dogs|Cats and dogs (WD-3)]]
 - [[Cats and dogs what they are, how they live with people, and what…|Cats and dogs: what they are, how they live with people, and what…]]
