@@ -207,6 +207,18 @@ Zach, 2 Jan: on getting all the pieces, is it discovered, or is the aim still ne
 
 **Many for each row, sharing one total.** A row's rarity sets how likely it is in all; each trigger has a **weight**, its share of that. So adding a tenth trigger spreads where the idea can come from without making it commoner, and nobody has to retune the rest. In the small model, many triggers against few with the same total made little difference to how fast (54% against 46% by day 100; 35% against 36% where two trades were missing). **What they buy is variety:** who finds it, from what, and in what order, and no find hanging on one odd event.
 
+**Broad and niche.** Zach, 2 Jan: many triggers "can allow for more specific or niche ones allowing specific knowledge to emerge from different conditions". Each row mixes the two:
+
+| | Happens | Chance each time | Example, for *this clay does not crack in heat* |
+|---|---|---|---|
+| **broad** | often, to many | tiny | firing pots |
+| **niche** | seldom, in some places, seasons or mishaps | large, up to one in two | an oven built of the blue clay lives through a house fire; clay dried in a drought summer and then burned over |
+
+- The chance each time is the trigger's share divided by how often its event happens, worked out from past runs. So a rare event is worth much when it comes.
+- A niche trigger names **conditions**: place, season, weather, thing, mishap, or two of these within three days.
+- **So each village comes to know what its own land and troubles taught it,** though the facts are the same in every world: a drought teaches one thing, a flood another, a hill village learns of draught and a fen village of withies. That gives them something to trade, and no model can know beforehand which finds its village will get. It does part of what pieces differing by world (LD-17) was for.
+- A niche trigger that can never happen in a given world is left out of that world's sum, and the check at load says so.
+
 The danger in many triggers is that everyone can find everything, and nobody needs anyone. So of a deep craft's pieces, **at least one leans on long work in one trade** (most of its weight there).
 
 
@@ -426,7 +438,7 @@ Since free looks are hardly used, the same chance is also rolled **without askin
 
 ## History
 
-- 2 Jan 2027, later that night: DD-28. Routes to fit rarity in place of "at least two"; a description for matching; always-and-one-of needs; many triggers sharing one total; the aim dawning from held pieces; tried in a second model.
+- 2 Jan 2027, later that night: DD-28. Routes to fit rarity in place of "at least two"; a description for matching; always-and-one-of needs; many triggers sharing one total; the aim dawning from held pieces; tried in a second model. Broad and niche triggers added from Zach's next message.
 - 2 Jan 2027: accepted in part: DD-28 (Each idea and piece is one row with a description of it that a thought can be ma).
 - 2 Jan 2027, night: the mechanism, from Zach's message: the aim as an idea of its own, triggers, chances, repeats, leads and hard dependencies declared by each row; smelting tried as rows.
 - 2 Jan 2027, evening: accepted in part (DD-25 to DD-27); pieces that differ by world put off (LD-17). Added leads, kinds of experiment, what one sees of one's own ideas, and two peoples, from Zach's message.
