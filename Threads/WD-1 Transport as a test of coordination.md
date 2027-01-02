@@ -46,6 +46,7 @@ started
 - under it: [[LD-5 Redesign cord|Redesign cord (LD-5)]] (open)
 - under it: [[LD-6 One list of actions|One list of actions (LD-6)]] (open)
 - under it: [[LD-7 Hauling heavy bulk at home|Hauling heavy bulk at home (LD-7)]] (open)
+- under it: [[LD-8 Working animals|Working animals (LD-8)]] (open)
 - under it: [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]] (closed)
 - under it: [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]] (closed)
 - under it: [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]] (closed)
@@ -86,6 +87,7 @@ started
 - [[LD-5 Redesign cord|Redesign cord (LD-5)]]
 - [[LD-6 One list of actions|One list of actions (LD-6)]]
 - [[LD-7 Hauling heavy bulk at home|Hauling heavy bulk at home (LD-7)]]
+- [[LD-8 Working animals|Working animals (LD-8)]]
 - [[BD-1 People are never told what one unit of each good weighs until they…|People are never told what one unit of each good weighs until they… (BD-1)]]
 - [[BD-2 Someone with a handcart who is over the limit on a cart track is told…|Someone with a handcart who is over the limit on a cart track is told… (BD-2)]]
 - [[BD-3 Leading a pack ox is explained wrongly or not at all|Leading a pack ox is explained wrongly or not at all (BD-3)]]

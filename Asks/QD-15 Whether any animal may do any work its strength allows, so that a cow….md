@@ -21,4 +21,5 @@ updated: "2027-01-02"
 
 ## Mentioned by
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
+- [[LD-8 Working animals|Working animals (LD-8)]]
 - [[Working animals any beast does any work its strength allows|Working animals: any beast does any work its strength allows]]
