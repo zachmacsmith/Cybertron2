@@ -10,7 +10,7 @@ updated: "2027-01-02"
 > the body and the mind closed behind declared interfaces, as the overhaul's first step: what crosses today, the calls, five pull requests
 
 
-**Status:** partly accepted: that it is the overhaul's first step ([[DF-3 Closing the body and the mind behind declared interfaces is the…|DF-3]]). Which interface is Zach's to choose: three ways are compared below, one recommended. Nothing is built.
+**Status:** partly accepted: [[DF-3 Closing the body and the mind behind declared interfaces is the…|DF-3]] (the overhaul's first step), [[DG-1 The body and the mind are brought behind one interface by named calls…|DG-1]] (way 1 with a list of looks), [[DG-2 People simply know what is in their own home while they are in it|DG-2]] (home), [[DG-3 Every death is recorded, whatever its cause|DG-3]] (deaths). Nothing is built.
 **Owner:** bodymind ([[WF-1 The body and the mind closed behind declared interfaces|WF-1]]), a thread under the overhaul ([[W-112 Priority thread b|W-112]]).
 **Carries out:** [[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]] (the body apart, three reads), [[QA-38 Whether a person's mind is written and read only through one memory…|QA-38]] (the mind behind one interface; physics never reads it), [[DF-2 A body's conditions affect each other through a few shared amounts|DF-2]]. It finishes steps 2.2
 and 2.3 of [overhaul_build_plan.md](overhaul_build_plan.md). The design behind it: [mind_and_body.md](mind_and_body.md).
@@ -137,7 +137,7 @@ body once, and the body passes on what is felt.
 | life's own: `conceived`, `delivered`, `lost_child`, `grew` | as now |
 | `passes(who)`: the night's turn of everything in it | starving, the cold's fall, later a fever's course |
 
-`struck`, `swallowed` and `passes` answer with what came of it, death included, and **one place carries out every death**: it moves the goods on, announces it and names who is told.
+`struck`, `swallowed` and `passes` answer with what came of it, death included, and **one place carries out every death**: it records it, moves the goods on, and leaves what can be sensed of it where it happened ([[DG-3 Every death is recorded, whatever its cause|DG-3]]). It tells nobody.
 
 Out: `can` (units, strength, how well work goes), `need`, `feels`, `shows`, and `whole` for analyses. `who` is a person or a herd. An answer may be a count: two cows died.
 
@@ -180,8 +180,31 @@ shown, which replaces four separate pieces of bookkeeping and the second path ta
 | easy later | a new condition | a new kind of news | a new fact about home | all three |
 | hard later | facts about home | following what caused what | memory, forgetting, a muddled mind | keeping the looks honest |
 
-**Steps, if chosen** (replacing the table further down): the body's questions; the body's calls and the one death; skill; facts beside the sentences; then the mind in three parts (talk and writing, what
-features teach, results and looks); the gateway check last. Each leaves play unchanged, except announcing the six deaths, which is a fix of its own.
+**Steps** (replacing the table further down): the body's questions; the body's calls and the one death; skill; facts beside the sentences; then the mind in three parts (talk and writing, what
+features teach, results and looks); the gateway check last. Each leaves play unchanged, except how deaths are learned of, which is a change of its own.
+
+### How a death is learned of ([[DG-3 Every death is recorded, whatever its cause|DG-3]])
+
+Zach, 2 Jan: "noticing shoukd depend on how they die. If they die far off then no, they have to discover. If they die in the night in the household, then everyone shoukd be told becuase they notice."
+This agrees with [[D2-4 Agents are never told someone is missing|D2-4]] (a death on the road is never announced). The session's own earlier recommendation, to announce every death to the household, did not, and is withdrawn.
+
+**Today.** Nobody is told directly: five of the causes leave an event at the place, read by the noticing rule. But its reach is the whole village (`EVENT_EXTENT`) and its odds are near certain, so a
+death indoors at night is known next door by morning. The other six causes leave only the body. Deaths by hunting, a beast's kill, poison and the pass are also missing from the day's list of deaths;
+only the journal has them. And the list of one's people is changed apart from all this ([[BG-2 The list of one's people marks kin dead for everyone in the village…|BG-2]]).
+
+**Proposed** (the middle column follows his words; the last is the session's and is not decided):
+
+| Where and how | The household | Others |
+|---|---|---|
+| at home in the night, childbirth too | those in the house know | signs next morning, or being told |
+| in the village by day: a fight, poison | by noticing, as anyone there | by noticing; a fight is plain, a quiet death less so |
+| out with others: a hunt | told by those who come home, if they say so | those who were there know |
+| alone and far off, or on the road | they discover it: the body, or word brought | the same |
+
+All of it goes through `takes_in`. One's list of people follows from what one took in: finding the body or noticing the death changes it. Whether being told in talk should too is open, since the engine would have
+to read the words; recommended no, the person remembers it themselves.
+
+**A conflict found:** `view._changes` writes "Gone from here since: Edith". [[D2-4 Agents are never told someone is missing|D2-4]] says nobody is ever told someone is missing. To settle with the looks.
 
 ## The body's interface (way 1, as first drafted)
 
@@ -260,10 +283,9 @@ of fields. **Against:** it adds little a player would see, and life's 13 reads m
 
 ## Open questions
 
-For Zach:
-1. Which of the three ways. Recommended: way 1 with a look added.
-2. Whether people simply know what is in their own home while they are in it, as now, or must notice it. Recommended: as now, by `looks`, written down as a rule.
-3. Whether every death is announced to those there and to the household. Recommended: yes, as its own change (it fixes [[BC-12 Deaths by beasts, poison, childbirth and the road make no death event|BC-12]]).
+Settled 2 Jan: which way ([[DG-1 The body and the mind are brought behind one interface by named calls…|DG-1]]), one's own home ([[DG-2 People simply know what is in their own home while they are in it|DG-2]]), deaths ([[DG-3 Every death is recorded, whatever its cause|DG-3]]).
+
+Still to design: the odds of noticing a death by how and where it happened (below).
 
 Going ahead on a default unless he says otherwise: pregnancy's state moves into the body, its rules stay in life; bots keep their wider reads ([[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|QA-45]]); the household rule "someone is starving" goes on being
 true wherever that person is, listed as an exception.
@@ -275,8 +297,13 @@ true wherever that person is, listed as an exception.
 
 ## History
 
+- 2 Jan 2027: accepted in part: [[DG-3 Every death is recorded, whatever its cause|DG-3]] (Every death is recorded, whatever its cause; who learns of it depends on how and).
+- 2 Jan 2027: accepted in part: [[DG-2 People simply know what is in their own home while they are in it|DG-2]] (People simply know what is in their own home while they are in it; away, they kn).
+- 2 Jan 2027: accepted in part: [[DG-1 The body and the mind are brought behind one interface by named calls…|DG-1]] (The body and the mind are brought behind one interface by named calls for what h).
 - 2 Jan 2027: accepted in part: [[DF-3 Closing the body and the mind behind declared interfaces is the…|DF-3]] (Closing the body and the mind behind declared interfaces is the overhaul's first).
 - **2 Jan 2027:** written at Zach's request, from a count of every crossing.
+- **2 Jan 2027, after the map:** Zach chose way 1 with looks ([[DG-1 The body and the mind are brought behind one interface by named calls…|DG-1]]) and home as now ([[DG-2 People simply know what is in their own home while they are in it|DG-2]]), and ruled on deaths ([[DG-3 Every death is recorded, whatever its cause|DG-3]]). How a death is learned of added. That the engine reads its own
+  sentences back is a bug for the overhaul to fix ([[BG-1 The engine reads its own sentences back as facts|BG-1]]).
 - **2 Jan 2027, last:** every way in and out mapped by three methods (body_mind_map.md). Three ways compared on the same four cases; way 1 criticised and mended. The counts in the
   first table are replaced by the map's: 47 reads of the body in 14 files, 31 lines of skill in 18, 40 writes to a mind in 17.
 - **2 Jan 2027, later:** Zach agreed it is the overhaul's first step, and made the fever a real part of it, not a throwaway test. His question on talk showed the count

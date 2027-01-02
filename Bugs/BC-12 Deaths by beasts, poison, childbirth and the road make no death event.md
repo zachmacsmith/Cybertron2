@@ -2,7 +2,7 @@
 id: BC-12
 kind: bug
 state: open
-updated: "2027-01-01"
+updated: "2027-01-02"
 ---
 
 # Deaths by beasts, poison, childbirth and the road make no death event (BC-12)
@@ -22,5 +22,6 @@ updated: "2027-01-01"
 
 ## Mentioned by
 - [[QG-3 Whether every death is announced to those there and to the household…|Whether every death is announced to those there and to the household… (QG-3)]]
+- [[BG-2 The list of one's people marks kin dead for everyone in the village…|The list of one's people marks kin dead for everyone in the village… (BG-2)]]
 - [[Proposal the body and the mind closed behind declared interfaces, as…|Proposal: the body and the mind closed behind declared interfaces, as…]]
 - [[82. The world list and the first journal rules what they found|82. The world list and the first journal rules: what they found]]

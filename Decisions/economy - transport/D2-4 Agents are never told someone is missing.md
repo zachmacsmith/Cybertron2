@@ -26,6 +26,7 @@ the phase-0 "not seen for N rounds" line
 - [[Proposal what travellers see on the way|Proposal: what travellers see on the way]]
 - [[Proposal life (partners, children, growing up, death, inheritance)|Proposal: life (partners, children, growing up, death, inheritance)]]
 - [[Proposal livestock|Proposal: livestock]]
+- [[Proposal the body and the mind closed behind declared interfaces, as…|Proposal: the body and the mind closed behind declared interfaces, as…]]
 - [[Place as the engine's foundation everything is somewhere, and an…|Place as the engine's foundation: everything is somewhere, and an…]]
 - [[Proposal what an agent is shown each round, attention, and…|Proposal: what an agent is shown each round, attention, and…]]
 - [[Proposal things left in places, and who finds them|Proposal: things left in places, and who finds them]]

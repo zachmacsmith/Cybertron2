@@ -1,7 +1,7 @@
 ---
 id: docs/cybertron2/spec/architecture/minds.md
 kind: spec
-updated: "2026-12-08"
+updated: "2027-01-02"
 ---
 # Minds: what a person sees and how they reply
 
@@ -24,6 +24,7 @@ left to their memory. Standing rules are written in a stated grammar. The old pr
 - [[D2-337 Standing rules are written in a stated grammar the prompt gives in…|D2-337]]: standing rules are written in a stated grammar the prompt gives in full.
 - [[DA-10 The peoples world w4 and the multi-model runs world move to the core…|DA-10]]: the peoples world w4 and the multi-model runs world move to the core prompt; the old prompt and the old learning path are
   removed.
+- [[DG-1 The body and the mind are brought behind one interface by named calls…|DG-1]]: The body and the mind are brought behind one interface by named calls for what happens to a body or reaches a mind, with one list of looks for what is plain to see
 
 ## Mechanics
 
