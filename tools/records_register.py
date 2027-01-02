@@ -253,7 +253,7 @@ def change_new(a) -> int:
 
 
 def change_import(path, version, line="frozen") -> int:
-    """A version's changes written before this kind existed (docs/cybertron2/engine_versions/changes/<version>.yaml): `kind` is a change's type here, and a
+    """A version's changes written before this kind existed (a list in a file, as 0.1.1's were): `kind` is a change's type here, and a
     fix names its bug by the title readers are shown."""
     import yaml
     items = R.load_items()
@@ -452,10 +452,23 @@ def by_hand(text) -> bool:
 
 
 def changes(v) -> list:
-    """A version's changes, in the fields of its file in engine_versions/changes/ (`kind` is a change's type)."""
-    keep = ("part", "size", "label", "from", "to", "what", "touches", "commits", "decision", "fixes", "guard", "line")
-    return [{"id": i, "kind": c["type"], **{k: c[k] for k in keep if c.get(k)}, "what": R.title_of(c)}
-            for i, c in sorted(changes_of(R.load_items()).items(), key=lambda x: R.num(x[0])) if c.get("version") == v]
+    """A version's changes as the version registry and the wiki read them: `kind` is a change's type, `fixes` the readers' names of the bugs, and `wanted` what was
+    pinned and this brought."""
+    keep = ("part", "size", "label", "from", "to", "touches", "commits", "decision", "guard", "line")
+    items = R.load_items()
+
+    def called(ids):
+        return [items[i].get("reader_title") or R.title_of(items[i]).rstrip(".") for i in R.as_list(ids) if i in items]
+    return [{"id": i, "kind": c["type"], **{k: c[k] for k in keep if c.get(k)}, "what": R.title_of(c), "fixes": called(c.get("fixes")), "wanted": called(c.get("fulfils"))}
+            for i, c in sorted(changes_of(items).items(), key=lambda x: R.num(x[0])) if c.get("version") == v]
+
+
+def read_as(b) -> str:
+    """How sure a bug is, in the three words the website turns into a sentence: a run showed it and its code was read; a run alone; the code alone."""
+    if b["sure"] == "confirmed":
+        return "confirmed"
+    run_only = as_rows(b.get("seen")) and not any(c.get("has") == "yes" for c in as_rows(b.get("checked")))
+    return "likely" if run_only or b.get("sure_why") == "likely" else "read in the code only"
 
 
 def faults(v) -> list:
@@ -468,7 +481,7 @@ def faults(v) -> list:
             continue
         fixed = sorted((f[0] for f in fixes(i, items) if f[0] and order(f[0]) > order(v)), key=order)
         out.append({"id": i, "title": b["reader_title"], "what": b.get("reader_what", ""), "affects": b.get("reader_care", ""), "seen": b.get("reader_seen", ""),
-                    "status": b["sure"], "size": {"some": "medium"}.get(b.get("size"), b.get("size", "")), "standing": standing(i, v, items)[0],
+                    "status": read_as(b), "size": {"some": "medium"}.get(b.get("size"), b.get("size", "")), "standing": standing(i, v, items)[0],
                     "fixed": f"Fixed in {fixed[0]}" if fixed else ""})
     return out
 

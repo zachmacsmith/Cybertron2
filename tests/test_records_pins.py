@@ -125,3 +125,17 @@ def test_a_wish_with_no_record_is_opened_and_pinned_in_one_act(w):
     out = rec(w, ME, "pin", "--new", "Smoke holes", "--parent", "W-7", "--for", "later", "--want", "new", *SAID)
     assert re.search(r"Smoke holes \(L\w+-1\): pinned to", out) and "later, with no version yet" in out
     assert "0 errors" in rec(w, ME, "check")
+
+
+def test_what_a_version_does_not_take_is_said(w):
+    rec(w, ME, "version", "new", "tidy", "--after", "big", "--about", "Repairs", "--takes", "fix,redesign")
+    assert "takes only fix and redesign, and L-1 is something else" in rec(w, ME, "pin", "L-1", "--for", "tidy", "--want", "new", *SAID)
+    assert "takes only" not in rec(w, ME, "pin", "L-3", "--for", "tidy", "--want", "redesign", *SAID)
+    assert "takes only" not in rec(w, ME, "pin", "L-2", "--for", "big", "--want", "new", *SAID)       # says nothing of it, so takes all
+    assert "--takes is some of" in no(w, "version", "new", "odd", "--about", "x", "--takes", "magic")
+
+
+def test_a_release_with_nothing_logged_says_so(w):
+    assert "No change is logged for it" in rec(w, ME, "version", "release", "big", "--number", "0.9.0")
+    brings(w, "L-3")
+    assert "No change is logged" not in rec(w, ME, "version", "release", "then", "--number", "0.9.1")
