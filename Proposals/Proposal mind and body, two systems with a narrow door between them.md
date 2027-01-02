@@ -121,7 +121,7 @@ interconnected stages of health, that might have their own signs etc.? (both fel
 | no feelings a person did not choose | decided ([[D4-72 No sign asserts an act or a feeling the person did not choose|D4-72]]) | said again | [[D4-72 No sign asserts an act or a feeling the person did not choose|D4-72]] |
 | physics never reads a mind; practice is state of its own | Zach's yes to [[QA-38 Whether a person's mind is written and read only through one memory…|QA-38]] | skill "in the mind" | [[QA-38 Whether a person's mind is written and read only through one memory…|QA-38]]: skill is its own record, and an act asks it one question. Calling it part of the mind is only a name |
 | a need's shortfall | a condition, or a modifier, as shelter's is ([[DA-15 Shelter is a need in the needs table|DA-15]]) | conditions only | [[DA-15 Shelter is a need in the needs table|DA-15]] |
-| how conditions affect each other | each row names its links: hunger raises an illness's odds (section 6, not decided) | through a few shared amounts, never by name | **open, and the main difference** |
+| how conditions affect each other | each row names its links: hunger raises an illness's odds (section 6, not decided) | through a few shared amounts, never by name | **shared amounts**, a named link only where really needed ([[DF-2 A body's conditions affect each other through a few shared amounts|DF-2]], Zach, 2 Jan) |
 | what reaches the mind from the body | felt lines and signs only (section 6) | the same, and clear-headedness | the addition is new and open. Zach's list of 23 Oct already had it in part: a wound or exhaustion lowers all noticing (senses.md section 1) |
 | how a disease travels | contact between bodies as a layer of the world ([[QA-47 Whether the world's spreading systems|QA-47]], open) | the world's, arriving as an exposure | agree |
 | order of building | fields moved (wave 2), needs (wave 4), conditions as rows with time and heat in one calibration (wave 5) | no order | the build plan |
@@ -180,8 +180,7 @@ skill, and herds using rows.
 
 ## Open questions
 
-1. Whether conditions name each other (section 6 of the overhaul) or meet only through shared amounts (recommended, with named links kept for the rare
-   pair that needs one).
+1. Which shared amounts (that conditions meet through them is decided: [[DF-2 A body's conditions affect each other through a few shared amounts|DF-2]]).
 2. Whether any sense line may be false. Recommended: not until a feature needs it, but leave room in the record.
 3. How much of what `Here` gives unsensed (one's own household's stock, for one) should stay free. Recommended: keep; one is taken to know one's home.
 
@@ -193,6 +192,7 @@ skill, and herds using rows.
 
 ## History
 
+- 2 Jan 2027: accepted in part: [[DF-2 A body's conditions affect each other through a few shared amounts|DF-2]] (A body's conditions affect each other through a few shared amounts (strength, re).
 - **2 Jan 2027, last:** Zach: "Didn't we already scope stuff about body and mind in the past? Try and find it and compare". It had been, on 8 Dec. Comparison
   added; analyses' full read restored; the skill question withdrawn as already answered; the claim about noticing corrected.
 - **2 Jan 2027, later:** Zach pinned mind and body to the overhaul, and held that cravings come as senses. Point 3 widened to inward senses; cravings

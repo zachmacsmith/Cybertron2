@@ -41,7 +41,6 @@ started
 - [[QA-49 Who builds the body|Who builds the body (QA-49)]]
 - [[QA-54 Whether shelter becomes a need row in the needs table|Whether shelter becomes a need row in the needs table (QA-54)]]
 - [[W-87 Health, fatigue and illness|Health, fatigue and illness (W-87)]]
-- [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|Disease (mortality, the sick, immunity, nursing, a healer) (L-9)]]
 - [[L-157 Rest days, with health, fatigue and illness|Rest days, with health, fatigue and illness (L-157)]]
 - [[L-168 Strength as an aptitude|Strength as an aptitude (L-168)]]

@@ -21,3 +21,7 @@ updated: "2026-12-10"
 
 ## Linked
 - parent: [[WA-21 The locality queue|The locality queue (WA-21)]]
+
+
+## Mentioned by
+- [[W-112 Priority thread b|Priority thread b (W-112)]]

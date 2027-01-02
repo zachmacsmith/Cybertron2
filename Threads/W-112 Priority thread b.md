@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *paused · 37.2 · touched 2 Jan (365 days ago)*
 
-> **Next:** Paused: stopped at Zach's word, 11 Dec. On return: Zach picks which core ideas are pinned ([[LF-1 Types of thing that enforce what they need|LF-1]] to [[LF-4 An act returns a result|LF-4]], [[WA-10 A person's needs as a registry|WA-10]] suggested 2 Jan; docs/review/41_architecture/design_ledger_2jan.md) and rules on [[QF-1 Which clauses of the six restructure rulings written by agents|QF-1]]; then rewrite the build plan, which still reads as if its waves went on, and scope the body's state ([[LR-14 Each person's body state gets one owner and one interface, as the…|LR-14]]) and time within the day ([[LR-15 Time within the day|LR-15]])
+> **Next:** Paused since 11 Dec. What is missing is in docs/review/41_architecture/design_ledger_2jan.md. Zach to say: whether to land the branch ([[QA-98 The six demonstration behaviour changes|QA-98]], [[QF-1 Which clauses of the six restructure rulings written by agents|QF-1]]), and whether to pin three more: the sensing check ([[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|QA-45]]), noticing per sign, the record of skips ([[QA-37 Whether the engine gets one diagnostics stream|QA-37]]). Then the build plan is rewritten
 
 ## What it is
 Priority thread b: the engine's architecture overhauled: general mechanisms over typed rows, systems owning only their own specifics, the shared core (registry checks, one condition grammar, one resolver, the phase list), guards and process, built on feature_packages.md and engine_overhaul.md ([[D4-103 The engine overhaul goes ahead, in phases|D4-103]])

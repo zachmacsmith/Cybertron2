@@ -1,7 +1,7 @@
 ---
 id: docs/cybertron2/spec/architecture/world_rules.md
 kind: spec
-updated: "2026-12-08"
+updated: "2027-01-02"
 ---
 # The world rules
 
@@ -27,6 +27,7 @@ here by the proposed parts, which are not decided ([[QA-1 Whether the engine is 
 - [[DA-5 People enforce|DA-5]] (written in society.md): no institution's rule makes the engine refuse an act.
 - [[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]]: The body and a person's needs are part of the architecture overhaul, built by arch (mechanism and contents): the body separated from the person as the mind is, its conditions written only by its own processes and read through felt lines to oneself, signs to others and full state to analyses; needs as a registry the body's conditions and the capacity tool read; 37.2's body threads (health, fatigue and illness [[W-87 Health, fatigue and illness|W-87]]; disease [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|L-9]]; rest days [[L-157 Rest days, with health, fatigue and illness|L-157]]; strength [[L-168 Strength as an aptitude|L-168]]) move to arch under [[WA-10 A person's needs as a registry|WA-10]]
 - [[DA-15 Shelter is a need in the needs table|DA-15]]: Shelter is a need in the needs table: a roof (a house or a camp) meets it. Its shortfall's consequence is, for now, a modifier (today's shelter tables on food's size); later it may feed the body's state directly, apart from food
+- [[DF-2 A body's conditions affect each other through a few shared amounts|DF-2]]: A body's conditions affect each other through a few shared amounts (strength, reserves, warmth and the like), not by naming each other; a named link between two conditions is the exception, where it is really needed
 
 ## Mechanics
 

@@ -17,11 +17,12 @@ Zach, 27 Dec (spelling corrected): 'yes, and also each person's body state as we
 
 ## Linked
 - parent: [[W-112 Priority thread b|Priority thread b (W-112)]]
+- under it: [[DF-2 A body's conditions affect each other through a few shared amounts|A body's conditions affect each other through a few shared amounts (DF-2)]] (live)
 
 
 ## Mentioned by
+- [[DF-2 A body's conditions affect each other through a few shared amounts|A body's conditions affect each other through a few shared amounts (DF-2)]]
 - [[QA-38 Whether a person's mind is written and read only through one memory…|Whether a person's mind is written and read only through one memory… (QA-38)]]
-- [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
 - [[LF-2 Features can be plugged into the engine|Features can be plugged into the engine (LF-2)]]
 - [[LF-5 The mind as its own system, closed inside as the body is, with one…|The mind as its own system, closed inside as the body is, with one… (LF-5)]]
