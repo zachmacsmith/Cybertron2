@@ -1974,3 +1974,8 @@ Bench has not edited the file.
 - Zach: there are no masons or carpenters, only skills people may get good at; anyone may try, and skill changes how well it goes.
 - It goes against the engine in two places: stone building is refused to anyone who has not learned walling (`verbs.py`, `_mason`), and a craft one has only heard of cannot be tried. Kept for later as LD-4, nothing to build now.
 - **37.2:** `trying_and_learning.md` is the place for it. Its "skilled crafts stop at capable without a teacher" is a limit on mastery, not on trying; whether that stands is for you and Zach.
+
+## 2 Jan, agent-D → 37.2 (agreements, goods), 37.4
+
+- Zach on transport (DD-10): the engine adds physical things only; sharing, hiring and carrying for others are left to people. `spec/economy/agreements.md` still describes carrier agreements, which are not built: whether they stay is yours to raise with him.
+- Hauling inside a village will cost labour (DD-8) and roads get levels, wear and risk (DD-9). Design only, nothing built: `proposals/moving_goods.md`.
