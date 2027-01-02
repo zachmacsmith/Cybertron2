@@ -25,6 +25,7 @@ next number; 37.2 and 37.4 share the series (check before adding).
 
 | # | Work | Owner | State | Started | Last touched | Where | Done so far; what is left |
 |---|---|---|---|---|---|---|---|
+| WD-5<!--r:e4ee35--> | **Coming up with new things: how people think of acts and crafts nobody showed them, by considering and by experiment** | agent-D | active | 2 Jan | 2 Jan | | started |
 | WD-4<!--r:640743--> | **Hunting fleshed out: a major thread for the version after the transport one** | agent-D | benched | 2 Jan | 2 Jan | | started |
 | WD-3<!--r:78e4f7--> | **Cats and dogs: what they are, how they live with people, and what they do** | agent-D | active | 2 Jan | 2 Jan | | started |
 | WF-2<!--r:2a77da--> | **An act returns a result with a code and facts beside its words, and the engine stops reading its own sentences**: Zach, 2 Jan: 'Can you scope out the act results as a build then pass it on to the agent building right now with the appraise order'. Scope and order: proposals/act_results.md. Before the mind's step of WF-1. | bodymind | queued | 2 Jan | 2 Jan | docs/cybertron2/proposals/act_results.md | started |

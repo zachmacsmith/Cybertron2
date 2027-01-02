@@ -431,6 +431,8 @@ An agent that goes ahead on a default closes the ask with `--by default`, so Zac
 | QD-31<!--r:d99dcc--> | **How acts on animals are made: what the animal does is no act, the same deed is the same act with an animal as its target, and natural words (feed, lead, train) are shown above one shared mechanism** | | agent-D |
 | QD-32<!--r:09e665--> | **Whether to add three general things: wait (be still and see what comes), track (follow a trail), and 'with' (who or what you do an act with)** | | agent-D |
 | QD-33<!--r:6963ec--> | **Whether a person sees in full only the basics and what they are skilled at, use often or have newly met, with the other acts by name, and a free 'consider' to see the ways of relating to a thing** | | agent-D |
+| QD-34<!--r:ea4d65--> | **How a thought in words is matched to acts and crafts: a language model scores only how near the words come, rules decide by what the person knows and how hard the thing is, and each state of knowing gets one chance** | | agent-D |
+| QD-35<!--r:d9fc7e--> | **Whether considering (free, gives an idea) and experimenting (costs work and materials, gives roughly how) are two steps of one path, with close relatives of one's own skill coming by thought alone** | | agent-D |
 
 ## Offers and promises
 
