@@ -397,7 +397,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QC-4<!--r:53c4f9--> | **Whether the sweep of the records runs weekly by itself, or when the critic's brief says enough is new** | | Zach |
 | ~~QC-5~~<!--r:3c54a1--> | **(Closed 2 Jan: merged as pull request 208.)** **Whether to merge pull request 208: what Zach wants pinned to engine versions, moved on his words, and settled before a release** | | Zach |
 | ~~QC-6~~<!--r:15dd51--> | **(Closed 2 Jan: merged as pull request 209.)** **Whether to merge pull request 209: the engine's version registry and the wiki read changes and bugs from the records** | | Zach |
-| QD-4<!--r:69b729--> | **Whether a track or bridge may be closed by whoever built it, or stays open to all unless someone stands there to stop people** | | agent-D |
+| ~~QD-4~~<!--r:03eaa4--> | **(Closed 2 Jan: DD-7.)** **Whether a track or bridge may be closed by whoever built it, or stays open to all unless someone stands there to stop people** | | agent-D |
 | QF-1<!--r:1ba631--> | **Which clauses of the six restructure rulings written by agents (DA-19 to DA-22, DA-24, DA-25) Zach keeps, changes or drops** | | review |
 | Q4-13<!--r:a48cf4--> | **The sorter needs an API trigger, and its address and token saved as repository secrets, to be woken only when leads wait**: On the sorter task's page: Edit, + by the trigger, API, Generate token. Save the address as SORTER_FIRE_URL and the token as SORTER_FIRE_TOKEN in the GitHub repository's Actions secrets. Then its daily schedule is taken off. Until then it stays on the daily clock. | | 37.4 |
 | QC-7<!--r:7a7fd9--> | **Whether to leave the loose past work unsorted, after the 50-item test missed its bar**: docs/review/43_threads/sort_test.md. Of what the model called sure or likely, 10 and 9 of 32 were wrong (at most 1 in 10 was allowed); 5 of 10 pieces with no right thread were given one. Of 15 truly loose pieces it found a thread for about one | | Zach |
@@ -405,6 +405,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QD-6<!--r:675cb6--> | **Travel by day or by night: by day one arrives for the evening; by night one goes without sleep and pays for it the next day; nobody sleeps on a road** | | agent-D |
 | QD-7<!--r:2a4beb--> | **Where a river stops being a border between parcels and becomes water parcels: when it can no longer be bridged and needs a boat** | | agent-D |
 | QD-8<!--r:347704--> | **How people cross a river at home: asked before the first crossing, then crossing by themselves while the river is no worse than they agreed to; loads limited without a bridge** | | agent-D |
+| QD-9<!--r:60c8c0--> | **Whether moving heavy goods inside a village should cost labour, so that carts, tracks and bridges matter at home** | | agent-D |
 
 ## Offers and promises
 

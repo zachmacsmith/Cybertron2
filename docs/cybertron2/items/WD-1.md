@@ -8,7 +8,7 @@ created: "2027-01-01"
 seq: 210
 parent: ["W-89"]
 relates: ["L-5", "L-7", "L-33", "L-38", "L-50", "L-52", "L-53", "W-92"]
-next: the river by raft, ferry and small paddled boat (moving_goods.md §3, DD-6); how people are stopped at a bridge or track (QD-4)
+next: "Zach: whether hauling inside a village should cost labour (QD-9); then the order of building in moving_goods.md"
 notes: started
 relates_why: ["L-53: the deferred transport build this picks up", "L-5: bridges, ferries and tolls on landmarks", "L-38: travel by water", "L-7: danger, tolls and patrols on roads", "L-33: trips shorter than a day, which later transport needs", "L-50: the dependence ladder, recommended as the first run", "L-52: how the carrying burden is measured", "W-92: boats for carrying, beside boats for fishing"]
 started: 1 Jan
