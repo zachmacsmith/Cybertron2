@@ -33,7 +33,7 @@ updated: "2027-01-02"
 - [[QA-36 Whether a mechanism has a lifecycle|Whether a mechanism has a lifecycle (QA-36)]]
 - [[QA-76 How a feature answers the rest of the engine|How a feature answers the rest of the engine (QA-76)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
-- [[LF-2 Every feature plugs into the engine the same way|Every feature plugs into the engine the same way (LF-2)]]
+- [[LF-2 Features can be plugged into the engine|Features can be plugged into the engine (LF-2)]]
 - [[LF-3 Facts of the world are public and only a rule's own bookkeeping is…|Facts of the world are public and only a rule's own bookkeeping is… (LF-3)]]
 - [[The world's skeleton typed things, three levels of data, features…|The world's skeleton: typed things, three levels of data, features…]]
 - [[The kernel|The kernel]]

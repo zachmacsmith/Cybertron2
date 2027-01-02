@@ -20,3 +20,4 @@ Zach, 9 Dec: 'we don't have types of things, that enforce what they need'; 10 De
 ## Mentioned by
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
+- [[LF-2 Features can be plugged into the engine|Features can be plugged into the engine (LF-2)]]

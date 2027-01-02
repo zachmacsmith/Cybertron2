@@ -23,3 +23,4 @@ Zach, 27 Dec (spelling corrected): 'yes, and also each person's body state as we
 - [[QA-38 Whether a person's mind is written and read only through one memory…|Whether a person's mind is written and read only through one memory… (QA-38)]]
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
+- [[LF-2 Features can be plugged into the engine|Features can be plugged into the engine (LF-2)]]

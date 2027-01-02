@@ -24,7 +24,7 @@ updated: "2027-01-02"
 
 ## Mentioned by
 - [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]]
-- [[LF-2 Every feature plugs into the engine the same way|Every feature plugs into the engine the same way (LF-2)]]
+- [[LF-2 Features can be plugged into the engine|Features can be plugged into the engine (LF-2)]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[The kernel|The kernel]]

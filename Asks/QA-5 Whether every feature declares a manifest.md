@@ -24,7 +24,7 @@ updated: "2026-12-08"
 
 
 ## Mentioned by
-- [[LF-2 Every feature plugs into the engine the same way|Every feature plugs into the engine the same way (LF-2)]]
+- [[LF-2 Features can be plugged into the engine|Features can be plugged into the engine (LF-2)]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[The world's skeleton typed things, three levels of data, features…|The world's skeleton: typed things, three levels of data, features…]]
 - [[How the engine is built|How the engine is built]]

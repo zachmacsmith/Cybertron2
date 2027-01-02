@@ -36,7 +36,7 @@ started
 - under it: [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|Rewinding or forking a run with an evening or a night's urgent call… (LA-3)]] (open)
 - under it: [[LE-7 The spec and the engine disagree in 67 listed places, and some…|The spec and the engine disagree in 67 listed places, and some… (LE-7)]] (open)
 - under it: [[LF-1 Types of thing that enforce what they need|Types of thing that enforce what they need (LF-1)]] (open)
-- under it: [[LF-2 Every feature plugs into the engine the same way|Every feature plugs into the engine the same way (LF-2)]] (open)
+- under it: [[LF-2 Features can be plugged into the engine|Features can be plugged into the engine (LF-2)]] (open)
 - under it: [[LF-3 Facts of the world are public and only a rule's own bookkeeping is…|Facts of the world are public and only a rule's own bookkeeping is… (LF-3)]] (open)
 - under it: [[LF-4 An act returns a result|An act returns a result (LF-4)]] (open)
 - under it: [[LR-9 Engine lines|Engine lines (LR-9)]] (open)
