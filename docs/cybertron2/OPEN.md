@@ -423,7 +423,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QD-21<!--r:0ec876--> | **Whether each animal comes to know the people who tend it, so it strays less and one person can lead more** | | agent-D |
 | ~~QD-22~~<!--r:61f407--> | **(Closed 2 Jan: DD-18.)** **Whether the open country already stored round each village becomes land people can graze, mow and clear** | | agent-D |
 | QD-23<!--r:ce855e--> | **Whether to look into why people starve while grain lies in other houses' stores, before or beside opening the land** | | agent-D |
-| QC-8<!--r:aa17df--> | **Whether to merge pull request 212, the mark for work a model sorted onto threads, after which 190 pieces are placed** | | Zach |
+| ~~QC-8~~<!--r:86fd13--> | **(Closed 2 Jan: merged as pull request 212.)** **Whether to merge pull request 212, the mark for work a model sorted onto threads, after which 190 pieces are placed** | | Zach |
 
 ## Offers and promises
 
