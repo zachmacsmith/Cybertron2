@@ -368,6 +368,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 
 ## History
 
+- 2 Jan 2027: accepted in part: DD-10 (Transport adds physical things only. How people share, hire or carry for each ot).
 - 2 Jan 2027: accepted in part: DD-9 (Roads between places have levels (path, cleared track, made road; paving later f).
 - 2 Jan 2027: accepted in part: DD-8 (Moving heavy bulk inside a village (harvest, hay, firewood, timber, stone) costs).
 - 2 Jan 2027: accepted in part: DD-6 (Travel along a river needs a boat. Downstream is easy; upstream is possible by p).
