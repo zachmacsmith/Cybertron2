@@ -26,8 +26,9 @@ From Zach's conversation with neon (8 Dec). [[D4-34 Rebuild the M1 engine on the
 
 
 ## Mentioned by
-- [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
+- [[LF-6 People know only what they sense, held by a check|People know only what they sense, held by a check (LF-6)]]
 - [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]]
 - [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]
+- [[Proposal the body and the mind closed behind declared interfaces, as…|Proposal: the body and the mind closed behind declared interfaces, as…]]
 - *and 2 index or audit notes*

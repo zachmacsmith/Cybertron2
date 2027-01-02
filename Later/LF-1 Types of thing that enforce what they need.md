@@ -21,3 +21,4 @@ Zach, 9 Dec: 'we don't have types of things, that enforce what they need'; 10 De
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
 - [[LF-2 Features can be plugged into the engine|Features can be plugged into the engine (LF-2)]]
 - [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]
+- [[Proposal the body and the mind closed behind declared interfaces, as…|Proposal: the body and the mind closed behind declared interfaces, as…]]

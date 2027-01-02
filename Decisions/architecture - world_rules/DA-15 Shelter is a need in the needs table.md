@@ -23,7 +23,6 @@ conversation (8 Dec: "tbh make a it a need wher eht failure is amodifier. Later 
 
 ## Mentioned by
 - [[QA-54 Whether shelter becomes a need row in the needs table|Whether shelter becomes a need row in the needs table (QA-54)]]
-- [[LR-14 Each person's body state gets one owner and one interface, as the…|Each person's body state gets one owner and one interface, as the… (LR-14)]]
 - [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]
 - [[The world's skeleton typed things, three levels of data, features…|The world's skeleton: typed things, three levels of data, features…]]
 - [[The world rules|The world rules]]

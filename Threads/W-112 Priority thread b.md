@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *paused · 37.2 · touched 2 Jan (365 days ago)*
 
-> **Next:** Paused since 11 Dec. What is missing is in docs/review/41_architecture/design_ledger_2jan.md. Zach to say: whether to land the branch ([[QA-98 The six demonstration behaviour changes|QA-98]], [[QF-1 Which clauses of the six restructure rulings written by agents|QF-1]]), and whether to pin three more: the sensing check ([[QA-45 Whether confinement to Here and Mind is enforced by a check rather…|QA-45]]), noticing per sign, the record of skips ([[QA-37 Whether the engine gets one diagnostics stream|QA-37]]). Then the build plan is rewritten
+> **Next:** Zach to agree two things: the body and mind split as the first step (proposals/mind_body_split.md), and landing the branch before it ([[QA-98 The six demonstration behaviour changes|QA-98]], [[QF-1 Which clauses of the six restructure rulings written by agents|QF-1]]). Then the build plan is rewritten; then how an act works ([[LF-4 An act returns a result|LF-4]]). What is missing: docs/review/41_architecture/design_ledger_2jan.md
 
 ## What it is
 Priority thread b: the engine's architecture overhauled: general mechanisms over typed rows, systems owning only their own specifics, the shared core (registry checks, one condition grammar, one resolver, the phase list), guards and process, built on feature_packages.md and engine_overhaul.md ([[D4-103 The engine overhaul goes ahead, in phases|D4-103]])
@@ -40,6 +40,9 @@ started
 - under it: [[LF-3 Facts of the world are public and only a rule's own bookkeeping is…|Facts of the world are public and only a rule's own bookkeeping is… (LF-3)]] (open)
 - under it: [[LF-4 An act returns a result|An act returns a result (LF-4)]] (open)
 - under it: [[LF-5 The mind as its own system, closed inside as the body is, with one…|The mind as its own system, closed inside as the body is, with one… (LF-5)]] (open)
+- under it: [[LF-6 People know only what they sense, held by a check|People know only what they sense, held by a check (LF-6)]] (open)
+- under it: [[LF-7 Noticing drawn for each sign on its own, so a new sign does not…|Noticing drawn for each sign on its own, so a new sign does not… (LF-7)]] (open)
+- under it: [[LF-8 One record of what the engine skips, defaults or refuses, so nothing…|One record of what the engine skips, defaults or refuses, so nothing… (LF-8)]] (open)
 - under it: [[LR-9 Engine lines|Engine lines (LR-9)]] (open)
 - under it: [[LR-14 Each person's body state gets one owner and one interface, as the…|Each person's body state gets one owner and one interface, as the… (LR-14)]] (open)
 - under it: [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
@@ -114,5 +117,5 @@ started
 - [[W-108 The waters calibrated across many generated environments|The waters calibrated across many generated environments (W-108)]]
 - [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]]
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]
-- … and 56 more
+- … and 60 more
 - *and 3 index or audit notes*

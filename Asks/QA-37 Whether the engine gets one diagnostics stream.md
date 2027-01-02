@@ -24,7 +24,7 @@ target.md §7 and contracts.md §5 (the 'nothing fails silently' invariant). Pro
 
 
 ## Mentioned by
-- [[W-112 Priority thread b|Priority thread b (W-112)]]
+- [[LF-8 One record of what the engine skips, defaults or refuses, so nothing…|One record of what the engine skips, defaults or refuses, so nothing… (LF-8)]]
 - [[The kernel state, the chokepoint, goods, draws and the journal…|The kernel: state, the chokepoint, goods, draws and the journal…]]
 - [[The run harness|The run harness]]
 - [[The kernel|The kernel]]

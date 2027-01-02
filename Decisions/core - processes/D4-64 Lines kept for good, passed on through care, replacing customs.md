@@ -37,6 +37,7 @@ conversation ("I would adopt it where ... whoever gives care that day ... whoeve
 - [[Proposal livestock|Proposal: livestock]]
 - [[Proposal living populations on the land (a generalised ecology layer)|Proposal: living populations on the land (a generalised ecology layer)]]
 - [[The kept lines shown as Your long-term memories|The kept lines shown as "Your long-term memories"]]
+- [[Proposal the body and the mind closed behind declared interfaces, as…|Proposal: the body and the mind closed behind declared interfaces, as…]]
 - [[Proposal what an agent is shown each round, attention, and…|Proposal: what an agent is shown each round, attention, and…]]
 - [[U11 Worlds and gates livelihoods as data, capital matched to memory…|U11 Worlds and gates: livelihoods as data, capital matched to memory…]]
 - [[The declared process model|The declared process model]]

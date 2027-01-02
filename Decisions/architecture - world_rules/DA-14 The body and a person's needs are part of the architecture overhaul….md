@@ -27,6 +27,7 @@ conversation (8 Dec: "8 Dec: "37.2 is outdated ok. that ownership is clearly sta
 - [[LR-14 Each person's body state gets one owner and one interface, as the…|Each person's body state gets one owner and one interface, as the… (LR-14)]]
 - [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]]
 - [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]
+- [[Proposal the body and the mind closed behind declared interfaces, as…|Proposal: the body and the mind closed behind declared interfaces, as…]]
 - [[The world's skeleton typed things, three levels of data, features…|The world's skeleton: typed things, three levels of data, features…]]
 - [[The kernel|The kernel]]
 - [[The world rules|The world rules]]
