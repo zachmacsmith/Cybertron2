@@ -50,7 +50,7 @@ started
 - under it: [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - under it: [[OA-4 Design goods with identity|Design goods with identity (OA-4)]] (closed)
 - under it: [[OF-1 Record the go-ahead, the fever and the missed routes, then finish the…|Record the go-ahead, the fever and the missed routes, then finish the… (OF-1)]] (open)
-- under it: [[OF-2 Take out any of the six demonstration changes Zach does not want…|Take out any of the six demonstration changes Zach does not want… (OF-2)]] (open)
+- under it: [[OF-2 Take out any of the six demonstration changes Zach does not want…|Take out any of the six demonstration changes Zach does not want… (OF-2)]] (closed)
 - under it: [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]] (open)
 - under it: [[QA-2 Whether conditions that another system reads|Whether conditions that another system reads (QA-2)]] (open)
 - under it: [[QA-3 The replay policy|The replay policy (QA-3)]] (closed)
