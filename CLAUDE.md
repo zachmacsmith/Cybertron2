@@ -12,44 +12,78 @@ leverage and dependence, never an all-Haiku society, goals as in-world aims and 
 dominating, and read any metric against a null arm and a qualitative end-state reading. The work packages for worlds that grow
 are in `docs/review/37_growth/`.
 
-## Work in progress, asks and what is left
+## Start here, every session
+
+1. **Read the records brief:** `python3 tools/records.py brief`. A hook runs it at the start and after each compaction, but only in a session started inside
+   this repository; if you have not seen "# The records, <date>", run it yourself, and again after each compaction (D2-285).
+2. **Load the skill** `.claude/skills/records/SKILL.md`: it says which call goes with which event. This page does not repeat it.
+3. **Say who you are** if you hold a role: `records whoami critic`. Otherwise your first record gives you a code.
+4. **Find the work:** `records status` for what is live, then `records open W-n now` and `open W-n chapters` for the thread you are on. Before designing in an area:
+   `records area <area>`, and the code that already does it; cite both.
+
+(`records` below means `python3 tools/records.py`.)
+
+## What waits for Zach's word
+
+- **Nothing is built until Zach asks for that thing to be built** (README rule 10). A decision, a spec line or an approved write-up is not permission to build.
+- **Bugs are logged, not fixed:** `records bug new`, with the evidence. It is fixed only once Zach has confirmed it (D5-11) and, for the engine, on the
+  overhaul's restructured code (D4-125).
+- **Live runs** only on his go. A run that models played is then published as soon as it stops, after the privacy check; bot runs are not (D5-27).
+- **Merging:** only `records merge N --said "his words"` (DR-9).
+- **A decision is recorded only from his own words, quoted.** If they could mean two things, or you find a case they do not cover, ask; record the part that is clear. Text he pastes from another model, or that an agent drafted for him, is not his (DV-9, DF-1).
+
+## Recording work, asks and decisions
 
 Zach (9 Nov): "every time we start on something new it has to be added to the currently working and we can track how large the
 unfinished work goes."
 
-**The records are items, written with one tool** (D2-232 to D2-239): `python3 tools/records.py` (the skill
-`.claude/skills/records` says which call for which event). OPEN.md, WORK.md and DECISIONS.md are views rendered from
-`docs/cybertron2/items/`; a hand edit to a view is taken in at the next render, but write with the tool. Status answers come
-from `records status`; commits from `records commit` (typed subjects and trailers, D2-235).
+**Every record is an item, written with the tool, never by hand.** OPEN.md, WORK.md, DECISIONS.md and bugs.md are views rendered from `docs/cybertron2/items/`:
+do not edit them. Status answers come from `records status`, never from memory. Commits are made with `records commit` (D2-232 to D2-239).
 
-**Ids carry their session** (DV-1, Zach 6 Dec: "Make that a rule that everyone knows"): every new record id is its kind letter,
-the code of the session that made it, and a number: `W2-4` (37.2), `Q4-12` (37.4), `OV-1` (c2viz), `D2-n` as decisions always
-were. A session gets its code by itself with its first record, and `records agents` lists every agent (WR-5); say who you are
-first if you hold a role: `records whoami critic`. Each agent numbers only its own series, so ids never clash, whatever branch each is on.
-Ids made before 6 Dec keep their bare form (`W-107`). `records new` and `records decide` do this; never write an id by hand.
+| When | Call |
+|---|---|
+| anything new starts (a task, a design, a build, a review, a run) | `new W`, before you begin |
+| the plan changes, or you stop part-way | `set W-n next="..."`; `state=paused notes="done ...; left ..."` |
+| it is finished | `close W-n --by agent --note "..."` |
+| a question, an uncertainty or a choice for Zach | `new Q`, with a recommendation; going ahead on a default, say so to him |
+| something for later | `new L`, with what it waits on |
+| you promise or offer something | `new O` |
+| Zach decides | `decide --quote "his words"`, then **the spec** (below) |
+| Zach wants something in an engine version | `pin ID --for next, after or later --said "his words"` (DR-11) |
+| the engine does or says something new | `change new`, in the same pull request as the code |
+| your context is about to be summarised | the hook asks for the thread's chapter: write it, then go on |
 
-**How Zach is told about things** (D2-254): always name a question, proposal, thread or decision by a short plain description
-of what it actually is, with its id in brackets after it ("whether a village can live off the runs alone (Q-66)"), never a bare
-id. Zach's rules about the process and its mechanisms are all in `docs/cybertron2/spec/process/how_we_work.md` (D2-253): add
-each new one there (`records decide --area process/how_we_work`).
-
-- **Starting anything new** (a task, a brief, a phase, a build, a review, a run): first add a row to `docs/cybertron2/WORK.md`, "In
-  progress" (owner and session, started, where, what it is), then begin.
-- **Stopping before it is done** (Zach turns to something else, a phase or a brief is left part-way, the session ends): update the
-  row (state, last touched, what is done, what is left, where the work is), and move it to "Paused" if no one is on it.
-- **Finished:** move the row to "Done" with the date. Dropped or deferred: say so there, and add a deferred row to OPEN.md.
-- **A question for Zach** (a decision, an uncertainty, a choice made while building): a row in OPEN.md's open questions (asks). Going
-  ahead on a default, write "default taken: ..." on the row and tell him.
-- **A mechanic or system to flesh out later:** a row in OPEN.md's "Flagged for later (deferred)", with what it waits on.
-- **Before designing in an area:** read its rows in OPEN.md and WORK.md, and the code that already does it; cite both.
+- **Ids** (DV-1) are given by the tool and carry the session that made them (`W2-4`, `QD-6`). Never write one by hand.
+- **One thread, one subject.** When the work has moved to something that could be picked up by itself, give it a thread of its own (`--parent` only if it is truly a part of the first;
+  otherwise `link` the two).
+- **How Zach is told about things** (D2-254): always name a question, proposal, thread or decision by a short plain description
+  of what it actually is, with its id in brackets after it ("whether a village can live off the runs alone (Q-66)"), never a bare id.
+- **Zach's rules about the process** are all in `docs/cybertron2/spec/process/how_we_work.md` (D2-253); a new one goes there (`decide --area process/how_we_work`).
 - **Before ending a session:** run `python3 tools/hygiene.py`, fix what is yours, then `python3 tools/hygiene.py --record`.
 
-## The engine's rework is under way
+## When a decision changes a rule, the old rule goes
 
-The engine's rework is no longer postponed (DA-13, replacing D2-244): the architecture overhaul (W-112, session arch) is that
-rework, built in waves (`docs/cybertron2/proposals/overhaul_build_plan.md`). Read
-`docs/cybertron2/proposals/architecture_overhaul.md` before a large engine change. A feature added meanwhile is written as its
-own unit, with its data, verbs, signs and processes listed together, so the overhaul can move it whole.
+`records decide` only **adds** one line to one spec file. The old rule stays, often in other words, in a table, or in another file, and the next agent follows
+it. So recording a decision is not finished until you have:
+
+1. searched `docs/cybertron2/spec/` for the subject in its ordinary words ("ox cart", "two oxen", "stretch"), not only for decision numbers;
+2. rewritten every line, table row and summary that is no longer true, to the new rule alone;
+3. marked the older decisions: `decide --replaces D-n`, or afterwards `records replaced OLD --by NEW [--part "what no longer holds"]`.
+
+- **This holds in files another session owns:** rewrite only what the decision overrides, and tell the owner with a post on the board. Everything else there stays the owner's.
+- **Decided but not built:** the spec states the new rule and says "not built yet"; what the engine does until then belongs in the proposal.
+- **If it is too much to do now,** put a line at the top of the file saying which part is out of date and by which decision, and record the rest (`new L`).
+
+## The engine: the overhaul and its versions
+
+The architecture overhaul (W-112, session arch) is the engine's rework, being built now (DA-13). Read
+`docs/cybertron2/proposals/architecture_overhaul.md` before a large engine change.
+
+- **The next version is the overhaul,** its bug fixes, and redesigns only of parts it already rebuilds. New features go to the version after it (DR-10):
+  `records version` shows what is pinned where.
+- **A new feature is on by default in every new world;** leaving one off needs a reason, written in the world (DR-7, DR-8). Only an unfinished feature is merged
+  switched off (DA-4).
+- A feature is its own unit, with its data, verbs, signs and processes listed together.
 
 ## Substitute, don't layer — no default byte-identity with legacy code (DR-1)
 
@@ -69,7 +103,7 @@ own unit, with its data, verbs, signs and processes listed together, so the over
     that carries them fails. `docs/review/` is the exception: it may go either way.
   - Your checkout then gets `main`'s records, never its code unless `main` brings documents alone. To bring a branch up to date: `records sync`
     (`--alone` for the records without the code). `records land` is for records a branch held from before.
-  - The session brief and the stop check name records `main` lacks, and records on `main` this branch lacks: merge `main` before
+  - The session brief and the stop check name records `main` lacks, and records on `main` this branch lacks: run `records sync` before
     starting work. The nightly check goes red while any branch holds records `main` lacks.
 
 ## Visuals are drawn from the engine
@@ -109,9 +143,9 @@ Full rules: `docs/cybertron2/README.md`.
    your session notes and link it. If it touches another session's area, post on the board.
 2. **Revised:** add a dated History entry saying what changed and why. Never rewrite history away.
 3. **Zach decides,** in one commit:
-   - add the decision to `DECISIONS.md` in your own series;
-   - write the rule into the spec file you own, citing the decision number, and update the file's closing "Current as of" line;
-   - mark the proposal `accepted: D-n` (or `partly accepted`), with a History entry;
+   - `records decide ... --area <spec file> --proposal <file>` writes the decision, its line in the spec and the proposal's History entry;
+   - rewrite what it makes untrue ("When a decision changes a rule", above), and update the spec file's closing "Current as of" line;
+   - mark the proposal `accepted: D-n` (or `partly accepted`);
    - add a row to the outcome log in `proposals/README.md`.
 3a. **Built at Zach's request before it was written down** (he asks in conversation for something to be built now): build it, then
    in the same session write it up as a **retrospective proposal** (status `retrospective, accepted: D-n`): what was built, why (his
@@ -120,12 +154,12 @@ Full rules: `docs/cybertron2/README.md`.
 4. **Rejected or deferred:** mark the proposal `rejected` or `deferred` with the reason, add a History entry and a log row. Ideas
    for later go to a `deferred` proposal (economy: `proposals/economy_later.md`), never into the spec.
 5. **Replaced by a later decision:** rewrite the spec text to the new rule (no struck-through history in the spec); mark the old
-   row in `DECISIONS.md` "replaced by"; record the change in the proposal's History.
+   decision replaced, with the tool; record the change in the proposal's History.
 
 **Rules:**
 - The spec says what, not why. Every spec rule cites a decision; parameters are `decided` or `calibrate`. Anything undecided goes in
   `proposals/` or `OPEN.md`, not the spec.
-- Never edit another owner's spec section or proposal: propose on the board or add to `OPEN.md` under that owner. Code changes live
+- Never edit another owner's spec section or proposal, except to rewrite what a decision of Zach's overrides: otherwise propose on the board or open an ask (`new Q`). Code changes live
   under a thread (D2-237): any session may change code, named for its thread; the area's owner is named on the merge.
 - Ask Zach before treating anything as decided; a question he answers in conversation is a decision only when he states it.
 - A session note that a proposal or the spec supersedes gets one line at its top pointing there; nothing is deleted.
@@ -134,7 +168,7 @@ Full rules: `docs/cybertron2/README.md`.
   - One piece of work per branch, lasting days, not weeks.
   - Bring it up to date with main, name the area's owner, and merge it on Zach's word with `python3 tools/records.py merge N --said "his words"`:
     it refuses unless the checks passed on the newest commit. Merge no other way (DR-9).
-  - An unfinished feature is merged dark, behind its pack switched off.
+  - An unfinished feature is merged dark, behind its pack switched off; once finished it is on by default (DR-7).
   - Records and documents keep going straight to main.
 - Small commits; bring a code branch up to date with `records sync`. On a conflict in a shared log or index, keep both sides.
 - Work logs record work, not decisions. Board posts stay short and cite decision numbers and file paths.
