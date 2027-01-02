@@ -18,10 +18,12 @@ feature:
 packs:
   wild: {does: "wild animals, hunting, gathering by kind, and buildings that wear in levels", without: "the old generic game and forage", by: D2-199}
   water: {does: "rivers, lakes, fish and fishing", without: "no fishing beyond the old kinds", by: D2-209}
+  discovery: {does: "crafts nobody has shown one are worked out from pieces, by thought and by trial (a trial)", without: "a craft is learnt only from someone who has it, or from a try", by: WD-6}
   farming: {does: "fields, ploughing, sowing and harvest", without: "no farming", default: on, by: W-69}
 dial:
   calendar: the starting season and day, and how long a season is
   capital_factor: how fast big durable things are made against the year clock
+  discovery: "the pack discovery's own numbers: how fast findings come (dial), which model matches thoughts (matcher), who starts with which idea (start)"
   lifespan: days from birth to old age (32 if not said)
   physics: any number of the engine's, changed for this world
   seed: the run's dice
