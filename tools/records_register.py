@@ -463,6 +463,14 @@ def changes(v) -> list:
             for i, c in sorted(changes_of(items).items(), key=lambda x: R.num(x[0])) if c.get("version") == v]
 
 
+def read_as(b) -> str:
+    """How sure a bug is, in the three words the website turns into a sentence: a run showed it and its code was read; a run alone; the code alone."""
+    if b["sure"] == "confirmed":
+        return "confirmed"
+    run_only = as_rows(b.get("seen")) and not any(c.get("has") == "yes" for c in as_rows(b.get("checked")))
+    return "likely" if run_only or b.get("sure_why") == "likely" else "read in the code only"
+
+
 def faults(v) -> list:
     """The bugs a version has, in readers' words, largest first; those with none written yet are left out."""
     items = R.load_items()
@@ -473,7 +481,7 @@ def faults(v) -> list:
             continue
         fixed = sorted((f[0] for f in fixes(i, items) if f[0] and order(f[0]) > order(v)), key=order)
         out.append({"id": i, "title": b["reader_title"], "what": b.get("reader_what", ""), "affects": b.get("reader_care", ""), "seen": b.get("reader_seen", ""),
-                    "status": b["sure"], "size": {"some": "medium"}.get(b.get("size"), b.get("size", "")), "standing": standing(i, v, items)[0],
+                    "status": read_as(b), "size": {"some": "medium"}.get(b.get("size"), b.get("size", "")), "standing": standing(i, v, items)[0],
                     "fixed": f"Fixed in {fixed[0]}" if fixed else ""})
     return out
 
