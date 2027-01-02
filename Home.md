@@ -79,7 +79,7 @@
 - [[WD-3 Cats and dogs|Cats and dogs (WD-3)]]  
   next: Zach: how acts on animals are made (QD-31), and wait, track and with (QD-32)
 - [[WD-5 Learning and discovery|Learning and discovery (WD-5)]]  
-  next: Zach: the aim apart from how (QD-41), the row for each finding (QD-42), which acts a person sees (QD-33)
+  next: Zach: more than one way to a discovery (QD-43), the aim dawning from held pieces (QD-44), which acts a person…
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  
@@ -201,8 +201,9 @@
 ## Queued and paused (38)
 [[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-73 Fishing, hunting and their materials developed together|W-73]] Fishing, hunting and their materials developed together, [[W-76 The timber economy|W-76]] The timber economy, [[W-85 The wave's integrated design|W-85]] The wave's integrated design, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed, [[W-112 Priority thread b|W-112]] Priority thread b, [[W-210 Design the first bicultural world|W-210]] Design the first bicultural world, [[W-211 Marchwater's first runs|W-211]] Marchwater's first runs, [[W-225 The Scattering, Fable 5.2 heads with Haiku 5.5 rest|W-225]] The Scattering, Fable 5.2 heads with Haiku 5.5 rest, [[W-230 Wealdmarch Sonnet 5.5 heads runs, one after the other, each to day…|W-230]] Wealdmarch Sonnet 5.5 heads runs, one after the other, each to day…, [[W-234 Repeat runs for spread|W-234]] Repeat runs for spread, [[W-235 Why World 1's Opus 5.6 village did so well|W-235]] Why World 1's Opus 5.6 village did so well, [[WA-4 The society layer and what the engine may know about a society|WA-4]] The society layer and what the engine may know about a society, [[WA-5 Levels of abstraction|WA-5]] Levels of abstraction, [[WA-6 Checks and CI for the overhaul|WA-6]] Checks and CI for the overhaul, [[WA-7 The overhaul's build plan|WA-7]] The overhaul's build plan, [[WA-11 Building wave 1 of the overhaul's build plan|WA-11]] Building wave 1 of the overhaul's build plan, [[WA-21 The locality queue|WA-21]] The locality queue, [[WD-4 Hunting fleshed out|WD-4]] Hunting fleshed out, [[WV-4 The land generator redesigned, scoped|WV-4]] The land generator redesigned, scoped, [[WV-5 An audit for over-fitting|WV-5]] An audit for over-fitting, [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|WV-9]] A sweep of about 100 generated worlds, looked over for gaps, [[WV-12 Design (no build)|WV-12]] Design (no build)
 
-## Decided this week (63)
+## Decided this week (64)
 - [[D4-137 The sorter runs at most once a day, and only when a lead waits for it|The sorter runs at most once a day, and only when a lead waits for it (D4-137)]]
+- [[DD-28 Each idea and piece is one row with a description of it that a…|Each idea and piece is one row with a description of it that a… (DD-28)]]
 - [[DD-27 A thought in a person's own words is matched by a language model that…|A thought in a person's own words is matched by a language model that… (DD-27)]]
 - [[DD-26 An idea gives its purpose and its name, so that people can refer to…|An idea gives its purpose and its name, so that people can refer to… (DD-26)]]
 - [[DD-25 Every craft is a list of pieces with its own way of being discovered|Every craft is a list of pieces with its own way of being discovered (DD-25)]]
@@ -216,7 +217,6 @@
 - [[DD-17 Villages have room to grow|Villages have room to grow (DD-17)]]
 - [[DD-16 People can take a whole herd to another place on purpose|People can take a whole herd to another place on purpose (DD-16)]]
 - [[DD-15 Each kept animal is a record of its own, with its own body, age…|Each kept animal is a record of its own, with its own body, age… (DD-15)]]
-- [[DD-14 A calf is grown at about half the time a person takes|A calf is grown at about half the time a person takes (DD-14)]]
 
 ## The world, by area
 - **agents**: [[agents - actions|actions]], [[agents - aims|aims]], [[agents - models|models]], [[agents - modifiers|modifiers]], [[agents - standing_orders|standing_orders]], [[agents - work|work]]

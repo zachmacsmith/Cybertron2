@@ -4,7 +4,7 @@
 
 > A small set of verbs acts on many objects; new and richer acts are added as data on those verbs, and agents come to know them in the world, not from a complete manual. Moving house is one of the things agents can do, not a special feature.
 
-## Decided (25)
+## Decided (26)
 - [[D2-93 Modifiers on verbs|Modifiers on verbs (D2-93)]]
 - [[D2-94 for (D2-37) and the sowing method (D2-54) are modifiers|`for` (D2-37) and the sowing method (D2-54) are modifiers (D2-94)]]
 - [[D2-96 Rot and burial|Rot and burial (D2-96)]]
@@ -30,3 +30,4 @@
 - [[DD-25 Every craft is a list of pieces with its own way of being discovered|Every craft is a list of pieces with its own way of being discovered (DD-25)]]
 - [[DD-26 An idea gives its purpose and its name, so that people can refer to…|An idea gives its purpose and its name, so that people can refer to… (DD-26)]]
 - [[DD-27 A thought in a person's own words is matched by a language model that…|A thought in a person's own words is matched by a language model that… (DD-27)]]
+- [[DD-28 Each idea and piece is one row with a description of it that a…|Each idea and piece is one row with a description of it that a… (DD-28)]]

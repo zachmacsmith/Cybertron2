@@ -5,12 +5,12 @@ updated: "2027-01-02"
 ---
 # Coming up with new things: consider, then experiment
 
-*proposal · partly accepted: DD-25 to DD-27 · `docs/cybertron2/proposals/new_ideas.md`*
+*proposal · partly accepted: DD-25 to DD-28 · `docs/cybertron2/proposals/new_ideas.md`*
 
 > coming up with crafts nobody showed you: consider (an idea, matched by a small language model, decided by rule), then experiment
 
 
-**Status:** partly accepted: [[DD-25 Every craft is a list of pieces with its own way of being discovered|DD-25]] (every craft a list of pieces with a way to be found), [[DD-26 An idea gives its purpose and its name, so that people can refer to…|DD-26]] (an idea has a purpose and a name), [[DD-27 A thought in a person's own words is matched by a language model that…|DD-27]] (how a thought is matched). Default taken on two steps ([[QD-35 Whether considering|QD-35]]), a unit for thinking ([[QD-38 Whether thinking toward something new takes a unit of the day, each…|QD-38]]), kinds of experiment and leads ([[QD-39 Whether experiments are of a few kinds|QD-39]]), two peoples with different pieces ([[QD-40 Whether in worlds with two peoples each begins with different pieces…|QD-40]]). Open: [[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|QD-41]], [[QD-42 Whether each idea and piece is one declared row|QD-42]].
+**Status:** partly accepted: [[DD-25 Every craft is a list of pieces with its own way of being discovered|DD-25]] (every craft a list of pieces with a way to be found), [[DD-26 An idea gives its purpose and its name, so that people can refer to…|DD-26]] (an idea has a purpose and a name), [[DD-27 A thought in a person's own words is matched by a language model that…|DD-27]] (how a thought is matched), [[DD-28 Each idea and piece is one row with a description of it that a…|DD-28]] (the row: a description, many triggers, routes to fit its rarity). Default taken on two steps ([[QD-35 Whether considering|QD-35]]), a unit for thinking ([[QD-38 Whether thinking toward something new takes a unit of the day, each…|QD-38]]), kinds of experiment and leads ([[QD-39 Whether experiments are of a few kinds|QD-39]]), two peoples with different pieces ([[QD-40 Whether in worlds with two peoples each begins with different pieces…|QD-40]]). Default taken on the aim as an idea of its own ([[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|QD-41]]). Open: [[QD-43 Whether what a discovery needs can be written as always this, and…|QD-43]], [[QD-44 Whether the aim of a craft dawns by itself, likelier with each piece…|QD-44]].
 **Owner:** agent-D (author); knowledge and crafts are 37.4's and 37.2's ([knowledge.md](knowledge.md), [trying_and_learning.md](trying_and_learning.md)). **Thread:** [[WD-5 Learning and discovery|WD-5]].
 
 ## Summary
@@ -164,6 +164,7 @@ From Zach, 2 Jan: each idea or piece declares what may bring it, with chances, w
 
 > **fuel: charcoal is hotter than wood**
 > **says:** "a fire of charcoal burned hotter and whiter than any of wood"
+> **description** (for matching only, never shown): "charcoal gives a hotter, cleaner fire than wood; hotter fire; better fuel; what to burn to melt or harden things"
 > **needs:** nothing
 > **comes from:** burning charcoal 0.03, *grows* · heating something with charcoal 0.15, *fades* · seeing a charcoal fire at night 0.01, *same*
 > **helps:** has the aim of smelting x3 · skilled at charcoal x1.5
@@ -171,13 +172,65 @@ From Zach, 2 Jan: each idea or piece declares what may bring it, with chances, w
 
 | Field | What it says |
 |---|---|
-| **needs** | hard dependencies: findings, crafts, or things in hand. All of a list, or any one of it |
+| **description** | what it is, in full, with the ways people might come at it. Only the matcher reads it, so it may hold the answer. It is checked against thoughts written by several models |
+| **rarity** | plain, usual, rare or very rare: sets how many days it should take and how many routes it should have |
+| **needs** | hard dependencies: findings, crafts, or things in hand. Always these, and any one of those sets (see "More than one way") |
 | **comes from** | triggers, each with its own chance and its way of counting repeats |
 | **helps** | what multiplies the chance: related skill, other findings, the aim, others at the work. At most five times in all |
 | **leads** | wonderings it may give, each with its chance and the try it points to |
 | **shown by** | what a finished thing, or the work, lets others see of it |
 
+### More than one way
+
+What is needed is written as **always these, and one of these sets**:
+
+> **smelting**
+> **always:** the aim · the green stone · charcoal's heat
+> **and one of:** *blown air* (with bellows) · *a windy hill* **and** *a furnace with a mouth to the wind*
+
+- **Always** is what nothing else can do instead (necessary). **Always with any one set** is enough (sufficient).
+- **A set is a real different method,** not a second spelling of the same. It may cost or give differently: wind is free, but only on windy days and on that hill.
+- So two villages may reach one craft by different roads, and each has something to show the other. One who knows the craft by one way can still find the other.
+- Two levels at most (always; one of these sets). Deeper logic is a sign that a piece in the middle is missing and should be its own row.
+- In the small model a second way took smelting by day 100 from 36% to 52% of villages with no baker or builder.
+
+### How the aim comes, once one holds pieces
+
+Zach, 2 Jan: on getting all the pieces, is it discovered, or is the aim still needed, or made much likelier?
+
+**Much likelier, and not at once: it dawns.** Ideas bring ideas. With one piece held the aim may hardly ever come; with two, now and then; with all, about one day in five.
+
+| How the aim comes | smelting by day 100 | 200 | 400 |
+|---|---|---|---|
+| only by its own triggers | 21% | 60% | 90% |
+| **dawns, likelier with each piece** | **46%** | **99%** | 100% |
+| given at once with the last piece | 30% | 82% | 99% |
+
+- **Needing its own trigger is wrong:** someone could hold every piece and never see it.
+- **Giving it at once is also wrong:** holding facts is not seeing what they make; and it does nothing for one who has two of three. Dawning at two sends them looking for the third, which is why it is quicker.
+- **Whoever considers the right pieces together has it at once.** Chance is the slow way for those who do not think of it; putting two and two together is the quick way, and is what we want to see. This also keeps the rule that the engine does not say which odd facts belong together: it may dawn, but by chance.
+- **After the aim, the knack is still to be learnt** by trying. Crafts with no knack are then simply known.
+- Any row may have "held findings" among its triggers, not only aims.
+- No avalanche: one finding a day for each person, and a finding made today counts from tomorrow.
+
 ### Triggers
+
+**Many for each row, sharing one total.** A row's rarity sets how likely it is in all; each trigger has a **weight**, its share of that. So adding a tenth trigger spreads where the idea can come from without making it commoner, and nobody has to retune the rest. In the small model, many triggers against few with the same total made little difference to how fast (54% against 46% by day 100; 35% against 36% where two trades were missing). **What they buy is variety:** who finds it, from what, and in what order, and no find hanging on one odd event.
+
+**Broad and niche.** Zach, 2 Jan: many triggers "can allow for more specific or niche ones allowing specific knowledge to emerge from different conditions". Each row mixes the two:
+
+| | Happens | Chance each time | Example, for *this clay does not crack in heat* |
+|---|---|---|---|
+| **broad** | often, to many | tiny | firing pots |
+| **niche** | seldom, in some places, seasons or mishaps | large, up to one in two | an oven built of the blue clay lives through a house fire; clay dried in a drought summer and then burned over |
+
+- The chance each time is the trigger's share divided by how often its event happens, worked out from past runs. So a rare event is worth much when it comes.
+- A niche trigger names **conditions**: place, season, weather, thing, mishap, or two of these within three days.
+- **So each village comes to know what its own land and troubles taught it,** though the facts are the same in every world: a drought teaches one thing, a flood another, a hill village learns of draught and a fen village of withies. That gives them something to trade, and no model can know beforehand which finds its village will get. It does part of what pieces differing by world ([[LD-17 Pieces of a craft that differ from world to world, so that models…|LD-17]]) was for.
+- A niche trigger that can never happen in a given world is left out of that world's sum, and the check at load says so.
+
+The danger in many triggers is that everyone can find everything, and nobody needs anyone. So of a deep craft's pieces, **at least one leans on long work in one trade** (most of its weight there).
+
 
 | Trigger | Example | In the engine now |
 |---|---|---|
@@ -228,7 +281,16 @@ One aim, three pieces, one knack that needs all four (`discovery_rows.py`). A vi
 
 ### Kept honest at load
 
-Every finding can be reached, and by a trigger that can happen in the world. No finding waits on itself. At least two ways to each, unless marked rare on purpose. An expected day for each craft is worked out and shown, so a slip in a chance is seen.
+Every finding can be reached, and by a trigger that can happen in the world. No finding waits on itself. **The number of routes fits how rare and complex it is** ([[DD-28 Each idea and piece is one row with a description of it that a…|DD-28]]): a first guess, to be set from the models:
+
+| | Kinds of trigger | Trades it can come from | Days for a village that works near it |
+|---|---|---|---|
+| **plain** | 6 or more | nearly any | under 10 |
+| **usual** | 5 to 8 | three or more | 10 to 40 |
+| **rare** | 4 to 6 | two or three, one leading | 40 to 120 |
+| **very rare** | 2 to 4 | one or two | over 120 |
+
+A row outside its band is listed for a person to look at, not refused: one route may be right. The days come from running the rows through a village, so a slip in a chance is seen.
 
 ### Writing them
 
@@ -375,7 +437,7 @@ Since free looks are hardly used, the same chance is also rolled **without askin
 ## Open questions
 
 - The matching and the two guards ([[QD-34 How a thought in words is matched to acts and crafts|QD-34]]); consider and experiment as two steps ([[QD-35 Whether considering|QD-35]]).
-- The aim as a finding of its own, and who joins an odd fact to it ([[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|QD-41]]); the row ([[QD-42 Whether each idea and piece is one declared row|QD-42]]).
+- More than one way to a discovery ([[QD-43 Whether what a discovery needs can be written as always this, and…|QD-43]]); the aim dawning from held pieces ([[QD-44 Whether the aim of a craft dawns by itself, likelier with each piece…|QD-44]]).
 - False findings: people already mislead and misremember each other in words; whether a try should ever teach something untrue. Left out.
 - Whether pieces are forgotten. For now only crafts fade; findings last a life.
 - How common finds should be. How much everyone has only heard of at the start.
@@ -386,6 +448,8 @@ Since free looks are hardly used, the same chance is also rolled **without askin
 
 ## History
 
+- 2 Jan 2027, later that night: [[DD-28 Each idea and piece is one row with a description of it that a…|DD-28]]. Routes to fit rarity in place of "at least two"; a description for matching; always-and-one-of needs; many triggers sharing one total; the aim dawning from held pieces; tried in a second model. Broad and niche triggers added from Zach's next message.
+- 2 Jan 2027: accepted in part: [[DD-28 Each idea and piece is one row with a description of it that a…|DD-28]] (Each idea and piece is one row with a description of it that a thought can be ma).
 - 2 Jan 2027, night: the mechanism, from Zach's message: the aim as an idea of its own, triggers, chances, repeats, leads and hard dependencies declared by each row; smelting tried as rows.
 - 2 Jan 2027, evening: accepted in part ([[DD-25 Every craft is a list of pieces with its own way of being discovered|DD-25]] to [[DD-27 A thought in a person's own words is matched by a language model that…|DD-27]]); pieces that differ by world put off ([[LD-17 Pieces of a craft that differ from world to world, so that models…|LD-17]]). Added leads, kinds of experiment, what one sees of one's own ideas, and two peoples, from Zach's message.
 - 2 Jan 2027: accepted in part: [[DD-27 A thought in a person's own words is matched by a language model that…|DD-27]] (A thought in a person's own words is matched by a language model that judges onl).
@@ -397,4 +461,4 @@ Since free looks are hardly used, the same chance is also rolled **without askin
 
 ## Sources
 
-[knowledge.md](knowledge.md), [trying_and_learning.md](trying_and_learning.md), [knowledge_in_their_own_words.md](knowledge_in_their_own_words.md); docs/review/37_growth/02zzj_economy_research/15_knowledge_making.md; `docs/review/42_transport/ideas_model.py`, `discovery_reach.py`, `pieces_model.py`, `discovery_rows.py`, `peoples_teaching.py`; `engine/learning.py`; the stored runs.
+[knowledge.md](knowledge.md), [trying_and_learning.md](trying_and_learning.md), [knowledge_in_their_own_words.md](knowledge_in_their_own_words.md); docs/review/37_growth/02zzj_economy_research/15_knowledge_making.md; `docs/review/42_transport/ideas_model.py`, `discovery_reach.py`, `pieces_model.py`, `discovery_rows.py`, `discovery_sets.py`, `peoples_teaching.py`; `engine/learning.py`; the stored runs.

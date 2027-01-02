@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach: the aim apart from how ([[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|QD-41]]), the row for each finding ([[QD-42 Whether each idea and piece is one declared row|QD-42]]), which acts a person sees ([[QD-33 Whether acts come to mind by one general rule|QD-33]])
+> **Next:** Zach: more than one way to a discovery ([[QD-43 Whether what a discovery needs can be written as always this, and…|QD-43]]), the aim dawning from held pieces ([[QD-44 Whether the aim of a craft dawns by itself, likelier with each piece…|QD-44]]), which acts a person sees ([[QD-33 Whether acts come to mind by one general rule|QD-33]])
 
 ## What it is
 **Coming up with new things: how people think of acts and crafts nobody showed them, by considering and by experiment**
@@ -22,6 +22,7 @@ started
 - under it: [[DD-25 Every craft is a list of pieces with its own way of being discovered|Every craft is a list of pieces with its own way of being discovered (DD-25)]] (live)
 - under it: [[DD-26 An idea gives its purpose and its name, so that people can refer to…|An idea gives its purpose and its name, so that people can refer to… (DD-26)]] (live)
 - under it: [[DD-27 A thought in a person's own words is matched by a language model that…|A thought in a person's own words is matched by a language model that… (DD-27)]] (live)
+- under it: [[DD-28 Each idea and piece is one row with a description of it that a…|Each idea and piece is one row with a description of it that a… (DD-28)]] (live)
 - under it: [[LD-16 Instruments of discovery|Instruments of discovery (LD-16)]] (open)
 - under it: [[LD-17 Pieces of a craft that differ from world to world, so that models…|Pieces of a craft that differ from world to world, so that models… (LD-17)]] (open)
 - under it: [[QD-33 Whether acts come to mind by one general rule|Whether acts come to mind by one general rule (QD-33)]] (open)
@@ -32,14 +33,17 @@ started
 - under it: [[QD-38 Whether thinking toward something new takes a unit of the day, each…|Whether thinking toward something new takes a unit of the day, each… (QD-38)]] (closed)
 - under it: [[QD-39 Whether experiments are of a few kinds|Whether experiments are of a few kinds (QD-39)]] (closed)
 - under it: [[QD-40 Whether in worlds with two peoples each begins with different pieces…|Whether in worlds with two peoples each begins with different pieces… (QD-40)]] (closed)
-- under it: [[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|Whether the aim of a craft is an idea of its own, told apart from… (QD-41)]] (open)
-- under it: [[QD-42 Whether each idea and piece is one declared row|Whether each idea and piece is one declared row (QD-42)]] (open)
+- under it: [[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|Whether the aim of a craft is an idea of its own, told apart from… (QD-41)]] (closed)
+- under it: [[QD-42 Whether each idea and piece is one declared row|Whether each idea and piece is one declared row (QD-42)]] (closed)
+- under it: [[QD-43 Whether what a discovery needs can be written as always this, and…|Whether what a discovery needs can be written as always this, and… (QD-43)]] (open)
+- under it: [[QD-44 Whether the aim of a craft dawns by itself, likelier with each piece…|Whether the aim of a craft dawns by itself, likelier with each piece… (QD-44)]] (open)
 
 
 ## Mentioned by
 - [[DD-25 Every craft is a list of pieces with its own way of being discovered|Every craft is a list of pieces with its own way of being discovered (DD-25)]]
 - [[DD-26 An idea gives its purpose and its name, so that people can refer to…|An idea gives its purpose and its name, so that people can refer to… (DD-26)]]
 - [[DD-27 A thought in a person's own words is matched by a language model that…|A thought in a person's own words is matched by a language model that… (DD-27)]]
+- [[DD-28 Each idea and piece is one row with a description of it that a…|Each idea and piece is one row with a description of it that a… (DD-28)]]
 - [[QD-33 Whether acts come to mind by one general rule|Whether acts come to mind by one general rule (QD-33)]]
 - [[QD-34 How a thought in words is matched to acts and crafts|How a thought in words is matched to acts and crafts (QD-34)]]
 - [[QD-35 Whether considering|Whether considering (QD-35)]]
@@ -50,6 +54,8 @@ started
 - [[QD-40 Whether in worlds with two peoples each begins with different pieces…|Whether in worlds with two peoples each begins with different pieces… (QD-40)]]
 - [[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|Whether the aim of a craft is an idea of its own, told apart from… (QD-41)]]
 - [[QD-42 Whether each idea and piece is one declared row|Whether each idea and piece is one declared row (QD-42)]]
+- [[QD-43 Whether what a discovery needs can be written as always this, and…|Whether what a discovery needs can be written as always this, and… (QD-43)]]
+- [[QD-44 Whether the aim of a craft dawns by itself, likelier with each piece…|Whether the aim of a craft dawns by itself, likelier with each piece… (QD-44)]]
 - [[LD-16 Instruments of discovery|Instruments of discovery (LD-16)]]
 - [[LD-17 Pieces of a craft that differ from world to world, so that models…|Pieces of a craft that differ from world to world, so that models… (LD-17)]]
 - [[Which acts a person sees a short list that grows with them, names…|Which acts a person sees: a short list that grows with them, names…]]

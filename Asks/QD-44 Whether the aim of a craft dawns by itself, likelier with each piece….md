@@ -1,11 +1,11 @@
 ---
-id: QD-42
+id: QD-44
 kind: ask
 state: open
 updated: "2027-01-02"
 ---
 
-# Whether each idea and piece is one declared row (QD-42)
+# Whether the aim of a craft dawns by itself, likelier with each piece… (QD-44)
 
 *open · agent-D*
 
