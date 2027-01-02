@@ -1,13 +1,13 @@
 ---
 id: QD-11
 kind: ask
-state: open
+state: closed
 updated: "2027-01-02"
 ---
 
 # Which physical means of transport come next (QD-11)
 
-*open · agent-D*
+*closed, by default (provisional) · agent-D*
 
 ## The question
 **Which means of transport come next: carrying for others, lifting together and a shared cart, with no sled**
@@ -17,7 +17,3 @@ updated: "2027-01-02"
 
 ## Linked
 - parent: [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
-
-
-## Mentioned by
-- [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]

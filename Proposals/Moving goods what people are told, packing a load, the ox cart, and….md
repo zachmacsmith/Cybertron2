@@ -361,6 +361,58 @@ from few places, tallow and hides from those with cattle, cord from those who gr
 - The sled is worth a cheap row, for snow and woods, and no more: it unlocks something and joins nobody.
 - Later things follow the same test: the railway and the motor car unlock load and speed, and bring coal, iron, fuel and parts.
 
+## The wheel (2 Jan)
+
+Zach: "Making wheels a skill, which could include reinforcing them etc. What else could wheels be used for? Different types of wheels, like just a wood wheel for a wheelbarrow that breaks often vs a stronger one with copper or
+something? ... How do tallow, hides and cord fit in here?"
+
+**One skill, two sizes, three ways to bind it.** Making wheels is one skill. What one chooses is the size and the binding. Anyone may try ([[DD-5 No work is gated on a trade|DD-5]]); a beginner wastes wood and makes a wheel that lasts less.
+
+| Size | For | Timber | Work (first guess) |
+|---|---|---|---|
+| small | barrow (1), handcart (2), spinning wheel, pulley | 0.5 | 1 unit |
+| large, solid planks | ox cart (2) | 2 | 3 units |
+
+| Binding of a small wheel | Extra | Lasts, in loaded trips on a cleared track | Good for |
+|---|---|---|---|
+| none, plain wood | nothing | about 8 | a barrow, or a cart used now and then |
+| rawhide, shrunk on | 0.5 hide | about 20; half that in the wet | regular use where there are cattle |
+| copper studs and pins | 1 copper | about 60 | heavy use, and wet roads |
+
+- A large wheel takes twice the binding. A worn binding can be renewed; the wood need not be.
+- A worn wheel shows it ("the rim is splitting"). If it breaks on the way, that is the "a wheel breaks" of §2. Bad roads wear wheels faster.
+- **Why all three stay in use:** 1 copper costs about 7 units to mine and smelt, besides charcoal and wood, so a copper pair is about 17 units of work and a plain pair about 2. Copper pays for those who haul most.
+- A spoked wheel (lighter, harder to make) is for later.
+
+**Where each material comes in**
+
+| Material | Used for now | New use | How it bites |
+|---|---|---|---|
+| **tallow** (4 from a cow or ox killed) | lights only | grease for the axle, about 0.05 a trip; sealing a hide boat | without grease wheels wear twice as fast, and squeal: heard before the cart is seen |
+| **hide** (3.5 to 4 from a cow or ox) | packs, bedrolls, tents, harness, bellows | binding wheels; the ox cart's harness; a boat's skin | used up as bindings wear |
+| **cord** (spun from flax, or twisted from bark) | lines, nets, snares, sacks | tying down a load; rope for pulleys, boats and towing | a load not tied is twice as likely to spill |
+| **copper** | tools, ploughs, coin | studs, pins, boat nails | each wheel is a tool or 10 coins not made |
+
+Only cattle give hides and tallow, and only when killed, so both compete with keeping the animal.
+
+**Who is joined.** In the Wealdmarch world as it stands, smelting is known to the Smith house only; spinning flax to the Angler and Fisher houses; harness to the Cowherd and Hayward houses; handcarts to the Carpenter, Miller,
+Reeve and Tiller houses. So a good cart
+draws on three or four kinds of household with no change to the world: wheels and frame, copper, and hide and tallow from those with cattle. Cord can also be twisted by hand from bark (`twist cord`), so the flax spinners matter only
+where a lot of it is wanted, as for rope.
+
+**What else a wheel does**
+
+| Use | Unlocks | When |
+|---|---|---|
+| **spinning wheel** | cord several times faster. Cord is slow now (1 unit's batch of retted flax gives an eighth of its weight), and nets, sacks and rope all wait on it | with the wheel |
+| **pulley, windlass** | lifting beams, stone, water from a well | after rope |
+| **water wheel, ox mill** | in the engine already, made whole; could later be built by those who make wheels | later |
+| **potter's wheel** | nothing until there is pottery (put off) | later |
+| **gears** | machines: better mills, hoists, clocks | towns |
+
+**A limit.** At today's traffic few wheels would be sold: the two Wealdmarch runs had 129 cart trips between them, so one copper pair would outlast most carts' use. Demand comes from hauling at home ([[DD-8 Moving heavy bulk inside a village|DD-8]]), barrows and spinning wheels.
+So the wheel should come with [[DD-8 Moving heavy bulk inside a village|DD-8]], not before it.
+
 ## Alternatives considered
 
 1. **River boats before the ox cart.** The river is the better test of coordination. It waits because it needs new worlds and new data, while the cart
@@ -415,6 +467,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 - 2 Jan 2027, later: Zach: "surely sleds are slower". Yes: trips corrected by speed for sleds, carts and oxen.
 - 2 Jan 2027, later: **Zach agreed** to hauling at home ([[DD-8 Moving heavy bulk inside a village|DD-8]]) and the roads ([[DD-9 Roads between places have levels|DD-9]]). He asked whether the sled is worth it and what else is: section added; the author now advises against the sled.
 - 2 Jan 2027, later: Zach: physical things, not ways of using them ([[DD-10 Transport adds physical things only. How people share, hire or carry…|DD-10]]), and making can be what joins people. "Which means of transport" rewritten: the wheel, boats, lifting gear.
+- 2 Jan 2027, later: Zach: wheels as a skill, kinds of wheel, other uses, and where tallow, hides and cord fit. "The wheel" added.
 
 ## Sources
 
