@@ -15,3 +15,7 @@ updated: "2027-01-02"
 
 ## Linked
 - parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[LD-5 Redesign cord|Redesign cord (LD-5)]]

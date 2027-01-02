@@ -196,6 +196,7 @@
 - [[LR-6 Gaps flagged in the guide layer|Gaps flagged in the guide layer (LR-6)]] (open)
 - [[L-5 Building on landmarks|Building on landmarks (L-5)]] (open)
 - [[LA-5 Gear's piece primitives|Gear's piece primitives (LA-5)]] (open)
+- [[LD-5 Redesign cord|Redesign cord (LD-5)]] (open)
 - [[LE-5 A better Models tab and page for each model on the website|A better Models tab and page for each model on the website (LE-5)]] (open)
 - [[LF-5 The mind as its own system, closed inside as the body is, with one…|The mind as its own system, closed inside as the body is, with one… (LF-5)]] (open)
 - [[LR-5 Experiments linked to threads|Experiments linked to threads (LR-5)]] (open)

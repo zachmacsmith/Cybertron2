@@ -121,6 +121,7 @@
 - [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
 - [[Q4-13 The sorter needs an API trigger, and its address and token saved as…|The sorter needs an API trigger, and its address and token saved as… (Q4-13)]] (open)
 - [[QA-13 Which dev tools to adopt, run in CI|Which dev tools to adopt, run in CI (QA-13)]] (open)
+- [[QD-13 The list of what one can do at each place shows outdoor work only…|The list of what one can do at each place shows outdoor work only… (QD-13)]] (open)
 - [[QV-13 The design package's five decisions beyond QV-12|The design package's five decisions beyond QV-12 (QV-13)]] (open)
 - [[Q4-12 Two decisions on which model plays household heads are not in main's…|Two decisions on which model plays household heads are not in main's… (Q4-12)]] (open)
 - [[QA-12 Whether to record as a rule|Whether to record as a rule (QA-12)]] (open)

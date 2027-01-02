@@ -93,6 +93,7 @@ started
 - under it: [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]] (closed)
 - under it: [[OR-12 Leads from the checks, an agent that sorts them into the bug…|Leads from the checks, an agent that sorts them into the bug… (OR-12)]] (accepted)
 - under it: [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]] (open)
+- under it: [[QD-13 The list of what one can do at each place shows outdoor work only…|The list of what one can do at each place shows outdoor work only… (QD-13)]] (open)
 
 
 ## Mentioned by
@@ -103,6 +104,7 @@ started
 - [[DR-3 The bug register is a set of formatted entries that tools can search…|The bug register is a set of formatted entries that tools can search… (DR-3)]]
 - [[DR-5 Every bug has an identifier and says which engine version it was…|Every bug has an identifier and says which engine version it was… (DR-5)]]
 - [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]]
+- [[QD-13 The list of what one can do at each place shows outdoor work only…|The list of what one can do at each place shows outdoor work only… (QD-13)]]
 - [[WR-9 Leads from the checks, sorted into the bug register by an agent, and…|Leads from the checks, sorted into the bug register by an agent, and… (WR-9)]]
 - [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]]
 - [[LR-12 Build the bug register as entries, a new kind of record|Build the bug register as entries, a new kind of record (LR-12)]]
@@ -135,5 +137,4 @@ started
 - [[BC-9 Hunting parties never form|Hunting parties never form (BC-9)]]
 - [[BC-10 Every household head is shown other households' rule breaches|Every household head is shown other households' rule breaches (BC-10)]]
 - [[BC-11 A herded herd stops trampling but the sign still says it is trampling|A herded herd stops trampling but the sign still says it is trampling (BC-11)]]
-- [[BC-12 Deaths by beasts, poison, childbirth and the road make no death event|Deaths by beasts, poison, childbirth and the road make no death event (BC-12)]]
-- … and 41 more
+- … and 42 more
