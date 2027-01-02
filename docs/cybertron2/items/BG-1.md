@@ -8,7 +8,7 @@ created: "2027-01-02"
 seq: 69
 parent: ["W4-4"]
 checked: [{"version": "0.1.1", "has": "yes", "where": "cybertron2/engine/run.py:1109", "by": "bodymind", "on": "2027-01-02"}]
-notes: "Zach, 2 Jan: not to be changed by the body and mind work (WF-1); it is being done elsewhere. Results of acts go into the mind only after it."
+notes: "Zach, 2 Jan, here: yes, built by this session after all (WF-2, DF-7), having first said it was being done elsewhere."
 part: work
 pins: [{"version": "overhaul", "want": "fix", "said": "The engine reading its own sentences back as facts shoukd be a bug fixed by the overhaul", "on": "2027-01-02", "by": "bodymind"}]
 sure: suspected
