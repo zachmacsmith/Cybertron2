@@ -400,7 +400,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QD-4~~<!--r:03eaa4--> | **(Closed 2 Jan: DD-7.)** **Whether a track or bridge may be closed by whoever built it, or stays open to all unless someone stands there to stop people** | | agent-D |
 | QF-1<!--r:1ba631--> | **Which clauses of the six restructure rulings written by agents (DA-19 to DA-22, DA-24, DA-25) Zach keeps, changes or drops** | | review |
 | Q4-13<!--r:a48cf4--> | **The sorter needs an API trigger, and its address and token saved as repository secrets, to be woken only when leads wait**: On the sorter task's page: Edit, + by the trigger, API, Generate token. Save the address as SORTER_FIRE_URL and the token as SORTER_FIRE_TOKEN in the GitHub repository's Actions secrets. Then its daily schedule is taken off. Until then it stays on the daily clock. | | 37.4 |
-| QC-7<!--r:7a7fd9--> | **Whether to leave the loose past work unsorted, after the 50-item test missed its bar**: docs/review/43_threads/sort_test.md. Of what the model called sure or likely, 10 and 9 of 32 were wrong (at most 1 in 10 was allowed); 5 of 10 pieces with no right thread were given one. Of 15 truly loose pieces it found a thread for about one | | Zach |
+| ~~QC-7~~<!--r:d7f4b2--> | **(Closed 2 Jan: the loose pieces from 10 Nov on, firm answers only; earlier ones stay as they are.)** **Whether to leave the loose past work unsorted, after the 50-item test missed its bar**: docs/review/43_threads/sort_test.md. Of what the model called sure or likely, 10 and 9 of 32 were wrong (at most 1 in 10 was allowed); 5 of 10 pieces with no right thread were given one. Of 15 truly loose pieces it found a thread for about one | | Zach |
 | ~~QD-5~~<!--r:9fdfb2--> | **(Closed 2 Jan: DD-2.)** **Whether roads hold nothing and every day of a journey ends in a place, with tracks built from their two ends** | | agent-D |
 | QD-6<!--r:675cb6--> | **Travel by day or by night: by day one arrives for the evening; by night one goes without sleep and pays for it the next day; nobody sleeps on a road** | | agent-D |
 | QD-7<!--r:2a4beb--> | **Where a river stops being a border between parcels and becomes water parcels: when it can no longer be bridged and needs a boat** | | agent-D |
@@ -421,7 +421,8 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QD-19~~<!--r:ab0349--> | **(Closed 2 Jan: DD-16.)** **Whether whole herds can be taken to graze at other places, and winter grass feeds nothing, as part of the herd redesign** | | agent-D |
 | QD-20<!--r:62be39--> | **Whether animals fatten on good feed, last longer hungry, give more meat, and lose condition faster outdoors in winter** | | agent-D |
 | QD-21<!--r:0ec876--> | **Whether each animal comes to know the people who tend it, so it strays less and one person can lead more** | | agent-D |
-| QD-22<!--r:cadb01--> | **Whether the open country already stored round each village becomes land people can graze, mow and clear** | | agent-D |
+| ~~QD-22~~<!--r:61f407--> | **(Closed 2 Jan: DD-18.)** **Whether the open country already stored round each village becomes land people can graze, mow and clear** | | agent-D |
+| QD-23<!--r:ce855e--> | **Whether to look into why people starve while grain lies in other houses' stores, before or beside opening the land** | | agent-D |
 
 ## Offers and promises
 
@@ -843,4 +844,4 @@ flagged; strike it through when it is built or decided.
 | LD-11<!--r:91b680--> | **Rivers and boats: one river state, wading, bridges built by people, rafts, ferries and boats (DD-3, DD-6, DD-7)** | | | the version after the overhaul | agent-D |
 | LD-12<!--r:91257f--> | **New versions of Wealdmarch, Fairwater and Twinmere with pasture enough for their herds, designed when a run of them is next needed** | | | a run of any of these worlds being wanted | agent-D |
 | LD-13<!--r:68aee8--> | **The herd redesign: each kept animal a record, grass, hunger, wolves, breeding, and taking herds to other places (proposals/herds_redesign.md)** | | | the shared body from the overhaul | agent-D |
-| LD-14<!--r:69da21--> | **The open country round a village can be grazed, mown and cleared, so villages can grow (proposals/village_land.md)** | | | Zach on how the open country is given to a village | agent-D |
+| LD-14<!--r:e1312c--> | **The open country round a village can be grazed, mown and cleared, so villages can grow (proposals/village_land.md)** | | | the version it is built in | agent-D |
