@@ -412,11 +412,11 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QD-13~~<!--r:1015b6--> | **The list of what one can do at each place shows outdoor work only, beside the full list of crafts: whether to drop it and say what the place has instead** | | agent-D |
 | ~~QD-14~~<!--r:aa81f3--> | **(Closed 2 Jan: DD-12.)** **Whether one ox can pull the ox cart alone with a smaller load, 200 kg against 350 for two** | | agent-D |
 | ~~QD-15~~<!--r:908ca6--> | **(Closed 2 Jan: DD-13.)** **Whether any animal may do any work its strength allows, so that a cow can pull a cart or a plough, worse than an ox** | | agent-D |
-| QG-1<!--r:a498e4--> | **Which of three ways the body and the mind are brought behind one interface** | | bodymind |
+| ~~QG-1~~<!--r:6e504c--> | **(Closed 2 Jan: DG-1.)** **Which of three ways the body and the mind are brought behind one interface** | | bodymind |
 | QD-16<!--r:0cf603--> | **How fast cattle grow up: grown at about 12 days, half the time a person takes, so an ox can be raised within a run** | | agent-D |
-| QG-2<!--r:4ed211--> | **Whether people simply know what is in their own home while they are in it, or must notice it** | | bodymind |
+| ~~QG-2~~<!--r:17b8cb--> | **(Closed 2 Jan: DG-2.)** **Whether people simply know what is in their own home while they are in it, or must notice it** | | bodymind |
 | QD-17<!--r:98979e--> | **Whether to give the cattle villages in Wealdmarch, Fairwater and Twinmere real pasture before any more runs of them** | | agent-D |
-| QG-3<!--r:6bb11e--> | **Whether every death is announced to those there and to the household, whatever its cause** | | bodymind |
+| ~~QG-3~~<!--r:da8d3e--> | **(Closed 2 Jan: DG-3.)** **Whether every death is announced to those there and to the household, whatever its cause** | | bodymind |
 
 ## Offers and promises
 
