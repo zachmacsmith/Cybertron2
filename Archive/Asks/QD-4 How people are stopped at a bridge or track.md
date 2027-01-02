@@ -23,6 +23,5 @@ updated: "2027-01-02"
 
 ## Mentioned by
 - [[DD-7 People are stopped at a bridge or track by ordinary acts|People are stopped at a bridge or track by ordinary acts (DD-7)]]
-- [[WD-2 Where travel happens|Where travel happens (WD-2)]]
 - [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]

@@ -76,7 +76,7 @@
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]  
   next: Zach: whether hauling inside a village should cost labour (QD-9); then the order of building in…
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]  
-  next: Zach: who can close a bridge (QD-4), how people cross a river (QD-8), the size at which it becomes parcels…
+  next: Zach: how people cross a river (QD-8), the size at which it becomes parcels (QD-7), day or night travel (QD-6)
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  

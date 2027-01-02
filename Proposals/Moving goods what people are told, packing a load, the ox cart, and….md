@@ -253,6 +253,44 @@ which is worked out each night. A sealed sack needs a container that keeps its o
 **Suggested order:** (1) one river state; (2) hauling at home; (3) banks and wading; (4) bridges and tracks as works, with guard and barrier; (5) the ox cart; (6) rafts and boats. Each is of use without the
 next, and 2 is what makes 4 and 5 worth building.
 
+## Moving things at home: ground, sleds, and whether to build tracks (2 Jan)
+
+Zach: do they have to build tracks within a parcel; one a parcel, or between parcels; would it depend on the parcel's type; and "what if they use a sled to carry stones".
+
+**Measured** (the eight villages with houses, Wealdmarch run 10): 6 to 10 parcels each. A field and a wood always touch the houses, and nearly all land is within two parcels. A usual parcel is about 6 hectares, some
+250 m across.
+
+**No tracks to build at home, in the first version.** Half a road is 30 units for about 10 km (§2). At the same rate a parcel is about 1 unit, 2 in a wood: a chore, not something people must agree on.
+**The ground decides instead:**
+
+| Ground | On the back | Sled | Cart |
+|---|---|---|---|
+| built ground, pasture, meadow, fallow or stubble | yes | yes | yes, not when sodden |
+| a field in crop | by the edge | by the edge | by the edge |
+| woodland, scrub, heath | yes | yes | no |
+| rock | yes | downhill | no |
+| fen, saltmarsh | yes | only frozen | only frozen |
+
+- **If tracks are wanted later:** one a parcel, "a track runs across it", joining all its neighbours. Nothing is built between parcels: a border matters only where a river, wall or fence lies on it, and a bridge or
+  gate answers that. It would be worth having through a wood or a fen, and through another house's field, where it needs their leave.
+
+**Sleds.** Cheap (about 0.5 timber, 1 unit), need no track, and go where carts cannot. Pulled by a person or an ox. All first guesses, to calibrate:
+
+| | A load on dry ground | On snow or ice | Moved in a unit to the next parcel |
+|---|---|---|---|
+| on the back | 25 kg | 25 kg | 200 kg (8 trips) |
+| sled, one person | 75 kg | 200 kg | 600 kg (8 trips) |
+| handcart, open ground | 125 kg | no | 1,000 kg (8 trips) |
+| sled, one ox | 300 kg | 600 kg | 1,200 kg (4 trips, loading takes longer) |
+| ox cart, two oxen | 350 kg | no | 1,400 kg (4 trips) |
+
+**What they mean**
+- A small timber room (160 timber, 4 tonnes): 20 units on the back, 7 by sled.
+- A small stone room (1,600 stone, 40 tonnes): 200 units on the back, 67 by sled, 33 with an ox sled. Today: none. Stone building would become much dearer, so its own work should be looked at again.
+- **Snow makes roads.** With snow lying, a sled needs no track between villages either. Winter becomes the season for stone and timber.
+
+**For coordination:** a sled pulled by one person lets a household manage alone, so by itself it lowers the need for others. The ox is what must be borrowed.
+
 ## Alternatives considered
 
 1. **River boats before the ox cart.** The river is the better test of coordination. It waits because it needs new worlds and new data, while the cart
@@ -298,6 +336,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 - 2 Jan 2027, later: agent-D had misread Zach: he meant that a river needs a boat, with upstream slow and very tiring, not impossible. [[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]] replaces [[DD-4 Travel along a river is by boat, and only downstream|DD-4]]; §3 corrected.
 - 2 Jan 2027, later: Zach asked how it all works now and what is missing. Section added from the code; hauling at home found to be the largest gap. Guard and barrier taken for the first
   version ([[DD-7 People are stopped at a bridge or track by ordinary acts|DD-7]]).
+- 2 Jan 2027, later: Zach asked about tracks at home and sleds. Section added: ground decides, no tracks at home at first, sleds from the start.
 
 ## Sources
 
