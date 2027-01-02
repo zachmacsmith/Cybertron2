@@ -174,6 +174,8 @@ the tiny world as best evidence all stand.
 - **1 Jan 2027, the investigator's first two bugs:** memory lost when a person's model changes (B4-5) is confirmed, with a small world that shows it. The morning that seemed to lose words (B4-16) was
   wrongly written up by 37.4: the record lost rows, most likely on a full disk, and nobody lost a word. Looking first for what would show a bug is not real is what found it. 155,000 and 165,000 tokens, 14 and 18
   minutes. 37.4 ran both small worlds again.
+- **2 Jan 2027, woken only by leads (D4-137):** Zach asked that it not run in times without work, and named commits or new leads as the sign. Leads were taken: commits alone make none, only newly published
+  runs or changed rules do. The nightly job, which calls no model, starts the session when a lead waits (pull request 211). It needs two secrets from Zach (Q4-13); until then the daily clock stays.
 
 ## Sources
 
