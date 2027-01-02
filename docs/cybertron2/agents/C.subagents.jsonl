@@ -29,3 +29,6 @@
 {"id": "C.29", "date": "2027-01-01", "task": "Check December decisions against older ones, 1", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "1247493a47"}
 {"id": "C.30", "date": "2027-01-02", "task": "Sort past work onto threads, reading 2", "type": "general-purpose", "model": "middle", "threads": ["WR-10"], "key": "45512ae053"}
 {"id": "C.31", "date": "2027-01-02", "task": "Sort past work onto threads, reading 1", "type": "general-purpose", "model": "middle", "threads": ["WR-10"], "key": "86404260df"}
+{"id": "C.32", "date": "2027-01-02", "task": "Sort past work onto threads, part 1", "type": "general-purpose", "model": "middle", "threads": ["WR-10"], "key": "efbcfa46d3"}
+{"id": "C.33", "date": "2027-01-02", "task": "Sort past work onto threads, part 2", "type": "general-purpose", "model": "middle", "threads": ["WR-10"], "key": "0b445579ad"}
+{"id": "C.34", "date": "2027-01-02", "task": "Sort past work onto threads, part 3", "type": "general-purpose", "model": "middle", "threads": ["WR-10"], "key": "280b5f141f"}
