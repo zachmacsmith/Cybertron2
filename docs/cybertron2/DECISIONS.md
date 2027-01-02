@@ -622,6 +622,7 @@ and correct them in place.**
 | DD-4<!--r:5429be--> | 2 Jan | **Travel along a river is by boat, and only downstream** (replaced by DD-6) | conversation (2 Jan: "I would say people can only travel downstream rivers with boats.") | |
 | DD-5<!--r:a67551--> | 2 Jan | **No work is gated on a trade: there are no masons or carpenters in the world, only skills that people may become good at; anyone may try any work, and skill changes how well it goes** | conversation (2 Jan: "there are skills and maybe someone gets skilled at them, but nothing should be gated randomly on "without the mason seeing it", that's not how life works") | |
 | DD-6<!--r:ad4cc2--> | 2 Jan | **Travel along a river needs a boat. Downstream is easy; upstream is possible by paddling but slow and very tiring, and stronger boats (a steamboat, say) may make it easier later** | conversation (2 Jan: "I meant travel on river needs a boat, and upstream could be possible maybe with paddles but very tiring and slow or stronger boats etc. (E.g. like steamboats later)") | DD-4 |
+| DD-7<!--r:f78361--> | 2 Jan | **People are stopped at a bridge or track by ordinary acts: someone standing guard there, or a barrier or gate put up; there is no closed state. Taking up planks and breaking a bridge come later** | conversation (2 Jan: "Yes to guard and the barriers you listed look good enough, to note down.") | |
 
 ## Directions (Zach's stated aims recorded in the notes; designs follow them; checked by 37.2, 22 Oct)
 
