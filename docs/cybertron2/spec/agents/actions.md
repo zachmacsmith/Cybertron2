@@ -19,6 +19,9 @@ the world, not from a complete manual. Moving house is one of the things agents 
 - D2-93, D2-94, D2-112: modifiers on verbs are techniques (agents/modifiers.md): `for`, `hidden`, the sowing method.
 - D2-96: `bury` is work on a body, offered only where one lies (world/things_in_places.md).
 - D5-2: The prompt's interface shows every act a person can take, each with a description of what it does and its options, and every technique of theirs with what it does; only the world (yields, seasons, ecology, where things are) is left to memory and seeded lines. Concise means not explaining the world, never cutting the interface: an act or option not shown does not practically exist. Amends D2-314's presentation (the eleven shapes' grammar stays)
+- DD-25: Every craft is a list of pieces with its own way of being discovered
+- DD-26: An idea gives its purpose and its name, so that people can refer to it later when they experiment or think about it
+- DD-27: A thought in a person's own words is matched by a language model that judges only which idea they mean; what they know in the world decides whether they get it
 
 ## Mechanics
 
@@ -93,4 +96,4 @@ carries.
   it is in the craft the teacher names, and if the learner named another both are told what was taught and what was asked for. A
   learn with no teacher that day says which craft it was for. `teach.any_craft_from_day` (decided: 0) is the day this starts.
 
-*Current as of 19 Nov 2026: D4-24, D4-29, D4-32, D4-35, D4-36, D4-37, D2-93, D2-94, D2-96, D2-111, D2-112, D4-76, D4-94, D4-95, D4-96, D4-97, D4-123.*
+*Current as of 2 Jan 2027: D4-24, D4-29, D4-32, D4-35, D4-36, D4-37, D2-93, D2-94, D2-96, D2-111, D2-112, D4-76, D4-94, D4-95, D4-96, D4-97, D4-123, DD-25 to DD-27.*
