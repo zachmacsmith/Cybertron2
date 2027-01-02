@@ -7,7 +7,7 @@ state: active
 created: "2027-01-02"
 seq: 218
 parent: ["WD-5"]
-next: six live runs playing (three worlds, goal and none, 12 days each); publish each when it stops; analyse who found what and how; write up
+next: "Zach: knacks (QD-45); then mend the two design faults the runs showed and run the copper world longer"
 notes: started
 started: 2 Jan
 table: in_progress

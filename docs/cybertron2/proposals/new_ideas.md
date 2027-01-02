@@ -438,6 +438,7 @@ Since free looks are hardly used, the same chance is also rolled **without askin
 
 ## History
 
+- 2 Jan 2027, the trial: each finding and craft written as a data class; all crafts' paths written; six live runs in three own worlds ([the report](../../review/42_transport/discovery_trial.md)). Learnt: using a thing comes with making it (DD-31); knacks left out for the trial (QD-45); unasked findings share one chance, one night in five at most, and only what a world can hold is found in it; a needed craft must be pointed at, and a right step with nothing new must not read as a failure (both still to do).
 - 2 Jan 2027: accepted in part: DD-31 (Using a thing is never a discovery of its own: whoever can make it, or has one i).
 - 2 Jan 2027: accepted in part: DD-30 (The aim of a craft dawns on a person by chance, likelier with each piece they ho).
 - 2 Jan 2027: accepted in part: DD-29 (What a discovery needs is written as always these, and any one of these sets; ea).
