@@ -1,6 +1,6 @@
 # Proposal: an act returns a result, and the engine stops reading its own sentences
 
-**Status:** partly accepted: that it is built, by the body and mind session, in the order below (DF-7). The shape of it is a draft for the builder to criticise.
+**Status:** partly accepted: that it is built, by the body and mind session, in the order below (DF-7). Steps 4, 5 and 7, and the results half of 6, are built on `claude/body-mind-split`, not merged; see "Built".
 **Owner:** bodymind (WF-2), under the overhaul (W-112). Scoped by review.
 **Carries out:** step 3.1 of [overhaul_build_plan.md](overhaul_build_plan.md), LF-4, and the bug BG-1. Needed by [mind_body_split.md](mind_body_split.md): what one's acts came to cannot go into a mind while the
 engine still reads it back as text.
@@ -98,6 +98,26 @@ Only `no_units`, `too_heavy` and `ok` are branched on today. The rest are for co
 **Checks for 4, 5 and 7:** the six worlds, their prompts and the act tour unchanged; a run paused and resumed in the middle of a day ends the same; the tables of messages and refusals
 from one run the same before and after.
 
+## Built (2 Jan, on `claude/body-mind-split`)
+
+`engine/results.py` holds the record, its list of kinds, its list of codes, the few makers and the few readers. Steps 4, 5 and 7 went in together: half the lines as records and half as words
+would have needed a reader for both.
+
+- **As proposed:** the fields; `do` as the one maker of an act's result; words unchanged; kept whole in the checkpoint.
+- **Every refusal in the engine has a code** (320): unclear 83, not_here 75, short 38, not_able 37, not_allowed 30, not_now 20, already 16, unknown 11, no_room 10. Where an act passes on a reason a helper
+  worked out, the code is the act's best single guess, so counts by code are good to a first look and no more.
+- **Different from the proposal:** the codes took no step of their own. A finished run's `turns.jsonl` keeps the words as they were and gains a list beside them, `outcomes`, so a reader of the words alone goes
+  on working. Runs made before are read by their words in one marked place, for analyses only.
+- **Into the mind:** the day's results are taken in when the day is closed, with their facts; what was said, told and rested is read from the facts.
+- **Guarded** (`tests/test_arch_results.py`): nothing in the engine or tools asks how a result's words begin; every refusal has a code; a result comes through a checkpoint the same.
+
+**Checked:** 12 bot worlds and the act tour the same in play; a run paused in the middle of a day and resumed ends the same; the tables of messages and refusals of three runs the same. Bots never misplace a
+field of a reply, so four worlds were also played with faked model replies that fill, overfill and misplace every field: 93 turns, about 2,950 lines, the same. The full suite had found a crash on just that path
+(a "say" put among the acts), which the bot worlds could not; it is mended.
+
+**Words still read, left on purpose:** what goes in the lasting list, and a household's rule on a sign (both read a mind's entries: the mind's step, and BG-1 stays open for them); `landgen/gates.py` asks whether gear can be
+made from a refusal's words, which no code says.
+
 ## Two fixes that come with it
 
 Both are pinned to the overhaul by Zach already, and both change play, so each is a pull request of its own after 5:
@@ -130,6 +150,7 @@ None for Zach before building. The codes' names are not shown to people.
 
 ## History
 
+- **2 Jan 2027, built:** the record, the readers, the codes and their checks, at Zach's word (DF-7); what differs is under "Built".
 - 2 Jan 2027: accepted in part: DF-7 (The results of acts are built now, by the session building the body and the mind).
 - **2 Jan 2027:** scoped at Zach's request from the code at 115e6968d. The shape `{ok, code, text, data}` is from the build plan and contracts.md; the order, the counts, the codes and the two
   fields left out are new.

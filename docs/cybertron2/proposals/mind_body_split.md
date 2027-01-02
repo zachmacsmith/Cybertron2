@@ -193,7 +193,9 @@ night announced any such death as hunger. How a fever is caught from others, and
 - The fields stay on the person's record and the mind's seven on theirs, behind the calls. Moving them would change the saved world for no gain in play.
 - Speech goes in by one call that answers how it reads now. The four marks of what has been shown already are in one place but not merged.
 
-**Left:** results of one's own acts going into the mind (waits on BG-1, done elsewhere); how a death is learned of (DG-3, changes play); the 73 reads round the gateway (LF-6); herds.
+**Since built:** results of one's own acts go into the mind with their facts ([act_results.md](act_results.md)).
+
+**Left:** how a death is learned of (DG-3, changes play); the 73 reads round the gateway (LF-6); herds.
 
 ### How a death is learned of (DG-3)
 
