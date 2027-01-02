@@ -44,6 +44,7 @@
 - [[OV-19 Propose to 37.4 and arch|Propose to 37.4 and arch (OV-19)]] (open)
 - [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]] (open)
 - [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]] (open)
+- [[OR-16 The instructions every new agent reads brought up to date with the…|The instructions every new agent reads brought up to date with the… (OR-16)]] (open)
 - [[OA-15 Revise the overhaul's first knot|Revise the overhaul's first knot (OA-15)]] (open)
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]] (open)
 - [[OA-14 Correct the build plan's seed steps|Correct the build plan's seed steps (OA-14)]] (open)

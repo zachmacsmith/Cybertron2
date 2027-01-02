@@ -26,6 +26,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - under it: [[LR-2 The records tooling's session registry|The records tooling's session registry (LR-2)]] (closed)
 - under it: [[LR-3 A thread has no log of reports|A thread has no log of reports (LR-3)]] (open)
 - under it: [[LR-24 A change to the rules checked by a fresh agent that does not see the…|A change to the rules checked by a fresh agent that does not see the… (LR-24)]] (open)
+- under it: [[OR-16 The instructions every new agent reads brought up to date with the…|The instructions every new agent reads brought up to date with the… (OR-16)]] (open)
 - under it: [[QR-1 Whether to adopt the unified three-layer enforcement architecture|Whether to adopt the unified three-layer enforcement architecture (QR-1)]] (closed)
 - under it: [[QR-2 Whether to enforce anti-overfitting mechanically in commit-check and…|Whether to enforce anti-overfitting mechanically in commit-check and… (QR-2)]] (closed)
 - under it: [[QR-3 Whether to finish the bot-rendered views rule|Whether to finish the bot-rendered views rule (QR-3)]] (closed)
@@ -65,6 +66,7 @@ design drafted 8 Dec 2026 (proposal + full builder specification in docs/review/
 - [[LR-2 The records tooling's session registry|The records tooling's session registry (LR-2)]]
 - [[LR-3 A thread has no log of reports|A thread has no log of reports (LR-3)]]
 - [[LR-24 A change to the rules checked by a fresh agent that does not see the…|A change to the rules checked by a fresh agent that does not see the… (LR-24)]]
+- [[OR-16 The instructions every new agent reads brought up to date with the…|The instructions every new agent reads brought up to date with the… (OR-16)]]
 - [[CR-1 Package cut and gate placement conflict between generator redesign|Package cut and gate placement conflict between generator redesign (CR-1)]]
 - [[Agents that register themselves, standing roles, and how agents use…|Agents that register themselves, standing roles, and how agents use…]]
 - [[The run harness, and the experiment as its own layer|The run harness, and the experiment as its own layer]]
