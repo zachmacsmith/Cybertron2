@@ -147,28 +147,28 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Births**
 
-- Children born in a run grow up without a goal (BC-34; engine, confirmed, large; has it: 0.1.0; does not have it: 0.1.1)
+- Children born in a run grow up without a goal (BC-34; engine, confirmed, large; has it: 0.1.0; fixed: 0.1.1)
 
 **Farming**
 
-- Ploughing a sown field destroys the crop (BC-35; engine, confirmed, large; has it: 0.1.0; does not have it: 0.1.1)
+- Ploughing a sown field destroys the crop (BC-35; engine, confirmed, large; has it: 0.1.0; fixed: 0.1.1)
 
 **Food**
 
-- Hungry people are not told a household rule kept the food back (BC-38; interface, confirmed, some; has it: 0.1.0; does not have it: 0.1.1)
-- A rule to keep some food back keeps too much (BC-39; engine, suspected, some; has it: 0.1.0; does not have it: 0.1.1)
+- Hungry people are not told a household rule kept the food back (BC-38; interface, confirmed, some; has it: 0.1.0; fixed: 0.1.1)
+- A rule to keep some food back keeps too much (BC-39; engine, suspected, some; has it: 0.1.0; fixed: 0.1.1)
 
 **Illness**
 
-- Rats cause sudden illness at full strength in every home (BC-36; engine, confirmed, some; has it: 0.1.0; does not have it: 0.1.1)
+- Rats cause sudden illness at full strength in every home (BC-36; engine, confirmed, some; has it: 0.1.0; fixed: 0.1.1)
 
 **Property**
 
-- Claiming someone's house or herd gives full rights to it (BC-37; engine, suspected, some; has it: 0.1.0; does not have it: 0.1.1)
+- Claiming someone's house or herd gives full rights to it (BC-37; engine, suspected, some; has it: 0.1.0; fixed: 0.1.1)
 
 **Travel**
 
-- Overloaded travellers can never set out (BC-40; engine, confirmed, some; has it: 0.1.0; does not have it: 0.1.1)
+- Overloaded travellers can never set out (BC-40; engine, confirmed, some; has it: 0.1.0; fixed: 0.1.1)
 
 ## Design questions the sweep raised (not faults)
 
@@ -198,4 +198,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:77343c1c95-->
+<!--made:985f9fa218-->

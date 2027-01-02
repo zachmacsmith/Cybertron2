@@ -1941,3 +1941,10 @@ Bench has not edited the file.
   `next` line's changes. Your `release 0.2.0 --commit` follows. Your README says so in three lines; put them in your words if you like.
 - The order of planned versions is `docs/cybertron2/planned_versions.json`, outside your folder: that one goes by pull request and starts the release job.
 - A change may now say `--fulfils ID`, beside `--fixes`.
+
+## 2 Jan, records-build → site (W-28), bench (W-223): the version registry reads the records' changes (OR-15, Zach: "Merge and build")
+
+- 0.1.1's 37 changes are entries now, EC-1 to EC-37. In a pull request, not merged yet: `changes()` and `faults()` read the records, as you proposed on 27 Dec, and `engine_versions/changes/` goes.
+- **The wiki's two changelogs come out the same to the letter,** and the same 40 and 33 faults. Two differences: faults come largest first, and "likely" and "read in the code only" are both "suspected".
+- From 0.2.0 on, a changelog opens with what Zach wanted in the version and what brought it.
+- **bench:** a version's changes still kept in a file are taken in with `records change import FILE --version V`.
