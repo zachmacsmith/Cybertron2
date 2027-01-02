@@ -90,6 +90,10 @@ class Craft:
 
 FINDINGS: dict = {}
 CRAFTS: dict = {}
+# The use of a thing comes with the thing (Zach, 2 Jan): {craft of using it: (craft of making it, the thing)}. Whoever can make one, or
+# has one in hand, can use it: there is nothing more to discover.
+USES = {"trap in water": ("wicker trap", "wicker trap"), "gill net": ("gill nets", "gill net"), "set line": ("set lines", "set line"),
+        "plough": ("wooden plough", "wooden plough")}
 
 
 class DiscoveryError(ValueError):
@@ -129,7 +133,7 @@ def check(findings=None, crafts=None, techniques=None) -> list:
             raise DiscoveryError(f"craft {t!r} is not in the engine")
         for x in (c.aim,) + c.always + tuple(y for s in c.one_of for y in s) + ((c.knack,) if c.knack else ()):
             known(x, t)
-    have, more = {f"craft:{t}" for t in T if t not in C}, True                     # can everything be reached from what all know
+    have, more = {f"craft:{t}" for t in T if t not in C and t not in USES}, True                     # can everything be reached from what all know
     while more:
         more = False
         ok = lambda al, one: all(x in have for x in al) and (not one or any(all(x in have for x in s) for s in one))
@@ -139,11 +143,15 @@ def check(findings=None, crafts=None, techniques=None) -> list:
             if i not in have and ok(f.always, f.one_of) and acts:
                 have.add(i)
                 more = True
+        for t, (m, _) in USES.items():
+            if f"craft:{t}" not in have and f"craft:{m}" in have:
+                have.add(f"craft:{t}")
+                more = True
         for t, c in C.items():
             if f"craft:{t}" not in have and ok((c.aim,) + c.always + ((c.knack,) if c.knack else ()), c.one_of):
                 have.add(f"craft:{t}")
                 more = True
-    lost = [i for i in F if i not in have] + [t for t in C if f"craft:{t}" not in have]
+    lost = [i for i in F if i not in have] + [t for t, (m, _) in USES.items() if f"craft:{m}" not in have and m not in C] + [t for t in C if f"craft:{t}" not in have]
     if lost:
         raise DiscoveryError(f"never reached: {', '.join(lost)}")
     band = {"plain": (3, 99), "usual": (3, 10), "rare": (2, 8), "very rare": (1, 5)}
@@ -227,6 +235,20 @@ def complete(w, name) -> list:
         KN._set(w, name, t, c.lands, "you worked it out")
         store(w, name)["log"].append({"day": w.d, "what": "craft", "id": t})
         out.append(f"You see now how it could be done, and can try it: {KN.label(t)}.")
+    return out + uses(w, name)
+
+
+def uses(w, name) -> list:
+    """What one can make, or has in hand, one can use."""
+    from cybertron2.engine import knowledge as KN, packs as PK
+    from cybertron2.engine.data import TECHNIQUES
+    from cybertron2.engine.here import Here
+    out, hands = [], Here(w, name).carried() if w.at(name) is not None else {}
+    for t, (maker, item) in USES.items():
+        if _done(w, name, t) or not PK.on(TECHNIQUES[t], w.packs) or not (holds(w, name, f"craft:{maker}") or hands.get(item, 0) > 0):
+            continue
+        KN._set(w, name, t, "capable", "it is plain from the thing itself")
+        out.append(f"You can see how it is used: {KN.label(t)}.")
     return out
 
 
@@ -336,7 +358,7 @@ def settle(w, today) -> dict:
     for name in w.agents_acting():
         if not w.s["people"][name]["alive"] or w.at(name) is None:
             continue
-        s, lines = store(w, name), []
+        s, lines = store(w, name), uses(w, name)
         s["recent"] = [r for r in s["recent"] if r[0] > w.d - BACK]
         from cybertron2.engine import knowledge as KN
         for t, c in crafts_live(w).items():                                        # a craft seen done or heard of: one knows it can be
@@ -590,7 +612,7 @@ def unheard(w, name) -> set:
                 by.setdefault(x, []).append(t)
     know, here = w.s["know"].get(name) or {}, _seen_goods(w, name) if w.at(name) is not None else set()
     built = {f for b in w.s["buildings"].values() for f, q in (b.get("fittings") or {}).items() if q}
-    return {x for x, ts in by.items() if all(t in CRAFTS and not know.get(t) for t in ts)} - here - built
+    return {x for x, ts in by.items() if all((t in CRAFTS or t in USES) and not know.get(t) for t in ts)} - here - built
 
 
 EXTRA = {"millstones": ("dressed millstones", "millstone"), "oven": ("stone oven",), "water wheel": ("water wheel and leat", "water mill", "leat", "mill you manage"),
@@ -687,6 +709,8 @@ def seed(w) -> None:
             if i not in FINDINGS:
                 raise DiscoveryError(f"discovery.start: no finding {i!r}")
             store(w, name)["found"][i] = {"day": -1, "how": "you have long had it in mind"}
+    for name in w.s["people"]:
+        uses(w, name)
 
 
 from cybertron2.engine.rows import discoveries as _ROWS  # noqa: E402

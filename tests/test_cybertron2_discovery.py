@@ -12,7 +12,7 @@ from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World
 
 SPECS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cybertron2", "specs", "discovery")
-THINGS = {"withybank": ("wicker trap", ("trap in water",)), "highbyre": ("cheese", ("cellar",)),
+THINGS = {"withybank": ("wicker trap", ()), "highbyre": ("cheese", ("cellar",)),
           "greenscar": ("copper tool", ("mine", "anvil", "charcoal", "smelt"))}
 
 
@@ -31,7 +31,7 @@ def test_every_craft_has_its_row_and_can_be_reached():
     D.check()
     packs = World(yaml.safe_load(open(os.path.join(SPECS, "highbyre_none.yaml")))).packs
     plain = {t for t, d in TECHNIQUES.items() if PK.on(d, packs) and not d.get("modifies") and not KN.basic(t, packs)}
-    assert not {t for t in plain if t not in D.CRAFTS}
+    assert not {t for t in plain if t not in D.CRAFTS and t not in D.USES}
 
 
 @pytest.mark.parametrize("key", THINGS)
@@ -117,3 +117,14 @@ def test_the_acts_are_of_the_pack_alone():
     spec["packs"] = ["wild", "water"]
     w = World(spec)
     assert '"consider"' not in told(w) and not V.verb_here(Here(w, "Hob"), "consider")
+
+
+def test_who_can_make_a_thing_or_has_one_can_use_it():
+    w = world("withybank")
+    assert KN.level(Mind(w, "Hob"), "trap in water") is None
+    find(w, "Hob", "wicker trap")
+    assert KN.level(Mind(w, "Hob"), "trap in water") == "capable"
+    w.s["people"]["Maud"].setdefault("holdings", {})["wicker trap"] = 1
+    if Here(w, "Maud").carried().get("wicker trap"):
+        D.uses(w, "Maud")
+        assert KN.level(Mind(w, "Maud"), "trap in water") == "capable"

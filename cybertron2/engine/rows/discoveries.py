@@ -52,11 +52,6 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
           A("fish by hand|item:fish", "You saw a fish nose into a gap in the roots and fail to back out", rep="same", when=("cover:water",), p=.12),
           X("shape:withies|try:the river|try:fish|try:water|break:wicker trap|join:withies"),
           leads=(("a thing goes in at a gap easily enough; what would stop it coming out?", "shape"), ("where does a fish turn, when it meets sticks?", "try")))
-    piece("fish_edges", "fish run by the bank at night", "Fish and eels move at night, close along the bank and through the narrow places.",
-          "where and when fish or eels move: at night, along the banks, through narrows and gaps; where to put something to meet them", "plain",
-          A("fish by hand|angle|cut withies|hay|guard the field", "As you stood by the water"), X("try:the river|try:water|leave:the river|leave:fish"),
-          S(r"fish|eel|river|water", "You marked the rings on the water toward dusk", p=.05), A("do:guard|do:gather", "In the half light by the water", when=("cover:water",), p=.08),
-          leads=(("where do the fish go, when nobody is at the water?", "leave"),))
     aim("aim_basket", "a basket", "Something to carry and keep things in could be woven out of rods.",
         "a container woven of rods to carry or hold loose things such as berries, fish, eggs; something better than arms full", "plain",
         A("forage|gather wild food|fish by hand|reap|firewood", "With your arms full"), W("", "When you could carry no more"), G("basket"),
@@ -74,16 +69,12 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
     craft("hurdle", "aim_hurdle", "rods_weave")
     aim("aim_wicker_trap", "a fish trap", "Something could lie in the water by itself and catch fish while everyone sleeps.",
         "a trap left in the water which catches fish or eels on its own, overnight, with nobody there; fishing without standing at it", "usual",
-        A("fish by hand|angle|snare|cut withies|guard the field", "After a long wait at the water for little"), G("wicker trap"), H("fish_edges", .03), H("rods_weave|funnel", .1),
+        A("fish by hand|angle|snare|cut withies|guard the field", "After a long wait at the water for little"), G("wicker trap"), H("rods_weave|funnel", .1),
         X("try:the river|try:water|leave:the river"), S(r"few fish|no fish|fish are (thin|few)", "You heard how poor the fishing was", p=.08),
         leads=(("must someone stand here all day for every fish?", "leave"),))
     knack("knack_wicker", "the turn of a trap's mouth", "You have the way of it: the inner mouth is woven tight and springy, its points just closing.",
           "how tight or springy to weave the funnel mouth of a fish trap so that it works; trying out a woven trap", "usual", X("shape:withies|try:water|join:withies"))
     craft("wicker trap", "aim_wicker_trap", "rods_weave", "funnel", knack="knack_wicker")
-    aim("aim_trap_water", "leaving traps in the water", "A trap could be sunk where the fish run, left for the night, and emptied by day.",
-        "setting a fish or eel trap in the water at the right spot overnight and coming back for what is in it", "plain",
-        A("wicker trap|fish by hand|snare|cut withies", "With the water before you"), G("wicker trap"), H("aim_wicker_trap", .15), H("fish_edges", .05))
-    craft("trap in water", "aim_trap_water", "fish_edges", "funnel")
     aim("aim_keep_box", "a keep box", "Fish could be kept alive in the water, in a box of wicker, until they are wanted.",
         "a wicker box sunk in the water to keep caught fish alive and fresh", "usual",
         A("fish by hand|salt fish|angle", "With more fish than could be eaten"), A("fish by hand", "You left a fish penned in a pool, and found it living the next day", rep="same", p=.06),
@@ -95,7 +86,7 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
           X("try:the river|try:water|join:stakes"), leads=(("if half the water were shut, where would they all go?", "try"),))
     aim("aim_weir", "a fish weir", "A fence across the river could turn all the fish into traps at its gap.",
         "a great fence of stakes and wattle across the river with traps in its gap to take the whole run of fish", "rare",
-        A("fish by hand|trap in water|fence", "Looking across the water"), H("narrows_gather", .06), H("aim_trap_water|fish_edges", .02), X("try:the river|try:water"))
+        A("fish by hand|trap in water|fence", "Looking across the water"), H("narrows_gather", .06), H("aim_wicker_trap", .02), X("try:the river|try:water"))
     knack("knack_weir", "staking a river bed", "You have the way of it: the stakes go in leaning upstream, close set, the wattle let down to the bed.",
           "how to set stakes firmly in a river bed against the current for a weir", "rare", X("try:the river|try:water|join:timber|join:stakes"))
     craft("weir", "aim_weir", "narrows_gather", "funnel", "rods_weave", knack="knack_weir")
@@ -115,18 +106,10 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
     knack("knack_net", "an even mesh", "You have the way of it: every knot over the same flat stick, so all the squares are of one size.",
           "how to knot a net evenly, all meshes the same size, with a gauge", "usual", X("join:cord|shape:cord"))
     craft("gill nets", "aim_gill_make", "mesh", "sinks_floats", knack="knack_net")
-    aim("aim_gill_set", "setting a net by night", "A net could stand in the open water from dusk to morning.",
-        "setting a net across open water at dusk and lifting it in the morning", "usual",
-        A("gill nets|trap in water|fish by hand", "At the edge of the deep water"), H("aim_gill_make", .1), H("fish_edges", .02), G("gill net"))
-    craft("gill net", "aim_gill_set", "fish_edges", "sinks_floats")
     aim("aim_dip_net", "a dip net", "A bag of mesh on a pole could lift fish out at the bank.",
         "a small hoop net on a pole for scooping fish up at the edge", "plain",
         A("fish by hand|angle|cut withies", "As a fish slid through your fingers"), H("mesh", .15), G("dip net"), X("join:cord|try:water"))
     craft("dip net", "aim_dip_net", "mesh", "rods_weave")
-    aim("aim_set_line", "a line left overnight", "A long line with many baited hooks could be left in the water while one sleeps.",
-        "a line with many hooks or baits set in the water overnight and lifted in the morning", "plain",
-        A("angle|hand line|bone hook|fish by hand", "Sitting over one hook"), G("set line"), H("fish_edges", .06), X("leave:hand line|leave:the river|try:water"))
-    craft("set line", "aim_set_line", "fish_edges")
     aim("aim_bird_net", "netting birds", "Birds come down to others of their kind, and a net could be lying there.",
         "catching birds or wildfowl with nets spread where they land, and decoys", "rare",
         A("fish by hand|hunt the wild|pest work|guard the field", "As the birds came down together"), H("mesh", .03), S(r"duck|geese|goose|fowl|flock|birds", "You watched a flock settle", p=.03), X("try:birds|leave:bread|leave:grain"))
@@ -363,10 +346,6 @@ def fill(F, C, Finding, Craft, Trigger, Lead):
     knack("knack_share", "the set of the blade", "You have the way of it: the blade goes in at a slant, and a board behind it lays the sod over.",
           "the angle and shape of a plough's blade and board", "rare", X("shape:timber|try:field|shape:copper"))
     craft("wooden plough", "aim_plough", "turned_soil", "metal_beats", "craft:smelt", knack="knack_share")
-    aim("aim_ploughing", "ploughing with oxen", "Two oxen side by side could draw a plough, and do in a day what takes a week.",
-        "working a field with a pair of yoked oxen and a plough", "usual",
-        A("wooden plough|dig a strip|harness|herd", "As you looked from the oxen to the field"), H("aim_plough", .1), H("shoulder_pull|turned_soil", .05), G("wooden plough"), X("try:ox|try:oxen"))
-    craft("plough", "aim_ploughing", "shoulder_pull", "turned_soil")
     piece("water_falls", "water goes by the lowest way", "Standing water leaves by any cut lower than itself.",
           "water drains away through a ditch or channel dug lower than it", "plain",
           A("dig a strip|clear the leat|weed|hoe", "As your trench filled and ran"), S(r"flood|wet ground|standing water|waterlogged|rain", "You saw where the puddle found its way out", p=.08), X("try:field|break:ground|try:water|wet:ground"), leads=(("where would this water go, if it were let?", "try"),))
