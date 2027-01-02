@@ -411,6 +411,9 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QD-12~~<!--r:f9c721--> | **(Closed 2 Jan: DD-11.)** **The wheel: one skill, two sizes, bound with nothing, rawhide or copper; greased with tallow, loads tied with cord; and a spinning wheel** | | agent-D |
 | ~~QD-13~~<!--r:1015b6--> | **The list of what one can do at each place shows outdoor work only, beside the full list of crafts: whether to drop it and say what the place has instead** | | agent-D |
 | QD-14<!--r:3c10ca--> | **Whether one ox can pull the ox cart alone with a smaller load, 200 kg against 350 for two** | | agent-D |
+| QG-1<!--r:a498e4--> | **Which of three ways the body and the mind are brought behind one interface** | | bodymind |
+| QG-2<!--r:4ed211--> | **Whether people simply know what is in their own home while they are in it, or must notice it** | | bodymind |
+| QG-3<!--r:6bb11e--> | **Whether every death is announced to those there and to the household, whatever its cause** | | bodymind |
 
 ## Offers and promises
 
