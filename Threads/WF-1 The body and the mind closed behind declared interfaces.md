@@ -20,6 +20,7 @@ started
 
 ## Where
 - `docs/cybertron2/proposals/mind_body_split.md`
+- session_017gFJ7Qju5ab1j1W91jWW46
 
 
 ## Linked
