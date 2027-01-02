@@ -367,12 +367,18 @@ something? ... How do tallow, hides and cord fit in here?"
 |---|---|---|---|
 | none, plain wood | nothing | about 8 | a barrow, or a cart used now and then |
 | rawhide, shrunk on | 0.5 hide | about 20; half that in the wet | regular use where there are cattle |
-| copper studs and pins | 1 copper | about 60 | heavy use, and wet roads |
+| copper rim | **2 copper**, 1.5 of it got back when the rim wears out | about 60 | heavy use, and wet roads |
 
-- A large wheel takes twice the binding. A worn binding can be renewed; the wood need not be.
+- A large wheel takes twice the rawhide, or 8 copper (6 got back). A worn binding can be renewed; the wood need not be.
 - A worn wheel shows it ("the rim is splitting"). If it breaks on the way, that is the "a wheel breaks" of §2. Bad roads wear wheels faster.
-- **Why all three stay in use:** 1 copper costs about 7 units to mine and smelt, besides charcoal and wood, so a copper pair is about 17 units of work and a plain pair about 2. Copper pays for those who haul most.
+- **How much copper.** A copper is 1 kg. A rim for a wheel 60 cm across, 3 cm wide and 3 mm thick weighs about 1.5 kg; for an ox cart's, 120 cm, 5 cm and 5 mm, about 8. So the first figure, 1 copper, was too little. Less than that is
+  only nails, which hold a wheel together and do not save its rim.
+- **Why all three stay in use.** 1 copper takes about 7 units to mine and smelt. A pair of small copper rims is 4 copper, about 28 units: as much as a good deal of stock. A plain pair is about 2 units, and breaks seven times as often;
+  each break can cost a day. Worn copper is melted down again, so a rim is wealth one rolls on: it can be traded, or stolen. An ox cart's pair is 16 copper, about 112 units, against some 78 units of walking saved in each full trip.
 - A spoked wheel (lighter, harder to make) is for later.
+
+**Hide is not leather.** The engine's hide is a raw skin, dried, not tanned. That is right for binding: rawhide goes on wet, shrinks as it dries and grips hard, and it softens again when soaked. Leather does not shrink so. Tanning is planned
+with the hunting and resources build (L-111: tan pits, bark). When it comes, leather takes over where things must bend and get wet: harness, straps, bellows, boat covers. Until then these are rawhide, as the harness is now.
 
 **Where each material comes in**
 
@@ -381,7 +387,7 @@ something? ... How do tallow, hides and cord fit in here?"
 | **tallow** (4 from a cow or ox killed) | lights only | grease for the axle, about 0.05 a trip; sealing a hide boat | without grease wheels wear twice as fast, and squeal: heard before the cart is seen |
 | **hide** (3.5 to 4 from a cow or ox) | packs, bedrolls, tents, harness, bellows | binding wheels; the ox cart's harness; a boat's skin | used up as bindings wear |
 | **cord** (spun from flax, or twisted from bark) | lines, nets, snares, sacks | tying down a load; rope for pulleys, boats and towing | a load not tied is twice as likely to spill |
-| **copper** | tools, ploughs, coin | studs, pins, boat nails | each wheel is a tool or 10 coins not made |
+| **copper** | tools, ploughs, coin | rims, boat nails | a pair of small rims is 4 tools, or 40 coins, not made |
 
 Only cattle give hides and tallow, and only when killed, so both compete with keeping the animal.
 
@@ -390,15 +396,22 @@ Reeve and Tiller houses. So a good cart
 draws on three or four kinds of household with no change to the world: wheels and frame, copper, and hide and tallow from those with cattle. Cord can also be twisted by hand from bark (`twist cord`), so the flax spinners matter only
 where a lot of it is wanted, as for rope.
 
-**What else a wheel does**
+**What else a wheel does** (rewritten 2 Jan after Zach asked for each to be detailed and compared)
 
-| Use | Unlocks | When |
-|---|---|---|
-| **spinning wheel** | cord several times faster. Cord is slow now (1 unit's batch of retted flax gives an eighth of its weight), and nets, sacks and rope all wait on it | with the wheel |
-| **pulley, windlass** | lifting beams, stone, water from a well | after rope |
-| **water wheel, ox mill** | in the engine already, made whole; could later be built by those who make wheels | later |
-| **potter's wheel** | nothing until there is pottery (put off) | later |
-| **gears** | machines: better mills, hoists, clocks | towns |
+| Use | Unlocks | Ties to | Needs first | Who gains, who is needed | Verdict |
+|---|---|---|---|---|---|
+| **Barrow, handcart, ox cart** | weight over distance | hauling at home (DD-8), roads (DD-9), harvest, quarry, mine | DD-8 | everyone who moves bulk; wheelmaker, smith, cattle houses | **first** |
+| **Spinning wheel** | cord about 3 times faster: 0.125 kg a unit now, perhaps 0.4. A gill net's cord falls from 8 units to under 3, a sack's from 5 to 2 | flax, nets, sacks, rope, boats | nothing | fishers and flax growers; the wheelmaker. Saves its own cost after about 1 kg of cord | **first** |
+| **Windlass and pulley** | lifting one thing too heavy for the people there; upper floors; longer bridge spans; ore and water from deep | buildings, bridges, mine, wells (L-23) | single heavy things to exist; rope | builders; rope makers and wheelmaker; several people to turn it | **second,** with bridges |
+| **Water-driven saw** | planks: boats, decks, floors with less timber | the river, the mill's gap, boats | boats or planks to be wanted | whoever holds the river site, in conflict with weir and mill | third, strong |
+| **Water-lifting wheel** | fields above the river watered in a dry spell | irrigation (L-10), river state, shared water | irrigation | the farmers on one channel: who gets water when | third, strong; waits on irrigation |
+| **Water-driven bellows or hammer** | more copper from a smelting, less charcoal | smelting | demand for more copper | the smith and the river's holder | later |
+| **Grindstone** | copper tools last longer, perhaps half as long again | tool wear | nothing | anyone with a copper tool; stone worker | cheap, small; optional |
+| **Mills built by wheelmakers** | nothing new: the mills exist | water wheel, ox mill | nothing | adds a skill to a build of 250 units | only a dependence; not worth it alone |
+| **Potter's wheel** | pots faster | pottery (W-91), put off | pottery | potters | with pottery |
+| **Gears, clocks** | machines | towns | much | towns | far later |
+
+- **The two river-driven ones are the most interesting later:** they give the river more rivals, beside fish, grinding and boats.
 
 **A limit.** At today's traffic few wheels would be sold: the two Wealdmarch runs had 129 cart trips between them, so one copper pair would outlast most carts' use. Demand comes from hauling at home (DD-8), barrows and spinning wheels.
 So the wheel should come with DD-8, not before it.
@@ -458,6 +471,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 - 2 Jan 2027, later: **Zach agreed** to hauling at home (DD-8) and the roads (DD-9). He asked whether the sled is worth it and what else is: section added; the author now advises against the sled.
 - 2 Jan 2027, later: Zach: physical things, not ways of using them (DD-10), and making can be what joins people. "Which means of transport" rewritten: the wheel, boats, lifting gear.
 - 2 Jan 2027, later: Zach: wheels as a skill, kinds of wheel, other uses, and where tallow, hides and cord fit. "The wheel" added.
+- 2 Jan 2027, later: Zach: is hide treated; more copper in a strong wheel; compare the other uses. Copper raised from studs (1) to a rim (2, or 8 for an ox cart) that can be melted down again; uses compared.
 
 ## Sources
 
