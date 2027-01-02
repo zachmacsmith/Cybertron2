@@ -15,3 +15,7 @@ The founders start with a goal in their memory. Children born later were never g
 
 ## Linked
 - parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[EC-22 They are now given their mother's|They are now given their mother's (EC-22)]]

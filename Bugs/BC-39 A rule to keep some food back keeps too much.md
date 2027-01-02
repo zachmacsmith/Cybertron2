@@ -15,3 +15,7 @@ A household rule to keep at least 100 grain held back 100 of each kind of grain,
 
 ## Linked
 - parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[EC-27 It now counts all kinds together|It now counts all kinds together (EC-27)]]

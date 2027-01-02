@@ -15,3 +15,7 @@ A plough or hoe used on a field with a growing crop dug the crop in, even with b
 
 ## Linked
 - parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[EC-23 Bare ground is now broken first, and a growing crop only when asked|Bare ground is now broken first, and a growing crop only when asked (EC-23)]]

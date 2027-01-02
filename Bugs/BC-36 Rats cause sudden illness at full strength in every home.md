@@ -15,3 +15,7 @@ The chance of dying suddenly from illness rises with rats near the food stores. 
 
 ## Linked
 - parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[EC-24 The scale now fits the number of rats these worlds have|The scale now fits the number of rats these worlds have (EC-24)]]

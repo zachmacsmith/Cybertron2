@@ -27,6 +27,7 @@ conversation (24 Nov: "The point of the redesign was about only showing people t
 - [[W-109 The prompt's interface restored|The prompt's interface restored (W-109)]]
 - [[W-202 World 0 live runs|World 0 live runs (W-202)]]
 - [[L-204 D5-2's 'every technique with what it does' not met|D5-2's 'every technique with what it does' not met (L-204)]]
+- [[EC-20 The list of acts says how much a person can carry, and what a basket…|The list of acts says how much a person can carry, and what a basket… (EC-20)]]
 - [[Each craft's lines by familiarity|Each craft's lines by familiarity]]
 - [[Brief each craft's lines by familiarity (W-205)|Brief: each craft's lines by familiarity (W-205)]]
 - [[Monocultural benchmark worlds small founders, large land, long runs|Monocultural benchmark worlds: small founders, large land, long runs]]

@@ -25,3 +25,4 @@ conversation (28 Nov: "Fix the claim hole yourself, then run 10 days with sonnet
 - [[Q-232 The claim hole|The claim hole (Q-232)]]
 - [[W-211 Marchwater's first runs|Marchwater's first runs (W-211)]]
 - [[W-215 The craft comparison's third arm|The craft comparison's third arm (W-215)]]
+- [[EC-19 When a household dies out, what it held is free for anyone to claim|When a household dies out, what it held is free for anyone to claim (EC-19)]]

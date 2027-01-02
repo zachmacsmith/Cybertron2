@@ -18,5 +18,6 @@ A household rule such as keeping seed for sowing could stop a person eating. The
 
 
 ## Mentioned by
+- [[EC-26 The rule is now named|The rule is now named (EC-26)]]
 - [[Leads what the checks find, sorted into the bug register by an…|Leads: what the checks find, sorted into the bug register by an…]]
 - [[83. Twenty rules written blind from the wiki what they found, and…|83. Twenty rules written blind from the wiki: what they found, and…]]

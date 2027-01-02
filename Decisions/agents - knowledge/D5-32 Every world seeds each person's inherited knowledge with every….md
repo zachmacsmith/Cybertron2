@@ -28,6 +28,8 @@ conversation (14 Dec: "Also change it so that all worlds have seeded inherited k
 - [[D5-17 In the bicultural worlds a person is not told which households belong…|In the bicultural worlds a person is not told which households belong… (D5-17)]]
 - [[D5-34 The engine carries a version|The engine carries a version (D5-34)]]
 - [[W-226 Overnight 14 Dec|Overnight 14 Dec (W-226)]]
+- [[EC-17 Everyone starts out knowing every household, where it lives and which…|Everyone starts out knowing every household, where it lives and which… (EC-17)]]
+- [[EC-18 A child born in the run knows the households its mother knew|A child born in the run knows the households its mother knew (EC-18)]]
 - [[The third bicultural worlds a ladder (Twinmere, Fairwater…|The third bicultural worlds: a ladder (Twinmere, Fairwater…]]
 - [[The engine's version, recorded with every run|The engine's version, recorded with every run]]
 - [[Every household known, and which people each is of|Every household known, and which people each is of]]

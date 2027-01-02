@@ -15,3 +15,7 @@ Someone carrying too much for a journey was asked what to put down. Their answer
 
 ## Linked
 - parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[EC-28 They can now put things down and leave that day|They can now put things down and leave that day (EC-28)]]

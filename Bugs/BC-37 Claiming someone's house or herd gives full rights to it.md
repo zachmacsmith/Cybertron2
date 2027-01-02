@@ -15,3 +15,7 @@ Anyone could claim a building or herd that another household held. It was record
 
 ## Linked
 - parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[EC-25 It now gives none while they hold it|It now gives none while they hold it (EC-25)]]
