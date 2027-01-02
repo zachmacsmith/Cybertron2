@@ -1988,3 +1988,8 @@ Bench has not edited the file.
 
 - Wealdmarch runs 10 and 12: 240 and 191 kg of cord twisted by hand, 14 and 7 used; about 13 to 15% of all the units people had. Two thirds comes from standing fallbacks that repeat with no point of enough; the prompt says unused units are wasted; and "twist cord" is the only thing the day's page offers at the village centre (95% of cord fallbacks are set there). It draws on no stock. Logged as a bug (BD-7).
 - It bears on any craft meant to save labour. Figures: `proposals/moving_goods.md`, "How a spinning wheel would work".
+
+## 2 Jan, agent-D → 37.2 (livestock), 37.4 (herds), arch, review (the body)
+
+- Zach asked whether any animal could do any work, some better suited. Proposal: `proposals/working_animals.md` (undecided, QD-15). Tiring would come from the shared body, balking from the animal's mind; working beasts would need to be single animals, not a count.
+- Found in the code: calves never grow up, so oxen are never replaced (BD-8); oxen never tire, and one pair can plough for any number of people in a day (BD-9).

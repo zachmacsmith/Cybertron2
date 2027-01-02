@@ -410,7 +410,8 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QD-11~~<!--r:c71759--> | **(Closed 2 Jan: Zach: 'This could be good', and asked for the wheel's design; the order after it (boats, lifting gear) as recommended.)** **Which means of transport come next: carrying for others, lifting together and a shared cart, with no sled** | | agent-D |
 | ~~QD-12~~<!--r:f9c721--> | **(Closed 2 Jan: DD-11.)** **The wheel: one skill, two sizes, bound with nothing, rawhide or copper; greased with tallow, loads tied with cord; and a spinning wheel** | | agent-D |
 | ~~QD-13~~<!--r:1015b6--> | **The list of what one can do at each place shows outdoor work only, beside the full list of crafts: whether to drop it and say what the place has instead** | | agent-D |
-| QD-14<!--r:3c10ca--> | **Whether one ox can pull the ox cart alone with a smaller load, 200 kg against 350 for two** | | agent-D |
+| ~~QD-14~~<!--r:aa81f3--> | **(Closed 2 Jan: DD-12.)** **Whether one ox can pull the ox cart alone with a smaller load, 200 kg against 350 for two** | | agent-D |
+| QD-15<!--r:54ce41--> | **Whether any animal may do any work its strength allows, so that a cow can pull a cart or a plough, worse than an ox** | | agent-D |
 
 ## Offers and promises
 
@@ -823,4 +824,5 @@ flagged; strike it through when it is built or decided.
 | LF-7<!--r:06a151--> | **Noticing drawn for each sign on its own, so a new sign does not change what else is noticed**: Zach, 2 Jan: 'I agree to pin the 3 things'. Today one sequence of draws serves each person each day (perceive.py). Keyed by person, day and sign instead; changes what people notice once, so it is re-blessed (architecture_overhaul.md section 14). | | | | review |
 | LF-8<!--r:c6e896--> | **One record of what the engine skips, defaults or refuses, so nothing fails silently**: Zach, 2 Jan: 'I agree to pin the 3 things'; 24 Nov: 'there is no unified error logging'. QA-37's design: a journal table with a small fixed vocabulary, never in the world's state or a prompt. | | | | review |
 | LD-6<!--r:22d69f--> | **One list of actions: each place says what is there (nettles, dead wood, a hearth) instead of a partial list of what one can do; tried on Haiku first** | | | the version after the overhaul | agent-D |
+| LD-7<!--r:aa1a5f--> | **Hauling heavy bulk at home (DD-8) and the barrow: not needed yet, built after handcarts and ox carts on the roads** | | | roads and carts between villages being in play | agent-D |
 | LF-9<!--r:9ed5f0--> | **A fever with causes, a course of some days, signs, and ways to answer it, in place of the random deaths**: Zach, 2 Jan. What he decided and what is open: proposals/fever.md. Built after the body's interface (mind_body_split.md step 2), as its test. | | | | bodymind |
