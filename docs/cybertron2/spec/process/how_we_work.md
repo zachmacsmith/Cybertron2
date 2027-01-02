@@ -13,7 +13,7 @@ decision, or the rule it was first written in. A new process decision is added h
 - D2-233: one tool records them (`tools/records.py`) with a skill beside it; only what outlives the turn is recorded; one event is one call; the records go in the work's commit.
 - D2-234: documents are nodes in the same web, with a summary, threads and area; a query shows the node in full, its links one line each, nothing further; freshness against the links; orphans, dead ends and stale summaries checked.
 - D2-236: every resolution names who made it (Zach, agent, default, relayed); an agent may resolve the obvious, marked as its own; the last three are provisional until Zach confirms; any item may be marked to revisit; a thread closes only when its open items are moved, closed or marked; decisions stay live by area.
-- CLAUDE.md (Zach, 9 Nov): everything started gets a row first ("every time we start on something new it has to be added to the currently working and we can track how large the unfinished work goes"); stopped work says what is done and left; finished work moves to Done; questions go to OPEN; later work is flagged with what it waits on.
+- CLAUDE.md (Zach, 9 Nov): everything started is recorded first, with the tool ("every time we start on something new it has to be added to the currently working and we can track how large the unfinished work goes"); stopped work says what is done and left; questions are asks; later work says what it waits on.
 
 ### Asking Zach, and showing him things
 - D2-254: everything shown to Zach names each question, proposal, thread or decision by a short plain description of what it is, with its id in brackets after it, never a bare id.
@@ -29,7 +29,7 @@ decision, or the rule it was first written in. A new process decision is added h
 
 ### What waits on Zach's word
 - README rule 10 (Zach, 29 Oct): nothing is built until Zach asks for it to be built; a decision recorded is not permission to build it.
-- Carried by the sessions, not yet in Zach's own words (to confirm, OPEN Q-67): live runs only on his go; publishing to Hugging Face only on his go; run logs kept out of the repository.
+- Carried by the sessions, not yet in Zach's own words (to confirm, Q-67): live runs only on his go; run logs kept out of the repository. Publishing runs: D5-27, below.
 
 ### Where things go
 - docs/cybertron2/README.md: the layers (spec for what is decided, proposals for what is thought, session notes for long material, OPEN for asks and later work, WORK for what is in hand), the path of an idea, retrospective proposals for what is built first.

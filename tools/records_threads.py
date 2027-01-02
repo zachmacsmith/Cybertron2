@@ -32,12 +32,12 @@ ID = re.compile(r"\b(" + R.ID_RE + r")\b")
 SKIP = re.compile(r"docs/cybertron2/(OPEN|WORK|DECISIONS)\.md$|docs/coord/BOARD\.md$|docs/cybertron2/items/")
 DONE = re.compile(r"(?i)^\W*(?:all )?(?:done|finished|complete[d]?|nothing left)\b(?!\s*(?:when|if|once|:?\s*nothing))")
 
-GUESSED = " [on this thread by a model's guess]"
 
 SCHEMA = """
 create table entries(id text primary key, at text, thread text, type text, line text, text text, placed text, agent text,
                      on_main int, commits text);
 create table entry_threads(entry text, thread text);
+create table sorted(entry text, thread text, was text, at text, sure text, rests text, why text, batch text);
 create table files(entry text, how text, path text);
 create table changes(entry text, at text, item text, field text, value text);
 create table items(id text primary key, kind text, title text, state text, owner text, by text, created text, body text,
@@ -51,7 +51,8 @@ create virtual table search using fts5(id, kind, title, text);
 """
 FIELDS = """entries: one row per thing that happened. id is a commit's first 8 characters or an item's id; type is build, fix, check, design,
   decision, run, record, upkeep, for items thread, ask, offer, deferred, conflict,
-  and for a run on the Hub published run (its id is its name); placed is trailer, subject, files (a guess), item, run, run guessed or none
+  and for a run on the Hub published run (its id is its name); placed is trailer, subject, files (a guess), model, item, run, run guessed or none
+sorted: what a model put on a thread afterwards, commits and items, and was: the thread it was on before. In no other table of placings, so nothing is worked out from it
 entry_threads: every thread an entry is on.   files: how is A, M or D.   changes: what a commit set in an item (state, next, by)
 items: every item on any branch; branch is empty for those here; fields is the whole head as JSON (json_extract(fields,'$.source'))
 links: src, edge, dst (parent, waits_on, relates, decides, replaces, ...)
@@ -65,9 +66,9 @@ def _stamp() -> str:
     d = os.path.join(R.ROOT, "docs", "cybertron2", "flags")
     st = [os.stat(os.path.join(f, n)) for f in (R.ITEMS, d) if os.path.isdir(f) for n in os.listdir(f)]
     import hashlib
-    import records_history
     import records_runs
-    st += records_history.stamp()
+    import records_sort
+    st += [os.stat(p) for p in (records_sort.PLACED,) if os.path.exists(p)]
     st += [os.stat(f) for f in records_runs.FILES if os.path.exists(f)]
     raw = R.git("for-each-ref") + R.git("rev-parse", "HEAD") + str(R.TODAY) + str((len(st), sum(s.st_size for s in st), max(s.st_mtime_ns for s in st))) \
         + str(os.path.getmtime(os.path.abspath(__file__)))
@@ -168,13 +169,17 @@ def build(c):
     of = {h: r for r in rows for h in r["commits"]}
     # placing: trailer, subject, files
     votes: dict = {}
-    import records_history
-    put = records_history.moved()
+    import records_sort
+    put, model = records_sort.by_hand(), records_sort.by_model()
     for r in rows:
         r["placed"] = "trailer" if r["threads"] else "none"
         right = next((put[h[:8]] for h in r["commits"] if h[:8] in put), "")
         if right:                                             # filed wrong, and put right by hand (records place)
             r["threads"], r["placed"] = [right], "trailer"
+        late = next((model[h[:8]]["thread"] for h in r["commits"] if h[:8] in model), "")
+        if late:                                              # a model's placing, kept apart: it is no vote for where its files belong
+            r["threads"], r["placed"], r["late"] = [], "model", late
+            continue
         if not r["threads"]:
             ids = [i for i in ID.findall(r["subj"]) if i[0] == "W"]
             if ids:
@@ -184,7 +189,7 @@ def build(c):
                 if not SKIP.match(f[-1]):
                     votes.setdefault(f[-1], collections.Counter())[t] += 1
     for r in rows:
-        if r["threads"]:
+        if r["threads"] or r["placed"] == "model":
             continue
         n = collections.Counter()
         day = str(dt.date.fromtimestamp(r["at"]) + dt.timedelta(days=7))
@@ -204,7 +209,7 @@ def build(c):
         line = re.sub(r"^\w+ " + R.ID_RE + r": (?:" + R.ID_RE + r": )?", "", r["subj"]) if m else r["subj"]
         when = dt.datetime.fromtimestamp(r["at"], dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
         r["when"], r["id"] = when, i
-        ents.append((i, when, (r["threads"] or [""])[0], typ, line, clean(r["body"]), r["placed"], r["agent"], int(r["main"]),
+        ents.append((i, when, (r["threads"] or [r.get("late", "")])[0], typ, line, clean(r["body"]), r["placed"], r["agent"], int(r["main"]),
                      json.dumps(sorted({h[:8] for h in r["commits"]}))))
         et += [(i, t) for t in dict.fromkeys(r["threads"])]
         fl += [(i, f[0][0], f[-1]) for f in r["files"]]
@@ -221,24 +226,25 @@ def build(c):
     when = {r["id"]: r["when"] for r in rows}
     changes = [(e, when[e], i, f, v) for e, d in ch.items() if len({i for i, _ in d}) <= BULK for (i, f), v in d.items()]
     # the items, each an entry on its parent thread
-    links = []
-    guess = records_history.guessed()
+    links, found = [], [r["id"] for r in rows if r["placed"] == "model"]
     for i, it in items.items():
         for e in R.EDGES:
             links += [(i, e, o) for o in R.as_list(it.get(e))]
         links += [(i, e, b) for e in ("fixes", "fulfils") for b in R.as_list(it.get(e))]
         up = [i] if it.get("kind") == "thread" else [p for p in R.as_list(it.get("parent")) if p[:1] == "W"]
-        by_guess = not up and it.get("kind") != "thread" and guess.get(i)
-        up = [by_guess] if by_guess else up
+        late = it.get("kind") != "thread" and i in model and (not up or model[i]["thread"] in up) and model[i]["thread"]      # its own parent, set since, is what counts
         day = str(it.get("created") or R.iso(str(it.get("started", ""))) or R.iso(str(it.get("date", ""))) or "")
-        ents.append((i, day, (up or [""])[0], "decision" if it.get("kind") == "decision" else it.get("kind", ""), R.title_of(it) + (GUESSED if by_guess else ""), "", "item",
+        ents.append((i, day, (up or [late or ""])[0], "decision" if it.get("kind") == "decision" else it.get("kind", ""), R.title_of(it), "", "item",
                      it.get("owner", ""), int(not it["_branch"]), "[]"))
-        et += [(i, t) for t in up]
+        et += [(i, t) for t in up if t != late]
+        if late:
+            found.append(i)
     import records_runs
     es, ts = records_runs.entries()
     ents, et = ents + es, et + ts
     c.executemany("insert into entries values(?,?,?,?,?,?,?,?,?,?)", ents)
     c.executemany("insert into entry_threads values(?,?)", et)
+    c.executemany("insert into sorted values(?,?,?,?,?,?,?,?)", [x for x in records_sort.table(items) if x[0] in {*found}])
     c.executemany("insert into files values(?,?,?)", fl)
     c.executemany("insert into changes values(?,?,?,?,?)", changes)
     c.executemany("insert into links values(?,?,?)", links)
@@ -348,11 +354,17 @@ def cut(s, n) -> str:
 
 def row(e, n=130) -> str:
     """id, when, type, line; ~ marks a placing that was guessed."""
+    import records_sort
     i, at, typ, line, placed = e
-    return f"  {at[5:10]} {i:<9}{'~' if placed in ('files', 'run guessed') else ''}{typ}: {cut(line, n)}"
+    return f"  {at[5:10]} {i:<9}{'~' if placed in ('files', 'run guessed') else ''}{typ}: {cut(line, n)}{records_sort.mark(i)}"
 
 
 ROW = "e.id, e.at, e.type, e.line, e.placed"
+
+
+def both(c, t, more="") -> list:
+    """Everything shown on a thread, oldest first: its own entries, and those a model sorted here afterwards, which `row` marks."""
+    return c.execute(f"select {ROW} from entries e where e.id in (select entry from entry_threads where thread=? union select entry from sorted where thread=?) {more} order by e.at, e.id", (t, t)).fetchall()
 
 
 def resolve(c, x) -> tuple:
@@ -416,8 +428,9 @@ def cmd_open(x, depth="page", rest=()) -> int:
     if what == "item":
         return _open_item(c, i)
     if depth == "entries":
-        es = c.execute(f"select {ROW} from entries e join entry_threads t on t.entry=e.id where t.thread=? order by e.at desc", (i,)).fetchall()
-        return cap([f"{i}: {len(es)} entries, newest first"] + [row(e, 100) for e in es],
+        es = both(c, i)[::-1]
+        late = c.execute("select count(*) from sorted where thread=?", (i,)).fetchone()[0]
+        return cap([f"{i}: {len(es)} entries, newest first" + (f"; {late} of them sorted here afterwards by a model" if late else "")] + [row(e, 100) for e in es],
                    f"All: open {i} entries all", 10 ** 6 if "all" in rest else WORDS)
     return _open_thread(c, i)
 
@@ -435,6 +448,7 @@ def _open_thread(c, i) -> int:
            f"  {state}: {why}" + (f"  [the record says {typed}]" if differs(typed, state) else "")
            + (f"  [only on the branch {r[0]}]" if r[0] else "")]
     import records_flags
+    import records_sort
     out[1:1] = records_flags.on_thread(i)
     body = R._body_md({"body": r[1], "title": title})
     if body:
@@ -450,11 +464,11 @@ def _open_thread(c, i) -> int:
     for kind, label in (("ask", "open questions"), ("offer", "open offers"), ("deferred", "put off"), ("thread", "threads under it")):
         ks = [k for k in live if items[k]["kind"] == kind]
         if ks:
-            out.append(f"  {label} ({len(ks)}): " + "; ".join(f"{cut(items[k]['title'], 70)} ({k})" for k in ks[:3]) + (" ..." if len(ks) > 3 else ""))
+            out.append(f"  {label} ({len(ks)}): " + "; ".join(f"{cut(items[k]['title'], 70)} ({k}){records_sort.mark(k)}" for k in ks[:3]) + (" ..." if len(ks) > 3 else ""))
     dec = c.execute("select x.id, x.title from links l join items x on x.id=l.src where l.edge='parent' and l.dst=? and x.kind='decision' "
                     "and x.state!='replaced' order by x.created desc", (i,)).fetchall()
     if dec:
-        out.append(f"  decided ({len(dec)}): " + "; ".join(f"{cut(d[1], 80)} ({d[0]})" for d in dec[:3]) + (" ..." if len(dec) > 3 else ""))
+        out.append(f"  decided ({len(dec)}): " + "; ".join(f"{cut(d[1], 80)} ({d[0]}){records_sort.mark(d[0])}" for d in dec[:3]) + (" ..." if len(dec) > 3 else ""))
     es = c.execute(f"select {ROW} from entries e join entry_threads t on t.entry=e.id where t.thread=? and e.id!=? order by e.at", (i, i)).fetchall()
     import records_history
     told = records_history.standing(c, i)
@@ -469,6 +483,9 @@ def _open_thread(c, i) -> int:
         for s in st[-5:]:
             kinds = ", ".join(f"{k} {v}" for v, k in ((v, k) for v, k in collections.Counter(e[2] for e in s).most_common(3)))
             out.append(f"    {s[0][1][5:10]} to {s[-1][1][5:10]} ({kinds}): from \"{cut(s[0][3], 60)}\" to \"{cut(s[-1][3], 60)}\"")
+    late = c.execute("select entry, line from sorted s join entries e on e.id=s.entry where s.thread=? order by e.at desc", (i,)).fetchall()
+    if late:
+        out.append(f"  sorted here afterwards by a model, and not counted in anything above ({len(late)}): " + "; ".join(f"{cut(x[1], 60)} ({x[0]})" for x in late[:3]) + (f" ...; all, marked: open {i} entries" if len(late) > 3 else ""))
     out.append("  last entries:")
     out += [row(e, 95) for e in reversed(es[-6:])]
     return cap(out, f"More: open {i} entries | now | plans | chapters | threads | links | full; open <entry id>; since --thread {i}")
@@ -496,6 +513,9 @@ def _open_item(c, i) -> int:
             return cap(records_register.page(i, here), f"More: open {i} full | links")
     out = [f"{cut(title, 300)} ({i})", f"  {kind}, {state}" + (f" by {by}" if by else "") + f"; {owner}" + (f"; made {created}" if created else "")
            + (f"; only on the branch {branch}" if branch else "")]
+    late = c.execute("select thread from sorted where entry=?", (i,)).fetchone()
+    if late:
+        out.append(f"  on {cut(_title(c, late[0]), 90)} ({late[0]}){_mark_full(c, i)}")
     if kind == "decision":
         import records_overruled
         stands = records_overruled.overruled_by({i: {"kind": kind, "state": state, "body": body}}).get(i)
@@ -524,12 +544,19 @@ def _open_item(c, i) -> int:
     return cap(out, f"{n} commits name it. More: open {i} full | links; why {i}")
 
 
+def _mark_full(c, i) -> str:
+    """The mark of a model's placement, with what it rested on and how to change it."""
+    import records_sort
+    x = c.execute("select rests, why from sorted where entry=?", (i,)).fetchone()
+    return f" {records_sort.mark(i)}" + (f"\n    it rests on: \"{x[0]}\"" if x[0] else "") + (f"; {x[1]}" if x[1] else "") + f"\n    right? place {i} --on W-n --why \"...\" puts your name to it; wrong: --on none" if x else ""
+
+
 def _open_entry(c, i, depth) -> int:
     at, th, typ, line, text, placed, agent, main, cs = c.execute(
         "select at, thread, type, line, text, placed, agent, on_main, commits from entries where id=?", (i,)).fetchone()
     fs = c.execute("select how, path from files where entry=?", (i,)).fetchall()
     out = [f"{typ} {i}, {at} UTC, by {agent or 'no agent named'}" + ("" if main else ", not on main"),
-           f"  on {th or 'no thread'} ({_title(c, th)[:80]})" + {"files": "  [guessed from its files]", "subject": "  [from its subject]"}.get(placed, ""),
+           f"  on {th or 'no thread'} ({_title(c, th)[:80]})" + {"files": "  [guessed from its files]", "subject": "  [from its subject]"}.get(placed, "") + _mark_full(c, i),
            "  " + line] + ([l for l in ("  " + text).split("\n")] if text else [])
     show = fs if depth == "full" else fs[:12]
     out += [f"  {h} {p}" for h, p in show] + ([f"  ... and {len(fs) - 12} more files"] if len(fs) > len(show) else [])
@@ -599,7 +626,7 @@ def _why_entry(c, i, out) -> int:
     if text:
         out.append("      " + cut(text, 300))
     if th:
-        out.append(f"  for {cut(_title(c, th), 150)} ({th})" + ("  [guessed from its files]" if placed == "files" else ""))
+        out.append(f"  for {cut(_title(c, th), 150)} ({th})" + ("  [guessed from its files]" if placed == "files" else "") + _mark_full(c, i))
     full = R.git("log", "-1", "--format=%B", json.loads(body)[0])
     near = [d for d in dict.fromkeys(ID.findall(full)) if _kind(c, d) == "decision"]
     far = [d for d, in c.execute("select x.id from links l join items x on x.id=l.src where l.edge='parent' and l.dst=? and x.kind='decision' and "

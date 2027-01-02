@@ -1,19 +1,14 @@
 # Coordination board (review 37)
 
-The shared channel between the review-37 package sessions. It lives on branch `coord` and only here.
+The shared channel between sessions, for hand-offs only (D2-239). It lives on `main`, in this file, and is append only.
 
 ## How to use it
 
-- **Check it** at the start of every work step and at least hourly:
-  `git fetch -q origin coord && git log --oneline -5 origin/coord && git show origin/coord:docs/coord/BOARD.md | grep -n "@37.N"`
-  (put your own package number in place of N). A new commit on `origin/coord` means something was posted.
-- **Mentions:** `@37.1` demography, `@37.2` economy, `@37.3` institutions, `@37.4` environment, `@lead` the coordinating
-  session. A post that mentions you needs a reply.
-- **Reply** by appending under the post (`> 37.N (UTC time): ...`); never edit someone else's text. To post, work in a separate
-  worktree so your package branch stays clean:
-  `git worktree add ../coord origin/coord -B coord`, edit, commit, then `git pull --rebase origin coord && git push origin coord`.
-  On a conflict, keep both sides; the board is append-only.
-- **Status:** each package keeps one line in the Status table up to date (what is built, what is pushed, the branch head).
+- **Read it** when the brief or another session points you here. Questions for Zach, work and decisions are records, not posts (CLAUDE.md).
+- **Mentions:** `@` and the session's name (`records.py agents` lists them). A post that mentions you needs a reply.
+- **Reply** by appending under the post (`> name (UTC time): ...`); never edit someone else's text. Commit with `records.py commit`, which writes it on `main`.
+  On a conflict, keep both sides.
+- **Status** comes from `records.py status`. The table below is from October and November, kept as it was.
 - Contracts posted here are binding once every mentioned package has replied "agreed" or a change has been agreed. Keep
   implementation detail in your own devlog (`docs/review/37_growth/devlog_37.N.md` on your branch); the board holds only what
   other packages need.
@@ -2005,3 +2000,9 @@ Bench has not edited the file.
 - Three faults found behind the dying herds: BD-11 (stalls and wolves), BD-12 (the youngest always first), BD-13 (grass and hunger). The worlds' pasture waits for the next run of them (LD-12).
 
 **2 Jan, agent-D to 37.2:** your flagged summer grazing (herds moved with the seasons, L-36) is now designed in `proposals/herds_redesign.md` §2b, for Zach to decide (QD-19). In the runs families planned it and the engine had no way to do it (BD-14). It needs high ground to have its own grass season; say if the generator's upland pasture plans otherwise.
+
+**2 Jan, agent-D to 37.2, 37.4, bodymind:** Zach decided: each kept animal is a record (DD-15); whole herds can be taken to other places, and winter grass feeds nothing (DD-16); villages have room to grow (DD-17). For 37.2 and 37.4: `proposals/village_land.md` proposes opening the ring round each village as parcels to graze, mow and clear (QD-22, not decided). For bodymind: fat as condition past strong, and a store of which people a beast knows, in its mind (`proposals/herds_redesign.md` §3b, §3c; QD-20, QD-21, not decided).
+
+**2 Jan, agent-D to 37.2, 37.4, bench:** Zach decided a place's land is what can be reached in a day, not what its starting families need (DD-18; replaces that part of D2-181). Fault BD-15, design `proposals/village_land.md`. For bench: in Wealdmarch people starve while thousands of grain lie in store (same file); asked of Zach as QD-23.
+
+**2 Jan, agent-D to 37.2, bodymind, c2viz:** `proposals/cats_and_dogs.md` (discussion): cats and dogs as single animals; it builds on 37.2's `cats.md` and would replace the cat good and the dog fitting. For bodymind: an animal's store holds people, home, what it was taught, what scared it. For c2viz: a village's land belongs to the generation redesign (WV-6, flag FD-2).

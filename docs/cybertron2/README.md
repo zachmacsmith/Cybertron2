@@ -54,12 +54,11 @@ board. Something Zach asks to have built straight away is built first and writte
 
 1. **Everything about cybertron2 lives on `main` of github.com/zachmacsmith/Cybertron2:** code, this spec, and every session's
    design notes about it (until 6 Nov 2026 it lived on `wp/cybertron2` in the Cybertron 1 repository).
-2. **When Zach decides,** the session he decided with adds the decision to [DECISIONS.md](DECISIONS.md) (its own number series:
-   D4-n for 37.4, D2-n for 37.2, DV-n for the c2viz session; since DV-1 every record id carries its session's code the same way,
-   W2-n, Q4-n, so no two sessions ever collide) and updates the spec sections it owns, in the same
-   commit. If the decision touches another owner's section, it posts on the board (`@owner`, citing the decision's number); the
-   owner updates its section at its next step.
-3. **Never edit another owner's section.** Propose on the board, or add the point to [OPEN.md](OPEN.md) under that owner.
+2. **When Zach decides,** the session he decided with records it with `python3 tools/records.py decide` (never by hand; the tool gives
+   the number), and in the same piece of work rewrites every spec line the decision makes untrue, in whichever file it stands. The
+   tool adds one line and removes nothing: see "When a decision changes a rule, the old rule goes" in CLAUDE.md. In another owner's
+   section it changes only those lines, and tells the owner.
+3. **Otherwise, never edit another owner's section.** Propose on the board, or open an ask under that owner (`records.py new Q`).
 4. **The spec says what, not why, and only what is current.** It holds decided rules (each with its decision number) and
    parameters marked `decided` or `calibrate`; anything undecided lives in `proposals/` or OPEN.md, not in the spec. When a
    decision replaces an older one, the spec text is rewritten to the new rule (no struck-through history: that lives in DECISIONS.md
@@ -69,7 +68,7 @@ board. Something Zach asks to have built straight away is built first and writte
 6. **Code changes live under a thread** (D2-237, replacing "code under `cybertron2/` is changed only by 37.4"): any session may
    change code, on a branch or in commits named for its thread (D2-235); the area's owner is named on the merge, and an objection
    is an ask. The spec is what the code is reviewed against.
-7. **Small commits; `git pull --rebase` before every push.** The spec is split into areas and small files so two sessions rarely
+7. **Small commits, made with `records.py commit`;** a branch is brought up to date with `records.py sync`. The spec is split into areas and small files so two sessions rarely
    touch the same file.
 8. **Work logs record work, not decisions.** Board posts stay short and cite spec sections and decision numbers.
 9. **Staleness check:** every decision in DECISIONS.md must appear in a spec file, and every spec rule must cite a decision (to be a
@@ -77,10 +76,3 @@ board. Something Zach asks to have built straight away is built first and writte
 10. **Nothing is built until Zach asks for it to be built** (Zach, 29 Oct). A decision recorded in DECISIONS.md and the spec is
     not permission to build it. No session sends a build brief or build request (by message or on the board), and 37.4 changes no
     code, until Zach says in so many words to build that item. Approval of a write-up, a spec or a decision is not approval to build.
-
-## Status (22 Oct)
-
-- This structure, [DECISIONS.md](DECISIONS.md) (compiled from every source so far) and [OPEN.md](OPEN.md) (the conflicts found) are
-  in place.
-- The spec sections are being compiled from the design notes: see [spec/README.md](spec/README.md) for each section's state.
-- 37.2's design notes for cybertron2 (02e-02k) were merged onto `wp/cybertron2` from `econ/37.2-thicker-economy` (22 Oct).

@@ -25,6 +25,12 @@ unless someone finds it. One person can hold only so many head; beyond that a he
 - D2-130: fences round a parcel, wood or stone. D2-132: gates open by themselves; opening one and leaving it is an act.
 - DD-13: Any animal may do any work its strength allows: work asks for an amount of pull or carrying, never names a kind; kinds differ in strength, tiring, temper and upkeep. Numbers to calibrate
 - DD-14: A calf is grown at about half the time a person takes (about 12 days in a 64-day life), scaling with the lifespan setting. Number to calibrate
+- DD-15: Each kept animal is a record of its own, with its own body, age, training and owner; a herd is the animals standing together; wild herds stay counts
+- DD-16: People can take a whole herd to another place on purpose: animals are named among what one takes when setting off, and are not weighed as a load. Grass feeds nothing in winter
+- DD-19: Animals fatten on good feed and last longer hungry, give meat by their condition, and lose condition faster outdoors in winter; how much differs by kind of animal
+- DD-20: Each animal comes to know the people who tend it, so it strays less and one person can lead more; how fast and how deeply differs by kind of animal
+- DD-21: Every kind of animal is tamed by the same three things: what it is born like, how it was raised, and whom it knows
+- DD-22: Some households start with dogs: one or two each for herders and hunters
 
 ## Mechanics
 
@@ -138,4 +144,4 @@ Fenn cows are in the Long Field, trampling the barley"); their fences and gates;
 [02o](../../../review/37_growth/02o_livestock.md); proposals/livestock.md, fences.md.
 
 *Current as of 2 Jan 2027: D2-6, D2-18, D2-23, D2-63, D2-117, D2-123 to D2-125, D2-127, D2-128, D2-130 to D2-132, D2-189, D4-41,
-D4-42, D4-44, D4-45, DD-13, DD-14.*
+D4-42, D4-44, D4-45, DD-13 to DD-16, DD-19 to DD-22.*
