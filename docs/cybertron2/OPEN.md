@@ -395,7 +395,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QD-3<!--r:b36711--> | **Whether the ox cart with its tracks or the river comes next, once what people are told is right** | | agent-D |
 | ~~QC-3~~<!--r:101698--> | **(Closed 1 Jan: merged 1 Jan as pull request 207.)** **Whether to merge the records tooling on claude/records-build: one sweep for the checks, loose notes on threads, and the now page with work in flight, waits and past plans** | | Zach |
 | QC-4<!--r:53c4f9--> | **Whether the sweep of the records runs weekly by itself, or when the critic's brief says enough is new** | | Zach |
-| QC-5<!--r:c7c0b5--> | **Whether to merge pull request 208: what Zach wants pinned to engine versions, moved on his words, and settled before a release** | | Zach |
+| ~~QC-5~~<!--r:3c54a1--> | **(Closed 2 Jan: merged as pull request 208.)** **Whether to merge pull request 208: what Zach wants pinned to engine versions, moved on his words, and settled before a release** | | Zach |
 
 ## Offers and promises
 
@@ -553,7 +553,7 @@ unanswered is neither lost nor re-asked. Written by `python3 tools/records.py ne
 | ~~OC-4~~<!--r:976da3--> | **Steps become chapters: the word, a description of what makes one (the purpose changed, and why; going on is the usual answer), and merging the last few when they turn out to be one; tried on the website thread, whose six would become four** | ask Zach | 2027-01-08 | records-build |
 | ~~OR-13~~<!--r:f383fd--> | **(Closed 1 Jan: sent 1 Jan; built under WR-5.)** **Rebuild the now view: a short written standing, work in flight and waits worked out, and one page for the whole project**: docs/cybertron2/proposals/now_view.md, from Zach's question of 1 Jan. First step is code only: branches and pull requests on a thread, waits as links | | | critic |
 | ~~OR-14~~<!--r:702425--> | **(Closed 1 Jan: DR-11.)** **Version lists: bugs, redesigns and new features pinned to the next engine version, each built, moved on or dropped by its release**: docs/cybertron2/proposals/version_lists.md, from Zach's message of 1 Jan. First step: an agent suggests about twenty for him to keep, move or drop | | | critic |
-| OR-15<!--r:cb5552--> | **The engine version registry reads changes from the records, so a version's list, its changes and its changelog are one chain**: Found 1 Jan at Zach's question whether the pins are linked to the registry: engine_versions.py reads changes/<version>.yaml, not the change entries that the pins are ticked off by; at a release, work logged only as entries would be listed as unnamed. To do: changes() reads the entries, 0.1.1's file is imported (change import) and the folder goes, and the changelog shows what was wanted. Before 0.2.0 is released | | | critic |
+| ~~OR-15~~<!--r:fe29ed--> | **(Closed 2 Jan: built under WR-5.)** **The engine version registry reads changes from the records, so a version's list, its changes and its changelog are one chain**: Found 1 Jan at Zach's question whether the pins are linked to the registry: engine_versions.py reads changes/<version>.yaml, not the change entries that the pins are ticked off by; at a release, work logged only as entries would be listed as unnamed. To do: changes() reads the entries, 0.1.1's file is imported (change import) and the folder goes, and the changelog shows what was wanted. Before 0.2.0 is released | | | critic |
 
 ## Flagged for later (deferred)
 
