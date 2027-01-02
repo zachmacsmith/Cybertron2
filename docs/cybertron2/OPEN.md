@@ -423,7 +423,10 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QD-21~~<!--r:df840c--> | **(Closed 2 Jan: DD-20.)** **Whether each animal comes to know the people who tend it, so it strays less and one person can lead more** | | agent-D |
 | ~~QD-22~~<!--r:61f407--> | **(Closed 2 Jan: DD-18.)** **Whether the open country already stored round each village becomes land people can graze, mow and clear** | | agent-D |
 | QD-23<!--r:ce855e--> | **Whether to look into why people starve while grain lies in other houses' stores, before or beside opening the land** | | agent-D |
+| QG-4<!--r:a08b3b--> | **Whether the body and mind branch goes into the overhaul branch now** | | bodymind |
 | ~~QC-8~~<!--r:86fd13--> | **(Closed 2 Jan: merged as pull request 212.)** **Whether to merge pull request 212, the mark for work a model sorted onto threads, after which 190 pieces are placed** | | Zach |
+| QD-24<!--r:dd8e22--> | **Whether every kind of animal is tamed by the same three things: what it is born like, how it was raised, and whom it knows** | | agent-D |
+| QD-25<!--r:d1be6d--> | **Whether some households start with dogs, and a wolf becomes a dog only over about ten generations** | | agent-D |
 
 ## Offers and promises
 

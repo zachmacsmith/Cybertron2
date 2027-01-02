@@ -1,0 +1,256 @@
+{"entry": "21a939b9", "thread": "W-29", "sure": "sure", "rests": "carriers with pack oxen at Corneby and Weirford", "why": "Matches the four-village wild region described in the thread.", "placed": true}
+{"entry": "28fc06ff", "thread": "W-27", "sure": "sure", "rests": "stage B: shelter in levels", "why": "Brief 4's stage B is listed in the build thread.", "placed": true}
+{"entry": "2bcdbe80", "thread": "W-27", "sure": "sure", "rests": "stage A: the take as a search over time", "why": "Brief 4 stage A, hunt over time.", "placed": true}
+{"entry": "3933be82", "thread": "W-29", "sure": "sure", "rests": "Wild region: seed 7 with nine households", "why": "Seeding the wild region's households and model seats.", "placed": true}
+{"entry": "40779e68", "thread": "W-27", "sure": "sure", "rests": "Wild brief 4 (WIP): tests", "why": "Tests and calibration for the brief 4 build.", "placed": true}
+{"entry": "509a4817", "thread": "W-26", "sure": "likely", "rests": "river_and_water.md (brief 5): rebased on brief 4b", "why": "Brief 5 proposal work before the 16 Nov build thread.", "placed": true}
+{"entry": "50a4d155", "thread": "W-27", "sure": "sure", "rests": "the rack's nights on the day clock", "why": "Brief 4 build fix.", "placed": true}
+{"entry": "523fed13", "thread": "W-27", "sure": "sure", "rests": "Wild brief 4 (WIP), stage A", "why": "Stage A of the brief 4 build.", "placed": true}
+{"entry": "53fc52ba", "thread": "W-29", "sure": "sure", "rests": "houses stocked with fuel for the autumn and winter", "why": "Edits the wild region world for its run.", "placed": true}
+{"entry": "55ec0d95", "thread": "W-2", "sure": "likely", "rests": "live_spring_seed7 (wild briefs 1 and 2's live run)", "why": "Publishes the spring live run.", "placed": true}
+{"entry": "572151b5", "thread": "W-27", "sure": "sure", "rests": "stage D: drying in batches on a rack", "why": "Brief 4's drying and salting stage.", "placed": true}
+{"entry": "58bb2d3c", "thread": "W-27", "sure": "sure", "rests": "a set draws by density on the ground it covers", "why": "Brief 4 calibration.", "placed": true}
+{"entry": "6119b6bd", "thread": "W-27", "sure": "likely", "rests": "built and gated by 37.4 (58bb2d3)", "why": "Records the brief 4 build's gate results.", "placed": true}
+{"entry": "6bf102d0", "thread": "W-30", "sure": "sure", "rests": "Wild brief 4b (WIP): wariness's effect tops out", "why": "Brief 4b build.", "placed": true}
+{"entry": "6c5b349d", "thread": "W-22", "sure": "likely", "rests": "02zzd_hunting_farming_ev.md", "why": "Addendum to the hunting against farming note.", "placed": true}
+{"entry": "8158674e", "thread": "W-30", "sure": "sure", "rests": "Wild brief 4b: the dead-cow test", "why": "Brief 4b build tests.", "placed": true}
+{"entry": "D2-208", "thread": "W-25", "sure": "sure", "rests": "The world keeps the land it runs on", "why": "The land-kept decision is this thread's subject.", "placed": true}
+{"entry": "a253d9eb", "thread": "W-29", "sure": "sure", "rests": "make_wild_region.py: the default lifespan", "why": "Wild region world setting.", "placed": true}
+{"entry": "d10e2371", "thread": "W-27", "sure": "sure", "rests": "stage C: cats by mice and food left out", "why": "Brief 4 stage C.", "placed": true}
+{"entry": "d8982b22", "thread": "W-30", "sure": "sure", "rests": "declared hunting parties settled after the day's acts", "why": "Brief 4b stages A and B.", "placed": true}
+{"entry": "d97811b9", "thread": "W-29", "sure": "sure", "rests": "three frontiers (east wildwood and hills", "why": "Wild region's three frontiers.", "placed": true}
+{"entry": "e44d58fd", "thread": "W-29", "sure": "sure", "rests": "a younger people history (fertility 0.2", "why": "Wild region world tuning.", "placed": true}
+{"entry": "ec002763", "thread": "W-29", "sure": "sure", "rests": "the index line for wild_region_s7", "why": "Publishes the wild region run.", "placed": true}
+{"entry": "ee5c92e2", "thread": "W-27", "sure": "likely", "rests": "point to brief 4's gate row", "why": "Brief 4 proposal bookkeeping after the build.", "placed": true}
+{"entry": "37d61ee5", "thread": "none", "sure": "likely", "rests": "38.66: the hunger probe's Haiku parents", "why": "Hunger probe has no listed thread; not round 3.", "found": true, "placed": false}
+{"entry": "539e166b", "thread": "none", "sure": "likely", "rests": "the confound check's chart", "why": "Part of the unlisted hunger probe.", "found": true, "placed": false}
+{"entry": "555682e1", "thread": "none", "sure": "likely", "rests": "the confound check as salt against missed meals", "why": "Part of the unlisted hunger probe.", "found": true, "placed": false}
+{"entry": "57ec647d", "thread": "W-33", "sure": "sure", "rests": "38.68: the economy that emerged across runs", "why": "Exactly the thread's subject.", "placed": true}
+{"entry": "5e04c2c5", "thread": "none", "sure": "likely", "rests": "38.66: the dumbbell in two blocks", "why": "Chart for the unlisted hunger probe.", "found": true, "placed": false}
+{"entry": "5ed5dd4f", "thread": "none", "sure": "likely", "rests": "the confound check as a dumbbell", "why": "Chart for the unlisted hunger probe.", "found": true, "placed": false}
+{"entry": "701539fa", "thread": "W-31", "sure": "sure", "rests": "38.65: goal probe round 3 designed", "why": "Round 3 design.", "placed": true}
+{"entry": "81f0a57a", "thread": "W-32", "sure": "sure", "rests": "offers across all cybertron2 runs, what moves their prices", "why": "Exactly the thread's subject.", "placed": true}
+{"entry": "893f6a11", "thread": "W-36", "sure": "guess", "rests": "Wild brief 4c (hunting calibration", "why": "Writes brief 4c a day before its build; also brief 5.", "found": true, "placed": false}
+{"entry": "941fde83", "thread": "none", "sure": "likely", "rests": "38.66: the 2D chart as four panels", "why": "Chart for the unlisted hunger probe.", "found": true, "placed": false}
+{"entry": "a47c9833", "thread": "none", "sure": "guess", "rests": "Hygiene record, 12 Nov.", "why": "Routine hygiene, no thread evident.", "found": true, "placed": false}
+{"entry": "a4a21b03", "thread": "none", "sure": "likely", "rests": "38.66: the confound check: in-world wordings asking 25 salt", "why": "Unlisted hunger probe.", "found": true, "placed": false}
+{"entry": "af424b9c", "thread": "W-31", "sure": "likely", "rests": "round 3's per-run table and charts", "why": "Mostly round 3 output, plus one hunger chart.", "placed": true}
+{"entry": "bf9d6459", "thread": "W-32", "sure": "sure", "rests": "38.67 §7: offer variability by model", "why": "Part of the offers analysis.", "placed": true}
+{"entry": "c6b265c3", "thread": "none", "sure": "likely", "rests": "38.66: every salt offer and trade", "why": "Analysis under the hunger probe's review number.", "found": true, "placed": false}
+{"entry": "c7de369f", "thread": "none", "sure": "likely", "rests": "the hunger chart with the Haiku parents", "why": "Unlisted hunger probe.", "found": true, "placed": false}
+{"entry": "d293adba", "thread": "W-32", "sure": "sure", "rests": "going rates between worlds, runs and within runs", "why": "Part of the offers analysis.", "placed": true}
+{"entry": "d7a83732", "thread": "none", "sure": "likely", "rests": "38.66: the hunger probe designed", "why": "Hunger probe has no listed thread.", "found": true, "placed": false}
+{"entry": "e04a4b47", "thread": "unknown", "sure": "guess", "rests": "it crashed a run", "why": "Engine fix from some probe run; which is not said.", "found": true, "placed": false}
+{"entry": "e9664337", "thread": "none", "sure": "likely", "rests": "38.66: the hunger chart counts the whole household's missed meals", "why": "Unlisted hunger probe.", "found": true, "placed": false}
+{"entry": "f9cb784b", "thread": "W-31", "sure": "sure", "rests": "38.65: round 3's other ways to the good", "why": "Round 3 worlds.", "placed": true}
+{"entry": "0ae4a93c", "thread": "W-36", "sure": "likely", "rests": "Brief 4c: the take as a baseline times multipliers", "why": "Brief 4c design ahead of its build.", "placed": true}
+{"entry": "14ea50a1", "thread": "W-35", "sure": "sure", "rests": "Twin Hollows run 1, what the agents said and did", "why": "Reading of the first peoples run.", "placed": true}
+{"entry": "1d3ee5c5", "thread": "unknown", "sure": "guess", "rests": "Peoples worlds: the standard settings", "why": "Peoples worlds: T038 and T039 both fit.", "found": true, "placed": false}
+{"entry": "2020b9e8", "thread": "W-35", "sure": "likely", "rests": "38.70 flaw 6; kept as its own commit", "why": "Fix for a flaw found in the first peoples run.", "placed": true}
+{"entry": "2f63bdb6", "thread": "unknown", "sure": "guess", "rests": "Peoples worlds: years back to 32 days", "why": "T038 and T039 both fit.", "found": true, "placed": false}
+{"entry": "43cc7f8c", "thread": "W-35", "sure": "likely", "rests": "the peoples run had no evening", "why": "Finding from the first peoples run.", "placed": true}
+{"entry": "52e33f8e", "thread": "W-35", "sure": "sure", "rests": "the first peoples run (Twin Hollows", "why": "The run's write-up.", "placed": true}
+{"entry": "6b0d8d11", "thread": "W-37", "sure": "sure", "rests": "standing_rules: a person's default overrides the household's", "why": "Standing rules thread.", "placed": true}
+{"entry": "6df45e6f", "thread": "W-35", "sure": "sure", "rests": "38.70 flaw 5: the peoples world left out view", "why": "Part of the run 1 report.", "placed": true}
+{"entry": "7895c0f4", "thread": "W-35", "sure": "sure", "rests": "the run in the agents own words, day by day", "why": "Part of the run 1 reading.", "placed": true}
+{"entry": "D4-115", "thread": "unknown", "sure": "likely", "rests": "The peoples benchmark's worlds (proposals/peoples_benchmark.md", "why": "Peoples worlds: T038 and T039 are near duplicates.", "found": true, "placed": false}
+{"entry": "D4-116", "thread": "unknown", "sure": "likely", "rests": "Lifespan 64 in the peoples worlds", "why": "T038 and T039 both fit.", "found": true, "placed": false}
+{"entry": "D4-117", "thread": "unknown", "sure": "likely", "rests": "A youth's model is its household's", "why": "Peoples worlds decision; T038 or T039.", "found": true, "placed": false}
+{"entry": "D4-118", "thread": "unknown", "sure": "likely", "rests": "The land generator takes a designed world", "why": "Generator work for peoples worlds; T038 or T039.", "found": true, "placed": false}
+{"entry": "c1fa2954", "thread": "unknown", "sure": "likely", "rests": "vacant places and pinned roads in the generator", "why": "Peoples worlds build; T038 or T039.", "found": true, "placed": false}
+{"entry": "c903ecd7", "thread": "W-37", "sure": "sure", "rests": "standing rules for eating and keeping back", "why": "Standing rules proposal.", "placed": true}
+{"entry": "d21510a0", "thread": "unknown", "sure": "likely", "rests": "Peoples as generated (WIP)", "why": "Peoples world files; T038 or T039.", "found": true, "placed": false}
+{"entry": "da02681c", "thread": "W-35", "sure": "sure", "rests": "wildlife in the peoples run", "why": "Run 1 report section.", "placed": true}
+{"entry": "e54c722f", "thread": "unknown", "sure": "likely", "rests": "Peoples worlds and ready: calibrated homes", "why": "Peoples worlds build; T038 or T039.", "found": true, "placed": false}
+{"entry": "e7315b92", "thread": "W-35", "sure": "sure", "rests": "38.70b §8: the children checked", "why": "Part of the run 1 reading.", "placed": true}
+{"entry": "ea98b48a", "thread": "unknown", "sure": "likely", "rests": "Peoples benchmark: , proposal, spec lines, open asks", "why": "Records for the peoples worlds; T038 or T039.", "found": true, "placed": false}
+{"entry": "fd51531a", "thread": "W-35", "sure": "likely", "rests": "drying meat's fixed batch of 8, from the peoples run", "why": "Finding from the run.", "placed": true}
+{"entry": "05595b4b", "thread": "W-36", "sure": "sure", "rests": "Wild brief 4c §7.3", "why": "Brief 4c build.", "placed": true}
+{"entry": "06c7d933", "thread": "W-36", "sure": "sure", "rests": "Wild brief 4c follow-up tests", "why": "Brief 4c build tests.", "placed": true}
+{"entry": "098b4d88", "thread": "W-38", "sure": "sure", "rests": "the present population pinned and the past built backward", "why": "Generation redesign proposal.", "placed": true}
+{"entry": "1978573e", "thread": "W-36", "sure": "sure", "rests": "Brief 4c built (37.4, ecology-hunt3, merged into peoples-worlds)", "why": "Records the brief 4c build.", "placed": true}
+{"entry": "1c68adbd", "thread": "W-38", "sure": "sure", "rests": "the land, its use and capacity kept apart", "why": "Generation redesign proposal.", "placed": true}
+{"entry": "1ffc6fba", "thread": "W-36", "sure": "sure", "rests": "Wild brief 4c §9 tests", "why": "Brief 4c tests.", "placed": true}
+{"entry": "28d31a31", "thread": "W-36", "sure": "sure", "rests": "Wild brief 4c §4: tests for set things", "why": "Brief 4c tests.", "placed": true}
+{"entry": "2a4ecdf4", "thread": "W-36", "sure": "sure", "rests": "Wild brief 4c §7.2: groups that range", "why": "Brief 4c build.", "placed": true}
+{"entry": "2efd241e", "thread": "W-36", "sure": "sure", "rests": "set things found by going to them", "why": "Brief 4c build.", "placed": true}
+{"entry": "32be1238", "thread": "W-38", "sure": "sure", "rests": "generation_redesign.md §4d (with Zach): richness", "why": "Generation redesign proposal.", "placed": true}
+{"entry": "44884eee", "thread": "W-36", "sure": "sure", "rests": "Brief 4c §6.4, §6.5", "why": "Brief 4c build.", "placed": true}
+{"entry": "4c06d674", "thread": "W-36", "sure": "sure", "rests": "tests for the take's form, the drive-only bonus", "why": "Brief 4c tests.", "placed": true}
+{"entry": "50a59243", "thread": "W-36", "sure": "likely", "rests": "Brief 4c: hunting worth learning", "why": "Mostly brief 4c, with a brief 5 note.", "placed": true}
+{"entry": "522a8371", "thread": "W-36", "sure": "sure", "rests": "ev_region_4c rerun with finding above the capable", "why": "Brief 4c calibration.", "placed": true}
+{"entry": "63290730", "thread": "W-36", "sure": "sure", "rests": "Wild brief 4c follow-up §7.2", "why": "Brief 4c follow-up.", "placed": true}
+{"entry": "71a775b6", "thread": "W-36", "sure": "sure", "rests": "the boar's range 40 km2 and least group 2", "why": "Brief 4c follow-up calibration.", "placed": true}
+{"entry": "71c00896", "thread": "W-36", "sure": "sure", "rests": "teaching over days for the hunt's methods only", "why": "Brief 4c build.", "placed": true}
+{"entry": "791d9533", "thread": "W-39b", "sure": "sure", "rests": "Prototype the backward people build and its decision graph", "why": "Exactly the prototype thread.", "placed": true}
+{"entry": "8674efff", "thread": "W-36", "sure": "sure", "rests": "Brief 4c §7.1 done: wolves and boar fall", "why": "Brief 4c work item.", "placed": true}
+{"entry": "8f72409a", "thread": "W-39", "sure": "sure", "rests": "02zzh: the economy's layers and trees of dependence", "why": "Thread names layers and trees of dependence.", "placed": true}
+{"entry": "9c07be44", "thread": "W-36", "sure": "sure", "rests": "Wild brief 4c §3.2: the region harness", "why": "Brief 4c build.", "placed": true}
+{"entry": "a189bb76", "thread": "W-36", "sure": "sure", "rests": "Wild brief 4c §3.1, §3.3, §5", "why": "Brief 4c build.", "placed": true}
+{"entry": "a8012a7c", "thread": "W-36", "sure": "likely", "rests": "37.2, 14 Nov; calibrate (4c)", "why": "4c calibration during the 4c build.", "placed": true}
+{"entry": "b0c28d64", "thread": "W-36", "sure": "sure", "rests": "Wild brief 4c follow-up §7.1", "why": "Brief 4c build.", "placed": true}
+{"entry": "bfefa0af", "thread": "W-36", "sure": "sure", "rests": "Brief 4c §6: dry meat takes any batch", "why": "Brief 4c build.", "placed": true}
+{"entry": "cef5bfe8", "thread": "W-36", "sure": "likely", "rests": "tests/test_cybertron2_wild_range4c.py", "why": "4c range test.", "placed": true}
+{"entry": "d12b6b26", "thread": "W-36", "sure": "sure", "rests": "Wild brief 4c §4: the look", "why": "Brief 4c build.", "placed": true}
+{"entry": "e2e6ac4b", "thread": "W-36", "sure": "sure", "rests": "Wild brief 4c §4.4, §3.1", "why": "Brief 4c build.", "placed": true}
+{"entry": "e9106ae0", "thread": "W-36", "sure": "sure", "rests": "Wild brief 4c (§7.1, §7.2 data)", "why": "Brief 4c build.", "placed": true}
+{"entry": "e98d893a", "thread": "W-36", "sure": "sure", "rests": "wild.chance after the 4c merge", "why": "Follows the 4c merge.", "placed": true}
+{"entry": "ec032f96", "thread": "W-39", "sure": "sure", "rests": "02zzg: the economy as a network", "why": "Thread names the economy map 02zzg.", "placed": true}
+{"entry": "f26da655", "thread": "W-38b", "sure": "sure", "rests": "what went wrong building the peoples worlds", "why": "Same title as the thread.", "placed": true}
+{"entry": "078b4a11", "thread": "W-40", "sure": "sure", "rests": "02zzj economy research: drafts updated", "why": "Economy research drafts.", "placed": true}
+{"entry": "0f297405", "thread": "W-40", "sure": "sure", "rests": "02zzj economy research: drafts updated", "why": "Economy research drafts.", "placed": true}
+{"entry": "24dbca2d", "thread": "W-40", "sure": "sure", "rests": "02zzj economy research: cities draft updated", "why": "Economy research drafts.", "placed": true}
+{"entry": "2a70439b", "thread": "W-40", "sure": "sure", "rests": "02zzj economy research: drafts updated", "why": "Economy research drafts.", "placed": true}
+{"entry": "3426b471", "thread": "W-40", "sure": "sure", "rests": "02zzj economy research: parts 03", "why": "Economy research parts.", "placed": true}
+{"entry": "4e89f29e", "thread": "W-39", "sure": "likely", "rests": "the economy as a web of chains of different shapes", "why": "Web of dependence; supersedes 02zzh; research may also claim it.", "placed": true}
+{"entry": "558c6359", "thread": "W-40", "sure": "sure", "rests": "02zzj economy research: part 01", "why": "Economy research part.", "placed": true}
+{"entry": "80db4668", "thread": "W-40", "sure": "sure", "rests": "part 07 (the industrial revolution) final", "why": "Economy research part.", "placed": true}
+{"entry": "83a5cfc7", "thread": "W-40", "sure": "sure", "rests": "part 09 (mapping the layers onto the engine)", "why": "Economy research part.", "placed": true}
+{"entry": "93a0d0c4", "thread": "W-40", "sure": "sure", "rests": "part 02 (farming, herding, food) final", "why": "Economy research part.", "placed": true}
+{"entry": "9b04d0c3", "thread": "W-39", "sure": "likely", "rests": "the forms are suggestions and a working vocabulary", "why": "Edit to the economy web proposal.", "placed": true}
+{"entry": "a1ea7bca", "thread": "W-40", "sure": "sure", "rests": "part 11 (ancient and world economies) final", "why": "Economy research part.", "placed": true}
+{"entry": "a9a99e8c", "thread": "W-39", "sure": "guess", "rests": "how the economy could scale beyond the medieval village", "why": "How far the economy reaches; could be the research thread.", "found": true, "placed": false}
+{"entry": "beaf8fa8", "thread": "W-40", "sure": "sure", "rests": "02zzj economy research: drafts of parts 05 and 08", "why": "Economy research drafts.", "placed": true}
+{"entry": "d5794175", "thread": "W-40", "sure": "sure", "rests": "part 08 (later paradigms) final", "why": "Economy research part.", "placed": true}
+{"entry": "d65c5430", "thread": "W-40", "sure": "sure", "rests": "part 04 (exchange, money, transport)", "why": "Economy research part.", "placed": true}
+{"entry": "e001aa22", "thread": "W-40", "sure": "sure", "rests": "part 10 (prehistory and the first economies) final", "why": "Economy research part.", "placed": true}
+{"entry": "f244e167", "thread": "W-40", "sure": "sure", "rests": "02zzj economy research: drafts updated", "why": "Economy research drafts.", "placed": true}
+{"entry": "faa29f8d", "thread": "W-40", "sure": "sure", "rests": "part 13 (modern global industries and supply chains)", "why": "Economy research part.", "placed": true}
+{"entry": "08d73fb7", "thread": "W-48", "sure": "likely", "rests": "Brief 5 river build notes", "why": "Brief 5 build, not its revision or worlds.", "placed": true}
+{"entry": "09e028e9", "thread": "unknown", "sure": "guess", "rests": "two clocks; the weir as measured closed", "why": "Mixes environment systems and brief 5 records.", "found": true, "placed": false}
+{"entry": "10d9f7e0", "thread": "W-48", "sure": "likely", "rests": "brief 5's river kinds and runs off", "why": "Test kept passing during brief 5 build.", "placed": true}
+{"entry": "1670bba5", "thread": "W-48", "sure": "likely", "rests": "fresh fish keep twice as badly as meat", "why": "Brief 5 §3b rule.", "placed": true}
+{"entry": "181611ed", "thread": "W-49", "sure": "sure", "rests": "Environment prototype (02zzn): the water half", "why": "Environment systems prototype.", "placed": true}
+{"entry": "19dfa1d9", "thread": "W-48", "sure": "likely", "rests": "the weir as built, measured", "why": "Measurement of the brief 5 weir.", "placed": true}
+{"entry": "1d7b5a6f", "thread": "unknown", "sure": "guess", "rests": "the lake fix's commit; built", "why": "Which lake fix is not said.", "found": true, "placed": false}
+{"entry": "3480b79a", "thread": "W-44", "sure": "sure", "rests": "parts 14 to 18 in the page, aliases", "why": "Missing domains and linking pass.", "placed": true}
+{"entry": "37c3a360", "thread": "W-48", "sure": "likely", "rests": "Brief 5 §4c : the fuel budget harness", "why": "Brief 5 build harness.", "placed": true}
+{"entry": "3a1be8af", "thread": "unknown", "sure": "guess", "rests": "hygiene: record.", "why": "Routine record with no sign of its thread.", "found": true, "placed": false}
+{"entry": "3ac25d28", "thread": "W-48", "sure": "sure", "rests": "Brief 5 (river): tests", "why": "Brief 5 build tests.", "placed": true}
+{"entry": "3c006300", "thread": "W-48", "sure": "likely", "rests": "eels and salmon are fish goods", "why": "Brief 5 build change.", "placed": true}
+{"entry": "3e057096", "thread": "W-48", "sure": "likely", "rests": "Brief 5 §4's fowl tests on the lake world", "why": "Brief 5 build tests.", "placed": true}
+{"entry": "3ef723a3", "thread": "W-48", "sure": "likely", "rests": "a set trap holds at most about 3 food", "why": "Brief 5 §3b.3 rule.", "placed": true}
+{"entry": "48e418ee", "thread": "W-48", "sure": "likely", "rests": "Brief 5 §4's fowl tests on the remade lake world", "why": "Brief 5 build tests.", "placed": true}
+{"entry": "4a0a98f4", "thread": "W-60", "sure": "sure", "rests": "The ecology's water measure counts each water once", "why": "Exactly the double-count fix.", "placed": true}
+{"entry": "5033573c", "thread": "W-48", "sure": "likely", "rests": "after the brief 5 merge", "why": "Follow-up to brief 5 code.", "placed": true}
+{"entry": "53026dcd", "thread": "W-49", "sure": "sure", "rests": "WORK: environment systems proposal started", "why": "Opens the environment systems thread.", "placed": true}
+{"entry": "55f41aa3", "thread": "W-48", "sure": "sure", "rests": "Brief 5 (river): the runs along land.down", "why": "Brief 5 build.", "placed": true}
+{"entry": "5be6fa30", "thread": "W-48", "sure": "sure", "rests": "Brief 5 §4a, §4b : the smokehouse", "why": "Brief 5 build.", "placed": true}
+{"entry": "5d050b1e", "thread": "W-46", "sure": "sure", "rests": "runs checked for new partnerships and household changes", "why": "The thread's own question.", "placed": true}
+{"entry": "6190b4d9", "thread": "W-36", "sure": "likely", "rests": "ranging groups, 4c §7.2", "why": "Test fix for 4c behaviour.", "placed": true}
+{"entry": "6219e0da", "thread": "W-48", "sure": "likely", "rests": "Tests for brief 5 §4's fowl, beaver and heron", "why": "Brief 5 build tests.", "placed": true}
+{"entry": "65ccfa6a", "thread": "W-48", "sure": "sure", "rests": "Brief 5 harness outputs on the remade river world", "why": "Brief 5 build harness.", "placed": true}
+{"entry": "69f5e83a", "thread": "W-45", "sure": "guess", "rests": "brief 5 accepted for building", "why": "Handover after the revision; could be the build thread.", "found": true, "placed": false}
+{"entry": "7033e1a9", "thread": "W-70", "sure": "likely", "rests": "docs/cybertron2/proposals/livelihood_archetypes.md", "why": "Thread cites this proposal, scoped 16 Nov.", "placed": true}
+{"entry": "7d297d3b", "thread": "W-47", "sure": "likely", "rests": "make_water_worlds: the weekly stop at 95%", "why": "Script for brief 5's worlds.", "placed": true}
+{"entry": "80e66b6b", "thread": "W-47", "sure": "likely", "rests": "found remaking brief 5's lake world", "why": "Found while making brief 5's worlds.", "placed": true}
+{"entry": "9d7eafbf", "thread": "W-48", "sure": "guess", "rests": "brief 5's weir and fish keeping", "why": "Message to 37.4 about brief 5 rules.", "found": true, "placed": false}
+{"entry": "9f39823b", "thread": "W-50", "sure": "likely", "rests": "fishing from the lake run", "why": "Findings from the 16 Nov lake run.", "placed": true}
+{"entry": "D2-209", "thread": "W-45", "sure": "likely", "rests": "proposals/river_and_water.md, revised 16 Nov", "why": "Decisions settling the revised brief.", "placed": true}
+{"entry": "D2-210", "thread": "W-48", "sure": "likely", "rests": "The weir in sections, capped, with upkeep", "why": "Brief 5 weir design as built.", "placed": true}
+{"entry": "D2-211", "thread": "W-48", "sure": "likely", "rests": "Fresh fish keep as meat in hand", "why": "Brief 5 §3b rule.", "placed": true}
+{"entry": "D2-212", "thread": "W-48", "sure": "likely", "rests": "Fresh fish keep twice as badly as meat", "why": "Brief 5 §3b rule.", "placed": true}
+{"entry": "D2-213", "thread": "W-48", "sure": "likely", "rests": "A set trap holds at most about 3 food", "why": "Brief 5 §3b rule.", "placed": true}
+{"entry": "D2-214", "thread": "W-49", "sure": "likely", "rests": "proposals/environment_systems.md; docs/review/37_growth/02zzn_environment_prototype.md", "why": "Environment systems decision.", "placed": true}
+{"entry": "D2-215", "thread": "W-48", "sure": "guess", "rests": "The weir's runs: the river's level, then re-measure", "why": "Weir question; flow rule could be the weather thread.", "found": true, "placed": false}
+{"entry": "D2-216", "thread": "W-48", "sure": "likely", "rests": "Eels and salmon are fish", "why": "Answers a brief 5 build question.", "placed": true}
+{"entry": "D2-217", "thread": "W-48", "sure": "likely", "rests": "The weir's wear as built", "why": "Answers a brief 5 build question.", "placed": true}
+{"entry": "D2-218", "thread": "W-48", "sure": "likely", "rests": "Set traps in high water; mending; the open weir", "why": "Answers a brief 5 build question.", "placed": true}
+{"entry": "D2-219", "thread": "W-48", "sure": "likely", "rests": "A run night's work counts shutting", "why": "Answers a brief 5 build question.", "placed": true}
+{"entry": "D2-220", "thread": "W-51", "sure": "likely", "rests": "The weather takes each place's climate", "why": "Making the weather follow the land.", "placed": true}
+{"entry": "b72edef7", "thread": "W-70", "sure": "likely", "rests": "livelihoods as archetypes, in place of an ever-growing", "why": "Livelihood archetypes proposal.", "placed": true}
+{"entry": "c102502d", "thread": "W-48", "sure": "likely", "rests": "Brief 5 §4a, §4b: the agent-facing modules", "why": "Brief 5 code follow-up.", "placed": true}
+{"entry": "c2f2ff46", "thread": "W-48", "sure": "sure", "rests": "the weir in sections (a wattle first", "why": "Builds the brief 5 weir rules.", "placed": true}
+{"entry": "c62972d5", "thread": "unknown", "sure": "guess", "rests": "references and a board correction", "why": "Renumbering housekeeping; thread not identifiable.", "found": true, "placed": false}
+{"entry": "cc6f38d1", "thread": "W-47", "sure": "sure", "rests": "the river world (Saltwell's spring above Millham's mill)", "why": "Brief 5's worlds and runs-only world.", "placed": true}
+{"entry": "cd41833b", "thread": "W-47", "sure": "sure", "rests": "Brief 5's worlds remade on main's generator", "why": "Brief 5's worlds.", "placed": true}
+{"entry": "ce6aa6aa", "thread": "W-39b", "sure": "sure", "rests": "peoplegen: village ages from the settlement history", "why": "The people prototype.", "placed": true}
+{"entry": "cf3e2fe2", "thread": "W-47", "sure": "likely", "rests": "The lake world's village on its mere", "why": "Remakes brief 5's lake world.", "placed": true}
+{"entry": "cfdc30de", "thread": "W-39b", "sure": "sure", "rests": "proto/peoplegen/genealogy.py", "why": "The people prototype.", "placed": true}
+{"entry": "d05d276b", "thread": "W-48", "sure": "likely", "rests": "Brief 5 §4a, §4b tests", "why": "Brief 5 build tests.", "placed": true}
+{"entry": "d899ad99", "thread": "W-48", "sure": "sure", "rests": "Brief 5 §4 : wildfowl pushed by cold", "why": "Brief 5 build.", "placed": true}
+{"entry": "dd61b98e", "thread": "W-43", "sure": "guess", "rests": "docs/cybertron2/proposals/feature_packages.md", "why": "Touches the feature packages proposal.", "found": true, "placed": false}
+{"entry": "e111e1ea", "thread": "W-47", "sure": "guess", "rests": "the river world now has a climate", "why": "Follows water worlds gaining climate; build brief 5 also plausible.", "found": true, "placed": false}
+{"entry": "e872feec", "thread": "W-47", "sure": "likely", "rests": "the standard settings (beliefs view, evening, tags, ages, weekly stop", "why": "Maker for brief 5's water worlds.", "placed": true}
+{"entry": "eaae066c", "thread": "W-48", "sure": "guess", "rests": "the weir in sections, capped a night, with upkeep", "why": "Brief 5 weir design; the brief 5 revision thread also fits.", "found": true, "placed": false}
+{"entry": "eb48f0fd", "thread": "W-47", "sure": "sure", "rests": "Brief 5's worlds remade on the fixed generator with a climate", "why": "Brief 5's worlds.", "placed": true}
+{"entry": "f15c41c5", "thread": "W-47", "sure": "likely", "rests": "Brief 5's worlds: the land files (.cells.npz) out of git", "why": "Brief 5's worlds housekeeping.", "placed": true}
+{"entry": "f1d4f7ac", "thread": "W-43", "sure": "sure", "rests": "what packages save, what waiting costs", "why": "Feature packages design.", "placed": true}
+{"entry": "f229ad55", "thread": "W-51", "sure": "sure", "rests": "02zzo the weather across conditions", "why": "Weather testing thread.", "placed": true}
+{"entry": "f8e97336", "thread": "W-48", "sure": "sure", "rests": "Brief 5 (river): the weir (a crew's work on a river", "why": "Build of brief 5.", "placed": true}
+{"entry": "f9c7107b", "thread": "W-48", "sure": "likely", "rests": "fresh fish keep as meat in hand, alive in a trap", "why": "Brief 5 section 3b on fish keeping.", "placed": true}
+{"entry": "fe2c59ba", "thread": "W-48", "sure": "guess", "rests": "a run night's weir at 3 units", "why": "Brief 5 river valuation; revision or worlds threads possible.", "found": true, "placed": false}
+{"entry": "01e926d2", "thread": "W-58", "sure": "likely", "rests": "a model to each household in the runs world", "why": "Scoping of the model-per-household run.", "placed": true}
+{"entry": "04ea7728", "thread": "W-53", "sure": "likely", "rests": "Tests on the remade layouts (floodplains,", "why": "Tests adjusted for floodplain layouts.", "placed": true}
+{"entry": "13faf6fe", "thread": "W-53", "sure": "guess", "rests": "the water worlds remade on the floodplains", "why": "Generator change made with floodplain remake.", "found": true, "placed": false}
+{"entry": "15750ee6", "thread": "W-55", "sure": "sure", "rests": "75_lake_run2_and_goal.md", "why": "Goal line of the graded-goal lake run.", "placed": true}
+{"entry": "1bdb2a2c", "thread": "W-28", "sure": "sure", "rests": "c2viz site showcase: a run starts playing", "why": "Website.", "placed": true}
+{"entry": "2767679f", "thread": "W-58", "sure": "guess", "rests": "the runs world's runs on set nights for the run", "why": "Preparing the model-per-household run; runs world thread also fits.", "found": true, "placed": false}
+{"entry": "44dd2f0f", "thread": "W-58", "sure": "sure", "rests": "the runs world with a model to each household, days 1-7", "why": "Reading of that run.", "placed": true}
+{"entry": "4670ca94", "thread": "W-58", "sure": "sure", "rests": "one run, 24 days, descendants goal", "why": "Zach's answers for that run.", "placed": true}
+{"entry": "47774a08", "thread": "W-57", "sure": "sure", "rests": "The lake runs' seven faults (38.75), fish on the hearth rack", "why": "Matches thread exactly.", "placed": true}
+{"entry": "4f580ca8", "thread": "none", "sure": "guess", "rests": "Luck in the catch by hand and by rod", "why": "No listed thread covers catch luck or lake fish sizing.", "found": true, "placed": false}
+{"entry": "4fa39877", "thread": "W-58", "sure": "guess", "rests": "replay probe of neutral wording at seven day-1 points", "why": "Probably probes the model-households run's day one.", "found": true, "placed": false}
+{"entry": "5725cf15", "thread": "unknown", "sure": "guess", "rests": "A water parcel's template words by what its water is", "why": "Floodplain, lake-fault or runs-world thread could own it.", "found": true, "placed": false}
+{"entry": "594ba09e", "thread": "W-56", "sure": "sure", "rests": "The wild layer's fish on a water body follow its stock", "why": "One fish stock per body.", "placed": true}
+{"entry": "59bc14f9", "thread": "W-51", "sure": "likely", "rests": "climate_from_land revised: two levels", "why": "Continues the weather thread's proposal.", "placed": true}
+{"entry": "67b992e2", "thread": "W-56", "sure": "guess", "rests": "one fish stock per water body closed", "why": "Closes that item; environment systems also writes land.md.", "found": true, "placed": false}
+{"entry": "6ab73ba2", "thread": "W-49", "sure": "sure", "rests": "the land in three speeds, places, spread functions", "why": "Environment systems design.", "placed": true}
+{"entry": "7851f07e", "thread": "W-28", "sure": "sure", "rests": "c2viz site home: featured Peoples, Wild region", "why": "Website.", "placed": true}
+{"entry": "D2-221", "thread": "W-49", "sure": "sure", "rests": "The land in three speeds (proposals/environment_systems.md", "why": "Environment systems decision.", "placed": true}
+{"entry": "D2-222", "thread": "W-49", "sure": "sure", "rests": "The environment's places (proposals/environment_systems.md", "why": "Environment systems decision.", "placed": true}
+{"entry": "D2-223", "thread": "W-49", "sure": "sure", "rests": "Spread only through defined spread functions", "why": "Environment systems decision.", "placed": true}
+{"entry": "D2-224", "thread": "W-49", "sure": "sure", "rests": "Events emerge from the stocks", "why": "Environment systems decision.", "placed": true}
+{"entry": "D2-225", "thread": "W-49", "sure": "sure", "rests": "The environment's order (proposals/environment_systems.md", "why": "Environment systems decision.", "placed": true}
+{"entry": "D2-226", "thread": "W-53", "sure": "likely", "rests": "Floodplains in the generator, now", "why": "Decision that the floodplain thread carries out.", "placed": true}
+{"entry": "D2-227", "thread": "W-49", "sure": "likely", "rests": "Some places are harsher", "why": "From the environment prototype discussion.", "placed": true}
+{"entry": "D2-228", "thread": "W-49", "sure": "likely", "rests": "Calibrate across a distribution of worlds", "why": "Part of environment systems; calibration worlds thread follows it.", "placed": true}
+{"entry": "D2-229", "thread": "W-56", "sure": "likely", "rests": "One fish stock per water body", "why": "The decision that thread builds.", "placed": true}
+{"entry": "D2-230", "thread": "W-58", "sure": "guess", "rests": "Highpool's larder in the runs world", "why": "Model-households run setup; runs world thread also fits.", "found": true, "placed": false}
+{"entry": "D2-231", "thread": "W-58", "sure": "guess", "rests": "for the model-per-household run the runs come", "why": "Setting for that run; runs world thread also fits.", "found": true, "placed": false}
+{"entry": "D4-119", "thread": "none", "sure": "guess", "rests": "Luck in a catch by hand or by rod", "why": "No listed thread covers catch luck.", "found": true, "placed": false}
+{"entry": "D4-120", "thread": "none", "sure": "guess", "rests": "A lake's fish by its size", "why": "Catch and lakes proposal has no listed thread.", "found": true, "placed": false}
+{"entry": "D4-121", "thread": "none", "sure": "guess", "rests": "A fishing household in the water worlds (a stopgap)", "why": "Same catch and lakes work.", "found": true, "placed": false}
+{"entry": "D4-122", "thread": "W-57", "sure": "likely", "rests": "Fish on the hearth rack", "why": "Thread names fish on the rack.", "placed": true}
+{"entry": "ac103f72", "thread": "none", "sure": "guess", "rests": "luck in the catch, a lake's fish by its size", "why": "Write-up of the unlisted catch and lakes work.", "found": true, "placed": false}
+{"entry": "af13642b", "thread": "W-28", "sure": "sure", "rests": "the hero's and featured maps as WebP", "why": "Website.", "placed": true}
+{"entry": "b085175f", "thread": "W-58", "sure": "guess", "rests": "The runs on set nights with the climate on", "why": "Engine setting for the model-households run.", "found": true, "placed": false}
+{"entry": "b30abc0b", "thread": "W-57", "sure": "likely", "rests": "Sign 9 of the signs pass (17 Nov)", "why": "Signs pass was done with the lake faults.", "placed": true}
+{"entry": "b3f2ef81", "thread": "W-56", "sure": "sure", "rests": "One fish stock a water body", "why": "Engine half of one stock.", "placed": true}
+{"entry": "b92dbd76", "thread": "W-53", "sure": "sure", "rests": "valley floors that widen with the river", "why": "Floodplains build.", "placed": true}
+{"entry": "cff754c5", "thread": "W-59", "sure": "guess", "rests": "founders' age against the lifespan", "why": "Runs world thread covers people's ages.", "found": true, "placed": false}
+{"entry": "dd41dc51", "thread": "W-58", "sure": "likely", "rests": "runs_models.yaml remade from 37.2's runs world", "why": "World file for the model-households run.", "placed": true}
+{"entry": "dd54509e", "thread": "W-59", "sure": "sure", "rests": "The runs world for the model-per-household run", "why": "Matches thread exactly.", "placed": true}
+{"entry": "e70dcd0c", "thread": "W-56", "sure": "guess", "rests": "fixed by one stock per water body", "why": "Reverts the workaround; floodplain thread also possible.", "found": true, "placed": false}
+{"entry": "f4033f47", "thread": "W-56", "sure": "sure", "rests": "Tests for one fish stock a water body", "why": "Tests of that build.", "placed": true}
+{"entry": "2d1deda3", "thread": "none", "sure": "likely", "rests": "a lesson is in the teacher's craft", "why": "No thread on lessons or resume.", "found": true, "placed": false}
+{"entry": "D4-123", "thread": "none", "sure": "likely", "rests": "A lesson is in the teacher's craft", "why": "No thread on lessons.", "found": true, "placed": false}
+{"entry": "D4-124", "thread": "none", "sure": "likely", "rests": "Resume from the last finished day", "why": "No thread on resuming runs.", "found": true, "placed": false}
+{"entry": "a96321bf", "thread": "none", "sure": "likely", "rests": "resume from the last finished day", "why": "No thread on resuming runs.", "found": true, "placed": false}
+{"entry": "b3013b98", "thread": "none", "sure": "likely", "rests": "resume --from-last replays only the steps committed", "why": "No thread on resuming runs.", "found": true, "placed": false}
+{"entry": "c40065d4", "thread": "W-64", "sure": "sure", "rests": "37.4's ask for the shared-units analysis recorded", "why": "Shared units thread.", "placed": true}
+{"entry": "D2-232", "thread": "W-66", "sure": "likely", "rests": "The records as items", "why": "Records design; the build thread also fits.", "placed": true}
+{"entry": "D2-233", "thread": "W-66", "sure": "likely", "rests": "One tool for the records", "why": "Records design decision.", "placed": true}
+{"entry": "D2-234", "thread": "W-66", "sure": "likely", "rests": "Documents in the web", "why": "Records design decision.", "placed": true}
+{"entry": "D2-235", "thread": "W-66", "sure": "likely", "rests": "Commits typed and labelled", "why": "Records and git workflow design.", "placed": true}
+{"entry": "D2-236", "thread": "W-66", "sure": "likely", "rests": "Every resolution names who made it", "why": "Records design decision.", "placed": true}
+{"entry": "D2-237", "thread": "W-66", "sure": "likely", "rests": "Code changes live under a thread", "why": "Workflow design decision.", "placed": true}
+{"entry": "D2-238", "thread": "W-66", "sure": "likely", "rests": "merge to main early, but not to an extreme", "why": "Git workflow part of the design.", "placed": true}
+{"entry": "D2-239", "thread": "W-66", "sure": "likely", "rests": "Zach's views and the hand-offs", "why": "Workflow design decision.", "placed": true}
+{"entry": "D2-277", "thread": "W-65", "sure": "guess", "rests": "Every idea explored in conversation is written down", "why": "Record-keeping rule while records system was live.", "found": true, "placed": false}
+{"entry": "D2-280", "thread": "W-65", "sure": "guess", "rests": "Commits carry no Claude-Session line", "why": "Commit convention of the records system.", "found": true, "placed": false}
+{"entry": "D2-353", "thread": "W-112", "sure": "likely", "rests": "built within the agreed architecture without being asked", "why": "Architecture overhaul's guards and process.", "placed": true}
+{"entry": "D2-355", "thread": "W-112", "sure": "guess", "rests": "a change runs only the tests of the modules", "why": "Process rule from the overhaul's start date.", "found": true, "placed": false}
+{"entry": "DV-16", "thread": "WV-6", "sure": "guess", "rests": "the holdings stage building up a society", "why": "Generator redesign; design package or umbrella threads possible.", "found": true, "placed": false}
+{"entry": "d1bb908b", "thread": "W4-3", "sure": "sure", "rests": "all Haiku 5.5, with the written craft lines on", "why": "Matches thread exactly.", "placed": true}
+{"entry": "db2659df", "thread": "W4-3", "sure": "sure", "rests": "the craft-lines Haiku arms on each world's original engine", "why": "Same benchmark repeat.", "placed": true}
+{"entry": "e5edfeeb", "thread": "W4-3", "sure": "sure", "rests": "weekly stop for the craft-lines Haiku arms", "why": "Same benchmark repeat.", "placed": true}
+{"entry": "4293331f", "thread": "W4-7", "sure": "guess", "rests": "a trial has a fourth level only with a reason", "why": "Mechanic trials; invariants thread also fits.", "found": true, "placed": false}
+{"entry": "4c23b9cd", "thread": "unknown", "sure": "guess", "rests": "the merge before this lost 150 lines", "why": "Several records tooling threads were live.", "found": true, "placed": false}
+{"entry": "9a051a47", "thread": "WR-9", "sure": "sure", "rests": "the leads count as records", "why": "Leads thread.", "placed": true}
+{"entry": "Q4-12", "thread": "none", "sure": "guess", "rests": "looking into the memory lost on a change of model", "why": "That investigation is not a listed thread.", "found": true, "placed": false}
+{"entry": "a3fa6b0c", "thread": "WR-9", "sure": "likely", "rests": "leads from the trusted rules, verdicts kept apart", "why": "Leads and bug evidence.", "placed": true}
+{"entry": "e912cb37", "thread": "W4-6", "sure": "likely", "rests": "twenty more journal rules, written blind from the wiki", "why": "Invariants thread; trials overlap T208.", "placed": true}
+{"entry": "DF-2", "thread": "none", "sure": "guess", "rests": "A body's conditions affect each other through a few shared", "why": "No listed health design thread; interface mapping is narrower.", "found": true, "placed": false}
+{"entry": "DF-4", "thread": "none", "sure": "guess", "rests": "The random death by fever is replaced", "why": "No live listed thread on illness.", "found": true, "placed": false}
+{"entry": "DF-5", "thread": "none", "sure": "guess", "rests": "have some way for them to respond to it", "why": "General design rule with no listed thread.", "found": true, "placed": false}

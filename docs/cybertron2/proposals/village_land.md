@@ -63,6 +63,12 @@ Zach, 2 Jan: this "is likely why population levels almost always level off or pl
 - **Commons pressure goes** where grass is plentiful. A world meant to test a crowded common must be made on crowded land, on purpose.
 - **Food is easier** if many clear land. In 73 runs of 40 days or more, ground was made field 25 times, in at most 15 runs, though empty rich land lay a day off; so it may be slow. The capacity check should count the work people have, not only the plots.
 
+## Land as a knob for how hard a place is
+
+Zach, 2 Jan: this belongs to the world generation redesign he will come back to; land would be "one of the key productivity factors I can tweak to see how arduous each place is", beside fertility. So building this waits on that redesign (WV-6; the knobs are QV-21), and the farming and herd numbers depend on it in turn.
+
+To keep DD-18 true, the knob should choose **what lies within reach** (a narrow valley, a wood, poor heath), not draw a line across land that is there.
+
 ## Alternatives considered
 
 - **Only raise the plots** (say from 18 to 40): simple, but still a guess, still an edge with nothing beyond it.
