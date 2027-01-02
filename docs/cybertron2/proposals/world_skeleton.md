@@ -303,7 +303,7 @@ aspects"). The idea, with the review session's working out:
 - **A step** works out every change from the state as it stood, then applies them together, so the result does not depend on which
   condition was looked at first. What one condition does to another shows at the next step.
 - **Consequences** are declared on the condition: less work, less milk, a smaller yield, a death, a sign others can sense, a line felt.
-- **How often** is the kind's: a person each night, spread-out wildlife each season.
+- **How often** is declared. Today people, herds and wildlife all step once a day; a need may come due less often.
 - **A group** steps as one with a count, so a consequence may take one head and not all.
 - Never a feeling the person did not choose (the senses guide).
 
