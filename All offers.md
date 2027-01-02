@@ -45,7 +45,6 @@
 - [[OV-18 Write the stage layers as JSON, as planned, not YAML|Write the stage layers as JSON, as planned, not YAML (OV-18)]] (open)
 - [[OV-17 Design the one capacity model to grow with the engine|Design the one capacity model to grow with the engine (OV-17)]] (open)
 - [[OA-15 Revise the overhaul's first knot|Revise the overhaul's first knot (OA-15)]] (open)
-- [[OR-15 The engine version registry reads changes from the records, so a…|The engine version registry reads changes from the records, so a… (OR-15)]] (open)
 - [[OV-15 Build richness with A4|Build richness with A4 (OV-15)]] (open)
 - [[OA-14 Correct the build plan's seed steps|Correct the build plan's seed steps (OA-14)]] (open)
 - [[OR-11 Second part of the records tooling|Second part of the records tooling (OR-11)]] (open)
@@ -61,7 +60,7 @@
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
 
-## Closed (91)
+## Closed (92)
 - [[O-268 Land this branch's record backlog on main and take main's records…|Land this branch's record backlog on main and take main's records… (O-268)]]
 - [[O-266 While every run is held at the weekly 90% stop|While every run is held at the weekly 90% stop (O-266)]]
 - [[O-263 Fallowmere Sonnet 5.5 seed 2313 could not be restored|Fallowmere Sonnet 5.5 seed 2313 could not be restored (O-263)]]
@@ -102,6 +101,7 @@
 - [[OA-17 CI gives each branch push its own run|CI gives each branch push its own run (OA-17)]]
 - [[OA-16 Write the wild's split as a proposal|Write the wild's split as a proposal (OA-16)]]
 - [[OV-16 Cut the people stage to one build|Cut the people stage to one build (OV-16)]]
+- [[OR-15 The engine version registry reads changes from the records, so a…|The engine version registry reads changes from the records, so a… (OR-15)]]
 - [[OR-14 Version lists|Version lists (OR-14)]]
 - [[OV-14 Split the built world into one layer file per stage|Split the built world into one layer file per stage (OV-14)]]
 - [[OA-13 Undo the comparison's carries that are outdated|Undo the comparison's carries that are outdated (OA-13)]]

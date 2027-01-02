@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Transport as a test of coordination (WD-1)
 
-*active · agent-D · touched 1 Jan (365 days ago)*
+*active · agent-D · touched 1 Jan (366 days ago)*
 
 > **Next:** Zach: whether a journey names its load ([[QD-2 Whether a journey should name the load it takes, with the rest left…|QD-2]]); the ox cart or the river next ([[QD-3 Whether the ox cart with its tracks or the river comes next, once…|QD-3]])
 

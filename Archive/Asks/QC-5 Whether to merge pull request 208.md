@@ -1,18 +1,20 @@
 ---
 id: QC-5
 kind: ask
-state: open
-updated: "2027-01-01"
+state: accepted
+updated: "2027-01-02"
 ---
 
 # Whether to merge pull request 208 (QC-5)
 
-*open · Zach*
+*accepted, by zach · Zach*
 
 ## The question
 
 
 **Recommended:** yes, once its checks pass
+
+**Zach's answer:** I agree with the offer. Merge and build
 
 
 ## Linked

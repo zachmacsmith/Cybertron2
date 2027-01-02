@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Paired runs on the D5-35 ladder worlds (W-227)
 
-*active · bench · touched 19 Dec (13 days ago)*
+*active · bench · touched 19 Dec (14 days ago)*
 
 > **Next:** 19 Dec 16:35 UTC: Wealdmarch 4 and 5 ended at day 100 and are published (37 and 38 alive; Fable-headed 19 and 25, Opus-headed 18 and 13 by the last checkpoint; births 73 and 70; $452.55 and $464.34). The controls [[W-228 All-Haiku control for the Wealdmarch FableOpus pair|W-228]], [[W-229 Wealdmarch with no peoples and the monoculture worlds' goal|W-229]] are done. Keep-alive disabled, staging cleaner stopped. Fairwater 4 and 5 stay paused at day 5 (only on Zach's word).
 

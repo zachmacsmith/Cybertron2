@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Narrowdale's swapped arm (W-214)
 
-*done, by zach · bench · touched 12 Dec (20 days ago)*
+*done, by zach · bench · touched 12 Dec (21 days ago)*
 
 > **Next:** 12 Dec: both arms reached day 45 and are published (arm 1: Ashfolk Haiku 4, Reedfolk Opus 4; arm 2: Ashfolk Opus 9, Reedfolk Haiku 0, died out day 44). Plough fix [[D5-29 A plough or hoe never turns a standing crop under unasked|D5-29]] copied into /home/user/mono1/code/1c96643a (farm.py, data.py; give fix still an uncommitted patch in verbs.py), so both arms take it from day 46 alike. Nothing resumes without Zach's word.
 

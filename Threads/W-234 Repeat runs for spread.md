@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Repeat runs for spread (W-234)
 
-*queued · bench · touched 26 Dec (6 days ago)*
+*queued · bench · touched 26 Dec (7 days ago)*
 
 > **Next:** 04:10 UTC 26 Dec: hourly check disabled (Zach: 'stop the hourly reminbder'; trigger trig_01JwuPMVGZGdCDGyJ7JowRFz kept, enabled=false, can be turned back on). Without it the background watch is not renewed and the idle container will be reclaimed, stopping the queues; all runs are held at the weekly 90% stop anyway (resets 31 Dec 04:00 UTC). Nothing resumes on its own after the reset: the queues need restarting by hand (repeats.sh, spread3.sh, staging_clean.sh; fix2313 done). Left: m5_sonnet56_s2313 day 40, m1b_sonnet56_s2313 day 4, Wealdmarch 6s seeds days 66-73, Wealdmarch 9 and 15 not started. [[O-265 The weekly usage window reached 0.90 at 1730 UTC on 25 Dec and the…|O-265]], [[O-264 Disk 11 GB free and falling|O-264]] awaiting Zach
 

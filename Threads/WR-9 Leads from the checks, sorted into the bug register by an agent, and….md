@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Leads from the checks, sorted into the bug register by an agent, and… (WR-9)
 
-*active · 37.4 · touched 1 Jan (365 days ago)*
+*active · 37.4 · touched 1 Jan (366 days ago)*
 
 > **Next:** Zach's word to merge pull request 206, and the repository added to both scheduled tasks ([[Q4-11 The sorter's and the investigator's scheduled tasks need the…|Q4-11]]); then read the first nightly leads job and the first scheduled sort
 

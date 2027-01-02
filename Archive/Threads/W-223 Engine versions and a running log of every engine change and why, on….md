@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Engine versions and a running log of every engine change and why, on… (W-223)
 
-*done, by agent (provisional) · bench · touched 12 Dec (20 days ago)*
+*done, by agent (provisional) · bench · touched 12 Dec (21 days ago)*
 
 > **Next:** 12 Dec: farming-lever uptake measured (weeding gets 3-23% of its +50%, manure 0-5 acts per 100 person-days, seed selection, ditching, terracing about never; ceiling before losses about 9x seed, reached 1.3-3.3). Asked Zach whether [[Q-253 Raise seed return or birth rate first|Q-253]] becomes the combined proposal (base 3 to 4, weeding to +100%, manure to x1.3, as v0.1.2) or the base ratio alone; check the weed line against the crafts guide before raising its reward
 

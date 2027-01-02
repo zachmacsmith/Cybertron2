@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Fallowmere and the Scattering with the 5.6 models (W-232)
 
-*active · bench · touched 24 Dec (8 days ago)*
+*active · bench · touched 24 Dec (9 days ago)*
 
 > **Next:** night 99 was played but never read for Fallowmere and the Scattering (ext100_charts.read needs a dawn after it); added from the day-99 events (ext100_day99.json) for the ceiling-share charts only; the other ext100-based charts and combine_panels still stop at day 98
 

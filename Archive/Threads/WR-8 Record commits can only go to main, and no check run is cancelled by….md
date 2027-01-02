@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Record commits can only go to main, and no check run is cancelled by… (WR-8)
 
-*done · critic · touched 1 Jan (365 days ago)*
+*done · critic · touched 1 Jan (366 days ago)*
 
 > **Next:** Merged 1 Jan: pull request 201. Bench's and the craft-lines branch get the hooks once they merge main
 

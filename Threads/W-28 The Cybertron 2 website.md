@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # The Cybertron 2 website (W-28)
 
-*active · site (c2viz, session "Cybertron website") · touched 1 Jan (365 days ago)*
+*active · site (c2viz, session "Cybertron website") · touched 1 Jan (366 days ago)*
 
 > **Next:** All 183 runs' page files are on the Hub ([[DE-7 Every published run has page files, runsrunsite|DE-7]], 1 Jan) and the new site reads them live. Pull request 200 waits for Zach: his look, then the merge on his word. Open: remaking four runs' out-of-date charts ([[QE-7 Whether to replace the charts and tables of four runs that were…|QE-7]]); whether Netlify makes previews; then the new site in the old one's place, the home page's wording, and the map's first picture in large worlds (13-15 s).
 

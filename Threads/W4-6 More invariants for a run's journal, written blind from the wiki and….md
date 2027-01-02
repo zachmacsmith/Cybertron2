@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # More invariants for a run's journal, written blind from the wiki and… (W4-6)
 
-*active · 37.4 · touched 1 Jan (365 days ago)*
+*active · 37.4 · touched 1 Jan (366 days ago)*
 
 > **Next:** Twenty blind rules built on claude/blind-rules (not merged); six new bugs logged. Left: read the trial rules' remaining hits by hand, and the unexplained ones in note 83
 

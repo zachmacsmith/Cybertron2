@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Small worlds that test one mechanic at several levels, so a failure… (W4-7)
 
-*active · 37.4 · touched 1 Jan (365 days ago)*
+*active · 37.4 · touched 1 Jan (366 days ago)*
 
 > **Next:** Zach's word to merge pull request 206; then a need level for the weir and salt fish, and the next chain
 

@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Fishing, hunting and their materials developed together (W-73)
 
-*paused · 37.2 · touched 27 Dec (5 days ago)*
+*paused · 37.2 · touched 27 Dec (6 days ago)*
 
 > **Next:** Paused (Zach, 27 Dec). [[W-105 The founders' seeded lines for every built livelihood|W-105]] is done; [[W-106 Stage 5 of the wave, works|W-106]] and [[W-107 Stage 5b of the wave, the gaps closed|W-107]] (stages 5 and 5b) are paused; then live run 2 ([[D2-345 Zach's go for stage 5|D2-345]])
 

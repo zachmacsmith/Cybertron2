@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # The wave's integrated design (W-85)
 
-*paused · 37.2 · touched 27 Dec (5 days ago)*
+*paused · 37.2 · touched 27 Dec (6 days ago)*
 
 > **Next:** Paused with [[W-73 Fishing, hunting and their materials developed together|W-73]] (Zach, 27 Dec): the design is written; what is left of its build is [[W-106 Stage 5 of the wave, works|W-106]] and [[W-107 Stage 5b of the wave, the gaps closed|W-107]]
 

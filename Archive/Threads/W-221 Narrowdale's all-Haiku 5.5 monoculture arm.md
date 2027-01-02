@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Narrowdale's all-Haiku 5.5 monoculture arm (W-221)
 
-*done, by agent (provisional) · bench · touched 12 Dec (20 days ago)*
+*done, by agent (provisional) · bench · touched 12 Dec (21 days ago)*
 
 > **Next:** At day 45 (publishes itself): rerun haiku_subset.py (the Haiku-played peoples, Opus neighbour against Haiku neighbour; drawn to day 25 on 12 Dec), add the arm to the person-days comparison, redraw the people and food charts
 

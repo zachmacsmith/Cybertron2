@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Wealdmarch 100 days, newer against older heads, swapped (W-233)
 
-*active · bench · touched 23 Dec (9 days ago)*
+*active · bench · touched 23 Dec (10 days ago)*
 
 > **Next:** 23 Dec 12:00 UTC: all four runs finished and reported to Zach with final charts. Opus 5.6 people ahead both ways round (36 and 32 alive against 18 and 13; +16% and +47% person-days); pooled at day 98: Opus 5.6 +40%, Sonnet 5.6 -1%, Sonnet 5.5 -32%, Haiku 5.5 -59%. Thread can close once Zach has seen it.
 

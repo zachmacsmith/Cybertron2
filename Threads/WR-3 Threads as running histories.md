@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Threads as running histories (WR-3)
 
-*active · critic · touched 27 Dec (5 days ago)*
+*active · critic · touched 27 Dec (6 days ago)*
 
 > **Next:** See docs/review/43_threads/offered.md: items 2, 3, 5 and 7 are this thread's
 
@@ -38,7 +38,7 @@ started
 - under it: [[OR-10 Set up the two engine lines, frozen and next, with runs labelled by…|Set up the two engine lines, frozen and next, with runs labelled by… (OR-10)]] (open)
 - under it: [[OR-13 Rebuild the now view as a view only|Rebuild the now view as a view only (OR-13)]] (accepted)
 - under it: [[OR-14 Version lists|Version lists (OR-14)]] (closed)
-- under it: [[OR-15 The engine version registry reads changes from the records, so a…|The engine version registry reads changes from the records, so a… (OR-15)]] (open)
+- under it: [[OR-15 The engine version registry reads changes from the records, so a…|The engine version registry reads changes from the records, so a… (OR-15)]] (accepted)
 
 
 ## Mentioned by

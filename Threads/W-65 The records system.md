@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # The records system (W-65)
 
-*active · 37.2 · touched 27 Dec (5 days ago)*
+*active · 37.2 · touched 27 Dec (6 days ago)*
 
 > **Next:** Carried on by [[WR-3 Threads as running histories|WR-3]], [[WR-4 Agents that register themselves, standing roles, and how agents read…|WR-4]] and [[WR-5 Building the records and agents tooling|WR-5]]. Left here: [[Q-67 Confirm three rules the sessions follow without your own words behind…|Q-67]] (three rules never in Zach's own words), [[O-1 A first wiki generated from the spec as it stands, as a private page…|O-1]]
 

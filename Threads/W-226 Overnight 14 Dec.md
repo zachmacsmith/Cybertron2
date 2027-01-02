@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Overnight 14 Dec (W-226)
 
-*active · bench · touched 15 Dec (17 days ago)*
+*active · bench · touched 15 Dec (18 days ago)*
 
 > **Next:** 15 Dec 00:20 UTC: the container restarted again (some time after 16:11); Fairwater 3c stopped at day 16 (40 alive, $35.45) and is published at day 16. Not restarted: waiting on Zach whether to continue it to day 40 (it uses the 30-meal store from before [[D5-35 The ladder worlds start each house with 20 meals a person beyond its…|D5-35]]) or start the [[D5-35 The ladder worlds start each house with 20 meals a person beyond its…|D5-35]] comparison runs instead. Also waiting: accept the ladder design (bicultural_world_3), the v0.1.2 values, [[Q-255 Whether a couple living together should try for a child by standing…|Q-255]], [[Q-256 Whether the ladder's comparison runs should use a run seed that…|Q-256]].
 

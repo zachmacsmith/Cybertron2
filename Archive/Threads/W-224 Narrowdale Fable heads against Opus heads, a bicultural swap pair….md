@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Narrowdale Fable heads against Opus heads, a bicultural swap pair… (W-224)
 
-*done, by agent (provisional) · bench · touched 13 Dec (19 days ago)*
+*done, by agent (provisional) · bench · touched 13 Dec (20 days ago)*
 
 > **Next:** 13 Dec: stopped on Zach's word and published. Run 9 finished day 100 (10.45; 2 Fable-heads Ashfolk, 2 Opus-heads Reedfolk left). Run 10 stopped after day 74 (44.09), paused by the 5-hour stop at 92% just before. Resume only on Zach's word.
 

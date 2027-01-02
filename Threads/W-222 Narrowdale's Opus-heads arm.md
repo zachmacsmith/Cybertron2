@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Narrowdale's Opus-heads arm (W-222)
 
-*active · bench · touched 12 Dec (20 days ago)*
+*active · bench · touched 12 Dec (21 days ago)*
 
 > **Next:** 12 Dec: runs 7 and 8 reached day 60 and are published ($37.67, $37.76). Opus heads won both ways: run 7 Ashfolk Opus heads 11 alive, Reedfolk Haiku died out day 56; run 8 Reedfolk Opus heads 7, Ashfolk Haiku died out day 41. Chart and table: docs/review/40_bicultural/heads_pair.py, narrowdale_heads_pair.png/.json. Next: Zach on [[O-233 Opus heads against Fable heads, a bicultural swap pair on Narrowdale…|O-233]] (Opus heads against Fable heads)
 

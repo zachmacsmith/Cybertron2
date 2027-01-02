@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # All-Haiku control for the Wealdmarch Fable/Opus pair (W-228)
 
-*done, by agent (provisional) · bench · touched 19 Dec (13 days ago)*
+*done, by agent (provisional) · bench · touched 19 Dec (14 days ago)*
 
 > **Next:** 19 Dec 14:34 UTC: both copies at day 100: wealdmarch_6 ended with 4 alive (published at 100), wealdmarch_6b with 11 alive (final publish running)
 

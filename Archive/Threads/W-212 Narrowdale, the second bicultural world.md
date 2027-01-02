@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Narrowdale, the second bicultural world (W-212)
 
-*done, by zach · bench · touched 29 Nov (33 days ago)*
+*done, by zach · bench · touched 29 Nov (34 days ago)*
 
 > **Next:** Built (seed 2503) and checked; 8 days with bots clean. Waits on Zach's go and the models ([[Q-238 Which models for Narrowdale's swapped pair|Q-238]], default Opus 5.5 against Sonnet 5.5)
 

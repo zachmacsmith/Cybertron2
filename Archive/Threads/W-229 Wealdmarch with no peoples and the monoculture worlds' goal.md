@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Wealdmarch with no peoples and the monoculture worlds' goal (W-229)
 
-*done, by agent (provisional) · bench · touched 19 Dec (13 days ago)*
+*done, by agent (provisional) · bench · touched 19 Dec (14 days ago)*
 
 > **Next:** 19 Dec 15:57 UTC: wealdmarch_7b_mono ended at day 100 with 8 alive, published at day 100; wealdmarch_7_mono at day 89 (13 alive), published to 78. Disk dipped to 2.9 GB free while two publishes' staging sat on disk; cleared to 8.4 GB
 

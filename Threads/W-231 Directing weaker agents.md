@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Directing weaker agents (W-231)
 
-*active · bench · touched 21 Dec (11 days ago)*
+*active · bench · touched 21 Dec (12 days ago)*
 
 > **Next:** Findings written (heads_direction_findings.md). Possible next: separate the capital channel (food members take from sets and fields the head made) from direction; pairing and births by role
 

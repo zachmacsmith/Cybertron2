@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # Priority thread b (W-112)
 
-*paused · 37.2 · touched 27 Dec (5 days ago)*
+*paused · 37.2 · touched 27 Dec (6 days ago)*
 
 > **Next:** Paused: stopped at Zach's word, 11 Dec. On return: settle what is open under it, rewrite target.md as one document, and scope the body's state ([[LR-14 Each person's body state gets one owner and one interface, as the…|LR-14]]) and time within the day ([[LR-15 Time within the day|LR-15]])
 

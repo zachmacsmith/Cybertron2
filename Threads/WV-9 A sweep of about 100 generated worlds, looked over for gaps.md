@@ -7,7 +7,7 @@ updated: "2026-12-27"
 
 # A sweep of about 100 generated worlds, looked over for gaps (WV-9)
 
-*paused · c2viz · touched 27 Dec (5 days ago)*
+*paused · c2viz · touched 27 Dec (6 days ago)*
 
 > **Next:** The sweep is done (sweep_gaps.md), but Zach, 27 Dec: 'the 100 worlds I don't think I properly dug into'. Go through its gaps with Zach when the generator is taken up again ([[QV-19 Which of the generator's structural limits found by the two 100-world…|QV-19]], [[OV-22 Refuse by name the two place pins the generator accepts and never…|OV-22]])
 

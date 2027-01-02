@@ -7,7 +7,7 @@ updated: "2027-01-01"
 
 # Why World 1's Opus 5.6 village did so well (W-235)
 
-*queued · bench · touched 25 Dec (7 days ago)*
+*queued · bench · touched 25 Dec (8 days ago)*
 
 > **Next:** write-up done (docs/review/39_monoculture/opus56_why/README.md): farming (hoeing before every sowing, unique to Opus 5.6) and child survival; open: broken share per sowing not logged, engine commit per run not in metadata
 
