@@ -7,7 +7,7 @@ state: active
 created: "2027-01-02"
 seq: 213
 parent: ["W-112"]
-next: "build the first step: a fact carried beside each sentence, so the engine stops reading its own words (BG-1), and the body's questions"
+next: build the body's questions, then its calls and the one death, skill, then the mind, on claude/body-mind-split; results of acts wait on BG-1
 notes: started
 started: 2 Jan
 table: in_progress

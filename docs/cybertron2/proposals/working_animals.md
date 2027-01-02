@@ -109,7 +109,7 @@ From the shared body unless said. Numbers to calibrate.
 | **Trained**, and to whom (mind) | a person's time | will work; calmer with them | "comes to Alys's call" |
 | **Frightened** (mind) | wolves, fire, dogs, blows | will not work, may break out | "wild-eyed, pressed to the fence" |
 
-**Condition matters most.** Today a beast is perfectly well for three hungry nights and may die on the fourth. Instead it should thin over two to three weeks without food, as cattle do, losing milk and strength first. Then hunger is a slope people can act on.
+**Condition matters most.** Today a beast is perfectly well for three hungry nights and may die on the fourth. Instead it should thin day by day, losing milk and strength first, and die within a season (numbers in [herds_redesign.md](herds_redesign.md) §3). Then hunger is a slope people can act on.
 
 ## How they behave
 
@@ -129,10 +129,10 @@ From the shared body unless said. Numbers to calibrate.
 
 **Proposed:**
 - **Conceiving** needs a bull with her, and a cow in fair condition. A thin cow does not conceive.
-- **In calf** about 8 days; then a calf, and milk begins. The calf takes part of the milk until weaned at about 4 days.
+- **In calf** 4 days, once a year with the new grass ([herds_redesign.md](herds_redesign.md) §5); then a calf, and milk begins. The calf takes part of the milk until weaned at about 4 days.
 - **Growing up:** grown at about 12 days. That is half the 24 days a person takes in a 64-day life (D2-153), and should move with that setting. On the food calendar, 32 days a year, a real cow would take 96 days, longer than most people live here.
 - **A male calf** is left a bull or cut for an ox, by choice, and trained in about 6 units of someone's time.
-- **Old** from about 40 days: weaker, then dies.
+- **Old** from about 64 days: weaker, then dies.
 - **Inbreeding, colour and named lines:** not now.
 
 **What it opens up:** replacing a lost ox takes about two weeks and somebody else's bull. Milk now or a calf, an ox or meat, feeding the herd through winter or killing some in autumn: each is a real choice.
