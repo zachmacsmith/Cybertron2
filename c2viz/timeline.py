@@ -2,7 +2,7 @@
 chokepoint (c2viz.touch.replay), with what each act changed, the engine's route (D4-62) and the talk.
 """
 from __future__ import annotations
-from cybertron2.engine.features.life import api as LF
+from cybertron2.engine import body as BO
 
 import json
 
@@ -71,7 +71,7 @@ def timeline(R, d, rooms: Rooms) -> dict | None:
         routes = {n: r for n in after.agents_acting() if len(r := E.route(after, n)) > 1}
     acted = [a for a in after.s["acts"] if a.get("day") == d]
     w = S.world_at(R, pre)
-    budget = {n: max(1, LF.units(w, n)) for n in w.agents_acting()}
+    budget = {n: max(1, BO.can(w, n).units) for n in w.agents_acting()}
     morning = day_record(w, rooms)
     groups, cur = [], None
     for seq, prim, place, args, cause, result in rows:

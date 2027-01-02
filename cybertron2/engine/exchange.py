@@ -21,6 +21,7 @@ import time
 import zlib
 from pathlib import Path
 
+from cybertron2.engine import body as BO
 from cybertron2.engine import journal as JN, views as VW
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.infra import publish as PUB
@@ -157,9 +158,10 @@ def view_tables(run) -> dict:
         w = cp["world"]
         hh = {m: h for h, i in w["institutions"].items() for m in (i.get("members") or [])}
         for n, a in w["people"].items():
+            body = BO.whole(w, n)
             people.append({"day": day, "name": n, "alive": a.get("alive"), "stage": a.get("stage"), "sex": a.get("sex"),
                            "household": hh.get(n), "at": a.get("at"), "road": (a.get("transit") or {}).get("road"),
-                           "hunger": a.get("hunger"), "model": a.get("model"), "pregnant": a.get("pregnant") is not None,
+                           "hunger": body["hunger"], "model": a.get("model"), "pregnant": body["pregnant"] is not None,
                            "partner": a.get("partner")})
         for cid, c in w["containers"].items():
             for item, q in (c.get("goods") or {}).items():

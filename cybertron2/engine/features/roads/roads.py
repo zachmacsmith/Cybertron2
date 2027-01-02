@@ -12,6 +12,7 @@ Positions are counted from the road's `a` end: a party on its k-th stretch from 
 from __future__ import annotations
 from cybertron2.engine.owners import dead as DE
 from cybertron2.engine.features.herding import api as HG
+from cybertron2.engine import body as BO
 from cybertron2.engine.owners import people as PE
 
 from types import SimpleNamespace
@@ -285,11 +286,10 @@ def apply_choice(w, rec, members, t, pos, lm, ch, choice, exp=1.0, by_call=False
                     lost.append(n)
                     note(w, n, f"{words}: you crossed anyway, and the water took part of your load", first=True)
             elif push.get("foot") == "soaked":
-                today_soaked = w.s["today"].setdefault("soaked", [])
-                today_soaked.append(n)
+                BO.soaked(w, n)
                 note(w, n, f"{words}: you crossed anyway and were soaked to the skin", first=True)
             if push.get("death") and EV.weather(w, road_id) == "snow" and w.rng("road-death", w.d, n).random() < float(push["death"]) * exp:
-                w.apply("die", road_id, person=n, cause="the cold on the pass")
+                BO.dies(w, road_id, n, "the cold on the pass")
                 lost.append(n)
             _learn(w, n, road_id, pos, lm, crossed=True)
         rec["trouble"].append({"members": members, "at": d["words"], "what": ch, "did": "pushed on", "lost": lost})

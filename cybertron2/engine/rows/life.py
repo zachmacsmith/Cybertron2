@@ -34,3 +34,20 @@ MINOR = ("infant", "child")                                                     
 def lifespan(w=None) -> int:
     """Days from birth to old age, a world setting (D2-153; default 32)."""
     return int((w.spec.get("lifespan") if w is not None else None) or LIFE["lifespan"])
+
+
+def scaled(days, L) -> int:
+    """A span given at the default lifespan, scaled to this one: whole days, at least 1 (D2-153)."""
+    return max(1, round(float(days) * L / float(LIFE["lifespan"])))
+
+
+def setting(w) -> dict:
+    """Whether children come in this world, and the cost dial (`children`)."""
+    c = w.spec.get("children")
+    if isinstance(c, dict):
+        return {"on": bool(c.get("on", True)), "dial": str(c.get("dial", "low"))}
+    return {"on": bool(c), "dial": "low"}
+
+
+def dial(w) -> dict:
+    return LIFE["dial"].get(setting(w)["dial"], LIFE["dial"]["low"])

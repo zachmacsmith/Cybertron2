@@ -274,7 +274,7 @@ def relevance(here, mind, f) -> float:
     a = mind.person
     if set(f["tags"]) & set(a.get("interests", [])):
         r += 0.5
-    if a["hunger"] < 0 and "food" in f["tags"]:
+    if any(x.what == "hunger" and x.strong for x in here.feels()) and "food" in f["tags"]:
         r += 0.4
     if set(f["tags"]) & set(a.get("concerns", [])):
         r += 0.4

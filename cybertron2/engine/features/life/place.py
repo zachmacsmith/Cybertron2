@@ -4,6 +4,7 @@ code that needs a person's life asks life, giving it the view; life reads the wo
 Loaded on first use through life's interface. Takes the place view and a person's name, never a record (DA-25 R1)."""
 from __future__ import annotations
 
+from cybertron2.engine import body as BO
 from cybertron2.engine.features.life import life as L
 
 
@@ -12,15 +13,10 @@ def status(here, who=None) -> dict:
     (`children`), the cost dial (`dial`), whether one gave birth lately and cannot conceive yet (`gap`), whether a pregnancy shows
     (`with_child`), the days until a child is grown, else None (`grows`), and one's age and what lies ahead (`age_line`)."""
     w, who = here._w, who or here.name
-    return {"children": L.on(w), "dial": L.dial(w), "gap": L.in_gap(w, who), "with_child": L.showing(w, who),
+    return {"children": L.on(w), "dial": L.dial(w), "gap": BO.in_gap(w, who), "with_child": BO.showing(w, who),
             "grows": L.grows_in(w, who), "age_line": L.age_line(w, who)}
 
 
 def load_here(here) -> float:
     """The weight one carries (goods and a carried infant)."""
     return L.load(here._w, here.name)
-
-
-def units_here(here) -> int:
-    """One's work units today."""
-    return L.units(here._w, here.name)

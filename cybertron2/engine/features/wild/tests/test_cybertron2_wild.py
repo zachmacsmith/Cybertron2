@@ -9,6 +9,7 @@ import re
 import numpy as np
 import pytest
 
+from cybertron2.engine import body as BO
 from cybertron2.engine import day as DY
 from cybertron2.engine import knowledge as KN, night as N, schema as SC
 from cybertron2.engine.data import RESOURCES
@@ -1201,6 +1202,6 @@ def test_a_night_on_watch_costs_food_and_tomorrows_work(generated):
     w.apply("create", "s1", dst=w.hands("Tom"), item="firewood", qty=3)
     _do(w, "Tom", {"do": "work", "what": "guard the field", "looking for": "fire", "at": field})
     assert "Tom" in w.s["today"]["night_watch"]
-    assert LB.work_need(w.p, w.s["today"], "Tom") >= float(w.p["labour"]["guard_food"])
+    assert BO.work_food(w.p, w.s["today"], "Tom") >= float(w.p["labour"]["guard_food"])
     LB.close_day(w, w.s["today"], {"Tom": 2}, {"Tom": 6}, ["Tom"])
     assert (w.s["people"]["Tom"].get("tired") or {}).get("units", 0) >= int(w.p["labour"]["watch_tired"])

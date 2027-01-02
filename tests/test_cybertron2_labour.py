@@ -9,8 +9,7 @@ from cybertron2.engine import view as VI
 from cybertron2.engine.data import PHYSICS
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
-from cybertron2.engine.owners import body as BO
-from cybertron2.engine.features.life import api as LF
+from cybertron2.engine import body as BO
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 ZERO = {"work_food": 0, "guard_food": 0, "over_units": 0, "fade_rate": 0, "step": 0, "wear": False}
@@ -35,11 +34,11 @@ def test_work_raises_the_nights_need_and_the_least_one_must_eat():
     w.s["today"]["guards"] = {"Edric": None}
     L = PHYSICS["labour"]
     want = L["work_food"] * (5 + 2 * L["over_food"]) + L["guard_food"]
-    assert abs(LA.work_need(w.p, w.s["today"], "Edric") - want) < 1e-9
+    assert abs(BO.work_food(w.p, w.s["today"], "Edric") - want) < 1e-9
     base, _ = NE.food(w.p, {"state": "housed", "cold": False})
     more, _ = NE.food(w.p, {"state": "housed", "cold": False, "work": want})
     assert abs(more - base - want) < 1e-9
-    assert LA.work_need(world(ZERO).p, w.s["today"], "Edric") == 0.0             # off: the engine before phase 2
+    assert BO.work_food(world(ZERO).p, w.s["today"], "Edric") == 0.0             # off: the engine before phase 2
 
 
 def test_eating_the_ration_but_not_the_works_share_is_a_missed_meal():
@@ -58,13 +57,13 @@ def test_pushing_on_tires_the_next_day_and_the_walk_adds_up():
     w = world()
     n = "Edric"
     L = PHYSICS["labour"]
-    base = LF.units(w, n)
+    base = BO.can(w, n).units
     legs = L["free_steps"] + round(1 / L["step"])                               # enough legs past the free ones for a whole unit
     w.s["today"]["route"] = {n: ["p%d" % i for i in range(legs + 1)]}
     LA.close_day(w, w.s["today"], {n: base + 2}, {n: base}, [n])
     assert w.s["people"][n]["tired"] == {"day": w.d + 1, "units": 2 * L["fatigue"] + 1}
     w.s["day"] += 1
-    assert LF.units(w, n) == max(1, base - 3)
+    assert BO.can(w, n).units == max(1, base - 3)
     w2 = world()
     w2.s["today"]["route"] = {n: ["a", "b", "a"]}                                  # to the next parcel and back: free
     LA.close_day(w2, w2.s["today"], {n: base}, {n: base}, [n])

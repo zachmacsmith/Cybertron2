@@ -11,7 +11,7 @@ from cybertron2.engine.features.life import life as LF
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
-from cybertron2.engine.owners import body as BO
+from cybertron2.engine import body as BO
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
 

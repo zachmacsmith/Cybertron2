@@ -23,7 +23,7 @@ from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.data import HERDS, ITEMS, NOTICING, PHYSICS, RESOURCES, SKILL, TECHNIQUES, THINGS
 from cybertron2.engine.features.wild import conditions as WCN
 from cybertron2.engine.features.weather import api as EV
-from cybertron2.engine import bundles as BN
+from cybertron2.engine import body as BO, bundles as BN
 from cybertron2.engine.errors import Refused
 import copy
 from cybertron2.engine import knowledge as KN, minds as MD, things as TH
@@ -241,10 +241,10 @@ def hunt(here, members, tech, key, place_name, y, a) -> dict:
         if danger and rng.random() < min(0.95, float(danger["wound"]) * dmul / n_out):   # the danger spread across those out
             if rng.random() < min(0.5, float(danger.get("kill", 0.0)) * dmul / n_out):
                 ev.append((tau, found + "; it turned on {subj}, and {subj} {was} killed", best["name"], True))
-                best["here"].apply("die", person=best["name"], cause=f"killed by {WL._a(k)} while hunting")
+                best["here"].do(BO.struck, best["name"], kills=f"killed by {WL._a(k)} while hunting")
                 dead.add(best["name"])
                 continue
-            best["here"].apply("harm", person=best["name"], wounded=True)
+            best["here"].do(BO.struck, best["name"])
             ev.append((tau, found + "; it turned on {subj}, and {subj} {was} hurt before it broke away, and came home", best["name"], True))
             hurt.add(best["name"])
             continue

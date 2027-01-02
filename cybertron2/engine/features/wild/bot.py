@@ -8,7 +8,7 @@ import math
 
 from cybertron2.engine.features.bots.api import gather_wood, policy, store_moves, wood_units
 from cybertron2.engine.data import EDIBLE, ITEMS, RESOURCES, TECHNIQUES, WATER_WORKS
-from cybertron2.engine import clocks as CK
+from cybertron2.engine import body as BO, clocks as CK
 from cybertron2.engine.features.gear import api as GE
 from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine.features.wild import layer as WL
@@ -20,7 +20,6 @@ from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.features.wild import mills as WMI
 from cybertron2.engine import things as TH
 from cybertron2.engine.features.wild import foraging as WFO
-from cybertron2.engine.features.life import api as LF
 from cybertron2.engine import book as BK
 
 WATER_WORKS_UNITS = WATER_WORKS["weir"]["units"]                     # a gap shut (2 units) or opened (1)
@@ -40,7 +39,7 @@ def spare(day, p) -> None:
 def _forage_plan(day, units) -> list:
     """Wild food near home worth the work: up to `units` gathers, each at the parcel whose next gather looks best, looking for the
     plant there that gives the most food, while a gather looks to give at least `forage_least` in food (a unit's work costs about
-    0.04 in food tonight, labour.work_need, so scraping a bare common is worse than resting). What one sees standing is read as
+    0.04 in food tonight, body.work_food, so scraping a bare common is worse than resting). What one sees standing is read as
     wild.forage takes it (half of what stands at most, more where it stands thick), its own gathers drawing it down; the household's
     members start at different parcels of the best few, so they spread. [(act, food it looks to give)]."""
     t = TECHNIQUES.get("gather wild food") or {}
@@ -341,11 +340,11 @@ def _gap(day, p, season, run, flow) -> None:
 
 def _suppers(day) -> float:
     """What the household eats tonight: `ration` (a ration and a working day's share) for each living member, an infant's and a
-    child's less (life.ration_factor)."""
+    child's less (body.ration)."""
     out = 0.0
     for m in (day.w.members(day.hh) if day.hh else [day.name]):
         if day.w.s["people"][m].get("alive", True):
-            mult, extra = LF.ration_factor(day.w, m)
+            mult, extra = BO.ration(day.w, m)
             out += float(day.s["ration"]) * float(mult) + float(extra)
     return out
 

@@ -1,4 +1,4 @@
-"""The people's owner (DA-20): a person's record (s["people"][name]) apart from the body's fields (engine/owners/body.py), which
+"""The people's owner (DA-20): a person's record (s["people"][name]) apart from the body's fields (engine/body/), which
 are a facet: where one is and the road one is on (setting out, the way, coming in), one's partner, and the fields that are the
 person's own (the house as last seen, a guard kept, the mind that speaks for one). A change to a person goes through here. Death
 and birth, which change the body, goods, remains, household and what one knows at once, are world.p_die's and p_born's until those

@@ -16,8 +16,8 @@ import math
 
 from cybertron2.engine import minds as MD
 from cybertron2.engine.data import LIFE
-from cybertron2.engine.rows.life import MINOR, lifespan  # noqa: F401  (MINOR: life's interface gives it)
-from cybertron2.engine.owners import body as BO
+from cybertron2.engine.rows.life import MINOR, dial, lifespan, scaled, setting  # noqa: F401  (MINOR: life's interface gives it)
+from cybertron2.engine import body as BO
 from cybertron2.engine.owners import people as PE
 from cybertron2.engine.owners.people import days_old, minor  # noqa: F401  (minor: life's interface gives it)
 from cybertron2.engine import knowledge as KN
@@ -32,24 +32,8 @@ STAGES = [s for s, _ in LIFE["shares"]] + ["elder"]
 
 
 # ---------------------------------------------------------------------- settings and stages
-def setting(w) -> dict:
-    c = w.spec.get("children")
-    if isinstance(c, dict):
-        return {"on": bool(c.get("on", True)), "dial": str(c.get("dial", "low"))}
-    return {"on": bool(c), "dial": "low"}
-
-
 def on(w) -> bool:
     return setting(w)["on"]
-
-
-def dial(w) -> dict:
-    return LIFE["dial"].get(setting(w)["dial"], LIFE["dial"]["low"])
-
-
-def scaled(days, L) -> int:
-    """A span given at the default lifespan, scaled to this one: whole days, at least 1 (D2-153)."""
-    return max(1, round(float(days) * L / float(LIFE["lifespan"])))
 
 
 def spans(L=None) -> list:
@@ -118,10 +102,6 @@ def age_line(w, name) -> str:
     if pd is not None:
         line += f" {p} is {pd} days old" + (f", and turns elder in {old - pd}." if grown <= pd < old else ".")
     return line
-
-
-def pregnancy_days(w) -> int:
-    return scaled(LIFE["pregnancy"]["days"], lifespan(w))
 
 
 # ---------------------------------------------------------------------- dawn: growing up, coming of age, succession
@@ -293,29 +273,6 @@ def children_orders(w) -> dict:
 
 
 # ---------------------------------------------------------------------- what people eat and can do
-def ration_factor(w, name) -> tuple:
-    """(multiplier on the ration, food added): an infant eats 0.5, a child by the dial; a pregnancy adds 0.3 a day (D2-141)."""
-    a = w.s["people"][name]
-    if a["stage"] == "infant":
-        return float(LIFE["infant"]["eats"]), 0.0
-    if a["stage"] == "child":
-        return float(dial(w)["child_eats"]), 0.0
-    extra = float(LIFE["pregnancy"]["food"]) if a.get("pregnant") is not None else 0.0
-    if a["stage"] == "youth":                                               # D2-330 (C6): a youth eats about 0.8 a night
-        return float(LIFE.get("youth", {}).get("eats", 0.8)), extra
-    return 1.0, extra
-
-
-def late_pregnancy(w, name) -> bool:
-    a = w.s["people"][name]
-    late = scaled(LIFE["pregnancy"]["late"], lifespan(w))
-    return a.get("pregnant") is not None and w.d - int(a["pregnant"]) > pregnancy_days(w) - late     # its last days
-
-
-def unit_penalty(w, name) -> int:
-    return int(LIFE["pregnancy"]["late_units"]) if late_pregnancy(w, name) else 0
-
-
 def infants_of(w, name, place=None) -> list:
     """The living infants whose mother this is, with her (at her node, or carried on the road)."""
     place = w.place_of(("person", name)) if place is None else place
@@ -343,17 +300,6 @@ def load(w, name) -> float:
     return w.goods_weight(name) + carried_weight(w, name)
 
 
-def units(w, name) -> int:
-    """One's work units today: the state's (season, stage, hunger, wounds, tiredness), late in a pregnancy a unit fewer (D2-141)."""
-    return max(1, w.base_units(name) - unit_penalty(w, name))
-
-
-def showing(w, name) -> bool:
-    """A pregnancy shows from LIFE's signs_from (D2-141; the day after conception at 2 days, fertility.md Q5)."""
-    a = w.s["people"][name]
-    return a.get("pregnant") is not None and w.d - int(a["pregnant"]) >= scaled(LIFE["pregnancy"]["signs_from"], lifespan(w))
-
-
 def grows_in(w, name):
     """Days until a child is grown (a youth), else None."""
     d = days_old(w, name)
@@ -363,19 +309,13 @@ def grows_in(w, name):
     return sum(span for st, span in spans(L) if st in MINOR) - d
 
 
-def in_gap(w, name) -> bool:
-    a = w.s["people"][name]
-    return a.get("gap_until") is not None and w.d < int(a["gap_until"])
-
-
 def may_conceive(w, name) -> str:
     """'' if this woman could conceive now, else why not."""
-    a = w.s["people"][name]
-    if a.get("sex") != "f":
+    if w.s["people"][name].get("sex") != "f":
         return ""
-    if a.get("pregnant") is not None:
+    if BO.with_child(w, name):
         return f"{name} is with child already"
-    if a.get("gap_until") is not None and w.d < int(a["gap_until"]):
+    if BO.in_gap(w, name):
         return f"{name} gave birth lately and cannot conceive yet"
     return ""
 
@@ -412,7 +352,7 @@ def _conceive(w, today, rec, where, out):
             continue
         if where.get(a) != where.get(b) or w.place_of(("person", a)) != w.place_of(("person", b)):
             continue                                                            # they slept apart
-        if a in rec["missed"] or b in rec["missed"]:
+        if BO.went_hungry(w, a) or BO.went_hungry(w, b):
             continue                                                            # one of them went hungry
         u = min(int(units), int(back["units"]))
         if w.rng("conceive", w.d, a, b).random() < chance(u):
@@ -425,22 +365,21 @@ def _pregnancies(w, today, rec, where, out):
     pg = LIFE["pregnancy"]
     for name in w.living():
         a = w.s["people"][name]
-        if a.get("pregnant") is None:
+        if not BO.with_child(w, name):
             continue
-        if late_pregnancy(w, name) and a["at"] is None and w.rng("road-loss", w.d, name).random() < float(pg["road_loss"]):
+        if BO.late(w, name) and a["at"] is None and w.rng("road-loss", w.d, name).random() < float(pg["road_loss"]):
             BO.lost_child(w, w.place_of(("person", name)), name)
             out["lost"].append(name)
             continue
-        if w.d - int(a["pregnant"]) >= pregnancy_days(w):                      # the night ending its last day
+        if BO.due(w, name):                      # the night ending its last day
             _birth(w, name, where, rec, out)
 
 
 def _birth(w, mother, where, rec, out):
     """The birth, wherever the mother is that night (D2-141, D2-147): risks by shelter and food, halved with another adult there."""
     b = LIFE["birth"]
-    a = w.s["people"][mother]
     bid = where.get(mother)
-    housed = bid is not None and w.s["buildings"][bid]["condition"] > 0 and mother not in rec["missed"] \
+    housed = bid is not None and w.s["buildings"][bid]["condition"] > 0 and not BO.went_hungry(w, mother) \
         and not (EV.cold(w, BL.node_of(w, bid)) and not BL.lit(w, bid))
     camp = housed and BL.structure_of(w, bid) == "camp"           # a camp is partly housed (D4-97)
     risk = b["camp" if camp else "housed" if housed else "out"]
@@ -449,7 +388,7 @@ def _birth(w, mother, where, rec, out):
     half = float(b["helped"]) if helped else 1.0
     rng = w.rng("birth", w.d, mother)
     place = w.place_of(("person", mother))
-    father = a.get("father")
+    father = BO.father(w, mother)
     BO.delivered(w, place, mother, w.d + 1 + scaled(LIFE["gap"], lifespan(w)))
     child = w.apply("born", place, mother=mother, father=father)
     out["births"].append({"mother": mother, "child": child, "helped": helped, "housed": housed, "camp": camp})
@@ -458,10 +397,10 @@ def _birth(w, mother, where, rec, out):
     w.event(place, "birth", f"{mother} gave birth to a child, {child}", actor=mother, target=child, salience=0.7, tags=["family"],
             concerns=concerns, about=[f"building:{bid}"] if bid else [])
     if rng.random() < float(risk["infant"]) * half:
-        w.apply("die", place, person=child, cause="born too weak")
+        BO.dies(w, place, child, "born too weak")
         out["deaths"].append(child)
     if rng.random() < float(risk["mother"]) * half:
-        w.apply("die", place, person=mother, cause="childbirth")
+        BO.dies(w, place, mother, "childbirth")
         out["deaths"].append(mother)
 
 
@@ -474,11 +413,11 @@ def _young(w, today, rec, where, out):
         if a["stage"] not in MINOR or a.get("born") == w.d:                  # born tonight: the birth's own risk only
             continue
         units = float(care.get(name, 0.0))
-        BO.cared(w, w.place_of(("person", name)), name, w.d, units, list((today.get("care_by") or {}).get(name, [])))
+        BO.tended(w, w.place_of(("person", name)), name, w.d, units, list((today.get("care_by") or {}).get(name, [])))
         if a["stage"] == "infant":
             inf = LIFE["infant"]
             p = float(inf["dies"]["cared" if units + 1e-9 >= float(d["infant_care"]) else "not"])
-            if name in rec["missed"]:
+            if BO.went_hungry(w, name):
                 p *= float(inf["hungry"])
             bid = where.get(name)
             shelter = "out" if bid is None else ("camp" if BL.structure_of(w, bid) == "camp" else "house")
@@ -492,9 +431,9 @@ def _young(w, today, rec, where, out):
                 p *= float(LIFE["child"]["unminded"])
         if w.rng("young", w.d, name).random() < p:
             place = w.place_of(("person", name))
-            cause = "neglect" if a["stage"] == "infant" and units <= 0 else ("hunger" if name in rec["missed"] else "a fever")
+            cause = "neglect" if a["stage"] == "infant" and units <= 0 else ("hunger" if BO.went_hungry(w, name) else "a fever")
             told = death_told(w, name, where)
-            w.apply("die", place, person=name, cause=cause)
+            BO.dies(w, place, name, cause)
             out["deaths"].append(name)
             if place in w.s["nodes"]:
                 w.event(place, "death", f"{name}, a {a['stage']}, died in the night", target=name, salience=0.9, tags=["death", "family"],
@@ -533,7 +472,7 @@ def _old_age(w, out, where=None):
             place = w.place_of(("person", name))
             cause = "old age" if a["stage"] == "elder" else "a sudden illness"     # an adult's risk is not age (D2-149)
             told = death_told(w, name, where)
-            w.apply("die", place, person=name, cause=cause)
+            BO.dies(w, place, name, cause)
             out["old_age"].append(name)
             if place in w.s["nodes"]:
                 w.event(place, "death", f"{name} died in the night, of {cause}", target=name, salience=1.0, tags=["death", "family"],
@@ -551,7 +490,7 @@ def _childhood(w, today, rec):
         m = MD.slot(w, name, "childhood", [])
         for who in care_by.get(name, []):
             m.append(f"{who} looked after you")
-        if name in rec["missed"]:
+        if BO.went_hungry(w, name):
             m.append("you went hungry to bed")
         for e in w.s["events"]:
             if e.get("place") == a["at"] and e.get("day") == w.d and e["kind"] in ("death", "birth", "raid", "fire", "fight", "alarm"):

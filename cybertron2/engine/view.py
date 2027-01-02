@@ -12,7 +12,7 @@ the day (perceive.close_day), so rendering twice in a morning gives the same mes
 from __future__ import annotations
 
 from cybertron2.engine import agreements as AG, perceive as PC, prompt as PR
-from cybertron2.engine.here import STAGES, show
+from cybertron2.engine.here import show
 from cybertron2.engine import core as CORE
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.features.weather import api as EV
@@ -30,11 +30,11 @@ def _age(mind, day) -> str:
 def _now(here, mind) -> str:
     """The day and the weather, as anyone awake here sees them, and one's own means today."""
     a, cal = mind.person, here.calendar()
+    worn = next((x.strong for x in here.feels() if x.what == "worn"), 0)
     return (f"## Now\n{cal['season'].capitalize()}, day {cal['day']} of the season ({cal['left']} left), day {here.day + 1} of these days"
-            + (", and cold" if EV.cold_here(here) else "") + f": {EV.words_here(here)}. You have {LF.units_here(here)} units of work today (saying "
+            + (", and cold" if EV.cold_here(here) else "") + f": {EV.words_here(here)}. You have {here.can().units} units of work today (saying "
             f"something aloud takes one) and {a['messages']} private messages."
-            + (f" You are worn out from yesterday's work: {here.tired()} unit{'s' if here.tired() != 1 else ''} fewer than you would have."
-               if here.tired() else ""))                                       # yesterday's pushing on, felt (D4-108)
+            + (f" You are worn out from yesterday's work: {worn} unit{'s' if worn != 1 else ''} fewer than you would have." if worn else ""))                                       # yesterday's pushing on, felt (D4-108)
 
 
 def _present(here, mind) -> list:
@@ -96,7 +96,7 @@ def _here(here, mind, a) -> str:
 
 def _self(here, mind, a, full) -> str:
     hold = ", ".join(f"{show(q)} {i}" for i, q in sorted(here.carried().items()) if q > 0.05) or "nothing"
-    you = [f"You are {STAGES[a['hunger']]}" + (", and hurt" if a["wounded"] else "") + f". You carry: {hold}"
+    you = ["You are " + ", and ".join(x.words for x in here.feels() if x.words) + f". You carry: {hold}"
            + (f" (weight {show(LF.load_here(here))} of the {HG.capacity_here(here):g} you can travel with)" if here.roads() else "") + "."]
     you += here.meal_lines()                                                   # what one ate last night, and how well (D2-342)
     if GE.gear_line(here):                                                       # one's own gear and its state, from the one source the

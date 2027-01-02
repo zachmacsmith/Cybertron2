@@ -457,9 +457,10 @@ def _family_lines(here, mind) -> list:
     young = [x for x in here.people(me=False) if here.body(x)["stage"] in ("infant", "child") and here.household(x) == mind.household]
     for x in young:
         b = here.body(x)
-        c = b["cared"]
+        seen = here.shows(x)                                                     # those who mind a child see how it is, exactly
+        c = seen.cared
         cared = (f"looked after yesterday by {', '.join(c['by'])}" if c.get("by") else "not looked after yesterday") if c else ""
-        fed = {0: "fed", -1: "hungry", -2: "starving"}.get(b["hunger"], "fed")
+        fed = {0: "fed", -1: "hungry", -2: "starving"}.get(seen.hunger, "fed")
         g = LF.status(here, x)["grows"]
         grows = f"; grown in {g} day{'s' if g != 1 else ''}" if g is not None else ""
         out.append(f"{x}, {'a baby' if b['stage'] == 'infant' else 'a child'} of your household: {fed}" + (f", {cared}" if cared else "")

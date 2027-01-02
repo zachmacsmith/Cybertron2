@@ -16,7 +16,7 @@ Every value at 0 is the engine before phase 2, and then nothing here writes to t
 """
 from __future__ import annotations
 from cybertron2.engine import learning as LR
-from cybertron2.engine.owners import body as BO
+from cybertron2.engine import body as BO
 from cybertron2.engine import knowledge as KN
 
 
@@ -24,25 +24,10 @@ def L(p) -> dict:
     return p.get("labour") or {}
 
 
-def work_need(p, today, name) -> float:
-    """The food tonight's need gains for today's work and watch."""
-    lb = L(p)
-    u = (today.get("units") or {}).get(name)
-    need = 0.0
-    if u and float(lb.get("work_food", 0) or 0):
-        over = int(u.get("over", 0))
-        need += float(lb["work_food"]) * (int(u["used"]) - over + over * float(lb.get("over_food", 1.0)))
-    if float(lb.get("guard_food", 0) or 0) and (name in (today.get("guards") or {}) or name in (today.get("night_watch") or {})):
-        need += float(lb["guard_food"])                                         # a night on guard or on watch (D2-21)
-    return round(need, 4)
-
-
 def close_day(w, today, used, budget, names) -> None:
     """After the day's acts: each one's units worked (for the night's food), fatigue for tomorrow from pushing on and from the walk."""
     lb = L(w.p)
     eat = float(lb.get("work_food", 0) or 0) > 0
-    fatigue = int(lb.get("fatigue", 0) or 0)
-    step = float(lb.get("step", 0) or 0)
     units = {}
     for n in names:
         a = w.s["people"].get(n) or {}
@@ -51,26 +36,11 @@ def close_day(w, today, used, budget, names) -> None:
         over = max(0, int(used.get(n, 0)) - int(budget.get(n, 0)))
         if eat:
             units[n] = {"used": int(used.get(n, 0)), "over": over}
-        off = over * fatigue + (int(lb.get("watch_tired", 0) or 0) if n in (today.get("night_watch") or {}) else 0)   # D2-21
-        if step:
-            r = (today.get("route") or {}).get(n) or []
-            extra = max(0, len(r) - 1 - int(lb.get("free_steps", 2)))           # legs walked past the free ones
-            walked = round(float(a.get("walked", 0.0)) + extra * step, 4)
-            whole = int(walked + 1e-9)
-            if whole:
-                off += whole
-                walked = round(walked - whole, 4)
-            if walked != float(a.get("walked", 0.0)):
-                BO.walked(w, w.place_of(("person", n)), n, walked)
-        if off:
-            BO.tired(w, w.place_of(("person", n)), n, w.d + 1, off)
+        r = (today.get("route") or {}).get(n) or []
+        BO.worked(w, w.place_of(("person", n)), n, over=over, legs=max(0, len(r) - 1 - int(lb.get("free_steps", 2))),   # legs past the
+                  watched=n in (today.get("night_watch") or {}))                                                        # free ones
     if eat:
         today["units"] = units
-
-
-def tired_units(w, name) -> int:
-    t = w.s["people"][name].get("tired")
-    return int(t["units"]) if t and t.get("day") == w.d else 0
 
 
 def fade(w) -> None:

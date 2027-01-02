@@ -7,7 +7,7 @@ from cybertron2.engine.features.wild import ecology as WEC
 from cybertron2.engine.features.wild.kinds import CARCASS_PULL
 from cybertron2.engine.features.wild import layer as WL
 from cybertron2.engine.data import RESOURCES, THINGS
-from cybertron2.engine import things as TH
+from cybertron2.engine import body as BO, things as TH
 
 
 def cache_meet(here, pid):
@@ -29,9 +29,9 @@ def cache_meet(here, pid):
         place = TH.parcel_name(w, c)
         if rng.random() < min(0.95, float(dg.get("wound", 0.3)) * alone):
             if rng.random() < min(0.5, float(dg.get("kill", 0.0)) * alone):
-                here.apply("die", person=here.name, cause=f"killed by {WL._a(kind)} at its kill")
+                here.do(BO.struck, here.name, kills=f"killed by {WL._a(kind)} at its kill")
                 return f"At {place}, {WL._a(kind)} rose from where it lay by its kill and was on you."
-            here.apply("harm", person=here.name, wounded=True)
+            here.do(BO.struck, here.name)
             return f"At {place}, {WL._a(kind)} rose from where it lay by its kill; it struck you before it went back to cover. You were hurt."
         return f"At {place}, {WL._a(kind)} rose from where it lay by its kill and stood over it; you backed away and did nothing there."
     return None

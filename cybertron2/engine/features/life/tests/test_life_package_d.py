@@ -51,8 +51,15 @@ def fix_rng(monkeypatch, w, x, kinds=None):
     monkeypatch.setattr(w, "rng", lambda *parts: Fixed(x) if kinds is None or parts[0] in kinds else real(*parts))
 
 
+def went_hungry(w, missed):
+    """Whose last meal was missed, as the night's meal leaves it on their bodies."""
+    for x in w.living():
+        w.s["people"][x]["missed"] = 1 if x in missed else 0
+
+
 def night_life(w, missed=(), where=None):
     rec = {"missed": list(missed)}
+    went_hungry(w, missed)
     where = where or {n: (home(w, n) if w.homes(n) and w.at(n) else None) for n in w.living()}
     return LF.night(w, w.s["today"], rec, where)
 
@@ -129,6 +136,7 @@ def test_an_uncared_infant_dies_at_four_times_and_hunger_and_cold_double_it(monk
         monkeypatch.setattr(EV, "cold", lambda w_, at, day=None: cold)               # the weather's cold, held
         monkeypatch.setattr(EN, "cold", lambda w_, at, day=None: cold)
         fix_rng(monkeypatch, w, x, {"young"})
+        went_hungry(w, missed)
         LF._young(w, w.s["today"], {"missed": list(missed)}, where, {"deaths": []})
         return not w.s["people"][baby]["alive"]
     assert dies(0.05, care=False) and not dies(0.05, care=True)                  # 0.08 against 0.02

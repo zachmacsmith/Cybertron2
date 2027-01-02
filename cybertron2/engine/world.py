@@ -39,7 +39,7 @@ import yaml
 from cybertron2.engine.errors import PlaceError, Refused  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.amounts import show, show_fine  # noqa: F401  (read through world by most modules)
 from cybertron2.engine.amounts import NUM, and_list, num_word, plural  # noqa: F401  (read through world by most modules)
-from cybertron2.engine.owners import body as BO
+from cybertron2.engine import body as BO
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.features.herding import api as HG

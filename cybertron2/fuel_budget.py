@@ -32,6 +32,7 @@ import json
 import os
 import sys
 
+from cybertron2.engine import body as BO
 from cybertron2.engine import day as DY
 
 from cybertron2.engine import agreements as AG, labour as LA, night as N, verbs as V
@@ -41,7 +42,6 @@ from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine import knowledge as KN
-from cybertron2.engine.features.life import api as LF
 
 FUELS = ("firewood", "timber", "charcoal")
 WOOD = ("wood", "young", "dead")
@@ -224,7 +224,7 @@ def run(world_path, days=None, smokehouse=None, salter=None, glut=40.0, every=8,
                                                                         "at": BL.name_of(w, st["bid"])}]
             plans[who] = acts + plans[who]
         used = {n: 0 for n in names}
-        budget = {n: LF.units(w, n) for n in names}
+        budget = {n: BO.can(w, n).units for n in names}
         order = list(names)
         w.rng("order", d).shuffle(order)
         for i in range(max((len(p) for p in plans.values()), default=0)):

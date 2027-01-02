@@ -6,6 +6,7 @@ import copy
 
 import pytest
 
+from cybertron2.engine import body as BO
 from cybertron2.engine import core as CORE, founders as FDR, learning as LR, livelihoods as LV, knowledge as KN, perceive as PC, prompt as PR
 from cybertron2.engine import day as DY
 from cybertron2.engine import shapes as SH, verbs as V, view as VI
@@ -298,8 +299,7 @@ def test_the_gate_check_passes_eelmouth_and_refuses_todays_runs_world():
 
 
 def test_a_youth_eats_eight_tenths(eel):
-    from cybertron2.engine.features.life import api as LF
-    assert LF.ration_factor(eel, "Nigel") == (0.8, 0.0)
+    assert BO.ration(eel, "Nigel") == (0.8, 0.0)
 
 
 def test_heads_and_parents_hold_the_passing_on_line_and_bs8_is_the_craft_half_alone():

@@ -12,7 +12,6 @@ import random
 
 from cybertron2.engine.errors import PlaceError
 from cybertron2.engine.data import ITEMS, PHYSICS, SEASONS, TOOLS, WEAPONS, merge
-from cybertron2.engine import labour as LA
 from cybertron2.engine import minds as MD
 from cybertron2.engine import packages as PKG
 from cybertron2.engine import packs as PK
@@ -309,28 +308,6 @@ class State:
         """Physics (D4-23): an open door lets anyone at the node in; a barred one only those with access."""
         b = self.s["buildings"][bid]
         return b["node"] == self.at(name) and (b["door"] != "barred" or "access" in self.rights(name, ("building", bid)))
-
-    # ------------------------------------------------------------------ the day's budget
-    def base_units(self, name) -> int:
-        """One's work units a day by the season, one's stage, hunger, wounds, a late arrival and yesterday's tiredness; at least 1. A
-        late pregnancy's unit fewer is life's (life's units)."""
-        a = self.s["people"][name]
-        base = int(self.p["units"][self.calendar()["season"]])
-        if a["stage"] in ("youth", "elder"):
-            base = min(base, int(self.p[f"{a['stage']}_units"]))
-        if a["hunger"] == -1:
-            base = max(2, base - 1)
-        elif a["hunger"] == -2:
-            base = min(2, base)
-        if a["wounded"]:
-            base = max(1, base - 2)
-        if a.get("arrived") == self.d and a.get("arrived_by") == "midday":     # in at midday from a night on the road (D4-67)
-            base = max(1, base // 2)
-        base = base - LA.tired_units(self, name) if LA.tired_units(self, name) else base    # tired from yesterday (D4-103 phase 2)
-        return max(1, base)
-
-    def yield_mult(self, name) -> float:
-        return float(self.p["hunger_yield"][str(self.s["people"][name]["hunger"])])
 
     def save(self, path):
         with open(path, "w") as f:

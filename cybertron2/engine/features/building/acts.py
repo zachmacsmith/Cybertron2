@@ -53,7 +53,7 @@ def build_cost(here, a) -> int:
     if got is None:
         return 2
     left, tech = got
-    return AC.build_units(left, KN.skill(here.mind(), tech), here.yield_mult())
+    return AC.build_units(left, KN.skill(here.mind(), tech), here.can().work)
 
 
 def y_repair(w) -> None:                                                      # by its size and structure (D2-168)

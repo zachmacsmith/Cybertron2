@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cybertron2.engine import minds as MD
 from cybertron2.engine.world import CONDITION, STAGES, Refused, show  # noqa: F401  (re-exported for the agent-facing modules)
-from cybertron2.engine import labour as LA
+from cybertron2.engine import body as BO
 from cybertron2.engine import packs as PK
 from cybertron2.engine import tags as TG
 from cybertron2.engine import packages as PKG
@@ -126,12 +126,19 @@ class Here:
     def wear(self, cid=None) -> dict:
         return dict(self._w.s["containers"][cid or self.hands]["wear"])
 
-    def tired(self) -> int:
-        """Units off today from yesterday's pushing on and walking (labour.py, D4-108)."""
-        return LA.tired_units(self._w, self.name)
+    def can(self):
+        """What one's body can do today (body.can: units, work, attack, defence, worn)."""
+        return BO.can(self._w, self.name)
 
-    def yield_mult(self) -> float:
-        return self._w.yield_mult(self.name)
+    def feels(self) -> list:
+        """What one feels of one's own body (body.feels)."""
+        return BO.feels(self._w, self.name)
+
+    def shows(self, x):
+        """What can be sensed of the body of someone here (body.shows)."""
+        if x not in self.people():
+            raise Refused(f"{x} is not here")
+        return BO.shows(self._w, x)
 
     def best_tool(self, table):
         return self._w.best_tool(self.name, table)
@@ -160,13 +167,13 @@ class Here:
         return self._w.s["people"][x]["hands"]
 
     def body(self, x) -> dict:
-        """What can be seen of someone here: stage, hunger, wounds, what they carry."""
+        """Who someone here plainly is: stage, sex, family, what they carry. How their body is: `shows`."""
         if x not in self.people():
             raise Refused(f"{x} is not here")
         a = self._w.s["people"][x]
-        return {"stage": a["stage"], "hunger": a["hunger"], "wounded": a["wounded"], "carried": dict(self._w.goods(a["hands"])),
+        return {"stage": a["stage"], "carried": dict(self._w.goods(a["hands"])),
                 "sex": a.get("sex", ""), "partner": a.get("partner"), "widowed_of": a.get("widowed_of"),
-                "parents": list(a.get("parents") or []), "cared": dict(a.get("cared") or {})}
+                "parents": list(a.get("parents") or [])}
 
     def kept_of(self, x) -> dict:
         """What a child here holds to keep for good, as its carers know it (D4-64): {lines: [(text, source)], room}."""

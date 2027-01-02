@@ -7,12 +7,12 @@ module stays a leaf."""
 from __future__ import annotations
 
 LIFE = ("MINOR", "care_gifts", "children_orders", "dawn", "death_told", "elder_from",
-        "feeders", "infants_of", "lifespan", "load", "night", "ration_factor", "settle", "showing", "spans",
-        "stage_of", "units", "minor", "grown_on", "failing", "stage_by_birth")
+        "feeders", "infants_of", "lifespan", "load", "night", "settle", "spans",
+        "stage_of", "minor", "grown_on", "failing", "stage_by_birth")
 """Life's behaviour, in life.py."""
 
 
-PLACE = ("status", "load_here", "units_here")
+PLACE = ("status", "load_here")
 """A person's life where one is, asked with the place view, in place.py (DA-25 item 2a)."""
 
 

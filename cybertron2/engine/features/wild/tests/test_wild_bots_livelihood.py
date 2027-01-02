@@ -3,6 +3,7 @@
 import copy
 import os
 import pytest
+from cybertron2.engine import body as BO
 from cybertron2.engine import day as DY
 from cybertron2.engine import book as BK, verbs as V
 from cybertron2.engine.features.bots import livelihood as BLL
@@ -12,7 +13,6 @@ from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
 from cybertron2.engine.features.wild import riverside as WRS
 from cybertron2.engine.features.wild import mills as WMI
-from cybertron2.engine.features.life import api as LF
 
 
 DIR = os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "..", "cybertron2", "specs", "nutrition")   # the repository root, five up
@@ -55,7 +55,7 @@ def play(w, names, chores=False):
     out = {n: [] for n in names}
     _play(w, names, plans, used, out)
     if chores:
-        BK.spare_units(w, names, list(names), {n: LF.units(w, n) for n in names}, used, out)
+        BK.spare_units(w, names, list(names), {n: BO.can(w, n).units for n in names}, used, out)
     return out
 
 
@@ -64,7 +64,7 @@ def _play(w, names, plans, used, out):
         for n in names:
             if i < len(plans[n]):
                 c = V.cost(Here(w, n), plans[n][i])
-                if used[n] + c > LF.units(w, n):
+                if used[n] + c > BO.can(w, n).units:
                     continue
                 r = V.do(Here(w, n), Mind(w, n), plans[n][i])
                 if not r.startswith("Refused"):

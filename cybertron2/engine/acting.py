@@ -124,7 +124,7 @@ def build_units(left, sk, ym=1.0) -> int:
 def build_act(here, mind, tech, left):
     """One act on a work (D2-324, u7 §5.2): its units (what is left, 1 or 2), the work it puts in (units x skill), and its practice
     (every act counts its units, not only the finishing one)."""
-    sk, ym = KN.skill(mind, tech), here.yield_mult()
+    sk, ym = KN.skill(mind, tech), here.can().work
     n = build_units(left, sk, ym)
     KN.tried(here, mind, tech, True, units=n)
     return round(n * sk * ym, 2)

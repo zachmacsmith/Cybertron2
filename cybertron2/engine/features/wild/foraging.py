@@ -9,7 +9,7 @@ from cybertron2.engine.features.wild import plants as PL
 from cybertron2.engine.features.farming import api as FM                    # the soil the wild plants grow in (farming's record)
 from cybertron2.engine.data import FENCES, ITEMS, RESOURCES
 from cybertron2.engine.features.wild import layer as WL
-from cybertron2.engine import knowledge as KN, minds as MD
+from cybertron2.engine import body as BO, knowledge as KN, minds as MD
 
 
 # ---------------------------------------------------------------------- wild plants (wild_plants.md; D2-200, D2-202)
@@ -195,9 +195,9 @@ def forage(here, mind, tech, key, place_name, out, mult, y, a) -> tuple:
         know = KN.practised(mind)
         p = 0.0 if f"expert:{tech}" in know else float(PL.PLANTS[k]["poison"]) * (0.25 if tech in know else 1.0)
         if rng.random() < p * min(1.0, take):
-            here.apply("harm", person=here.name, hunger=max(-2, int(here._w.s["people"][here.name].get("hunger", 0)) - 1))
+            deadly = tech not in know and rng.random() < 0.08
+            here.do(BO.swallowed, here.name, kills=f"poisoned by {PL.PLANTS[k]['item']} gathered at {place_name}" if deadly else None)
             sick = " Some of them were bad: your belly cramped and you brought up what you had eaten."
-            if tech not in know and rng.random() < 0.08:
-                here.apply("die", person=here.name, cause=f"poisoned by {PL.PLANTS[k]['item']} gathered at {place_name}")
+            if deadly:
                 sick = " Some of them were deadly."
     return food, word + "." + sick

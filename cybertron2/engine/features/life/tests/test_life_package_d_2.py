@@ -1,12 +1,12 @@
 """Tests from tests/test_cybertron2_package_d.py that reach inside life (its own modules, tables or underscore rules), moved into its folder by function with the helpers they need (DA-25 item 5a)."""
 
 import copy
+from cybertron2.engine import body as BO
 from cybertron2.engine import day as DY
 from cybertron2.engine.features.life import api as LF
 from cybertron2.engine import verbs as V
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
-from cybertron2.engine.features.life import life as LFM   # life's own module: unit_penalty is not an interface name (DA-25 R5)
 
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
@@ -62,14 +62,14 @@ def test_pregnancy_food_units_birth_on_the_second_night_and_the_gap(monkeypatch)
     w = world()
     f, m = COUPLES[0]
     w.s["people"][f].update(pregnant=0, father=m)
-    assert LF.ration_factor(w, f) == (1.0, 0.3)
+    assert BO.ration(w, f) == (1.0, 0.3)
     pen, shows = [], []
     for d in range(1, 3):
         w.s["day"] = d
-        pen.append(LFM.unit_penalty(w, f))
-        shows.append(LF.showing(w, f))
+        pen.append(BO.late(w, f))
+        shows.append(BO.showing(w, f))
         assert do(w, f, do="try", **{"with": m}).startswith("Refused")           # with child
-    assert pen == [0, 1] and shows == [True, True]                              # its last day; signs from the day after
+    assert pen == [False, True] and shows == [True, True]                              # its last day; signs from the day after
     fix_rng(monkeypatch, w, 0.99, {"birth", "born", "young"})
     w.s["day"] = 1
     night_life(w)

@@ -7,7 +7,7 @@ from cybertron2.engine import verbs as V
 from cybertron2.engine.data import LIFE
 from cybertron2.engine.here import Here, Mind
 from cybertron2.engine.world import World, load_spec
-from cybertron2.engine.owners import body as BO
+from cybertron2.engine import body as BO
 
 
 SPEC = load_spec("cybertron2/specs/valley_s5.yaml")
@@ -62,11 +62,11 @@ def test_care_by_work_and_the_dial(monkeypatch):
     baby = _infant(w)
     assert do(w, "Warin", do="work", what="care", at=baby).startswith("You looked after")
     assert w.s["today"]["care"][baby] == 1 and "Warin" in w.s["today"]["care_by"][baby]
-    assert LF.ration_factor(w, baby) == (0.5, 0.0)
+    assert BO.ration(w, baby) == (0.5, 0.0)
     BO.grew(w, w.place_of(("person", baby)), baby, "child")
-    assert LF.ration_factor(w, baby)[0] == 0.7 and LF.dial(w)["child_works"] == 1.0
+    assert BO.ration(w, baby)[0] == 0.7 and LF.dial(w)["child_works"] == 1.0
     hi = world(children={"on": True, "dial": "high"})
-    assert LF.dial(hi)["infant_care"] == 3 and LF.ration_factor(hi, "Piers")[0] == 1.0
+    assert LF.dial(hi)["infant_care"] == 3 and BO.ration(hi, "Piers")[0] == 1.0
 
 
 # ---------------------------------------------------------------------- the whole: births near 02ze's
@@ -89,7 +89,7 @@ def _births_a_woman(share, seeds=24):
             LF._conceive(w, w.s["today"], {"missed": []}, {x: "same" for x in w.living()}, out)
             for x in w.living():                                                    # births, without the risks
                 a = w.s["people"][x]
-                if a.get("pregnant") is not None and d - a["pregnant"] >= LF.pregnancy_days(w):
+                if BO.due(w, x):
                     a["pregnant"], a["gap_until"] = None, d + 1 + LIFE["gap"]
                     births += 1
         n += len(COUPLES)

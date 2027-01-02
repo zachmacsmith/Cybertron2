@@ -12,11 +12,13 @@
 # unit_penalty and carried_weight no longer asked from outside); its interface (api.py); DA-25 2a: a person's life asked of life
 # in one status query with the place view, not of here.py: names 23 -> 18, core 10 -> 13 (the prompt, iface and the view ask life
 # where they asked the place view)
+# features 3 -> 1, outside 4 -> 2, names 23 -> 20 (2 Jan, DG-1): what one can do and eats, and whether a pregnancy shows, are asked of
+# the body (engine/body/)
 [reached]
 "core" = 9
-"features" = 3
-"outside" = 4
-"names" = 23
+"features" = 1
+"outside" = 2
+"names" = 20
 "past interface" = 0
 "reads" = 0
 

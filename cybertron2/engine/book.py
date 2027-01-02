@@ -30,6 +30,7 @@ One feature unit (D2-244; feature_packages.md §9.1, §10):
   - what each sees: `rules_block` (the system prompt), `reading`, `morning_lines`, the day's record in today["book"].
 """
 from __future__ import annotations
+from cybertron2.engine import body as BO
 from cybertron2.engine.features.building import api as BL
 
 import json
@@ -447,7 +448,7 @@ def cond_holds(w, hh, node, c, name, who=None) -> bool:
     if "starving" in c:
         v = c["starving"]
         ms = [who] if who else ((w.members(hh) if hh else [name]) if str(v).strip().lower() == "anyone" else (people_of(w, name, v) or []))
-        return any(m in w.s["people"] and w.s["people"][m]["alive"] and int(w.s["people"][m].get("hunger", 0)) <= -2 for m in ms)
+        return any(m in w.s["people"] and w.s["people"][m]["alive"] and BO.shows(w, m).hunger <= -2 for m in ms)
     if "home" in c:
         ms = people_of(w, name, c["home"]) or []
         return bool(ms) and all(w.at(m) == node for m in ms)

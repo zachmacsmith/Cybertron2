@@ -17,7 +17,7 @@ import contextlib
 import math
 from dataclasses import dataclass, field
 
-from cybertron2.engine.features.life import api as LF
+from cybertron2.engine import body as BO
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.data import CROPS, PHYSICS
@@ -243,14 +243,14 @@ def mix(w, names=None) -> dict:
         return {"eats": float(PHYSICS["ration"]), "units": units("adult"), "n": 0}
     eats, u = 0.0, 0.0
     for n in names:
-        m, extra = LF.ration_factor(w, n)
+        m, extra = BO.ration(w, n)
         eats += float(PHYSICS["ration"]) * m + extra
         u += units(w.s["people"][n]["stage"])
     return {"eats": eats / len(names), "units": u / len(names), "n": len(names)}
 
 
 def need(ctx, ls, scale, P, m, days=None) -> float:
-    """The people's food a day: their rations, and the food their work costs (labour.work_need: PHYSICS labour work_food a unit, at
+    """The people's food a day: their rations, and the food their work costs (body.work_food: PHYSICS labour work_food a unit, at
     the work the allocation gives them; D4-103 phase 2)."""
     wf = float((ctx.w.p.get("labour") or {}).get("work_food", 0) or 0)
     if not wf:

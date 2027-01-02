@@ -9,9 +9,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from cybertron2.engine import needs as NE
 from cybertron2.engine.features.life import api as LF
-from cybertron2.engine.owners import body as BO
+from cybertron2.engine import body as BO
 from cybertron2.engine.features.building import api as BL
 from cybertron2.engine.owners import goods as GO
 from cybertron2.engine.owners import parcels as PA
@@ -131,7 +130,7 @@ def care(n: Night) -> None:
 def meals(n: Night) -> None:
     """Each eats in the book's order, fed first when short (D2-339): need by shelter, cold, work and stage; from hands, then the
     stores one may take from, the one slept in first, then a minor's carers; a cold fall out in the open."""
-    w, s, p, rec, today, where = n.w, n.w.s, n.w.p, n.rec, n.today, n.where
+    w, s, rec, today, where = n.w, n.w.s, n.rec, n.today, n.where
     tents = {}                                                                  # a tent sleeps two (D2-68): who shares whose
     shares = even_shares(w, where)                                              # short and no share rule: an even split (W-111)
     for name in BK.meal_order(w, w.living()):
@@ -147,14 +146,11 @@ def meals(n: Night) -> None:
             gear = gear or "camp"
         if gear:
             rec.setdefault("camped", {})[name] = gear
-        mult, extra = LF.ration_factor(w, name)                                 # an infant, a child, a pregnancy (D2-141, D2-145)
-        wk = LA.work_need(p, today, name)                                       # work costs food (D4-103 phase 2)
-        need, fall = NE.food(p, {"state": state, "cold": cold, "inside": bool(bid), "camp": sh.get("camp", False),
-                                 "warm": sh.get("warm", 1.0), "hearth": sh.get("hearth", False), "fire": sh.get("fire", False),
-                                 "gear": gear,
-                                 "open_fire": name in n.fires, "fire_gone": name in (rec.get("fire_out") or []),
-                                 "fed_on_road": (road.get("fed") or {}).get(name), "mult": mult, "extra": extra,
-                                 "care_fed": rec["care"]["fed"].get(name), **({"work": wk} if wk else {})})
+        need_ = BO.need(w, name, state=state, cold=cold, inside=bool(bid), camp=sh.get("camp", False), warm=sh.get("warm", 1.0),
+                        hearth=sh.get("hearth", False), fire=sh.get("fire", False), gear=gear, open_fire=name in n.fires,
+                        fire_gone=name in (rec.get("fire_out") or []), fed_on_road=(road.get("fed") or {}).get(name),
+                        care_fed=rec["care"]["fed"].get(name))                  # by stage, a pregnancy and the day's work (D4-103 phase 2)
+        need, full, wk = need_.food, need_.least, need_.work
         place = w.place_of(("person", name))
         stores = [a["hands"]]
         if place in s["nodes"]:
@@ -178,56 +174,38 @@ def meals(n: Night) -> None:
             ate = _eat(w, place, stores, want, hearth, first=bm["first"], who=name, skip=bm.get("skip") or (), log=took)
         if rawf and ate + 1e-9 < need:                                         # food that wants a fire, eaten raw or not (D2-160)
             rec.setdefault("uncooked", {})[name] = rawf
-        me = ("person", name)
         if rawf and ate > 1e-9:
-            w.apply("set", place, ref=me, field="ate_raw", value=w.d)        # seen on them tomorrow (signs.PERSON)
-        full = float(p["ration"]) * mult + extra                                # a short meal is a ration's worth at least
+            BO.ate_raw(w, place, name)                                         # seen on them tomorrow (body/signs.py)
         if wk:
-            rec.setdefault("work", {})[name] = {"need": wk, "base": round(full, 2),
-                                                "units": int(((today.get("units") or {}).get(name) or {}).get("used", 0)),
-                                                "over": int(((today.get("units") or {}).get(name) or {}).get("over", 0))}
-            if full - 1e-9 <= ate < full + wk - 1e-9:
+            u = (today.get("units") or {}).get(name) or {}
+            rec.setdefault("work", {})[name] = {"need": wk, "base": round(need_.base, 2), "units": int(u.get("used", 0)), "over": int(u.get("over", 0))}
+            if need_.base - 1e-9 <= ate < full - 1e-9:
                 rec.setdefault("work_short", []).append(name)                  # a ration eaten, the work's share not: felt (D4-108)
-            full += wk                                                          # and the day's work, eaten or paid for in hunger
-        if ate + 1e-9 >= need:
-            w.apply("harm", place, person=name, hunger=min(0, a["hunger"] + 1))
-            w.apply("set", place, ref=me, field="missed", value=0)
+        how = BO.ate(w, place, name, ate, need_)
+        if how != "fed":
+            rec[how].append(name)
+        if how != "missed" or ate:
             rec["ate"][name] = round(ate, 2)
-        elif ate + 1e-9 >= full:
-            w.apply("set", place, ref=me, field="missed", value=0)
-            rec["short"].append(name)
-            rec["ate"][name] = round(ate, 2)
-        else:
-            w.apply("harm", place, person=name, hunger=max(-2, a["hunger"] - 1))
-            w.apply("set", place, ref=me, field="missed", value=a["missed"] + 1)
-            rec["missed"].append(name)
-            if ate:
-                rec["ate"][name] = round(ate, 2)
         _meal_record(w, rec, name, took, bm, need, full, ate, stores, hearth, part)   # the morning's meal line (D2-342)
-        soaked = name in (today.get("soaked") or [])                           # soaked at a ford: the cold's fall (world/roads.md)
-        if (cold or soaked) and state == "unsheltered" and w.rng("cold", w.d, name).random() < float(p["cold_starving"]) * max(fall, 0.5 if soaked else 0):
-            w.apply("harm", place, person=name, hunger=-2)
+        if state == "unsheltered" and BO.lay_cold(w, place, name, cold, need_.fall):
             rec["cold_falls"].append(name)
 
 
 def starvation(n: Night) -> None:
     """Three nights missed and on: a death by hunger, by frailty, the step and the rounds (not on the run's last night)."""
-    w, s, p = n.w, n.w.s, n.w.p
+    w, s = n.w, n.w.s
     if w.d >= w.days - 1:
         return
     for name in w.living():
-        a = s["people"][name]
-        if a["missed"] >= 3:
-            k = a["missed"] - 2
-            hz = min(1.0, a["frailty"] + float(p["hazard"]["step"]) * (k - 1))
-            if w.rng("hazard", w.d, name).random() < hz or k >= int(p["hazard"]["max_rounds"]):
-                place = w.place_of(("person", name))
-                told = LF.death_told(w, name, n.where)                        # the household and the housemates (38.75)
-                w.apply("die", place, person=name, cause="starvation")
-                n.rec["deaths"].append(name)
-                if place in s["nodes"]:
-                    w.event(place, "death", f"{name} died in the night, of hunger", target=name, salience=1.0,
-                            tags=["death", "food", "family"], **told)
+        cause = BO.passes(w, name)
+        if not cause:
+            continue
+        place = w.place_of(("person", name))
+        told = LF.death_told(w, name, n.where)                                # the household and the housemates (38.75)
+        BO.dies(w, place, name, cause)
+        n.rec["deaths"].append(name)
+        if place in s["nodes"]:
+            w.event(place, "death", f"{name} died in the night, of hunger", target=name, salience=1.0, tags=["death", "food", "family"], **told)
 
 
 def life(n: Night) -> None:
@@ -663,7 +641,7 @@ def even_shares(w, where) -> dict:
     whose book has no share rule: each eats the same share, not the first by name their fill and the last nothing (W-111; bench's
     World 0b reruns, where the last of the Fletchers by name starved night after night while the rest ate). The food is what the
     members can draw (their hands and their stores, less what a keep rule holds back), at its worth with the house's fire or not; the
-    meals are each one's ration (life.ration_factor). A household with a share rule keeps its own order (D2-339)."""
+    meals are each one's ration (body.ration). A household with a share rule keeps its own order (D2-339)."""
     out = {}
     by = {}
     for n in w.living():
@@ -677,7 +655,7 @@ def even_shares(w, where) -> dict:
         need, seen, food = 0.0, set(), 0.0                                   # one's own hands are one's own: the share is of the
         hands = {w.hands(m) for m, _ in ms}                                    # household's stores, after what each carries
         for n, place in ms:
-            mult, extra = LF.ration_factor(w, n)
+            mult, extra = BO.ration(w, n)
             bid = where.get(n)
             hearth = bool(bid and BL.lit(w, bid))
             worth = lambda cid: sum(eaten_worth(i, hearth) * BK.free(w, n, cid, i)

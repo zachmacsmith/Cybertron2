@@ -4,6 +4,7 @@ goes through the chokepoint at the node where it happens (D4-35).
 """
 from __future__ import annotations
 
+from cybertron2.engine import body as BO
 from cybertron2.engine.owners import parcels as PA
 from cybertron2.engine import knowledge as KN
 from cybertron2.engine.data import EDIBLE, ITEMS, TECHNIQUES
@@ -14,13 +15,6 @@ from cybertron2.engine import things as TH
 from cybertron2.engine.data import LEVELS
 from cybertron2.engine.data import NOTICING
 from cybertron2.engine import noticing as NT
-
-
-def _strength(w, n, base) -> float:
-    """A person's strength in a fight: their base by their fitness, and their weapon's."""
-    x = w.s["people"][n]
-    wpn = w.weapon(n)
-    return x[base] * w.yield_mult(n) + (ITEMS[wpn]["weapon"] if wpn else 0.0)
 
 
 def settle_fights(w, today) -> list:
@@ -39,7 +33,7 @@ def settle_fights(w, today) -> list:
         if not w.s["people"][by]["alive"] or w.at(by) != node:
             continue
         rng = w.rng("fight", w.d, by, f.get("target") or f.get("building"))
-        P = _strength(w, by, "attack")
+        P = BO.can(w, by).attack
         wear_weapon(by)
         if f["kind"] == "raid":
             bid = f["building"]
@@ -47,8 +41,8 @@ def settle_fights(w, today) -> list:
             fled, awake = set(today.get("fled", [])), set(today.get("awake", []))       # what the woken chose (fuse events, D2-81)
             inside = [n for n in w.present(node) if bid in w.homes(n) and n != by and n not in fled]
             gd = [g for g, at in guards.items() if at == bid and w.at(g) == node and g != by and g not in fled]
-            D = sum(_strength(w, d, "defence") + cc["guard"] for d in gd) + sum(
-                (1.0 if d in awake else cc["asleep"]) * _strength(w, d, "defence") for d in inside if d not in gd)
+            D = sum(BO.can(w, d).defence + cc["guard"] for d in gd) + sum(
+                (1.0 if d in awake else cc["asleep"]) * BO.can(w, d).defence for d in inside if d not in gd)
             X = 2 * (D + 1) * (2.0 if b["structure"] == "stone" else 1.0) * (1.5 if b["door"] == "barred" else 1.0)   # D2-20
             holders = inside + [m for m in w.living() if bid in w.homes(m) and w.at(m) == node and m not in inside]
             if f.get("handed"):                                                 # food handed out at the door: no fight
@@ -132,17 +126,17 @@ def duel(w, place, by, t, aim, helpers=(), guarding=False, rng=None, wear_attack
         wpn = w.weapon(n)
         if wpn:
             w.apply("wear", place, container=w.hands(n), item=wpn, uses=cc["fight_wear"])
-    P = _strength(w, by, "attack")
+    P = BO.can(w, by).attack
     if wear_attacker:
         wear_weapon(by)
-    D = _strength(w, t, "defence") + (cc["guard"] if guarding else 0.0) + sum(_strength(w, g, "defence") for g in helpers)
+    D = BO.can(w, t).defence + (cc["guard"] if guarding else 0.0) + sum(BO.can(w, g).defence for g in helpers)
     wear_weapon(t)
     X = 2 * (D + 1)
     p_kill = P ** 2 / (P ** 2 + X ** 2) if aim == "hurt" else 0.0
     p_wound = P ** 2 / (P ** 2 + (X / 2) ** 2)
     u = rng.random()
     if u < p_kill:
-        w.apply("die", place, person=t, cause="attack", to=by)
+        BO.struck(w, place, t, kills="attack", to=by)
         rec = {"kind": "attack", "by": by, "target": t, "outcome": "killed", "killed": t}
         w.event(place, "death", f"{t} was killed by {by}", actor=by, target=t, salience=1.0, tags=["danger", "death"])
     elif u < p_wound:
@@ -152,7 +146,7 @@ def duel(w, place, by, t, aim, helpers=(), guarding=False, rng=None, wear_attack
             if q > 1e-9:
                 w.apply("transfer", place, src=w.hands(t), dst=w.hands(by), item=item, qty=q)
                 took += q * ITEMS[item]["food"]
-        w.apply("harm", place, person=t, wounded=True, hunger=-2)
+        BO.struck(w, place, t, beaten=True)
         rec = {"kind": "attack", "by": by, "target": t, "outcome": "wounded", "took": round(took, 2)}
         w.event(place, "fight", f"{by} beat {t} and took what food {t} carried", actor=by, target=t, salience=0.95, tags=["danger"], concerns=[t])
     else:

@@ -24,8 +24,8 @@ WRITES = {  # per record kind: places that change it from outside its owner
     "nodes": 2,
     "offers": 5,
     "parcels": 1,
-    "people": 12,
-    "unknown": 5,
+    "people": 2,   # 12 -> 2 (2 Jan, DG-1): hunger, wounds, a pregnancy and every death are told to the body (engine/body/)
+    "unknown": 1,   # 5 -> 1 (2 Jan): the night's writes to a body, the same
 }
 READS = {  # per record kind: places that reach it from outside its owner
     "acts": 1,
@@ -40,7 +40,7 @@ READS = {  # per record kind: places that reach it from outside its owner
     "nodes": 78,
     "offers": 9,
     "parcels": 368,   # 367 -> 368 (10 Dec, DA-25 3a): farming's act turning a cleared parcel to a field reads the parcel by id (R1), where verbs passed it the soil it computed; verbs still reads it for the work a clearing needs
-    "people": 217,   # 218 -> 217 (10 Dec): whether one is a minor asked of the people's owner (DA-25 3b);
+    "people": 208,   # 217 -> 208 (2 Jan, DG-1): what is in a body is asked of it;   # 218 -> 217 (10 Dec): whether one is a minor asked of the people's owner (DA-25 3b);
     "unknown": 0,
 }
 # farming's record of each parcel off the parcel (9 Dec, DA-24 item 3, landing B): a new kind, s["farming"], owned by
@@ -317,7 +317,7 @@ READS = {  # per record kind: places that reach it from outside its owner
 # imports inside functions 176 -> 148 (10 Dec, WA-21): the same in book, twenty feature modules and five core modules; iface's check
 # (its imports fill in parameters) and woods' forests (renewal resolves the packages while it loads) keep theirs.
 OTHER = {"core modules standing on a feature": 7, "two-way core modules": 3, "imports inside functions": 148,
-         "core reads of the packages": 41}
+         "core reads of the packages": 37}
 
 
 # Each feature's own ceilings, in a small file in its folder (DA-25 item 6: engine/features/<name>/ceilings.toml), so a lane on one

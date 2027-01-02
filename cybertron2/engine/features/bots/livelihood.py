@@ -20,7 +20,7 @@ on, so a plan is written in phases by index: phase A (lifting what was caught, t
 then phase B (what is done with it: preserving at the racks, salting), each person's phase B starting after the longest phase A of
 their household (padded with `rest`, which costs nothing). Every person of a household computes the same household plan from the
 same morning state and takes their own part (roles by rank: the head is the household's keeper), so no message is needed. Units
-left go to wild food where a gather is worth its work, else are rested (work costs food: labour.work_need).
+left go to wild food where a gather is worth its work, else are rested (work costs food: body.work_food).
 
 The rules shared by every livelihood (`_common`): the catch and hand food moved into the house's store (the night eats the most
 perishable first: night.eat_order), firewood kept for the hearth and the smoke, the children set to gather firewood, wild food
@@ -40,9 +40,9 @@ from __future__ import annotations
 
 import math
 
+from cybertron2.engine import body as BO
 from cybertron2.engine.data import EDIBLE, TECHNIQUES
 from cybertron2.engine.features.building import api as BL
-from cybertron2.engine.features.life import api as LF
 from cybertron2.engine.features.processing import api as PROC
 from cybertron2.engine import packages as PKG
 from cybertron2.engine.features.weather import api as EV
@@ -133,7 +133,7 @@ class Day:
         self.home_b = self.home if self.home and BL.exists(w, self.home) else None   # its house, by id
         cal = w.calendar()
         self.season, self.cold = cal["season"], EV.cold(w, self.node)
-        self.units = {m: int(LF.units(w, m)) for m in self.members}
+        self.units = {m: int(BO.can(w, m).units) for m in self.members}
 
     # the household's house and store
     def store(self) -> dict:
@@ -173,9 +173,9 @@ class Day:
         return n * float(self.s["hearth_fuel_cold"] if self.season == "winter" or self.cold else self.s["hearth_fuel"])
 
     def ration(self, who) -> float:
-        """What one eats a night, as the night feeds them (life.ration_factor: a youth, a child, an infant, a pregnancy), on the
+        """What one eats a night, as the night feeds them (body.ration: a youth, a child, an infant, a pregnancy), on the
         bot's own ration."""
-        mult, extra = LF.ration_factor(self.w, who)
+        mult, extra = BO.ration(self.w, who)
         return float(self.s["ration"]) * mult + extra
 
 

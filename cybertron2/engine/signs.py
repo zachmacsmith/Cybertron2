@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
+from cybertron2.engine.body.signs import GROUPS as BODY
 from cybertron2.engine.features.herding import api as HG
 from cybertron2.engine.features.building import api as BL
 
@@ -459,13 +460,8 @@ def _amt(q) -> str:
 
 # ---------------------------------------------------------------------- a person
 PERSON = [
-    dict(when=lambda x: x.a["hunger"] == 0, sense="sight", p=0.08, tags=[], text=lambda x: f"{x.who} looks well enough fed"),
-    dict(when=lambda x: x.a["hunger"] == -1, sense="sight", p=0.35, tags=["food"], text=lambda x: f"{x.who} looks drawn and hungry"),
-    dict(when=lambda x: x.a["hunger"] == -2, sense="sight", p=0.6, tags=["food", "danger"],
-         text=lambda x: f"{x.who} is gaunt and unsteady on their feet"),
-    dict(when=lambda x: x.a["hunger"] == -2, sense="sight", p=0.3, tags=["food"], text=lambda x: f"{x.who} sat down twice in the day's work"),
-    dict(when=lambda x: x.a["wounded"], sense="sight", p=0.5, tags=["danger"], text=lambda x: f"{x.who} moves stiffly, bruised about the face"),
-    dict(when=lambda x: x.a["wounded"], sense="sight", p=0.2, tags=["danger"], text=lambda x: f"{x.who} winces at every lift and bend"),
+    *BODY["hunger"],
+    *BODY["wound"],
     dict(when=lambda x: x.stage == "elder" and x.cold, sense="sight", p=0.1, tags=["season"],
          text=lambda x: f"{x.who} is slow and stiff in the cold"),
     dict(when=lambda x: x.weapon, sense="sight", p=0.06, tags=["danger", "weapons"], text=lambda x: f"{x.who} goes about with a club or a spear"),
@@ -476,8 +472,7 @@ PERSON = [
     dict(when=lambda x: x.travel_gear, sense="sight", p=0.25, tags=["travel"],
          text=lambda x: f"{x.who} has a {x.travel_gear} rolled on their back, as if for a journey"),
     # what the newer systems show on a person: a pregnancy, a baby carried, a beast led, a journey's end, old age, a cold hearth
-    dict(when=lambda x: x.with_child, sense="sight", p=0.5, tags=["family"],
-         text=lambda x: f"{x.who} moves slowly, heavy with child: her time is near"),
+    *BODY["near her time"],
     dict(when=lambda x: x.babies, sense="sight", p=0.4, tags=["family"],
          text=lambda x: f"{x.who} carries a baby on her hip"),
     dict(when=lambda x: x.led, sense="sight", p=0.6, tags=["animals"],
@@ -488,8 +483,7 @@ PERSON = [
          text=lambda x: f"{x.who} came in soaked through and shivering"),
     dict(when=lambda x: x.failing, sense="sight", p=0.3, tags=["family", "death"],
          text=lambda x: f"{x.who} is failing: thin and slow, sitting out more of the day than working"),
-    dict(when=lambda x: x.ate_raw, sense="sight", p=0.3, tags=["food", "fuel"],
-         text=lambda x: f"{x.who} was chewing raw grain: no fire to cook it on"),
+    *BODY["ate raw"],
     dict(when=lambda x: x.partner, sense="sight", p=0.06, tags=["family"],
          text=lambda x: f"{x.who} and {x.partner} keep close together"),
     # one who slaughtered a beast or gutted a kill today (D4-71, D4-74)
@@ -502,14 +496,10 @@ PERSON = [
          text=lambda x: f"{x.who} is pale and slow, just risen from childbed"),
     dict(when=lambda x: x.sat_up, sense="sight", own=0.5, tags=["danger"],
          text=lambda x: f"{x.who} is heavy-eyed after sitting up on watch"),
-    dict(when=lambda x: x.slept_out and x.slept_out.get("cold"), sense="sight", own=0.8, tags=["shelter", "season"],
-         text=lambda x: f"{x.who} slept out in the frost: grey-lipped and stiff this morning"),
-    dict(when=lambda x: x.slept_out and not x.slept_out.get("cold") and x.wet, sense="sight", own=0.6, tags=["shelter"],
-         text=lambda x: f"{x.who} slept out in the rain and is soaked through"),
-    dict(when=lambda x: x.slept_out and not x.slept_out.get("cold") and not x.wet, sense="sight", own=0.3, tags=["shelter"],
-         text=lambda x: f"{x.who} slept in the open last night, with no roof over them"),
+    *BODY["slept out"],
     dict(when=lambda x: x.cared, sense="sight", own=0.5, tags=["family"],
          text=lambda x: f"{x.who} kept {' and '.join(x.cared)} close all day, feeding and minding"),
+    *(row for name, rows in BODY.items() if name not in ("hunger", "wound", "near her time", "ate raw", "slept out") for row in rows),
 ]
 
 
@@ -556,12 +546,11 @@ def person_context(here, who):
                         weapon=bool(w.weapon(who)))
     p = w.s["people"][who]
     x.babies = bool(LF.infants_of(w, who)) and p.get("sex") == "f"
-    x.with_child = LF.status(here, who)["with_child"]                         # a pregnancy that shows (life's status)
+    x.body = here.shows(who)                                                   # hunger, wounds, a pregnancy that shows (body/signs.py)
     x.led = next((n for _, n, _ in HG.leading(w, who)), None)              # the beasts one leads first (D2-136)
     x.arrived = p.get("arrived") == here.day
     x.weather = EV.weather_here(here)
     x.failing = x.stage == "elder" and LF.failing(w, who)
-    x.ate_raw = p.get("ate_raw") == here.day - 1
     x.partner = a.get("partner") if a.get("partner") in here.people() else None
     x.bloodied = ("butchering a beast" if any((par.get("slaughter") or {}).get("day") == here.day
                                               and who in {k["by"] for k in par["slaughter"].get("kills") or []} for par in here.parcels().values())
@@ -571,7 +560,6 @@ def person_context(here, who):
     x.childbed = p.get("sex") == "f" and any(q.get("parents") and q["parents"][0] == who and q.get("born") is not None
                                              and 0 <= here.day - int(q["born"]) <= 2 for q in w.s["people"].values())
     x.sat_up = (p.get("guarded") or {}).get("day") == here.day
-    x.slept_out = p.get("slept_out") if (p.get("slept_out") or {}).get("day") == here.day else None
     x.wet = EV.wet_here(here)
     x.cared = sorted(c for c, by in ((w.s.get("today") or {}).get("care_by") or {}).items() if who in by)
     x.gear = [i for i, q in a["carried"].items() if q >= 1 and D.ITEMS[i].get("seen") and not D.ITEMS[i].get("camp")]

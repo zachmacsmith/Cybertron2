@@ -575,7 +575,7 @@ def _top_up(here, item, q) -> None:
 
 
 def _skill_mult(here, mind, tech) -> float:
-    return KN.skill(mind, tech) * here.yield_mult()                           # skill by practice (D2-52), and hunger
+    return KN.skill(mind, tech) * here.can().work                           # skill by practice (D2-52), and hunger
 
 
 def _site(here, mind, tech, at, a=None):

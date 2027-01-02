@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from cybertron2.engine import data as _DT, journal as _JN, layout as _LY, signs as _SG
 from cybertron2.engine.features.roads import api as _RD
-from cybertron2.engine.features.life import api as _LF
+from cybertron2.engine import body as _BO
 from cybertron2.engine.features.farming import api as _FM
 from cybertron2.engine.features.herding import api as _HG
 from cybertron2.engine.features.building import api as _BL
@@ -93,7 +93,7 @@ def climate_layout(w) -> dict:
     return {n: [round(float(x), 2) for x in st.pos[i]] for i, n in enumerate(st.nodes)}
 felled, smoky, crop_high, visibility = _EV.felled, _EV.smoky, _EV.crop_high, _EV.visibility
 soil_word, herd_head = _FM.soil_word, _HG.head
-showing = _LF.showing
+showing = _BO.showing
 spot_of, at_node, body_state, rotting, carcass_fresh = _TH.spot_of, _TH.at_node, _TH.body_state, _TH.rotting, _TH.carcass_fresh
 road_position, challenge = _RD.position, _RD.challenge
 
@@ -214,11 +214,11 @@ TOUCHPOINTS = {
     "tables": ["ITEMS", "CLEARING", "BLUEPRINTS", "THINGS", "EVENT_EXTENT", "COVERS", "CROPS", "FITTINGS", "FENCES", "WEATHER", "LAYOUT", "TERRAIN",
                "LANDMARKS", "TECHNIQUES"],
     "functions": [(_SG, "context"), (_BL, "building_context"), (_EV, "weather"), (_EV, "words"), (_EV, "wet"), (_EV, "snow_lying"), (_EV, "felled"),
-                  (_EV, "smoky"), (_EV, "crop_high"), (_EV, "visibility"), (_FM, "soil_word"), (_HG, "head"), (_LF, "showing"), (_TH, "spot_of"),
+                  (_EV, "smoky"), (_EV, "crop_high"), (_EV, "visibility"), (_FM, "soil_word"), (_HG, "head"), (_BO, "showing"), (_TH, "spot_of"),
                   (_TH, "at_node"), (_TH, "body_state"), (_TH, "rotting"), (_TH, "carcass_fresh"), (_TH, "KINDS"), (_RD, "position"), (_RD, "challenge"),
                   (_VB, "verb_units"), (_VB, "VERB"), (_JN, "checkpoint"), (_LY, "route"),
                   (_EV, "on"), (_EV, "env"), (_EV, "region"), (_EV, "storms"), (_EV, "storm_coming"), (_EV, "frost"), (_EV, "state"),
-                  (_EV, "cold"), (_LF, "units")],
+                  (_EV, "cold"), (_BO, "can")],
     "world": ["apply", "calendar", "agents_acting", "present", "holders", "household_of", "homes"],
     "state": ["parcels", "buildings", "herds", "containers", "people", "nodes", "roads", "events", "acts", "log", "today"],
 }

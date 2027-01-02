@@ -33,6 +33,7 @@ from cybertron2.engine import book as BK
 from cybertron2.engine.features.bots import api as BLV
 from cybertron2.engine.features.farming import api as FM
 from cybertron2.engine.features.processing import api as PS
+from cybertron2.engine import body as BO
 from cybertron2.engine import labour as LA
 from cybertron2.engine import layout as LY
 from cybertron2.engine import packages as PKG
@@ -318,7 +319,7 @@ def talk(w, names, replies, results) -> dict:
         for x in [x for x in (r.get("say") or []) if isinstance(x, dict) and str(x.get("text", "")).strip()][:MAX_SAY]:
             text, to = str(x["text"])[:600], str(x.get("to") or "everyone")
             said = sum(1 for y in results[n] if y.startswith("You said ("))
-            if (said + 1) * int(w.p["say_units"]) > LF.units_here(here):
+            if (said + 1) * int(w.p["say_units"]) > here.can().units:
                 results[n].append("Refused: say: speaking takes a unit of work, and you have none left for it today")
                 continue
             bid = here.building(to) if to.lower() not in ("everyone", "all", "the town", "town") else None
@@ -441,7 +442,7 @@ def dawn(w) -> None:
             who = inc["person"]
             if w.s["people"][who]["alive"]:
                 place = w.at(who)
-                w.apply("die", place, person=who, cause=inc.get("cause", "old age"))
+                BO.dies(w, place, who, inc.get("cause", "old age"))
                 w.event(place, "death", f"{who} died in the night", target=who, salience=1.0, tags=["death"], dawn=True)
         if inc["kind"] == "fire":                                           # a fire in the night (process.burn_building)
             PS.burn_building(w, node, inc["building"], float(inc.get("food", 0.85)), float(inc.get("other", 0.5)),
@@ -691,7 +692,7 @@ def night_lines(w, rec) -> dict:
             kind = {"f": "a daughter", "m": "a son"}.get(child.get("sex"), "a child")
             if n == b["mother"]:
                 L.append(f"In the night you gave birth to {kind}, {b['child']}" + ("." if child.get("alive", True) else ", who did not live."))
-            elif n == child.get("father") or n in (child.get("parents") or []):
+            elif n in (child.get("parents") or []):
                 L.append(f"In the night {b['mother']} gave birth to your {kind[2:] if kind != 'a child' else 'child'}, {b['child']}.")
         care = rec.get("care") or {}
         for x in care.get("passed") or []:                                     # what one passed on to a child (D4-64)
@@ -934,7 +935,7 @@ def work_step(r: Run, d: Day, day: int):
     order = list(d.names)
     w.rng("order", day).shuffle(order)
     spoke = {n: sum(1 for y in d.results[n] if y.startswith("You said (")) * int(w.p["say_units"]) for n in d.names}
-    d.budget = {n: max(0, LF.units(w, n) - spoke[n]) for n in d.names}
+    d.budget = {n: max(0, BO.can(w, n).units - spoke[n]) for n in d.names}
     d.used = {n: 0 for n in d.names}
     LB = w.p.get("labour") or {}
     over_ok = {n: max(0, min(int(LB.get("over_units", 0) or 0), int(_num(d.replies[n].get("overwork")))))
