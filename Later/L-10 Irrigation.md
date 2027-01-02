@@ -25,6 +25,7 @@ Irrigation
 
 ## Mentioned by
 - [[Proposal farming|Proposal: farming]]
+- [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[02zzl the environment as the engine runs it, and as the generator…|02zzl: the environment as the engine runs it, and as the generator…]]
 - [[04 Land, features, climate and settlement (the land and place layers)|04: Land, features, climate and settlement (the land and place layers)]]
 - [[07 The build plan (the integration of 01 to 06)|07: The build plan (the integration of 01 to 06)]]

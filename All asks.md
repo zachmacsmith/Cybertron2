@@ -124,7 +124,7 @@
 - [[QV-13 The design package's five decisions beyond QV-12|The design package's five decisions beyond QV-12 (QV-13)]] (open)
 - [[Q4-12 Two decisions on which model plays household heads are not in main's…|Two decisions on which model plays household heads are not in main's… (Q4-12)]] (open)
 - [[QA-12 Whether to record as a rule|Whether to record as a rule (QA-12)]] (open)
-- [[QD-12 The wheel one skill, two sizes, bound with nothing, rawhide or copper|The wheel: one skill, two sizes, bound with nothing, rawhide or copper (QD-12)]] (open)
+- [[QD-12 The wheel one skill, two sizes, bound with nothing, rawhide or a…|The wheel: one skill, two sizes, bound with nothing, rawhide or a… (QD-12)]] (open)
 - [[QV-12 The generator redesign's ten decisions|The generator redesign's ten decisions (QV-12)]] (open)
 - [[QA-11 Whether the programme's contracts are expressed as row schemas…|Whether the programme's contracts are expressed as row schemas… (QA-11)]] (open)
 - [[QV-11 After the over-fitting audit|After the over-fitting audit (QV-11)]] (open)
