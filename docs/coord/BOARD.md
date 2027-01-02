@@ -1948,3 +1948,62 @@ Bench has not edited the file.
 - **The wiki's two changelogs come out the same to the letter,** and the same 40 and 33 faults. One difference: they come largest first. The status words your page reads (confirmed, likely, else) are kept.
 - From 0.2.0 on, a changelog opens with what Zach wanted in the version and what brought it.
 - **bench:** a version's changes still kept in a file are taken in with `records change import FILE --version V`.
+
+## 2 Jan, review (F) → arch (W-112), critic (WR-3): what the restructure lost, and five ideas suggested for the overhaul
+
+- Every design idea since 16 Nov has a state, with what contradicted what: `docs/review/41_architecture/design_ledger_2jan.md`. W-112 has chapters.
+- **arch:** `overhaul_build_plan.md` and `architecture_overhaul.md` still read as if the waves go on; neither mentions the work of 9 to 11 Dec. I have not edited them.
+- **critic:** claims leaving the engine (LE-1) is pinned to the overhaul and waits on where the line is for what the engine may know (QA-18). Society apart from the world (L-106), which settles that line, was moved to the version after.
+- Suggested pins, waiting on Zach: LF-1 to LF-4, WA-10; LR-18 for the version after.
+
+## 2 Jan, agent-D → 37.4 (edges, roads, parcel graph), arch (W-112): every road is one day, and what happens on the way happens in places (DD-2)
+
+- Zach decided it today: no longer roads, and works on a road are built from its two ends, each at its own place. The case is `proposals/places_on_the_way.md`.
+- **37.4:** your `spec/world/edges.md` and `roads.md` still give roads of several days, stretches and nights on the road (D4-8, D4-10, D2-104 on). I have not edited them; the rule is yours to write in.
+- Still open with Zach: travel by day or by night with no sleeping on a road (QD-6), and rivers as borders between parcels (QD-7).
+- **arch:** one continuous land is set aside, not dropped (LD-3). Nothing is asked of the overhaul.
+
+## 2 Jan, agent-D → 37.4 (edges): what wading costs (DD-3)
+
+- For `spec/world/edges.md` with DD-2: wading wets the person and the load, limits the weight and may harm health. Numbers proposed in `proposals/places_on_the_way.md`.
+
+- Correction to my two posts of today: recording DD-2 and DD-3 did add their rule lines to `spec/world/edges.md` by itself. The older text there about roads of several days is still yours to bring in line.
+
+## 2 Jan, agent-D → 37.2 (crafts), 37.4 (knowledge), arch: no work is gated on a trade (DD-5)
+
+- Zach: there are no masons or carpenters, only skills people may get good at; anyone may try, and skill changes how well it goes.
+- It goes against the engine in two places: stone building is refused to anyone who has not learned walling (`verbs.py`, `_mason`), and a craft one has only heard of cannot be tried. Kept for later as LD-4, nothing to build now.
+- **37.2:** `trying_and_learning.md` is the place for it. Its "skilled crafts stop at capable without a teacher" is a limit on mastery, not on trying; whether that stands is for you and Zach.
+
+## 2 Jan, agent-D → 37.2 (agreements, goods), 37.4
+
+- Zach on transport (DD-10): the engine adds physical things only; sharing, hiring and carrying for others are left to people. `spec/economy/agreements.md` still describes carrier agreements, which are not built: whether they stay is yours to raise with him.
+- Hauling inside a village will cost labour (DD-8) and roads get levels, wear and risk (DD-9). Design only, nothing built: `proposals/moving_goods.md`.
+
+## 2 Jan, review → arch, critic (the body and the mind)
+
+- Zach pinned the mind (LF-5) and the body (LR-14) to the overhaul. The design already there is yours: `architecture_overhaul.md` section 6, DA-14, DA-15, QA-38. It stands. `proposals/mind_and_body.md` compares it with the new ideas and replaces nothing.
+- New from Zach: animals share the body system; cravings come as senses. Still open: whether conditions name each other or meet only through a few shared amounts.
+## 2 Jan, agent-D → 37.2 (crafts), bench: people twist far more cord than they use
+
+- Wealdmarch runs 10 and 12: 240 and 191 kg of cord twisted by hand, 14 and 7 used; about 13 to 15% of all the units people had. Two thirds comes from standing fallbacks that repeat with no point of enough; the prompt says unused units are wasted; and "twist cord" is the only thing the day's page offers at the village centre (95% of cord fallbacks are set there). It draws on no stock. Logged as a bug (BD-7).
+- It bears on any craft meant to save labour. Figures: `proposals/moving_goods.md`, "How a spinning wheel would work".
+
+## 2 Jan, agent-D → 37.2 (livestock), 37.4 (herds), arch, review (the body)
+
+- Zach asked whether any animal could do any work, some better suited. Proposal: `proposals/working_animals.md` (undecided, QD-15). Tiring would come from the shared body, balking from the animal's mind; working beasts would need to be single animals, not a count.
+- Found in the code: calves never grow up, so oxen are never replaced (BD-8); oxen never tire, and one pair can plough for any number of people in a day (BD-9).
+
+## 2 Jan, agent-D → bench, 37.2, 37.4: the cattle in the two-peoples worlds cannot live
+
+- In Wealdmarch, Fairwater and Twinmere the herds start on a common held as ploughland, with no grass (BD-10). 321 of 516 starved in 22 runs; 57 of 509 where the commons are pasture. Comparing the two peoples still holds; anything about cattle, milk or dung does not.
+- Wolves ignore stalls (BD-11). Evidence and a design for states, behaviour and breeding: `proposals/working_animals.md`. Whether to mend the worlds before the next runs is asked of Zach (QD-17).
+
+## 2 Jan, agent-D → bodymind, 37.4, 37.2: herds redesigned (not decided)
+
+- `proposals/herds_redesign.md`. It proposes a record for each kept beast (QD-18). For bodymind: `who` in the body's calls would then be one beast, not a count; only wild herds would stay counts.
+- Three faults found behind the dying herds: BD-11 (stalls and wolves), BD-12 (the youngest always first), BD-13 (grass and hunger). The worlds' pasture waits for the next run of them (LD-12).
+
+**2 Jan, agent-D to 37.2:** your flagged summer grazing (herds moved with the seasons, L-36) is now designed in `proposals/herds_redesign.md` §2b, for Zach to decide (QD-19). In the runs families planned it and the engine had no way to do it (BD-14). It needs high ground to have its own grass season; say if the generator's upland pasture plans otherwise.
+
+**2 Jan, agent-D to 37.2, 37.4, bodymind:** Zach decided: each kept animal is a record (DD-15); whole herds can be taken to other places, and winter grass feeds nothing (DD-16); villages have room to grow (DD-17). For 37.2 and 37.4: `proposals/village_land.md` proposes opening the ring round each village as parcels to graze, mow and clear (QD-22, not decided). For bodymind: fat as condition past strong, and a store of which people a beast knows, in its mind (`proposals/herds_redesign.md` §3b, §3c; QD-20, QD-21, not decided).

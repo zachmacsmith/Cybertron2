@@ -1,6 +1,6 @@
 # The world's skeleton: typed things, three levels of data, features that declare what they need
 
-**Status:** discussion (revised 10 Dec 2026). Nothing here is decided.
+**Status:** discussion (revised 10 Dec 2026; section 11 added 2 Jan 2027). Nothing here is decided.
 **Owner:** none yet. Written at Zach's request by the review session (code F since 2 Jan). The architecture overhaul (W-112, session arch) is the natural owner.
 **Relates to:** [architecture_overhaul.md](architecture_overhaul.md), [architecture_kernel.md](architecture_kernel.md),
 [architecture_world_rules.md](architecture_world_rules.md), [feature_packages.md](feature_packages.md),
@@ -223,6 +223,146 @@ It departs in three places:
 5. Groupings in one form, starting with water bodies and wild areas.
 6. Webs and forms only when the first feature that needs one is designed.
 
+### 11. Types and families as contracts (1 and 2 Jan; under discussion, not Zach's decisions)
+
+From a conversation on what a beehive would be. Where a point is Zach's it says so; the rest is the review session's answer to him.
+Where this section differs from sections 1 and 3, this is the later thought.
+
+**What set it off.** A small beekeeping feature was tried in a throwaway copy of the restructured engine. It worked from one folder and
+three small core edits. It broke where section 1 says it would: the engine keeps fixed lists of what a thing can be, so a hive could
+not be found by name, and a claim on one was accepted though the engine could not say where it was.
+
+**A family is a contract.** Zach, 2 Jan: "Families are about requiring certain things (mechanisms, behaviors, data types etc) ... it
+could be requires xyz mechanisms, xyz data and xyz explained?" So a family says four things:
+
+| | For a made thing, say | What a check can catch |
+|---|---|---|
+| **what you must have** (data) | what it is made of, its weight, its condition | missing or of the wrong type |
+| **what you must answer** (mechanisms) | being damaged, being mended | that there is an answer, not that it is sensible |
+| **what you must explain** | what it is and does, in the words people in the world read; for builders, what it is for, what happens if nobody touches it, what it leaves out | that it is there, not that it is true (QA-5) |
+| **what you get in return** | wear, mending, damage; being located, named, claimed and looked at | |
+
+In the 10 Dec redesign the families did nothing: building and fixture were both made things, and each had its own copy of condition and
+mending. With nothing to gain from a family, every type rebuilt its own.
+
+**When a new feature asks something of a family,** the answer is looked for in this order: a **property** the thing already has; the
+**family's default**; the **thing's own answer**. If there is none, loading fails and names what is missing. Defaults used are listed
+("fire: 14 things use the default"), or a default hides that nobody thought about it. Zach's point (2 Jan) is that editing several
+files is right when each answers "how would x new thing respond to y". The limit: ask what a fence is made of once, not how it takes
+fire, then flood, then frost. A contract does not settle two features that are truly entangled, such as herds trampling a ripe crop.
+
+**Features may declare new types,** not only new kinds, if the type joins a family there is (Zach, 1 Jan: "features can declare new
+types or build on existing types"). Types do not inherit from types.
+
+**Four rules for a type:**
+1. A type or kind says what something **is**.
+2. Where it is and whose it is are **links**.
+3. What can change back and forth is **state**.
+4. What people do with it is a **record the feature attaches**.
+
+**Animal group is a type; a herd is one kind of it** (Zach, 2 Jan: "Is a herd not a type of a thing, not a fundamental thing
+itself?"). Today's herd record mixes three layers:
+
+| Layer | Fields today | Bees too? |
+|---|---|---|
+| any group of animals | count, place, home, fed or hungry, births, losses, what it split from | yes |
+| this kind of animal | cows, bulls, oxen, in milk | no: a queen, honey, swarming |
+| being kept by people | herders, driven, in the pack | partly |
+
+Cattle, bees and wolves are kinds. Being kept is a record herding attaches, so wild and kept cattle are one kind. A kind picks how it
+feeds and moves from a few patterns, and says what its number measures, since nobody counts bees. Most wild animals stay amounts per
+area and become a group only when they act as one. People are individuals and not a group. A hive is three things: the skep (a made
+thing), the colony (an animal group) and the honey (goods in a holder).
+
+**Types in the 10 Dec redesign that break these rules** (`docs/review/42_world_map/target/types/`, on the review branch; the files are
+not changed):
+
+| Type | Wrong | Correction |
+|---|---|---|
+| stock | packs, heronries and lodges held as amounts, though a pack has a leader and a memory | to animal group; stock keeps spread-out wildlife |
+| body | defined as a living person | a person is one kind of body |
+| fixture | joins things that only share standing outdoors; the name is close to fitting | built structures only, renamed |
+| fire | an unlit hearth counts; the kinds are where it burns | something burning; the hearth is a fitting |
+| stretch of road | copies about a dozen of place's fields | a kind of place |
+| place | settlement and camp are fixed kinds | worked out from who lives there |
+| remains | in the family of things that live | out of it |
+
+Smaller: pasture and meadow differ mainly by use; a cache is a hidden heap; some kinds of offer, agreement, claim and book repeat a link
+or a state; the mind's two kinds are run settings; "track" repeats a field of the road. Nine types look right: building, institution,
+knowledge, mark, meeting, person, region, water body, run.
+
+**A living thing steps through its states** (Zach, 2 Jan: "Is each body / type of living thing like a little state machine, they have
+hteir state, then they have needs or inpouts at different times that could potnetially change state, that might change other
+aspects"). The idea, with the review session's working out:
+
+- **Its state** is several conditions side by side, not one: hungry, with young and wounded can all hold at once, and some are amounts
+  (nights without enough) with named steps on them (hungry, failing).
+- **Its needs** are rows the kind declares: what, how much, how often, from which sources in order. The amount may depend on the state
+  (a pregnancy, a day's heavy work, winter). Any living thing may have them; a kind may have none.
+- **Inputs** are needs met or missed, and things that happen to it: a wound, a cold night, an infection, a remedy.
+- **A step** works out every change from the state as it stood, then applies them together, so the result does not depend on which
+  condition was looked at first. What one condition does to another shows at the next step.
+- **A need's shortfall** goes to a condition, or to a modifier as shelter's does (DA-15).
+- **Consequences** are declared on the condition: less work, less milk, a smaller yield, a death, a sign others can sense, a line felt.
+- **How often** is declared. Today people, herds and wildlife all step once a day; a need may come due less often.
+- **A group** steps as one with a count, so a consequence may take one head and not all.
+- Never a feeling the person did not choose (the senses guide).
+
+Today hunger is written three ways: a person's, a herd's nights without enough, and a wild kind's share of what it needed.
+
+**The body grows inside and stays closed outside.** Zach, 2 Jan (spelling corrected): "the internals of people's bodily functions could grow
+in complexity over time as I add new diseases or different health requirements ... in a way that does interact with the world but is
+somewhat enclosed to editing that internal system itself". The review session's working out, not decided:
+
+| Crosses the edge | What |
+|---|---|
+| in | what was eaten or drunk; work done; the night (cold, sheltered, slept); a wound; an exposure (close to the sick, foul water, a bite); a remedy or care |
+| out | what it needs now; how much it can do; what the person feels; what others can sense; that it died; what it gives off to others |
+
+- **Already decided (DA-14, 8 Dec):** the body is apart from the person, written only by its own processes, and read three ways: felt lines to oneself,
+  signs to others, full state to analyses. The table and rules here add to that; [mind_and_body.md](mind_and_body.md) compares the two.
+- **In play, nothing outside asks which condition a person has** (analyses may). Work asks how much they can do, never whether they are wounded. What others know
+  comes only as signs, so this agrees with public facts: what shows is public, the cause is not.
+- **Inside, conditions meet through a few shared amounts** (strength, reserves, warmth, and the like; decided, DF-2, with a named
+  link only where really needed), and do not name each other. A fever
+  lowers strength and raises the food needed; so does a wound; the two together need no rule. Otherwise every new disease must be written
+  against all the others. A special pairing may be written inside the body where it truly matters.
+- **A disease has two halves.** What it does to a body is inside. How it travels (water, rats, closeness) is the world's: it ends in an
+  exposure at the edge.
+- **The test:** a new disease is one file inside the body and its words, with no edit outside, if it uses the exposures and effects there
+  are. A new kind of exposure or need (thirst) adds one line to the edge, and that is a change to look at.
+- **The main risk is choosing the wrong shared amounts,** since every condition is built on them. Start with very few, and try them on paper
+  against hunger, a wound, a pregnancy, a fever and old age before building.
+- **One body for people and beasts** lets a disease pass between them and hunger be written once. The cost: a change made for people can change herds,
+  so each kind says which conditions it can have, and the herds' results are checked when the body changes.
+- **How features plug in is learned here.** Zach pinned that features should be pluggable, "not yet sure how". Build the body and living things, add a
+  fever and a named dog, write down each list they had to join, and design the plug-in from that. New features use the lists from the start,
+  since agents copy the style they find; existing ones move when touched.
+- **Today** people's hunger, wounds and missed meals are read directly in the night's step, yields, signs, the prompt, the household book and
+  foraging, and a death from hunger is worked out in the night's step. What they want to know comes to the few things in the table.
+- **Still open:** which shared amounts; how clear-headed the body leaves the mind, as one of them. Beasts use the same
+  body (Zach, 2 Jan: "I think animals should share the same body system"). The mind, and the door between: [mind_and_body.md](mind_and_body.md).
+
+**Not fitted to bees.** Other features that could come, tried on paper:
+
+| Feature | What it strains | Result |
+|---|---|---|
+| a fever, in people and beasts | a condition added to kinds other features own; it spreads | fits: a condition row on living things, each kind's answer a default or its own |
+| a dog with a name (today a fitting of a house) | one animal, known and led | **breaks "animal group"**: a living thing may be one or a group, and the steps must be the same for both |
+| fruit trees | alive for years, no hunger, never moves | **breaks "every living thing eats"**: needs may be empty; growth and blight are states |
+| thirst | a need met by a place, not a store | a need's source may be a place or a store |
+| a boat | not alive; made, holds goods, is a place, moves | one type in three families; asks nothing of the living step |
+| bees and hives | numbers that are not head; what they make | fits, with the number's meaning declared |
+
+So the type above "animal group" is **living thing**, one or many, and a person is one.
+
+**The test.** Two unlike features built as tests, a fever and a named dog, and the rest kept as paper checks, so the shape is not drawn round
+bees. As first written: split the herd into its three layers, then add bees and hives. If that needs a core edit beyond the install list, or a
+change to the animal-group code beyond a feeding or moving pattern, the line is in the wrong place. Bees do not test a new type: a boat
+would, being a place that moves.
+
+**Order.** Living things and made things first, since herds and buildings need them now. The rest when something asks for them.
+
 ## Why
 
 - **Measured on 10 Dec, after two days of restructuring:** the number of engine files outside a feature that mention its own
@@ -271,6 +411,9 @@ It departs in three places:
 9. **Which clauses of DA-19 to DA-22, DA-24 and DA-25 hold** (QF-1). Agents wrote them; where this proposal keeps or departs from
    them (section 9), it is not weighing rulings of Zach's.
 
+10. **How much a family may ask** before adding a simple thing means answering thirty questions (section 11).
+11. **Whether pasture and meadow grow differently,** before they are made one kind.
+
 ## Affects
 
 If accepted: `spec/core/architecture.md` and `spec/architecture/kernel.md` (what the kernel holds; DA-24 and DA-25's
@@ -299,6 +442,18 @@ measures), `spec/core/world_schema.md` (fields gain a level, a type and a unit),
   `docs/review/42_world_map/` the same night.
 - **2 Jan 2027:** brought to main with Zach's yes, still under discussion. DA-19 to DA-22, DA-24 and DA-25 marked unconfirmed
   (QF-1; `docs/review/41_architecture/unconfirmed_rulings_2jan.md`). Nothing in the design changed.
+
+- **2 Jan 2027, compared:** section 11's body set beside DA-14, DA-15 and the overhaul's section 6, which it had not cited.
+- **2 Jan 2027, mind and body:** the body's risk, its sharing with beasts and how plug-ins are to be learned from it added; the mind in its own proposal.
+- **2 Jan 2027, last:** the body closed outside and free to grow inside, at Zach's wish; its edge and its shared amounts are proposals. Zach
+  pinned public facts, and features being pluggable with the how left open.
+- **2 Jan 2027, later still:** Zach confirmed types of thing for the overhaul ("1 yes"), and needs as one table ("5 definitely"), with
+  needs by state and kind and living things as small state machines. Section 11 gains that and six features tried on paper, after "we
+  don;t want to now overfit to bees as our example"; two of them changed the design. The details are the review session's, not decided.
+- **2 Jan 2027, later:** section 11 added with Zach's yes ("yes, add those ideas to the skeleton proposal"), under discussion: families
+  as contracts, how an answer is found, features declaring types, four rules for a type, animal group in place of herd, seven types to
+  correct. How the idea was first had (16 Nov), dropped (8 Dec) and had again is in
+  `docs/review/41_architecture/design_ledger_2jan.md`.
 
 ## Sources
 

@@ -22,6 +22,8 @@ the crafts of the lines born there.
 - D2-85, D2-91, D2-102: things at a spot are noticed by one rule (information/noticing.md); the eye for the land is one knack,
   raised by practice at roaming work and by finds.
 - D4-75: every perceived line about the world comes from the one noticing rule (information/noticing.md).
+- DG-2: People simply know what is in their own home while they are in it; away, they know it as they last saw it
+- DG-3: Every death is recorded, whatever its cause; who learns of it depends on how and where it happened: one far off has to be discovered, one in the night in the household is noticed by everyone in it
 
 ## Mechanics
 

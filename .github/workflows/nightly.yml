@@ -100,3 +100,18 @@ jobs:
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -q -m "record WR-9: Leads from the runs published since last night"
           for n in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done; exit 1
+      # The sorter (.claude/skills/sorter) is a session that costs money, so it is started only when a lead waits for it: never on a night with none.
+      # Without the two secrets nothing is called, and the job says so.
+      - name: Wake the sorter, if a lead waits
+        env:
+          FIRE_URL: ${{ secrets.SORTER_FIRE_URL }}
+          FIRE_TOKEN: ${{ secrets.SORTER_FIRE_TOKEN }}
+        run: |
+          set -o pipefail
+          python3 -m checks leads due --most 12 > due.txt
+          if [ ! -s due.txt ]; then echo "No lead waits: the sorter sleeps." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          cat due.txt >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$FIRE_URL" ] || [ -z "$FIRE_TOKEN" ]; then echo "Leads wait, but SORTER_FIRE_URL or SORTER_FIRE_TOKEN is not set: the sorter was not woken." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          curl -sS --fail-with-body --max-time 60 -o /dev/null -X POST "$FIRE_URL" -H "Authorization: Bearer $FIRE_TOKEN" -H "anthropic-version: 2023-06-01" \
+            -H "anthropic-beta: experimental-cc-routine-2026-04-01" -H "Content-Type: application/json" -d '{"text": "The nightly job found leads waiting."}'
+          echo "Leads wait: the sorter was woken." | tee -a "$GITHUB_STEP_SUMMARY"

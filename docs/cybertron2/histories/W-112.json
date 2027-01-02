@@ -1,0 +1,144 @@
+{
+ "thread": "W-112",
+ "aim": "To rebuild the engine, the program that runs Cybertron 2's simulated villages, so that an agent can change or add one part without reading the rest. A feature is one part of the world, such as farming or herding. Its records, rules and words should sit together and join the rest through a small interface.",
+ "read_to": [
+  "2027-01-02 00:11",
+  "1f648b71"
+ ],
+ "chapters": [
+  {
+   "title": "One shape for everything that is built",
+   "for": "Agents kept adding code for one exact case, so nothing built could be reused. Zach wanted most of the world to be data working on shared rules.",
+   "changed": "The whole engine had been surveyed and a first design drawn: each feature in its own folder, adding rows to shared lists, with a private mechanism shared once a second feature needs it.",
+   "moved_on": "Two fresh readings of the code found that one general form, designed before it had users, would break as earlier ones had.",
+   "start_key": [
+    "2026-11-24",
+    "W-112"
+   ],
+   "from": "2026-11-24",
+   "decisions": [
+    {
+     "chose": "A healthy balance: most of the world is data on shared rules, and a feature may keep what truly belongs to it.",
+     "instead": "A strict architecture that everything must fit.",
+     "entry": "",
+     "why": "Zach feared both a tangle of quick fixes and a design so rigid that quick fixes are the only fast way to build.",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "left": "The single form for every list. Documentation generated from the code, one stream for the engine's own faults, and merging the many duplicated mechanisms were left for later, and are still not built.",
+   "by": "review",
+   "written": "2027-01-02",
+   "to": "2026-12-06",
+   "read": false,
+   "count": 20,
+   "start": "On 16 November a design had features plug into a small core and declare the kinds of thing they add. It was postponed four days later so that what people can do, and their livelihoods, came first."
+  },
+  {
+   "title": "Splitting the engine into six parts",
+   "for": "Any part of the engine could write any other's records. The question became what the large parts are, and which may know of which.",
+   "changed": "The design had six parts, from a small core up to the run itself, each using only those below it, with society and people's minds kept apart from the physical world.",
+   "moved_on": "The design had grown by exploring for three days, and Zach asked for it to be built.",
+   "start_key": [
+    "2026-12-06 19:50",
+    "eb6446e5"
+   ],
+   "from": "2026-12-06",
+   "to": "2026-12-08",
+   "decisions": [
+    {
+     "chose": "People enforce rules; the engine never refuses an act because an institution forbids it.",
+     "instead": "An institution's rule making the engine refuse its members.",
+     "entry": "DA-5",
+     "why": "",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "No coarse societies run elsewhere in a world, for now.",
+     "instead": "",
+     "entry": "DA-6",
+     "why": "",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "by": "review",
+   "written": "2027-01-02",
+   "count": 58,
+   "left": "Features declaring new kinds of thing was called outdated in one line, without a replacement. Where society begins, and goods with an identity of their own, stayed open.",
+   "read": false
+  },
+  {
+   "title": "A plan in steps, safety checks first",
+   "for": "The design had to become steps that could each be checked, without breaking the worlds already running.",
+   "changed": "Old code paths were gone, checks replayed six worlds on every change, and one text held the design with an ordered plan. The day's steps ran on a general schedule.",
+   "moved_on": "Zach asked for the engine to be actually restructured now, cutting as much as possible, on a branch kept away from the main line.",
+   "start_key": [
+    "2026-12-08 05:27",
+    "900d123f"
+   ],
+   "from": "2026-12-08",
+   "to": "2026-12-08",
+   "decisions": [
+    {
+     "chose": "A new system replaces the old one, which is deleted.",
+     "instead": "Keeping old paths alive so that old worlds replay on new code.",
+     "entry": "DR-1",
+     "why": "Past runs can be repeated at the version they ran on.",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "by": "review",
+   "written": "2027-01-02",
+   "count": 8,
+   "left": "Most of the plan: acts returning results, one table of needs, plans within the day, the body, society apart, signs that carry between places. The work moved on and the plan was never changed to say so.",
+   "read": false
+  },
+  {
+   "title": "Tidying the features there already were",
+   "for": "Agents were still reading too much to change anything, so each existing feature was to get its own folder, one owner for its records and one interface.",
+   "changed": "Thirteen features had folders and small fixes were mostly local. Adding something new was not: most features were still called by name from the core. Beside it, a design for types of thing was written but never reached the branch.",
+   "moved_on": "The work stopped for exams, holidays and experiments, and on return Zach felt much of the design had dissolved.",
+   "start_key": [
+    "2026-12-09 18:44",
+    "397550ab"
+   ],
+   "from": "2026-12-09",
+   "to": "2026-12-27",
+   "decisions": [
+    {
+     "chose": "The soil and other facts about the land moved inside the feature that uses them, and reads from outside were driven down.",
+     "instead": "Facts of the world staying public, as Zach argued for on 10 December.",
+     "entry": "QF-1",
+     "why": "The instructions were written by an agent, and its agreement with Zach's objection was never passed on.",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "by": "review",
+   "written": "2027-01-02",
+   "count": 34,
+   "left": "Society, claims and knowledge got no owners. Features declaring what they add was barred halfway by instructions an agent wrote. The branch was not merged.",
+   "read": false
+  },
+  {
+   "title": "Finding what was lost before going on",
+   "for": "Before the work resumes, find which ideas were Zach's, which were dropped without anyone saying so, and which the next version must hold.",
+   "changed": "Six rulings recorded as Zach's turned out to read as agents' text and were marked unconfirmed. Every design idea has a state, and five core ones are suggested for the next version.",
+   "moved_on": "",
+   "start_key": [
+    "2026-12-27",
+    "LR-14"
+   ],
+   "from": "2026-12-27",
+   "to": "2027-01-02",
+   "decisions": [],
+   "by": "review",
+   "written": "2027-01-02",
+   "count": 10
+  }
+ ],
+ "before": 0
+}

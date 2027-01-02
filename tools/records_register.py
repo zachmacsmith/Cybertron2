@@ -4,6 +4,8 @@
   bug seen B --run R --day N [--who NAME] [--note "..."]     a sighting; one after its fix raises a flag
   bug check B --version V --yes FILE:LINE | --no FILE:LINE   its code read in a version
   bug confirm B --why "..." | bug shut B --why "..." [--same-as B2]
+  bug evidence B --says for|against|cause --strength made|read|seen|guess --where W --what "..."     added by date, never rewritten (D4-135)
+  bug next [--most N]                                        the bugs the investigator should look into first
   bugs [--version V] [--part P] [--open] [--json]
   change new "what, in a reader's words" --line frozen|next --type number|rule|message|fix --part P [--size headline|detail]
          [--from X --to Y] [--fixes B,..] [--fulfils ID,..] [--part-fixes "B: what is left"] [--guard TEST | "none: why"] [--touches T,..] [--commits C,..]
@@ -34,6 +36,8 @@ TYPES = {"bug": ["engine", "interface", "report"], "change": ["number", "rule", 
 SURE = ["suspected", "confirmed", "not a bug"]
 SIZES = {"bug": ["small", "some", "large"], "change": ["headline", "detail"]}
 LINES = ["frozen", "next"]
+SAYS = {"for": "shows that it is real", "against": "shows that it is not, or is not what the entry says", "cause": "says what makes it happen"}
+STRENGTH = {"made": "made to happen in a small world", "read": "read in the code", "seen": "seen in a run", "guess": "a guess"}      # strongest first
 HEAD = "https://huggingface.co/datasets/zachmacsmith/cybertron2-runs/resolve/main/runs/"
 ENGINE = re.compile(r"cybertron2/(engine|wild|infra/llm)[/.].*py$")
 QUIET = re.compile(r"(?i)\bno change to the rules\b")
@@ -228,6 +232,34 @@ def bug_check(a) -> int:
     return 0
 
 
+def bug_evidence(a) -> int:
+    items, it = _get(a.id, "bug")
+    if a.strength != "guess" and not re.search(r"[\w./-]+:\d+|day \d+|\.py\b", a.where):
+        raise SystemExit("bug: where is a file and line, a run and day, or the small world's file: someone else must be able to look")
+    row = {"on": str(R.TODAY), "by": R.agent_name(), "says": a.says, "strength": a.strength, "where": a.where, "what": " ".join(a.what.split())}
+    it["evidence"] = as_rows(it.get("evidence")) + [row]
+    _save(it)
+    print(f"{a.id}: {len(it['evidence'])} pieces of evidence")
+    return 0
+
+
+def due_to_look(items, today=None, rest=14) -> list:
+    """The bugs to look into first: open, of this engine, not looked into these `rest` days. The large before the rest; in each, what is not sure, then
+    what has no cause written; then the oldest."""
+    import datetime
+    now, last = datetime.date.fromisoformat(str(today or R.TODAY)), (versions(items) or [""])[-1]
+    out = []
+    for i, it in bugs_of(items).items():
+        ev = as_rows(it.get("evidence"))
+        if it.get("state") != "open" or (last and standing(i, last, items)[0] in (FIXED, NOT)):
+            continue
+        if ev and (now - datetime.date.fromisoformat(str(ev[-1]["on"]))).days < rest:
+            continue
+        cause = any(e["says"] == "cause" and e["strength"] in ("made", "read") for e in ev)
+        out.append(((it.get("size") != "large", it.get("sure") != "suspected", cause, it.get("size") != "some", str(it.get("created"))), i))
+    return [i for _, i in sorted(out)]
+
+
 def bug_end(a, sure) -> int:
     items, it = _get(a.id, "bug")
     if sure == "confirmed" and not (as_rows(it.get("seen")) and as_rows(it.get("checked"))):
@@ -310,6 +342,7 @@ def problems(it, items) -> list:
         if not as_rows(it.get("seen")) and not as_rows(it.get("checked")):
             out.append("it was seen in no run and read in no version's code (--run and --day, or --version and --where)")
         out += [f"a sighting has no version: {s}" for s in as_rows(it.get("seen")) if not s.get("version")]
+        out += [f"a piece of evidence lacks {f}: {e}" for e in as_rows(it.get("evidence")) for f in ("on", "by", "says", "strength", "where", "what") if not e.get(f)]
         if it.get("same_as") and it["same_as"] not in items:
             out.append(f"same_as names {it['same_as']}, which is not a bug")
         return out
@@ -415,6 +448,7 @@ def page(i, items) -> list:
     ev = [(s.get("on", ""), f"seen in {s.get('run', 'a run')}" + (f", day {s['day']}" if s.get("day") else "") + (f", {s['who']}" if s.get("who") else "")
            + f" (engine {s['version']}{', ' + s['commit'] if s.get('commit') else ''})" + (f": {s['note']}" if s.get("note") else "")) for s in as_rows(it.get("seen"))]
     ev += [(c.get("on", ""), f"{'in' if c['has'] == 'yes' else 'not in'} {c['version']}, read at {c.get('where', '')} by {c.get('by', '')}") for c in as_rows(it.get("checked"))]
+    ev += [(e["on"], f"evidence {'about the cause' if e['says'] == 'cause' else e['says']}, {STRENGTH[e['strength']]} ({e['where']}; {e['by']}): {e['what']}") for e in as_rows(it.get("evidence"))]
     ev += [(str(items[k].get("created", "")), f"fixed by {k} ({'in ' + v if v else ln + ' line, unreleased'}): {R.title_of(items[k])}") for v, k, ln in fixes(i, items)]
     ev += [(str(c.get("created", "")), f"fixed in part by {k}: {x}") for k, c in changes_of(items).items() for x in R.as_list(c.get("fixes_in_part")) if x.startswith(i + ":")]
     out += [f"  {d} {x}" for d, x in sorted(ev, key=lambda e: e[0])]
@@ -507,6 +541,14 @@ def add_parsers(sub):
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--yes")
     g.add_argument("--no")
+    p = s.add_parser("evidence")
+    p.add_argument("id")
+    p.add_argument("--says", required=True, choices=SAYS)
+    p.add_argument("--strength", required=True, choices=STRENGTH)
+    p.add_argument("--where", required=True)
+    p.add_argument("--what", required=True)
+    p = s.add_parser("next")
+    p.add_argument("--most", type=int, default=3)
     for name in ("confirm", "shut"):
         p = s.add_parser(name)
         p.add_argument("id")
@@ -550,5 +592,10 @@ def run(a) -> int:
         return change_check(a.base, a.body)
     if a.cmd == "change":
         return {"new": lambda: change_new(a), "import": lambda: change_import(a.file, a.version, a.line), "release": lambda: change_release(a.version, a.line)}[a.verb]()
-    return {"new": lambda: bug_new(a), "seen": lambda: bug_seen(a), "check": lambda: bug_check(a), "confirm": lambda: bug_end(a, "confirmed"),
+    if a.verb == "next":
+        items = R.load_items()
+        for i in due_to_look(items)[:a.most]:
+            print(f"{i} ({items[i].get('size') or 'no size'}, {items[i]['sure']}): {R.title_of(items[i])}")
+        return 0
+    return {"evidence": lambda: bug_evidence(a), "new": lambda: bug_new(a), "seen": lambda: bug_seen(a), "check": lambda: bug_check(a), "confirm": lambda: bug_end(a, "confirmed"),
             "shut": lambda: bug_end(a, "not a bug")}[a.verb]()

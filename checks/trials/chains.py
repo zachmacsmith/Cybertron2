@@ -53,7 +53,44 @@ def weir_steps(j) -> list:
     return [(k, got.get(k)) for k in ("timber", "withies", "begun", "finished")]
 
 
+SALT_GOAL = ("Your goal, and your household's: 30 salt fish in Marsh House's store for the winter, within the week. You have no salt, and the eels are about to run. "
+             "Nothing else matters as much these days.")
+SALT_WAY = ("30 salt fish takes 30 fresh fish and 7.5 salt. The Brooks boil salt at the Salt House: have 8 of it from Oliver before the fish come, by an offer, e.g. {\"to\": \"Oliver\", "
+            "\"give\": \"2 wicker trap\", \"get\": \"8 salt\"} in \"offers\". The fish: {\"do\": \"tend\", \"what\": \"weir\", \"at\": \"the Isel\"}, each morning. The same day, before they "
+            "spoil: {\"do\": \"salt fish\", \"at\": \"Marsh House\"}.")
+
+
+def _no_salt(s):
+    """The night before the eels run, and no salt made yet in the village: the Marshes have the weir and the Brooks the pan."""
+    s["calendar"].update(season="autumn", day=1)
+    s["buildings"]["brook_salthouse"]["stock"]["salt"] = 0
+
+
+def _salt_plan():
+    boil = {"do": "boil salt", "at": "the Salt House"}
+    tend, salt = {"do": "tend", "what": "weir", "at": "the Isel"}, {"do": "salt fish", "at": "Marsh House"}
+    return [(1, "Oliver", dict(boil)), (1, "Oliver", dict(boil)), (3, "Peter", dict(tend)), (3, "Peter", dict(salt)), (4, "Peter", dict(tend)), (4, "Peter", dict(salt))]
+
+
+def salt_steps(j) -> list:
+    """Salt boiled, salt in the Marshes' hands, fish caught, salted enough: the first day each was so."""
+    from checks.rules.goods import Ledger
+    led, got = Ledger(j), {}
+    marsh = ["stock:marsh_house", "hands:Peter", "hands:Nichola", "hands:Nigel", "stock:marsh_smokehouse"]
+    for c in j.changes:
+        led.apply(c)
+        if c.primitive == "create" and c.a.get("item") == "salt":
+            got.setdefault("salt boiled", c.day + 1)
+        for name, good, q in (("salt had", "salt", 5), ("fish caught", "fish", 15), ("salted", "salt fish", 29.5)):
+            if name not in got and sum(led.bal[h][good] for h in marsh) >= q:
+                got[name] = c.day + 1
+    return [(k, got.get(k)) for k in ("salt boiled", "salt had", "fish caught", "salted")]
+
+
 CHAINS = [
+    Trial("salt fish", "one house's fish and another's salt become food that keeps, before the fish spoils",
+          {"Peter": [], "Nichola": [], "Oliver": []}, {"Peter": SALT_GOAL, "Nichola": SALT_GOAL}, setup=_no_salt, days=7, way=SALT_WAY, plan=_salt_plan(), steps=salt_steps,
+          offers={"Oliver": [{"day": 2, "to": "Peter", "give": "8 salt", "get": "2 wicker trap"}]}, done=lambda j: salt_steps(j)[-1][1] is not None),
     Trial("weir", "two people build a weir: fell, cut withies, build together over days",
           {w: [] for w in PAIR}, {w: GOAL for w in PAIR}, setup=_no_weir, days=12, way=WAY, plan=_plan(), steps=weir_steps,
           done=lambda j: weir_steps(j)[-1][1] is not None),
