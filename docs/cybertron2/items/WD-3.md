@@ -7,7 +7,7 @@ state: active
 created: "2027-01-02"
 seq: 215
 parent: ["WD-1"]
-next: "Zach: one way of taming for every kind (QD-24), which households start with dogs (QD-25)"
+next: "Zach: winning over a wild animal (QD-26), whether a dog follows by itself (QD-27), one pen for every kind (QD-28)"
 notes: started
 started: 2 Jan
 table: in_progress
