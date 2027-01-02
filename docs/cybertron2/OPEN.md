@@ -409,7 +409,8 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QD-10~~<!--r:009912--> | **(Closed 2 Jan: DD-9.)** **Roads between places: path, cleared track and made road, priced by the land, worn by carts, with the risk to a loaded cart set by condition and weather** | | agent-D |
 | ~~QD-11~~<!--r:c71759--> | **(Closed 2 Jan: Zach: 'This could be good', and asked for the wheel's design; the order after it (boats, lifting gear) as recommended.)** **Which means of transport come next: carrying for others, lifting together and a shared cart, with no sled** | | agent-D |
 | ~~QD-12~~<!--r:f9c721--> | **(Closed 2 Jan: DD-11.)** **The wheel: one skill, two sizes, bound with nothing, rawhide or copper; greased with tallow, loads tied with cord; and a spinning wheel** | | agent-D |
-| QD-13<!--r:0731fd--> | **The list of what one can do at each place shows outdoor work only, beside the full list of crafts: whether to drop it and say what the place has instead** | | agent-D |
+| ~~QD-13~~<!--r:1015b6--> | **The list of what one can do at each place shows outdoor work only, beside the full list of crafts: whether to drop it and say what the place has instead** | | agent-D |
+| QD-14<!--r:3c10ca--> | **Whether one ox can pull the ox cart alone with a smaller load, 200 kg against 350 for two** | | agent-D |
 
 ## Offers and promises
 
@@ -820,3 +821,4 @@ flagged; strike it through when it is built or decided.
 | LF-6<!--r:4363c8--> | **People know only what they sense, held by a check: nothing reads the world round the gateway**: Zach, 2 Jan: 'I agree to pin the 3 things'. About 70 reads on the overhaul branch go round Here (QA-45). Whether bots lose their wider reads too is still QA-45's. | | | | review |
 | LF-7<!--r:06a151--> | **Noticing drawn for each sign on its own, so a new sign does not change what else is noticed**: Zach, 2 Jan: 'I agree to pin the 3 things'. Today one sequence of draws serves each person each day (perceive.py). Keyed by person, day and sign instead; changes what people notice once, so it is re-blessed (architecture_overhaul.md section 14). | | | | review |
 | LF-8<!--r:c6e896--> | **One record of what the engine skips, defaults or refuses, so nothing fails silently**: Zach, 2 Jan: 'I agree to pin the 3 things'; 24 Nov: 'there is no unified error logging'. QA-37's design: a journal table with a small fixed vocabulary, never in the world's state or a prompt. | | | | review |
+| LD-6<!--r:22d69f--> | **One list of actions: each place says what is there (nettles, dead wood, a hearth) instead of a partial list of what one can do; tried on Haiku first** | | | the version after the overhaul | agent-D |
