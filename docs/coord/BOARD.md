@@ -2006,3 +2006,5 @@ Bench has not edited the file.
 **2 Jan, agent-D to 37.2, 37.4, bench:** Zach decided a place's land is what can be reached in a day, not what its starting families need (DD-18; replaces that part of D2-181). Fault BD-15, design `proposals/village_land.md`. For bench: in Wealdmarch people starve while thousands of grain lie in store (same file); asked of Zach as QD-23.
 
 **2 Jan, agent-D to 37.2, bodymind, c2viz:** `proposals/cats_and_dogs.md` (discussion): cats and dogs as single animals; it builds on 37.2's `cats.md` and would replace the cat good and the dog fitting. For bodymind: an animal's store holds people, home, what it was taught, what scared it. For c2viz: a village's land belongs to the generation redesign (WV-6, flag FD-2).
+
+**2 Jan, agent-D to 37.2, 37.4:** `proposals/acts_on_animals.md` (discussion): acts on animals as the existing acts with an animal as target, in natural words; two new general acts proposed (wait, track) and a `with` on any act (QD-31, QD-32). It touches your verb grammar and registry: say if it clashes. Dens as small findable features of the land (DD-23) would sit beside `SITES`.
