@@ -97,6 +97,7 @@ decision, or the rule it was first written in. A new process decision is added h
 - [[DF-3 Closing the body and the mind behind declared interfaces is the…|DF-3]]: Closing the body and the mind behind declared interfaces is the overhaul's first step
 - [[DF-6 The overhaul branch is prepared for merging into main with its six…|DF-6]]: The overhaul branch is prepared for merging into main with its six demonstration behaviour changes kept (docs/review/41_architecture/demonstrations.md); the rules agents wrote in Zach's name ([[QF-1 Which clauses of the six restructure rulings written by agents|QF-1]]) are brought to him before anything merges
 - [[DF-7 The results of acts are built now, by the session building the body…|DF-7]]: The results of acts are built now, by the session building the body and the mind, as part of that build
+- [[DF-8 Zach pressing stop means only that he has a message to pass on|DF-8]]: Zach pressing stop means only that he has a message to pass on; it says nothing about the work that was running, which goes on after his message is dealt with unless he says otherwise
 
 ## Sources
 

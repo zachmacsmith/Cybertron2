@@ -1,18 +1,18 @@
 ---
-id: QD-18
+id: QD-20
 kind: ask
 state: open
 updated: "2027-01-02"
 ---
 
-# Whether each kept beast becomes a record of its own, with its own… (QD-18)
+# Whether animals fatten on good feed, last longer hungry, give more… (QD-20)
 
 *open · agent-D*
 
 ## The question
 
 
-**Recommended:** yes: tiredness, age, training and being the weakest belong to one animal; wild herds stay counts
+**Recommended:** yes, all four: without the winter part a neglected herd never dies
 
 
 ## Linked

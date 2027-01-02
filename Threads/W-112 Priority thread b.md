@@ -33,6 +33,7 @@ started
 - under it: [[DA-11 World generation is a pipeline of stages|World generation is a pipeline of stages (DA-11)]] (live)
 - under it: [[DF-1 Text one of our own agents drafts for Zach to paste is that agent's…|Text one of our own agents drafts for Zach to paste is that agent's… (DF-1)]] (live)
 - under it: [[DF-6 The overhaul branch is prepared for merging into main with its six…|The overhaul branch is prepared for merging into main with its six… (DF-6)]] (live)
+- under it: [[DF-8 Zach pressing stop means only that he has a message to pass on|Zach pressing stop means only that he has a message to pass on (DF-8)]] (live)
 - under it: [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]] (live)
 - under it: [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|Rewinding or forking a run with an evening or a night's urgent call… (LA-3)]] (open)
 - under it: [[LE-7 The spec and the engine disagree in 67 listed places, and some…|The spec and the engine disagree in 67 listed places, and some… (LE-7)]] (open)
@@ -49,7 +50,7 @@ started
 - under it: [[LR-14 Each person's body state gets one owner and one interface, as the…|Each person's body state gets one owner and one interface, as the… (LR-14)]] (open)
 - under it: [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - under it: [[OA-4 Design goods with identity|Design goods with identity (OA-4)]] (closed)
-- under it: [[OF-1 Record the go-ahead, the fever and the missed routes, then finish the…|Record the go-ahead, the fever and the missed routes, then finish the… (OF-1)]] (open)
+- under it: [[OF-1 Record the go-ahead, the fever and the missed routes, then finish the…|Record the go-ahead, the fever and the missed routes, then finish the… (OF-1)]] (closed)
 - under it: [[OF-2 Take out any of the six demonstration changes Zach does not want…|Take out any of the six demonstration changes Zach does not want… (OF-2)]] (closed)
 - under it: [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]] (open)
 - under it: [[QA-2 Whether conditions that another system reads|Whether conditions that another system reads (QA-2)]] (open)
@@ -94,6 +95,7 @@ started
 - [[DA-13 The engine's rework is no longer postponed|The engine's rework is no longer postponed (DA-13)]]
 - [[DF-1 Text one of our own agents drafts for Zach to paste is that agent's…|Text one of our own agents drafts for Zach to paste is that agent's… (DF-1)]]
 - [[DF-6 The overhaul branch is prepared for merging into main with its six…|The overhaul branch is prepared for merging into main with its six… (DF-6)]]
+- [[DF-8 Zach pressing stop means only that he has a message to pass on|Zach pressing stop means only that he has a message to pass on (DF-8)]]
 - [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]]
 - [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]]
 - [[QA-2 Whether conditions that another system reads|Whether conditions that another system reads (QA-2)]]
@@ -122,6 +124,5 @@ started
 - [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]
 - [[W-103 Signs and what people can know of the state of things|Signs and what people can know of the state of things (W-103)]]
 - [[W-108 The waters calibrated across many generated environments|The waters calibrated across many generated environments (W-108)]]
-- [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]]
-- … and 68 more
+- … and 69 more
 - *and 3 index or audit notes*

@@ -18,4 +18,5 @@ Zach, 2 Jan: 'also mind should be its own system as well that interfaces ... Mar
 
 
 ## Mentioned by
+- [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]

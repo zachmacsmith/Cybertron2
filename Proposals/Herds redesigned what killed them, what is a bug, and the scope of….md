@@ -5,12 +5,12 @@ updated: "2027-01-02"
 ---
 # Herds redesigned: what killed them, what is a bug, and the scope of the new one
 
-*proposal · discussion · `docs/cybertron2/proposals/herds_redesign.md`*
+*proposal · partly accepted: DD-15, DD-16 · `docs/cybertron2/proposals/herds_redesign.md`*
 
 > what killed the herds and which causes are bugs; each beast a record; grass, hunger, wolves, breeding; steps and checks
 
 
-**Status:** discussion (asks: [[QD-18 Whether each kept beast becomes a record of its own, with its own…|QD-18]], [[QD-19 Whether whole herds can be taken to graze at other places, and winter…|QD-19]]). Design only. Takes in [[DD-13 Any animal may do any work its strength allows|DD-13]] (work by strength) and [[DD-14 A calf is grown at about half the time a person takes|DD-14]] (growing up).
+**Status:** partly accepted: [[DD-15 Each kept animal is a record of its own, with its own body, age…|DD-15]] (each kept animal a record), [[DD-16 People can take a whole herd to another place on purpose|DD-16]] (whole herds taken to other places; winter grass feeds nothing). Asks: [[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|QD-20]] (fattening, winter), [[QD-21 Whether each animal comes to know the people who tend it, so it…|QD-21]] (knowing people). Design only. Takes in [[DD-13 Any animal may do any work its strength allows|DD-13]] (work by strength) and [[DD-14 A calf is grown at about half the time a person takes|DD-14]] (growing up).
 **Owner:** agent-D (author). Cattle are 37.2's, the herd code 37.4's, the body bodymind's ([[WF-1 The body and the mind closed behind declared interfaces|WF-1]]).
 **Thread:** [[WD-1 Transport as a test of coordination|WD-1]]. The evidence, the states and the behaviours are in [working_animals.md](working_animals.md); this file says how it is put together and built.
 
@@ -79,7 +79,7 @@ Zach, 2 Jan: could people take the herd to neighbouring fields, or "herding them
 **What the engine does today:** `drive` moves a herd between parcels of one place (used about 1,750 times in 73 runs). Between places: one harnessed ox can be led, and a herd already loose on a road can be taken along if met. Nothing starts a whole herd on a road.
 
 **The design**
-- **A traveller can take beasts along,** any number that are theirs to take. No harness: a harness is for pulling and packs. They go at a walking herd's pace, and graze where the road passes grass.
+- **A traveller names the beasts in what they take on setting off** ([[DD-16 People can take a whole herd to another place on purpose|DD-16]]; the same list as the load and the cart, [[DD-1 A journey names the load it takes|DD-1]]): `"take": {"grain": 8}, "with": ["handcart", "the Cowherd herd"]`. Beasts are not weighed as a load. Any number that are theirs to take. No harness: a harness is for pulling and packs. They go at a walking herd's pace, and graze where the road passes grass.
 - About 10 head a drover on a road, as now decided ([[D2-128 Herd size and splitting|D2-128]]); past that some may break away.
 - **They stay where they are taken,** with whoever stays by them. Unminded they wander, as at home. A rough shelter, food and fire for the herders are the ordinary ones.
 - **Milk is made where the cows are.** It spoils on the way home, so the herders make cheese there or drink it.
@@ -124,6 +124,53 @@ Zach, 2 Jan: could people take the herd to neighbouring fields, or "herding them
 - **Thin** (under 0.5): does not conceive, gives half the milk, pulls a third less.
 - **Failing** (under 0.2): cannot work; 25% a day to die.
 - Within a herd the strong eat first, so the weak fall behind. That picks who dies, with no rule about calves.
+
+### 3b. Fattening, and winter ([[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|QD-20]])
+
+Zach, 2 Jan: would better feed "fatten them up over time up to some amount (which is visible in that they look fatter) which allows them to last a good amount longer without food as they skinny down (maybe [it should] also give more food?)". Yes to all, with one thing added to keep it a challenge.
+
+- **Condition goes past strong, to fat.** A beast gets there only on **good** feed: grass that is more than half grown, or hay to spare. Bare pasture keeps it strong at best. About 12 days from strong to fat, so a summer and a bit. Moving a herd to fresher grass is what does it.
+- **It looks it:** ribs showing, lean, in good flesh, sleek and fat.
+- **Fat lasts longer without food:** first failing after about 9 days, against 7 from strong and 3 from thin.
+- **It gives more:** meat and tallow go by condition, about 0.7 of today's when thin, 1 when strong, 1.25 when fat. Today a starving cow gives as much meat as a fat one. Feeding grain for meat must always lose food; a test holds that.
+- **Added: winter out of doors takes half as much again.** A hungry beast in the open fails in 5 days if strong, 6 if fat; in stalls 7 and 9. Winter is 8 days.
+
+**Why the last is needed.** On open grass with fattening but without it, a herd left wholly alone never died out (0 of 150 tries, about 10 head at the end). With it (`herd_fat_model.py`, grass without limit, 100 days, ten at the start):
+
+| Kept how | Winter | Hay a day | Cattle at the end | None left |
+|---|---|---|---|---|
+| left alone, can fatten | open | none | 0 | 100% |
+| fat, kept to 10 | open | 2 units | 2.9 | 7% |
+| strong, kept to 10 | stalls | none | 0.1 | 94% |
+| **fat**, kept to 10 | stalls | none | 6.3 | 0% |
+| fat, kept to 10 | stalls | 2 units | 8.7 | 0% |
+| fat, none killed | stalls | 2 units | 19.3 | 0% |
+
+- So fattening in summer is a second way through winter, beside hay. It costs: the herd comes out thin, and thin cows do not calve that spring.
+- And a well kept herd doubles in three years, which is the room to grow Zach asked for.
+- **Kinds differ,** as rows: pigs fatten fastest and most, sheep and cattle slowly, horses little.
+
+### 3c. Knowing people ([[QD-21 Whether each animal comes to know the people who tend it, so it…|QD-21]])
+
+Zach, 2 Jan: should herds "recognise people that lead / feed them more often and be less likely to stray", show it, and let those people lead more; built up over time, and differing by kind?
+
+- **Each beast keeps how well it knows a few people** (the five it knows best), from 0 to 1. It grows with herding, feeding, milking, leading and tending when sick, about 0.05 a day of it, most of the way in two or three weeks. It fades slowly apart, and drops sharply when a person hurts it or kills another in its sight.
+- **This lives in the animal's mind, not its body.** The body says how it is; the simple mind what it knows and fears ([[LF-5 The mind as its own system, closed inside as the body is, with one…|LF-5]]). It is the same store as what frightened it.
+- **What it does**
+
+| | A stranger | Someone it knows well |
+|---|---|---|
+| head one person can take on a road | 10 | up to 20 |
+| head one person can mind on pasture | 30 | up to 45 |
+| straying when nobody is with it | as now | less, and it comes home oftener |
+| work and milking | may balk, holds back milk | steady |
+| being led off by a thief | follows slowly, lows | to the one it knows, easily |
+
+- **A herd follows its leaders:** if the older cows know you, the rest come.
+- **Signs:** "the red cow comes to you at the gate"; "they shy from you". They show only what the store holds, and never say what the animal feels.
+- **Kinds differ,** as rows: dogs fastest and deepest, horses and cattle next, sheep know a shepherd as a flock, cats know who feeds them but do not follow.
+- **Why it matters for people:** a herder becomes worth something that cannot be handed over in a day. Losing one, or hiring one, then counts.
+- The numbers are first guesses.
 
 ### 4. Wolves
 
@@ -192,7 +239,7 @@ One village, ten cattle at the start, 100 days, 300 tries a row (`docs/review/42
 
 **What it says**
 - **These are herds that never leave the village.** With 2.5 plots at home nothing saves them there; taking them to other grass does (§2b).
-- A herd that stays all year needs **about 7 plots for ten cattle**. With §2b built, 4 or so at home is better: enough to winter on, too little to stay all summer. Kept well a herd holds; left alone it shrinks to a few. More grass hardly helps careless keepers, since the herd grows until it is short again.
+- A herd that stays all year needs **about 7 plots for ten cattle**. Zach, 2 Jan, against giving less: villages need room to grow ([[DD-17 Villages have room to grow|DD-17]]). The open country round them gives it: [village_land.md](village_land.md). Kept well a herd holds; left alone it shrinks to a few. More grass hardly helps careless keepers, since the herd grows until it is short again.
 - **Killing the right number each autumn decides it.** At 6 plots, keeping 7 through the winter is safe and keeping 8 loses most of them. Where households share the grass, that is a choice they must share.
 - The first draft, with slow hunger, let a neglected herd live at 7 plots. This one does not.
 
@@ -242,8 +289,8 @@ About twenty files read herds today. The old counts go entirely ([[DR-1 Substitu
 
 ## Open questions
 
-- Whether each kept beast is a record of its own ([[QD-18 Whether each kept beast becomes a record of its own, with its own…|QD-18]]).
-- Whether herds can be taken to other places, and winter grass feeds nothing ([[QD-19 Whether whole herds can be taken to graze at other places, and winter…|QD-19]]).
+- Fattening, meat by condition, and winter out of doors ([[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|QD-20]]).
+- Animals knowing people ([[QD-21 Whether each animal comes to know the people who tend it, so it…|QD-21]]).
 
 ## Affects
 
@@ -251,6 +298,9 @@ About twenty files read herds today. The old counts go entirely ([[DR-1 Substitu
 
 ## History
 
+- 2 Jan 2027: accepted in part: [[DD-16 People can take a whole herd to another place on purpose|DD-16]] (People can take a whole herd to another place on purpose: animals are named amon).
+- 2 Jan 2027: accepted in part: [[DD-15 Each kept animal is a record of its own, with its own body, age…|DD-15]] (Each kept animal is a record of its own, with its own body, age, training and ow).
+- 2 Jan 2027, last: Zach decided [[DD-15 Each kept animal is a record of its own, with its own body, age…|DD-15]], [[DD-16 People can take a whole herd to another place on purpose|DD-16]] and [[DD-17 Villages have room to grow|DD-17]], and asked for fattening (§3b) and animals that know people (§3c). Leading a herd on purpose was never decided or built before: [[D2-127 Driving a found herd|D2-127]] covers only one found loose on a road, [[D2-128 Herd size and splitting|D2-128]] how many a drover holds.
 - 2 Jan 2027, later still: Zach asked about taking herds to other grass. §2b added: families had planned it and could not ([[BD-14 A herd cannot be taken on the road on purpose|BD-14]]). This corrects "land first, nothing else saves them": that held only for herds that stay. The seasonal moves are [[L-36 Livestock kinds beyond cattle and herds moved with the seasons|L-36]], flagged 3 Nov.
 - 2 Jan 2027, later: Zach: hunger far too slow, and is breeding matched to the seasons. Hunger now kills within a season; cows calve once a year with the new grass; a cow is in calf 4 days, as a woman; old from 64 days; 7 plots, not 5 to 6. Disease set out as a condition of the shared body.
 - 2 Jan 2027: written at Zach's request: "These causes of the herd all dying out seem like bugs? How would you redesign herds to fix these bugs amongst the other things?"

@@ -104,16 +104,17 @@
 - [[QV-24 The world format schema, revised after review|The world format schema, revised after review (QV-24)]] (open)
 - [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]] (open)
 - [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]] (open)
+- [[QD-22 Whether the open country already stored round each village becomes…|Whether the open country already stored round each village becomes… (QD-22)]] (open)
 - [[QV-22 The range tool's scope|The range tool's scope (QV-22)]] (open)
 - [[QA-21 Whether new code reads the season and daylight through a per-place…|Whether new code reads the season and daylight through a per-place… (QA-21)]] (open)
+- [[QD-21 Whether each animal comes to know the people who tend it, so it…|Whether each animal comes to know the people who tend it, so it… (QD-21)]] (open)
 - [[QV-21 The generator's knobs|The generator's knobs (QV-21)]] (open)
+- [[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|Whether animals fatten on good feed, last longer hungry, give more… (QD-20)]] (open)
 - [[QV-20 The design for sites as data, land shaped by pinned places and one…|The design for sites as data, land shaped by pinned places and one… (QV-20)]] (open)
 - [[Q-19 Overlapping fuse events in more depth|Overlapping fuse events in more depth (Q-19)]] (open)
 - [[QA-19 Whether behaviour|Whether behaviour (QA-19)]] (open)
-- [[QD-19 Whether whole herds can be taken to graze at other places, and winter…|Whether whole herds can be taken to graze at other places, and winter… (QD-19)]] (open)
 - [[QV-19 Which of the generator's structural limits found by the two 100-world…|Which of the generator's structural limits found by the two 100-world… (QV-19)]] (open)
 - [[QA-18 Where the line is for what the engine may know about a society|Where the line is for what the engine may know about a society (QA-18)]] (open)
-- [[QD-18 Whether each kept beast becomes a record of its own, with its own…|Whether each kept beast becomes a record of its own, with its own… (QD-18)]] (open)
 - [[QA-17 Whether institutions may later define their own named compositions of…|Whether institutions may later define their own named compositions of… (QA-17)]] (open)
 - [[Q-16 Disease mortality, the units of the sick, immunity, nursing, a healer|Disease: mortality, the units of the sick, immunity, nursing, a healer (Q-16)]] (open)
 - [[QA-16 Whether a law decides only what the society layer holds|Whether a law decides only what the society layer holds (QA-16)]] (open)
@@ -158,7 +159,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (225)
+## Closed (227)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -307,7 +308,9 @@
 - [[Q-21 Built for Package C|Built for Package C (Q-21)]]
 - [[Q-20 Built for Package A and B|Built for Package A and B (Q-20)]]
 - [[QA-20 Whether time within a day goes into the target and its build order as…|Whether time within a day goes into the target and its build order as… (QA-20)]]
+- [[QD-19 Whether whole herds can be taken to graze at other places, and winter…|Whether whole herds can be taken to graze at other places, and winter… (QD-19)]]
 - [[Q-18 D2-74 amends D4-35|D2-74 amends D4-35 (Q-18)]]
+- [[QD-18 Whether each kept beast becomes a record of its own, with its own…|Whether each kept beast becomes a record of its own, with its own… (QD-18)]]
 - [[QV-18 How an experiment arm varies what people know of the world|How an experiment arm varies what people know of the world (QV-18)]]
 - [[Q-17 (Closed 2 Nov|(Closed 2 Nov (Q-17)]]
 - [[QD-17 Whether to give the cattle villages in Wealdmarch, Fairwater and…|Whether to give the cattle villages in Wealdmarch, Fairwater and… (QD-17)]]

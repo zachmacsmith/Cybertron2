@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach: each kept beast a record ([[QD-18 Whether each kept beast becomes a record of its own, with its own…|QD-18]]), taking herds to other grass ([[QD-19 Whether whole herds can be taken to graze at other places, and winter…|QD-19]]), pinning the four herd bugs ([[BD-11 Beasts shut in stalls are as open to wolves as beasts outside|BD-11]] to [[BD-14 A herd cannot be taken on the road on purpose|BD-14]]); then boats
+> **Next:** Zach: fattening and winter ([[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|QD-20]]), animals knowing people ([[QD-21 Whether each animal comes to know the people who tend it, so it…|QD-21]]), the open country round villages ([[QD-22 Whether the open country already stored round each village becomes…|QD-22]]); then cats and dogs ([[WD-3 Cats and dogs|WD-3]]), then boats
 
 ## What it is
 Transport as a test of coordination: what people move and how in the runs, and which ways of moving goods need several parties to act together
@@ -42,6 +42,9 @@ started
 - under it: [[DD-12 One ox can pull the ox cart alone with a smaller load|One ox can pull the ox cart alone with a smaller load (DD-12)]] (live)
 - under it: [[DD-13 Any animal may do any work its strength allows|Any animal may do any work its strength allows (DD-13)]] (live)
 - under it: [[DD-14 A calf is grown at about half the time a person takes|A calf is grown at about half the time a person takes (DD-14)]] (live)
+- under it: [[DD-15 Each kept animal is a record of its own, with its own body, age…|Each kept animal is a record of its own, with its own body, age… (DD-15)]] (live)
+- under it: [[DD-16 People can take a whole herd to another place on purpose|People can take a whole herd to another place on purpose (DD-16)]] (live)
+- under it: [[DD-17 Villages have room to grow|Villages have room to grow (DD-17)]] (live)
 - under it: [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]] (open)
 - under it: [[LD-2 A journey names the load it takes, and the rest stays behind|A journey names the load it takes, and the rest stays behind (LD-2)]] (open)
 - under it: [[LD-4 The engine still refuses work to people who have not learned it, and…|The engine still refuses work to people who have not learned it, and… (LD-4)]] (open)
@@ -53,6 +56,8 @@ started
 - under it: [[LD-10 Road levels cleared track and made road, built from both ends, with…|Road levels: cleared track and made road, built from both ends, with… (LD-10)]] (open)
 - under it: [[LD-11 Rivers and boats|Rivers and boats (LD-11)]] (open)
 - under it: [[LD-12 New versions of Wealdmarch, Fairwater and Twinmere with pasture…|New versions of Wealdmarch, Fairwater and Twinmere with pasture… (LD-12)]] (open)
+- under it: [[LD-13 The herd redesign|The herd redesign (LD-13)]] (open)
+- under it: [[LD-14 The open country round a village can be grazed, mown and cleared, so…|The open country round a village can be grazed, mown and cleared, so… (LD-14)]] (open)
 - under it: [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]] (closed)
 - under it: [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]] (closed)
 - under it: [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]] (closed)
@@ -65,9 +70,13 @@ started
 - under it: [[QD-15 Whether any animal may do any work its strength allows, so that a cow…|Whether any animal may do any work its strength allows, so that a cow… (QD-15)]] (closed)
 - under it: [[QD-16 How fast cattle grow up|How fast cattle grow up (QD-16)]] (closed)
 - under it: [[QD-17 Whether to give the cattle villages in Wealdmarch, Fairwater and…|Whether to give the cattle villages in Wealdmarch, Fairwater and… (QD-17)]] (closed)
-- under it: [[QD-18 Whether each kept beast becomes a record of its own, with its own…|Whether each kept beast becomes a record of its own, with its own… (QD-18)]] (open)
-- under it: [[QD-19 Whether whole herds can be taken to graze at other places, and winter…|Whether whole herds can be taken to graze at other places, and winter… (QD-19)]] (open)
+- under it: [[QD-18 Whether each kept beast becomes a record of its own, with its own…|Whether each kept beast becomes a record of its own, with its own… (QD-18)]] (closed)
+- under it: [[QD-19 Whether whole herds can be taken to graze at other places, and winter…|Whether whole herds can be taken to graze at other places, and winter… (QD-19)]] (closed)
+- under it: [[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|Whether animals fatten on good feed, last longer hungry, give more… (QD-20)]] (open)
+- under it: [[QD-21 Whether each animal comes to know the people who tend it, so it…|Whether each animal comes to know the people who tend it, so it… (QD-21)]] (open)
+- under it: [[QD-22 Whether the open country already stored round each village becomes…|Whether the open country already stored round each village becomes… (QD-22)]] (open)
 - under it: [[WD-2 Where travel happens|Where travel happens (WD-2)]] (active)
+- under it: [[WD-3 Cats and dogs|Cats and dogs (WD-3)]] (benched)
 
 
 ## Mentioned by
@@ -82,6 +91,9 @@ started
 - [[DD-12 One ox can pull the ox cart alone with a smaller load|One ox can pull the ox cart alone with a smaller load (DD-12)]]
 - [[DD-13 Any animal may do any work its strength allows|Any animal may do any work its strength allows (DD-13)]]
 - [[DD-14 A calf is grown at about half the time a person takes|A calf is grown at about half the time a person takes (DD-14)]]
+- [[DD-15 Each kept animal is a record of its own, with its own body, age…|Each kept animal is a record of its own, with its own body, age… (DD-15)]]
+- [[DD-16 People can take a whole herd to another place on purpose|People can take a whole herd to another place on purpose (DD-16)]]
+- [[DD-17 Villages have room to grow|Villages have room to grow (DD-17)]]
 - [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]]
 - [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]]
 - [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]]
@@ -96,7 +108,11 @@ started
 - [[QD-17 Whether to give the cattle villages in Wealdmarch, Fairwater and…|Whether to give the cattle villages in Wealdmarch, Fairwater and… (QD-17)]]
 - [[QD-18 Whether each kept beast becomes a record of its own, with its own…|Whether each kept beast becomes a record of its own, with its own… (QD-18)]]
 - [[QD-19 Whether whole herds can be taken to graze at other places, and winter…|Whether whole herds can be taken to graze at other places, and winter… (QD-19)]]
+- [[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|Whether animals fatten on good feed, last longer hungry, give more… (QD-20)]]
+- [[QD-21 Whether each animal comes to know the people who tend it, so it…|Whether each animal comes to know the people who tend it, so it… (QD-21)]]
+- [[QD-22 Whether the open country already stored round each village becomes…|Whether the open country already stored round each village becomes… (QD-22)]]
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]
+- [[WD-3 Cats and dogs|Cats and dogs (WD-3)]]
 - [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]]
 - [[LD-2 A journey names the load it takes, and the rest stays behind|A journey names the load it takes, and the rest stays behind (LD-2)]]
 - [[LD-4 The engine still refuses work to people who have not learned it, and…|The engine still refuses work to people who have not learned it, and… (LD-4)]]
@@ -104,11 +120,4 @@ started
 - [[LD-6 One list of actions|One list of actions (LD-6)]]
 - [[LD-7 Hauling heavy bulk at home|Hauling heavy bulk at home (LD-7)]]
 - [[LD-8 Working animals|Working animals (LD-8)]]
-- [[LD-9 Carts and wheels|Carts and wheels (LD-9)]]
-- [[LD-10 Road levels cleared track and made road, built from both ends, with…|Road levels: cleared track and made road, built from both ends, with… (LD-10)]]
-- [[LD-11 Rivers and boats|Rivers and boats (LD-11)]]
-- [[LD-12 New versions of Wealdmarch, Fairwater and Twinmere with pasture…|New versions of Wealdmarch, Fairwater and Twinmere with pasture… (LD-12)]]
-- [[BD-1 People are never told what one unit of each good weighs until they…|People are never told what one unit of each good weighs until they… (BD-1)]]
-- [[BD-2 Someone with a handcart who is over the limit on a cart track is told…|Someone with a handcart who is over the limit on a cart track is told… (BD-2)]]
-- [[BD-3 Leading a pack ox is explained wrongly or not at all|Leading a pack ox is explained wrongly or not at all (BD-3)]]
-- … and 6 more
+- … and 15 more

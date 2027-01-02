@@ -89,6 +89,7 @@
 - [[WV-4 The land generator redesigned, scoped|The land generator redesigned, scoped (WV-4)]] (paused)
 - [[W4-3 The benchmark worlds again, all Haiku, with the written craft lines on|The benchmark worlds again, all Haiku, with the written craft lines on (W4-3)]] (waiting)
 - [[WA-3 Reacting within the day|Reacting within the day (WA-3)]] (active)
+- [[WD-3 Cats and dogs|Cats and dogs (WD-3)]] (benched)
 - [[WR-3 Threads as running histories|Threads as running histories (WR-3)]] (active)
 - [[WV-3 The c2viz map caught up to the engine|The c2viz map caught up to the engine (WV-3)]] (active)
 - [[W4-2 Every engine mechanic and every proposed extension audited against…|Every engine mechanic and every proposed extension audited against… (W4-2)]] (waiting)

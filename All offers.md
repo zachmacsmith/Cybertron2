@@ -60,9 +60,8 @@
 - [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
 - [[O-1 A first wiki generated from the spec as it stands, as a private page…|A first wiki generated from the spec as it stands, as a private page… (O-1)]] (open)
 - [[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|Test the returning-ideas check on returns it was not tuned on, named… (OC-1)]] (open)
-- [[OF-1 Record the go-ahead, the fever and the missed routes, then finish the…|Record the go-ahead, the fever and the missed routes, then finish the… (OF-1)]] (open)
 
-## Closed (93)
+## Closed (94)
 - [[O-268 Land this branch's record backlog on main and take main's records…|Land this branch's record backlog on main and take main's records… (O-268)]]
 - [[O-266 While every run is held at the weekly 90% stop|While every run is held at the weekly 90% stop (O-266)]]
 - [[O-263 Fallowmere Sonnet 5.5 seed 2313 could not be restored|Fallowmere Sonnet 5.5 seed 2313 could not be restored (O-263)]]
@@ -154,5 +153,6 @@
 - [[OA-1 Build the migration's safety net now, as test code only|Build the migration's safety net now, as test code only (OA-1)]]
 - [[OB-1 Open two pull requests to main once WB-1's CI run is green|Open two pull requests to main once WB-1's CI run is green (OB-1)]]
 - [[OE-1 Extend proposalsrun_data_interface.md|Extend proposals/run_data_interface.md (OE-1)]]
+- [[OF-1 Record the go-ahead, the fever and the missed routes, then finish the…|Record the go-ahead, the fever and the missed routes, then finish the… (OF-1)]]
 - [[OR-1 Close the 24 dead questions and the 21 settled by past rulings|Close the 24 dead questions and the 21 settled by past rulings (OR-1)]]
 - [[OV-1 Test the backward people build on the environmental calibration set|Test the backward people build on the environmental calibration set (OV-1)]]

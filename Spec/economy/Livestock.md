@@ -35,6 +35,8 @@ unless someone finds it. One person can hold only so many head; beyond that a he
 - [[D2-130 Fences go round a parcel for now a parcel is fenced or not|D2-130]]: fences round a parcel, wood or stone. [[D2-132 Gates open and close by themselves|D2-132]]: gates open by themselves; opening one and leaving it is an act.
 - [[DD-13 Any animal may do any work its strength allows|DD-13]]: Any animal may do any work its strength allows: work asks for an amount of pull or carrying, never names a kind; kinds differ in strength, tiring, temper and upkeep. Numbers to calibrate
 - [[DD-14 A calf is grown at about half the time a person takes|DD-14]]: A calf is grown at about half the time a person takes (about 12 days in a 64-day life), scaling with the lifespan setting. Number to calibrate
+- [[DD-15 Each kept animal is a record of its own, with its own body, age…|DD-15]]: Each kept animal is a record of its own, with its own body, age, training and owner; a herd is the animals standing together; wild herds stay counts
+- [[DD-16 People can take a whole herd to another place on purpose|DD-16]]: People can take a whole herd to another place on purpose: animals are named among what one takes when setting off, and are not weighed as a load. Grass feeds nothing in winter
 
 ## Mechanics
 
@@ -148,4 +150,4 @@ Fenn cows are in the Long Field, trampling the barley"); their fences and gates;
 [02o](../../../review/37_growth/02o_livestock.md); proposals/livestock.md, fences.md.
 
 *Current as of 2 Jan 2027: [[D2-6 One livestock system, bred not made|D2-6]], [[D2-18 Cattle on the farm|D2-18]], [[D2-23 The tool set|D2-23]], [[D2-63 Cattle are one kind with three roles|D2-63]], [[D2-117 Herds can wander far|D2-117]], [[D2-123 Herds wander on the node|D2-123]] to [[D2-125 searching is a travel modifier known to all|D2-125]], [[D2-127 Driving a found herd|D2-127]], [[D2-128 Herd size and splitting|D2-128]], [[D2-130 Fences go round a parcel for now a parcel is fenced or not|D2-130]] to [[D2-132 Gates open and close by themselves|D2-132]], [[D2-189 Rough grazing on the waste covers|D2-189]], [[D4-41 Oxen are a role within cattle, not a kind|D4-41]],
-[[D4-42 Winter fodder|D4-42]], [[D4-44 Breeding happens on its own|D4-44]], [[D4-45 Cattle eat|D4-45]], [[DD-13 Any animal may do any work its strength allows|DD-13]], [[DD-14 A calf is grown at about half the time a person takes|DD-14]].*
+[[D4-42 Winter fodder|D4-42]], [[D4-44 Breeding happens on its own|D4-44]], [[D4-45 Cattle eat|D4-45]], [[DD-13 Any animal may do any work its strength allows|DD-13]] to [[DD-16 People can take a whole herd to another place on purpose|DD-16]].*
