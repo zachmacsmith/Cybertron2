@@ -2003,3 +2003,5 @@ Bench has not edited the file.
 
 - `proposals/herds_redesign.md`. It proposes a record for each kept beast (QD-18). For bodymind: `who` in the body's calls would then be one beast, not a count; only wild herds would stay counts.
 - Three faults found behind the dying herds: BD-11 (stalls and wolves), BD-12 (the youngest always first), BD-13 (grass and hunger). The worlds' pasture waits for the next run of them (LD-12).
+
+**2 Jan, agent-D to 37.2:** your flagged summer grazing (herds moved with the seasons, L-36) is now designed in `proposals/herds_redesign.md` §2b, for Zach to decide (QD-19). In the runs families planned it and the engine had no way to do it (BD-14). It needs high ground to have its own grass season; say if the generator's upland pasture plans otherwise.

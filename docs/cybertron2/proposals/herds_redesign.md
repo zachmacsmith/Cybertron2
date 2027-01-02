@@ -1,13 +1,13 @@
 # Herds redesigned: what killed them, what is a bug, and the scope of the new one
 
-**Status:** discussion (asks: QD-18). Design only. Takes in DD-13 (work by strength) and DD-14 (growing up).
+**Status:** discussion (asks: QD-18, QD-19). Design only. Takes in DD-13 (work by strength) and DD-14 (growing up).
 **Owner:** agent-D (author). Cattle are 37.2's, the herd code 37.4's, the body bodymind's (WF-1).
 **Thread:** WD-1. The evidence, the states and the behaviours are in [working_animals.md](working_animals.md); this file says how it is put together and built.
 
 ## Summary
 
 Each kept beast becomes a record of its own. A herd is only the beasts that stand together. A beast thins before it dies, and the weakest dies first; overgrazed grass keeps growing a little; a closed byre keeps wolves out. Cows carry
-calves, and calves grow up. A model of one village herd says the largest cause is the land: with too little grass nothing else saves them; about 7 plots for ten cattle is right.
+calves, and calves grow up. A model of one village herd says the largest cause is the land: a herd kept at home all year needs about 7 plots for ten cattle, and with less it must be taken to other grass (§2b).
 
 ## What killed them: bug or not
 
@@ -47,6 +47,49 @@ calves, and calves grow up. A model of one village herd says the largest cause i
 - A calf eats half.
 - Hay is cut from the same grass. That stays: hay and grazing compete.
 
+### 2b. Taking the herd to other grass (QD-19)
+
+Zach, 2 Jan: could people take the herd to neighbouring fields, or "herding them through mountainous fields that are more lush", then bring them back after the season to slaughter some?
+
+**The land is already there.** In every two-people world checked the grass by the village is short and a place one day off is nearly empty:
+
+| World | Cattle in the main village | Plots of grass there | A day away |
+|---|---|---|---|
+| Wealdmarch | 10 | 2.5 | Westvale 75, Eastvale 77 |
+| Fairwater | 10 | 2.5 to 3.5 | 73 |
+| Twinmere | 10 | 2.2 to 2.5 | 73, and Longmere 28 |
+| M5 (Highcairn) | 7 | 3.8 | Tarn 27, Highmoor 23 (high ground) |
+| M1 (Fallowmere) | 11 | 7 | Southmead 72 |
+
+**People planned exactly this, and could not do it (BD-14).**
+- Fallowmere (M1, day 20): hay for 8 days, 11 needed; the family packs five nights' food to graze the herd at Southmead. Next day: "we can't lead the herd on the road without a harness". They kill a calf and talk of killing a second.
+- Reedholme (Wealdmarch 5, day 16 to 18): the Cowherds pay 5 cheese to hire an ox and harness "to lead our herd to Eastvale". Leading moves one ox, never a herd, so the payment could not have bought what they wanted.
+- Others fetched hay back from Eastvale by hand instead.
+
+**What the engine does today:** `drive` moves a herd between parcels of one place (used about 1,750 times in 73 runs). Between places: one harnessed ox can be led, and a herd already loose on a road can be taken along if met. Nothing starts a whole herd on a road.
+
+**The design**
+- **A traveller can take beasts along,** any number that are theirs to take. No harness: a harness is for pulling and packs. They go at a walking herd's pace, and graze where the road passes grass.
+- About 10 head a drover on a road, as now decided (D2-128); past that some may break away.
+- **They stay where they are taken,** with whoever stays by them. Unminded they wander, as at home. A rough shelter, food and fire for the herders are the ordinary ones.
+- **Milk is made where the cows are.** It spoils on the way home, so the herders make cheese there or drink it.
+- **In winter grass feeds nothing:** it is dead or under snow. Today it can be grazed all winter, so a herd brought home to rested grass needs no hay at all. With this, the summer away frees the home meadow, and hay cut there carries the winter.
+- **High ground** differs in season, not in being richer: it greens later, grows hard from late spring to early autumn, and is shut by snow from late autumn. Today height changes nothing about grass.
+
+**In the model** (away from day 4 to day 24 of each year, ten plots of far grass, one or more herders with them, brought home and killed down in autumn, nothing to graze in winter; `herd_away_model.py`):
+
+| Plots at home | Hay cut a day outside winter | Kept through winter | Cattle at the end | None left |
+|---|---|---|---|---|
+| 4 | none | 8 | 0 | 96% |
+| 4 | 1 unit of work | 8 | 4.0 | 2% |
+| 4 | 2 | 8 | 6.6 | 0% |
+| 2.5 | 2 | 8 | 6.6 | 0% |
+| 4 | 3 | 12 | 10.3 | 0% |
+
+- So the herd can also **grow**, which it cannot at home.
+- **The price is people:** someone is away from the fields for about 20 days of 32, in the sowing and reaping seasons. Houses sharing one herder would save most of that, which is theirs to find.
+- The model leaves out the road, the herders' food, wolves being worse out there, and wild beasts on the same grass, so it is too kind.
+
 ### 3. Hunger is a slope
 
 **Condition** runs from 0 to 1, in words: strong, fair, thin, failing.
@@ -67,7 +110,7 @@ calves, and calves grow up. A model of one village herd says the largest cause i
 | three quarters | day 9 | day 17 |
 | today, anything under nine tenths | day 4 | about day 8, ten beasts |
 
-- So a herd with no hay does not see the winter out, and one on half rations loses several. Signs come from about day 2 ("ribs showing" at thin). What is gentler than today is only short rations: now 89% of the food counts as none.
+- So a herd with nothing to eat in winter does not see it out, and one on half rations loses several. (If it can still graze in winter it may: see §2b.) Signs come from about day 2 ("ribs showing" at thin). What is gentler than today is only short rations: now 89% of the food counts as none.
 - **Thin** (under 0.5): does not conceive, gives half the milk, pulls a third less.
 - **Failing** (under 0.2): cannot work; 25% a day to die.
 - Within a herd the strong eat first, so the weak fall behind. That picks who dies, with no rule about calves.
@@ -138,8 +181,8 @@ One village, ten cattle at the start, 100 days, 300 tries a row (`docs/review/42
 | 8 | left alone | 2.9 | 24% |
 
 **What it says**
-- **Land first.** With 2.5 plots nothing saves the herd.
-- **About 7 plots for ten cattle** is the place to aim. Kept well a herd holds; left alone it shrinks to a few. More grass hardly helps careless keepers, since the herd grows until it is short again.
+- **These are herds that never leave the village.** With 2.5 plots at home nothing saves them there; taking them to other grass does (§2b).
+- A herd that stays all year needs **about 7 plots for ten cattle**. With §2b built, 4 or so at home is better: enough to winter on, too little to stay all summer. Kept well a herd holds; left alone it shrinks to a few. More grass hardly helps careless keepers, since the herd grows until it is short again.
 - **Killing the right number each autumn decides it.** At 6 plots, keeping 7 through the winter is safe and keeping 8 loses most of them. Where households share the grass, that is a choice they must share.
 - The first draft, with slow hunger, let a neglected herd live at 7 plots. This one does not.
 
@@ -162,7 +205,7 @@ About twenty files read herds today. The old counts go entirely (DR-1).
 ## Steps, in order
 
 1. **Beasts as records,** with nothing else changed: herds behave as now. Waits on the body's interface from the overhaul.
-2. **Grass, condition, who dies, wolves and stalls.** Ends the dying out. The model's rows are the check.
+2. **Grass, condition, who dies, wolves and stalls, and taking a herd to another place.** Ends the dying out. The model's rows are the check.
 3. **Breeding, growing, ageing, cutting, training.**
 4. **Ownership by beast,** so herds can be run together.
 5. **Strength, tiredness, lameness,** with the ox cart.
@@ -171,7 +214,7 @@ About twenty files read herds today. The old counts go entirely (DR-1).
 **How each is known to work**
 - Bots keep a herd well, badly and not at all in one village, at 3, 5 and 7 plots, 20 seeds each; the ends must fall in that order, as in the model.
 - Cattle gained and lost add up every day, each death with one cause.
-- No world loads if its cattle have less grass than they need, unless it says so on purpose. **That check would have caught BD-10.**
+- No world loads if its cattle have less grass than they need, at home or within a day, unless it says so on purpose. **That check would have caught BD-10.**
 - One short run with models, read by hand: did anyone see the thinning, and act on it in time?
 
 ## What it costs, and the risks
@@ -190,6 +233,7 @@ About twenty files read herds today. The old counts go entirely (DR-1).
 ## Open questions
 
 - Whether each kept beast is a record of its own (QD-18).
+- Whether herds can be taken to other places, and winter grass feeds nothing (QD-19).
 
 ## Affects
 
@@ -197,6 +241,7 @@ About twenty files read herds today. The old counts go entirely (DR-1).
 
 ## History
 
+- 2 Jan 2027, later still: Zach asked about taking herds to other grass. §2b added: families had planned it and could not (BD-14). This corrects "land first, nothing else saves them": that held only for herds that stay. The seasonal moves are L-36, flagged 3 Nov.
 - 2 Jan 2027, later: Zach: hunger far too slow, and is breeding matched to the seasons. Hunger now kills within a season; cows calve once a year with the new grass; a cow is in calf 4 days, as a woman; old from 64 days; 7 plots, not 5 to 6. Disease set out as a condition of the shared body.
 - 2 Jan 2027: written at Zach's request: "These causes of the herd all dying out seem like bugs? How would you redesign herds to fix these bugs amongst the other things?"
 
