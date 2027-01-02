@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** join engine/discovery.py to the day: verbs consider (1 unit) and experiment (2), prompt block, explain passes pieces, settle at night, did after each act; then three own small worlds (fish trap, cheese, copper tool), six people on Sonnet, goal and no goal; publish the runs
+> **Next:** look into the full suite's failures, then a short pilot with Sonnet, then the six runs (three own worlds, with and without the goal); publish each after the privacy check; write up
 
 ## What it is
 A trial of discovery: every craft's pieces, aims and triggers written as data, and small live worlds where nobody knows the craft, with and without being given the goal
