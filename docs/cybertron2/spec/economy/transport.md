@@ -20,6 +20,8 @@ numbers (capacities, costs).
 - D4-32: a traveller too heavy to set off is told and chooses what to leave, with a person or at a house.
 - DD-1: A journey names the load it takes; what is not named stays behind, rather than the traveller being asked what to set down from everything in their hands
 - DD-6: Travel along a river needs a boat. Downstream is easy; upstream is possible by paddling but slow and very tiring, and stronger boats (a steamboat, say) may make it easier later
+- DD-8: Moving heavy bulk inside a village (harvest, hay, firewood, timber, stone) costs labour by the trip; light things stay free. The kind of ground decides what can pass; no tracks are built at home yet. Numbers to calibrate
+- DD-9: Roads between places have levels (path, cleared track, made road; paving later for towns), priced by the land they cross, worn by loaded carts and weather, mended by anyone; condition, weather and land set the risk to a loaded cart, settled without a call in mid-road. Paths and cleared tracks come first. Numbers to calibrate
 
 ## Mechanics
 
@@ -72,4 +74,4 @@ visibly carry.
 [02g §3](../../../review/37_growth/02g_resources_and_transport.md), [02g_transport_model.py](../../../review/37_growth/02g_transport_model.py),
 38.05 §2, 38.06 §3; proposals/transport_and_lodging.md.
 
-*Current as of 2 Jan 2027: D2-2, D2-4, D2-23, D2-134 to D2-136, D4-8 to D4-10, D4-32, DD-1, DD-6.*
+*Current as of 2 Jan 2027: D2-2, D2-4, D2-23, D2-134 to D2-136, D4-8 to D4-10, D4-32, DD-1, DD-6, DD-8, DD-9.*
