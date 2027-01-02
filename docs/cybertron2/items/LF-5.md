@@ -7,7 +7,7 @@ state: open
 created: "2027-01-02"
 seq: 224
 parent: ["W-112"]
-next: "Build on the overhaul's section 6 and QA-38 (skill is state of its own, asked one question by an act). New here: the mind's parts, inward senses, clear-headedness, animals' decider (start from 02zr_wild_behaviour_critique.md). Designed with LR-14"
+next: "Its step is scoped: proposals/mind_body_split.md (five pull requests, nothing changed in play). Zach to agree the scope; waits on the overhaul branch reaching main. After it: shared amounts (DF-2), animals, clear-headedness"
 pins: [{"version": "overhaul", "want": "redesign", "said": "Ithink mind and boyd should be both pinned tothe overhaul", "on": "2027-01-02", "by": "review"}]
 table: deferred
 ---

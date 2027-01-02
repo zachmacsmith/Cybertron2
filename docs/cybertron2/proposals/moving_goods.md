@@ -438,6 +438,8 @@ where a lot of it is wanted, as for rope.
 - **It is the only thing the village centre offers.** Each place on the day's page says what "here one can" do. For built ground, where the houses stand, that list was "twist cord" and nothing else in 112 of 116 pages looked at.
   (Crafts made in a house are not in these lists.) 1,279 of the 1,346 cord fallbacks, 95%, were set at the Green or the Street. Gathering firewood is offered only in woods and scrub, and was in 367 fallbacks. No example given to
   people uses cord.
+- **People are told about the indoor work, in another place.** The instructions they see each day hold the full list of what they can do, about 70 entries with baking, lines, snares and repairs among them, and any of it can be a fallback. The place
+  lines are a second, shorter list, made only from work tied to a kind of ground (`prompt.py`, `_place_lines`); work tied to a hearth or a house never appears there.
 - **It needs nothing and uses nothing up.** The work is counted as gathering nettle and bark and twisting them, but no nettles or bark exist as a stock anywhere: 0.04 kg of cord a unit in summer is simply made, even on a trodden
   green. 240 kg would really take tonnes of nettles.
 - **Most of it is automatic.** A person's fallback is what they do with units left over, and it repeats every day until they change it. Cord was the commonest: 1,346 of the 3,397 fallbacks set named it. About two thirds of
@@ -517,6 +519,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 - 2 Jan 2027, later: Zach: how could a spinning wheel work? Worked out, and withdrawn from the first version: cord is made at 17 to 29 times what is used, and flax is never spun.
 - 2 Jan 2027, later: **Zach settled the wheel** (DD-11), and asked why so much cord is made: a fallback that repeats, and being told that unused units are wasted.
 - 2 Jan 2027, later: Zach asked whether the place list or an example causes the cord: the list does, for the village centre; and the cord comes from no stock.
+- 2 Jan 2027, later: **Zach pinned the cord redesign** for the version after the overhaul (LD-5): gathered where it grows, from a stock. A fallback that stops at enough is left to people.
 
 ## Sources
 
