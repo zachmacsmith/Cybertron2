@@ -7,7 +7,7 @@ state: active
 created: "2027-01-02"
 seq: 213
 parent: ["W-112"]
-next: Zach chooses which of three ways the body and mind get one interface (QG-1); then the first pull request, the body's questions
+next: "build the first step: a fact carried beside each sentence, so the engine stops reading its own words (BG-1), and the body's questions"
 notes: started
 started: 2 Jan
 table: in_progress

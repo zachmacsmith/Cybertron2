@@ -29,7 +29,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (61)
+### Standing (63)
 
 **Animals**
 
@@ -54,8 +54,9 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Death**
 
-- Deaths by beasts, poison, childbirth and the road make no death event (BC-12; engine, confirmed, some; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
+- Deaths by beasts, poison, childbirth and the road make no death event (BC-12; engine, confirmed, some; has it: 0.1.0, 0.1.1; not checked: 0.2.2; wanted in overhaul, the next version, as a fix)
 - Killed on the day's first act, one is found dead at home, unhurt; and a beast can feed on a body indoors (BC-13; engine, confirmed, some; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
+- The list of one's people marks kin dead for everyone in the village where the death was announced, noticed or not, and never for one who finds the body or is told (BG-2; interface, suspected; has it: 0.1.1; not checked: 0.1.0, 0.2.2)
 
 **Farming**
 
@@ -151,6 +152,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 - Company named for work or a walk is dropped without a word (B4-3; interface, suspected, small; has it: 0.1.1; not checked: 0.1.0, 0.2.2)
 - Several result messages are clumsily worded (BC-33; report, confirmed, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 - People twist far more cord than they can use: a standing fallback repeats it every day with no point at which there is enough, and the prompt says units not used are wasted (BD-7; interface, suspected; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
+- The engine reads its own sentences back as facts: how a line begins or the words in it decide whether an act failed, the units speech costs, and what is worth remembering (BG-1; engine, suspected; has it: 0.1.1; not checked: 0.1.0, 0.2.2; wanted in overhaul, the next version, as a fix)
 
 ### Gone from the newest version of its line (7)
 
@@ -207,4 +209,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:0a112e9238-->
+<!--made:3e537f2aba-->
