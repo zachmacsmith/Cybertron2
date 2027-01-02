@@ -31,7 +31,7 @@
 - [[DA-24 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-24)]]: revisit: Zach rules clause by clause (QF-1)
 - [[DA-25 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-25)]]: revisit: Zach rules clause by clause (QF-1)
 
-## Active threads (49)
+## Active threads (50)
 
 **37.2**
 - [[W-29 Writing up the 10 Nov wild-region live run|Writing up the 10 Nov wild-region live run (W-29)]]  
@@ -78,6 +78,8 @@
   next: Zach: how people cross a river (QD-8), the size at which it becomes parcels (QD-7), day or night travel (QD-6)
 - [[WD-3 Cats and dogs|Cats and dogs (WD-3)]]  
   next: Zach: acts on animals (QD-31), wait, track and with (QD-32), which acts a person sees (QD-33)
+- [[WD-5 Coming up with new things|Coming up with new things (WD-5)]]  
+  next: Zach: matching thoughts to ideas (QD-34), consider and experiment as two steps (QD-35)
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  

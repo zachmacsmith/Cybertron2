@@ -81,6 +81,7 @@
 - [[WV-6 The generator redesign|The generator redesign (WV-6)]] (active)
 - [[W4-5 How the engine's checks, their worlds, documents and results are…|How the engine's checks, their worlds, documents and results are… (W4-5)]] (active)
 - [[WA-5 Levels of abstraction|Levels of abstraction (WA-5)]] (queued)
+- [[WD-5 Coming up with new things|Coming up with new things (WD-5)]] (active)
 - [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]] (active)
 - [[WV-5 An audit for over-fitting|An audit for over-fitting (WV-5)]] (paused)
 - [[W4-4 The engine bug register|The engine bug register (W4-4)]] (active)
