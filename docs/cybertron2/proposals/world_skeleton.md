@@ -309,6 +309,28 @@ aspects"). The idea, with the review session's working out:
 
 Today hunger is written three ways: a person's, a herd's nights without enough, and a wild kind's share of what it needed.
 
+**The body grows inside and stays closed outside.** Zach, 2 Jan (spelling corrected): "the internals of people's bodily functions could grow
+in complexity over time as I add new diseases or different health requirements ... in a way that does interact with the world but is
+somewhat enclosed to editing that internal system itself". The review session's working out, not decided:
+
+| Crosses the edge | What |
+|---|---|
+| in | what was eaten or drunk; work done; the night (cold, sheltered, slept); a wound; an exposure (close to the sick, foul water, a bite); a remedy or care |
+| out | what it needs now; how much it can do; what the person feels; what others can sense; that it died; what it gives off to others |
+
+- **Nothing outside asks which condition a person has.** Work asks how much they can do, never whether they are wounded. What others know
+  comes only as signs, so this agrees with public facts: what shows is public, the cause is not.
+- **Inside, conditions meet through a few shared amounts** (strength, reserves, warmth, and the like), and do not name each other. A fever
+  lowers strength and raises the food needed; so does a wound; the two together need no rule. Otherwise every new disease must be written
+  against all the others. A special pairing may be written inside the body where it truly matters.
+- **A disease has two halves.** What it does to a body is inside. How it travels (water, rats, closeness) is the world's: it ends in an
+  exposure at the edge.
+- **The test:** a new disease is one file inside the body and its words, with no edit outside, if it uses the exposures and effects there
+  are. A new kind of exposure or need (thirst) adds one line to the edge, and that is a change to look at.
+- **Today** people's hunger, wounds and missed meals are read directly in the night's step, yields, signs, the prompt, the household book and
+  foraging, and a death from hunger is worked out in the night's step. What they want to know comes to the few things in the table.
+- **Still open:** which shared amounts; whether beasts use the same inside with fewer conditions (recommended) or their own.
+
 **Not fitted to bees.** Other features that could come, tried on paper:
 
 | Feature | What it strains | Result |
@@ -409,6 +431,8 @@ measures), `spec/core/world_schema.md` (fields gain a level, a type and a unit),
 - **2 Jan 2027:** brought to main with Zach's yes, still under discussion. DA-19 to DA-22, DA-24 and DA-25 marked unconfirmed
   (QF-1; `docs/review/41_architecture/unconfirmed_rulings_2jan.md`). Nothing in the design changed.
 
+- **2 Jan 2027, last:** the body closed outside and free to grow inside, at Zach's wish; its edge and its shared amounts are proposals. Zach
+  pinned public facts, and features being pluggable with the how left open.
 - **2 Jan 2027, later still:** Zach confirmed types of thing for the overhaul ("1 yes"), and needs as one table ("5 definitely"), with
   needs by state and kind and living things as small state machines. Section 11 gains that and six features tried on paper, after "we
   don;t want to now overfit to bees as our example"; two of them changed the design. The details are the review session's, not decided.
