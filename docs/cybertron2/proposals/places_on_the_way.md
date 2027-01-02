@@ -1,6 +1,6 @@
 # Places on the way: where travel happens, and where rivers lie
 
-**Status:** partly accepted: DD-2 (2 Jan 2027: every road one day, things happen in places, works built from both ends). One land (E, F) deferred: LD-3. Rivers (QD-7) and
+**Status:** partly accepted: DD-3, DD-4 (wading; boats go downstream), DD-2 (2 Jan 2027: every road one day, things happen in places, works built from both ends). One land (E, F) deferred: LD-3. Rivers (QD-7) and
 day or night travel (QD-6) open. Nothing built.
 **Owner:** agent-D (author). Places, roads and the day are 37.4's; the overhaul's side is arch's (time_of_day.md, within_day_wakes.md).
 **Thread:** WD-2, from the ox cart's tracks and bridges ([moving_goods.md](moving_goods.md) §2, WD-1).
@@ -178,12 +178,17 @@ A person may name one; otherwise the easiest they know.
 
 **What crossing costs on foot.**
 
-| The water | Wet | The load | Danger |
+| The water | The person | The load | Danger |
 |---|---|---|---|
-| knee deep | no | as on land | none |
-| waist deep | soaked: cold that night, as at a ford now | less; some may be lost | small when fast |
-| over the head, or in flood | soaked | none | may be swept away; the engine says so plainly |
+| knee deep | wet feet, nothing more | carried high, stays dry; the usual limit on foot | none |
+| waist deep | soaked | **wet**; about half the usual limit | small when fast |
+| over the head, or in flood | soaked | none can be taken | may be swept away; the engine says so plainly |
 
+(DD-3, Zach: wading wets the person and the load, limits the weight and may harm health. That knee-deep water leaves a load dry is the author's suggestion, so that shallow crossings are worth finding.)
+- **Wet goods** use the engine's own table: grain left open and wet spoils 10 times as fast as in a house, bread 8, dried meat 6, and wet timber does not burn until dried. Drying takes a dry day under a
+  roof. Salt should partly dissolve (new). Stone, copper and live animals do not mind.
+- **Health.** Today a soaking matters only to one who sleeps without shelter that night. There is no general illness yet (L-157). Until there is: soaked costs warmth that night, more in winter, unless one
+  dries by a fire. Afterwards: a chance of illness.
 - **The load is the point.** Carrying within a place is free and unlimited, so a bridge at home would do nothing for goods. A crossing on foot must limit each trip and each trip must cost labour: a
   harvest over the river takes many wades, or one cart over a bridge.
 - **Cut off.** One who slept over the river may wake to find it risen.
@@ -191,7 +196,7 @@ A person may name one; otherwise the easiest they know.
 **A bridge** takes away the wet, the danger and the limit, and lets carts and animals over in any state short of a flood that takes the bridge.
 
 **Boats.** A river between two places is a **river way**, beside any road. It is open where every length is deep enough and none is rapids.
-- Speed is how many ways one covers in a day, as with roads: downstream one may pass a place and go on; upstream one stops at each. Every night is still spent in a place.
+- **Downstream only** (DD-4). One may pass a place and reach the next in a day. Every night is still spent in a place. The way home is the road.
 - A weir or a low bridge may block it: a dispute between those upstream, downstream and across.
 
 **What to hold back.** The first version needs depth and speed in words, two crossings, and the load limit. Choosing among rapids, swimming and boats can come after. If nothing lies over the river, no
@@ -269,6 +274,7 @@ fishing and weirs; moving_goods.md §2 and §3.
 
 ## History
 
+- 2 Jan 2027: accepted in part: DD-3 (Wading a river carries risks: one gets wet, which may bring a risk to health; th).
 - 2 Jan 2027: accepted in part: DD-2 (Every road is one day long and joins two places; a longer journey goes from plac).
 - 2 Jan 2027: raised by Zach on the ox cart design: tracks and bridges as buildings on the road made the road a place. His options recorded above; B with his river IV recommended by
   agent-D.
@@ -280,6 +286,7 @@ fishing and weirs; moving_goods.md §2 and §3.
 - 2 Jan 2027, later: Zach: boats go down rivers people also bridge; width, depth and speed; asked before the first crossing, then from habit; several crossing points. The border line corrected, and
   the crossing section written.
 - 2 Jan 2027, later: Zach: bridges vary in how they are built. Section added: a few choices, the rest from the river.
+- 2 Jan 2027, later: **Zach decided** what wading costs (DD-3) and that rivers are travelled only downstream, by boat (DD-4).
 
 ## Sources
 
