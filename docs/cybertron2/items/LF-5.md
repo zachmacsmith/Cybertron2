@@ -7,7 +7,7 @@ state: open
 created: "2027-01-02"
 seq: 224
 parent: ["W-112"]
-next: "Its step is scoped: proposals/mind_body_split.md (five pull requests, nothing changed in play). Zach to agree the scope; waits on the overhaul branch reaching main. After it: shared amounts (DF-2), animals, clear-headedness"
+next: "Its own thread now: WF-1, starting with a map of every way in and out. After it: shared amounts (DF-2), animals, clear-headedness"
 pins: [{"version": "overhaul", "want": "redesign", "said": "Ithink mind and boyd should be both pinned tothe overhaul", "on": "2027-01-02", "by": "review"}]
 table: deferred
 ---

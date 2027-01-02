@@ -1,6 +1,6 @@
 # Moving goods: what people are told, packing a load, the ox cart, and the river
 
-**Status:** partly accepted: DD-1, DD-6, DD-8 to DD-11 (2 Jan 2027: a journey names its load, §1's redesign); the rest discussion. Design only, nothing to build (Zach, 1 Jan: "No we are just doing design").
+**Status:** partly accepted: DD-1, DD-6, DD-8 to DD-12 (2 Jan 2027: a journey names its load, §1's redesign); the rest discussion. Design only, nothing to build (Zach, 1 Jan: "No we are just doing design").
 **Owner:** agent-D (author). The carrying and travel mechanisms are 37.4's, the numbers and the river's works 37.2's.
 **Thread:** WD-1, under trade between villages (W-89). Builds on [transport_and_lodging.md](transport_and_lodging.md) (the ladder and its costs) and
 [water_and_preservation.md](water_and_preservation.md) §8 (boats in two stages). Evidence: `docs/review/37_growth/02zzzr_transport/README.md`.
@@ -65,16 +65,16 @@ that would seem more like changing a different path that takes less time."
 
 | | Proposed (calibrate) |
 |---|---|
-| Carries | 350 kg on a track (D2-135: 300 to 400); nothing off one |
-| Needs | two oxen and two harness, one person to drive; the two oxen may belong to different houses |
-| Made from | 8 timber, 8 units, by anyone; skill saves timber and time (DD-5); a handcart is 2 timber and 3 units |
+| Carries | on a track, 350 kg with two oxen (D2-135: 300 to 400), 200 kg with one (DD-12); off a track as the road levels below say |
+| Needs | one or two oxen, a harness for each, one person to drive; the oxen may belong to different houses |
+| Made from | two large wheels, and 8 timber and 8 units for the rest (see "The three carts"), by anyone; skill saves timber and time (DD-5); a handcart is 2 timber and 3 units |
 | On the way | each ox eats 1 hay (10 kg) a night where there is no grass, out of the load |
 | While away | neither ox ploughs |
 | At home | it stands at a place, as a thing with its owner's name; it is not held in anyone's hands |
 
 - **Standing at a place, with a name,** is deliberate. A handcart today is a weightless good in someone's hands, and in Wealdmarch 10 the Tillers lost track of
   whose cart was whose.
-- **One ox will not do.** A one-ox cart at half load would let each house manage alone.
+- **One ox or two** (DD-12). This said one ox would not do, because a house could then manage alone. That forces people together by a rule, not by physics, against DD-5 and DD-10.
 - Riders (D2-134) come later.
 
 #### A track is a work on the road
@@ -459,6 +459,52 @@ still counts either way is what a thing makes possible: loads, places and sizes 
 **A limit.** At today's traffic few wheels would be sold: the two Wealdmarch runs had 129 cart trips between them, so one copper pair would outlast most carts' use. Demand comes from hauling at home (DD-8) and barrows.
 So the wheel should come with DD-8, not before it.
 
+## The three carts (2 Jan)
+
+All numbers are first guesses, to calibrate. Wheels are as settled in DD-11.
+
+| | Barrow | Handcart | Ox cart |
+|---|---|---|---|
+| Wheels | 1 small | 2 small | 2 large |
+| Timber, wheels included | 1.5 | 3 | 12, and 0.4 for each harness |
+| Work, wheels included | 2 units | 4 units (now 3) | 14 units, and 2 for each harness |
+| Other goods | tallow | tallow, cord to tie the load | tallow, cord, 0.5 hide for each harness |
+| Load on a track | 50 kg | 125 kg | 200 kg with one ox, 350 kg with two |
+| Load on a plain path | **50 kg** | 60 kg, flat and dry only | 100 or 175 kg, flat and dry only |
+| At home, to the next parcel, in a unit | about 350 kg | 750 kg | about 600 kg with one ox, 1,050 kg with two |
+| Pulled by | one person | one person | oxen, one person leading |
+
+For comparison: 25 kg on the back with a pack basket, 100 kg on a pack ox.
+
+**What each is for**
+- **Barrow:** the only one that needs neither a track nor dry flat ground (not marsh, rock or a high pass). Twice a pack's load. Mostly for home: dung, stone, firewood.
+- **Handcart:** trade between villages once there is a track.
+- **Ox cart:** bulk. Against handcarts it saves little work: 350 kg is about three handcart trips, so about 11 units saved on a full load, before the oxen's hay. What it changes is how many days a big job takes:
+
+| One-way loads to bring, from another village | On the back | Handcart | Ox cart, two oxen |
+|---|---|---|---|
+| timber for a small room (4 tonnes) | 160 | 32 | 12 |
+| stone for a small room (40 tonnes) | 1,600 | 320 | 115 |
+
+So timber from elsewhere becomes practical with an ox cart; stone still does not, and stays local or goes by water.
+
+**How a cart is held and used**
+- **It stands somewhere.** A cart is a thing at a place, with what is loaded on it and the name of whoever it belongs to, not a weightless good in someone's hands as the handcart is now.
+- **Anyone there can take it.** Taking another's is seen, as with a tool. Lending it is a matter between people.
+- **It can be left loaded,** so one person can load it and another take it. Rain reaches what is on it.
+- **Loading is counted** in the home figures above. For a road it is part of the day, except an ox cart's full load: 1 unit for one person the evening before.
+- **Wheels wear by use,** a road trip as in DD-11's table; a unit of hauling at home counts as about a seventh of a trip.
+- **If a wheel breaks** the cart stays where it is, at the nearer end of the road, until someone brings a wheel.
+
+**Oxen on the road.** Each eats 10 kg of hay a night where there is no grass, taken from the load or had at the other end. An ox away cannot plough.
+
+**What comes first** (Zach, 2 Jan: "But hauling at home isn't needed yet is it?"). It is not: inside a village everything but a hunter's kill is carried free today, so the home figures and most of the barrow's use matter only once DD-8 is
+built. The barrow waits for that (LD-7). The handcart and ox cart do not: they earn their place on the roads.
+
+**Other beasts** can pull too: see [working_animals.md](working_animals.md).
+
+**What is lost by it.** A handcart becomes a little dearer and starts to wear out, for the same load: people who trade by handcart now are worse off until they have good wheels.
+
 ## Alternatives considered
 
 1. **River boats before the ox cart.** The river is the better test of coordination. It waits because it needs new worlds and new data, while the cart
@@ -484,6 +530,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 
 ## History
 
+- 2 Jan 2027: accepted in part: DD-12 (One ox can pull the ox cart alone with a smaller load (about 200 kg; about 350 f).
 - 2 Jan 2027: accepted in part: DD-11 (Wheels are made by one skill, in a small and a large size, plain, bound in rawhi).
 - 2 Jan 2027: accepted in part: DD-10 (Transport adds physical things only. How people share, hire or carry for each ot).
 - 2 Jan 2027: accepted in part: DD-9 (Roads between places have levels (path, cleared track, made road; paving later f).
@@ -520,6 +567,8 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 - 2 Jan 2027, later: **Zach settled the wheel** (DD-11), and asked why so much cord is made: a fallback that repeats, and being told that unused units are wasted.
 - 2 Jan 2027, later: Zach asked whether the place list or an example causes the cord: the list does, for the village centre; and the cord comes from no stock.
 - 2 Jan 2027, later: **Zach pinned the cord redesign** for the version after the overhaul (LD-5): gathered where it grows, from a stock. A fallback that stops at enough is left to people.
+- 2 Jan 2027, later: **Zach pinned one list of actions** (LD-6), beside the cord redesign. The three carts worked out; the reason against a one-ox cart withdrawn (QD-14 asks).
+- 2 Jan 2027, later: **Zach: one ox can pull alone** (DD-12). Hauling at home and the barrow wait (LD-7).
 
 ## Sources
 

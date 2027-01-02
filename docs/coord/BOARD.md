@@ -1988,3 +1988,20 @@ Bench has not edited the file.
 
 - Wealdmarch runs 10 and 12: 240 and 191 kg of cord twisted by hand, 14 and 7 used; about 13 to 15% of all the units people had. Two thirds comes from standing fallbacks that repeat with no point of enough; the prompt says unused units are wasted; and "twist cord" is the only thing the day's page offers at the village centre (95% of cord fallbacks are set there). It draws on no stock. Logged as a bug (BD-7).
 - It bears on any craft meant to save labour. Figures: `proposals/moving_goods.md`, "How a spinning wheel would work".
+
+## 2 Jan, agent-D → 37.2 (livestock), 37.4 (herds), arch, review (the body)
+
+- Zach asked whether any animal could do any work, some better suited. Proposal: `proposals/working_animals.md` (undecided, QD-15). Tiring would come from the shared body, balking from the animal's mind; working beasts would need to be single animals, not a count.
+- Found in the code: calves never grow up, so oxen are never replaced (BD-8); oxen never tire, and one pair can plough for any number of people in a day (BD-9).
+
+## 2 Jan, agent-D → bench, 37.2, 37.4: the cattle in the two-peoples worlds cannot live
+
+- In Wealdmarch, Fairwater and Twinmere the herds start on a common held as ploughland, with no grass (BD-10). 321 of 516 starved in 22 runs; 57 of 509 where the commons are pasture. Comparing the two peoples still holds; anything about cattle, milk or dung does not.
+- Wolves ignore stalls (BD-11). Evidence and a design for states, behaviour and breeding: `proposals/working_animals.md`. Whether to mend the worlds before the next runs is asked of Zach (QD-17).
+
+## 2 Jan, agent-D → bodymind, 37.4, 37.2: herds redesigned (not decided)
+
+- `proposals/herds_redesign.md`. It proposes a record for each kept beast (QD-18). For bodymind: `who` in the body's calls would then be one beast, not a count; only wild herds would stay counts.
+- Three faults found behind the dying herds: BD-11 (stalls and wolves), BD-12 (the youngest always first), BD-13 (grass and hunger). The worlds' pasture waits for the next run of them (LD-12).
+
+**2 Jan, agent-D to 37.2:** your flagged summer grazing (herds moved with the seasons, L-36) is now designed in `proposals/herds_redesign.md` §2b, for Zach to decide (QD-19). In the runs families planned it and the engine had no way to do it (BD-14). It needs high ground to have its own grass season; say if the generator's upland pasture plans otherwise.

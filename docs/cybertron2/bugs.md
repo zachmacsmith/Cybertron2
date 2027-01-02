@@ -29,10 +29,15 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (57)
+### Standing (67)
 
 **Animals**
 
+- In Wealdmarch, Fairwater and Twinmere nearly all the cattle start on a common that is ploughland, where no grass grows: the village can feed about half its herd, and most starve (BD-10; engine, suspected, large; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
+- A herd can graze a pasture down to a twentieth, where it hardly regrows, and then every beast is unharmed for three nights and one dies each night after: an overgrazed herd vanishes instead of thinning (BD-13; engine, suspected, large; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
+- Beasts shut in stalls are as open to wolves as beasts outside: the attack looks at the ground's fence and a herder, never at the building (BD-11; engine, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
+- Hunger and wolves always take a calf first, then a cow, then an ox, then the bull, so a herd loses its future first (BD-12; engine, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
+- A herd cannot be taken on the road on purpose: drive only works inside one place, and leading takes one ox, so families that planned to graze a hungry herd a day away had no way to do it (BD-14; engine, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
 - A herded herd stops trampling but the sign still says it is trampling (BC-11; report, confirmed, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 - Winter stalls for cattle are poorly explained (BC-31; interface, suspected, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 
@@ -52,8 +57,14 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 **Death**
 
-- Deaths by beasts, poison, childbirth and the road make no death event (BC-12; engine, confirmed, some; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
+- Deaths by beasts, poison, childbirth and the road make no death event (BC-12; engine, confirmed, some; has it: 0.1.0, 0.1.1; not checked: 0.2.2; wanted in overhaul, the next version, as a fix)
 - Killed on the day's first act, one is found dead at home, unhurt; and a beast can feed on a body indoors (BC-13; engine, confirmed, some; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
+- The list of one's people marks kin dead for everyone in the village where the death was announced, noticed or not, and never for one who finds the body or is told (BG-2; interface, suspected; has it: 0.1.1; not checked: 0.1.0, 0.2.2)
+
+**Farming**
+
+- Calves never grow up: a birth adds one to the young, and nothing turns young into cows, oxen or bulls, so a lost ox is never replaced (BD-8; engine, suspected; has it: 0.2.2; not checked: 0.1.0, 0.1.1; wanted in after-overhaul, the one after the next, as a fix)
+- Working beasts never tire and have no day's limit: the same pair of oxen can plough for any number of people on one day, and work costs them no extra feed (BD-9; engine, suspected; has it: 0.2.2; not checked: 0.1.0, 0.1.1; wanted in after-overhaul, the one after the next, as a fix)
 
 **Fire**
 
@@ -136,6 +147,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 - A traveller still over the limit after one chance to set goods down is kept home, often for a kilo or two, without being asked again (BD-5; engine, suspected, some; has it: 0.1.1; not checked: 0.1.0, 0.2.2)
 - The weight limit is checked when the journey is chosen, not at departure (BC-23; engine, confirmed, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 - A ford on a road runs high by its own rule (recent heavy rain), while weirs and traps read the river's flow: the same river can be in flood at the weir and low at the ford (BD-6; engine, suspected; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
+- Maybe: the morning message says who is "Gone from here since", though nobody is ever to be told that someone is missing (D2-4) (BG-3; interface, suspected; has it: 0.1.1; not checked: 0.1.0, 0.2.2)
 
 **Work**
 
@@ -144,6 +156,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 - Company named for work or a walk is dropped without a word (B4-3; interface, suspected, small; has it: 0.1.1; not checked: 0.1.0, 0.2.2)
 - Several result messages are clumsily worded (BC-33; report, confirmed, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 - People twist far more cord than they can use: a standing fallback repeats it every day with no point at which there is enough, and the prompt says units not used are wasted (BD-7; interface, suspected; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
+- The engine reads its own sentences back as facts: how a line begins or the words in it decide whether an act failed, the units speech costs, and what is worth remembering (BG-1; engine, suspected; has it: 0.1.1; not checked: 0.1.0, 0.2.2; wanted in overhaul, the next version, as a fix)
 
 ### Gone from the newest version of its line (7)
 
@@ -200,4 +213,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:f6d0043018-->
+<!--made:41204a51d8-->
