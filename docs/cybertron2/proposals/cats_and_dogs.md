@@ -1,6 +1,6 @@
 # Cats and dogs: what they are, how they live with people, and what they do
 
-**Status:** partly accepted: DD-21 (one rule of taming), DD-22 (some households start with dogs). The rest is under discussion. Design only.
+**Status:** partly accepted: DD-21 (one rule of taming), DD-22 (some households start with dogs). Default taken on winning over, following and pens (QD-26 to QD-28). The wild life (§1e) and catching (§1f) under discussion (QD-29, QD-30). **For:** the same version as the herds (Zach, 2 Jan); only a dog's part in a hunt is fleshed out with the hunting version (LD-15). Design only.
 **Owner:** agent-D (author). The wild kinds and cats as built are 37.2's ([cats.md](cats.md)), the body and mind are bodymind's. **Thread:** WD-3.
 
 ## Summary
@@ -78,10 +78,10 @@ Food only half the nights takes about 1.7 times as long.
 | **let it come** | cats, strays | food laid by the house, or a little nearer each few days |
 | **take the young** | wolf, wildcat, boar | find the den (den work exists), take a young one and carry it in a basket, sack or arms. It needs milk or soft food every day for its first 2 to 3 days. The mother may fight, and a taken litter makes the den move |
 | **on a rope** | what is already at step 3, or strong beasts with several people | a collar or halter and cord. One that does not know you pulls, slows the walk, and may slip it or bite |
-| **caught alive** | small and middling kinds | a baited box or pit. It arrives frightened: step 3 starts from below nothing |
+| **caught alive, grown** | any kind, with a box, pit or pen to fit it | food inside, and the door dropped behind it: §1f |
 | **driven** | herds: wild cattle, boar | several people and a funnel of hurdles into a pen |
 
-Snares already sometimes hold a catch alive; today it can only be killed.
+A snare already sometimes holds a catch alive; today that can only be killed. It should be possible to sack or rope it and carry it to a pen, hurt and frightened.
 
 ## 1c. Nature over generations
 
@@ -125,6 +125,76 @@ What exists: a fence round a whole plot (a herd gets through a whole wood one 0.
 - **Pens do four jobs:** keep in, keep out (wolves, thieves), keep apart (for breeding, a sick beast, a bull), and hold a newly caught one.
 - **A rope and a post** does the same for one animal for nothing: but it cannot flee a wolf.
 - Animals at ease with a place need no pen: a cat, a house dog, hens that roost at home. **Taming is what makes fences unnecessary.**
+
+## 1e. How they live in the wild
+
+**What is there now.** Wild kinds are counted by area. A wolf pack is already one thing with a size, a leader, hunger, what it remembers and what it is wary of; it ranges over about 200 km² and takes in several villages. But a den is only a word on the kind: no wolf den is a spot anyone can find, only foxes have cubs, and there are no wild cats or dogs at all. [wild_behaviour.md](wild_behaviour.md) §4.4 designs the pack's circuit and the lone wolf; not built.
+
+**When a wild animal becomes one animal.** Most stay a count. One is drawn out of it, with its own nature, body and memory, when people begin to deal with it: it comes to food, is caught, or its den is found. If it goes back to the wild for good it joins the count again. So thousands of records are never kept.
+
+| | Wolf | Wildcat | Dog gone wild |
+|---|---|---|---|
+| **lives** | a pair and their young, 3 to 8 | alone | loose packs of 2 to 6, changing |
+| **range** | about 200 km²: several villages | about 3 km², each its own; males' overlap females' | close to people: a village and what lies round it |
+| **active** | dusk to dawn | dusk and dawn | any time |
+| **eats** | deer, boar; herds when deer fail; the dead | voles, mice, young hares, birds | the heap, the dead, scraps, hens, calves |
+| **den** | dug in a bank or under roots, near water, far from people; used in spring only | hollow tree, rocks, an old fox earth | an empty house, a barn, under a woodpile |
+| **with people** | keeps well off | keeps off, but lives near where there are mice | not afraid: the most likely to bite |
+| **shows itself by** | howls, with a direction; large tracks; ravens over a kill | small round tracks, a scream in late winter | barking, tipped heaps, being seen |
+
+**A day.** An animal lies up where it is hidden, goes out at its hours, and goes first to where it last ate well. It keeps to its own paths, so its tracks tell where it will pass again. Fed, it rests a day or more; hungry, it goes further and comes closer.
+
+**A year**
+
+| Season | Wolf | Wildcat | Dog gone wild |
+|---|---|---|---|
+| **late winter** | the pair mates; hungriest, boldest | mates: males roam and call | any season |
+| **spring** | 3 to 6 pups in the den; the mother stays, the others bring food | 2 to 4 kittens | one or two litters a year |
+| **summer** | pups out of the den, left at a meeting place while the rest hunt | kittens learn to hunt | |
+| **autumn** | the young hunt with the pack | the young leave to find their own ground | |
+| **winter** | some young leave, **alone** | | comes into the village for food |
+
+- **The den is a real spot** on a parcel, chosen by the ground, and the same one is used again if left in peace. Disturbed, the mother carries the young to another within a day or two.
+- **Finding it:** tracks that come and go by one path, scraps and bones, whimpering heard close by, or following a mother in milk home. A dog set on her scent finds it sooner. What one person finds they can tell, sell or keep quiet.
+- **The lone wolf is the one people can deal with.** It has no pack and no ground, it is hungry, and it comes near houses. A lone wolf and a stray dog may pair; so may a house dog and a wolf. Their pups are between the two.
+- **House cats and wildcats mate** too, so wild blood keeps coming in, as §1c says.
+- **When numbers fall or grow** it is from food, age, hunting and young, as for every wild kind. Nothing is topped up. Dogs gone wild come only from dogs people lost or turned out.
+
+## 1f. Catching a grown one
+
+Yes: with food inside a pen and the door dropped behind it. Attracting and feeding alone (§1b) is the other way, and the two join: the first week is the same.
+
+1. **Build it where the animal already goes,** or move it there: a hurdle pen with one gate. High, and staked at the foot, for a wolf; roofed for a cat (a box does).
+2. **Leave food by the gate,** then just inside, then at the back, with the gate tied open. It must come to trust the place before it goes right in.
+3. **Shut it.** Either someone hides and pulls a cord (needs a night's watching, and chooses which animal), or a prop that falls when the bait is pulled (nobody needed, but takes whatever comes: a fox, the neighbour's dog, a neighbour's calf).
+4. **If it is missed,** it has learned what the gate is, and is far harder to catch after.
+
+Other ways in: a **pit** with a light cover on its path; a **drive** into a funnel of hurdles; **nets** and several people at a den or lair; **run down** by dogs; **hurt or starved** and simply picked up. Each ends with a rope, a muzzle or a sack, and the walk home; a bite is likely from a wolf or a big dog. Catching needs no new physics: a pen, a gate, food at a spot, and a choice by the animal.
+
+**Then, in the pen**
+
+| | What decides it |
+|---|---|
+| **First days** | it is terrified: does not eat, throws itself at the sides, digs, climbs. A dark corner to hide in, quiet, and nobody staring help most |
+| **Eats** | once a little calmer |
+| **Bears its feeder** | the same person, every day |
+| **Likes its feeder** | only as far as its nature and raising allow: **the pen speeds the work but does not raise that limit** |
+| **Breeds** | once calm, with a mate, in its season |
+| **Its young** | handled from the first days, they are raised by people: **this is the better way**, and what the parents never become, the young can |
+
+In a small model (`catching_model.py`, first guesses), food laid every night and the boldest of eight coming first: caught on about day 14, nine in ten within a season of 32 days.
+
+| In a good pen | Wolf | Wildcat |
+|---|---|---|
+| eats with you there | day 16 | day 14 |
+| calm enough to breed | day 15 | day 15 |
+| ever lets itself be touched | 46% | 75% |
+| escapes or dies | 28% | 28% |
+
+- **For one lone animal, not the boldest of eight,** it is worse: 11% of wolves and 38% of wildcats are ever touched, though 82% of both grow calm enough to breed.
+- **A poor pen** (low, loose, open to view) loses nineteen in twenty.
+- **What it costs:** a pair of wolves eats about 1.2 people's food a day in meat, some 38 days' food a year. Penning wolves to breed is for a household with plenty, or several together. A pair of wildcats costs a sixth of that.
+- **In a 100-day run that starts in spring:** caught by the first winter, young in the second spring (about day 34), their young about day 66, and again about day 98. Three generations of young at most.
 
 ## 2. The body
 
@@ -179,7 +249,7 @@ Rows of what draws it and how strongly, as for wild kinds, and a small store: pe
 
 *Going along.* A dog follows whoever it knows best whenever they leave the place, unless told to stay, tied, or shut in. Nobody has to remember to take it: the reply says "Bran goes with you". Someone else can take it only if it knows them well enough, or on a rope. On a journey it is named with what one takes, unweighed, and needs its food. It may also slip out and follow after.
 
-*Hunting.* The hunt is already a search: ground covered, beasts met, each one taken, fled or dangerous. A dog changes each part, by what it is good at:
+*Hunting (a sketch: fleshed out with the hunting version, LD-15).* The hunt is already a search: ground covered, beasts met, each one taken, fled or dangerous. A dog changes each part, by what it is good at:
 
 | Part of the hunt | A taught hound | A dog not taught |
 |---|---|---|
@@ -238,8 +308,9 @@ Waits on the shared body and the animals' mind, and on each kept cattle being a 
 
 1. **Cat and dog as records,** living at a house, eating, ageing, breeding. The cat good and the dog fitting are deleted.
 2. **Watching, rats and mice, guarding herds.** Each reads what is already there.
-3. **Nature, raising, knowing;** food left out, pens, the young with their mothers; going stray; strays as a wild kind once many.
-4. **Training: herding, hunting, finding.**
+3. **Nature, raising, knowing;** food left out, pens, the young with their mothers; going stray.
+3b. **The wild life:** dens as spots, the year, one animal drawn from the count, dogs gone wild and wildcats as kinds; then catching.
+4. **Training: herding, finding, guarding.** Hunting waits for the hunting version.
 5. **Leanings and breeding; wolf pups.**
 
 **Checks:** no dog or cat appears or dies without a cause; numbers stay bounded by food over ten years with no people choosing; a well fed village does not fill with dogs; a village with no dogs plays as it does now. One run read by hand: does anyone notice the silent dog?
@@ -254,7 +325,7 @@ Waits on the shared body and the animals' mind, and on each kept cattle being a 
 
 ## Open questions
 
-- How a wild animal is won over and bred tame (QD-26); whether a dog follows by itself (QD-27); one pen for every kind (QD-28).
+- How dogs, wolves and cats live in the wild (QD-29); catching a grown one with food in a pen (QD-30).
 - Whether company matters to people. Left out: a model may say it loves its dog; the engine gives no reward for it.
 
 ## Affects
@@ -263,6 +334,7 @@ Waits on the shared body and the animals' mind, and on each kept cattle being a 
 
 ## History
 
+- 2 Jan 2027: how they live in the wild (§1e) and catching a grown one (§1f), at Zach's questions ("how they act in the wild? Their dens or patterns of living? Can you somehow capture an adult?"). Hunting with dogs moved to the hunting version on his word.
 - 2 Jan 2027: extended at Zach's questions ("how do you lead it to you", "leaving out food", "how would these actually work", "what about pens"): winning over (§1b), nature over generations (§1c), pens (§1d), each use step by step (§4), what else belongs (§4b). The wildcat's nature went from 0.05 to 0.25, so that it can be tamed at all; the time for a wolf line from 10 generations or more to about 8.
 - 2 Jan 2027: accepted in part: DD-22 (Some households start with dogs: one or two each for herders and hunters).
 - 2 Jan 2027: accepted in part: DD-21 (Every kind of animal is tamed by the same three things: what it is born like, ho).
@@ -270,4 +342,4 @@ Waits on the shared body and the animals' mind, and on each kept cattle being a 
 
 ## Sources
 
-The stored runs (99); `engine/wild.py`, `fuse.py`, `wild/kinds.py`; [herds_redesign.md](herds_redesign.md); [mind_and_body.md](mind_and_body.md); `docs/review/42_transport/taming_model.py`, `winning_over_model.py`.
+The stored runs (99); `engine/wild.py`, `fuse.py`, `wild/kinds.py`; [herds_redesign.md](herds_redesign.md); [mind_and_body.md](mind_and_body.md); `docs/review/42_transport/taming_model.py`, `winning_over_model.py`, `catching_model.py`; [wild_behaviour.md](wild_behaviour.md) §4.4.
