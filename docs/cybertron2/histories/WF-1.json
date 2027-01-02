@@ -1,0 +1,60 @@
+{
+ "thread": "WF-1",
+ "aim": "To close each person's body and mind off from the rest of the engine, so that other code tells them what happened or asks them a question, and never opens them. The engine is the program that runs the world.",
+ "read_to": [
+  "2027-01-02 07:27",
+  "b7232ee6"
+ ],
+ "chapters": [
+  {
+   "title": "Closing the body and mind without changing play",
+   "for": "Any code could open a person's body or mind, so adding an illness meant edits everywhere. The aim was to find every way in and out, agree one interface with Zach, and move the code behind it with play unchanged.",
+   "changed": "The body, skill and the mind each have one way in and out, checked by tests. A trial illness needed edits only in the body's folder. Results of acts carry facts beside their words.",
+   "moved_on": "",
+   "start_key": [
+    "2027-01-02",
+    "DF-3"
+   ],
+   "from": "2027-01-02",
+   "decisions": [
+    {
+     "chose": "Named calls for what happens, and one list of looks for what is plain to see",
+     "instead": "one stream of happenings that body and mind listen to, or everything looked up when a message is written",
+     "entry": "DG-1",
+     "why": "Most of a morning message is read straight from the world and was never sensed, so an interface for sensing alone would have covered the small part.",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "A death is recorded always, and learned of by where and how it happened",
+     "instead": "announcing every death to the household, which this session had recommended",
+     "entry": "DG-3",
+     "why": "Zach: one far off has to be discovered. An older decision already said so and had been missed.",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "The looks are a checked list, and fields stay on the saved record behind the calls",
+     "instead": "a call for every look, and moving the fields into new stores",
+     "entry": "",
+     "why": "Both would have changed the saved world or every writer of messages and gained nothing in play.",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "An act's result is a record that is not a string",
+     "instead": "a string with facts attached",
+     "entry": "",
+     "why": "A string would have let the old reading of sentences go on unseen.",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "by": "bodymind",
+   "written": "2027-01-02",
+   "to": "2027-01-02",
+   "count": 20
+  }
+ ],
+ "before": 0
+}
