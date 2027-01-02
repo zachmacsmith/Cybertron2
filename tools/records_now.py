@@ -203,17 +203,18 @@ def cmd_plans(c, t) -> int:
 def lines(c, t) -> list:
     import records_history as Y
     import records_overruled
-    items, h, guess = R.load_items(), Y.load(t), Y.guessed()
+    import records_sort
+    items, h = R.load_items(), Y.load(t)
     gone = records_overruled.overruled_by(items)
     title, state, why, nxt = c.execute("select title, state, why, next from threads where id=?", (t,)).fetchone()
     flying, files = in_flight(c, t)
     out = [f"{_short(title, 120)} ({t}): {state}, {why}", "", *(["In flight:", *flying] if flying else ["In flight: nothing, no code of this thread is off main and no open pull request names it"])]
 
     def mine(kind):
-        return [i for i, in c.execute("select e.id from entries e join entry_threads t on t.entry=e.id where t.thread=? and e.type=? order by e.at desc", (t, kind)) if i in items]
+        return [i for i, in c.execute("select id from entries where type=? and id in (select entry from entry_threads where thread=? union select entry from sorted where thread=?) order by at desc", (kind, t, t)) if i in items]
 
     def line(i, more=""):
-        return f"- {_short(R.title_of(items[i]), 100)} ({i}{', by a guess' if i in guess else ''}){more}"
+        return f"- {_short(R.title_of(items[i]), 100)} ({i}){records_sort.mark(i)}{more}"
 
     def still(kind):
         return [i for i in mine(kind) if not R.is_closed(items[i])]
@@ -239,7 +240,7 @@ def lines(c, t) -> list:
 
     def few(head, ids, more):
         if ids:
-            out.extend(["", f"{head} ({len(ids)}): " + "; ".join(f"{_short(R.title_of(items[i]), 60)} ({i}{', by a guess' if i in guess else ''})" for i in ids[:3]) + (f"; the rest: open {t} {more}" if len(ids) > 3 else "")])
+            out.extend(["", f"{head} ({len(ids)}): " + "; ".join(f"{_short(R.title_of(items[i]), 60)} ({i}){records_sort.mark(i)}" for i in ids[:3]) + (f"; the rest: open {t} {more}" if len(ids) > 3 else "")])
     if h:
         s = h["chapters"][-1]
         out += ["", f"Under way, chapter {len(h['chapters'])}, {s['title']}: " + " ".join(re.split(r"(?<=[.!?])\s+", Y.para(s))[:2])]
@@ -248,7 +249,7 @@ def lines(c, t) -> list:
     live.sort(key=lambda i: -near.get(i, 0))                  # the rest stay newest first
     if live:
         out += ["", f"Zach decided, and it holds ({len(live)}):"]
-        out += [f"- {_short(R._body_md(items[i]) or R.title_of(items[i]), 110)} ({i})" + (" [holds in part: open it]" if i in gone else "") + (" [built in the files in flight]" if i in near else "") for i in live[:3]]
+        out += [f"- {_short(R._body_md(items[i]) or R.title_of(items[i]), 110)} ({i})" + records_sort.mark(i) + (" [holds in part: open it]" if i in gone else "") + (" [built in the files in flight]" if i in near else "") for i in live[:3]]
         if len(live) > 3:
             out.append(f"- {len(live) - 3} more: open {t} links")
     few("Threads under it", [k for k, in kids if k in items], "links")
@@ -258,6 +259,9 @@ def lines(c, t) -> list:
     want = records_pins.wanted(t, items)
     if want:
         out += ["", want[0].upper() + want[1:]]
+    late = c.execute("select count(*) from sorted where thread=?", (t,)).fetchone()[0]
+    if late:
+        out += ["", f"Sorted here afterwards by a model: {late}. Marked where shown, and nothing is worked out from them: open {t} entries"]
     if nxt:
         vs, ps = versions(c, t), plans(c, t)
         at = vs[-1][0] if vs and vs[-1][1] == nxt else ""
