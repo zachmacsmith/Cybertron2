@@ -1,0 +1,122 @@
+[
+ {
+  "id": 1,
+  "answer": "false alarm",
+  "bug": null,
+  "title": "Amounts carried are shown rounded down to a tenth",
+  "cause": "The message prints goods with show(), which floors to one decimal on purpose; the ledger keeps the full figure. Nothing is missing. (The part of this where under a tenth reads as 0, e.g. 0.09 cord, is the 'very small amounts are shown as zero' wording already noted in BC-33.)",
+  "where": "engine/world.py:65-66 (show); compare show_fine, world.py:69",
+  "sure": "middling",
+  "evidence": "22.599->22.5, 0.27->0.2, 0.09->0 are all floor(10x)/10. Rebuilding hands from the journal for run 11, days 1-60: 14266 told amounts equal the floored ledger figure (1742 of them shown as 0); 348 did not match and 4224 could not be compared, and those I looked at came from my rebuild not having starting or gear stocks right. I did not check every one of the 7071 breaks."
+ },
+ {
+  "id": 2,
+  "answer": "new",
+  "bug": null,
+  "title": "The fourth and later private words of one reply are dropped without a word to the sender",
+  "cause": "talk() reads only the first three entries of \"tell\" ([:MAX_SAY]) and discards the rest with no refusal. People are told their daily number of private messages (up to 6) but never that one reply carries only three. The cap itself is in the spec (speech.md, 3 of each kind in one step); the silence breaks D4-126. Not BC-26 (the evening not saying how many are left): here messages remain and are not charged.",
+  "where": "engine/run.py:319 (MAX_SAY = 3, run.py:29); the same slice for say at run.py:301 and in the evening at evening.py:135; what people are told: core.py:97",
+  "sure": "high",
+  "evidence": "Run 10 day 1, Henry sent 4 tells with a limit of 4; the word to Rose never arrived, his next message says '1 private messages left', and neither his results nor the prompt mention it. Every over-long reply in the morning loses exactly the words past the third."
+ },
+ {
+  "id": 3,
+  "answer": "new",
+  "bug": null,
+  "title": "A weir (any monument) has a goods store people can put things in, without limit",
+  "cause": "Every building, monuments included, is given a stock container when made, and the acts that put goods in a building (move, give/leave) check only the right to use it, never that it is a monument. Monuments are exempt from floor space, so the store is also bottomless.",
+  "where": "engine/world.py:331 (_new_building gives every building a stock); engine/verbs.py:2050-2062 (_store_here) and 2473 (_into_store): no monument check; buildings.py:23-25 (exempt)",
+  "sure": "high",
+  "evidence": "Run 10 day 31: 'You put 20 hot-smoked fish into the weir (it holds 35)'; later 70 fish, firewood, timber and 14 wicker traps, and goods are taken out again and used from 'the weir's store'. Run 12 day 33: 17 firewood and 9.9 withies. These go to stock:fisher_weir, not to the weir's traps (a separate set thing, T11). The engine elsewhere says a monument has no room (verbs.py:1529, 1787)."
+ },
+ {
+  "id": 4,
+  "answer": "false alarm",
+  "bug": null,
+  "title": "Serious damage takes one to three levels in a night by design",
+  "cause": "_wear_night has two chances: minor wear (one level) and serious damage, which takes as many levels as its cause is severe. Odds for wattle with a mild cause: 0.8 one level, 0.2 two.",
+  "where": "engine/night.py:793-855 (serious branch 837-847); engine/data.py:938-948 (wear.take)",
+  "sure": "high",
+  "evidence": "Fisher House (id croft_house) goes from level 5 to 3 at d13.night in all five runs, through the ordinary set of level and 'broke' {level: 3, by: []}. The same in each run because the draw is keyed by seed, day and building. The data comment says 'serious damage as many as its cause is severe'."
+ },
+ {
+  "id": 5,
+  "answer": "false alarm",
+  "bug": null,
+  "title": "The whole act was refused, and she was told why",
+  "cause": "No company could come of it because the weir itself was refused before companions are read: a weir needs a river and Saltmouth Water is a brook. The rule looks for words about the company and misses the refusal.",
+  "where": "engine/verbs.py:1465-1468 (_monument: the river check comes before the 'with' names)",
+  "sure": "high",
+  "evidence": "Run 10 day 6, Elena's evening: 'Refused: build: fish weir is built across a river: at a place of water on a river here (listed 4 times; tried once, not again)'."
+ },
+ {
+  "id": 6,
+  "answer": "new",
+  "bug": null,
+  "title": "One who is given goods and leaves the same day is never told of the gift",
+  "cause": "A gift is told only by the day's noticing, which is read at the place where the receiver stands in the evening. One who set off in the morning is by then at another place or on the road, so the event at the old place is not read. One who sets off at nightfall has it noticed, but gets no evening message, and the night's second noticing pass blanks the record before the morning.",
+  "where": "engine/perceive.py evening() (reads facts(here) at the present node; resets today to _blank() on each pass); engine/run.py evening step and the second PC.evening in the night step; engine/evening.py who_is_called (skips those leaving); the gift: verbs.py:2431-2435",
+  "sure": "high",
+  "evidence": "Gifts in the work step over runs 10-14: of about 1,313 to people who stayed, 3 were not told (2 of them to children); of about 161 to people who departed that day, 121 were not told. Example Thomas, run 10 day 23: set off from Westvale in the morning, was at Ashby by evening, Roger's tool was given at Westvale; neither the evening nor the next morning mentions it."
+ },
+ {
+  "id": 7,
+  "answer": "known",
+  "bug": "BC-38",
+  "title": "Hungry people are not told a household rule kept the food back",
+  "cause": "The Reeves' rule 'at least 4 grain not eaten' held the food back, and the meal line blamed the even split instead of naming the rule. Why so much was held is a second registered fault, BC-39: 'grain' is read as the kind (grain, beans, ...) and the floor was kept for each good, so 4 beans were held as well as the grain. Both are marked gone in 0.1.1; m1b ran an older commit.",
+  "where": "fixed code: engine/night.py _meal_record ('kept back' now comes before 'shared out'); engine/book.py:1070-1088 (_floor_of, says what it did before v0.2.1)",
+  "sure": "middling",
+  "evidence": "Day 40: rule 1 in Robert's evening message is 'at least 4 grain not eaten'; that night beans were eaten from 4.2 down to 4.0 and no further, grain (3.9) not at all, and Robert and Simon missed a meal, told 'shared out evenly, and there was not enough'. Robert's share fits a food total that leaves out the grain and 4 of the beans. The same store and rule stand behind the later hungry days. Unsure only whether to name BC-38 (not told) or BC-39 (too much kept): both are at work."
+ },
+ {
+  "id": 8,
+  "answer": "known",
+  "bug": "BC-12",
+  "title": "Deaths by beasts, poison, childbirth and the road make no death event",
+  "cause": "The starvation death writes its event only if the place is a village node; for one on the road 'die' is applied and nothing else. BC-12 covers hunger on the road.",
+  "where": "engine/night.py starvation block ('if place in s[\"nodes\"]: w.event(... \"death\" ...)'); world.py:925 (p_die writes no event)",
+  "sure": "high",
+  "evidence": "Runs 10-14: all 10 starvation deaths with no event were on a road, and all 333 starvation deaths at a village have one."
+ },
+ {
+  "id": 9,
+  "answer": "new",
+  "bug": null,
+  "title": "A guest who chose a house and found no free bed sleeps outdoors and is not told why",
+  "cause": "A guest needs a free bed (D2-165), so being left out is the rule; the fault is the silence. sleeping_places drops the choice without recording a reason, and the morning says only 'You slept out, with no roof over you'. Breaks D4-126. Not BC-6: that is a member of the house losing the right to its floor because they named it; mending that would leave this as it is.",
+  "where": "engine/night.py:391-433 (sleeping_places: a chosen place with no free bed falls through to None, no reason kept); engine/run.py night_lines ('You slept out')",
+  "sure": "middling",
+  "evidence": "Run 10 day 25, Ancel: 'You mean to sleep at Fisher House tonight, if a bed is free', the head Stephen said 'you and Martin are welcome here', next morning only 'You slept out, with no roof over you'. In all about 100 such mornings in runs 10-14 I found one with any word about beds. The act's 'if a bed is free' is a warning beforehand, not a reason. BC-6 does mention the missing reason for members, so the owner may prefer to fix both lines together. I did not prove for every case that full beds, not a door, was the reason."
+ },
+ {
+  "id": 10,
+  "answer": "new",
+  "bug": null,
+  "title": "The even split counts the house's food as raw when the first member by name slept without a fire",
+  "cause": "even_shares adds up each store once, at its worth to the first member in name order who can reach it. If that one slept outdoors with no fire, grain counts 0.2 instead of 0.7 and beans 0 instead of 0.6, so a full store looks short and everyone is put on a part ration, and told there was not enough.",
+  "where": "engine/night.py:670-685 (even_shares: 'if cid in seen' with worth() using that member's hearth)",
+  "sure": "high",
+  "evidence": "Run 13 day 37: Bennet, first by name of the Carpenters, slept out (no bed, as BC-6) while Carpenter House's fire was lit. Store at the meal about 3.7 meat, 12.4 grain, 22.3 beans: raw worth about 3.7-3.9 against a need of about 4, which gives the 0.94 share Ranulf ate (1.22 grain); at a fire it is worth over 20. Ranulf and others missed meals with 22.3 beans and 9.6 grain left. No keep rule was in force, so not BC-38 or BC-39."
+ },
+ {
+  "id": 11,
+  "answer": "new",
+  "bug": null,
+  "title": "One who becomes head (or stops being head) loses their own written memory when their model changes",
+  "cause": "Worlds with seat_models change a person's model at dawn when the headship passes. The memory mode is read from the model: Haiku keeps a list of memories ('own'), others one rewritten memory ('memory'). The opening shows only the store of the present mode, and nothing carries the other over, so everything they wrote before vanishes, not only the last night's.",
+  "where": "engine/memory.py:57-64 (mode_for, by model); engine/prompt.py:949-966 (_memory_sections shows one store or the other); the switch: engine/life.py:143-167 (seat_models)",
+  "sure": "high",
+  "evidence": "Odo, run 10: wrote 131 words on d35 as Haiku, model set to Opus 5.5 at d36.dawn, and the d36 opening has no memory section at all though six memories stood there on d33. Over runs 10-14 all 38 memories that did not come back had a model change between writing and the next opening; of some 9,700 with no change none was lost. Near BC-28 (childhood lines hidden in rewrite mode, same function) but a different loss."
+ },
+ {
+  "id": 12,
+  "answer": "known",
+  "bug": "BC-24",
+  "title": "A private answer mostly never reaches the person who asked",
+  "cause": "Words sent in the evening's answer round go into the hearer's 'heard' marked as direct, but the hearer is not asked again that night, and the next morning leaves direct words out as 'answered at the time' unless a new stretch opens. BC-24's note names this evening path. A smaller part are words refused for the daily limit (the sender is told; compare BC-26).",
+  "where": "engine/prompt.py:593 (_yesterday_record drops PC.DIRECT); engine/evening.py:142-146; run.py evening_step (the second round's box 'late' is shown to nobody)",
+  "sure": "high",
+  "evidence": "Runs 10-14, evening words: in the answer round about 2,680 sent words were lost on ordinary mornings where no limit refusal is involved, against 2 lost when the next morning was an opening; in the first round nearly all arrive, and most of those lost go with a 'you have sent your private messages' refusal. Example Adam to Nicholas, run 10 day 1, was an answer-round word."
+ }
+]

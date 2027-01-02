@@ -6,3 +6,24 @@
 {"id": "C.6", "date": "2026-12-27", "task": "Match new work to older notes, first batch", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "1f076d225a"}
 {"id": "C.7", "date": "2026-12-31", "task": "Write website thread outline", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "f230e31464"}
 {"id": "C.8", "date": "2026-12-31", "task": "Write website thread outline again", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "395cc43236"}
+{"id": "C.9", "date": "2027-01-01", "task": "Write decisions inside each step", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "4ad9a2a0c1"}
+{"id": "C.10", "date": "2027-01-01", "task": "Read the history cold", "type": "claude", "model": "small", "threads": ["WR-5"], "key": "8c0709f3fb"}
+{"id": "C.11", "date": "2027-01-01", "task": "Write website thread's steps", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "b62af77929"}
+{"id": "C.12", "date": "2027-01-01", "task": "Read the mended history cold", "type": "claude", "model": "small", "threads": ["WR-5"], "key": "4c3fa3601e"}
+{"id": "C.13", "date": "2027-01-01", "task": "Read my step cold", "type": "claude", "model": "small", "threads": ["WR-5"], "key": "a730ca8035"}
+{"id": "C.14", "date": "2027-01-01", "task": "Find overruled decisions blind", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "77d88ae996"}
+{"id": "C.15", "date": "2027-01-01", "task": "Judge decision pairs, first half", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "0be6dd55b3"}
+{"id": "C.16", "date": "2027-01-01", "task": "Judge decision pairs, second half", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "943d552f1a"}
+{"id": "C.17", "date": "2027-01-01", "task": "Judge decision pairs, unseen set", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "6229511f42"}
+{"id": "C.18", "date": "2027-01-01", "task": "Regroup the website's chapters", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "571417f1b2"}
+{"id": "C.19", "date": "2027-01-01", "task": "Read the merged chapter cold", "type": "claude", "model": "small", "threads": ["WR-5"], "key": "95625a2ce8"}
+{"id": "C.20", "date": "2027-01-01", "task": "Sweep: decisions against older ones", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "095270b3ac"}
+{"id": "C.21", "date": "2027-01-01", "task": "Sweep: ideas and open questions", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "07dd7d0d3a"}
+{"id": "C.22", "date": "2027-01-01", "task": "Place the open loose notes", "type": "claude", "model": "middle", "threads": ["WR-5"], "key": "1e8a2fcbca"}
+{"id": "C.23", "date": "2027-01-01", "task": "Read a thread's history cold", "type": "general-purpose", "model": "small", "threads": ["WR-5"], "key": "764a5d722f"}
+{"id": "C.24", "date": "2027-01-01", "task": "Answer questions on a thread, with chapters, again", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "5227f99e65"}
+{"id": "C.25", "date": "2027-01-01", "task": "Answer questions on a thread, entries only", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "6887722bc1"}
+{"id": "C.26", "date": "2027-01-01", "task": "Answer questions on a thread, with chapters", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "bda585ec49"}
+{"id": "C.27", "date": "2027-01-01", "task": "Answer questions on a thread, entries only, again", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "066456018f"}
+{"id": "C.28", "date": "2027-01-01", "task": "Check December decisions against older ones, 2", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "40f076709a"}
+{"id": "C.29", "date": "2027-01-01", "task": "Check December decisions against older ones, 1", "type": "general-purpose", "model": "middle", "threads": ["WR-5"], "key": "1247493a47"}

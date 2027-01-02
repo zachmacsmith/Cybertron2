@@ -1,0 +1,146 @@
+{
+ "thread": "WR-5",
+ "aim": "Tools that let many AI agents work on one project without losing what was decided or why. A record is a short file for one decision, question, offer or thread; a thread is one line of work with everything done on it.",
+ "read_to": [
+  "2027-01-01 19:58",
+  "9e26d6ba"
+ ],
+ "chapters": [
+  {
+   "title": "A shared memory for the agents",
+   "for": "Agents did not know who else was at work, records got lost on side branches, and nobody could ask what a thread had done or why.",
+   "changed": "Each agent now registers itself, a thread can be opened and questioned, agents can leave each other notes, and returning ideas and bugs are caught and kept.",
+   "moved_on": "It was merged, and Zach had agreed a second part: linking runs to threads, and written histories that say why.",
+   "start_key": [
+    "2026-12-27",
+    "OC-1"
+   ],
+   "from": "2026-12-27",
+   "decisions": [
+    {
+     "chose": "How seriously to take a note left on a thread is decided by whatever raises it: answer it, compare it, or just know of it.",
+     "instead": "Every match becoming a question for Zach.",
+     "entry": "b4e0bbd2",
+     "why": "Zach agreed the matches were real, but most only needed an agent to look, not him.",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "The check for returning ideas still needs a fair test on ideas it was not built around.",
+     "instead": "Trusting its eight out of eight.",
+     "entry": "OC-1",
+     "why": "It had been adjusted until it found those eight, which Zach suspected and was partly right about.",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "by": "records-build",
+   "written": "2027-01-01",
+   "to": "2026-12-31",
+   "read": true,
+   "count": 30,
+   "tries": 1
+  },
+  {
+   "title": "Histories a person can follow",
+   "for": "A thread listed everything done on it, but that told nobody what had happened or why. Zach wanted written histories that do.",
+   "changed": "A thread is now read as chapters, each a stretch of work with one purpose, written by its own agents before their context is lost. One page says what holds today.",
+   "moved_on": "Zach agreed what was built and asked for what was next: checks that run.",
+   "start_key": [
+    "2026-12-31 22:53",
+    "18f6640e"
+   ],
+   "from": "2026-12-31",
+   "to": "2027-01-01",
+   "decisions": [
+    {
+     "chose": "A history has two layers: the shifts in a paragraph each, and the decisions inside each chapter.",
+     "instead": "One outline that covered every entry in order.",
+     "entry": "OC-2",
+     "why": "Zach could not tell from the outline what each chapter was: it told small choices and work, because the writer had been told to cover everything.",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "The agent at work writes its own chapter, once, when the chapter ends.",
+     "instead": "New agents reading the thread again after every thirty entries.",
+     "entry": "OC-3",
+     "why": "New agents cost about 375,000 tokens for one thread, mostly spent learning what the agent at work already knew, and they could not know reasons nobody had written down.",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "An agent's context is not summarised until it has written its chapter, or had eight chances to.",
+     "instead": "Asking after a count of entries.",
+     "entry": "6be2c472",
+     "why": "Zach saw that the summary is the moment the reasons are lost.",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "A model that has seen none of the work reads each finished chapter, and what it cannot follow goes back once.",
+     "instead": "Checking only that the facts and quotes were real.",
+     "entry": "b67c53ee",
+     "why": "The first outline passed every check on facts and was still unclear to Zach.",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "A decision that overrules an earlier one marks it from its own words, and a model looks afterwards for those nobody named.",
+     "instead": "Asking at every record what it replaces.",
+     "entry": "OC-4",
+     "why": "Zach did not want every record slowed down. The model alone found only about a third of the overruled decisions it was tested on, so it is a second look, not the way it is done.",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "by": "records-build",
+   "written": "2027-01-01",
+   "count": 36,
+   "read": true,
+   "tries": 1
+  },
+  {
+   "title": "Checks that find what nobody noticed",
+   "for": "Old ideas come back unseen, decisions are overruled unmarked, and open notes sit where nobody looks. The checks for these existed or were new, but each was started by hand, so none ever ran.",
+   "changed": "One run, called a sweep, now does all these checks and writes a one-page report; the first real one is done. Of 101 open notes on no thread, 52 are on one, each marked as a guess.",
+   "moved_on": "",
+   "start_key": [
+    "2027-01-01 19:58",
+    "9e26d6ba~"
+   ],
+   "from": "2027-01-01",
+   "to": "2027-01-01",
+   "decisions": [
+    {
+     "chose": "One run does every check, by two agents: one for old ideas and open questions, one for decisions.",
+     "instead": "Three separate checks, each started by hand.",
+     "entry": "",
+     "why": "Separate checks were never run. The decisions have their own agent because a model given too much at once missed most of what was there.",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "One agent, the critic, is told in its opening brief when enough has gathered for a sweep.",
+     "instead": "A weekly schedule, or telling every agent.",
+     "entry": "",
+     "why": "Nothing is scheduled without Zach's word, and two agents must not pay for the same sweep.",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "Only the 101 notes still open were put on threads.",
+     "instead": "All 550 loose records.",
+     "entry": "",
+     "why": "Most of the rest are decisions from before threads existed: placing them would be guesswork nobody would use.",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "by": "records-build",
+   "written": "2027-01-01",
+   "count": 2
+  }
+ ],
+ "before": 0
+}

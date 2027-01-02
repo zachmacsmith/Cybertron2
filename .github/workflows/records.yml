@@ -6,9 +6,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-concurrency:
-  group: records
-  cancel-in-progress: false
+# No concurrency group: in one, GitHub drops a waiting run when a later push comes, and that push's commits were then never looked at (WR-8).
 permissions:
   contents: write
 jobs:
@@ -58,4 +56,6 @@ jobs:
           git add -A
           if git diff --cached --quiet; then echo "vault unchanged"; exit 0; fi
           git commit -q -m "vault: rebuilt from main ${GITHUB_SHA::7}"
+          # Runs may overlap: only the one on main's newest commit writes the vault, which is built whole each time.
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then echo "main has moved: the later run writes it"; exit 0; fi
           git push -q origin vault

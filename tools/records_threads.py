@@ -32,6 +32,8 @@ ID = re.compile(r"\b(" + R.ID_RE + r")\b")
 SKIP = re.compile(r"docs/cybertron2/(OPEN|WORK|DECISIONS)\.md$|docs/coord/BOARD\.md$|docs/cybertron2/items/")
 DONE = re.compile(r"(?i)^\W*(?:all )?(?:done|finished|complete[d]?|nothing left)\b(?!\s*(?:when|if|once|:?\s*nothing))")
 
+GUESSED = " [on this thread by a model's guess]"
+
 SCHEMA = """
 create table entries(id text primary key, at text, thread text, type text, line text, text text, placed text, agent text,
                      on_main int, commits text);
@@ -48,7 +50,8 @@ create table flags(id text primary key, on_id text, about text, kind text, line 
 create virtual table search using fts5(id, kind, title, text);
 """
 FIELDS = """entries: one row per thing that happened. id is a commit's first 8 characters or an item's id; type is build, fix, check, design,
-  decision, run, record, upkeep, or for items thread, ask, offer, deferred, conflict; placed is trailer, subject, files (a guess), item or none
+  decision, run, record, upkeep, for items thread, ask, offer, deferred, conflict,
+  and for a run on the Hub published run (its id is its name); placed is trailer, subject, files (a guess), item, run, run guessed or none
 entry_threads: every thread an entry is on.   files: how is A, M or D.   changes: what a commit set in an item (state, next, by)
 items: every item on any branch; branch is empty for those here; fields is the whole head as JSON (json_extract(fields,'$.source'))
 links: src, edge, dst (parent, waits_on, relates, decides, replaces, ...)
@@ -62,6 +65,10 @@ def _stamp() -> str:
     d = os.path.join(R.ROOT, "docs", "cybertron2", "flags")
     st = [os.stat(os.path.join(f, n)) for f in (R.ITEMS, d) if os.path.isdir(f) for n in os.listdir(f)]
     import hashlib
+    import records_history
+    import records_runs
+    st += records_history.stamp()
+    st += [os.stat(f) for f in records_runs.FILES if os.path.exists(f)]
     raw = R.git("for-each-ref") + R.git("rev-parse", "HEAD") + str(R.TODAY) + str((len(st), sum(s.st_size for s in st), max(s.st_mtime_ns for s in st))) \
         + str(os.path.getmtime(os.path.abspath(__file__)))
     return hashlib.sha1(raw.encode()).hexdigest()
@@ -161,8 +168,13 @@ def build(c):
     of = {h: r for r in rows for h in r["commits"]}
     # placing: trailer, subject, files
     votes: dict = {}
+    import records_history
+    put = records_history.moved()
     for r in rows:
         r["placed"] = "trailer" if r["threads"] else "none"
+        right = next((put[h[:8]] for h in r["commits"] if h[:8] in put), "")
+        if right:                                             # filed wrong, and put right by hand (records place)
+            r["threads"], r["placed"] = [right], "trailer"
         if not r["threads"]:
             ids = [i for i in ID.findall(r["subj"]) if i[0] == "W"]
             if ids:
@@ -210,15 +222,21 @@ def build(c):
     changes = [(e, when[e], i, f, v) for e, d in ch.items() if len({i for i, _ in d}) <= BULK for (i, f), v in d.items()]
     # the items, each an entry on its parent thread
     links = []
+    guess = records_history.guessed()
     for i, it in items.items():
         for e in R.EDGES:
             links += [(i, e, o) for o in R.as_list(it.get(e))]
-        links += [(i, "fixes", b) for b in R.as_list(it.get("fixes"))]
+        links += [(i, e, b) for e in ("fixes", "fulfils") for b in R.as_list(it.get(e))]
         up = [i] if it.get("kind") == "thread" else [p for p in R.as_list(it.get("parent")) if p[:1] == "W"]
+        by_guess = not up and it.get("kind") != "thread" and guess.get(i)
+        up = [by_guess] if by_guess else up
         day = str(it.get("created") or R.iso(str(it.get("started", ""))) or R.iso(str(it.get("date", ""))) or "")
-        ents.append((i, day, (up or [""])[0], "decision" if it.get("kind") == "decision" else it.get("kind", ""), R.title_of(it), "", "item",
+        ents.append((i, day, (up or [""])[0], "decision" if it.get("kind") == "decision" else it.get("kind", ""), R.title_of(it) + (GUESSED if by_guess else ""), "", "item",
                      it.get("owner", ""), int(not it["_branch"]), "[]"))
         et += [(i, t) for t in up]
+    import records_runs
+    es, ts = records_runs.entries()
+    ents, et = ents + es, et + ts
     c.executemany("insert into entries values(?,?,?,?,?,?,?,?,?,?)", ents)
     c.executemany("insert into entry_threads values(?,?)", et)
     c.executemany("insert into files values(?,?,?)", fl)
@@ -239,10 +257,10 @@ def build(c):
     # the threads: also those only a commit names
     names = {t for _, t in et} | {i for i, it in items.items() if it.get("kind") == "thread"}
     first_last = {t: (a, b, n) for t, a, b, n in c.execute(
-        "select t.thread, min(e.at), max(e.at), count(*) from entry_threads t join entries e on e.id=t.entry group by 1")}
+        "select t.thread, min(nullif(e.at, '')), max(e.at), count(*) from entry_threads t join entries e on e.id=t.entry group by 1")}
     # its last work: what it opened, a commit naming it and no other, not a bulk edit
     work = {t: w for t, w in c.execute("select t.thread, max(e.at) from entry_threads t join entries e on e.id=t.entry "
-                                       "where e.placed!='item' and e.type!='upkeep' group by 1")}
+                                       "where e.placed!='item' and e.type not in ('upkeep', 'published run') group by 1")}
     closed_at = {i: a for i, a in c.execute("select item, max(at) from changes where field='state' and value in "
                                             "('done','closed','dropped') group by 1")}
     rowsT, got, under = [], {}, {}
@@ -331,7 +349,7 @@ def cut(s, n) -> str:
 def row(e, n=130) -> str:
     """id, when, type, line; ~ marks a placing that was guessed."""
     i, at, typ, line, placed = e
-    return f"  {at[5:10]} {i:<9}{'~' if placed == 'files' else ''}{typ}: {cut(line, n)}"
+    return f"  {at[5:10]} {i:<9}{'~' if placed in ('files', 'run guessed') else ''}{typ}: {cut(line, n)}"
 
 
 ROW = "e.id, e.at, e.type, e.line, e.placed"
@@ -349,11 +367,16 @@ def resolve(c, x) -> tuple:
         r = c.execute("select id from entries where commits like ? or id like ?", (f'%"{x[:8]}%', x[:8] + "%")).fetchone()
         if r:
             return "entry", r[0]
+    if c.execute("select 1 from entries where id=? and type='published run'", (x,)).fetchone():
+        return "run", x
     d = R._doc_key(x, R.load_docs()) or (x if x in R.load_docs() else None)
     return ("doc", d) if d else ("", x)
 
 
-def cmd_open(x, depth="page") -> int:
+def cmd_open(x, depth="page", rest=()) -> int:
+    if x == "offers":
+        import records_now
+        return records_now.cmd_offers()
     c = db()
     what, i = resolve(c, x)
     if not what:
@@ -362,6 +385,15 @@ def cmd_open(x, depth="page") -> int:
     if what == "flag":
         import records_flags
         return records_flags.cmd_flags(i)
+    if what == "run":
+        import records_runs
+        return cap(records_runs.page(i), "")
+    if depth in ("chapters", "chapter", "now", "plans", "threads"):
+        if what != "thread":
+            print(f"{x} is no thread: only a thread has {depth}")
+            return 1
+        import records_history
+        return records_history.cmd_read(i, depth, list(rest))
     if depth == "links":
         return cap([f"  {e:<10}{d}  {cut(_title(c, d), 90)}" for e, d in c.execute("select edge, dst from links where src=?", (i,))]
                    + [f"  {e + ' of':<13}{s}  {cut(_title(c, s), 90)}" for s, e in c.execute("select src, edge from links where dst=? order by src", (i,))]
@@ -386,7 +418,7 @@ def cmd_open(x, depth="page") -> int:
     if depth == "entries":
         es = c.execute(f"select {ROW} from entries e join entry_threads t on t.entry=e.id where t.thread=? order by e.at desc", (i,)).fetchall()
         return cap([f"{i}: {len(es)} entries, newest first"] + [row(e, 100) for e in es],
-                   f"All: records sql \"select at, id, type, line from entries where thread='{i}' order by at\"")
+                   f"All: open {i} entries all", 10 ** 6 if "all" in rest else WORDS)
     return _open_thread(c, i)
 
 
@@ -424,6 +456,13 @@ def _open_thread(c, i) -> int:
     if dec:
         out.append(f"  decided ({len(dec)}): " + "; ".join(f"{cut(d[1], 80)} ({d[0]})" for d in dec[:3]) + (" ..." if len(dec) > 3 else ""))
     es = c.execute(f"select {ROW} from entries e join entry_threads t on t.entry=e.id where t.thread=? and e.id!=? order by e.at", (i, i)).fetchall()
+    import records_history
+    told = records_history.standing(c, i)
+    if told:
+        out.append(f"  {told}")
+    pub = [e[0] for e in es if e[2] == "published run"]
+    if pub:
+        out.append(f"  published runs ({len(pub)}): {', '.join(pub[:3])}{' ...' if len(pub) > 3 else ''}; what each was: runs {i}")
     st = stretches(es)
     if len(st) > 1:
         out.append(f"  history: {n} entries, {first[:10]} to {last[:10]}")
@@ -432,7 +471,7 @@ def _open_thread(c, i) -> int:
             out.append(f"    {s[0][1][5:10]} to {s[-1][1][5:10]} ({kinds}): from \"{cut(s[0][3], 60)}\" to \"{cut(s[-1][3], 60)}\"")
     out.append("  last entries:")
     out += [row(e, 95) for e in reversed(es[-6:])]
-    return cap(out, f"More: open {i} entries | links | full; open <entry id>; since --thread {i}")
+    return cap(out, f"More: open {i} entries | now | plans | chapters | threads | links | full; open <entry id>; since --thread {i}")
 
 
 def stretches(es, gap=4) -> list:
@@ -457,6 +496,11 @@ def _open_item(c, i) -> int:
             return cap(records_register.page(i, here), f"More: open {i} full | links")
     out = [f"{cut(title, 300)} ({i})", f"  {kind}, {state}" + (f" by {by}" if by else "") + f"; {owner}" + (f"; made {created}" if created else "")
            + (f"; only on the branch {branch}" if branch else "")]
+    if kind == "decision":
+        import records_overruled
+        stands = records_overruled.overruled_by({i: {"kind": kind, "state": state, "body": body}}).get(i)
+        if stands:
+            out.append(f"  ! {'NO LONGER HOLDS' if state == 'replaced' else 'HOLDS IN PART'}: {stands}")
     rest = R._body_md({"body": body, "title": title})
     if rest and rest != title:
         out.append("  " + cut(rest, 900))
@@ -467,7 +511,16 @@ def _open_item(c, i) -> int:
         out.append(f"  {e}: {cut(_title(c, d), 90)} ({d})")
     for s, e in c.execute("select src, edge from links where dst=? and (edge!='relates' or ?='deferred') limit 6", (i, kind)):
         out.append(f"  {'taken up by' if e == 'relates' else e.replace('_', ' ') + ' of'}: {cut(_title(c, s), 90)} ({s})")
-    n = c.execute("select count(*) from entries where placed!='item' and names(line || ' ' || text, ?)", (i,)).fetchone()[0]
+    import records_pins
+    want = records_pins.wanted(i, R.load_items())
+    if want:
+        out.append(f"  {want}")
+    if kind in ("offer", "deferred", "ask"):
+        import records_now
+        on = records_now.next_of(i)
+        if on or kind == "offer" and state == "open":
+            out.append("  the next step of: " + (", ".join(f"{cut(_title(c, t), 70)} ({t})" for t in on[:4]) or "no thread"))
+    n = c.execute("select count(*) from entries where placed!='item' and type!='published run' and names(line || ' ' || text, ?)", (i,)).fetchone()[0]
     return cap(out, f"{n} commits name it. More: open {i} full | links; why {i}")
 
 

@@ -168,11 +168,9 @@ def test_a_clash_is_said_and_the_commit_stands(repo):
     commit(work, "record WB-3: x\n\nAgent: builder\nThread: WB-3", **{"docs__review__zz_land__n.md": "theirs\n"})
     sh(work, "git", "push", "-q", "origin", "main")
     sh(work, "git", "checkout", "-q", "claude/feature")
-    os.makedirs(os.path.join(work, "docs/review/zz_land"))
-    open(os.path.join(work, "docs/review/zz_land/n.md"), "w").write("mine\n")
-    r = records(work, "tools/records.py", "commit", "-m", "a note", "--thread", "WB-3", "--type", "record",
-                "docs/review/zz_land/n.md")
-    assert r.returncode == 0 and "NOT ON MAIN YET" in r.stdout and "n.md" in r.stdout, r.stdout + r.stderr
+    commit(work, "record WB-3: a note\n\nAgent: builder\nThread: WB-3", **{"docs__review__zz_land__n.md": "mine\n"})
+    r = land(work)
+    assert r.returncode and "Merge main into this branch" in r.stderr and "n.md" in r.stderr, r.stdout + r.stderr
     assert "a note" in sh(work, "git", "log", "-1", "--format=%s")
     sh(work, "git", "fetch", "-q", "origin", "main")
     assert sh(work, "git", "show", "origin/main:docs/review/zz_land/n.md") == "theirs\n"
