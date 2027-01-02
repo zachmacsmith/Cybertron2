@@ -165,6 +165,35 @@ need them, and to stop if bees force a change to the shared code.
 experiments than to new features, and no run is waiting on them; noticing per sign (27) changes what people see, so it goes with the
 signs design; merging the other copies (26) waits for content, as designed.
 
+## What is still missing (2 Jan, after types, act results, needs, body, mind, public facts and plug-ins were pinned)
+
+Zach: "moving to rest of estructura. What else is missing?" The review session's reading; only the pins are his.
+
+**Not pinned, and now needed by what is:**
+- **People limited to what they sense, by a check (32; QA-45).** About 70 reads on the branch go round the gateway. With the mind a closed system this is its wall, so
+  the earlier "not proposed" no longer holds.
+- **Noticing drawn per sign (27).** One sequence of draws serves each person each day (`perceive.py:371` on), so adding a sign changes what else they notice. Every new
+  condition adds signs, so a fever would change unrelated behaviour and spoil a comparison of runs.
+- **One record of what the engine skips or defaults (34; QA-37).** About a dozen places swallow an error and carry on. Act results already bring the codes.
+
+**Pinned, with little or no design:**
+- **The act** (LF-4). Only the result's shape is sketched. Not designed: the order of checks (the person meant it, the body can, the world allows), what stops part-way, what
+  is used up on a failure.
+- **Time within the day** (LR-15). Needs, tiredness and act results all lean on it.
+- **Claims and society** (LE-1, L-174) against L-106, in the version after: the line between them is QA-18.
+
+**No plan that holds.** `overhaul_build_plan.md` still reads as its waves, which the branch did not follow. None says what finished means.
+
+**The branch is not on main.** 557 commits since 9 Dec. A trial merge on 2 Jan conflicts in two engine files and one deleted one, besides records, so it is still cheap.
+Waits on the six demonstrations (QA-98) and QF-1.
+
+**Redesigned elsewhere meanwhile.** Travel is moving to one-day roads with places between (WD-2), and boats and carts are designed (WD-1). Roads' inside should not be
+reworked in the overhaul, and a thing that moves, carries and can be boarded is a case the types must allow.
+
+**Can wait:** layers and signs between places, the player port, the experiment's layer, merging other copies, reacting within the day.
+
+**Order proposed:** land the branch; rewrite the plan; then types and the act designed together; body, mind and needs; time; claims last.
+
 ## 6. What could not be checked
 
 - Who wrote DA-19 to DA-22 (see `unconfirmed_rulings_2jan.md`).

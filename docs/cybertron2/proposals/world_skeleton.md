@@ -323,8 +323,8 @@ somewhat enclosed to editing that internal system itself". The review session's 
   signs to others, full state to analyses. The table and rules here add to that; [mind_and_body.md](mind_and_body.md) compares the two.
 - **In play, nothing outside asks which condition a person has** (analyses may). Work asks how much they can do, never whether they are wounded. What others know
   comes only as signs, so this agrees with public facts: what shows is public, the cause is not.
-- **Inside, conditions meet through a few shared amounts** (strength, reserves, warmth, and the like; open, since the overhaul's section 6
-  has each condition name its links instead), and do not name each other. A fever
+- **Inside, conditions meet through a few shared amounts** (strength, reserves, warmth, and the like; decided, DF-2, with a named
+  link only where really needed), and do not name each other. A fever
   lowers strength and raises the food needed; so does a wound; the two together need no rule. Otherwise every new disease must be written
   against all the others. A special pairing may be written inside the body where it truly matters.
 - **A disease has two halves.** What it does to a body is inside. How it travels (water, rats, closeness) is the world's: it ends in an
