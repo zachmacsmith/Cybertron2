@@ -2,8 +2,8 @@
 
 Read this before designing or building any world, scenario, benchmark arm or experiment batch. It collects what earlier runs taught,
 most of it learned by getting it wrong (review 26, 29b, 31, 33, 34, and above all the first bench-36 batch: docs/review/36c). The
-full designs are in docs/review/36_benchmark_scenarios.md (§4: societies by mechanics) and 36a (the 500-agent Realm); engine gaps in
-docs/engine_gaps.md.
+full designs are in docs/review/36_benchmark_scenarios.md in the Cybertron 1 repository (§4: societies by mechanics) and 36a (the 500-agent Realm); its engine gaps in
+docs/engine_gaps.md there. This engine's gaps are in the bug register and the deferred items (`records.py bugs`, `records.py area <area>`).
 
 ## 1. Leverage and dependence come first; names come last
 
@@ -79,6 +79,8 @@ belief, procedure, office and succession, an outside patron, exit, numbers.
 - Interviews: private vs public framing; null-arm detection is about 45% (a false-positive baseline).
 
 ## 7. Running batches (operations)
+
+(From Cybertron 1: the scripts named `cybertron/specs/bench36/...` are in that repository, not here. Publishing in this one follows D5-27.)
 
 - Launch with `cybertron/specs/bench36/launch.py` (manifest, concurrency cap, usage stop, resume). **Never start a second launcher
   while runs are live without adoption working** (36c 07:30: duplicate processes corrupted four runs).
