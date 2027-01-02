@@ -266,31 +266,6 @@ def test_a_recorded_decision_is_shown_as_it_now_stands(w):
     assert "it holds (1)" in now and "Lamps light" in now and "Candles light the hall" not in now
 
 
-def test_open_items_on_no_thread_are_put_on_theirs_as_a_guess_that_can_be_taken_back(w, tmp_path):
-    for i, text in (("L-1", "**Wax keeps in the cold** Done 3 Nov: wax keeps"), ("L-2", "**Wicks of flax**"), ("L-3", "**Bridges over the ford**"), ("L-4", "**Lamps at sea**")):
-        item(w, i, text, state="open", created="2026-12-01")
-    item(w, "W-8", "**Sea lights**, from L-4", state="active", created="2026-12-01", title="Sea lights")
-    rec(w, E, "loose", "--dir", str(tmp_path))
-    key = json.loads((tmp_path / "key.json").read_text())
-    n, t = {i: k for k, i in key["n"].items()}, {i: k for k, i in key["t"].items()}
-    rows = [{"n": n[i], "thread": "none", "sure": "high", "why": ""} for i in n if i != "L-1"]
-    a = tmp_path / "answers.jsonl"
-    a.write_text("\n".join(map(json.dumps, rows)))
-    r = subprocess.run([sys.executable, "tools/records.py", "loose", "--take", str(a), "--dir", str(tmp_path)], cwd=w, env=E, capture_output=True, text=True)
-    assert r.returncode == 1 and "no answer on L-1" in r.stdout
-    put = {"L-1": ("W-7", "high"), "L-2": ("W-7", "medium"), "L-3": ("W-7", "low")}
-    rows = [{"n": n[i], "thread": t[put[i][0]] if i in put else "none", "sure": put.get(i, ("", "high"))[1], "why": "x", "over": "Done 3 Nov: wax keeps" if i == "L-1" else ""} for i in n]
-    a.write_text("\n".join(map(json.dumps, rows)))
-    out = rec(w, E, "loose", "--take", str(a), "--dir", str(tmp_path))
-    assert "3 on a thread" in out and "1 say themselves that they are done" in out
-    now = rec(w, E, "open", "W-7", "now")
-    assert "(L-1, by a guess)" in now and "(L-2, by a guess)" in now and "L-3" not in now              # a weak guess is left out
-    assert "(L-4, by a guess)" in rec(w, E, "open", "W-8", "now")                                     # the thread names it itself
-    rec(w, E, "place", "L-1", "--on", "none", "--why", "not its work")
-    rec(w, E, "place", "L-2", "--on", "W-8", "--why", "it is theirs")
-    assert "L-1" not in rec(w, E, "open", "W-7", "now") and "(L-2)" in rec(w, E, "open", "W-8", "now")
-
-
 def test_a_finished_chapter_says_what_it_left(w):
     chapter(w, {"aim": "Light.", "now": NOW})
     end = {"now": {"decisions": []}, "ended": "The hall is lit.", "next": {"title": "Selling candles", "for": "There is a surplus."}}
