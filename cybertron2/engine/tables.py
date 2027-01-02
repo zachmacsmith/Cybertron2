@@ -10,6 +10,7 @@
     runs/<run>/journal/          the record: replay, fork, continue (exchange.py)
     runs/<run>/tables/*.parquet  for questions: a table each for people, nights, meals, goods made and lost, acts, skills, ... (TABLES)
     charts/<run>.json            for the website: a number a day for each group of people; a few tens of KB, so many runs load at once
+    charts/all.json              every run's chart file in one, for a page that draws many runs (without each household's own numbers)
     charts/catalog.json          every run: its world, seed, models by role, engine, how it ended, and which runs compare with it
 
 Nothing here builds a world or reads the engine's own data: only the run's checkpoints, its change log and the food values frozen with it. So a
@@ -105,7 +106,8 @@ class Published:
         with self.open(path) as f:
             for b in pq.ParquetFile(f).iter_batches(batch_size=20000, columns=columns):
                 keep = [i for i, v in enumerate(b.column(columns[0]).to_pylist()) if only(v)]
-                yield from b.take(keep).to_pylist()
+                if keep:                                                        # (an empty list has no type to take by)
+                    yield from b.take(keep).to_pylist()
 
     def ends(self) -> tuple:
         """The first checkpoint's world and the last finished day's."""
@@ -495,6 +497,7 @@ def put_up(repo: str, out: Path, entries, names: list, message=None) -> None:
             old = []
         there = {x["name"]: x for x in old}
         write_catalog(out, entries(there) if callable(entries) else there | entries)
+        together(repo, sha, out, [x["name"] for x in json.loads((out / CHARTS / "catalog.json").read_text())["runs"]])
         front = []
         try:
             (out / "README.md").write_text(CD.now(repo, sha, json.loads((out / CHARTS / "catalog.json").read_text())["runs"]))
@@ -503,12 +506,39 @@ def put_up(repo: str, out: Path, entries, names: list, message=None) -> None:
             print(f"the dataset's front page was not written: {type(e).__name__}: {e}\n  try again: python -m cybertron2.engine card --push", flush=True)
         try:
             api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=str(out), parent_commit=sha, commit_message=message or f"tables and charts ({len(names)} runs: {', '.join(names)[:120]})",
-                              allow_patterns=[f"{FOLDER}/{n}/tables/*" for n in names] + [f"{CHARTS}/{n}.json" for n in names] + [f"{CHARTS}/catalog.json", *front])
+                              allow_patterns=[f"{FOLDER}/{n}/tables/*" for n in names] + [f"{CHARTS}/{n}.json" for n in names] + [f"{CHARTS}/catalog.json", f"{CHARTS}/all.json", *front])
             return
         except HfHubHTTPError as e:
             if getattr(e.response, "status_code", None) not in (409, 412) or i == 7:
                 raise
             time.sleep(1 + 2 * i)
+
+
+APART = ("households", "contact")              # of a chart file, what only a run's own page draws: half its size
+
+
+def together(repo: str, sha: str, out: Path, names: list) -> None:
+    """Every run's chart file in one (charts/all.json): the one there, with the files in `out` put in, and read from the dataset the files of
+    runs it lacks (all of them the first time)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from huggingface_hub import hf_hub_download
+    from huggingface_hub.errors import EntryNotFoundError
+
+    def there(f):
+        try:
+            return json.loads(Path(hf_hub_download(repo_id=repo, filename=f"{CHARTS}/{f}.json", repo_type="dataset", revision=sha)).read_text())
+        except EntryNotFoundError:                                          # (a run may have tables and no chart)
+            return None
+    old = there("all") or {}
+
+    def one(n):
+        f = Path(out) / CHARTS / f"{n}.json"
+        c = json.loads(f.read_text()) if f.exists() else old[n] if n in old else there(n)
+        return c and {k: v for k, v in c.items() if k not in APART}
+    with ThreadPoolExecutor(4) as ex:
+        got = dict(zip(names, ex.map(one, names), strict=True))
+    (Path(out) / CHARTS / "all.json").write_text(json.dumps({n: c for n, c in sorted(got.items()) if c}, separators=(",", ":"), ensure_ascii=False))
 
 
 def write_catalog(out, entries: dict) -> None:

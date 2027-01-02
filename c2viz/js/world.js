@@ -108,12 +108,13 @@
       return { L: labels.indexOf(L), rain: v.rain ?? (RAINYW.has(L) ? (L === "heavy rain" ? 12 : 4) : 0), wind: v.wind ?? (L === "gale" ? 18 : 4), storm: v.storm || 0,
         fog: L === "fog" ? 1 : 0, frost: v.frost ? 1 : 0, snow: v.snow ? 1 : 0 }; });
     const rain = new Float32Array(N), wind = new Float32Array(N), storm = new Float32Array(N), fog = new Float32Array(N), frost = new Float32Array(N), snow = new Float32Array(N), kind = new Uint8Array(N);
+    const PX = nids.map((n) => pos[n][0]), PY = nids.map((n) => pos[n][1]), far = 104 * 2 * sig * sig;      // past `far` a weight is nothing at the precision kept
     const w = new Float32Array(k), vote = new Float32Array(labels.length);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; let sw = 0;
-      let dmin = 1e18; for (let j = 0; j < k; j++) { const p = pos[nids[j]]; w[j] = (x - p[0]) ** 2 + (y - p[1]) ** 2; if (w[j] < dmin) dmin = w[j]; }
-      for (let j = 0; j < k; j++) { w[j] = Math.exp(-(w[j] - dmin) / (2 * sig * sig)); sw += w[j]; }      // against the nearest: continuous, never empty
+      let dmin = 1e18; for (let j = 0; j < k; j++) { w[j] = (x - PX[j]) ** 2 + (y - PY[j]) ** 2; if (w[j] < dmin) dmin = w[j]; }
+      for (let j = 0; j < k; j++) { w[j] = w[j] - dmin > far ? 0 : Math.exp(-(w[j] - dmin) / (2 * sig * sig)); sw += w[j]; }      // against the nearest: continuous, never empty
       vote.fill(0); let r = 0, wi = 0, st = 0, fg = 0, fr = 0, sn = 0;
-      for (let j = 0; j < k; j++) { const a = w[j] / sw, v = vals[j]; r += a * v.rain; wi += a * v.wind; st += a * v.storm; fg += a * v.fog; fr += a * v.frost; sn += a * v.snow; vote[v.L] += a; }
+      for (let j = 0; j < k; j++) { if (!w[j]) continue; const a = w[j] / sw, v = vals[j]; r += a * v.rain; wi += a * v.wind; st += a * v.storm; fg += a * v.fog; fr += a * v.frost; sn += a * v.snow; vote[v.L] += a; }
       let b = 0; for (let l = 1; l < labels.length; l++) if (vote[l] > vote[b]) b = l;
       rain[i] = r; wind[i] = wi; storm[i] = st; fog[i] = fg; frost[i] = fr; snow[i] = sn; kind[i] = b; }
     const nS = noise(hstr("snow|" + day));
