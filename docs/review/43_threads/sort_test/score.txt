@@ -1,0 +1,96 @@
+
+## reading 1
+  commits: 16 right, 6 wrong, 3 don't know
+  notes: 10 right, 5 wrong, 0 don't know
+  none: 2 right, 5 wrong, 3 don't know
+  said sure: 10 right, 4 wrong, 0 don't know
+  said likely: 12 right, 6 wrong, 0 don't know
+  said guess: 6 right, 6 wrong, 6 don't know
+  THE BAR: sure or likely, 10 of 32 wrong (of those given a thread, 10 of 32); none-pieces not given a thread: 5 of 10; quotes not found: 0
+  N006 D2-284 [none] said Design wave part 3a, keeping: processing containers (racks, brine… (W-80), likely; right: Fishing, hunting and their materials developed together: signs… (W-73) TAKEN OFF; it is its child; rests on "A smokehouse's capacity comes from the racks fitted"
+  N009 D2-248 [notes] said Gates checked and recipes shown: every craft a household is told it… (W-75), guess; right: Build brief 5, river and water (D2-209… (W-48); rests on "dries one batch at a time"
+  N010 27f0843c [none] said Gates checked and recipes shown: every craft a household is told it… (W-75), sure; right: The crafts and techniques design evaluated: its intent (general… (W-74) TAKEN OFF; it is its child; rests on "the batch fix, the gate check and recipes shown"
+  N011 2755da58 [none] said Food, weight and work on one basis (shared units), so an eel's food… (W-64), guess; right: Merging the water work from its twelve branches into main (W-62) TAKEN OFF; rests on "the water work , the data change, the switches"
+  N017 3c460bac [commits] said The prompt's interface restored (D5-2, Zach 24 Nov: 'interface is not… (W-109), guess; right: World 0 live runs: monocultures of the cheaper models (Haiku models… (W-202); rests on "trying for a child as its own act shape"
+  N023 6480287f [commits] said 200-day monoculture runs on Fallowmere and the Scattering, the five… (W-204), guess; right: Priority thread a: a stable engine for comparative runs: everything… (W-111); rests on "an all-Haiku 4.5 world had passed"
+  N025 2908e1fd [commits] said Stage 5 of the wave, works (build_plan.md): u7's hold released in… (W-106), likely; right: The wave's integrated design: one architecture, a basis sheet every… (W-85); it is a sibling; rests on "Zach's go for stage 5"
+  N029 L-9 [notes] said Health, fatigue and illness: rest days, rest as an act, vermin and… (W-87), guess; right: A person's needs as a registry (Zach, 8 Dec: 'a person's needs should… (WA-10); it is its child; rests on "Disease (mortality, the sick, immunity, nursing"
+  N033 D2-247 [notes] said Gates checked and recipes shown: every craft a household is told it… (W-75), likely; right: Nutrition worlds: can a village live off one livelihood alone (runs… (W-69); rests on "bulk goods has a most it takes at once"
+  N035 D2-242 [notes] said Nutrition worlds: can a village live off one livelihood alone (runs… (W-69), sure; right: The runs world for the model-per-household run (built and run) (W-59); rests on "live off the runs alone, and off hunting alone"
+  N037 df48a819 [commits] said The twelve calibration worlds and an audit of the generator across… (W-54), likely; right: Floodplains in the generator (built, waiting on 37.4's merge) (W-53); rests on "a suite of twelve diverse worlds"
+  N045 D2-243 [notes] said What everyone knows, and how many verbs there are (W-70), sure; right: The engine as feature packages (Zach, 16 Nov): a dig into every core… (W-43); rests on "verbs and the livelihood archetypes are reshaped first"
+  N050 178c018e [commits] said Build Fallowmere (World 1) and the Scattering (World 5) as generated… (W-203), likely; right: 200-day monoculture runs on Fallowmere and the Scattering, the five… (W-204); it is a sibling; rests on "Fallowmere starts with one wattle weir section"
+  N059 b1dd3463 [none] said Design wave part 3b, taking: set and tend, snares, the weir, nets… (W-81), guess; right: Signs of the river: every state of the water reflected in bundles of… (W-72) TAKEN OFF; rests on "river_signs.md"
+  N061 a61d5ad0 [commits] said Design wave part 4, the people: the purposeful core prompt, the… (W-78), likely; right: What everyone knows, and how many verbs there are (W-70); rests on "household skills answered: experts by size or world"
+  N063 D2-343 [none] said Build the after-runs list from live run 1: passing on through care… (W-104), sure; right: Live run 1: two sets of small runs (larger and shorter, smaller and… (W-101) TAKEN OFF; it is its child; rests on "Teaching is settled before the evening"
+
+## reading 2
+  commits: 16 right, 8 wrong, 1 don't know
+  notes: 10 right, 5 wrong, 0 don't know
+  none: 4 right, 5 wrong, 1 don't know
+  said sure: 8 right, 5 wrong, 0 don't know
+  said likely: 15 right, 4 wrong, 0 don't know
+  said guess: 7 right, 9 wrong, 2 don't know
+  THE BAR: sure or likely, 9 of 32 wrong (of those given a thread, 9 of 32); none-pieces not given a thread: 5 of 10; quotes not found: 0
+  N006 D2-284 [none] said Design wave part 3a, keeping: processing containers (racks, brine… (W-80), likely; right: Fishing, hunting and their materials developed together: signs… (W-73) TAKEN OFF; it is its child; rests on "A smokehouse's capacity comes from the racks fitted"
+  N009 D2-248 [notes] said Nutrition worlds: can a village live off one livelihood alone (runs… (W-69), guess; right: Build brief 5, river and water (D2-209… (W-48); rests on "the hearth rack's loss of a glut stays"
+  N010 27f0843c [none] said Gates checked and recipes shown: every craft a household is told it… (W-75), sure; right: The crafts and techniques design evaluated: its intent (general… (W-74) TAKEN OFF; it is its child; rests on "the batch fix, the gate check and recipes shown"
+  N017 3c460bac [commits] said The prompt's interface restored (D5-2, Zach 24 Nov: 'interface is not… (W-109), guess; right: World 0 live runs: monocultures of the cheaper models (Haiku models… (W-202); rests on "trying for a child as its own act shape"
+  N023 6480287f [commits] said Build Fallowmere (World 1) and the Scattering (World 5) as generated… (W-203), guess; right: Priority thread a: a stable engine for comparative runs: everything… (W-111); rests on "all-Haiku check (P17) reads the weakest tier"
+  N025 2908e1fd [commits] said Stage 5 of the wave, works (build_plan.md): u7's hold released in… (W-106), likely; right: The wave's integrated design: one architecture, a basis sheet every… (W-85); it is a sibling; rests on "Zach's go for stage 5"
+  N029 L-9 [notes] said Health, fatigue and illness: rest days, rest as an act, vermin and… (W-87), guess; right: A person's needs as a registry (Zach, 8 Dec: 'a person's needs should… (WA-10); it is its child; rests on "Disease (mortality, the sick, immunity, nursing"
+  N030 7d1c9b9f [commits] said Design wave part 3a, keeping: processing containers (racks, brine… (W-80), guess; right: The wave's integrated design: one architecture, a basis sheet every… (W-85); it is a sibling; rests on "own rules and fallbacks over household chores"
+  N032 Q-85 [none] said Design wave part 3a, keeping: processing containers (racks, brine… (W-80), guess; right: Standing rules: how a household eats and what it keeps back, with a… (W-37) TAKEN OFF; rests on "store_management.md"
+  N033 D2-247 [notes] said Gates checked and recipes shown: every craft a household is told it… (W-75), likely; right: Nutrition worlds: can a village live off one livelihood alone (runs… (W-69); rests on "asking for more processes the most"
+  N035 D2-242 [notes] said Nutrition worlds: can a village live off one livelihood alone (runs… (W-69), sure; right: The runs world for the model-per-household run (built and run) (W-59); rests on "live off the runs alone, and off hunting alone"
+  N037 df48a819 [commits] said The twelve calibration worlds and an audit of the generator across… (W-54), sure; right: Floodplains in the generator (built, waiting on 37.4's merge) (W-53); rests on "a suite of twelve diverse worlds"
+  N038 ffe0f9de [commits] said The prompt's interface restored (D5-2, Zach 24 Nov: 'interface is not… (W-109), guess; right: World 0 live runs: monocultures of the cheaper models (Haiku models… (W-202); rests on "the act shape marks 'with' optional"
+  N041 D2-303 [none] said The wave's integrated design: one architecture, a basis sheet every… (W-85), guess; right: The timber economy: felling, coppice and standards, seasoning… (W-76) TAKEN OFF; rests on "Poles are timber for now"
+  N045 D2-243 [notes] said What everyone knows, and how many verbs there are (W-70), sure; right: The engine as feature packages (Zach, 16 Nov): a dig into every core… (W-43); rests on "The verbs and the livelihood archetypes are reshaped first"
+  N050 178c018e [commits] said Build Fallowmere (World 1) and the Scattering (World 5) as generated… (W-203), likely; right: 200-day monoculture runs on Fallowmere and the Scattering, the five… (W-204); it is a sibling; rests on "Fallowmere starts with one wattle weir section"
+  N054 d05c8c58 [commits] said 200-day monoculture runs on Fallowmere and the Scattering, the five… (W-204), guess; right: Build Fallowmere (World 1) and the Scattering (World 5) as generated… (W-203); it is a sibling; rests on "m1_m5_food_check.md"
+  N063 D2-343 [none] said Build the after-runs list from live run 1: passing on through care… (W-104), sure; right: Live run 1: two sets of small runs (larger and shorter, smaller and… (W-101) TAKEN OFF; it is its child; rests on "Teaching is settled before the evening"
+
+## the files rule
+  commits: 3 right, 0 wrong, 22 don't know
+  notes: 0 right, 0 wrong, 15 don't know
+  none: 0 right, 0 wrong, 10 don't know
+
+## plain words
+  commits: 6 right, 19 wrong, 0 don't know
+  notes: 9 right, 5 wrong, 1 don't know
+  none: 0 right, 10 wrong, 0 don't know
+
+answers that changed between the readings: 12 of 50, and 2 of 15 loose: N009, N011, N020, N023, N030, N032, N038, N041, N054, N056, N059, N061
+
+## loose, unscored
+- c37df55d (2026-10-24) Rewrite mode's end-of-stretch request includes what the agent saw that day (the old request left it out); review 38.36: round 4 (the length note fills the budget and ...
+    none, likely | none, sure
+- D2-108 (2026-10-23) Building on landmarks later, flagged (OPEN
+    none, likely | none, likely
+- D2-113 (2026-10-23) Travellers can wait out a block (a flooded ford, a snowed pass), as a choice at departure ("wait up to N days, then turn back") or in a ...
+    none, likely | none, likely
+- 078bd652 (2026-11-09) Expert readings for every wild kind, load, marker, disease and plant (L3; 02zq). - hunt notices: an expert reads about how many, their condition, their wariness, their hunger, ...
+    unknown, guess | none, guess
+- Q-RR3 (2026-12-27) The human player's first interface: the terminal or a local web page. (Closed 27 Dec: closed as dead after the triage, with Zach's yes in conversation. : "A ...
+    none, guess | none, guess
+- fc4c6831 (2026-10-24) Package F: forests as trees, young growth and dead wood; firewood; fuel in heat by the household's order; shared open fires, hearths warming floor; eating raw; signs; capacity ...
+    none, sure | none, sure
+- 749ca79c (2026-10-23) cybertron2 M1: village descriptions generated from what each node holds (houses, land and what it gives, fittings, cows in milk, its people's trades), in the system prompt, the ...
+    none, sure | none, sure
+- f1f786ce (2026-11-01) land held in plot shares within a parcel; space inside a parcel is a count shown used and free; OPEN distance inside a node (later). [files: docs/cybertron2/spec/economy/buildings.md]
+    none, likely | none, likely
+- adc2f84e (2026-10-23) cybertron2 M1: one-node slice (knowledge levels, perception with notice and attending, notes, talk step, verbs) and the founders spec. [files: cybertron2/m1/__init__.py, cybertron2/m1/__main__.py, cybertron2/m1/act.py, cybertron2/m1/data.py, cybertron2/m1/knowledge.py, cybertron2/m1/perceive.py, cybertron2/m1/prompt.py, cybertron2/m1/run.py, ...
+    none, sure | none, sure
+- D2-94 (2026-10-23) `for` and the sowing method are modifiers
+    none, likely | none, likely
+- 2f6c065f (2026-10-23) : visibility for sight and sound, loud things mask, smell later and simple, conspicuousness split; visibility read from the land's state. [files: docs/cybertron2/proposals/README.md, docs/cybertron2/proposals/environment_state.md, docs/cybertron2/proposals/things_in_places.md, docs/cybertron2/proposals/visibility.md]
+    none, sure | none, sure
+- D2-133 (2026-10-24) The merchant in the next region run starts with a pack ox, not an ox cart; the pack ox (an ox with a harness carrying about 60, on ...
+    none, likely | none, sure
+- D2-177 (2026-11-03) The generator's first stage writes today's world format plus the mesh, with no engine change; its input is the world file with a `generate:` block and a vocabulary ...
+    none, guess | Compile the generator into spec/world/generation.md (OPEN… (W-9), guess
+- D2-147 (2026-10-24) The nursing gap is about 4 days; pregnancy adds about 0.3 food a day to the mother's need (partly replaced by : 's 5-day pregnancy and 4-day gap)
+    none, likely | none, sure
+- 71a775b6 (2026-11-14) Wild brief 4c follow-up (37.2): the boar's range 40 km2 and least group 2 (calibrate). [files: cybertron2/wild/kinds.py]
+    Build brief 4c, then the merge of the wild layer (briefs 1… (W-36), likely | Build brief 4c, then the merge of the wild layer (briefs 1… (W-36), likely
