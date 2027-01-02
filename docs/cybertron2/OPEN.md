@@ -401,6 +401,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QF-1<!--r:1ba631--> | **Which clauses of the six restructure rulings written by agents (DA-19 to DA-22, DA-24, DA-25) Zach keeps, changes or drops** | | review |
 | Q4-13<!--r:a48cf4--> | **The sorter needs an API trigger, and its address and token saved as repository secrets, to be woken only when leads wait**: On the sorter task's page: Edit, + by the trigger, API, Generate token. Save the address as SORTER_FIRE_URL and the token as SORTER_FIRE_TOKEN in the GitHub repository's Actions secrets. Then its daily schedule is taken off. Until then it stays on the daily clock. | | 37.4 |
 | QC-7<!--r:7a7fd9--> | **Whether to leave the loose past work unsorted, after the 50-item test missed its bar**: docs/review/43_threads/sort_test.md. Of what the model called sure or likely, 10 and 9 of 32 were wrong (at most 1 in 10 was allowed); 5 of 10 pieces with no right thread were given one. Of 15 truly loose pieces it found a thread for about one | | Zach |
+| QD-5<!--r:30b470--> | **Whether roads hold nothing and every day of a journey ends in a place, with tracks built from their two ends** | | agent-D |
 
 ## Offers and promises
 
