@@ -10,9 +10,9 @@ updated: "2027-01-02"
 *open · agent-D*
 
 ## The question
+**Where a river stops being a border between parcels and becomes water parcels: when it can no longer be bridged and needs a boat**
 
-
-**Recommended:** yes: width belongs to the border; only water one needs a boat to cross is parcels
+**Recommended:** yes: size alone decides; whether it can be bridged or boated is separate
 
 
 ## Linked

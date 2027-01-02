@@ -23,7 +23,6 @@ conversation (2 Jan: "take the every road is one day and places are in between a
 
 ## Mentioned by
 - [[QD-5 Whether roads hold nothing and every day of a journey ends in a…|Whether roads hold nothing and every day of a journey ends in a… (QD-5)]]
-- [[WD-2 Where travel happens|Where travel happens (WD-2)]]
 - [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]
 - [[Edges and travel|Edges and travel]]

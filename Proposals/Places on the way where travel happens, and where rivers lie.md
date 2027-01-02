@@ -156,20 +156,60 @@ for the night is a place, and those stopping near each other are one group for t
 were there, and apart from Westvale's hay they got about 10 person-days. That is weak evidence: those worlds may not have pressed anyone to move. **A test:** a world whose home land cannot
 feed the next generation, with good empty places near. If strong models do not found villages there, one land would go unused; if they do and the list of sites limits them, F is worth it.
 
+## Rivers as borders: width, depth and speed, and how people cross (2 Jan)
+
+Zach: "people could take a boat down a river? I also think that rivers could vary in width, depth and intensity, and then crossing a river to do actions on the other side requires crossing. I
+think the first time, they should have to explicitly say, or it will activate them again ... maybe with more context like looking at the river and its state. And then maybe if they have said to
+cross it every time in the past, it just automatically crosses, or they can just say 'do X, cross river', unless the river's state is unusually harsh ... Maybe they could cross at different
+points? They could choose, and some are easier while others have rapids." (Spelling tidied.) The author's reading and additions follow; nothing here is decided.
+
+**Border or parcels ([[QD-7 Where a river stops being a border between parcels and becomes water…|QD-7]], corrected).** The earlier line, "parcels if it takes a boat", was wrong: boats also use rivers that people bridge. Crossing and boating are separate questions. The
+line is size alone: **a river is a border unless it is wider than a parcel (about 150 m).** Ponds, lakes, estuaries and the sea are parcels.
+
+**Three properties, each with its own work.** Each length of river has all three; the day's flow raises depth and speed.
+
+| | Sets |
+|---|---|
+| width | what a bridge costs, and how long one is in the water |
+| depth | wading or swimming, how wet one gets, whether a boat floats |
+| speed | the danger, whether a boat can pass, the power for a mill |
+
+- A river runs deep and fast where it is narrow, wide and shallow where it spreads. So **the best place to wade is the dearest to bridge**, and a bridge moves where people cross.
+
+**Crossing points.** Two or three named ones a place ("the shallows below the mill", "the narrows"), not every border. Each is described in words, by what one can see: "knee deep and slow", "waist deep, fast".
+A person may name one; otherwise the easiest they know.
+
+**Asking.** Three layers, so a second call is rare:
+1. The day's page says what lies over the river and how the river stands. Most plans can then say it at once: `"cross": "the shallows"`.
+2. A plan that needs a crossing and does not say so is asked once, before the day's work runs, as with a load too heavy: "The far meadow is across the river. At the shallows it is waist deep and
+   fast. Cross, cross elsewhere, or do something else?"
+3. **A yes is remembered with the state it was given for.** They then cross by themselves whenever the river is no worse than that, and are asked again when it is worse than any they have
+   agreed to. This covers both of Zach's cases, habit and a harsh river, in one rule.
+
+**What crossing costs on foot.**
+
+| The water | Wet | The load | Danger |
+|---|---|---|---|
+| knee deep | no | as on land | none |
+| waist deep | soaked: cold that night, as at a ford now | less; some may be lost | small when fast |
+| over the head, or in flood | soaked | none | may be swept away; the engine says so plainly |
+
+- **The load is the point.** Carrying within a place is free and unlimited, so a bridge at home would do nothing for goods. A crossing on foot must limit each trip and each trip must cost labour: a
+  harvest over the river takes many wades, or one cart over a bridge.
+- **Cut off.** One who slept over the river may wake to find it risen.
+
+**A bridge** takes away the wet, the danger and the limit, and lets carts and animals over in any state short of a flood that takes the bridge.
+
+**Boats.** A river between two places is a **river way**, beside any road. It is open where every length is deep enough and none is rapids.
+- Speed is how many ways one covers in a day, as with roads: downstream one may pass a place and go on; upstream one stops at each. Every night is still spent in a place.
+- A weir or a low bridge may block it: a dispute between those upstream, downstream and across.
+
+**What to hold back.** The first version needs depth and speed in words, two crossings, and the load limit. Choosing among rapids, swimming and boats can come after. If nothing lies over the river, no
+one should be asked anything: whether the far bank holds good land is for the world's design.
+
 ## Since [[DD-2 Every road is one day long and joins two places|DD-2]]: rivers, nights and places on the way (2 Jan)
 
-**Rivers ([[QD-7 Where a river stops being a border between parcels and becomes water…|QD-7]]).** The width belongs to the border, so one river can be narrow in one place and wide in another. The line: **if it can be bridged it is a border; if it takes a boat it is
-parcels**, because then people are on the water and things happen there.
-
-| Water | Is | Crossed by |
-|---|---|---|
-| brook | border | anyone, carts too |
-| medium river | border | on foot, unless high; carts need a ford or bridge |
-| large river | border | a ford when low, or a dear bridge |
-| great river, lake, estuary, pond | parcels | boat or ferry only; a pond is walked round |
-
-- **Mills** stand on a parcel beside the border. **A weir or a bridge touches both banks**, so where two houses hold them, both must agree.
-- The land generator has three sizes of river, all borders here. A great river would be a fourth.
+**Rivers:** see the next section.
 
 **Day or night ([[QD-6 Travel by day or by night|QD-6]]).** Nobody sleeps on a road.
 - **By day:** costs the day; one arrives for the evening and needs a bed: a host, an inn, a camp or the open.
@@ -220,6 +260,8 @@ fishing and weirs; moving_goods.md §2 and §3.
 - 2 Jan 2027, later: **Zach decided** one-day roads with places between and works built from both ends ([[DD-2 Every road is one day long and joins two places|DD-2]]), and set one land aside for possible later use ([[LD-3 One continuous land, where people make the places|LD-3]]): it felt "almost as big as a
   change from Cybertron 1 to 2", and "what really matters is the measurement of the multi-agent long horizon capabilities, and I think you don't need that". He asked about river width and
   nights; section added.
+- 2 Jan 2027, later: Zach: boats go down rivers people also bridge; width, depth and speed; asked before the first crossing, then from habit; several crossing points. The border line corrected, and
+  the crossing section written.
 
 ## Sources
 
