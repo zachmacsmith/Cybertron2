@@ -102,6 +102,10 @@ VERB = {
     "erase": {"args": '{"at": a building or monument here, "line": which place}', "cost": "write",
               "doc": "scratch out a line written there: the work it took to write, 1 more if it is another's; it is seen being done"},
     "rest": {"args": "", "cost": 0, "doc": ""},
+    "consider": {"args": '{"thing": what you think about, "thought"?: in your words}', "cost": 1, "when": "discovery",
+                 "doc": "think about a thing, a need or an idea of yours (the pack discovery: engine/discovery.py)"},
+    "experiment": {"args": '{"kind", "thing", "with"?, "idea"?, "thought"?}', "cost": 2, "when": "discovery",
+                   "doc": "try something out, to see what comes of it (the pack discovery)"},
     "rule": {"args": '{"rule": set | keep | first | share | do | drop, "for"?: household | me, "name"?: a set\'s name, "people"?, "goods"?, "in"?: where it is stored, "at least"?: an amount never eaten or used, "order"?, "who"?, "qty"?: full | half | a fraction, "act"?: an act, "when"?, "unless"?, "words"?: your sentence, "n"?: a rule\'s number to change or drop}', "cost": 0,
              "doc": "set, change or drop a standing rule of your household's book (the head's; yours are proposals) or your own"},
 }
@@ -256,6 +260,17 @@ _IFACE = {
                "cost": "the work it took to write, 1 more if it is another's", "who": []}],
     "rest": [{"shape": "work", "word": "rest", "does": "rest; the units your plan leaves are rest too", "needs": "", "args": [],
               "who": []}],
+    "consider": [{"shape": "work", "word": "consider", "does": "think about a thing, a need or one of your ideas: what you know of it comes "
+                  "back to you, and something new may come to you", "needs": "",
+                  "args": [_a("thing", "what you think about: anything you know or have seen, a need, or one of your ideas", True),
+                           _a("thought", "what you wonder about it, in your own words")], "who": ["discovery"]}],
+    "experiment": [{"shape": "work", "word": "experiment", "does": "try something out, to see what comes of it; a little of what you try is "
+                    "used up. Most trials show nothing", "needs": "what you try it with, if it is a good",
+                    "args": [_a("kind", None, True, {"heat": "heat or burn it", "wet": "wet, soak or boil it", "leave": "leave it, and look "
+                                "again", "break": "break, grind or take it apart", "join": "join or mix it with another thing",
+                                "shape": "cut, bend, twist, weave or beat it", "try": "try it on a beast, the land or the water"}),
+                             _a("thing", "what you try it on", True), _a("with", "another thing"), _a("idea", "one of your ideas, by its name"),
+                             _a("thought", "what you hope to see, in your own words")], "who": ["discovery"]}],
     "rule": [{"shape": "change", "retired": "a standing rule is written in \"rules\" (D2-339)"}],
 }
 for _v, _faces in _IFACE.items():
@@ -265,7 +280,7 @@ for _v, _faces in _IFACE.items():
 # is retired for "rules".
 EVERYONE = ("move", "take", "give", "accept", "withdraw", "release", "host", "grant", "revoke", "join", "admit", "leave_household", "found",
             "claim", "drive", "sleep", "set", "tend", "travel", "watch", "teach", "learn", "attack", "guard", "fire", "partner", "part",
-            "try", "name", "order", "meet", "come", "write", "erase", "rest", "build")
+            "try", "name", "order", "meet", "come", "write", "erase", "rest", "build", "consider", "experiment")
 VERBS = tuple(VERB)
 FM_KINDS = ("sow", "break", "tend", "manure", "crop", "herd", "milk", "slaughter", "works", "select", "fence", "gate", "pull", "dig_strip")
 FREE = tuple(v for v, d in VERB.items() if d["cost"] == 0)
@@ -278,7 +293,7 @@ def verb_here(here, verb) -> bool:
 def when_holds(here, when) -> bool:
     """Whether a world condition an act's `when` names holds here (roads, herds, children, an evening)."""
     return not when or (when == "roads" and bool(here.roads())) or (when == "herds" and any(FM.head(h) > 0 for h in here.herds().values())) \
-        or (when == "children" and here.children_on())
+        or (when == "children" and here.children_on()) or (when == "discovery" and "discovery" in here.packs)
 
 
 def verb_units(p, verb):
@@ -668,6 +683,8 @@ def _src(here, party, out):
 def _level(mind, tech) -> str:
     lvl = KN.level(mind, tech)
     if lvl is None:
+        if "discovery" in mind.packs:                                         # its name would say that it can be done (discovery.py)
+            raise Refused("you do not know how to do that")
         raise Refused(f"{KN.label(tech)} is not among your crafts: you have never learned it")
     if lvl == "aware":
         raise Refused(f"you know of {KN.label(tech)}, but have no idea how it is done (watch someone, ask to be taught, or have it explained)")
@@ -3261,6 +3278,17 @@ HANDLERS = {"gather": _gather, "work": _work, "make": _make, "build": _build, "m
             "drive": lambda here, mind, a, party: FM.drive(here, a, party), "partner": _partner, "part": _part, "try": _try,
             "name": _name, "order": _order, "meet": _meet, "come": _come, "write": _write, "erase": _erase, "tend": _tend,
             "rule": lambda here, mind, a, party: __import__("cybertron2.engine.book", fromlist=["act"]).act(here, a)}
+
+
+def _discovery(which):
+    """The acts of the pack discovery, in their own unit (loaded when first done: discovery.py reads this registry)."""
+    def do_(here, mind, a, party):
+        from cybertron2.engine import discovery as DISC
+        return getattr(DISC, which)(here, mind, a, party)
+    return do_
+
+
+HANDLERS.update(consider=_discovery("consider"), experiment=_discovery("experiment"))
 assert set(HANDLERS) == set(VERB)
 
 

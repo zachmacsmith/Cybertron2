@@ -134,7 +134,8 @@ def describe(view) -> str:
         if not here or cover == "built":
             continue
         gives = sorted({k for p in here for k in p["res"] if k in ("game", "seam", "quarry", "brine")} | {c["kind"] for p in here for _, _, c in FM.standing(p)})
-        words = {"game": "game", "seam": "a copper seam", "quarry": "stone", "brine": "a brine spring"}
+        words = {"game": "game", "seam": "green stains" if "discovery" in view._w.packs else "a copper seam", "quarry": "stone",
+                 "brine": "a brine spring"}
         size = sum(p["size"] for p in here)
         land.append(("much " if size >= 6 else "") + cv["words"] + (f" ({', '.join(words.get(g, g) for g in gives)})" if gives else ""))
     if land:

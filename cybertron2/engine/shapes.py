@@ -35,7 +35,8 @@ SHAPES = {
              "line": "goods into goods, from your hands, then stores here you may use; or a lot laid in a container that becomes the "
                      "next good over nights", "techs": ("make",)},
     "work": {"args": '{"do": a craft or an act below, "at"?: a thing or a place}', "line": "labour on what stays where it is",
-             "techs": ("work",), "faces": {"write": "write", "erase": "erase", "rest": "rest"}},
+             "techs": ("work",), "faces": {"write": "write", "erase": "erase", "rest": "rest", "consider": "consider",
+                                         "experiment": "experiment"}},
     "build": {"args": '{"do": a room, a fitting or a monument, "at": a place on built ground or scrub (a new building or a monument; a '
                       'camp: any place here but water), or a building here (a room added, a fitting), "structure"?: wattle | timber | '
                       'stone, "storey"?: 2 | 3 (stone only), "qty"?: beds or stalls, "name"?, "describe"?: a sentence in your words}',

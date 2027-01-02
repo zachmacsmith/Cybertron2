@@ -344,6 +344,15 @@ def talk(w, names, replies, results) -> dict:
             results[n].append(f"You told {to}: {text}" + (" (That was your last private message today.)" if sent + 1 >= lim else ""))
         for x in [x for x in (r.get("explain") or []) if isinstance(x, dict)][:2]:
             to, tech = here.person(x.get("to")), KN.resolve(x.get("what"), packs=w.packs)
+            if to and to in names and to != n and "discovery" in w.packs and KN.level(mind, tech) != "known":   # a piece or an aim of one's own
+                from cybertron2.engine import discovery as DISC
+                said, told = DISC.tell(w, n, to, x.get("what"))
+                if said:
+                    results[n].append(said)
+                    if told:
+                        box[to]["also"].append(told)
+                        PC.store(w, to)["today"]["heard"].append(told)
+                    continue
             if not to or to not in names or tech is None:
                 results[n].append(f"Refused: explain: {x.get('to')!r} or {x.get('what')!r} not found")
                 continue
@@ -413,6 +422,8 @@ def _mentions(w, here, speaker, hearers, text):
                     if LY.learn_way(w, h, rid, node, f"told by {speaker}"):
                         PC.store(w, h)["today"]["heard"].append(f"(You did not know of a way out from there: {speaker} has found one.)")
     for tech in KN.mentions(text):
+        if "discovery" in w.packs and not KN.basic(tech, w.packs) and not (w.s["know"].get(speaker) or {}).get(tech):
+            continue                                                       # a name for what nobody has found tells nothing (discovery.py)
         if KN.basic(tech, w.packs):
             continue
         for h in hearers:
@@ -1064,6 +1075,9 @@ def run(spec_path, out_dir=None, backend=None, days=None, workers=12, bots=False
             d.plans[n] = acts + d.plans[n]
         from cybertron2.engine import parties as HP
         HP.resolve(w, d.plans)                                               # who hunts with whom, declared (brief 4b §3.1)
+        if "discovery" in w.packs:                                           # what each thought and trial comes near (one model call)
+            from cybertron2.engine import discovery as DISC
+            DISC.prepare(w, d.plans, backend)
         order = list(d.names)
         w.rng("order", day).shuffle(order)
         spoke = {n: sum(1 for y in d.results[n] if y.startswith("You said (")) * int(w.p["say_units"]) for n in d.names}
@@ -1103,6 +1117,8 @@ def run(spec_path, out_dir=None, backend=None, days=None, workers=12, bots=False
                                           f"{d.budget[n] + over_ok[n] - d.used[n]} left")
                     continue
                 res = V.do(here, mind, a)
+                if "discovery" in w.packs:
+                    DISC.did(w, n, a, res)
                 if res.startswith("Refused: travel: you carry"):
                     d.heavy[n] = a
                     continue
@@ -1187,6 +1203,12 @@ def run(spec_path, out_dir=None, backend=None, days=None, workers=12, bots=False
         d.rec["road"] = d.road_rec
         d.per = PC.evening(w, d.attend, d.today, skip=d.today.get("day_seen"))     # with an evening: only what came after it (D4-82)
         d.nights = night_lines(w, d.rec)
+        if "discovery" in w.packs:                                           # what came to people unasked (discovery.py)
+            from cybertron2.engine import discovery as DISC
+            for n, xs in DISC.settle(w, d.today).items():
+                d.nights.setdefault(n, []).extend(xs)
+            cost += getattr(w, "discovery_cost", 0.0)
+            w.discovery_cost = 0.0
         for n in d.names:
             m = d.meta.get(n, {})
             for u in [m.get("usage") or {}] + [x["usage"] or {} for x in d.talk_log[n]]:

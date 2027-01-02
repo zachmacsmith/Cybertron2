@@ -232,7 +232,7 @@ def complete(w, name) -> list:
 
 # ---------------------------------------------------------------------- chances
 def _shape(repeat, k) -> float:
-    return 1.0 if repeat == "same" else 0.5 ** k if repeat == "fades" else min(3.0, 1 / 3 + k * (8 / 3) / 20)
+    return 1.0 if repeat == "same" else max(0.125, 0.5 ** k) if repeat == "fades" else min(3.0, 1 / 3 + k * (8 / 3) / 20)
 
 
 def _helped(w, name, f) -> float:
@@ -519,8 +519,8 @@ def _at_hand(here, x) -> bool | None:
     from cybertron2.engine import knowledge as KN
     from cybertron2.engine.data import ITEMS
     q = str(x or "").strip().lower()
-    it = next((i for i in sorted(ITEMS, key=len, reverse=True) if re.search(rf"\b{re.escape(i)}s?\b", q)), None)
-    return None if it is None else KN.available(here, it) > 1e-6
+    its = [i for i in ITEMS if re.search(rf"\b{re.escape(i)}s?\b", q)]
+    return None if not its else any(KN.available(here, i) > 1e-6 for i in its)      # "withies bent like a basket": the withies are here
 
 
 def experiment(here, mind, a, party=None) -> str:
@@ -541,7 +541,8 @@ def experiment(here, mind, a, party=None) -> str:
     used = []
     for x in (thing, wth):                                                         # a little of each good is spent
         q = x.lower()
-        it = next((i for i in sorted(ITEMS, key=len, reverse=True) if re.search(rf"\b{re.escape(i)}s?\b", q)), None) if x else None
+        it = next((i for i in sorted(ITEMS, key=len, reverse=True) if re.search(rf"\b{re.escape(i)}s?\b", q)
+                   and KN.available(here, i) > 1e-6), None) if x else None
         if it and not ITEMS[it].get("tool") and it not in ("crude tool", "copper tool"):
             q2 = min(0.5, KN.available(here, it))
             if q2 > 1e-6:
@@ -573,6 +574,48 @@ def experiment(here, mind, a, party=None) -> str:
     if got:
         return line + "You saw something: " + " ".join(got)
     return line + (_lead(w, name, F, f"try{len(s['log'])}", 1.5) or "Nothing you could make use of came of it.")
+
+
+# ---------------------------------------------------------------------- what nobody has told one of
+def unheard(w, name) -> set:
+    """The goods and fittings that only an undiscovered craft gives, and that are not before one's eyes: never named to one."""
+    from cybertron2.engine.data import TECHNIQUES
+    if not on(w.packs):
+        return set()
+    by = {}
+    for t, d in TECHNIQUES.items():
+        g = d.get("gives")
+        for x in ([g] if isinstance(g, str) else list(g or {})) + ([t] if d.get("verb") == "build" else []):
+            if x:
+                by.setdefault(x, []).append(t)
+    know, here = w.s["know"].get(name) or {}, _seen_goods(w, name) if w.at(name) is not None else set()
+    built = {f for b in w.s["buildings"].values() for f, q in (b.get("fittings") or {}).items() if q}
+    return {x for x, ts in by.items() if all(t in CRAFTS and not know.get(t) for t in ts)} - here - built
+
+
+EXTRA = {"millstones": ("dressed millstones", "millstone"), "oven": ("stone oven",), "water wheel": ("water wheel and leat", "water mill", "leat", "mill you manage"),
+         "wicker trap": ("traps",), "copper tool": ("metal tool",), "weir": ("fish weir",)}
+
+
+def need_unheard(tech, un) -> bool:
+    """Whether a craft everyone knows cannot be done without a thing nobody has: it is left out, for its name would tell."""
+    from cybertron2.engine.data import TECHNIQUES
+    t = TECHNIQUES[tech]
+    at, ins = (t.get("at") or {}).get("fittings") or [], t.get("inputs") or {}
+    return bool(at) and all(f in un for f in at) or any(all(y in un for y in q) if isinstance(q, dict) else i in un for i, q in ins.items()) \
+        or any(x in un for x in ([t["gives"]] if isinstance(t.get("gives"), str) else t.get("gives") or {}))
+
+
+def hush(text: str, un) -> str:
+    """A line of the interface without the things in `un`: each falls out of the list or the choice it stands in."""
+    for x in sorted({y for x in un for y in (x, *EXTRA.get(x, ()))}, key=len, reverse=True):
+        if x not in text:
+            continue
+        w0 = rf"(?:\d[\d.]* )?(?:with )?(?:an? )?(?:the )?{re.escape(x)}(?:s|es)?\b(?: x[\d.]+)?"
+        text = re.sub(rf"(?:, | or | \| |; ){w0}(?=[,;)|.]| or |$)", "", text)
+        text = re.sub(rf"(?<=[(:] ){w0}(?:, | or | \| |; )|(?<=\(){w0}(?:, | or | \| |; )|(?<=from ){w0} or ", "", text)
+        text = re.sub(rf"{w0}(?:, | or )", "", text)
+    return text
 
 
 # ---------------------------------------------------------------------- telling, and what one sees of one's own
