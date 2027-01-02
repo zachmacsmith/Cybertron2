@@ -303,15 +303,17 @@ Zach: do they have to build tracks within a parcel; one a parcel, or between par
 | | A load on dry ground | On snow or ice | Moved in a unit to the next parcel |
 |---|---|---|---|
 | on the back | 25 kg | 25 kg | 200 kg (8 trips) |
-| sled, one person | 75 kg | 200 kg | 600 kg (8 trips) |
-| handcart, open ground | 125 kg | no | 1,000 kg (8 trips) |
-| sled, one ox | 300 kg | 600 kg | 1,200 kg (4 trips, loading takes longer) |
-| ox cart, two oxen | 350 kg | no | 1,400 kg (4 trips) |
+| sled, one person | 75 kg | 200 kg | 375 kg (5 trips: it drags); on snow about 1,200 kg (6 trips) |
+| handcart, open ground | 125 kg | no | 750 kg (6 trips) |
+| sled, one ox | 300 kg | 600 kg | 900 kg (3 trips: an ox is slow, and loading takes longer) |
+| ox cart, two oxen | 350 kg | no | 1,050 kg (3 trips) |
 
 **What they mean**
-- A small timber room (160 timber, 4 tonnes): 20 units on the back, 7 by sled.
-- A small stone room (1,600 stone, 40 tonnes): 200 units on the back, 67 by sled, 33 with an ox sled. Today: none. Stone building would become much dearer, so its own work should be looked at again.
-- **Snow makes roads.** With snow lying, a sled needs no track between villages either. Winter becomes the season for stone and timber.
+- A small timber room (160 timber, 4 tonnes): 20 units on the back, 11 by sled.
+- A small stone room (1,600 stone, 40 tonnes): 200 units on the back, 107 by sled, 44 with an ox sled. Today: none. Stone building would become much dearer, so its own work should be looked at again.
+- **On dry ground a sled is for short, heavy hauls.** It drags at about half a walking pace and is hard work, so it cannot do a day's road between villages, and a cart beats it wherever a cart can go. Its place is
+  where carts cannot go (woods, rock), and things too heavy to lift.
+- **Snow makes roads.** With snow lying, a sled is quick and needs no track between villages either. Winter becomes the season for stone and timber.
 
 **For coordination:** a sled pulled by one person lets a household manage alone, so by itself it lowers the need for others. The ox is what must be borrowed.
 
@@ -363,6 +365,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 - 2 Jan 2027, later: Zach asked about tracks at home and sleds. Section added: ground decides, no tracks at home at first, sleds from the start.
 - 2 Jan 2027, later: Zach asked what roads should cost, whether there are levels, and for wear, risk and the land to matter. §2 rewritten: three levels, costs by land, wear by carts, trouble by
   condition. A plain half raised from 30 to 60 units.
+- 2 Jan 2027, later: Zach: "surely sleds are slower". Yes: trips corrected by speed for sleds, carts and oxen.
 
 ## Sources
 
