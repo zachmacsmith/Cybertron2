@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · bodymind · touched 2 Jan (365 days ago)*
 
-> **Next:** built, checked and pushed on claude/body-mind-split; waits on whether the branch goes into the overhaul branch ([[QG-4 Whether the body and mind branch goes into the overhaul branch now|QG-4]]); then what is cut is told ([[B4-9 A person's fourth private message in one reply is dropped without a…|B4-9]]) and hunting parties ([[BC-9 Hunting parties never form|BC-9]]), each its own change
+> **Next:** mending on the branch what review found: the behaviour check and the act tour could no longer play an older engine (fixed, being run on six worlds); then whether the branch goes into the overhaul branch ([[QG-4 Whether the body and mind branch goes into the overhaul branch now|QG-4]]); then what is cut is told ([[B4-9 A person's fourth private message in one reply is dropped without a…|B4-9]]) and hunting parties ([[BC-9 Hunting parties never form|BC-9]]), each its own change
 
 ## What it is
 Zach, 2 Jan: 'Can you scope out the act results as a build then pass it on to the agent building right now with the appraise order'. Scope and order: proposals/act_results.md. Before the mind's step of [[WF-1 The body and the mind closed behind declared interfaces|WF-1]].
@@ -29,5 +29,6 @@ started
 ## Mentioned by
 - [[DF-7 The results of acts are built now, by the session building the body…|The results of acts are built now, by the session building the body… (DF-7)]]
 - [[LF-4 An act returns a result|An act returns a result (LF-4)]]
+- [[LG-1 The behaviour check says ok when the older engine will not run, so…|The behaviour check says ok when the older engine will not run, so… (LG-1)]]
 - [[BG-1 The engine reads its own sentences back as facts|The engine reads its own sentences back as facts (BG-1)]]
 - [[Proposal an act returns a result, and the engine stops reading its…|Proposal: an act returns a result, and the engine stops reading its…]]
