@@ -1,6 +1,6 @@
 # Coming up with new things: consider, then experiment
 
-**Status:** discussion (asks: QD-34, QD-37, QD-38). Default taken on two steps (QD-35) and crafts as pieces (QD-36). Design only.
+**Status:** partly accepted: DD-25 (every craft a list of pieces with a way to be found), DD-26 (an idea has a purpose and a name), DD-27 (how a thought is matched). Default taken on two steps (QD-35). Open: QD-38, QD-39, QD-40.
 **Owner:** agent-D (author); knowledge and crafts are 37.4's and 37.2's ([knowledge.md](knowledge.md), [trying_and_learning.md](trying_and_learning.md)). **Thread:** WD-5.
 
 ## Summary
@@ -34,7 +34,7 @@ Zach, 2 Jan: what there is to know; how one first thinks of it; how one then fin
 - **How many pieces is how hard it is to work out.** None for the plain ones: a pit with a cover over a deer path comes whole with the idea. One or two for a basket. Three or four for smelting.
 - **Some pieces can only be had with something else in hand:** the heat that melts ore cannot be learnt without bellows and a hearth. So capital and steps in between come first, and discoveries form chains.
 
-**An idea says what it would do, not its name.** "Gill net" as a bare name tells a person nothing and a model everything. *"A net hung in open water, that fish would swim into and stick"* is what one would really think. The finder may name it; others then use that name.
+**An idea says what it would do, and has a name** (DD-26): *"gill net: a net hung in open water, that fish would swim into and stick"*. The name is how one returns to it, to experiment, think or ask others.
 
 ## The crafts there are, sorted
 
@@ -70,7 +70,7 @@ Four pieces, four kinds of work. One person could meet them all; four neighbours
 
 **Passing on a piece.** Teaching takes a craft or a piece; a piece is quick (a quarter of a session, or a plain telling for the simplest). One can only pass what one holds. Telling in plain words, by someone who holds it, counts.
 
-**Some pieces differ from world to world.** Which clay holds, which wood chars best, in which season withies bend: drawn when the world is made, and never contrary to sense. The models have read how smelting works, but not which clay by the Copse will do. **Without this, a strong model can guess every piece; with it, someone has to find out and tell.**
+**Pieces are the same in every world for now** (Zach, 2 Jan: "for now I'm like no"; put off as LD-17). So a strong model can guess what goes into a thing from what it has read. What it cannot skip is the knack, the materials and tools, and the steps before. The more a craft's difficulty lies in those, the less recall helps; each row should have at least one knack unless it is plain.
 
 **Two kinds of piece,** so that the rule on right guesses holds:
 
@@ -78,6 +78,60 @@ Four pieces, four kinds of work. One person could meet them all; four neighbours
 |---|---|---|
 | **what goes in, and where** | charcoal, not wood; the blue clay | yes, by trying it: a right guess is right |
 | **the knack** | when to draw the metal; how tight to weave | no: tries, watching or a teacher |
+
+## Leads: what to try next
+
+A try, or a thought, may give less than a piece: **a lead**, a question worth trying. *"The stone went green at the edges. I wonder what a hotter fire would do."*
+
+- It names a kind of experiment and a thing, never the answer.
+- It comes from the piece that is nearest: each piece's row says which try uncovers it, so the lead is that try said as a wondering. No other writing is needed.
+- **Following a lead is likelier to give the piece** than trying at random. It is never wrong, but may be out of reach: a hotter fire needs bellows.
+- It can come from watching, an accident, or another person's telling, and can be passed on.
+
+## Kinds of experiment
+
+A few, for all crafts: what one can do to a thing to see what happens.
+
+| Kind | Such as |
+|---|---|
+| **heat** it, burn it | stone, clay, wood covered over |
+| **wet** it, soak it, boil it | flax, hides, withies, acorns |
+| **leave** it, and look again | milk, meat, salted fish |
+| **break** it, grind it, take it apart | stone, grain, a finished trap |
+| **join** it to, or **mix** it with, another thing | withies and hide, clay and straw |
+| **shape** it: cut, bend, twist, weave | bark, withies, copper |
+| **try** it on a beast, the land or the water | a harness, dung, a new bait |
+
+`experiment {"heat", "thing": "green stone", "with"?: "charcoal", "idea"?: "melting stone", "thought"?}`
+
+- Each piece's row says which kind, on what, uncovers it. So the engine can judge any experiment, and **most give an honest "nothing came of it": it got hot, it cooled.** That too is worth knowing and telling.
+- With an idea named, the try counts toward it. Without one, it may still turn up something (DD-25).
+- The thing may be spoiled. It happens in the world, so others may see it, and fire can spread.
+
+## What one sees of one's own ideas
+
+A short list, by name:
+
+> **Ideas you are working on**
+> *smelting* (copper out of stone): green stone + charcoal + **?** · you wonder if a hotter fire would do it
+> *cheese* (milk that keeps): **?**
+> **Odd things you have noticed:** the blue clay by the Copse does not crack in fire
+
+- **"+" for what is known, one "?" while anything is missing.** Not how many are missing: no one trying to find something out knows that.
+- **When all pieces are had, it leaves this list** and becomes an ordinary craft line, with what it takes ("charcoal + green stone, in a furnace, blown"). The pieces stay, to be taught.
+- The list follows the one rule for what is in view ([acts_shown.md](acts_shown.md)): what was worked on since memory was last rewritten, and what is pinned; the rest by name.
+- **`consider` an idea:** free, it gives back all one knows of it: pieces, where each came from, what was tried and came to nothing, who else is known to be at it. With a unit spent (if QD-38 is yes), perhaps a new piece or lead. Failed tries are kept by the engine, so no one repeats one because their memory was rewritten.
+
+## Two peoples, and secrets
+
+Nothing forces sharing, and the engine never says to keep a secret. What makes it a real choice:
+
+- **Each people begins with different pieces** of the same few crafts worth having: one knows the ore, the other the charcoal. Neither can finish alone by what it starts with; either may find the rest slowly.
+- **A piece can be given, sold, promised in a marriage, asked for as the price of peace, lied about, seen over a fence or learnt by someone who moves house.** All of these use acts there are; only a lie needs care: a false telling must be stored as what was told, and found out by trying.
+- **Who knows what about the other people's pieces** is a belief like any other: seen at the work, heard at market.
+- It shows: do they see that the other side holds what they lack; do they trade it, guard it, or take it; does a secret hold, for how long, and who lets it out.
+
+**What the runs show:** in 32 runs with two peoples, 742 lessons were within a people and 23 (3%) across. They mostly live apart, so this is not proof of keeping secrets; a search of what they said found nobody choosing to keep a craft from the other side. So models do **not** pour out all they know, as feared above. But they may simply not think of it, and then pieces give them a reason to.
 
 ## What moves the chances
 
@@ -117,7 +171,7 @@ Every piece and idea has one row, all of it data:
 - **Everyone tells everyone everything.** Models are open and helpful; if each find is announced to all, every model does equally well. What holds this off: pieces not known to matter, few words a day, distance, rival households and peoples, people who die. Whether it is enough has to be seen.
 - **Luck.** One craft in one run says almost nothing. Count pieces and crafts over many, not whether smelting was found.
 - **Hunger first.** Where people starve, nobody thinks. A poor result may be about food.
-- **Recall of history,** if the pieces are not varied by world.
+- **Recall of history,** since pieces do not vary by world. Watch for it: right first guesses by strong models in crafts nobody near them knows.
 
 **The comparison to run:** the same world three ways: no sharing counted (the floor), every piece known to all at once (the ceiling), and as designed. A model's score is how far up between the two its society gets. That takes out luck, numbers and how hard the world is.
 
@@ -232,7 +286,7 @@ Since free looks are hardly used, the same chance is also rolled **without askin
 ## Open questions
 
 - The matching and the two guards (QD-34); consider and experiment as two steps (QD-35).
-- Pieces held and taught singly, some varied by world (QD-37); a unit for thinking toward something new (QD-38).
+- A unit for thinking toward something new (QD-38); leads and kinds of experiment (QD-39); peoples beginning with different pieces (QD-40).
 - How common finds should be. How much everyone has only heard of at the start.
 
 ## Affects
@@ -241,6 +295,10 @@ Since free looks are hardly used, the same chance is also rolled **without askin
 
 ## History
 
+- 2 Jan 2027, evening: accepted in part (DD-25 to DD-27); pieces that differ by world put off (LD-17). Added leads, kinds of experiment, what one sees of one's own ideas, and two peoples, from Zach's message.
+- 2 Jan 2027: accepted in part: DD-27 (A thought in a person's own words is matched by a language model that judges onl).
+- 2 Jan 2027: accepted in part: DD-26 (An idea gives its purpose and its name, so that people can refer to it later whe).
+- 2 Jan 2027: accepted in part: DD-25 (Every craft is a list of pieces with its own way of being discovered).
 - 2 Jan 2027, later still: pieces as a tree, held and taught one by one, what raises their chances, a cost in time, and whether it measures anything, from Zach's message. Pieces that differ by world, pieces found before their use is known, and the floor and ceiling are agent-D's.
 - 2 Jan 2027, later: the whole system from Zach's message (kinds of things to know; an idea, then experiments; layers and chains; every craft findable; teaching far cheaper; watching as experimenting by eye), with the present crafts sorted into it. Instruments of discovery put off on his word.
 - 2 Jan 2027: written from Zach's message: "maybe like a sonnet level llm matches to the appropriate actions ... things can match how hard they are to think of and pre-req knowledge ... then mechanical filters ... decide what chances of which things they should actually see. And maybe consider and experiment are similar things, and can also reveal recipes of crafts, especially if they are familiar with relevant related skills". The guards, the one chance and the list of what matched nothing are agent-D's.
