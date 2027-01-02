@@ -158,6 +158,7 @@
 - [[LR-18 Signs that carry between places, such as distant smoke, added as data|Signs that carry between places, such as distant smoke, added as data (LR-18)]] (open)
 - [[L-17 Aims (cybertron 1's goals, edited)|Aims (cybertron 1's goals, edited) (L-17)]] (open)
 - [[LA-17 The set things' owner into the wild, with the laid gear and the take…|The set things' owner into the wild, with the laid gear and the take… (LA-17)]] (open)
+- [[LD-17 Pieces of a craft that differ from world to world, so that models…|Pieces of a craft that differ from world to world, so that models… (LD-17)]] (open)
 - [[LR-17 Moments acts that meet resistance, pressing on, and fights decided…|Moments: acts that meet resistance, pressing on, and fights decided… (LR-17)]] (open)
 - [[L-16 Reflexes, fallbacks and policies as standing orders|Reflexes, fallbacks and policies as standing orders (L-16)]] (open)
 - [[LA-16 The woods' table|The woods' table (LA-16)]] (open)

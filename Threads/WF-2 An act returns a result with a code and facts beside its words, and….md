@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · bodymind · touched 2 Jan (365 days ago)*
 
-> **Next:** the record and do with its callers, then the other lines and their readers, then results into the mind, then a code for each refusal; on claude/body-mind-split
+> **Next:** built on claude/body-mind-split: the record, its readers, results into the mind, a code for each refusal; the full suite is being run on the final tree, its failures to be mended; then whether the branch goes into the overhaul branch ([[QG-4 Whether the body and mind branch goes into the overhaul branch now|QG-4]]); then what is cut is told ([[B4-9 A person's fourth private message in one reply is dropped without a…|B4-9]]) and hunting parties ([[BC-9 Hunting parties never form|BC-9]]), each its own change
 
 ## What it is
 Zach, 2 Jan: 'Can you scope out the act results as a build then pass it on to the agent building right now with the appraise order'. Scope and order: proposals/act_results.md. Before the mind's step of [[WF-1 The body and the mind closed behind declared interfaces|WF-1]].

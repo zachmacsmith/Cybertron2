@@ -16,9 +16,9 @@ updated: "2027-01-02"
 
 
 ## Linked
-- parent: [[WD-3 Cats and dogs|Cats and dogs (WD-3)]]
+- parent: [[WD-5 Learning and discovery|Learning and discovery (WD-5)]]
 
 
 ## Mentioned by
-- [[WD-3 Cats and dogs|Cats and dogs (WD-3)]]
+- [[WD-5 Learning and discovery|Learning and discovery (WD-5)]]
 - [[Which acts a person sees a short list that grows with them, names…|Which acts a person sees: a short list that grows with them, names…]]

@@ -11,7 +11,7 @@ updated: "2027-01-02"
 
 
 **Status:** discussion (ask: [[QD-33 Whether acts come to mind by one general rule|QD-33]]). Design only.
-**Owner:** agent-D (author); the interface and prompt are 37.2's and 37.4's. **Thread:** [[WD-3 Cats and dogs|WD-3]] (raised there; it reaches every act).
+**Owner:** agent-D (author); the interface and prompt are 37.2's and 37.4's. **Thread:** [[WD-5 Learning and discovery|WD-5]] (learning and discovery).
 
 ## Summary
 

@@ -1,0 +1,52 @@
+---
+id: WD-5
+kind: thread
+state: active
+updated: "2027-01-02"
+---
+
+# Learning and discovery (WD-5)
+
+*active · agent-D · touched 2 Jan (365 days ago)*
+
+> **Next:** Zach: a unit for thinking ([[QD-38 Whether thinking toward something new takes a unit of the day, each…|QD-38]]), kinds of experiment and leads ([[QD-39 Whether experiments are of a few kinds|QD-39]]), two peoples beginning with different pieces ([[QD-40 Whether in worlds with two peoples each begins with different pieces…|QD-40]]), which acts a person sees ([[QD-33 Whether acts come to mind by one general rule|QD-33]])
+
+## What it is
+**Coming up with new things: how people think of acts and crafts nobody showed them, by considering and by experiment**
+
+## Done so far, and what is left
+started
+
+
+## Linked
+- under it: [[DD-25 Every craft is a list of pieces with its own way of being discovered|Every craft is a list of pieces with its own way of being discovered (DD-25)]] (live)
+- under it: [[DD-26 An idea gives its purpose and its name, so that people can refer to…|An idea gives its purpose and its name, so that people can refer to… (DD-26)]] (live)
+- under it: [[DD-27 A thought in a person's own words is matched by a language model that…|A thought in a person's own words is matched by a language model that… (DD-27)]] (live)
+- under it: [[LD-16 Instruments of discovery|Instruments of discovery (LD-16)]] (open)
+- under it: [[LD-17 Pieces of a craft that differ from world to world, so that models…|Pieces of a craft that differ from world to world, so that models… (LD-17)]] (open)
+- under it: [[QD-33 Whether acts come to mind by one general rule|Whether acts come to mind by one general rule (QD-33)]] (open)
+- under it: [[QD-34 How a thought in words is matched to acts and crafts|How a thought in words is matched to acts and crafts (QD-34)]] (closed)
+- under it: [[QD-35 Whether considering|Whether considering (QD-35)]] (closed)
+- under it: [[QD-36 Whether every craft is a short list of pieces that experimenting…|Whether every craft is a short list of pieces that experimenting… (QD-36)]] (closed)
+- under it: [[QD-37 Whether people hold and teach single pieces of a craft, found by…|Whether people hold and teach single pieces of a craft, found by… (QD-37)]] (closed)
+- under it: [[QD-38 Whether thinking toward something new takes a unit of the day, each…|Whether thinking toward something new takes a unit of the day, each… (QD-38)]] (open)
+- under it: [[QD-39 Whether experiments are of a few kinds|Whether experiments are of a few kinds (QD-39)]] (open)
+- under it: [[QD-40 Whether in worlds with two peoples each begins with different pieces…|Whether in worlds with two peoples each begins with different pieces… (QD-40)]] (open)
+
+
+## Mentioned by
+- [[DD-25 Every craft is a list of pieces with its own way of being discovered|Every craft is a list of pieces with its own way of being discovered (DD-25)]]
+- [[DD-26 An idea gives its purpose and its name, so that people can refer to…|An idea gives its purpose and its name, so that people can refer to… (DD-26)]]
+- [[DD-27 A thought in a person's own words is matched by a language model that…|A thought in a person's own words is matched by a language model that… (DD-27)]]
+- [[QD-33 Whether acts come to mind by one general rule|Whether acts come to mind by one general rule (QD-33)]]
+- [[QD-34 How a thought in words is matched to acts and crafts|How a thought in words is matched to acts and crafts (QD-34)]]
+- [[QD-35 Whether considering|Whether considering (QD-35)]]
+- [[QD-36 Whether every craft is a short list of pieces that experimenting…|Whether every craft is a short list of pieces that experimenting… (QD-36)]]
+- [[QD-37 Whether people hold and teach single pieces of a craft, found by…|Whether people hold and teach single pieces of a craft, found by… (QD-37)]]
+- [[QD-38 Whether thinking toward something new takes a unit of the day, each…|Whether thinking toward something new takes a unit of the day, each… (QD-38)]]
+- [[QD-39 Whether experiments are of a few kinds|Whether experiments are of a few kinds (QD-39)]]
+- [[QD-40 Whether in worlds with two peoples each begins with different pieces…|Whether in worlds with two peoples each begins with different pieces… (QD-40)]]
+- [[LD-16 Instruments of discovery|Instruments of discovery (LD-16)]]
+- [[LD-17 Pieces of a craft that differ from world to world, so that models…|Pieces of a craft that differ from world to world, so that models… (LD-17)]]
+- [[Which acts a person sees a short list that grows with them, names…|Which acts a person sees: a short list that grows with them, names…]]
+- [[Coming up with new things consider, then experiment|Coming up with new things: consider, then experiment]]

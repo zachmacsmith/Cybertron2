@@ -16,4 +16,4 @@ updated: "2027-01-02"
 
 
 ## Linked
-- parent: [[WD-5 Coming up with new things|Coming up with new things (WD-5)]]
+- parent: [[WD-5 Learning and discovery|Learning and discovery (WD-5)]]

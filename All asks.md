@@ -87,13 +87,13 @@
 - [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]] (open)
 - [[QA-42 Whether a gear item may also be an identity kind|Whether a gear item may also be an identity kind (QA-42)]] (open)
 - [[QA-40 Whether goods with identity is built as proposed|Whether goods with identity is built as proposed (QA-40)]] (open)
+- [[QD-40 Whether in worlds with two peoples each begins with different pieces…|Whether in worlds with two peoples each begins with different pieces… (QD-40)]] (open)
 - [[QA-39 Whether the experiment becomes its own layer|Whether the experiment becomes its own layer (QA-39)]] (open)
+- [[QD-39 Whether experiments are of a few kinds|Whether experiments are of a few kinds (QD-39)]] (open)
 - [[QD-38 Whether thinking toward something new takes a unit of the day, each…|Whether thinking toward something new takes a unit of the day, each… (QD-38)]] (open)
 - [[QA-37 Whether the engine gets one diagnostics stream|Whether the engine gets one diagnostics stream (QA-37)]] (open)
-- [[QD-37 Whether people hold and teach single pieces of a craft, found by…|Whether people hold and teach single pieces of a craft, found by… (QD-37)]] (open)
 - [[QA-36 Whether a mechanism has a lifecycle|Whether a mechanism has a lifecycle (QA-36)]] (open)
 - [[Q-35 Run findings with no owner yet|Run findings with no owner yet (Q-35)]] (open)
-- [[QD-34 How a thought in words is matched to acts and crafts|How a thought in words is matched to acts and crafts (QD-34)]] (open)
 - [[QA-33 Whether simple crafts should start lower now every world learns by…|Whether simple crafts should start lower now every world learns by… (QA-33)]] (open)
 - [[QD-33 Whether acts come to mind by one general rule|Whether acts come to mind by one general rule (QD-33)]] (open)
 - [[QA-32 Whether to rebuild the people of the peoples world w4 and the…|Whether to rebuild the people of the peoples world w4 and the… (QA-32)]] (open)
@@ -162,7 +162,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (242)
+## Closed (244)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -284,12 +284,14 @@
 - [[Q-38 Brief 3 as built, and its gate|Brief 3 as built, and its gate (Q-38)]]
 - [[QA-38 Whether a person's mind is written and read only through one memory…|Whether a person's mind is written and read only through one memory… (QA-38)]]
 - [[Q-37 Brief 2 as built, and what its gate found|Brief 2 as built, and what its gate found (Q-37)]]
+- [[QD-37 Whether people hold and teach single pieces of a craft, found by…|Whether people hold and teach single pieces of a craft, found by… (QD-37)]]
 - [[Q-36 Brief 1 as built differs from the brief in 16 places|Brief 1 as built differs from the brief in 16 places (Q-36)]]
 - [[QD-36 Whether every craft is a short list of pieces that experimenting…|Whether every craft is a short list of pieces that experimenting… (QD-36)]]
 - [[QA-35 Whether the architecture overhaul Zach opened on 24 Nov|Whether the architecture overhaul Zach opened on 24 Nov (QA-35)]]
 - [[QD-35 Whether considering|Whether considering (QD-35)]]
 - [[Q-34 Defaults taken under D2-207|Defaults taken under D2-207 (Q-34)]]
 - [[QA-34 Whether phase PRs still wait for Zach's look|Whether phase PRs still wait for Zach's look (QA-34)]]
+- [[QD-34 How a thought in words is matched to acts and crafts|How a thought in words is matched to acts and crafts (QD-34)]]
 - [[Q-33 forays.md's open questions|forays.md's open questions (Q-33)]]
 - [[Q-32 02zv §6's decisions still open|02zv §6's decisions still open (Q-32)]]
 - [[Q-31 Does guard the field become D2-21's watch|Does `guard the field` become D2-21's watch? (Q-31)]]
