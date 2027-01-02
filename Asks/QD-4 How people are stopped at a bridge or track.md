@@ -5,14 +5,14 @@ state: open
 updated: "2027-01-02"
 ---
 
-# Whether a track or bridge may be closed by whoever built it, or stays… (QD-4)
+# How people are stopped at a bridge or track (QD-4)
 
 *open · agent-D*
 
 ## The question
+**Whether a track or bridge may be closed by whoever built it, or stays open to all unless someone stands there to stop people**
 
-
-**Recommended:** no ownership rule in the engine: anyone at the bridge can physically shut it (pull up planks, cut the rope), others can see who did it and can put it back
+**Recommended:** yes: a guard or a barrier, both ordinary acts others can answer; no ownership rule
 
 
 ## Linked

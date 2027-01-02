@@ -10,7 +10,7 @@ updated: "2027-01-02"
 > what people are told about loads, packing a load, the ox cart with its tracks, the river shared with weir and mill, containers
 
 
-**Status:** partly accepted: [[DD-1 A journey names the load it takes|DD-1]], [[DD-4 Travel along a river is by boat, and only downstream|DD-4]] (2 Jan 2027: a journey names its load, §1's redesign); the rest discussion. Design only, nothing to build (Zach, 1 Jan: "No we are just doing design").
+**Status:** partly accepted: [[DD-1 A journey names the load it takes|DD-1]], [[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]] (2 Jan 2027: a journey names its load, §1's redesign); the rest discussion. Design only, nothing to build (Zach, 1 Jan: "No we are just doing design").
 **Owner:** agent-D (author). The carrying and travel mechanisms are 37.4's, the numbers and the river's works 37.2's.
 **Thread:** [[WD-1 Transport as a test of coordination|WD-1]], under trade between villages ([[W-89 Trade between villages markets, carriage, what flows where|W-89]]). Builds on [transport_and_lodging.md](transport_and_lodging.md) (the ladder and its costs) and
 [water_and_preservation.md](water_and_preservation.md) §8 (boats in two stages). Evidence: `docs/review/37_growth/02zzzr_transport/README.md`.
@@ -27,11 +27,14 @@ Each part is chosen for a coordination problem the worlds do not pose yet, not f
 
 ## The proposal
 
-**Since [[DD-4 Travel along a river is by boat, and only downstream|DD-4]] (2 Jan 2027): boats go downstream only.** This replaces what is said below about going upstream, towing and towpaths.
-- **One-way trade.** A village upstream can send heavy goods cheaply; one downstream must send its own by road. Upstream holds the cheap way out, downstream holds the sea and the salt.
-- **The boat does not come back,** unless carried or carted. So the natural craft is a **raft of the timber itself**: built upstream, sold for its timber at the bottom, its crew
-  walking home with light, dear goods such as salt or copper. A built boat is worth having only for ferrying, or where a cart can bring it home.
-- **First version:** raft and ferry. The river boat (b) and the large boat (c) wait.
+**Since [[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]] (2 Jan 2027): travel on a river needs a boat; upstream is slow and very tiring.** Where the text below differs, this holds.
+- **Downstream:** easy, and with the current one may pass a place and reach the next in a day.
+- **Upstream by paddle:** one river way a day at most, a small load, and tired the next day (first guess: half the load it takes down, and 2 of the next day's 6 units lost). More paddlers help, so it
+  is work for a crew. None against a river in spate.
+- **Uneven trade, not one-way.** Heavy goods go down cheaply. Light, dear ones (salt, copper) can come up by boat; bulk comes up by road or not at all.
+- **A raft of timber** goes down only, and is sold for its timber at the bottom. A boat can be paddled home, so it is worth building and keeping.
+- **Stronger boats later:** sail, towing from the bank, steam. Each lowers the cost of going up; no new rule is needed.
+- **First version:** raft, ferry and a small paddled boat. Large boats wait.
 
 ### 1. Say it right, and pack a load
 
@@ -74,7 +77,7 @@ that would seem more like changing a different path that takes less time."
 |---|---|
 | Carries | 350 kg on a track ([[D2-135 Carrying capacities (OPEN C-1)|D2-135]]: 300 to 400); nothing off one |
 | Needs | two oxen and two harness, one person to drive; the two oxen may belong to different houses |
-| Made from | 8 timber, 8 units, by a carpenter; a handcart is 2 timber and 3 units |
+| Made from | 8 timber, 8 units, by anyone; skill saves timber and time ([[DD-5 No work is gated on a trade|DD-5]]); a handcart is 2 timber and 3 units |
 | On the way | each ox eats 1 hay (10 kg) a night where there is no grass, out of the load |
 | While away | neither ox ploughs |
 | At home | it stands at a place, as a thing with its owner's name; it is not held in anyone's hands |
@@ -239,7 +242,7 @@ which is worked out each night. A sealed sack needs a container that keeps its o
 1. ~~Whether a journey should name its load~~ decided: [[DD-1 A journey names the load it takes|DD-1]], for the first version after the overhaul.
 2. ~~The ox cart or the river next~~ the ox cart ([[QD-3 Whether the ox cart with its tracks or the river comes next, once…|QD-3]]).
 3. Who owns a stretch of river: nobody, the villages on it, or whoever builds there first. Left open so that people settle it, as with land ([[D4-23 Holding is a recognised claim|D4-23]])?
-4. Whether a road may be closed by whoever built it, or stays open to all (§2; [[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|QD-4]]).
+4. Whether a road may be closed by whoever built it, or stays open to all (§2; [[QD-4 How people are stopped at a bridge or track|QD-4]]).
 5. Whether a raft or boat can break a shut weir, and who is then at fault.
 
 ## Affects
@@ -249,6 +252,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 
 ## History
 
+- 2 Jan 2027: accepted in part: [[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]] (Travel along a river needs a boat. Downstream is easy; upstream is possible by p).
 - 2 Jan 2027: accepted in part: [[DD-4 Travel along a river is by boat, and only downstream|DD-4]] (Travel along a river is by boat, and only downstream).
 - 2 Jan 2027: accepted in part: [[DD-1 A journey names the load it takes|DD-1]] (A journey names the load it takes; what is not named stays behind, rather than t).
 - 1 Jan 2027: Zach asked for transport that helps benchmark coordination, then doubted that the load limit was slack ("they were always dropping things"). The
@@ -265,6 +269,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
   sections it replaces), and bridges stand in places. To settle in §3: a river way of two days upstream must now pass through a place, as roads do.
 - 2 Jan 2027, later: bridge costs corrected and moved to places_on_the_way.md.
 - 2 Jan 2027, later: **Zach decided** that rivers are travelled by boat and only downstream ([[DD-4 Travel along a river is by boat, and only downstream|DD-4]]); §3 says what follows.
+- 2 Jan 2027, later: agent-D had misread Zach: he meant that a river needs a boat, with upstream slow and very tiring, not impossible. [[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]] replaces [[DD-4 Travel along a river is by boat, and only downstream|DD-4]]; §3 corrected.
 
 ## Sources
 

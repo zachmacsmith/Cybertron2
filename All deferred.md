@@ -198,6 +198,7 @@
 - [[LR-5 Experiments linked to threads|Experiments linked to threads (LR-5)]] (open)
 - [[L-4 Wind direction|Wind direction (L-4)]] (open)
 - [[LA-4 One-off events on the scheduler|One-off events on the scheduler (LA-4)]] (open)
+- [[LD-4 The engine still refuses work to people who have not learned it, and…|The engine still refuses work to people who have not learned it, and… (LD-4)]] (open)
 - [[LE-4 A Wiki tab on the website beside Experiments, Models, Worlds and Runs|A Wiki tab on the website beside Experiments, Models, Worlds and Runs (LE-4)]] (open)
 - [[LF-4 An act returns a result|An act returns a result (LF-4)]] (open)
 - [[LR-4 The behaviour check compares against the merge base of --base and…|The behaviour check compares against the merge base of --base and… (LR-4)]] (open)

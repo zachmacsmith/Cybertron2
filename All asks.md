@@ -145,7 +145,7 @@
 - [[QV-5 Whether the generator should keep each parcel in one piece|Whether the generator should keep each parcel in one piece (QV-5)]] (open)
 - [[QA-4 Whether the overdue promotions|Whether the overdue promotions (QA-4)]] (open)
 - [[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|Whether the sweep of the records runs weekly by itself, or when the… (QC-4)]] (open)
-- [[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|Whether a track or bridge may be closed by whoever built it, or stays… (QD-4)]] (open)
+- [[QD-4 How people are stopped at a bridge or track|How people are stopped at a bridge or track (QD-4)]] (open)
 - [[Q4-3 Which refusals wake a person to change their plan|Which refusals wake a person to change their plan (Q4-3)]] (open)
 - [[QV-3 Whether the generator's roads should cost the grade along the way|Whether the generator's roads should cost the grade along the way (QV-3)]] (open)
 - [[Q4-2 One engine before any card or test|One engine before any card or test (Q4-2)]] (open)

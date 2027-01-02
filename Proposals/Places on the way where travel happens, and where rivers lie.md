@@ -10,7 +10,7 @@ updated: "2027-01-02"
 > whether anything happens on a road or only in places a day apart; rivers along the borders of parcels; one continuous land later
 
 
-**Status:** partly accepted: [[DD-3 Wading a river carries risks|DD-3]], [[DD-4 Travel along a river is by boat, and only downstream|DD-4]] (wading; boats go downstream), [[DD-2 Every road is one day long and joins two places|DD-2]] (2 Jan 2027: every road one day, things happen in places, works built from both ends). One land (E, F) deferred: [[LD-3 One continuous land, where people make the places|LD-3]]. Rivers ([[QD-7 Where a river stops being a border between parcels and becomes water…|QD-7]]) and
+**Status:** partly accepted: [[DD-3 Wading a river carries risks|DD-3]], [[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]] (wading; rivers need a boat), [[DD-2 Every road is one day long and joins two places|DD-2]] (2 Jan 2027: every road one day, things happen in places, works built from both ends). One land (E, F) deferred: [[LD-3 One continuous land, where people make the places|LD-3]]. Rivers ([[QD-7 Where a river stops being a border between parcels and becomes water…|QD-7]]) and
 day or night travel ([[QD-6 Travel by day or by night|QD-6]]) open. Nothing built.
 **Owner:** agent-D (author). Places, roads and the day are 37.4's; the overhaul's side is arch's (time_of_day.md, within_day_wakes.md).
 **Thread:** [[WD-2 Where travel happens|WD-2]], from the ox cart's tracks and bridges ([moving_goods.md](moving_goods.md) §2, [[WD-1 Transport as a test of coordination|WD-1]]).
@@ -206,7 +206,7 @@ A person may name one; otherwise the easiest they know.
 **A bridge** takes away the wet, the danger and the limit, and lets carts and animals over in any state short of a flood that takes the bridge.
 
 **Boats.** A river between two places is a **river way**, beside any road. It is open where every length is deep enough and none is rapids.
-- **Downstream only** ([[DD-4 Travel along a river is by boat, and only downstream|DD-4]]). One may pass a place and reach the next in a day. Every night is still spent in a place. The way home is the road.
+- **Downstream is easy; upstream is slow and very tiring** ([[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]]). Going down one may pass a place and reach the next in a day; going up, one way a day at most. Every night is still spent in a place.
 - A weir or a low bridge may block it: a dispute between those upstream, downstream and across.
 
 **What to hold back.** The first version needs depth and speed in words, two crossings, and the load limit. Choosing among rapids, swimming and boats can come after. If nothing lies over the river, no
@@ -231,13 +231,26 @@ Zach: "I feel like bridges would have a lot of variety of how they are built?" Y
 For scale, in the engine a small timber room takes 160 timber and 60 stone, and a stone one 1,600 stone. Timber and stone are 25 kg each, so the arch is 75 tonnes to haul.
 
 **What it adds for coordination**
-- **Cheap now or lasting:** a household can lay logs alone; an arch needs a village, a mason and years of trust.
+- **Cheap now or lasting:** a household can lay logs alone; an arch needs a village and years of trust.
 - **In steps:** logs first, then posts beside them. Those who have a footbridge already may not help with one for carts.
 - **Who it serves:** a footbridge helps walkers and does nothing for the house with the cart.
-- **Control:** planks that can be pulled up let holders shut the way, and a village may cut its bridge in a feud. This bears on who may close one ([[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|QD-4]]).
 - **Boats:** a low bridge on many posts stops them; a high single span does not.
 
-**First version:** two, logs for people and timber on posts for carts. They cover both the choice and the quarrel. Stone when a world has masons and time; rope when worlds have gorges.
+**Skill, not trades** ([[DD-5 No work is gated on a trade|DD-5]]). Anyone may build any of these. Someone who has never done it uses more timber or stone, takes longer, and may build it badly: it stands, but sags, wears fast or goes in the first
+flood. Experienced hands waste less and build sounder, and those working beside them learn. People can see that a bridge is poorly made, not the number.
+
+**Stopping people at a bridge ([[QD-4 How people are stopped at a bridge or track|QD-4]]).** There is no "closed" state and no act called closing. A bridge is open unless someone does something to it, and each of these is an ordinary act on a real thing:
+
+| What they do | Works on | How others get past |
+|---|---|---|
+| stand there and stop people | any bridge | pay, persuade, wade elsewhere, turn back, or force it; lasts while someone stands there |
+| put up a barrier or a gate | any bridge | climb it on foot; break it or take it down for a cart; anyone can, and it can be seen |
+| take up the planks | planks only | lay them again, if they have the timber |
+| burn, cut or break it | by material: rope and timber, hardly stone | build again |
+
+The first version needs the first two: a guard exists in the engine, and so does a gate.
+
+**First version:** two, logs for people and timber on posts for carts. They cover both the choice and the quarrel. Stone when a world has the time for it; rope when worlds have gorges.
 
 ## Since [[DD-2 Every road is one day long and joins two places|DD-2]]: rivers, nights and places on the way (2 Jan)
 
@@ -297,6 +310,9 @@ fishing and weirs; moving_goods.md §2 and §3.
   the crossing section written.
 - 2 Jan 2027, later: Zach: bridges vary in how they are built. Section added: a few choices, the rest from the river.
 - 2 Jan 2027, later: **Zach decided** what wading costs ([[DD-3 Wading a river carries risks|DD-3]]) and that rivers are travelled only downstream, by boat ([[DD-4 Travel along a river is by boat, and only downstream|DD-4]]).
+- 2 Jan 2027, later: **Zach decided** that no work is gated on a trade ([[DD-5 No work is gated on a trade|DD-5]]); masons and carpenters taken out. He asked what closing a bridge means: replaced by the ordinary acts that stop
+  people.
+- 2 Jan 2027, later: [[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]] replaces [[DD-4 Travel along a river is by boat, and only downstream|DD-4]], which misread him: upstream is possible, slow and very tiring.
 
 ## Sources
 

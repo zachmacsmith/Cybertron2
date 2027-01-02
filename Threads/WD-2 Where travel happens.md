@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach: who can close a bridge ([[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|QD-4]]), how people cross a river ([[QD-8 How people cross a river at home|QD-8]]), the size at which it becomes parcels ([[QD-7 Where a river stops being a border between parcels and becomes water…|QD-7]]), day or night travel ([[QD-6 Travel by day or by night|QD-6]])
+> **Next:** Zach: who can close a bridge ([[QD-4 How people are stopped at a bridge or track|QD-4]]), how people cross a river ([[QD-8 How people cross a river at home|QD-8]]), the size at which it becomes parcels ([[QD-7 Where a river stops being a border between parcels and becomes water…|QD-7]]), day or night travel ([[QD-6 Travel by day or by night|QD-6]])
 
 ## What it is
 Where travel happens: whether anything takes place on a road, or only in places a day apart, and where rivers lie
