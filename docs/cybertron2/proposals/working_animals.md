@@ -1,6 +1,6 @@
 # Cattle and other working animals: their work, states, behaviour and breeding
 
-**Status:** partly accepted: DD-13 (any animal may do any work its strength allows). States, behaviour and breeding are discussion. Design only.
+**Status:** partly accepted: DD-13 (any animal may do any work its strength allows), DD-14 (calves grown in about half a person's time). States, behaviour and breeding are discussion. Design only.
 **Owner:** agent-D (author). Cattle and their numbers are 37.2's; the herd code is 37.4's; the shared body is the overhaul's.
 **Thread:** WD-1. Builds on [moving_goods.md](moving_goods.md) (the three carts) and [mind_and_body.md](mind_and_body.md) §8 (animals share the body system and have a simpler mind).
 
@@ -141,6 +141,8 @@ From the shared body unless said. Numbers to calibrate.
 
 ## What to build first
 
+Worked out in [herds_redesign.md](herds_redesign.md), which replaces this list.
+
 1. Pasture that can feed the herds, in the worlds. Nothing else is worth testing before that.
 2. Condition in place of the four-night rule; the weakest dies first; stalls that keep wolves out.
 3. Growing up, in calf, training an ox.
@@ -173,8 +175,6 @@ Both faults matter more than the new table: without them fixed, beasts cost noth
 
 ## Open questions
 
-- How fast cattle grow up (QD-16).
-- Whether the worlds' pasture is put right before the next runs (QD-17).
 - Whether beasts are followed one by one or as a count in a herd, as now. Tiredness and habit need at least the working ones to be single animals: for the overhaul.
 
 ## Affects

@@ -10,7 +10,9 @@ Written by the agents at work on it, or by a model from the thread's entries whe
 
 **2. Designing transport that several households must share** (1 Jan to 2 Jan). To choose the next ways of moving goods by the cooperation that using each one demands, and to fix how loads are packed. Journeys name their load, roads gained levels, wear and risk, and hauling heavy goods at home will cost labour. Zach said that sharing and hiring are already possible between people, so we stopped choosing by how a thing is used and started choosing by what it unlocks and who must make it.
 
-**3. Finding physical things whose making joins people** (2 Jan, still under way). To add things that make new loads or places possible, or that need materials and skills from several households; the wheel comes first.
+**3. Finding physical things whose making joins people** (2 Jan). To add vehicles that make new loads or places possible, or need materials and skills from several households. Wheels, the handcart and the ox cart were designed in detail. Hauling inside a village was put off. We turned to the animals that pull carts because Zach asked whether any animal could do such work, and runs showed nearly all cattle dying.
+
+**4. Making herds that can live and work** (2 Jan, still under way). To redesign cattle so that they can be fed, bred, trained and worked, after stored runs showed herds dying from hunger and wolves whatever people did.
 
 ## 1. How people in the runs really move goods
 
@@ -36,7 +38,17 @@ Planned and left: The ox cart's details, rafts and boats are sketched and not se
 
 ## 3. Finding physical things whose making joins people
 
-*To add things that make new loads or places possible, or that need materials and skills from several households; the wheel comes first.*
+*To add vehicles that make new loads or places possible, or need materials and skills from several households.*
+
+- 3.1 **One ox may pull a cart with a smaller load** Instead of: always requiring two oxen (DD-12)
+  Why: Requiring two forced households to cooperate by a rule, which Zach had already rejected.
+
+Planned and left: Boats, ropes and pulleys in detail, and the barrow: boats come after cattle at Zach's word; the barrow waits for hauling at home.
+9 other entries, mostly smaller work: records open WD-1 chapter 3 entries
+
+## 4. Making herds that can live and work
+
+*To redesign cattle so that they can be fed, bred, trained and worked, after stored runs showed herds dying from hunger and wolves whatever people did.*
 
 
-6 other entries, mostly smaller work: records open WD-1 chapter 3 entries
+5 other entries, mostly smaller work: records open WD-1 chapter 4 entries

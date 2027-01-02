@@ -417,6 +417,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | ~~QG-2~~<!--r:17b8cb--> | **(Closed 2 Jan: DG-2.)** **Whether people simply know what is in their own home while they are in it, or must notice it** | | bodymind |
 | ~~QD-17~~<!--r:4e7116--> | **Whether to give the cattle villages in Wealdmarch, Fairwater and Twinmere real pasture before any more runs of them** | | agent-D |
 | ~~QG-3~~<!--r:da8d3e--> | **(Closed 2 Jan: DG-3.)** **Whether every death is announced to those there and to the household, whatever its cause** | | bodymind |
+| QD-18<!--r:5a00e4--> | **Whether each kept beast becomes a record of its own, with its own body, age, training and owner, and a herd only those standing together** | | agent-D |
 
 ## Offers and promises
 
