@@ -68,10 +68,17 @@ def lists(world) -> dict:
     from cybertron2.engine import iface as I
     from cybertron2.engine import knowledge as K
     from cybertron2.engine import packs
-    from cybertron2.engine import process as PR
     from cybertron2.engine import shapes as SH
     from cybertron2.engine import verbs as V
     from cybertron2.engine.world import World
+
+    try:  # the overhaul's layout (W-112); before it, both were in the engine's own folder
+        from cybertron2.engine import workable as WK
+        from cybertron2.engine.features.processing import api as PR
+    except ImportError:
+        from cybertron2.engine import process as PR
+
+        WK = None
 
     w = World(yaml.safe_load(Path(world).read_text()))
     P = packs.of(w)
@@ -115,7 +122,7 @@ def lists(world) -> dict:
     for k, t in d.TECHNIQUES.items():
         if not on(t):
             continue
-        lab, body = K.craft_parts(k, "known", {}, w, iface=True)
+        lab, body = WK.craft_parts(k, "known", {}, w) if WK else K.craft_parts(k, "known", {}, w, iface=True)
         body = body.replace("known: ", "", 1)
         body = "" if body == "known" else body
         if t["verb"] == "build":

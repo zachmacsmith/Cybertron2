@@ -39,10 +39,8 @@ def players(w) -> str:
     heads = {(h.get("offices") or {}).get("head") for h in w.s["institutions"].values() if h.get("kind") == "household"}
     seats = {} if w.spec.get("bots") else w.spec.get("seat_models") or {}
     who = collections.defaultdict(lambda: {"head": set(), "rest": set()})
-    for n, a in w.s["people"].items():
-        if not a.get("model") or PE.minor(w, n):
-            continue
-        seat, model = "head" if n in heads else "rest", str(a["model"])
+    for n, model in PE.played(w):
+        seat = "head" if n in heads else "rest"
         if model != "bot" and not model.startswith("human"):
             model = seats.get(seat) or model                                # (seated at the first dawn: life.seat_models)
         who[kin.get(n)][seat].add(short(model))

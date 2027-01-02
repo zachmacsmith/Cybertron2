@@ -34,7 +34,7 @@ main()
 def _run(spec, out, days=2, off="wild"):
     env = {**os.environ, "PYTHONPATH": str(ROOT), "PYTHONHASHSEED": "0", "C2_OFF": off}
     spec = spec if Path(spec).is_absolute() else ROOT / "cybertron2/specs" / spec
-    return subprocess.run([sys.executable, "-c", PROBE, str(spec), "--out", str(out), "--days", str(days),
+    return subprocess.run([sys.executable, "-c", PROBE, str(spec), "--dir", str(out), "--days", str(days),
                            "--bots"], capture_output=True, text=True, env=env, cwd=ROOT, timeout=600)
 
 

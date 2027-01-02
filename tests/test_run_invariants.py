@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from cybertron2.engine import run as R, scheduler as SC
+from cybertron2.engine import day as DY, run as R
 
 ROOT = Path(__file__).resolve().parents[1]
 WORLDS = {"valley_s5": ("cybertron2/specs/valley_s5.yaml", True),
@@ -25,7 +25,7 @@ WORLDS = {"valley_s5": ("cybertron2/specs/valley_s5.yaml", True),
 LINKED = {"river": ("cybertron2/specs/water/river.yaml", True)}
 ALL = {**WORLDS, **LINKED}
 DAYS = 2
-STEPS = [f"d{d}.{s}" for d in range(DAYS) for s in SC.STEPS]
+STEPS = [f"d{d}.{s}" for d in range(DAYS) for s in DY.STEPS]
 ENDS = ("state.json", "days.jsonl", "memory.jsonl")
 
 

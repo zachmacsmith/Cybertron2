@@ -33,6 +33,11 @@ def minor(w, name) -> bool:
     return w.s["people"][name].get("stage") in MINOR
 
 
+def played(w) -> list:
+    """[(name, what plays it)] of everyone grown who is played: a model, a bot or a person (naming a run by them)."""
+    return [(n, str(a["model"])) for n, a in w.s["people"].items() if a.get("model") and not minor(w, n)]
+
+
 def person(s, name, a, hands, stage, born, frailty, attack, defence, messages) -> dict:
     """A person's record as the world file gives it (D2-139: `born` a day, negative before the run; the stage the caller found from
     it): who one is, one's hands, one's body as at the start, where one is (nowhere yet), one's family; the livelihood line and its
