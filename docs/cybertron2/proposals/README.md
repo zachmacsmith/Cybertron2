@@ -564,5 +564,6 @@ Newest first. Ideas decided or rejected in conversation before 23 Oct are backfi
 | 2 Jan | a journey names the load it takes, the rest stays behind; the ox cart, tracks and bridges, the river and containers still discussed | partly accepted: DD-1 | [moving_goods.md](moving_goods.md) |
 | 2 Jan | every road is one day and joins two places; what happens on the way happens in places; works are built from both ends; one continuous land kept for possible later use | partly accepted: DD-2 | [places_on_the_way.md](places_on_the_way.md) |
 | 2 Jan | wading wets the person and the load, limits the weight and may harm health; rivers need a boat, and going upstream is slow and very tiring | partly accepted: DD-3, DD-6 (replaces DD-4) | [places_on_the_way.md](places_on_the_way.md), [moving_goods.md](moving_goods.md) |
+| 2 Jan | hauling heavy bulk at home costs labour, the ground deciding what passes; roads have levels, costs by land, wear and risk | partly accepted: DD-8, DD-9 | [moving_goods.md](moving_goods.md) |
 | 9 Dec | the world's skeleton: typed things, three levels of data, features that declare what they need (on main 2 Jan) | discussion | [world_skeleton.md](world_skeleton.md) |
 | 2 Jan | mind and body as two systems with a narrow door between them | discussion | [mind_and_body.md](mind_and_body.md) |
