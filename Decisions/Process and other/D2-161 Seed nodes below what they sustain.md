@@ -32,6 +32,7 @@ worlds seeded at the most people their stocks carry for a run
 - [[Proposal the world states its present, and the generator fills and…|Proposal: the world states its present, and the generator fills and…]]
 - [[Proposal the generator, stage 1 (a spec for review before it is…|Proposal: the generator, stage 1 (a spec for review before it is…]]
 - [[Proposal recipes for the first worlds|Proposal: recipes for the first worlds]]
+- [[The open country round a village|The open country round a village]]
 - [[02zb build brief for 37.4 forests, fuel and warmth, eating raw…|02zb: build brief for 37.4: forests, fuel and warmth, eating raw…]]
 - [[02zc the systems of cybertron2 as they stand|02zc: the systems of cybertron2 as they stand]]
 - [[02zd cybertron2 as a response to cybertron 1|02zd: cybertron2 as a response to cybertron 1]]

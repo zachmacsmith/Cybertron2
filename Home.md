@@ -73,7 +73,7 @@
 
 **agent-D**
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]  
-  next: Zach: fattening and winter (QD-20), animals knowing people (QD-21), the open country round villages (QD-22)…
+  next: Zach: fattening and winter (QD-20), animals knowing people (QD-21), pinning the village land fault (BD-15)…
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]  
   next: Zach: how people cross a river (QD-8), the size at which it becomes parcels (QD-7), day or night travel (QD-6)
 
@@ -195,8 +195,9 @@
 ## Queued and paused (39)
 [[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-73 Fishing, hunting and their materials developed together|W-73]] Fishing, hunting and their materials developed together, [[W-76 The timber economy|W-76]] The timber economy, [[W-85 The wave's integrated design|W-85]] The wave's integrated design, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed, [[W-112 Priority thread b|W-112]] Priority thread b, [[W-210 Design the first bicultural world|W-210]] Design the first bicultural world, [[W-211 Marchwater's first runs|W-211]] Marchwater's first runs, [[W-225 The Scattering, Fable 5.2 heads with Haiku 5.5 rest|W-225]] The Scattering, Fable 5.2 heads with Haiku 5.5 rest, [[W-230 Wealdmarch Sonnet 5.5 heads runs, one after the other, each to day…|W-230]] Wealdmarch Sonnet 5.5 heads runs, one after the other, each to day…, [[W-234 Repeat runs for spread|W-234]] Repeat runs for spread, [[W-235 Why World 1's Opus 5.6 village did so well|W-235]] Why World 1's Opus 5.6 village did so well, [[WA-4 The society layer and what the engine may know about a society|WA-4]] The society layer and what the engine may know about a society, [[WA-5 Levels of abstraction|WA-5]] Levels of abstraction, [[WA-6 Checks and CI for the overhaul|WA-6]] Checks and CI for the overhaul, [[WA-7 The overhaul's build plan|WA-7]] The overhaul's build plan, [[WA-11 Building wave 1 of the overhaul's build plan|WA-11]] Building wave 1 of the overhaul's build plan, [[WA-21 The locality queue|WA-21]] The locality queue, [[WD-3 Cats and dogs|WD-3]] Cats and dogs, [[WF-2 An act returns a result with a code and facts beside its words, and…|WF-2]] An act returns a result with a code and facts beside its words, and…, [[WV-4 The land generator redesigned, scoped|WV-4]] The land generator redesigned, scoped, [[WV-5 An audit for over-fitting|WV-5]] An audit for over-fitting, [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|WV-9]] A sweep of about 100 generated worlds, looked over for gaps, [[WV-12 Design (no build)|WV-12]] Design (no build)
 
-## Decided this week (53)
+## Decided this week (54)
 - [[D4-137 The sorter runs at most once a day, and only when a lead waits for it|The sorter runs at most once a day, and only when a lead waits for it (D4-137)]]
+- [[DD-18 A place's land is what people there can reach, use and be back from…|A place's land is what people there can reach, use and be back from… (DD-18)]]
 - [[DD-17 Villages have room to grow|Villages have room to grow (DD-17)]]
 - [[DD-16 People can take a whole herd to another place on purpose|People can take a whole herd to another place on purpose (DD-16)]]
 - [[DD-15 Each kept animal is a record of its own, with its own body, age…|Each kept animal is a record of its own, with its own body, age… (DD-15)]]
@@ -210,7 +211,6 @@
 - [[DF-8 Zach pressing stop means only that he has a message to pass on|Zach pressing stop means only that he has a message to pass on (DF-8)]]
 - [[DD-7 People are stopped at a bridge or track by ordinary acts|People are stopped at a bridge or track by ordinary acts (DD-7)]]
 - [[DF-7 The results of acts are built now, by the session building the body…|The results of acts are built now, by the session building the body… (DF-7)]]
-- [[DD-6 Travel along a river needs a boat. Downstream is easy|Travel along a river needs a boat. Downstream is easy (DD-6)]]
 
 ## The world, by area
 - **agents**: [[agents - actions|actions]], [[agents - aims|aims]], [[agents - models|models]], [[agents - modifiers|modifiers]], [[agents - standing_orders|standing_orders]], [[agents - work|work]]

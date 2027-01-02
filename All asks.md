@@ -103,8 +103,8 @@
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]] (open)
 - [[QV-24 The world format schema, revised after review|The world format schema, revised after review (QV-24)]] (open)
 - [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]] (open)
+- [[QD-23 Whether to look into why people starve while grain lies in other…|Whether to look into why people starve while grain lies in other… (QD-23)]] (open)
 - [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]] (open)
-- [[QD-22 Whether the open country already stored round each village becomes…|Whether the open country already stored round each village becomes… (QD-22)]] (open)
 - [[QV-22 The range tool's scope|The range tool's scope (QV-22)]] (open)
 - [[QA-21 Whether new code reads the season and daylight through a per-place…|Whether new code reads the season and daylight through a per-place… (QA-21)]] (open)
 - [[QD-21 Whether each animal comes to know the people who tend it, so it…|Whether each animal comes to know the people who tend it, so it… (QD-21)]] (open)
@@ -158,7 +158,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (228)
+## Closed (229)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -304,6 +304,7 @@
 - [[Q-23 Built for Package F|Built for Package F (Q-23)]]
 - [[QV-23 Whether Zach's expectation becomes a rule|Whether Zach's expectation becomes a rule (QV-23)]]
 - [[Q-22 Built for Package D|Built for Package D (Q-22)]]
+- [[QD-22 Whether the open country already stored round each village becomes…|Whether the open country already stored round each village becomes… (QD-22)]]
 - [[Q-21 Built for Package C|Built for Package C (Q-21)]]
 - [[Q-20 Built for Package A and B|Built for Package A and B (Q-20)]]
 - [[QA-20 Whether time within a day goes into the target and its build order as…|Whether time within a day goes into the target and its build order as… (QA-20)]]

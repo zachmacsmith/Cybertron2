@@ -5,12 +5,12 @@ updated: "2027-01-02"
 ---
 # The open country round a village
 
-*proposal · partly accepted: DD-17 · `docs/cybertron2/proposals/village_land.md`*
+*proposal · partly accepted: DD-17, DD-18 · `docs/cybertron2/proposals/village_land.md`*
 
 > the open country already stored round each village becomes land to graze, mow and clear
 
 
-**Status:** partly accepted: [[DD-17 Villages have room to grow|DD-17]] (villages have room to grow). How is open ([[QD-22 Whether the open country already stored round each village becomes…|QD-22]]). Design only.
+**Status:** partly accepted: [[DD-17 Villages have room to grow|DD-17]] (villages have room to grow), [[DD-18 A place's land is what people there can reach, use and be back from…|DD-18]] (a place's land is what can be reached in a day). The parts below are the design for it. Design only. The fault is [[BD-15 A village's land is cut to what its starting families need, not what…|BD-15]].
 **Owner:** agent-D (author). The generator and the wild layer are 37.2's, places and parcels 37.4's.
 
 ## Summary
@@ -35,7 +35,28 @@ At the generator's 2 ha a plot, Ashby's grass alone is about 800 plots. People c
 **Why it is so.** The generator gives a village what its starting people need: fields for their bread, one plot of meadow for two households, and **pasture of one plot a household plus one** (`landgen/settle.py`, `allocate`), however much grass lies round it. An empty place gets 97 cells because a file asks for them. So the
 difference between 2 and 75 is a setting, not land.
 
-## The proposal ([[QD-22 Whether the open country already stored round each village becomes…|QD-22]])
+**It was decided, and it contradicts the meaning of a place.** [[D4-11 Node scale if you could go there and be back before nightfall, it is…|D4-11]]: "if you could go there and be back before nightfall, it is the same node". [[D2-181 (Roads and region amended by D2-182.)|D2-181]] then sized each settlement's land "by its capacity target, not by its reach", and [[D2-161 Seed nodes below what they sustain|D2-161]] aimed for people at 60 to 70% of it "so growth presses later". The code does what
+[[D2-181 (Roads and region amended by D2-182.)|D2-181]] said. [[DD-18 A place's land is what people there can reach, use and be back from…|DD-18]] replaces that part.
+
+## Is this why populations stall? Mostly not, in the runs so far
+
+Zach, 2 Jan: this "is likely why population levels almost always level off or plummet rather than rise". Checked on the runs of 80 days or more:
+
+| | What was found |
+|---|---|
+| Shape | in Wealdmarch (64 at the start) numbers rise to 73 to 107 in the first year or so, then fall to 3 to 52 |
+| Cause of death | starvation 1,156, old age 345, fever 97, sudden illness 48 |
+| Fields | weak models starved with at most 32 to 53% of village fields under crop in any season; the best four reached 68 to 79%, in spring |
+| Grain | on the median starving day the 15 Wealdmarch runs held from 780 to 5,500 grain in all, at about 1 a person a day. In the best run: 19,500 reaped in 100 days, 8,500 eaten, over 7,000 in store at the end, 20 people starved |
+| After the crash | numbers went on falling though fields now lay empty |
+
+- **So people starve beside grain.** Land was not the first limit in these runs: who has the grain was. Why it does not reach the hungry is its own question ([[QD-23 Whether to look into why people starve while grain lies in other…|QD-23]]).
+- **The fence may still play a part, through who holds the land.** Eight of Wealdmarch's sixteen households are craft houses given 2 or 3 plots. They were 16 of the 20 starved in run 10, and 30 of 45 in run 12 (47 of 103 in run 13). With no free ground near, a poor house cannot make itself a field. Likely, not shown.
+- **One sign for it:** Opus 5.6 in M1 sowed 38 plots beyond its village's fields over the run, and nobody there starved. One run.
+- **It is a real ceiling later.** The world check put the two peoples' farm villages at about 195 people each at good work. Better players or longer runs would meet it.
+- Small worlds are held by births too: that run went from 12 to 16 and back to 14 with no hunger at all ([[Q-250 Whether births are too low for a population to grow|Q-250]]).
+
+## The proposal
 
 1. **The ring becomes parcels.** One large parcel for each kind of ground that really lies there: "the open grass beyond Ashby", "the heath", "the wood". Nobody holds them at the start. They are ordinary parcels, as Westvale's 71-plot pasture already is, so grazing, hay and gathering work as they do now.
 2. **Clearing takes a plot at a time.** Today a whole parcel must be cleared before any of it is a field. Plots cleared from the open ground become a field of their own, held by whoever cleared them ([[D4-60 New ground can be cleared for fields|D4-60]]).
@@ -59,7 +80,7 @@ difference between 2 and 75 is a setting, not land.
 
 ## Open questions
 
-- Whether the open country becomes usable this way ([[QD-22 Whether the open country already stored round each village becomes…|QD-22]]).
+- Why people starve beside grain ([[QD-23 Whether to look into why people starve while grain lies in other…|QD-23]]).
 - **What a plot is.** 2 ha for the land, about 0.1 ha by what a field yields ([[W-96 Space unified everywhere|W-96]]). Until that is settled, 800 plots is the land's count; by yield it would be far more.
 - Whether wild grazers and cattle then eat the same grass.
 
@@ -69,8 +90,10 @@ difference between 2 and 75 is a setting, not land.
 
 ## History
 
+- 2 Jan 2027: accepted in part: [[DD-18 A place's land is what people there can reach, use and be back from…|DD-18]] (A place's land is what people there can reach, use and be back from in a day, no).
+- 2 Jan 2027, later: Zach: a place should be what can be reached in a day ([[DD-18 A place's land is what people there can reach, use and be back from…|DD-18]], answering [[QD-22 Whether the open country already stored round each village becomes…|QD-22]]). Checked whether the limit explains the falling populations: mostly not, so far.
 - 2 Jan 2027: written from Zach's question; [[DD-17 Villages have room to grow|DD-17]] decided the aim.
 
 ## Sources
 
-`run.json` of wealdmarch_12, m1b_opus56, m5_opus56; `landgen/settle.py`; [clearing.md](clearing.md).
+`run.json` of wealdmarch_12, m1b_opus56, m5_opus56; `landgen/settle.py`; [clearing.md](clearing.md); counts by `docs/review/42_transport/village_land_*.py`.

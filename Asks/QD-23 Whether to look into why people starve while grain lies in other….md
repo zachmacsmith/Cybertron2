@@ -1,18 +1,18 @@
 ---
-id: QD-22
+id: QD-23
 kind: ask
 state: open
 updated: "2027-01-02"
 ---
 
-# Whether the open country already stored round each village becomes… (QD-22)
+# Whether to look into why people starve while grain lies in other… (QD-23)
 
 *open · agent-D*
 
 ## The question
 
 
-**Recommended:** yes: as large unheld parcels of what really lies there, cleared a plot at a time
+**Recommended:** yes: it is the larger cause in the runs so far
 
 
 ## Linked

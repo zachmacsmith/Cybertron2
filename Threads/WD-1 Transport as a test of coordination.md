@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach: fattening and winter ([[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|QD-20]]), animals knowing people ([[QD-21 Whether each animal comes to know the people who tend it, so it…|QD-21]]), the open country round villages ([[QD-22 Whether the open country already stored round each village becomes…|QD-22]]); then cats and dogs ([[WD-3 Cats and dogs|WD-3]]), then boats
+> **Next:** Zach: fattening and winter ([[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|QD-20]]), animals knowing people ([[QD-21 Whether each animal comes to know the people who tend it, so it…|QD-21]]), pinning the village land fault ([[BD-15 A village's land is cut to what its starting families need, not what…|BD-15]]), why people starve beside grain ([[QD-23 Whether to look into why people starve while grain lies in other…|QD-23]]); then cats and dogs ([[WD-3 Cats and dogs|WD-3]]), then boats
 
 ## What it is
 Transport as a test of coordination: what people move and how in the runs, and which ways of moving goods need several parties to act together
@@ -45,6 +45,7 @@ started
 - under it: [[DD-15 Each kept animal is a record of its own, with its own body, age…|Each kept animal is a record of its own, with its own body, age… (DD-15)]] (live)
 - under it: [[DD-16 People can take a whole herd to another place on purpose|People can take a whole herd to another place on purpose (DD-16)]] (live)
 - under it: [[DD-17 Villages have room to grow|Villages have room to grow (DD-17)]] (live)
+- under it: [[DD-18 A place's land is what people there can reach, use and be back from…|A place's land is what people there can reach, use and be back from… (DD-18)]] (live)
 - under it: [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]] (open)
 - under it: [[LD-2 A journey names the load it takes, and the rest stays behind|A journey names the load it takes, and the rest stays behind (LD-2)]] (open)
 - under it: [[LD-4 The engine still refuses work to people who have not learned it, and…|The engine still refuses work to people who have not learned it, and… (LD-4)]] (open)
@@ -74,7 +75,8 @@ started
 - under it: [[QD-19 Whether whole herds can be taken to graze at other places, and winter…|Whether whole herds can be taken to graze at other places, and winter… (QD-19)]] (closed)
 - under it: [[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|Whether animals fatten on good feed, last longer hungry, give more… (QD-20)]] (open)
 - under it: [[QD-21 Whether each animal comes to know the people who tend it, so it…|Whether each animal comes to know the people who tend it, so it… (QD-21)]] (open)
-- under it: [[QD-22 Whether the open country already stored round each village becomes…|Whether the open country already stored round each village becomes… (QD-22)]] (open)
+- under it: [[QD-22 Whether the open country already stored round each village becomes…|Whether the open country already stored round each village becomes… (QD-22)]] (closed)
+- under it: [[QD-23 Whether to look into why people starve while grain lies in other…|Whether to look into why people starve while grain lies in other… (QD-23)]] (open)
 - under it: [[WD-2 Where travel happens|Where travel happens (WD-2)]] (active)
 - under it: [[WD-3 Cats and dogs|Cats and dogs (WD-3)]] (benched)
 
@@ -94,6 +96,7 @@ started
 - [[DD-15 Each kept animal is a record of its own, with its own body, age…|Each kept animal is a record of its own, with its own body, age… (DD-15)]]
 - [[DD-16 People can take a whole herd to another place on purpose|People can take a whole herd to another place on purpose (DD-16)]]
 - [[DD-17 Villages have room to grow|Villages have room to grow (DD-17)]]
+- [[DD-18 A place's land is what people there can reach, use and be back from…|A place's land is what people there can reach, use and be back from… (DD-18)]]
 - [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]]
 - [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]]
 - [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]]
@@ -111,6 +114,7 @@ started
 - [[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|Whether animals fatten on good feed, last longer hungry, give more… (QD-20)]]
 - [[QD-21 Whether each animal comes to know the people who tend it, so it…|Whether each animal comes to know the people who tend it, so it… (QD-21)]]
 - [[QD-22 Whether the open country already stored round each village becomes…|Whether the open country already stored round each village becomes… (QD-22)]]
+- [[QD-23 Whether to look into why people starve while grain lies in other…|Whether to look into why people starve while grain lies in other… (QD-23)]]
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]
 - [[WD-3 Cats and dogs|Cats and dogs (WD-3)]]
 - [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]]
@@ -118,6 +122,4 @@ started
 - [[LD-4 The engine still refuses work to people who have not learned it, and…|The engine still refuses work to people who have not learned it, and… (LD-4)]]
 - [[LD-5 Redesign cord|Redesign cord (LD-5)]]
 - [[LD-6 One list of actions|One list of actions (LD-6)]]
-- [[LD-7 Hauling heavy bulk at home|Hauling heavy bulk at home (LD-7)]]
-- [[LD-8 Working animals|Working animals (LD-8)]]
-- … and 15 more
+- … and 17 more

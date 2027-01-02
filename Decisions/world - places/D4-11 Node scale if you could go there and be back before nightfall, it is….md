@@ -23,6 +23,7 @@ devlog #11, 04 §1
 - [[Proposal the landscape generator (a world under the graph)|Proposal: the landscape generator (a world under the graph)]]
 - [[Proposal the generator, stage 1 (a spec for review before it is…|Proposal: the generator, stage 1 (a spec for review before it is…]]
 - [[Proposal what an agent is shown each round, attention, and…|Proposal: what an agent is shown each round, attention, and…]]
+- [[The open country round a village|The open country round a village]]
 - [[Places nodes and sites|Places: nodes and sites]]
 - [[37.2n Labour scarcity, grinding and mills, and the plot unit|37.2n Labour scarcity, grinding and mills, and the plot unit]]
 - [[02zd cybertron2 as a response to cybertron 1|02zd: cybertron2 as a response to cybertron 1]]
