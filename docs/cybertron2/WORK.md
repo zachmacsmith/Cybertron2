@@ -25,6 +25,7 @@ next number; 37.2 and 37.4 share the series (check before adding).
 
 | # | Work | Owner | State | Started | Last touched | Where | Done so far; what is left |
 |---|---|---|---|---|---|---|---|
+| WD-6<!--r:34a73e--> | **A trial of discovery: every craft's pieces, aims and triggers written as data, and small live worlds where nobody knows the craft, with and without being given the goal** | agent-D | active | 2 Jan | 2 Jan | | started |
 | WD-5<!--r:e4ee35--> | **Coming up with new things: how people think of acts and crafts nobody showed them, by considering and by experiment** | agent-D | active | 2 Jan | 2 Jan | | started |
 | WD-4<!--r:640743--> | **Hunting fleshed out: a major thread for the version after the transport one** | agent-D | benched | 2 Jan | 2 Jan | | started |
 | WD-3<!--r:78e4f7--> | **Cats and dogs: what they are, how they live with people, and what they do** | agent-D | active | 2 Jan | 2 Jan | | started |
