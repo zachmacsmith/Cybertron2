@@ -28,5 +28,6 @@ target.md §19 (the memory encapsulation) and contracts.md §5. It is also where
 ## Mentioned by
 - [[The minds the experiment's instrument (signs, memory, the prompt…|The minds: the experiment's instrument (signs, memory, the prompt…]]
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
+- [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]
 - [[Minds what a person sees and how they reply|Minds: what a person sees and how they reply]]
 - *and 2 index or audit notes*

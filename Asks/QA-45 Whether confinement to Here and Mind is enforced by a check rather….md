@@ -28,4 +28,5 @@ From Zach's conversation with neon (8 Dec). [[D4-34 Rebuild the M1 engine on the
 ## Mentioned by
 - [[WA-7 The overhaul's build plan|The overhaul's build plan (WA-7)]]
 - [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]]
+- [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]
 - *and 2 index or audit notes*

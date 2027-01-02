@@ -24,3 +24,5 @@ Zach, 27 Dec (spelling corrected): 'yes, and also each person's body state as we
 - [[W-112 Priority thread b|Priority thread b (W-112)]]
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
 - [[LF-2 Features can be plugged into the engine|Features can be plugged into the engine (LF-2)]]
+- [[LF-5 The mind as its own system, closed inside as the body is, with one…|The mind as its own system, closed inside as the body is, with one… (LF-5)]]
+- [[Proposal mind and body, two systems with a narrow door between them|Proposal: mind and body, two systems with a narrow door between them]]

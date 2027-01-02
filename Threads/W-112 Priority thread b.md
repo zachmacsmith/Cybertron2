@@ -39,6 +39,7 @@ started
 - under it: [[LF-2 Features can be plugged into the engine|Features can be plugged into the engine (LF-2)]] (open)
 - under it: [[LF-3 Facts of the world are public and only a rule's own bookkeeping is…|Facts of the world are public and only a rule's own bookkeeping is… (LF-3)]] (open)
 - under it: [[LF-4 An act returns a result|An act returns a result (LF-4)]] (open)
+- under it: [[LF-5 The mind as its own system, closed inside as the body is, with one…|The mind as its own system, closed inside as the body is, with one… (LF-5)]] (open)
 - under it: [[LR-9 Engine lines|Engine lines (LR-9)]] (open)
 - under it: [[LR-14 Each person's body state gets one owner and one interface, as the…|Each person's body state gets one owner and one interface, as the… (LR-14)]] (open)
 - under it: [[OA-2 Build the economy atlas as a reader|Build the economy atlas as a reader (OA-2)]] (open)
@@ -113,5 +114,5 @@ started
 - [[W-108 The waters calibrated across many generated environments|The waters calibrated across many generated environments (W-108)]]
 - [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]]
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]
-- … and 53 more
+- … and 55 more
 - *and 3 index or audit notes*
