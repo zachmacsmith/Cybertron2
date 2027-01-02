@@ -25,6 +25,7 @@ conversation (24 Nov: "building new things should be disciplined within these pa
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[Record-keeping to enforcement redesign from post-hoc auditability to…|Record-keeping to enforcement redesign: from post-hoc auditability to…]]
 - [[A stable engine for comparative runs everything built so far tidied…|A stable engine for comparative runs: everything built so far tidied…]]
+- [[The world's skeleton typed things, three levels of data, features…|The world's skeleton: typed things, three levels of data, features…]]
 - [[Minds what a person sees and how they reply|Minds: what a person sees and how they reply]]
 - [[How the engine is built|How the engine is built]]
 - [[The world rules|The world rules]]

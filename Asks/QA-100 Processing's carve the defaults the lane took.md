@@ -10,7 +10,7 @@ updated: "2026-12-10"
 *open · arch*
 
 ## The question
-default taken (processing containers' carve, merged 1bd569ac9; [[DA-24 The restructure's goal is locality|DA-24]] with [[DA-25 The second locality queue amends DA-24|DA-25]], E.4 not tried).
+default taken (processing containers' carve, merged 1bd569ac9; [[DA-24 (Unconfirmed, 2 Jan|DA-24]] with [[DA-25 (Unconfirmed, 2 Jan|DA-25]], E.4 not tried).
 1. The folder is named processing (smoking, drying, retting, salting).
 2. The rows stay in the rows registry.
 3. verbs' lot helpers (_load_lot, _load_units, _take_down, _container_at, CONTAINER_WORDS, the tend branch) and night's two step wrappers stay outside.

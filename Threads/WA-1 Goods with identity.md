@@ -31,7 +31,7 @@ started
 
 
 ## Mentioned by
-- [[DA-21 While the overhaul works on encapsulation, design work on goods with…|While the overhaul works on encapsulation, design work on goods with… (DA-21)]]
+- [[DA-21 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-21)]]
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]]
 - [[QA-40 Whether goods with identity is built as proposed|Whether goods with identity is built as proposed (QA-40)]]
 - [[QA-41 When an act names no piece of an identity good|When an act names no piece of an identity good (QA-41)]]

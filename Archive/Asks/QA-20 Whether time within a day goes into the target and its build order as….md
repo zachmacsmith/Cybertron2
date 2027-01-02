@@ -24,7 +24,7 @@ updated: "2026-12-27"
 
 
 ## Mentioned by
-- [[DA-21 While the overhaul works on encapsulation, design work on goods with…|While the overhaul works on encapsulation, design work on goods with… (DA-21)]]
+- [[DA-21 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-21)]]
 - [[QA-47 Whether the world's spreading systems|Whether the world's spreading systems (QA-47)]]
 - [[QR-7 Whether design work on goods with identity|Whether design work on goods with identity (QR-7)]]
 - [[The day one ordered list of phases, the act loop, and the player port|The day: one ordered list of phases, the act loop, and the player port]]

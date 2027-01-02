@@ -25,12 +25,12 @@
 - [[C-8 (Closed 2 Nov|(Closed 2 Nov (C-8)]]: closed by agent
 - [[C-9 (Closed 2 Nov|(Closed 2 Nov (C-9)]]: closed by agent
 - [[CA-2 The generator redesign's proposal|The generator redesign's proposal (CA-2)]]: closed by agent
-- [[L-12 (Closed 2 Nov|(Closed 2 Nov (L-12)]]: closed by agent
-- [[L-178 Wording bugs|Wording bugs (L-178)]]: closed by agent
-- [[L-179 Every take's line says 'food worth about 1 meal' at the least|Every take's line says 'food worth about 1 meal' at the least (L-179)]]: closed by agent
-- [[L-189 Interface and resolver faults from World 0b's refusals|Interface and resolver faults from World 0b's refusals (L-189)]]: closed by agent
-- [[L-203 When W-111's gate-at-run|When W-111's gate-at-run (L-203)]]: closed by agent
-- [[L-3 (Closed 2 Nov|(Closed 2 Nov (L-3)]]: closed by agent
+- [[DA-19 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-19)]]: revisit: Zach rules clause by clause (QF-1)
+- [[DA-20 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-20)]]: revisit: Zach rules clause by clause (QF-1)
+- [[DA-21 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-21)]]: revisit: Zach rules clause by clause (QF-1)
+- [[DA-22 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-22)]]: revisit: Zach rules clause by clause (QF-1)
+- [[DA-24 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-24)]]: revisit: Zach rules clause by clause (QF-1)
+- [[DA-25 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-25)]]: revisit: Zach rules clause by clause (QF-1)
 
 ## Active threads (45)
 
@@ -188,8 +188,9 @@
 ## Queued and paused (37)
 [[W-12 Forays trips out into the land and back, with what is found and told|W-12]] Forays: trips out into the land and back, with what is found and told, [[W-58 The runs world with a model to each household|W-58]] The runs world with a model to each household, [[W-67 Extending the wildlife economy|W-67]] Extending the wildlife economy, [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|W-68]] Writing 37.2's decisions into the spec (about 52 missing), [[W-73 Fishing, hunting and their materials developed together|W-73]] Fishing, hunting and their materials developed together, [[W-76 The timber economy|W-76]] The timber economy, [[W-85 The wave's integrated design|W-85]] The wave's integrated design, [[W-86 Households generalised into institutions and laws|W-86]] Households generalised into institutions and laws, [[W-87 Health, fatigue and illness|W-87]] Health, fatigue and illness, [[W-88 The coast and the sea|W-88]] The coast and the sea, [[W-89 Trade between villages markets, carriage, what flows where|W-89]] Trade between villages: markets, carriage, what flows where, [[W-90 Textiles and clothing|W-90]] Textiles and clothing, [[W-91 Pottery and clay crocks, ovens, daub, bricks|W-91]] Pottery and clay: crocks, ovens, daub, bricks, [[W-92 Boats, barrels and the cooper|W-92]] Boats, barrels and the cooper, [[W-93 Demography and growth|W-93]] Demography and growth, [[W-94 Timed actions|W-94]] Timed actions, [[W-95 Stone and quarrying|W-95]] Stone and quarrying, [[W-96 Space unified everywhere|W-96]] Space unified everywhere, [[W-106 Stage 5 of the wave, works|W-106]] Stage 5 of the wave, works, [[W-107 Stage 5b of the wave, the gaps closed|W-107]] Stage 5b of the wave, the gaps closed, [[W-112 Priority thread b|W-112]] Priority thread b, [[W-210 Design the first bicultural world|W-210]] Design the first bicultural world, [[W-211 Marchwater's first runs|W-211]] Marchwater's first runs, [[W-225 The Scattering, Fable 5.2 heads with Haiku 5.5 rest|W-225]] The Scattering, Fable 5.2 heads with Haiku 5.5 rest, [[W-230 Wealdmarch Sonnet 5.5 heads runs, one after the other, each to day…|W-230]] Wealdmarch Sonnet 5.5 heads runs, one after the other, each to day…, [[W-234 Repeat runs for spread|W-234]] Repeat runs for spread, [[W-235 Why World 1's Opus 5.6 village did so well|W-235]] Why World 1's Opus 5.6 village did so well, [[WA-4 The society layer and what the engine may know about a society|WA-4]] The society layer and what the engine may know about a society, [[WA-5 Levels of abstraction|WA-5]] Levels of abstraction, [[WA-6 Checks and CI for the overhaul|WA-6]] Checks and CI for the overhaul, [[WA-7 The overhaul's build plan|WA-7]] The overhaul's build plan, [[WA-11 Building wave 1 of the overhaul's build plan|WA-11]] Building wave 1 of the overhaul's build plan, [[WA-21 The locality queue|WA-21]] The locality queue, [[WV-4 The land generator redesigned, scoped|WV-4]] The land generator redesigned, scoped, [[WV-5 An audit for over-fitting|WV-5]] An audit for over-fitting, [[WV-9 A sweep of about 100 generated worlds, looked over for gaps|WV-9]] A sweep of about 100 generated worlds, looked over for gaps, [[WV-12 Design (no build)|WV-12]] Design (no build)
 
-## Decided this week (25)
+## Decided this week (26)
 - [[DD-1 A journey names the load it takes|A journey names the load it takes (DD-1)]]
+- [[DF-1 Text one of our own agents drafts for Zach to paste is that agent's…|Text one of our own agents drafts for Zach to paste is that agent's… (DF-1)]]
 - [[D4-136 The trials' results are kept|The trials' results are kept (D4-136)]]
 - [[D4-135 The sorter of leads runs by itself, and the investigator that gathers…|The sorter of leads runs by itself, and the investigator that gathers… (D4-135)]]
 - [[D4-134 Salt fish, which one house cannot make without another's goods, is…|Salt fish, which one house cannot make without another's goods, is… (D4-134)]]
@@ -203,7 +204,6 @@
 - [[DR-10 The next engine version is the overhaul, its bug fixes, and redesigns…|The next engine version is the overhaul, its bug fixes, and redesigns… (DR-10)]]
 - [[DE-7 Every published run has page files, runsrunsite|Every published run has page files, `runs/<run>/site/` (DE-7)]]
 - [[D4-127 A refusal that breaks the rest of a person's plan for the day, so…|A refusal that breaks the rest of a person's plan for the day, so… (D4-127)]]
-- [[D4-126 When an act fails or does not do what the person meant, what they are…|When an act fails or does not do what the person meant, what they are… (D4-126)]]
 
 ## The world, by area
 - **agents**: [[agents - actions|actions]], [[agents - aims|aims]], [[agents - models|models]], [[agents - modifiers|modifiers]], [[agents - standing_orders|standing_orders]], [[agents - work|work]]

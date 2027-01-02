@@ -16,3 +16,4 @@
 ## Open here
 - [[QA-4 Whether the overdue promotions|Whether the overdue promotions (QA-4)]] (open)
 - [[QA-5 Whether every feature declares a manifest|Whether every feature declares a manifest (QA-5)]] (open)
+- [[QA-36 Whether a mechanism has a lifecycle|Whether a mechanism has a lifecycle (QA-36)]] (open)

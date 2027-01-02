@@ -92,7 +92,7 @@ Four rules make the packaging worth having:
 3. **The world changes only through the engine's ordinary operations,** and chances come from its seeded draws, so a run repeats.
 4. **A step never calls a model.** It offers a choice; the runner decides whether to ask, use an answer set in advance, or take the default.
 
-**Is it better?** Only if several things use it. It does not make less code. It gives waking, defaults, bots, logging and resuming once, for all of them. For a fight alone it would not be worth it ([[DA-25 The second locality queue amends DA-24|DA-25]]: no
+**Is it better?** Only if several things use it. It does not make less code. It gives waking, defaults, bots, logging and resuming once, for all of them. For a fight alone it would not be worth it ([[DA-25 (Unconfirmed, 2 Jan|DA-25]]: no
 general mechanism until two need it); fights, beasts, raids and forced doors are four.
 
 **The test before building it:** write three things the engine already does as rows: the fight (`duel`), a dangerous beast ([[D2-193 Dangerous kinds can wound or kill the hunter|D2-193]]) and the raid on a house ([[D4-101 An attack on a house with aim hurt sets on those inside|D4-101]]). If all three fit, it is general enough; run with one step each they should give the same
@@ -109,7 +109,7 @@ odds as today. If one does not fit, the form is wrong.
 
 ## Affects
 
-`within_day_wakes.md`, `claims_and_doors.md`, `settle.py`, the hunt, [[Q4-3 Which refusals wake a person to change their plan|Q4-3]], [[Q-218 Ploughing works anyone's oxen when one has none here|Q-218]], [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]], [[QA-23 Whether reacting within the day is designed as the fuse registry made…|QA-23]]. Paused with [[WA-3 Reacting within the day|WA-3]] ([[DA-21 While the overhaul works on encapsulation, design work on goods with…|DA-21]]).
+`within_day_wakes.md`, `claims_and_doors.md`, `settle.py`, the hunt, [[Q4-3 Which refusals wake a person to change their plan|Q4-3]], [[Q-218 Ploughing works anyone's oxen when one has none here|Q-218]], [[QA-22 Whether reacting within the day goes into the target as the third use…|QA-22]], [[QA-23 Whether reacting within the day is designed as the fuse registry made…|QA-23]]. Paused with [[WA-3 Reacting within the day|WA-3]] ([[DA-21 (Unconfirmed, 2 Jan|DA-21]]).
 
 ## History
 

@@ -22,6 +22,7 @@ conversation (24 Nov: "I don't want to generalise into an architecture that is t
 
 ## Mentioned by
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
+- [[The world's skeleton typed things, three levels of data, features…|The world's skeleton: typed things, three levels of data, features…]]
 - [[How the engine is built|How the engine is built]]
 - [[The world rules|The world rules]]
 - [[Survey A the world's physics against the patterns (W-110)|Survey A: the world's physics against the patterns (W-110)]]

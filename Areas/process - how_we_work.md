@@ -4,7 +4,7 @@
 
 > Every rule Zach has set about how the work is done, in one place (D2-253): how things are recorded and tracked, how he is asked and shown things, how code, commits and branches go, what may be built or run without him, where documents go. Each line cites its decision, or the rule it was first writte
 
-## Decided (59)
+## Decided (60)
 - [[D2-232 The records as items|The records as items (D2-232)]]
 - [[D2-233 One tool for the records|One tool for the records (D2-233)]]
 - [[D2-234 Documents in the web|Documents in the web (D2-234)]]
@@ -43,10 +43,11 @@
 - [[DA-12 The overhaul's code reaches main one step at a time|The overhaul's code reaches main one step at a time (DA-12)]]
 - [[DA-13 The engine's rework is no longer postponed|The engine's rework is no longer postponed (DA-13)]]
 - [[DA-18 The engine's restructure is built on one long-lived branch|The engine's restructure is built on one long-lived branch (DA-18)]]
-- [[DA-19 On the overhaul branch, a commit that only moves code leaves the…|On the overhaul branch, a commit that only moves code leaves the… (DA-19)]]
-- [[DA-20 Every record has one owner with named operations that mean something…|Every record has one owner with named operations that mean something… (DA-20)]]
-- [[DA-21 While the overhaul works on encapsulation, design work on goods with…|While the overhaul works on encapsulation, design work on goods with… (DA-21)]]
+- [[DA-19 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-19)]]
+- [[DA-20 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-20)]]
+- [[DA-21 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-21)]]
 - [[DE-5 Records reach main as they are made|Records reach main as they are made (DE-5)]]
+- [[DF-1 Text one of our own agents drafts for Zach to paste is that agent's…|Text one of our own agents drafts for Zach to paste is that agent's… (DF-1)]]
 - [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]]
 - [[DR-2 Shared records and decisions live on main, never stranded on feature…|Shared records and decisions live on main, never stranded on feature… (DR-2)]]
 - [[DR-3 The bug register is a set of formatted entries that tools can search…|The bug register is a set of formatted entries that tools can search… (DR-3)]]
@@ -71,6 +72,7 @@
 - [[LR-1 Jobs written several times whose copies disagree, each to be made one…|Jobs written several times whose copies disagree, each to be made one… (LR-1)]] (open)
 - [[Q-67 Confirm three rules the sessions follow without your own words behind…|Confirm three rules the sessions follow without your own words behind… (Q-67)]] (open)
 - [[QA-40 Whether goods with identity is built as proposed|Whether goods with identity is built as proposed (QA-40)]] (open)
+- [[QF-1 Which clauses of the six restructure rulings written by agents|Which clauses of the six restructure rulings written by agents (QF-1)]] (open)
 - [[W-73 Fishing, hunting and their materials developed together|Fishing, hunting and their materials developed together (W-73)]] (paused)
 - [[W-85 The wave's integrated design|The wave's integrated design (W-85)]] (paused)
 - [[W-112 Priority thread b|Priority thread b (W-112)]] (paused)

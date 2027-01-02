@@ -10,7 +10,7 @@ updated: "2026-12-10"
 *open · arch*
 
 ## The question
-**The wide interfaces narrowed and the tools' projection entries ([[DA-25 The second locality queue amends DA-24|DA-25]] items 3 and 4): the defaults taken**: default taken (10 Dec, 09:30 to 12:15 UTC; every step identical on the four hash worlds, and the capacity tool's report.json and summary.md byte-identical on combe, world0b, runs_models, w4 and eelmouth after each item 4 step).
+**The wide interfaces narrowed and the tools' projection entries ([[DA-25 (Unconfirmed, 2 Jan|DA-25]] items 3 and 4): the defaults taken**: default taken (10 Dec, 09:30 to 12:15 UTC; every step identical on the four hash worlds, and the capacity tool's report.json and summary.md byte-identical on combe, world0b, runs_models, w4 and eelmouth after each item 4 step).
 1. Stores (3d): founders.py's import of stores' internals repointed to stores' interface, an import-path rewrite only ([[OA-14 Correct the build plan's seed steps|OA-14]]); stores names 25 -> 23, past interface 1 -> 0.
 2. Herding (3c): the wild's groups ask herding where a herd is out (out_at), what a beast herd offers as prey (prey) and whether it is watched (watched), instead of reading s['herds']: herding reads 15 -> 10, names 43 -> 47. Left reading the herds' record, with why: herd sickness (5 reads; herding's own rule reached from the body, a move rather than a narrowing), the wild's renewal (1: the parcel's grazed mark; asking herding adds an importer and a wild import, and the mark's timing is unchecked), the capacity model
 2. and landgen (2).

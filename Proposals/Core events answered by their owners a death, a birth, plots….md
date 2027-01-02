@@ -24,7 +24,7 @@ Four primitives in `engine/world.py` change several features' records at once, e
 | `p_plots` | the giver's claims, the getter's new claim, the field's holdings (farming's `sync`) | [[LA-10 Plots changing hands|LA-10]] |
 | `p_raise` | the building's record, its store, its rooms, a monument checked, a package's fields (`building.made`) | [[LA-11 A building raised in play|LA-11]] |
 
-The proposal (revised 9 Dec under [[DA-22 engineowners keeps only the owners of records the kernel holds for…|DA-22]] and [[DA-23 Every feature lives in one folder under the engine…|DA-23]]): each primitive keeps only what is the kernel's (the person's core record, the
+The proposal (revised 9 Dec under [[DA-22 (Unconfirmed, 2 Jan|DA-22]] and [[DA-23 Every feature lives in one folder under the engine…|DA-23]]): each primitive keeps only what is the kernel's (the person's core record, the
 goods, the claims); **every feature that answers the event declares its answer in its own manifest, as a package hook point the
 primitive calls where it now calls that feature's code** (`person.died`, `person.born`, `plots.moved`; `building.made` already is
 one). The feature's writes and its behaviour stay in one place, and `world.py` no longer calls it for the event. It does not cut the
@@ -83,7 +83,7 @@ deferrals [[LA-6 Death and birth|LA-6]], [[LA-10 Plots changing hands|LA-10]], [
 - 9 Dec: proposed by arch ([[LA-13 Events several core owners answer|LA-13]]), after milestone 8. Milestones 6 to 8 showed how a package's own events move (hooks checked at
   load); these four are the core's own, answered by core owners.
 
-- 9 Dec (revised, after [[DA-22 engineowners keeps only the owners of records the kernel holds for…|DA-22]] and [[DA-23 Every feature lives in one folder under the engine…|DA-23]]): the answers are each feature's, declared in its manifest as package hook points the
+- 9 Dec (revised, after [[DA-22 (Unconfirmed, 2 Jan|DA-22]] and [[DA-23 Every feature lives in one folder under the engine…|DA-23]]): the answers are each feature's, declared in its manifest as package hook points the
   primitive calls in place; the answers table in `engine/` and the after-hooks dropped (one mechanism, nothing skipped, the
   journal unchanged). Death first, after life is carved into its folder; the behaviour check may hold no death, so a forced death
   is dumped before and after.

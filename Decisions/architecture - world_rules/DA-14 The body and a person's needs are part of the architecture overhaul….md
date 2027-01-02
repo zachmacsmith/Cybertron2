@@ -27,6 +27,7 @@ conversation (8 Dec: "8 Dec: "37.2 is outdated ok. that ownership is clearly sta
 - [[WA-10 A person's needs as a registry|A person's needs as a registry (WA-10)]]
 - [[LR-14 Each person's body state gets one owner and one interface, as the…|Each person's body state gets one owner and one interface, as the… (LR-14)]]
 - [[OA-12 Consolidate the architecture into one current text and one build plan|Consolidate the architecture into one current text and one build plan (OA-12)]]
+- [[The world's skeleton typed things, three levels of data, features…|The world's skeleton: typed things, three levels of data, features…]]
 - [[The kernel|The kernel]]
 - [[The world rules|The world rules]]
 - [[The world format against Zach's decisions (9 Dec 2026)|The world format against Zach's decisions (9 Dec 2026)]]

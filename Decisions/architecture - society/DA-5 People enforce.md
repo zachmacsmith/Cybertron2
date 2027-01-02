@@ -34,6 +34,7 @@ conversation (7 Dec: "People enforce."), answering [[QA-15 Whether an institutio
 - [[The world rules features, shared mechanisms, write ownership, and…|The world rules: features, shared mechanisms, write ownership, and…]]
 - [[Claims as culture, and use limited by doors, keys and people|Claims as culture, and use limited by doors, keys and people]]
 - [[Goods with identity pieces in the kernel|Goods with identity: pieces in the kernel]]
+- [[The world's skeleton typed things, three levels of data, features…|The world's skeleton: typed things, three levels of data, features…]]
 - [[Society and the engine|Society and the engine]]
 - [[The world rules|The world rules]]
 - *and 2 index or audit notes*

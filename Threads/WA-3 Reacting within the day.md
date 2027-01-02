@@ -31,7 +31,7 @@ started
 
 
 ## Mentioned by
-- [[DA-21 While the overhaul works on encapsulation, design work on goods with…|While the overhaul works on encapsulation, design work on goods with… (DA-21)]]
+- [[DA-21 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-21)]]
 - [[QA-22 Whether reacting within the day goes into the target as the third use…|Whether reacting within the day goes into the target as the third use… (QA-22)]]
 - [[QA-23 Whether reacting within the day is designed as the fuse registry made…|Whether reacting within the day is designed as the fuse registry made… (QA-23)]]
 - [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]]

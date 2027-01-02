@@ -10,7 +10,7 @@ updated: "2026-12-09"
 *closed, by agent (provisional) · arch*
 
 ## The question
-[[DA-22 engineowners keeps only the owners of records the kernel holds for…|DA-22]] names holdings into farming. holdings.py holds two things: the division of a field into held plots kept in line with the claims (sync; read by life, herds, strips, parcels and p_plots), and each share's crop and soil (farming's). Default: split; the tenure half goes with parcels and claims, the crop and soil half into farming. Until the split, holdings.py stays.
+[[DA-22 (Unconfirmed, 2 Jan|DA-22]] names holdings into farming. holdings.py holds two things: the division of a field into held plots kept in line with the claims (sync; read by life, herds, strips, parcels and p_plots), and each share's crop and soil (farming's). Default: split; the tenure half goes with parcels and claims, the crop and soil half into farming. Until the split, holdings.py stays.
 
 **Default:** split: tenure with parcels and claims, crop and soil into farming
 

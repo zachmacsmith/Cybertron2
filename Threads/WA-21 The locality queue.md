@@ -9,13 +9,13 @@ updated: "2026-12-11"
 
 *paused · arch · touched 11 Dec (22 days ago)*
 
-> **Next:** Stopped at Zach's word (11 Dec, 00:17 UTC); the hourly wake-up (trig_01AfSpZrjiUkysbpQLFCLq8y) disabled. Resume only on his go. [[DA-25 The second locality queue amends DA-24|DA-25]] items 1, 2, 4, 5b wait on [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]] (10), (11), (13), (14).
+> **Next:** Stopped at Zach's word (11 Dec, 00:17 UTC); the hourly wake-up (trig_01AfSpZrjiUkysbpQLFCLq8y) disabled. Resume only on his go. [[DA-25 (Unconfirmed, 2 Jan|DA-25]] items 1, 2, 4, 5b wait on [[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]] (10), (11), (13), (14).
 
 ## What it is
-Zach's redirect of 9 Dec ([[DA-24 The restructure's goal is locality|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).
+Zach's redirect of 9 Dec ([[DA-24 (Unconfirmed, 2 Jan|DA-24]]), from a review. Worktree scratchpad/ov, branch claude/arch-overhaul. Notes: docs/review/41_architecture/locality_queue.md (before and after numbers per item).
 
 ## Done so far, and what is left
-done: [[DA-25 The second locality queue amends DA-24|DA-25]] items 3, 5a, 5c, 5d, 6; item 2 at 3 (book, signs, things, each listed); item 4 for six features; imports inside functions 246 -> 148 ([[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]] (15)); leftovers 19 and 23 fixed, 31-33 logged; report to 22:20 in docs/review/41_architecture/end_of_day_9dec.md.
+done: [[DA-25 (Unconfirmed, 2 Jan|DA-25]] items 3, 5a, 5c, 5d, 6; item 2 at 3 (book, signs, things, each listed); item 4 for six features; imports inside functions 246 -> 148 ([[QA-105 Tests behind the interfaces and each feature's ceilings in its folder|QA-105]] (15)); leftovers 19 and 23 fixed, 31-33 logged; report to 22:20 in docs/review/41_architecture/end_of_day_9dec.md.
 
 **left:** item 1 (building reads 80, names 59), item 5b (31 reaches), the tools' shared questions; all on claude/arch-overhaul, CI green, not merged to main.
 
@@ -25,7 +25,7 @@ done: [[DA-25 The second locality queue amends DA-24|DA-25]] items 3, 5a, 5c, 5d
 
 ## Linked
 - parent: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
-- under it: [[DA-25 The second locality queue amends DA-24|The second locality queue amends DA-24 (DA-25)]] (live)
+- under it: [[DA-25 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-25)]] (live)
 - under it: [[LA-6 Death and birth|Death and birth (LA-6)]] (open)
 - under it: [[LA-8 Seven of the buildings' owner's operations set one field whose shape…|Seven of the buildings' owner's operations set one field whose shape… (LA-8)]] (open)
 - under it: [[LA-9 Tests set a building's fields straight into the store|Tests set a building's fields straight into the store (LA-9)]] (open)
@@ -43,7 +43,7 @@ done: [[DA-25 The second locality queue amends DA-24|DA-25]] items 3, 5a, 5c, 5d
 - under it: [[LA-22 Roads' carve left|Roads' carve left (LA-22)]] (open)
 - under it: [[QA-70 Where the dead's owner goes|Where the dead's owner goes (QA-70)]] (open)
 - under it: [[QA-75 Whether the hook points built today for life and farming|Whether the hook points built today for life and farming (QA-75)]] (closed)
-- under it: [[QA-76 How a feature answers the rest of the engine|How a feature answers the rest of the engine (QA-76)]] (closed)
+- under it: [[QA-76 How a feature answers the rest of the engine|How a feature answers the rest of the engine (QA-76)]] (open)
 - under it: [[QA-77 Where the engine's start checks come from|Where the engine's start checks come from (QA-77)]] (open)
 - under it: [[QA-78 Where the generator's society builder and the land format live after…|Where the generator's society builder and the land format live after… (QA-78)]] (open)
 - under it: [[QA-79 Grazed stubble once a night per field, not once per herd|Grazed stubble once a night per field, not once per herd (QA-79)]] (open)
@@ -79,7 +79,7 @@ done: [[DA-25 The second locality queue amends DA-24|DA-25]] items 3, 5a, 5c, 5d
 
 
 ## Mentioned by
-- [[DA-25 The second locality queue amends DA-24|The second locality queue amends DA-24 (DA-25)]]
+- [[DA-25 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-25)]]
 - [[QA-70 Where the dead's owner goes|Where the dead's owner goes (QA-70)]]
 - [[QA-75 Whether the hook points built today for life and farming|Whether the hook points built today for life and farming (QA-75)]]
 - [[QA-76 How a feature answers the rest of the engine|How a feature answers the rest of the engine (QA-76)]]

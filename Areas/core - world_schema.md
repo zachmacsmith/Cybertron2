@@ -46,7 +46,7 @@
 - [[D4-112 The land's base fertility, multiplicative|The land's base fertility, multiplicative (D4-112)]]
 - [[D4-117 A youth's model is its household's|A youth's model is its household's (D4-117)]]
 - [[D4-122 Fish on the hearth rack|Fish on the hearth rack (D4-122)]]
-- [[DA-24 The restructure's goal is locality|The restructure's goal is locality (DA-24)]]
+- [[DA-24 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-24)]]
 - [[DV-6 All generator code|All generator code (DV-6)]]
 
 ## Open here

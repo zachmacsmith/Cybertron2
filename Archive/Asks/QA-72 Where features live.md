@@ -10,7 +10,7 @@ updated: "2026-12-09"
 *closed, by zach · arch*
 
 ## The question
-Zach, 9 Dec: 'I feel like it's all part of cybertron 2 engine, so if anything they should all be in a feature folder or something under the engine?' Top-level packages were never decided: cybertron2/wild/ dates from the ecology branch (9 Nov), and the woods followed it by default ([[QA-68 Which feature is the second package, and how much of it moves|QA-68]]); feature_packages.md §4.1 (a proposal) drew one folder of packages. Proposed: engine/features/<name>/ for all; engine/ keeps the core; engine/owners/ the kernel's records ([[DA-22 engineowners keeps only the owners of records the kernel holds for…|DA-22]]); the measures count a feature's imports out of its folder into the core and into other features. Move only, one feature a commit.
+Zach, 9 Dec: 'I feel like it's all part of cybertron 2 engine, so if anything they should all be in a feature folder or something under the engine?' Top-level packages were never decided: cybertron2/wild/ dates from the ecology branch (9 Nov), and the woods followed it by default ([[QA-68 Which feature is the second package, and how much of it moves|QA-68]]); feature_packages.md §4.1 (a proposal) drew one folder of packages. Proposed: engine/features/<name>/ for all; engine/ keeps the core; engine/owners/ the kernel's records ([[DA-22 (Unconfirmed, 2 Jan|DA-22]]); the measures count a feature's imports out of its folder into the core and into other features. Move only, one feature a commit.
 
 **Zach's answer:** I agree on this move into a features folder
 

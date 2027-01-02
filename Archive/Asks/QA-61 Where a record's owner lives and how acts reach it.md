@@ -20,5 +20,5 @@ updated: "2026-12-09"
 
 
 ## Mentioned by
-- [[DA-22 engineowners keeps only the owners of records the kernel holds for…|engine/owners/ keeps only the owners of records the kernel holds for… (DA-22)]]
+- [[DA-22 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-22)]]
 - [[WA-15 Overnight milestone 3|Overnight milestone 3 (WA-15)]]

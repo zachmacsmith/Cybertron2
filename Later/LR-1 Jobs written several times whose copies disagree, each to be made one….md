@@ -22,7 +22,7 @@ Review note §3, with file and line for each. Found by a read of the branch at 1
 
 
 ## Mentioned by
-- [[DA-20 Every record has one owner with named operations that mean something…|Every record has one owner with named operations that mean something… (DA-20)]]
+- [[DA-20 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-20)]]
 - [[QA-65 Whether a house's fire burns from its store and the woodpile at its…|Whether a house's fire burns from its store and the woodpile at its… (QA-65)]]
 - [[QA-66 Whether what one can carry is the best of foot, a pack, a cart and a…|Whether what one can carry is the best of foot, a pack, a cart and a… (QA-66)]]
 - [[WA-16 Overnight milestone 4|Overnight milestone 4 (WA-16)]]

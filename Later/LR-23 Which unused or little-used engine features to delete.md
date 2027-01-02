@@ -10,7 +10,7 @@ updated: "2026-12-27"
 *open · critic*
 
 ## Later
-Zach, 27 Dec: 'idk, would have to look more'. Paused by [[DA-21 While the overhaul works on encapsulation, design work on goods with…|DA-21]]; the list is in [[QA-60 Which engine features and standalone tools to delete, since the…|QA-60]]
+Zach, 27 Dec: 'idk, would have to look more'. Paused by [[DA-21 (Unconfirmed, 2 Jan|DA-21]]; the list is in [[QA-60 Which engine features and standalone tools to delete, since the…|QA-60]]
 
 **Waits on:** the restructure being done, then Zach looking at the list
 

@@ -26,5 +26,5 @@ Review note §4.3, §5. The world's random draws are keyed by purpose (w.rng(*pa
 
 
 ## Mentioned by
-- [[DA-19 On the overhaul branch, a commit that only moves code leaves the…|On the overhaul branch, a commit that only moves code leaves the… (DA-19)]]
+- [[DA-19 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-19)]]
 - [[WR-2 A review of the engine's overhaul against its design and build plan|A review of the engine's overhaul against its design and build plan (WR-2)]]

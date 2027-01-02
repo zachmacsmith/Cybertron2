@@ -39,7 +39,7 @@ started
 
 ## Mentioned by
 - [[DA-17 Society is separate from physics|Society is separate from physics (DA-17)]]
-- [[DA-21 While the overhaul works on encapsulation, design work on goods with…|While the overhaul works on encapsulation, design work on goods with… (DA-21)]]
+- [[DA-21 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-21)]]
 - [[QA-10 Whether society is its own thin part between the world rules and the…|Whether society is its own thin part between the world rules and the… (QA-10)]]
 - [[QA-15 Whether an institution's rule may make the engine refuse its own…|Whether an institution's rule may make the engine refuse its own… (QA-15)]]
 - [[QA-16 Whether a law decides only what the society layer holds|Whether a law decides only what the society layer holds (QA-16)]]

@@ -31,6 +31,7 @@ started
 - under it: [[DA-5 People enforce|People enforce (DA-5)]] (live)
 - under it: [[DA-6 No abstracted societies run elsewhere in a world, for now|No abstracted societies run elsewhere in a world, for now (DA-6)]] (live)
 - under it: [[DA-11 World generation is a pipeline of stages|World generation is a pipeline of stages (DA-11)]] (live)
+- under it: [[DF-1 Text one of our own agents drafts for Zach to paste is that agent's…|Text one of our own agents drafts for Zach to paste is that agent's… (DF-1)]] (live)
 - under it: [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]] (live)
 - under it: [[LA-3 Rewinding or forking a run with an evening or a night's urgent call…|Rewinding or forking a run with an evening or a night's urgent call… (LA-3)]] (open)
 - under it: [[LE-7 The spec and the engine disagree in 67 listed places, and some…|The spec and the engine disagree in 67 listed places, and some… (LE-7)]] (open)
@@ -44,20 +45,21 @@ started
 - under it: [[QA-4 Whether the overdue promotions|Whether the overdue promotions (QA-4)]] (open)
 - under it: [[QA-5 Whether every feature declares a manifest|Whether every feature declares a manifest (QA-5)]] (open)
 - under it: [[QA-6 Whether worlds off the standard settings|Whether worlds off the standard settings (QA-6)]] (closed)
-- under it: [[QA-7 Whether each feature declares the state keys it writes and reads…|Whether each feature declares the state keys it writes and reads… (QA-7)]] (closed)
+- under it: [[QA-7 Whether each feature declares the state keys it writes and reads…|Whether each feature declares the state keys it writes and reads… (QA-7)]] (open)
 - under it: [[QA-8 Whether the players and readers keep two contracts|Whether the players and readers keep two contracts (QA-8)]] (open)
 - under it: [[QA-11 Whether the programme's contracts are expressed as row schemas…|Whether the programme's contracts are expressed as row schemas… (QA-11)]] (open)
-- under it: [[QA-12 Whether to record as a rule|Whether to record as a rule (QA-12)]] (closed)
+- under it: [[QA-12 Whether to record as a rule|Whether to record as a rule (QA-12)]] (open)
 - under it: [[QA-14 Whether code|Whether code (QA-14)]] (closed)
 - under it: [[QA-24 Whether levels of abstraction|Whether levels of abstraction (QA-24)]] (open)
 - under it: [[QA-27 Landing the overhaul's work|Landing the overhaul's work (QA-27)]] (closed)
 - under it: [[QA-28 Whether the reply schema is held fixed for a whole stretch|Whether the reply schema is held fixed for a whole stretch (QA-28)]] (open)
 - under it: [[QA-29 Whether the process splits Zach's decisions from engineering that…|Whether the process splits Zach's decisions from engineering that… (QA-29)]] (closed)
-- under it: [[QA-36 Whether a mechanism has a lifecycle|Whether a mechanism has a lifecycle (QA-36)]] (closed)
+- under it: [[QA-36 Whether a mechanism has a lifecycle|Whether a mechanism has a lifecycle (QA-36)]] (open)
 - under it: [[QA-37 Whether the engine gets one diagnostics stream|Whether the engine gets one diagnostics stream (QA-37)]] (open)
 - under it: [[QA-38 Whether a person's mind is written and read only through one memory…|Whether a person's mind is written and read only through one memory… (QA-38)]] (closed)
 - under it: [[QA-39 Whether the experiment becomes its own layer|Whether the experiment becomes its own layer (QA-39)]] (open)
 - under it: [[QE-5 Private answers in the morning's talk mostly never reach the person…|Private answers in the morning's talk mostly never reach the person… (QE-5)]] (closed)
+- under it: [[QF-1 Which clauses of the six restructure rulings written by agents|Which clauses of the six restructure rulings written by agents (QF-1)]] (open)
 - under it: [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]] (active)
 - under it: [[WA-1 Goods with identity|Goods with identity (WA-1)]] (active)
 - under it: [[WA-4 The society layer and what the engine may know about a society|The society layer and what the engine may know about a society (WA-4)]] (queued)
@@ -76,6 +78,7 @@ started
 - [[DA-6 No abstracted societies run elsewhere in a world, for now|No abstracted societies run elsewhere in a world, for now (DA-6)]]
 - [[DA-11 World generation is a pipeline of stages|World generation is a pipeline of stages (DA-11)]]
 - [[DA-13 The engine's rework is no longer postponed|The engine's rework is no longer postponed (DA-13)]]
+- [[DF-1 Text one of our own agents drafts for Zach to paste is that agent's…|Text one of our own agents drafts for Zach to paste is that agent's… (DF-1)]]
 - [[DR-1 Substitute, don't layer|Substitute, don't layer (DR-1)]]
 - [[QA-1 Whether the engine is split into six parts, each importing only the…|Whether the engine is split into six parts, each importing only the… (QA-1)]]
 - [[QA-2 Whether conditions that another system reads|Whether conditions that another system reads (QA-2)]]
@@ -98,6 +101,7 @@ started
 - [[QA-38 Whether a person's mind is written and read only through one memory…|Whether a person's mind is written and read only through one memory… (QA-38)]]
 - [[QA-39 Whether the experiment becomes its own layer|Whether the experiment becomes its own layer (QA-39)]]
 - [[QE-5 Private answers in the morning's talk mostly never reach the person…|Private answers in the morning's talk mostly never reach the person… (QE-5)]]
+- [[QF-1 Which clauses of the six restructure rulings written by agents|Which clauses of the six restructure rulings written by agents (QF-1)]]
 - [[W-14 Claims and ownership by physics, part 2|Claims and ownership by physics, part 2 (W-14)]]
 - [[W-16 The engine overhaul|The engine overhaul (W-16)]]
 - [[W-43 The engine as feature packages|The engine as feature packages (W-43)]]
@@ -105,7 +109,5 @@ started
 - [[W-108 The waters calibrated across many generated environments|The waters calibrated across many generated environments (W-108)]]
 - [[W-110 The engine's design patterns surveyed against the whole engine and…|The engine's design patterns surveyed against the whole engine and… (W-110)]]
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]
-- [[WA-2 Time within a day as a spine seam|Time within a day as a spine seam (WA-2)]]
-- [[WA-3 Reacting within the day|Reacting within the day (WA-3)]]
-- … and 45 more
+- … and 48 more
 - *and 3 index or audit notes*

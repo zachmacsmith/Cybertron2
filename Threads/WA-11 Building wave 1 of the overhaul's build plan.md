@@ -23,10 +23,10 @@ started
 - relates: [[L-133 The engine as feature packages postponed, kept in mind|The engine as feature packages: postponed, kept in mind (L-133)]]
 - under it: [[CR-2 The build plan against the overhaul branch|The build plan against the overhaul branch (CR-2)]] (open)
 - under it: [[DA-18 The engine's restructure is built on one long-lived branch|The engine's restructure is built on one long-lived branch (DA-18)]] (live)
-- under it: [[DA-19 On the overhaul branch, a commit that only moves code leaves the…|On the overhaul branch, a commit that only moves code leaves the… (DA-19)]] (live)
-- under it: [[DA-20 Every record has one owner with named operations that mean something…|Every record has one owner with named operations that mean something… (DA-20)]] (live)
-- under it: [[DA-21 While the overhaul works on encapsulation, design work on goods with…|While the overhaul works on encapsulation, design work on goods with… (DA-21)]] (live)
-- under it: [[DA-24 The restructure's goal is locality|The restructure's goal is locality (DA-24)]] (live)
+- under it: [[DA-19 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-19)]] (live)
+- under it: [[DA-20 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-20)]] (live)
+- under it: [[DA-21 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-21)]] (live)
+- under it: [[DA-24 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-24)]] (live)
 - under it: [[LR-1 Jobs written several times whose copies disagree, each to be made one…|Jobs written several times whose copies disagree, each to be made one… (LR-1)]] (open)
 - under it: [[LR-23 Which unused or little-used engine features to delete|Which unused or little-used engine features to delete (LR-23)]] (open)
 - under it: [[OA-14 Correct the build plan's seed steps|Correct the build plan's seed steps (OA-14)]] (open)
@@ -43,10 +43,10 @@ started
 
 ## Mentioned by
 - [[DA-18 The engine's restructure is built on one long-lived branch|The engine's restructure is built on one long-lived branch (DA-18)]]
-- [[DA-19 On the overhaul branch, a commit that only moves code leaves the…|On the overhaul branch, a commit that only moves code leaves the… (DA-19)]]
-- [[DA-20 Every record has one owner with named operations that mean something…|Every record has one owner with named operations that mean something… (DA-20)]]
-- [[DA-21 While the overhaul works on encapsulation, design work on goods with…|While the overhaul works on encapsulation, design work on goods with… (DA-21)]]
-- [[DA-24 The restructure's goal is locality|The restructure's goal is locality (DA-24)]]
+- [[DA-19 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-19)]]
+- [[DA-20 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-20)]]
+- [[DA-21 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-21)]]
+- [[DA-24 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-24)]]
 - [[QA-58 How the night's parts go onto the scheduler|How the night's parts go onto the scheduler (QA-58)]]
 - [[QA-59 Whether the item and craft tables' row order becomes explicit before…|Whether the item and craft tables' row order becomes explicit before… (QA-59)]]
 - [[QA-60 Which engine features and standalone tools to delete, since the…|Which engine features and standalone tools to delete, since the… (QA-60)]]

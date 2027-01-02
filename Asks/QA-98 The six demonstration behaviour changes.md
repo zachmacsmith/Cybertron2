@@ -10,7 +10,7 @@ updated: "2026-12-10"
 *open · arch*
 
 ## The question
-**The six demonstration behaviour changes: accept or revert each**: Zach asked ([[DA-25 The second locality queue amends DA-24|DA-25]]) for the six behaviour changes made as rule E.4 demonstrations to be listed in one place, with their commits and asks, so he can accept or revert each; no more are made until he has. The list: docs/review/41_architecture/demonstrations.md.
+**The six demonstration behaviour changes: accept or revert each**: Zach asked ([[DA-25 (Unconfirmed, 2 Jan|DA-25]]) for the six behaviour changes made as rule E.4 demonstrations to be listed in one place, with their commits and asks, so he can accept or revert each; no more are made until he has. The list: docs/review/41_architecture/demonstrations.md.
 1. beasts housed in stalls in winter graze nothing where they stand (herding, 94fcd8a3b; this ask stands for it, none was made at the time)
 2. grazing eats down a dead standing crop (farming, d2b6a5d30, [[QA-88 Beasts grazing a field eat down a dead crop standing|QA-88]])
 3. dead wood rots slower in winter (woods, fb3b3017b, [[QA-89 Dead wood rots slower in winter|QA-89]])

@@ -40,6 +40,7 @@ conversation (8 Dec: "It doesn't matter that much if the worlds are 'byte-identi
 - [[Every optional setting is answered by every world, never silently…|Every optional setting is answered by every world, never silently…]]
 - [[Test infrastructure how the checks, their worlds, documents and…|Test infrastructure: how the checks, their worlds, documents and…]]
 - [[Proposal the world format and its schema|Proposal: the world format and its schema]]
+- [[The world's skeleton typed things, three levels of data, features…|The world's skeleton: typed things, three levels of data, features…]]
 - [[The run harness|The run harness]]
 - [[How the engine is built|How the engine is built]]
 - [[07 The build plan (short)|07: The build plan (short)]]

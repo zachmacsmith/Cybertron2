@@ -9,18 +9,18 @@ updated: "2026-12-09"
 
 *done, by zach · arch · touched 9 Dec (24 days ago)*
 
-> **Next:** Superseded 9 Dec by the locality queue ([[DA-24 The restructure's goal is locality|DA-24]]), its own thread; the herds-queries step finishes there.
+> **Next:** Superseded 9 Dec by the locality queue ([[DA-24 (Unconfirmed, 2 Jan|DA-24]]), its own thread; the herds-queries step finishes there.
 
 ## What it is
 Overnight run of 9 to 10 Dec on the restructure: encapsulation and locality, in Zach's order (ratchets, cleanups, herds owner, body and goods, people, buildings, parcels, merged slots, second package)
 
 ## Done so far, and what is left
-done 9 Dec: Ended 9 Dec by Zach's redirect ([[DA-24 The restructure's goal is locality|DA-24]]); the work goes on in the locality queue ([[WA-21 The locality queue|WA-21]]), which takes its open deferrals.
+done 9 Dec: Ended 9 Dec by Zach's redirect ([[DA-24 (Unconfirmed, 2 Jan|DA-24]]); the work goes on in the locality queue ([[WA-21 The locality queue|WA-21]]), which takes its open deferrals.
 
 
 ## Linked
 - parent: [[WA-11 Building wave 1 of the overhaul's build plan|Building wave 1 of the overhaul's build plan (WA-11)]]
-- under it: [[DA-22 engineowners keeps only the owners of records the kernel holds for…|engine/owners/ keeps only the owners of records the kernel holds for… (DA-22)]] (live)
+- under it: [[DA-22 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-22)]] (live)
 - under it: [[DA-23 Every feature lives in one folder under the engine…|Every feature lives in one folder under the engine… (DA-23)]] (live)
 - under it: [[LA-14 The woods cannot be uninstalled yet|The woods cannot be uninstalled yet (LA-14)]] (closed)
 - under it: [[OA-16 Write the wild's split as a proposal|Write the wild's split as a proposal (OA-16)]] (done)
@@ -40,7 +40,7 @@ done 9 Dec: Ended 9 Dec by Zach's redirect ([[DA-24 The restructure's goal is lo
 
 
 ## Mentioned by
-- [[DA-22 engineowners keeps only the owners of records the kernel holds for…|engine/owners/ keeps only the owners of records the kernel holds for… (DA-22)]]
+- [[DA-22 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-22)]]
 - [[DA-23 Every feature lives in one folder under the engine…|Every feature lives in one folder under the engine… (DA-23)]]
 - [[QA-69 Whether to carry on making the woods removable|Whether to carry on making the woods removable (QA-69)]]
 - [[QA-71 Where the holdings' owner goes|Where the holdings' owner goes (QA-71)]]

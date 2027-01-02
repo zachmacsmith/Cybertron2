@@ -26,5 +26,5 @@ Review note §2, §4.1, §4.2.
 
 
 ## Mentioned by
-- [[DA-20 Every record has one owner with named operations that mean something…|Every record has one owner with named operations that mean something… (DA-20)]]
+- [[DA-20 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-20)]]
 - [[LR-1 Jobs written several times whose copies disagree, each to be made one…|Jobs written several times whose copies disagree, each to be made one… (LR-1)]]
