@@ -12,7 +12,7 @@ Written by the agents at work on it, or by a model from the thread's entries whe
 
 **3. Finding physical things whose making joins people** (2 Jan). To add vehicles that make new loads or places possible, or need materials and skills from several households. Wheels, the handcart and the ox cart were designed in detail. Hauling inside a village was put off. We turned to the animals that pull carts because Zach asked whether any animal could do such work, and runs showed nearly all cattle dying.
 
-**4. Making herds that can live and work** (2 Jan, still under way). To redesign cattle so that they can be fed, bred, trained and worked, after stored runs showed herds dying from hunger and wolves whatever people did.
+**4. Making herds and villages that can live and grow** (2 Jan, still under way). To redesign cattle so that they can be fed, bred, trained and worked, because stored runs showed herds dying of hunger and wolves whatever people did. Cattle became single animals that fatten, thin within a season and know their keepers, and whole herds can be taken to other grass. It was also found that villages were cut to what founding families needed, though open country lay around them.
 
 ## 1. How people in the runs really move goods
 
@@ -46,9 +46,15 @@ Planned and left: The ox cart's details, rafts and boats are sketched and not se
 Planned and left: Boats, ropes and pulleys in detail, and the barrow: boats come after cattle at Zach's word; the barrow waits for hauling at home.
 9 other entries, mostly smaller work: records open WD-1 chapter 3 entries
 
-## 4. Making herds that can live and work
+## 4. Making herds and villages that can live and grow
 
-*To redesign cattle so that they can be fed, bred, trained and worked, after stored runs showed herds dying from hunger and wolves whatever people did.*
+*To redesign cattle so that they can be fed, bred, trained and worked, because stored runs showed herds dying of hunger and wolves whatever people did.*
 
+- 4.1 **Hunger kills within a season, and winter outdoors is harsher than in stalls** Instead of: A slow decline over two weeks (DD-19)
+  Why: Zach called the slow version too fair, and with plentiful grass and fattening a herd left alone never died out in the model
+- 4.2 **Whole herds can be named among what travellers take** Instead of: Only one harnessed ox, or a herd found loose on a road (DD-16)
+  Why: Families in the runs planned to graze hungry herds a day away, even paid for an ox to do it, and had no way
+- 4.3 **A place's land is what can be reached in a day** Instead of: Land sized to what the starting families need (DD-18)
+  Why: It stunted growth and contradicted what a place means; the stored runs show starvation beside full stores, so land is not the main cause of falling populations
 
-5 other entries, mostly smaller work: records open WD-1 chapter 4 entries
+9 other entries, mostly smaller work: records open WD-1 chapter 4 entries

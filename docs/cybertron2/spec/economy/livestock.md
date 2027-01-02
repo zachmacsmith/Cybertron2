@@ -27,6 +27,8 @@ unless someone finds it. One person can hold only so many head; beyond that a he
 - DD-14: A calf is grown at about half the time a person takes (about 12 days in a 64-day life), scaling with the lifespan setting. Number to calibrate
 - DD-15: Each kept animal is a record of its own, with its own body, age, training and owner; a herd is the animals standing together; wild herds stay counts
 - DD-16: People can take a whole herd to another place on purpose: animals are named among what one takes when setting off, and are not weighed as a load. Grass feeds nothing in winter
+- DD-19: Animals fatten on good feed and last longer hungry, give meat by their condition, and lose condition faster outdoors in winter; how much differs by kind of animal
+- DD-20: Each animal comes to know the people who tend it, so it strays less and one person can lead more; how fast and how deeply differs by kind of animal
 
 ## Mechanics
 
