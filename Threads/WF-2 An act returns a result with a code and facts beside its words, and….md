@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · bodymind · touched 2 Jan (365 days ago)*
 
-> **Next:** mending on the branch what review found: the behaviour check and the act tour could no longer play an older engine (fixed, being run on six worlds); then whether the branch goes into the overhaul branch ([[QG-4 Whether the body and mind branch goes into the overhaul branch now|QG-4]]); then what is cut is told ([[B4-9 A person's fourth private message in one reply is dropped without a…|B4-9]]) and hunting parties ([[BC-9 Hunting parties never form|BC-9]]), each its own change
+> **Next:** built, reviewed, mended and pushed on claude/body-mind-split; waits on whether the branch goes into the overhaul branch ([[QG-4 Whether the body and mind branch goes into the overhaul branch now|QG-4]]); then what is cut is told ([[B4-9 A person's fourth private message in one reply is dropped without a…|B4-9]]) and hunting parties ([[BC-9 Hunting parties never form|BC-9]]), each its own change
 
 ## What it is
 Zach, 2 Jan: 'Can you scope out the act results as a build then pass it on to the agent building right now with the appraise order'. Scope and order: proposals/act_results.md. Before the mind's step of [[WF-1 The body and the mind closed behind declared interfaces|WF-1]].

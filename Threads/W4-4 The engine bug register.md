@@ -97,6 +97,7 @@ started
 - under it: [[BG-2 The list of one's people marks kin dead for everyone in the village…|The list of one's people marks kin dead for everyone in the village… (BG-2)]] (open)
 - under it: [[BG-3 Maybe the morning message says who is Gone from here since, though…|Maybe: the morning message says who is "Gone from here since", though… (BG-3)]] (open)
 - under it: [[BG-4 Speaking at a morning meeting is said to be free but takes a unit of…|Speaking at a morning meeting is said to be free but takes a unit of… (BG-4)]] (open)
+- under it: [[BG-5 A crop's standing area is changed at night outside the step that…|A crop's standing area is changed at night outside the step that… (BG-5)]] (open)
 - under it: [[D4-125 A fault found in the engine or its interface is written into the bug…|A fault found in the engine or its interface is written into the bug… (D4-125)]] (live)
 - under it: [[D4-126 When an act fails or does not do what the person meant, what they are…|When an act fails or does not do what the person meant, what they are… (D4-126)]] (live)
 - under it: [[D4-127 A refusal that breaks the rest of a person's plan for the day, so…|A refusal that breaks the rest of a person's plan for the day, so… (D4-127)]] (live)
@@ -151,4 +152,4 @@ started
 - [[BC-9 Hunting parties never form|Hunting parties never form (BC-9)]]
 - [[BC-10 Every household head is shown other households' rule breaches|Every household head is shown other households' rule breaches (BC-10)]]
 - [[BC-11 A herded herd stops trampling but the sign still says it is trampling|A herded herd stops trampling but the sign still says it is trampling (BC-11)]]
-- … and 56 more
+- … and 57 more
