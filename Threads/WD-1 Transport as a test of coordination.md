@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach: whether hauling inside a village should cost labour ([[QD-9 Whether moving heavy goods inside a village costs labour, with the…|QD-9]]); then the order of building in moving_goods.md
+> **Next:** Zach: hauling inside a village ([[QD-9 Whether moving heavy goods inside a village costs labour, with the…|QD-9]]) and the levels, costs and wear of roads ([[QD-10 Roads between places|QD-10]])
 
 ## What it is
 Transport as a test of coordination: what people move and how in the runs, and which ways of moving goods need several parties to act together
@@ -43,6 +43,7 @@ started
 - under it: [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]] (closed)
 - under it: [[QD-4 How people are stopped at a bridge or track|How people are stopped at a bridge or track (QD-4)]] (closed)
 - under it: [[QD-9 Whether moving heavy goods inside a village costs labour, with the…|Whether moving heavy goods inside a village costs labour, with the… (QD-9)]] (open)
+- under it: [[QD-10 Roads between places|Roads between places (QD-10)]] (open)
 - under it: [[WD-2 Where travel happens|Where travel happens (WD-2)]] (active)
 
 
@@ -56,6 +57,7 @@ started
 - [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]]
 - [[QD-4 How people are stopped at a bridge or track|How people are stopped at a bridge or track (QD-4)]]
 - [[QD-9 Whether moving heavy goods inside a village costs labour, with the…|Whether moving heavy goods inside a village costs labour, with the… (QD-9)]]
+- [[QD-10 Roads between places|Roads between places (QD-10)]]
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]
 - [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]]
 - [[LD-2 A journey names the load it takes, and the rest stays behind|A journey names the load it takes, and the rest stays behind (LD-2)]]

@@ -74,7 +74,7 @@
 
 **agent-D**
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]  
-  next: Zach: whether hauling inside a village should cost labour (QD-9); then the order of building in…
+  next: Zach: hauling inside a village (QD-9) and the levels, costs and wear of roads (QD-10)
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]  
   next: Zach: how people cross a river (QD-8), the size at which it becomes parcels (QD-7), day or night travel (QD-6)
 

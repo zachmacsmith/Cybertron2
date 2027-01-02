@@ -129,6 +129,7 @@
 - [[QV-11 After the over-fitting audit|After the over-fitting audit (QV-11)]] (open)
 - [[Q4-10 Whether the first list of 68 mechanics is at the right grain, and may…|Whether the first list of 68 mechanics is at the right grain, and may… (Q4-10)]] (open)
 - [[QA-10 Whether society is its own thin part between the world rules and the…|Whether society is its own thin part between the world rules and the… (QA-10)]] (open)
+- [[QD-10 Roads between places|Roads between places (QD-10)]] (open)
 - [[QV-10 Whether every person is meant to set wicker traps at known once a…|Whether every person is meant to set wicker traps at known once a… (QV-10)]] (open)
 - [[Q-9 37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k|37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k (Q-9)]] (open)
 - [[QD-9 Whether moving heavy goods inside a village costs labour, with the…|Whether moving heavy goods inside a village costs labour, with the… (QD-9)]] (open)
