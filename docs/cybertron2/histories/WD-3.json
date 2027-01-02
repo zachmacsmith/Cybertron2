@@ -1,0 +1,52 @@
+{
+ "thread": "WD-3",
+ "aim": "Cats and dogs, and wild animals generally, as living creatures in the simulated world: their bodies and minds, how they become tame, what they do for people, and how people act on them.",
+ "read_to": [
+  "2027-01-02 07:02",
+  "611fb575"
+ ],
+ "chapters": [
+  {
+   "title": "Making dogs and cats living animals people can win over",
+   "for": "No dog had ever existed in a stored run and a cat was only an item in a store. Zach wanted real animals, wild or tame, with uses that work in the engine.",
+   "changed": "There is a design in which animals are won over by food, bred gentle over generations or caught in pens, and in which a few general acts serve every animal instead of a command for each.",
+   "moved_on": "",
+   "start_key": [
+    "2027-01-02",
+    "DD-21"
+   ],
+   "from": "2027-01-02",
+   "decisions": [
+    {
+     "chose": "One way of taming for every kind: what it is born like, how it was raised, whom it knows",
+     "instead": "a tame or wild switch",
+     "entry": "DD-21",
+     "why": "strays, barn cats and raised wolves would each have needed a special case",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "Real dens that move and can be found",
+     "instead": "a den as a word on the kind",
+     "entry": "DD-23",
+     "why": "Zach wanted wild animals to have patterns of living that people can discover",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "One rule for when any act comes to mind, proposed",
+     "instead": "showing animal acts only to those who know of animals",
+     "entry": "QD-33",
+     "why": "Zach said conditions for each mechanic miss odd cases",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "by": "agent-D",
+   "written": "2027-01-02",
+   "to": "2027-01-02",
+   "count": 25
+  }
+ ],
+ "before": 0
+}
