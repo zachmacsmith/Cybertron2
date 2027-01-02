@@ -2,7 +2,7 @@
 id: W-89
 kind: thread
 state: benched
-updated: "2026-11-22"
+updated: "2027-01-02"
 ---
 
 # Trade between villages: markets, carriage, what flows where (W-89)

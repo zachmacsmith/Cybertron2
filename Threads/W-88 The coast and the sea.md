@@ -2,7 +2,7 @@
 id: W-88
 kind: thread
 state: benched
-updated: "2026-11-22"
+updated: "2027-01-02"
 ---
 
 # The coast and the sea (W-88)

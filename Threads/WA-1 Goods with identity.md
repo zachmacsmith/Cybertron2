@@ -2,7 +2,7 @@
 id: WA-1
 kind: thread
 state: active
-updated: "2026-12-27"
+updated: "2027-01-02"
 ---
 
 # Goods with identity (WA-1)

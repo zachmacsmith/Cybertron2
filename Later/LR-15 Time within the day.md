@@ -2,7 +2,7 @@
 id: LR-15
 kind: deferred
 state: open
-updated: "2026-12-27"
+updated: "2027-01-02"
 ---
 
 # Time within the day (LR-15)

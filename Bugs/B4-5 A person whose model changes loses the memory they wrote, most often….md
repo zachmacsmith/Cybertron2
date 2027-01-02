@@ -2,7 +2,7 @@
 id: B4-5
 kind: bug
 state: open
-updated: "2027-01-01"
+updated: "2027-01-02"
 ---
 
 # A person whose model changes loses the memory they wrote, most often… (B4-5)

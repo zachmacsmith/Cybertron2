@@ -2,7 +2,7 @@
 id: W-70
 kind: thread
 state: waiting
-updated: "2026-12-27"
+updated: "2027-01-02"
 ---
 
 # What everyone knows, and how many verbs there are (W-70)

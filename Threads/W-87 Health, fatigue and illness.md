@@ -2,7 +2,7 @@
 id: W-87
 kind: thread
 state: benched
-updated: "2026-12-08"
+updated: "2027-01-02"
 ---
 
 # Health, fatigue and illness (W-87)

@@ -2,7 +2,7 @@
 id: W-86
 kind: thread
 state: benched
-updated: "2026-11-22"
+updated: "2027-01-02"
 ---
 
 # Households generalised into institutions and laws (W-86)

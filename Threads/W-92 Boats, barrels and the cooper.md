@@ -2,7 +2,7 @@
 id: W-92
 kind: thread
 state: benched
-updated: "2026-11-22"
+updated: "2027-01-02"
 ---
 
 # Boats, barrels and the cooper (W-92)

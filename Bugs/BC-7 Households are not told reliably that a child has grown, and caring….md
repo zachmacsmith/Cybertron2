@@ -2,7 +2,7 @@
 id: BC-7
 kind: bug
 state: open
-updated: "2026-12-27"
+updated: "2027-01-02"
 ---
 
 # Households are not told reliably that a child has grown, and caring… (BC-7)

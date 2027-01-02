@@ -2,7 +2,7 @@
 id: LR-13
 kind: deferred
 state: open
-updated: "2026-12-27"
+updated: "2027-01-02"
 ---
 
 # The world file's open questions, taken up again with the restructure (LR-13)

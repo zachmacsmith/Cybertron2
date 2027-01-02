@@ -2,7 +2,7 @@
 id: W-73
 kind: thread
 state: paused
-updated: "2026-12-27"
+updated: "2027-01-02"
 ---
 
 # Fishing, hunting and their materials developed together (W-73)

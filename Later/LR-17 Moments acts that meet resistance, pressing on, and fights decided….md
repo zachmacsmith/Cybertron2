@@ -2,7 +2,7 @@
 id: LR-17
 kind: deferred
 state: open
-updated: "2026-12-27"
+updated: "2027-01-02"
 ---
 
 # Moments: acts that meet resistance, pressing on, and fights decided… (LR-17)

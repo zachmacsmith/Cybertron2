@@ -2,7 +2,7 @@
 id: BC-6
 kind: bug
 state: open
-updated: "2027-01-01"
+updated: "2027-01-02"
 ---
 
 # A member who chooses to sleep at home sleeps outdoors when the beds… (BC-6)

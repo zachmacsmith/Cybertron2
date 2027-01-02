@@ -2,7 +2,7 @@
 id: LR-16
 kind: deferred
 state: open
-updated: "2026-12-27"
+updated: "2027-01-02"
 ---
 
 # Starting knowledge that differs more between people, a limit on what… (LR-16)

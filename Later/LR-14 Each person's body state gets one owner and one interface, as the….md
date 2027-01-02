@@ -2,7 +2,7 @@
 id: LR-14
 kind: deferred
 state: open
-updated: "2026-12-27"
+updated: "2027-01-02"
 ---
 
 # Each person's body state gets one owner and one interface, as the… (LR-14)

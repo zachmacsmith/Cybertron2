@@ -2,7 +2,7 @@
 id: BC-9
 kind: bug
 state: open
-updated: "2027-01-01"
+updated: "2027-01-02"
 ---
 
 # Hunting parties never form (BC-9)

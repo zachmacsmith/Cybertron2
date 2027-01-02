@@ -2,7 +2,7 @@
 id: L-106
 kind: deferred
 state: open
-updated: "2026-11-22"
+updated: "2027-01-02"
 ---
 
 # MAJOR: what the engine remembers and settles for agents, and… (L-106)

@@ -2,7 +2,7 @@
 id: LE-1
 kind: deferred
 state: open
-updated: "2026-12-27"
+updated: "2027-01-02"
 ---
 
 # Claims leave the engine and become what people say, mark or write (LE-1)

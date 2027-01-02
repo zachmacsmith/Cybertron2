@@ -2,7 +2,7 @@
 id: B4-9
 kind: bug
 state: open
-updated: "2027-01-01"
+updated: "2027-01-02"
 ---
 
 # A person's fourth private message in one reply is dropped without a… (B4-9)
