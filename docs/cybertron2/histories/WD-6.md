@@ -6,15 +6,19 @@ Written by the agents at work on it, or by a model from the thread's entries whe
 
 ## In a minute
 
-**1. Writing the paths and trying them live** (2 Jan, still under way). The design of discovery had only been tried in small sums. Zach asked for the trail of pieces for every craft and for real runs in small worlds of our own, not the existing goal worlds. Every craft that not everyone knows has its aim, pieces and triggers written and checked as reachable. It is not yet joined to the day's steps, and no world has been run.
+**1. Writing the paths and trying them live** (2 Jan, still under way). The design of how people discover crafts had only been tried in small sums. Zach asked for every craft's trail of pieces, and for live runs in small worlds of our own, with the goal told and not told. Six runs showed that a model's own knowledge settles easy things in a day but not long chains, and that people stall where one craft rests on another they have not thought of.
 
 ## 1. Writing the paths and trying them live
 
-*The design of discovery had only been tried in small sums. Zach asked for the trail of pieces for every craft and for real runs in small worlds of our own, not the existing goal worlds.*
+*The design of how people discover crafts had only been tried in small sums. Zach asked for every craft's trail of pieces, and for live runs in small worlds of our own, with the goal told and not told.*
 
 - 1.1 **Each finding and craft is a typed data class, checked when it loads** Instead of: a plain row in a table
   Why: the conditions nest, and the check caught mistakes at once
 - 1.2 **A trial behind a switch that is off in every other world** Instead of: on for all
   Why: it is unfinished, and other worlds must stay as they are
+- 1.3 **All unasked findings share one chance a night** Instead of: each finding having its own (1abd9b2a)
+  Why: with ninety findings something came to everyone every night, and more crafts would have made it worse
+- 1.4 **The interface leaves out what only an undiscovered craft gives** Instead of: showing the usual list of acts (756796c5)
+  Why: the list named the very things to be found
 
-1 other entries, mostly smaller work: records open WD-6 chapter 1 entries
+14 other entries, mostly smaller work: records open WD-6 chapter 1 entries

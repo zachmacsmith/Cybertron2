@@ -49,6 +49,7 @@ threads:
   - {runs: ["craftlines_*"], thread: W4-3, says: "its notes: the worlds again, all Haiku, with the new craft lines"}
 
   # single worlds
+  - {runs: ["20270102-0849*_discovery-*", "20270102-0852*_discovery-*"], thread: WD-6, says: "its title: the trial of discovery, a pilot and six runs"}
   - {runs: ["live1_*"], thread: W-101, says: "its title: live run 1, two sets of small runs"}
   - {runs: [water_runs_models_r1], thread: W-58, says: "its title: the runs world with a model to each household"}
   - {runs: [water_lake_r1], thread: W-50, says: "its title: the lake world's live run"}
