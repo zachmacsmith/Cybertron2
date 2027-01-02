@@ -297,6 +297,7 @@ fishing and weirs; moving_goods.md §2 and §3.
 
 ## History
 
+- 2 Jan 2027: accepted in part: [[DD-7 People are stopped at a bridge or track by ordinary acts|DD-7]] (People are stopped at a bridge or track by ordinary acts: someone standing guard).
 - 2 Jan 2027: accepted in part: [[DD-3 Wading a river carries risks|DD-3]] (Wading a river carries risks: one gets wet, which may bring a risk to health; th).
 - 2 Jan 2027: accepted in part: [[DD-2 Every road is one day long and joins two places|DD-2]] (Every road is one day long and joins two places; a longer journey goes from plac).
 - 2 Jan 2027: raised by Zach on the ox cart design: tracks and bridges as buildings on the road made the road a place. His options recorded above; B with his river IV recommended by

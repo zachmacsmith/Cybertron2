@@ -21,5 +21,6 @@ farming.md
 - [[Proposal options kept for later (goods, tools, methods)|Proposal: options kept for later (goods, tools, methods)]]
 - [[The engine overhaul the process model, its calibration, and the…|The engine overhaul: the process model, its calibration, and the…]]
 - [[Proposal farming|Proposal: farming]]
+- [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Production foraging, farming and tools|Production: foraging, farming and tools]]
 - *and 1 index or audit notes*

@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** the river by raft, ferry and small paddled boat (moving_goods.md §3, [[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]]); how people are stopped at a bridge or track ([[QD-4 How people are stopped at a bridge or track|QD-4]])
+> **Next:** Zach: whether hauling inside a village should cost labour ([[QD-9 Whether moving heavy goods inside a village should cost labour, so…|QD-9]]); then the order of building in moving_goods.md
 
 ## What it is
 Transport as a test of coordination: what people move and how in the runs, and which ways of moving goods need several parties to act together
@@ -41,7 +41,8 @@ started
 - under it: [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]] (closed)
 - under it: [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]] (closed)
 - under it: [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]] (closed)
-- under it: [[QD-4 How people are stopped at a bridge or track|How people are stopped at a bridge or track (QD-4)]] (open)
+- under it: [[QD-4 How people are stopped at a bridge or track|How people are stopped at a bridge or track (QD-4)]] (closed)
+- under it: [[QD-9 Whether moving heavy goods inside a village should cost labour, so…|Whether moving heavy goods inside a village should cost labour, so… (QD-9)]] (open)
 - under it: [[WD-2 Where travel happens|Where travel happens (WD-2)]] (active)
 
 
@@ -54,6 +55,7 @@ started
 - [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]]
 - [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]]
 - [[QD-4 How people are stopped at a bridge or track|How people are stopped at a bridge or track (QD-4)]]
+- [[QD-9 Whether moving heavy goods inside a village should cost labour, so…|Whether moving heavy goods inside a village should cost labour, so… (QD-9)]]
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]
 - [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]]
 - [[LD-2 A journey names the load it takes, and the rest stays behind|A journey names the load it takes, and the rest stays behind (LD-2)]]

@@ -227,6 +227,32 @@ which is worked out each night. A sealed sack needs a container that keeps its o
   right, a test of any new vehicle partly tests the instructions.
 - Each later part adds something several parties must settle. Capacity by itself does not.
 
+## What the engine does now, and what is missing (read in the code, 2 Jan)
+
+| | Now | Missing |
+|---|---|---|
+| **The river at home** | a parcel of water. People work on any parcel of their place, over water or not, free and dry | banks, crossing, getting wet, load limits ([[DD-3 Wading a river carries risks|DD-3]]) |
+| **The river's state** | low to flood, from the rain upstream; read by weirs, traps and sluices only | fords use a separate rule (heavy rain lately); nothing else reads the river. One state for all |
+| **What a river is for** | fish (one stock a reach), weirs, a water mill, retting flax | a way to travel, a barrier. Irrigation is put off ([[D2-67 Irrigation is for later|D2-67]]) |
+| **Bridge** | a word on a road, given by the world file. Nobody can build, mend or break one, and nothing in the engine ever brings one down | all of it: built, worn, carried off, guarded ([[DD-7 People are stopped at a bridge or track by ordinary acts|DD-7]]) |
+| **Track** | yes or no, set in the world file for good | built from two ends, worn, mended ([[DD-2 Every road is one day long and joins two places|DD-2]]) |
+| **Handcart** | 2 timber. 125 kg, on a track only. Never wears out. Does nothing inside a village | wear; a use at home |
+| **Ox** | led with a harness, 100 kg; also draws the plough | the ox cart. Riders in a cart were decided ([[D2-134 Riders in a cart|D2-134]]) and are not in the code |
+| **Carrying at home** | free, any weight, any distance | the largest gap: see below |
+| **Guard, barrier** | guards watch buildings, fields and herds | stopping people who pass |
+| **Carrying for others** | no agreement to carry; in the spec, not in the code | a job of carrying, paid on delivery |
+
+**Not yet thought through in this design**
+1. **Hauling at home.** A cart, a track or a bridge has no use inside a village while carrying there is free, and most weight is moved at home: harvest, firewood, timber, stone. A stone arch's 75 tonnes would
+   arrive by themselves. Without a cost here, only trips between villages can make carts matter.
+2. **Ice.** A river hard frozen is a bridge for everyone, for a while. It fits what the engine knows already.
+3. **Animals.** Whether herds and oxen wade, and at what depth.
+4. **The cart at night.** In a place on the way, who watches the cart and its load?
+5. **The worlds.** In nine designs looked at, no road has a ford or a bridge. Both banks need something worth having, or none of this is ever used.
+
+**Suggested order:** (1) one river state; (2) hauling at home; (3) banks and wading; (4) bridges and tracks as works, with guard and barrier; (5) the ox cart; (6) rafts and boats. Each is of use without the
+next, and 2 is what makes 4 and 5 worth building.
+
 ## Alternatives considered
 
 1. **River boats before the ox cart.** The river is the better test of coordination. It waits because it needs new worlds and new data, while the cart
@@ -270,6 +296,8 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 - 2 Jan 2027, later: bridge costs corrected and moved to places_on_the_way.md.
 - 2 Jan 2027, later: **Zach decided** that rivers are travelled by boat and only downstream ([[DD-4 Travel along a river is by boat, and only downstream|DD-4]]); §3 says what follows.
 - 2 Jan 2027, later: agent-D had misread Zach: he meant that a river needs a boat, with upstream slow and very tiring, not impossible. [[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]] replaces [[DD-4 Travel along a river is by boat, and only downstream|DD-4]]; §3 corrected.
+- 2 Jan 2027, later: Zach asked how it all works now and what is missing. Section added from the code; hauling at home found to be the largest gap. Guard and barrier taken for the first
+  version ([[DD-7 People are stopped at a bridge or track by ordinary acts|DD-7]]).
 
 ## Sources
 

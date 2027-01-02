@@ -21,5 +21,6 @@ conversation (2 Jan: "Wading carries risks, they get wet which might carry healt
 
 
 ## Mentioned by
+- [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]
 - [[Edges and travel|Edges and travel]]
