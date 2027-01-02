@@ -625,6 +625,7 @@ and correct them in place.**
 | DD-7<!--r:f78361--> | 2 Jan | **People are stopped at a bridge or track by ordinary acts: someone standing guard there, or a barrier or gate put up; there is no closed state. Taking up planks and breaking a bridge come later** | conversation (2 Jan: "Yes to guard and the barriers you listed look good enough, to note down.") | |
 | DD-8<!--r:ac1b9b--> | 2 Jan | **Moving heavy bulk inside a village (harvest, hay, firewood, timber, stone) costs labour by the trip; light things stay free. The kind of ground decides what can pass; no tracks are built at home yet. Numbers to calibrate** | conversation (2 Jan: "I agree with that.") | |
 | DD-9<!--r:803701--> | 2 Jan | **Roads between places have levels (path, cleared track, made road; paving later for towns), priced by the land they cross, worn by loaded carts and weather, mended by anyone; condition, weather and land set the risk to a loaded cart, settled without a call in mid-road. Paths and cleared tracks come first. Numbers to calibrate** | conversation (2 Jan: "I agree with that.") | |
+| DD-10<!--r:a8d5e0--> | 2 Jan | **Transport adds physical things only. How people share, hire or carry for each other is left to them: the engine holds no social structure for it, only the physical things it needs** | conversation (2 Jan: "Carrying for others is already possible socially. I don't hold social structure, just any physical aspects that need them.") | |
 
 ## Directions (Zach's stated aims recorded in the notes; designs follow them; checked by 37.2, 22 Oct)
 
