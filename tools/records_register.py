@@ -253,7 +253,7 @@ def change_new(a) -> int:
 
 
 def change_import(path, version, line="frozen") -> int:
-    """A version's changes written before this kind existed (docs/cybertron2/engine_versions/changes/<version>.yaml): `kind` is a change's type here, and a
+    """A version's changes written before this kind existed (a list in a file, as 0.1.1's were): `kind` is a change's type here, and a
     fix names its bug by the title readers are shown."""
     import yaml
     items = R.load_items()
@@ -452,10 +452,15 @@ def by_hand(text) -> bool:
 
 
 def changes(v) -> list:
-    """A version's changes, in the fields of its file in engine_versions/changes/ (`kind` is a change's type)."""
-    keep = ("part", "size", "label", "from", "to", "what", "touches", "commits", "decision", "fixes", "guard", "line")
-    return [{"id": i, "kind": c["type"], **{k: c[k] for k in keep if c.get(k)}, "what": R.title_of(c)}
-            for i, c in sorted(changes_of(R.load_items()).items(), key=lambda x: R.num(x[0])) if c.get("version") == v]
+    """A version's changes as the version registry and the wiki read them: `kind` is a change's type, `fixes` the readers' names of the bugs, and `wanted` what was
+    pinned and this brought."""
+    keep = ("part", "size", "label", "from", "to", "touches", "commits", "decision", "guard", "line")
+    items = R.load_items()
+
+    def called(ids):
+        return [items[i].get("reader_title") or R.title_of(items[i]).rstrip(".") for i in R.as_list(ids) if i in items]
+    return [{"id": i, "kind": c["type"], **{k: c[k] for k in keep if c.get(k)}, "what": R.title_of(c), "fixes": called(c.get("fixes")), "wanted": called(c.get("fulfils"))}
+            for i, c in sorted(changes_of(items).items(), key=lambda x: R.num(x[0])) if c.get("version") == v]
 
 
 def faults(v) -> list:
