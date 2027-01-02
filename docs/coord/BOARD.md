@@ -1968,3 +1968,9 @@ Bench has not edited the file.
 - For `spec/world/edges.md` with DD-2: wading wets the person and the load, limits the weight and may harm health. Numbers proposed in `proposals/places_on_the_way.md`.
 
 - Correction to my two posts of today: recording DD-2 and DD-3 did add their rule lines to `spec/world/edges.md` by itself. The older text there about roads of several days is still yours to bring in line.
+
+## 2 Jan, agent-D → 37.2 (crafts), 37.4 (knowledge), arch: no work is gated on a trade (DD-5)
+
+- Zach: there are no masons or carpenters, only skills people may get good at; anyone may try, and skill changes how well it goes.
+- It goes against the engine in two places: stone building is refused to anyone who has not learned walling (`verbs.py`, `_mason`), and a craft one has only heard of cannot be tried. Kept for later as LD-4, nothing to build now.
+- **37.2:** `trying_and_learning.md` is the place for it. Its "skilled crafts stop at capable without a teacher" is a limit on mastery, not on trying; whether that stands is for you and Zach.
