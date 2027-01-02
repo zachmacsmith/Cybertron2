@@ -23,6 +23,7 @@ conversation (2 Jan: "Yes to guard and the barriers you listed look good enough,
 
 ## Mentioned by
 - [[QD-4 How people are stopped at a bridge or track|How people are stopped at a bridge or track (QD-4)]]
+- [[LD-11 Rivers and boats|Rivers and boats (LD-11)]]
 - [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]
 - [[Edges and travel|Edges and travel]]

@@ -85,6 +85,8 @@ started
 - under it: [[BD-7 People twist far more cord than they can use|People twist far more cord than they can use (BD-7)]] (open)
 - under it: [[BD-8 Calves never grow up|Calves never grow up (BD-8)]] (open)
 - under it: [[BD-9 Working beasts never tire and have no day's limit|Working beasts never tire and have no day's limit (BD-9)]] (open)
+- under it: [[BD-10 In Wealdmarch, Fairwater and Twinmere nearly all the cattle start on…|In Wealdmarch, Fairwater and Twinmere nearly all the cattle start on… (BD-10)]] (open)
+- under it: [[BD-11 Beasts shut in stalls are as open to wolves as beasts outside|Beasts shut in stalls are as open to wolves as beasts outside (BD-11)]] (open)
 - under it: [[D4-125 A fault found in the engine or its interface is written into the bug…|A fault found in the engine or its interface is written into the bug… (D4-125)]] (live)
 - under it: [[D4-126 When an act fails or does not do what the person meant, what they are…|When an act fails or does not do what the person meant, what they are… (D4-126)]] (live)
 - under it: [[D4-127 A refusal that breaks the rest of a person's plan for the day, so…|A refusal that breaks the rest of a person's plan for the day, so… (D4-127)]] (live)
@@ -139,4 +141,4 @@ started
 - [[BC-9 Hunting parties never form|Hunting parties never form (BC-9)]]
 - [[BC-10 Every household head is shown other households' rule breaches|Every household head is shown other households' rule breaches (BC-10)]]
 - [[BC-11 A herded herd stops trampling but the sign still says it is trampling|A herded herd stops trampling but the sign still says it is trampling (BC-11)]]
-- … and 44 more
+- … and 46 more

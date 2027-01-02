@@ -113,10 +113,11 @@
 - [[QV-19 Which of the generator's structural limits found by the two 100-world…|Which of the generator's structural limits found by the two 100-world… (QV-19)]] (open)
 - [[QA-18 Where the line is for what the engine may know about a society|Where the line is for what the engine may know about a society (QA-18)]] (open)
 - [[QA-17 Whether institutions may later define their own named compositions of…|Whether institutions may later define their own named compositions of… (QA-17)]] (open)
+- [[QD-17 Whether to give the cattle villages in Wealdmarch, Fairwater and…|Whether to give the cattle villages in Wealdmarch, Fairwater and… (QD-17)]] (open)
 - [[Q-16 Disease mortality, the units of the sick, immunity, nursing, a healer|Disease: mortality, the units of the sick, immunity, nursing, a healer (Q-16)]] (open)
 - [[QA-16 Whether a law decides only what the society layer holds|Whether a law decides only what the society layer holds (QA-16)]] (open)
+- [[QD-16 How fast cattle grow up|How fast cattle grow up (QD-16)]] (open)
 - [[QV-16 Whether knowledge|Whether knowledge (QV-16)]] (open)
-- [[QD-15 Whether any animal may do any work its strength allows, so that a cow…|Whether any animal may do any work its strength allows, so that a cow… (QD-15)]] (open)
 - [[QV-15 Whether every farming household keeps a cow or two on the common, or…|Whether every farming household keeps a cow or two on the common, or… (QV-15)]] (open)
 - [[QV-14 Whether a generated world whose households fail the run gate is…|Whether a generated world whose households fail the run gate is… (QV-14)]] (open)
 - [[Q4-13 The sorter needs an API trigger, and its address and token saved as…|The sorter needs an API trigger, and its address and token saved as… (Q4-13)]] (open)
@@ -160,7 +161,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (219)
+## Closed (220)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -314,6 +315,7 @@
 - [[Q-17 (Closed 2 Nov|(Closed 2 Nov (Q-17)]]
 - [[QV-17 Whether what each person knows of the world|Whether what each person knows of the world (QV-17)]]
 - [[QA-15 Whether an institution's rule may make the engine refuse its own…|Whether an institution's rule may make the engine refuse its own… (QA-15)]]
+- [[QD-15 Whether any animal may do any work its strength allows, so that a cow…|Whether any animal may do any work its strength allows, so that a cow… (QD-15)]]
 - [[Q-14 (Closed 2 Nov|(Closed 2 Nov (Q-14)]]
 - [[QA-14 Whether code|Whether code (QA-14)]]
 - [[QD-14 Whether one ox can pull the ox cart alone with a smaller load, 200 kg…|Whether one ox can pull the ox cart alone with a smaller load, 200 kg… (QD-14)]]

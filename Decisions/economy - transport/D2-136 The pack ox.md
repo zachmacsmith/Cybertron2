@@ -23,7 +23,7 @@ updated: "2026-11-20"
 - [[Proposal livestock|Proposal: livestock]]
 - [[Proposal transport and lodging|Proposal: transport and lodging]]
 - [[Proposal the verbs, and what each agent is shown|Proposal: the verbs, and what each agent is shown]]
-- [[Working animals any beast does any work its strength allows|Working animals: any beast does any work its strength allows]]
+- [[Cattle and other working animals their work, states, behaviour and…|Cattle and other working animals: their work, states, behaviour and…]]
 - [[Transport|Transport]]
 - [[02t the next region world, designed from dependence and checked with…|02t: the next region world, designed from dependence and checked with…]]
 - [[02zu chains, capital and actions; decay and scavenging (9 Nov)|02zu: chains, capital and actions; decay and scavenging (9 Nov)]]

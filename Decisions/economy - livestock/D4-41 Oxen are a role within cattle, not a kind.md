@@ -21,7 +21,7 @@ replaced in part by [[D2-63 Cattle are one kind with three roles|D2-63]] (three 
 
 ## Mentioned by
 - [[Proposal livestock|Proposal: livestock]]
-- [[Working animals any beast does any work its strength allows|Working animals: any beast does any work its strength allows]]
+- [[Cattle and other working animals their work, states, behaviour and…|Cattle and other working animals: their work, states, behaviour and…]]
 - [[Livestock|Livestock]]
 - [[02s build brief for 37.4 the parcel graph, herds, fences, hidden…|02s: build brief for 37.4: the parcel graph, herds, fences, hidden…]]
 - [[02zc the systems of cybertron2 as they stand|02zc: the systems of cybertron2 as they stand]]

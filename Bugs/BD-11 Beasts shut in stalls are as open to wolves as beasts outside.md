@@ -1,0 +1,21 @@
+---
+id: BD-11
+kind: bug
+state: open
+updated: "2027-01-02"
+---
+
+# Beasts shut in stalls are as open to wolves as beasts outside (BD-11)
+
+*open · 37.4*
+
+## Text
+
+
+
+## Linked
+- parent: [[W4-4 The engine bug register|The engine bug register (W4-4)]]
+
+
+## Mentioned by
+- [[Cattle and other working animals their work, states, behaviour and…|Cattle and other working animals: their work, states, behaviour and…]]

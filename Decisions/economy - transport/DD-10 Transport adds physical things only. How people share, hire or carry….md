@@ -21,5 +21,6 @@ conversation (2 Jan: "Carrying for others is already possible socially. I don't 
 
 
 ## Mentioned by
+- [[LD-9 Carts and wheels|Carts and wheels (LD-9)]]
 - [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Transport|Transport]]

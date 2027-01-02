@@ -23,5 +23,6 @@ conversation (2 Jan: "And yes to one oxen.")
 
 ## Mentioned by
 - [[QD-14 Whether one ox can pull the ox cart alone with a smaller load, 200 kg…|Whether one ox can pull the ox cart alone with a smaller load, 200 kg… (QD-14)]]
+- [[LD-9 Carts and wheels|Carts and wheels (LD-9)]]
 - [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Transport|Transport]]

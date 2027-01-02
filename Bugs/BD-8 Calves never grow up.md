@@ -19,4 +19,4 @@ updated: "2027-01-02"
 
 ## Mentioned by
 - [[LD-8 Working animals|Working animals (LD-8)]]
-- [[Working animals any beast does any work its strength allows|Working animals: any beast does any work its strength allows]]
+- [[Cattle and other working animals their work, states, behaviour and…|Cattle and other working animals: their work, states, behaviour and…]]
