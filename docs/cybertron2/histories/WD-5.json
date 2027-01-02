@@ -2,14 +2,15 @@
  "thread": "WD-5",
  "aim": "How people in the simulated world come to think of and work out crafts that nobody showed them, and then pass them on.",
  "read_to": [
-  "2027-01-02 07:19",
-  "a67f1f3d"
+  "2027-01-02 07:57",
+  "36ab6d49",
+  "27c5bbb4"
  ],
  "chapters": [
   {
    "title": "Giving every craft a way to be discovered",
-   "for": "Every way of learning a craft needed someone who already had it, so no society could invent anything. Zach wanted ideas to come by thinking and experiment, with teaching far cheaper.",
-   "changed": "There is a proposed path from an idea, through the pieces of a craft, to doing it. Sorting the present crafts showed all can be reached from the basic ones, and that real difficulty must lie in materials and earlier steps, because the language models already know the recipes.",
+   "for": "Every way of learning a craft needed someone who already had it, so no society could invent anything. Zach wanted ideas to come by thinking, trying and accident, with teaching far cheaper.",
+   "changed": "The design is settled: each craft is an aim, some pieces and sometimes a knack, held and told singly, each saying what may bring it. Small models showed that telling matters, and that one person trying everything would make others needless.",
    "moved_on": "",
    "start_key": [
     "2027-01-02",
@@ -24,12 +25,36 @@
      "why": "otherwise runs would measure what models remember of history",
      "words": "",
      "said_in": ""
+    },
+    {
+     "chose": "The aim of a craft is an idea of its own, and people rather than the engine join odd facts to it",
+     "instead": "the engine saying which facts belong together",
+     "entry": "DD-30",
+     "why": "noticing that is the very skill we want to measure",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "Pieces are the same in every world for now",
+     "instead": "some differing by world so models cannot recall them",
+     "entry": "LD-17",
+     "why": "Zach said no for now; rare local triggers give villages different finds instead",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "Many triggers for each piece, sharing one total chance set by rarity",
+     "instead": "at least two routes to everything",
+     "entry": "DD-28",
+     "why": "Zach wanted routes to fit rarity, and rare local events to teach different villages different things",
+     "words": "",
+     "said_in": ""
     }
    ],
    "by": "agent-D",
    "written": "2027-01-02",
    "to": "2027-01-02",
-   "count": 7
+   "count": 29
   }
  ],
  "before": 0

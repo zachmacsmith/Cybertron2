@@ -1,0 +1,44 @@
+{
+ "thread": "WD-6",
+ "aim": "To write every craft's path of discovery as data, and see in small live worlds whether people played by language models find crafts nobody there knows, with and without being given the goal.",
+ "read_to": [
+  "2027-01-02",
+  "WD-6"
+ ],
+ "chapters": [
+  {
+   "title": "Writing the paths and trying them live",
+   "for": "The design of discovery had only been tried in small sums. Zach asked for the trail of pieces for every craft and for real runs in small worlds of our own, not the existing goal worlds.",
+   "changed": "Every craft that not everyone knows has its aim, pieces and triggers written and checked as reachable. It is not yet joined to the day's steps, and no world has been run.",
+   "moved_on": "",
+   "start_key": [
+    "2027-01-02",
+    "WD-6"
+   ],
+   "from": "2027-01-02",
+   "decisions": [
+    {
+     "chose": "Each finding and craft is a typed data class, checked when it loads",
+     "instead": "a plain row in a table",
+     "entry": "",
+     "why": "the conditions nest, and the check caught mistakes at once",
+     "words": "",
+     "said_in": ""
+    },
+    {
+     "chose": "A trial behind a switch that is off in every other world",
+     "instead": "on for all",
+     "entry": "",
+     "why": "it is unfinished, and other worlds must stay as they are",
+     "words": "",
+     "said_in": ""
+    }
+   ],
+   "by": "agent-D",
+   "written": "2027-01-02",
+   "to": "2027-01-02",
+   "count": 1
+  }
+ ],
+ "before": 0
+}
