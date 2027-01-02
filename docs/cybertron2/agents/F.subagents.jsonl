@@ -1,0 +1,16 @@
+{"id": "F.1", "date": "2026-12-10", "task": "Map area B: farming, herding", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "e61cf7eb71"}
+{"id": "F.2", "date": "2026-12-10", "task": "Map area A: land", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "195f12e0db"}
+{"id": "F.3", "date": "2026-12-10", "task": "Map area E: people and minds", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "3d3c2bf332"}
+{"id": "F.4", "date": "2026-12-10", "task": "Map area F: society", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "f8af428d52"}
+{"id": "F.5", "date": "2026-12-10", "task": "Map area G: perception, prompt", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "c98c2d6c47"}
+{"id": "F.6", "date": "2026-12-10", "task": "Map area C: the wild", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "28f2fd18cd"}
+{"id": "F.7", "date": "2026-12-10", "task": "Map area H: kernel and run", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "02ac46d68b"}
+{"id": "F.8", "date": "2026-12-10", "task": "Map area D: made things, goods", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "57fe89b410"}
+{"id": "F.9", "date": "2026-12-10", "task": "Target design A: land, weather, waters", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "7c026e9688"}
+{"id": "F.10", "date": "2026-12-10", "task": "Target design B: farming, herding", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "cd5d8e9b6a"}
+{"id": "F.11", "date": "2026-12-10", "task": "Target design D: made things, goods", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "9dac260109"}
+{"id": "F.12", "date": "2026-12-10", "task": "Target design F: society", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "7d762cf2ff"}
+{"id": "F.13", "date": "2026-12-10", "task": "Target design E: bodies, life, minds", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "21bd527623"}
+{"id": "F.14", "date": "2026-12-10", "task": "Target design G: senses, prompt, webs, marks", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "34507332f2"}
+{"id": "F.15", "date": "2026-12-10", "task": "Target design C: the wild split", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "319f3dbd34"}
+{"id": "F.16", "date": "2026-12-10", "task": "Target design H: kernel, callers, run", "type": "general-purpose", "model": "large", "threads": ["W-112"], "key": "14e2044061"}
