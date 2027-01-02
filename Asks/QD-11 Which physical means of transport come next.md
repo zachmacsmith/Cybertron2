@@ -5,14 +5,14 @@ state: open
 updated: "2027-01-02"
 ---
 
-# Which means of transport come next (QD-11)
+# Which physical means of transport come next (QD-11)
 
 *open · agent-D*
 
 ## The question
+**Which means of transport come next: carrying for others, lifting together and a shared cart, with no sled**
 
-
-**Recommended:** yes: those three ask the most of people for the least new physics; an ox drags timber and stone at home instead of a sled
+**Recommended:** yes, the wheel first: one part used by three things, made from timber, copper and tallow that come from different hands
 
 
 ## Linked
