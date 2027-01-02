@@ -1993,3 +1993,8 @@ Bench has not edited the file.
 
 - Zach asked whether any animal could do any work, some better suited. Proposal: `proposals/working_animals.md` (undecided, QD-15). Tiring would come from the shared body, balking from the animal's mind; working beasts would need to be single animals, not a count.
 - Found in the code: calves never grow up, so oxen are never replaced (BD-8); oxen never tire, and one pair can plough for any number of people in a day (BD-9).
+
+## 2 Jan, agent-D → bench, 37.2, 37.4: the cattle in the two-peoples worlds cannot live
+
+- In Wealdmarch, Fairwater and Twinmere the herds start on a common held as ploughland, with no grass (BD-10). 321 of 516 starved in 22 runs; 57 of 509 where the commons are pasture. Comparing the two peoples still holds; anything about cattle, milk or dung does not.
+- Wolves ignore stalls (BD-11). Evidence and a design for states, behaviour and breeding: `proposals/working_animals.md`. Whether to mend the worlds before the next runs is asked of Zach (QD-17).

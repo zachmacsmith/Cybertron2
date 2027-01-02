@@ -29,10 +29,12 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (59)
+### Standing (61)
 
 **Animals**
 
+- In Wealdmarch, Fairwater and Twinmere nearly all the cattle start on a common that is ploughland, where no grass grows: the village can feed about half its herd, and most starve (BD-10; engine, suspected, large; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
+- Beasts shut in stalls are as open to wolves as beasts outside: the attack looks at the ground's fence and a herder, never at the building (BD-11; engine, suspected, some; has it: 0.2.2; not checked: 0.1.0, 0.1.1)
 - A herded herd stops trampling but the sign still says it is trampling (BC-11; report, confirmed, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 - Winter stalls for cattle are poorly explained (BC-31; interface, suspected, small; has it: 0.1.0, 0.1.1; not checked: 0.2.2)
 
@@ -205,4 +207,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:e979c409a4-->
+<!--made:0a112e9238-->
