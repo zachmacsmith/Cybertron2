@@ -21,6 +21,7 @@ terrain, then settlement. Every layer can be set by hand instead.
 - DV-15: The minds stage reads its own words in the statement, under generate.minds: lines (the founders' seeded lines, on or off), lore (on, off, or a lore line off), customs (the lines a household or a place keeps), ways (the hidden ways known, on or off). It writes the lore and the customs into each person's kept lines, so the engine's load adds none. An experiment arm that varies them is built from the layers before minds, unchanged.
 - DV-16: The generator may simulate an economy (the holdings stage building up a society from what is possible, thresholds and supply met in order) as long as the economy it simulates is read and built directly from the engine's content (its goods, fittings, techniques, needs and rates), never a second model of its own
 - DD-17: Villages have room to grow: their land is not set tightly to the numbers they start with
+- DD-18: A place's land is what people there can reach, use and be back from in a day, not what its starting families need; what they start with cleared and held is only their starting point
 
 ## Mechanics
 
@@ -48,4 +49,4 @@ in.
 - **Roads pinned** (`roads:` a list of pairs): only those roads are built; a long one still gets its stopping places.
 - **`warn_only`** takes a check off the required list.
 
-*Current as of 2 Jan 2027: D4-22, D2-208, D4-118, DV-5, DV-7, DV-10, DV-11, DV-12, DV-13, DD-17.*
+*Current as of 2 Jan 2027: D4-22, D2-208, D4-118, DV-5, DV-7, DV-10, DV-11, DV-12, DV-13, DD-17, DD-18.*
