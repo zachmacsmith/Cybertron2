@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · critic · touched 2 Jan (365 days ago)*
 
-> **Next:** Merge pull request 209, the version registry reading the records, on Zach's word ([[QC-6 Whether to merge pull request 209|QC-6]]); then the sweep as he chooses ([[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|QC-4]]), and the critic's suggested pins for the overhaul ([[DR-10 The next engine version is the overhaul, its bug fixes, and redesigns…|DR-10]]), each waiting for Zach's yes. After that: a fresh agent given only the now page says what it would do next and must not do (docs/cybertron2/proposals/now_view.md)
+> **Next:** Zach on whether the sweep runs weekly or when the critic's brief says it is due ([[QC-4 Whether the sweep of the records runs weekly by itself, or when the…|QC-4]]). Then a fresh agent given only the now page says what it would do next and must not do (docs/cybertron2/proposals/now_view.md), and the returning-ideas check tried on returns Zach names ([[OC-1 Test the returning-ideas check on returns it was not tuned on, named…|OC-1]])
 
 ## What it is
 Zach, 27 Dec: 'Can you fork yourself to build and test 4, 5, 6, 7, 8, 9 in the background reporting as it goes', in a chat of its own so Zach can follow and step in

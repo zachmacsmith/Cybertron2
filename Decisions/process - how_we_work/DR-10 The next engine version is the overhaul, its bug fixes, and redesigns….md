@@ -21,6 +21,5 @@ conversation (1 Jan: "Yes and can you get it to shorten how u see appropriate an
 
 
 ## Mentioned by
-- [[WR-5 Building the records and agents tooling|Building the records and agents tooling (WR-5)]]
 - [[Version lists what Zach wants in the next engine version, pinned…|Version lists: what Zach wants in the next engine version, pinned…]]
 - *and 1 index or audit notes*
