@@ -1,11 +1,11 @@
 # The sort of 2 January: loose work from 10 November on (WR-10)
 
-One reading by the middle model in three parts, the same task and hiding as the 50-item test. **Nothing is placed yet:** the answers wait here until the marking is merged. 331,500 tokens.
+One reading by the middle model in three parts, the same task and hiding as the 50-item test. **Placed the same day,** once the mark was merged (pull request 212): the 190 as batch `2027-01-02`, the eight labels as `2027-01-02-labels`. No thread's state or dates changed. To take one back: `records place --batch NAME --on none --why "..."`. 331,500 tokens.
 
 | | |
 |---|---|
 | Pieces | 256: 205 commits and 51 decisions, asks and notes. Not taken: housekeeping commits, and 66 asks, conflicts and notes the records give no date |
-| To be placed | **190**: 120 sure, 70 likely (159 commits, 31 others), on 42 threads |
+| Placed | **190**: 120 sure, 70 likely (159 commits, 31 others), on 42 threads |
 | A guess, stays loose | 23 |
 | None / unknown | 26 / 17 |
 | Firm by month | November 184 of 243, December 3 of 4, January 3 of 9 |
