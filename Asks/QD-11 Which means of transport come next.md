@@ -1,18 +1,18 @@
 ---
-id: QD-10
+id: QD-11
 kind: ask
 state: open
 updated: "2027-01-02"
 ---
 
-# Roads between places (QD-10)
+# Which means of transport come next (QD-11)
 
 *open · agent-D*
 
 ## The question
 
 
-**Recommended:** yes; paths and cleared tracks in the first version, made roads after
+**Recommended:** yes: those three ask the most of people for the least new physics; an ox drags timber and stone at home instead of a sled
 
 
 ## Linked

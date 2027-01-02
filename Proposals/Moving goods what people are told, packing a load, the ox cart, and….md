@@ -10,7 +10,7 @@ updated: "2027-01-02"
 > what people are told about loads, packing a load, the ox cart with its tracks, the river shared with weir and mill, containers
 
 
-**Status:** partly accepted: [[DD-1 A journey names the load it takes|DD-1]], [[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]] (2 Jan 2027: a journey names its load, §1's redesign); the rest discussion. Design only, nothing to build (Zach, 1 Jan: "No we are just doing design").
+**Status:** partly accepted: [[DD-1 A journey names the load it takes|DD-1]], [[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]], [[DD-8 Moving heavy bulk inside a village|DD-8]], [[DD-9 Roads between places have levels|DD-9]] (2 Jan 2027: a journey names its load, §1's redesign); the rest discussion. Design only, nothing to build (Zach, 1 Jan: "No we are just doing design").
 **Owner:** agent-D (author). The carrying and travel mechanisms are 37.4's, the numbers and the river's works 37.2's.
 **Thread:** [[WD-1 Transport as a test of coordination|WD-1]], under trade between villages ([[W-89 Trade between villages markets, carriage, what flows where|W-89]]). Builds on [transport_and_lodging.md](transport_and_lodging.md) (the ladder and its costs) and
 [water_and_preservation.md](water_and_preservation.md) §8 (boats in two stages). Evidence: `docs/review/37_growth/02zzzr_transport/README.md`.
@@ -327,6 +327,32 @@ Zach: do they have to build tracks within a parcel; one a parcel, or between par
 
 **For coordination:** a sled pulled by one person lets a household manage alone, so by itself it lowers the need for others. The ox is what must be borrowed.
 
+## Which means of transport are worth adding (2 Jan)
+
+Zach: "Is the sled worth adding? If so, are there any other potential types of transport we could consider? What are those that bring interesting coordination or capability mechanisms?"
+
+**The test:** does it make people need someone else, wait for them, trust them, or plan for them? A thing one person uses alone to carry more fails it, however real.
+
+**The sled fails it** as a thing of its own: one person uses it alone, and a handcart beats it on open ground. What it does that a cart cannot is reach into woods, and run on snow. The author withdraws "sleds from the start".
+**Instead, an ox with a harness can drag timber and stone at home,** through woods too, with no new item. The ox is what has to be borrowed. Sleds on snow wait for a world where winter hauling is the point.
+
+| | What it asks of people | New engine work | When |
+|---|---|---|---|
+| **Carrying for others** | trust: my goods leave with you, and you come back with the price | an agreement to deliver; in the spec, not in the code | first |
+| **Lifting together** | being at one place on one day: a beam, a millstone, a great kill no one can move alone | a thing with a least number of carriers | first |
+| **A shared cart** | turns, mending and blame for a thing many own | hardly any: a cart that belongs to several | first, with the ox cart |
+| **Ferry** | someone must be there; one keeper can hold everyone to ransom, until a bridge is built | a boat, and a service at a crossing | with rivers |
+| **Raft** | a crew, a season, and the weir owner's leave to pass | rafts; weirs opened | with rivers |
+| **Passing goods on** | a place between buys, stores and sells on, or keeps goods for others | keeping goods for someone; worlds of two days or more across | when worlds have places between |
+| **Horse and rider** | news that outruns goods: who knows a price or a raid first | horses, feed, two roads a day | later |
+| **Convoy** | going together for safety, and who pays the guards | danger on the way | with bandits |
+| **Canal, towpath, lock** | many villages build, one can block | much | later |
+| **Railway** | everyone's pieces must fit: one gauge, one timetable, pooled money | much | towns |
+| **Motor car or lorry** | fuel, parts and roads made by others | much | towns |
+| sled, wheelbarrow, better packs | nothing | little | no |
+
+The first three add little new physics and ask the most of people. They are about who carries, not what with.
+
 ## Alternatives considered
 
 1. **River boats before the ox cart.** The river is the better test of coordination. It waits because it needs new worlds and new data, while the cart
@@ -352,6 +378,8 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 
 ## History
 
+- 2 Jan 2027: accepted in part: [[DD-9 Roads between places have levels|DD-9]] (Roads between places have levels (path, cleared track, made road; paving later f).
+- 2 Jan 2027: accepted in part: [[DD-8 Moving heavy bulk inside a village|DD-8]] (Moving heavy bulk inside a village (harvest, hay, firewood, timber, stone) costs).
 - 2 Jan 2027: accepted in part: [[DD-6 Travel along a river needs a boat. Downstream is easy|DD-6]] (Travel along a river needs a boat. Downstream is easy; upstream is possible by p).
 - 2 Jan 2027: accepted in part: [[DD-4 Travel along a river is by boat, and only downstream|DD-4]] (Travel along a river is by boat, and only downstream).
 - 2 Jan 2027: accepted in part: [[DD-1 A journey names the load it takes|DD-1]] (A journey names the load it takes; what is not named stays behind, rather than t).
@@ -376,6 +404,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 - 2 Jan 2027, later: Zach asked what roads should cost, whether there are levels, and for wear, risk and the land to matter. §2 rewritten: three levels, costs by land, wear by carts, trouble by
   condition. A plain half raised from 30 to 60 units.
 - 2 Jan 2027, later: Zach: "surely sleds are slower". Yes: trips corrected by speed for sleds, carts and oxen.
+- 2 Jan 2027, later: **Zach agreed** to hauling at home ([[DD-8 Moving heavy bulk inside a village|DD-8]]) and the roads ([[DD-9 Roads between places have levels|DD-9]]). He asked whether the sled is worth it and what else is: section added; the author now advises against the sled.
 
 ## Sources
 

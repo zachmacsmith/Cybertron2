@@ -126,13 +126,12 @@
 - [[QA-12 Whether to record as a rule|Whether to record as a rule (QA-12)]] (open)
 - [[QV-12 The generator redesign's ten decisions|The generator redesign's ten decisions (QV-12)]] (open)
 - [[QA-11 Whether the programme's contracts are expressed as row schemas…|Whether the programme's contracts are expressed as row schemas… (QA-11)]] (open)
+- [[QD-11 Which means of transport come next|Which means of transport come next (QD-11)]] (open)
 - [[QV-11 After the over-fitting audit|After the over-fitting audit (QV-11)]] (open)
 - [[Q4-10 Whether the first list of 68 mechanics is at the right grain, and may…|Whether the first list of 68 mechanics is at the right grain, and may… (Q4-10)]] (open)
 - [[QA-10 Whether society is its own thin part between the world rules and the…|Whether society is its own thin part between the world rules and the… (QA-10)]] (open)
-- [[QD-10 Roads between places|Roads between places (QD-10)]] (open)
 - [[QV-10 Whether every person is meant to set wicker traps at known once a…|Whether every person is meant to set wicker traps at known once a… (QV-10)]] (open)
 - [[Q-9 37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k|37.2's open decisions in 02f §6, 02g §7, 02h §9, 02i §8, 02j, 02k (Q-9)]] (open)
-- [[QD-9 Whether moving heavy goods inside a village costs labour, with the…|Whether moving heavy goods inside a village costs labour, with the… (QD-9)]] (open)
 - [[QA-8 Whether the players and readers keep two contracts|Whether the players and readers keep two contracts (QA-8)]] (open)
 - [[QD-8 How people cross a river at home|How people cross a river at home (QD-8)]] (open)
 - [[QE-8 Whether to list the runs published on 25 Dec that no table, chart or…|Whether to list the runs published on 25 Dec that no table, chart or… (QE-8)]] (open)
@@ -159,7 +158,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (212)
+## Closed (214)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -319,9 +318,11 @@
 - [[Q-11 Who holds a plot|Who holds a plot (Q-11)]]
 - [[Q4-11 The sorter's and the investigator's scheduled tasks need the…|The sorter's and the investigator's scheduled tasks need the… (Q4-11)]]
 - [[Q-10 (Closed 2 Nov|(Closed 2 Nov (Q-10)]]
+- [[QD-10 Roads between places|Roads between places (QD-10)]]
 - [[QR-10 Whether the next worlds have the varied weather on|Whether the next worlds have the varied weather on (QR-10)]]
 - [[Q4-9 May the nightly job write what the run rules find straight to main|May the nightly job write what the run rules find straight to main (Q4-9)]]
 - [[QA-9 Whether a CI job on every push runs a small set of stored bot-played…|Whether a CI job on every push runs a small set of stored bot-played… (QA-9)]]
+- [[QD-9 Whether moving heavy goods inside a village costs labour, with the…|Whether moving heavy goods inside a village costs labour, with the… (QD-9)]]
 - [[QR-9 Whether a built feature is on by default in every new world, so that…|Whether a built feature is on by default in every new world, so that… (QR-9)]]
 - [[QV-9 The build order of the fill-and-repair generator|The build order of the fill-and-repair generator (QV-9)]]
 - [[Q-8 (Closed 2 Nov|(Closed 2 Nov (Q-8)]]
