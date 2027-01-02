@@ -7,7 +7,7 @@ state: active
 created: "2027-01-02"
 seq: 213
 parent: ["W-112"]
-next: Zach says whether the branch goes into the overhaul branch; then how a death is learned of (DG-3), then the reads round the gateway (LF-6)
+next: Zach says whether the branch goes into the overhaul branch (QG-4); then how a death is learned of (DG-3), then the reads round the gateway (LF-6)
 notes: started
 started: 2 Jan
 table: in_progress

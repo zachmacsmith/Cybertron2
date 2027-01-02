@@ -422,6 +422,7 @@ takes L-100 and up. Rows below L-60 keep their numbers.
 | QD-20<!--r:62be39--> | **Whether animals fatten on good feed, last longer hungry, give more meat, and lose condition faster outdoors in winter** | | agent-D |
 | QD-21<!--r:0ec876--> | **Whether each animal comes to know the people who tend it, so it strays less and one person can lead more** | | agent-D |
 | QD-22<!--r:cadb01--> | **Whether the open country already stored round each village becomes land people can graze, mow and clear** | | agent-D |
+| QG-4<!--r:a08b3b--> | **Whether the body and mind branch goes into the overhaul branch now** | | bodymind |
 
 ## Offers and promises
 
