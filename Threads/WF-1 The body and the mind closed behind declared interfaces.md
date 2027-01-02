@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · bodymind · touched 2 Jan (365 days ago)*
 
-> **Next:** results of acts go into the mind once [[WF-2 An act returns a result with a code and facts beside its words, and…|WF-2]]'s lines carry their facts; whether the branch goes into the overhaul branch ([[QG-4 Whether the body and mind branch goes into the overhaul branch now|QG-4]]); then deaths ([[DG-3 Every death is recorded, whatever its cause|DG-3]])
+> **Next:** results of acts go into the mind now; whether the branch goes into the overhaul branch ([[QG-4 Whether the body and mind branch goes into the overhaul branch now|QG-4]]); then how a death is learned of ([[DG-3 Every death is recorded, whatever its cause|DG-3]]), a change of its own as it alters play
 
 ## What it is
 Zach, 2 Jan: 'rather than building yourself can you create another child chat of yours ... Probably a sub thread of the reteucturw?'; 'I guess first step is for this agent to map out all the current existing interfaz in and out of the body and mind and explore what are the best ways to consolidate them into an actual interface?' The spike
