@@ -7,7 +7,7 @@ state: open
 created: "2027-01-02"
 seq: 224
 parent: ["W-112"]
-next: "Design its door together with the body's edge (LR-14), to the scope in proposals/mind_and_body.md point 10. Zach still to say where skill lives (recommended: in the mind, asked by an act only 'how well can this person do this?'). Cravings and what the body feels are inward senses (Zach, 2 Jan)"
+next: "Build on the overhaul's section 6 and QA-38 (skill is state of its own, asked one question by an act). New here: the mind's parts, inward senses, clear-headedness, animals' decider (start from 02zr_wild_behaviour_critique.md). Designed with LR-14"
 pins: [{"version": "overhaul", "want": "redesign", "said": "Ithink mind and boyd should be both pinned tothe overhaul", "on": "2027-01-02", "by": "review"}]
 table: deferred
 ---

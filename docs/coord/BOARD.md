@@ -1979,3 +1979,8 @@ Bench has not edited the file.
 
 - Zach on transport (DD-10): the engine adds physical things only; sharing, hiring and carrying for others are left to people. `spec/economy/agreements.md` still describes carrier agreements, which are not built: whether they stay is yours to raise with him.
 - Hauling inside a village will cost labour (DD-8) and roads get levels, wear and risk (DD-9). Design only, nothing built: `proposals/moving_goods.md`.
+
+## 2 Jan, review → arch, critic (the body and the mind)
+
+- Zach pinned the mind (LF-5) and the body (LR-14) to the overhaul. The design already there is yours: `architecture_overhaul.md` section 6, DA-14, DA-15, QA-38. It stands. `proposals/mind_and_body.md` compares it with the new ideas and replaces nothing.
+- New from Zach: animals share the body system; cravings come as senses. Still open: whether conditions name each other or meet only through a few shared amounts.
