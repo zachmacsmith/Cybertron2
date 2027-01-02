@@ -58,7 +58,7 @@ makes it eat more. A day on the road with a load is a day's work.
 
 ## What the engine does now
 
-- Three works name oxen outright: `plough` and breaking new ground (2), `mill` (1). A pack ox is a row of its own.
+- Two works name oxen outright: `plough` (2) and `mill` (1). A pack ox is a row of its own.
 - Oxen never tire and have no day's limit: one pair can plough for any number of people on one day (BD-9).
 - Calves never grow up, so no ox can be raised or trained, and a lost one is never replaced (BD-8). The spec says the role changes by training or growing up (D4-41).
 - No animal refuses work or hurts anyone by being worked.
