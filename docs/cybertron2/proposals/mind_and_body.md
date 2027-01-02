@@ -2,6 +2,8 @@
 
 **Status:** discussion (2 Jan 2027); mind and body both pinned to the overhaul by Zach (LF-5, LR-14), the design itself undecided. Only the words quoted from Zach are his; the rest is the review session's.
 **Owner:** none yet (arch the natural owner, W-112).
+**Builds on, and must not replace:** [architecture_overhaul.md](architecture_overhaul.md) section 6 (8 Dec; DA-14, DA-15, QA-38), which already designs the person as
+where they are, the mind and the body. This file was first written without comparing the two; the comparison is below.
 **Extends:** [world_skeleton.md](world_skeleton.md) section 11 (the body) and [architecture_minds.md](architecture_minds.md) (the minds part).
 
 ## Summary
@@ -75,12 +77,12 @@ conversation restarts.
 **7. Conditions of the mind.** For people, few: only what changes the store, the filter or what goes in. No "sad: 0.7": the mood of a person is the
 model's own. For animals, more (wary, used to a scare), because no model holds them.
 
-**8. Animals** share the body system. They have a mind with the same door and a different decider: rows each kind declares, of what draws or drives
+**8. Animals** (read with D2-203, in the comparison) share the body system. They have a mind with the same door and a different decider: rows each kind declares, of what draws or drives
 it, when (state, season, time, weather), how strongly, and what it learns. A group decides as one. An animal's decider may read the true
 state of the land within a stated reach, in place of the whole machinery of signs. Three things have no mind: a plant, an infant (others act for it), and
 wildlife kept only as numbers.
 
-**9. Skill needs a ruling.** Zach lists it in the mind. His yes of 27 Dec (QA-38) was to "physics never reads a mind, and what it needs from
+**9. Skill** (settled by QA-38 in substance; see the comparison). Zach lists it in the mind. His yes of 27 Dec (QA-38) was to "physics never reads a mind, and what it needs from
 one (practice ...) becomes state of its own". Recommended: skill belongs to the mind's side but is asked for through one question at the act, "how
 well can this person do this?", which joins skill with what the body can do today. What a person believes of their own skill is separate.
 
@@ -97,6 +99,32 @@ well can this person do this?", which joins skill with what the body can do toda
 The body's edge and the mind's door are designed together, since each is half of the other. What an agent reads should not change by accident
 while this is built: prompt snapshots before and after, and any changed words shown to Zach.
 
+## Compared with what was already designed (added 2 Jan, when Zach asked)
+
+Zach, 8 Dec: "as well as separating mind, should we separate body of the character, for when we maybe introduce sickness, different
+interconnected stages of health, that might have their own signs etc.? (both felt by themselves and shown to others?)".
+
+| Point | Earlier | Here | Which holds |
+|---|---|---|---|
+| body apart from the person, as the mind is | decided (DA-14) | said again | DA-14 |
+| who may read the body | three reads: felt lines to oneself, signs to others, full state to analyses (DA-14) | "nothing outside asks which condition", analyses forgotten | DA-14; the rule here is for play, and analyses read everything |
+| no feelings a person did not choose | decided (D4-72) | said again | D4-72 |
+| physics never reads a mind; practice is state of its own | Zach's yes to QA-38 | skill "in the mind" | QA-38: skill is its own record, and an act asks it one question. Calling it part of the mind is only a name |
+| a need's shortfall | a condition, or a modifier, as shelter's is (DA-15) | conditions only | DA-15 |
+| how conditions affect each other | each row names its links: hunger raises an illness's odds (section 6, not decided) | through a few shared amounts, never by name | **open, and the main difference** |
+| what reaches the mind from the body | felt lines and signs only (section 6) | the same, and clear-headedness | the addition is new and open. Zach's list of 23 Oct already had it in part: a wound or exhaustion lowers all noticing (senses.md section 1) |
+| how a disease travels | contact between bodies as a layer of the world (QA-47, open) | the world's, arriving as an exposure | agree |
+| order of building | fields moved (wave 2), needs (wave 4), conditions as rows with time and heat in one calibration (wave 5) | no order | the build plan |
+| the mind's parts, where a decision fails, altered minds | not designed | points 4 to 7 | new |
+| beasts sharing the body | only their fodder, in the needs table | the whole body (Zach, 2 Jan) | new |
+| how an animal's behaviour is made | each wild kind designed first, then a module of its own, which may have its own code, perceives only through the animal interface and acts only through the engine's primitives (D2-203) | rows each kind declares | **D2-203**: rows where they are enough, a module where a kind needs more; the animal interface is its senses |
+| animals deciding, what they learn | a study of wild behaviour with memory, learning and standing toward a village (02zr), partly built | one decider, herds too | 02zr holds more on learning than this file; start from it |
+| a body with parts (a leg, an arm) | noted as left out (phase_comparison.md, left-out 3) | not mentioned | open |
+
+**Already built on the overhaul branch:** `owners/body.py` (a person's body fields written in one place) and `minds.py`. Not built: reads of the body through its
+three ways, needs beyond food, conditions as rows. The mind also still sits in two places: its store, and eight fields on the person's record (notes,
+tomorrow's plan, interests and others; the world map's `mind` type).
+
 ## Is "mind" one thing?
 
 As a boundary, yes: nearly everything inside is private to one person, arrives one way and leaves one way. As a mechanism, no: a body can
@@ -111,7 +139,7 @@ conditions stepped each night.
 | the store | one owner, `minds.py`, with eight declared keys; a few modules still reach into it directly |
 | skill | `w.s["know"]`, a second store, read directly from about 14 modules, the acts of physics among them |
 | what a person may see | `Here` and `Mind` (D4-34); `Here` also hands over facts nobody sensed, such as household stock |
-| senses | `perceive.relevance` is one sum of hunger, interests, kinship and danger: body and mind mixed |
+| senses | `perceive.relevance` is one sum of hunger, interests, kinship and danger: body and mind mixed. It orders what was noticed; the chance of noticing comes from the one rule (D4-53, D4-75) |
 | what the body feels | written separately in the prompt, the view and the day's lines |
 | the decider | already swappable: `day.decide` asks a model, a bot or a human through one call |
 | the body's limits | work units fall with hunger, wounds and tiredness (`state.base_units`), never below 1; pushing on costs tomorrow |
@@ -142,7 +170,8 @@ skill, and herds using rows.
 
 ## Open questions
 
-1. Skill: in the mind, asked through one question at the act (recommended), or state of its own beside both.
+1. Whether conditions name each other (section 6 of the overhaul) or meet only through shared amounts (recommended, with named links kept for the rare
+   pair that needs one).
 2. Whether any sense line may be false. Recommended: not until a feature needs it, but leave room in the record.
 3. How much of what `Here` gives unsensed (one's own household's stock, for one) should stay free. Recommended: keep; one is taken to know one's home.
 
@@ -154,6 +183,8 @@ LR-14 (the body), WA-10 (needs), LF-1 (types of living thing), LF-4 (act results
 
 ## History
 
+- **2 Jan 2027, last:** Zach: "Didn't we already scope stuff about body and mind in the past? Try and find it and compare". It had been, on 8 Dec. Comparison
+  added; analyses' full read restored; the skill question withdrawn as already answered; the claim about noticing corrected.
 - **2 Jan 2027, later:** Zach pinned mind and body to the overhaul, and held that cravings come as senses. Point 3 widened to inward senses; cravings
   no longer strain the design. Point 10 (what is built now, what waits) added by the review session.
 - **2 Jan 2027:** written at Zach's request to mark it down and consider it. He said animals should share the body system. The rest is undecided.

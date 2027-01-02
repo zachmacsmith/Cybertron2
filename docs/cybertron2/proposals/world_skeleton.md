@@ -302,6 +302,7 @@ aspects"). The idea, with the review session's working out:
 - **Inputs** are needs met or missed, and things that happen to it: a wound, a cold night, an infection, a remedy.
 - **A step** works out every change from the state as it stood, then applies them together, so the result does not depend on which
   condition was looked at first. What one condition does to another shows at the next step.
+- **A need's shortfall** goes to a condition, or to a modifier as shelter's does (DA-15).
 - **Consequences** are declared on the condition: less work, less milk, a smaller yield, a death, a sign others can sense, a line felt.
 - **How often** is declared. Today people, herds and wildlife all step once a day; a need may come due less often.
 - **A group** steps as one with a count, so a consequence may take one head and not all.
@@ -318,9 +319,12 @@ somewhat enclosed to editing that internal system itself". The review session's 
 | in | what was eaten or drunk; work done; the night (cold, sheltered, slept); a wound; an exposure (close to the sick, foul water, a bite); a remedy or care |
 | out | what it needs now; how much it can do; what the person feels; what others can sense; that it died; what it gives off to others |
 
-- **Nothing outside asks which condition a person has.** Work asks how much they can do, never whether they are wounded. What others know
+- **Already decided (DA-14, 8 Dec):** the body is apart from the person, written only by its own processes, and read three ways: felt lines to oneself,
+  signs to others, full state to analyses. The table and rules here add to that; [mind_and_body.md](mind_and_body.md) compares the two.
+- **In play, nothing outside asks which condition a person has** (analyses may). Work asks how much they can do, never whether they are wounded. What others know
   comes only as signs, so this agrees with public facts: what shows is public, the cause is not.
-- **Inside, conditions meet through a few shared amounts** (strength, reserves, warmth, and the like), and do not name each other. A fever
+- **Inside, conditions meet through a few shared amounts** (strength, reserves, warmth, and the like; open, since the overhaul's section 6
+  has each condition name its links instead), and do not name each other. A fever
   lowers strength and raises the food needed; so does a wound; the two together need no rule. Otherwise every new disease must be written
   against all the others. A special pairing may be written inside the body where it truly matters.
 - **A disease has two halves.** What it does to a body is inside. How it travels (water, rats, closeness) is the world's: it ends in an
@@ -439,6 +443,7 @@ measures), `spec/core/world_schema.md` (fields gain a level, a type and a unit),
 - **2 Jan 2027:** brought to main with Zach's yes, still under discussion. DA-19 to DA-22, DA-24 and DA-25 marked unconfirmed
   (QF-1; `docs/review/41_architecture/unconfirmed_rulings_2jan.md`). Nothing in the design changed.
 
+- **2 Jan 2027, compared:** section 11's body set beside DA-14, DA-15 and the overhaul's section 6, which it had not cited.
 - **2 Jan 2027, mind and body:** the body's risk, its sharing with beasts and how plug-ins are to be learned from it added; the mind in its own proposal.
 - **2 Jan 2027, last:** the body closed outside and free to grow inside, at Zach's wish; its edge and its shared amounts are proposals. Zach
   pinned public facts, and features being pluggable with the how left open.
