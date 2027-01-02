@@ -360,7 +360,7 @@ something? ... How do tallow, hides and cord fit in here?"
 
 | Size | For | Timber | Work (first guess) |
 |---|---|---|---|
-| small | barrow (1), handcart (2), spinning wheel, pulley | 0.5 | 1 unit |
+| small | barrow (1), handcart (2); later a pulley or a spinning wheel | 0.5 | 1 unit |
 | large, solid planks | ox cart (2) | 2 | 3 units |
 
 | Binding of a small wheel | Extra | Lasts, in loaded trips on a cleared track | Good for |
@@ -401,7 +401,7 @@ where a lot of it is wanted, as for rope.
 | Use | Unlocks | Ties to | Needs first | Who gains, who is needed | Verdict |
 |---|---|---|---|---|---|
 | **Barrow, handcart, ox cart** | weight over distance | hauling at home (DD-8), roads (DD-9), harvest, quarry, mine | DD-8 | everyone who moves bulk; wheelmaker, smith, cattle houses | **first** |
-| **Spinning wheel** | cord about 3 times faster: 0.125 kg a unit now, perhaps 0.4. A gill net's cord falls from 8 units to under 3, a sack's from 5 to 2 | flax, nets, sacks, rope, boats | nothing | fishers and flax growers; the wheelmaker. Saves its own cost after about 1 kg of cord | **first** |
+| **Spinning wheel** | flax cord in about 5 units a kg instead of 8 | flax, fine nets, sacks, cloth | **people wanting more or finer cord than they have** (below) | spinners and flax growers; the wheelmaker | **wait for cloth or nets** (was: first) |
 | **Windlass and pulley** | lifting one thing too heavy for the people there; upper floors; longer bridge spans; ore and water from deep | buildings, bridges, mine, wells (L-23) | single heavy things to exist; rope | builders; rope makers and wheelmaker; several people to turn it | **second,** with bridges |
 | **Water-driven saw** | planks: boats, decks, floors with less timber | the river, the mill's gap, boats | boats or planks to be wanted | whoever holds the river site, in conflict with weir and mill | third, strong |
 | **Water-lifting wheel** | fields above the river watered in a dry spell | irrigation (L-10), river state, shared water | irrigation | the farmers on one channel: who gets water when | third, strong; waits on irrigation |
@@ -413,7 +413,33 @@ where a lot of it is wanted, as for rope.
 
 - **The two river-driven ones are the most interesting later:** they give the river more rivals, beside fish, grinding and boats.
 
-**A limit.** At today's traffic few wheels would be sold: the two Wealdmarch runs had 129 cart trips between them, so one copper pair would outlast most carts' use. Demand comes from hauling at home (DD-8), barrows and spinning wheels.
+#### How a spinning wheel would work, and why not yet (2 Jan)
+
+**The thing itself.** A large wheel, turned by hand, drives a small spindle through a loop of cord. One turn of the wheel spins the spindle many times, which twists the fibre into thread. A hand spindle does the same, slowly.
+
+**In the engine**
+- It stands in a house and takes a space, as a hand mill does. One person at a time; anyone let in may use it. An evening's or a winter's work.
+- Made from one small wheel, about 1 timber and a loop of cord; its axle greased with tallow.
+- **Flax cord would become two jobs:** dressing (breaking and combing the stalks; the wheel is no help), perhaps 3 of the 8 units a kg, and spinning, the other 5. The wheel makes spinning about 3 times as fast. In all 8 units become about
+  5, not under 3 as first written here.
+- Spun thread is finer and stronger than cord twisted from bark by hand. That is its real point: fine nets, sacks, cloth.
+
+**Why not yet: there is far too much cord** (Wealdmarch runs 10 and 12, from the journal's changes)
+
+| | Run 10 | Run 12 |
+|---|---|---|
+| cord twisted by hand from nettle and bark | 240 kg | 191 kg |
+| cord used | 14 kg | 7 kg |
+| units spent twisting | about 6,600 | about 5,300 |
+| as a share of six units a day for everyone awake | about 15% | about 13% |
+| flax spun | none | none |
+
+It looks like filler: work done because units are left over. A faster way to make cord would save nobody anything. It would matter with cloth (W-90) for a need such as cold, or if fine nets needed spun thread.
+
+**What this means for all of transport.** Much here is justified by the labour it saves, such as 12 units a cart trip. While people have units to spare, saved labour is worth little to them. Hauling at home (DD-8) takes up some of it. What
+still counts either way is what a thing makes possible: loads, places and sizes out of reach before. The order of building should lean on that.
+
+**A limit.** At today's traffic few wheels would be sold: the two Wealdmarch runs had 129 cart trips between them, so one copper pair would outlast most carts' use. Demand comes from hauling at home (DD-8) and barrows.
 So the wheel should come with DD-8, not before it.
 
 ## Alternatives considered
@@ -472,6 +498,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
 - 2 Jan 2027, later: Zach: physical things, not ways of using them (DD-10), and making can be what joins people. "Which means of transport" rewritten: the wheel, boats, lifting gear.
 - 2 Jan 2027, later: Zach: wheels as a skill, kinds of wheel, other uses, and where tallow, hides and cord fit. "The wheel" added.
 - 2 Jan 2027, later: Zach: is hide treated; more copper in a strong wheel; compare the other uses. Copper raised from studs (1) to a rim (2, or 8 for an ox cart) that can be melted down again; uses compared.
+- 2 Jan 2027, later: Zach: how could a spinning wheel work? Worked out, and withdrawn from the first version: cord is made at 17 to 29 times what is used, and flax is never spun.
 
 ## Sources
 

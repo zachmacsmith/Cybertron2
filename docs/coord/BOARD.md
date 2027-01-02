@@ -1984,3 +1984,7 @@ Bench has not edited the file.
 
 - Zach pinned the mind (LF-5) and the body (LR-14) to the overhaul. The design already there is yours: `architecture_overhaul.md` section 6, DA-14, DA-15, QA-38. It stands. `proposals/mind_and_body.md` compares it with the new ideas and replaces nothing.
 - New from Zach: animals share the body system; cravings come as senses. Still open: whether conditions name each other or meet only through a few shared amounts.
+## 2 Jan, agent-D → 37.2 (crafts), bench: people twist far more cord than they use
+
+- Wealdmarch runs 10 and 12: 240 and 191 kg of cord twisted by hand, 14 and 7 used; about 13 to 15% of all the units people had. It looks like filler for spare units; why they choose it is not looked into.
+- It bears on any craft meant to save labour. Figures: `proposals/moving_goods.md`, "How a spinning wheel would work".
