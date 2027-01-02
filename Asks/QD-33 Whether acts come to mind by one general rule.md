@@ -5,12 +5,12 @@ state: open
 updated: "2027-01-02"
 ---
 
-# Whether a person sees in full only the basics and what they are… (QD-33)
+# Whether acts come to mind by one general rule (QD-33)
 
 *open · agent-D*
 
 ## The question
-
+**Whether a person sees in full only the basics and what they are skilled at, use often or have newly met, with the other acts by name, and a free 'consider' to see the ways of relating to a thing**
 
 **Recommended:** yes: hide the detail, never that an act exists unless they do not know of it; tested against the full list
 

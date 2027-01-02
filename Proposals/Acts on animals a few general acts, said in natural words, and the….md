@@ -76,7 +76,7 @@ Skill in tracking is the person's; the nose is the dog's.
 Folding acts together helps the engine and can harm the reader: nobody thinks "I give fish to the cat's mouth" or "I move the dog, tied". So:
 
 - **The prompt lists the words people use,** each on its own line with what it does ([[D2-350 Every act and every technique a person can take is registered with…|D2-350]], [[D5-2 The prompt's interface shows every act a person can take, each with a…|D5-2]]): feed, lead, tie, tend, train, drive off. They are names for the shared acts, not new ones. Either word works.
-- **They appear only when they can matter:** to someone who has an animal, knows of one near, or lives among people who keep them. A person with no animals sees none of these lines but `with`, `wait` and `track`.
+- **When they are shown** follows the one rule for all acts, never a condition for animals: [acts_shown.md](acts_shown.md). Meeting a stray is enough to bring "feed" to mind.
 - **An act is never stretched until it reads oddly.** If the plain sentence in the prompt needs an exception to be true of animals, it becomes a line of its own.
 - **An impossible try is answered in the world's terms,** and hints at why: "She will not let you put a rope on her. She has eaten near you four times." Not "invalid target".
 - "Tame the wolf" or "befriend the cat" is not done, and the answer says what one could do: leave food, wait near it, keep it shut in and feed it.
@@ -119,7 +119,7 @@ A **feature** is a small fixed thing on a parcel: a den, a hollow tree, a cave, 
 5. Dens and other features.
 6. Train; set with bait.
 
-**Checks:** acts on animals refused no more often than others; no one tries "tame" twice after the answer; a person without animals has a prompt no longer than about 60 words more.
+**Checks:** acts on animals refused no more often than others; no one tries "tame" twice after the answer; a person who meets no animal has a prompt longer only by the names.
 
 ## Why
 

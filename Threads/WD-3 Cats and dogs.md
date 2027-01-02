@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach: acts on animals ([[QD-31 How acts on animals are made|QD-31]]), wait, track and with ([[QD-32 Whether to add three general things|QD-32]]), which acts a person sees ([[QD-33 Whether a person sees in full only the basics and what they are…|QD-33]])
+> **Next:** Zach: acts on animals ([[QD-31 How acts on animals are made|QD-31]]), wait, track and with ([[QD-32 Whether to add three general things|QD-32]]), which acts a person sees ([[QD-33 Whether acts come to mind by one general rule|QD-33]])
 
 ## What it is
 Cats and dogs: what they are, how they live with people, and what they do
@@ -33,7 +33,7 @@ started
 - under it: [[QD-30 Catching a grown wild animal with food in a pen and a dropped gate|Catching a grown wild animal with food in a pen and a dropped gate (QD-30)]] (closed)
 - under it: [[QD-31 How acts on animals are made|How acts on animals are made (QD-31)]] (open)
 - under it: [[QD-32 Whether to add three general things|Whether to add three general things (QD-32)]] (open)
-- under it: [[QD-33 Whether a person sees in full only the basics and what they are…|Whether a person sees in full only the basics and what they are… (QD-33)]] (open)
+- under it: [[QD-33 Whether acts come to mind by one general rule|Whether acts come to mind by one general rule (QD-33)]] (open)
 
 
 ## Mentioned by
@@ -50,7 +50,7 @@ started
 - [[QD-30 Catching a grown wild animal with food in a pen and a dropped gate|Catching a grown wild animal with food in a pen and a dropped gate (QD-30)]]
 - [[QD-31 How acts on animals are made|How acts on animals are made (QD-31)]]
 - [[QD-32 Whether to add three general things|Whether to add three general things (QD-32)]]
-- [[QD-33 Whether a person sees in full only the basics and what they are…|Whether a person sees in full only the basics and what they are… (QD-33)]]
+- [[QD-33 Whether acts come to mind by one general rule|Whether acts come to mind by one general rule (QD-33)]]
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
 - [[LD-15 Dogs in hunting, in detail|Dogs in hunting, in detail (LD-15)]]
 - [[Acts on animals a few general acts, said in natural words, and the…|Acts on animals: a few general acts, said in natural words, and the…]]

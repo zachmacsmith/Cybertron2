@@ -29,4 +29,5 @@ conversation (28 Nov: "I think the main point of adding these lines is for them 
 - [[Q-228 Whether the craft lines|Whether the craft lines (Q-228)]]
 - [[W-208 The craft descriptions rewritten to D5-14|The craft descriptions rewritten to D5-14 (W-208)]]
 - [[W-209 Two arms on a cut-down Fallowmere|Two arms on a cut-down Fallowmere (W-209)]]
+- [[Which acts a person sees a short list that grows with them, names…|Which acts a person sees: a short list that grows with them, names…]]
 - [[Each craft's lines by familiarity|Each craft's lines by familiarity]]
