@@ -1,13 +1,13 @@
 ---
 id: QD-1
 kind: ask
-state: open
-updated: "2027-01-01"
+state: closed
+updated: "2027-01-02"
 ---
 
 # Which half of transport to design first (QD-1)
 
-*open · agent-D*
+*closed, by agent (provisional) · agent-D*
 
 ## The question
 

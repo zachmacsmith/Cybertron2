@@ -4,7 +4,7 @@
 
 > Goods, letters and people cross between nodes only by being carried, over edges that take days. What one carrier can take depends on how it travels. Merchants are the carriers of trade. Shared file: 37.4 owns the mechanism (travel, carrying, transit), 37.2 the numbers (capacities, costs).
 
-## Decided (11)
+## Decided (12)
 - [[D2-2 One merchant household with a cart is seeded in the first region|One merchant household with a cart is seeded in the first region (D2-2)]]
 - [[D2-4 Agents are never told someone is missing|Agents are never told someone is missing (D2-4)]]
 - [[D2-23 The tool set|The tool set (D2-23)]]
@@ -16,6 +16,7 @@
 - [[D4-10 Both kinds of distance|Both kinds of distance (D4-10)]]
 - [[D4-23 Holding is a recognised claim|Holding is a recognised claim (D4-23)]]
 - [[D4-32 Too heavy to set off|Too heavy to set off (D4-32)]]
+- [[DD-1 A journey names the load it takes|A journey names the load it takes (DD-1)]]
 
 ## Open here
 - [[C-6 Danger on the road|Danger on the road (C-6)]] (open)

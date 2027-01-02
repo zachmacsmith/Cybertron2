@@ -25,6 +25,7 @@ are worth adding (rare; only a subset of people woken); **gates** check arrivals
 - [[Proposal fuse events (time to respond)|Proposal: fuse events (time to respond)]]
 - [[Proposal gates (entry to a place)|Proposal: gates (entry to a place)]]
 - [[Proposal livestock|Proposal: livestock]]
+- [[Moving goods what people are told, packing a load, the ox cart, and…|Moving goods: what people are told, packing a load, the ox cart, and…]]
 - [[Proposal meetings on the road (travellers, lost herds, ambushes)|Proposal: meetings on the road (travellers, lost herds, ambushes)]]
 - [[Proposal things left in places, and who finds them|Proposal: things left in places, and who finds them]]
 - [[Defence walls, the watch, gates and time to respond|Defence: walls, the watch, gates and time to respond]]

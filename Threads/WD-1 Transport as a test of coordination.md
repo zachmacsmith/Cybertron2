@@ -2,14 +2,14 @@
 id: WD-1
 kind: thread
 state: active
-updated: "2027-01-01"
+updated: "2027-01-02"
 ---
 
 # Transport as a test of coordination (WD-1)
 
-*active · agent-D · touched 1 Jan (366 days ago)*
+*active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach: whether a journey names its load ([[QD-2 Whether a journey should name the load it takes, with the rest left…|QD-2]]); the ox cart or the river next ([[QD-3 Whether the ox cart with its tracks or the river comes next, once…|QD-3]])
+> **Next:** Zach: the ox cart design in moving_goods.md §2 (tracks and bridges as works on the road; who may close one, [[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|QD-4]]); then the river
 
 ## What it is
 Transport as a test of coordination: what people move and how in the runs, and which ways of moving goods need several parties to act together
@@ -31,17 +31,23 @@ started
 - relates: [[L-52 The carrying burden is an incomplete measure|The carrying burden is an incomplete measure (L-52)]]
 - relates: [[L-53 Transport and traders, built out|Transport and traders, built out (L-53)]]
 - relates: [[W-92 Boats, barrels and the cooper|Boats, barrels and the cooper (W-92)]]
+- under it: [[DD-1 A journey names the load it takes|A journey names the load it takes (DD-1)]] (live)
 - under it: [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]] (open)
-- under it: [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]] (open)
-- under it: [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]] (open)
-- under it: [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]] (open)
+- under it: [[LD-2 A journey names the load it takes, and the rest stays behind|A journey names the load it takes, and the rest stays behind (LD-2)]] (open)
+- under it: [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]] (closed)
+- under it: [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]] (closed)
+- under it: [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]] (closed)
+- under it: [[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|Whether a track or bridge may be closed by whoever built it, or stays… (QD-4)]] (open)
 
 
 ## Mentioned by
+- [[DD-1 A journey names the load it takes|A journey names the load it takes (DD-1)]]
 - [[QD-1 Which half of transport to design first|Which half of transport to design first (QD-1)]]
 - [[QD-2 Whether a journey should name the load it takes, with the rest left…|Whether a journey should name the load it takes, with the rest left… (QD-2)]]
 - [[QD-3 Whether the ox cart with its tracks or the river comes next, once…|Whether the ox cart with its tracks or the river comes next, once… (QD-3)]]
+- [[QD-4 Whether a track or bridge may be closed by whoever built it, or stays…|Whether a track or bridge may be closed by whoever built it, or stays… (QD-4)]]
 - [[LD-1 Oxen as carriers|Oxen as carriers (LD-1)]]
+- [[LD-2 A journey names the load it takes, and the rest stays behind|A journey names the load it takes, and the rest stays behind (LD-2)]]
 - [[BD-1 People are never told what one unit of each good weighs until they…|People are never told what one unit of each good weighs until they… (BD-1)]]
 - [[BD-2 Someone with a handcart who is over the limit on a cart track is told…|Someone with a handcart who is over the limit on a cart track is told… (BD-2)]]
 - [[BD-3 Leading a pack ox is explained wrongly or not at all|Leading a pack ox is explained wrongly or not at all (BD-3)]]

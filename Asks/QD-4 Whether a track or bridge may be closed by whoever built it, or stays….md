@@ -1,18 +1,18 @@
 ---
-id: QD-3
+id: QD-4
 kind: ask
 state: open
-updated: "2027-01-01"
+updated: "2027-01-02"
 ---
 
-# Whether the ox cart with its tracks or the river comes next, once… (QD-3)
+# Whether a track or bridge may be closed by whoever built it, or stays… (QD-4)
 
 *open · agent-D*
 
 ## The question
 
 
-**Recommended:** the ox cart first, since it runs in the worlds there are; the river if only one is to be built
+**Recommended:** open unless someone stands there: no automatic right from building; builders may claim it, as with land
 
 
 ## Linked
