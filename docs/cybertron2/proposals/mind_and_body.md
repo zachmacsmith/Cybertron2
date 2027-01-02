@@ -77,7 +77,7 @@ conversation restarts.
 **7. Conditions of the mind.** For people, few: only what changes the store, the filter or what goes in. No "sad: 0.7": the mood of a person is the
 model's own. For animals, more (wary, used to a scare), because no model holds them.
 
-**8. Animals** share the body system. They have a mind with the same door and a different decider: rows each kind declares, of what draws or drives
+**8. Animals** (read with D2-203, in the comparison) share the body system. They have a mind with the same door and a different decider: rows each kind declares, of what draws or drives
 it, when (state, season, time, weather), how strongly, and what it learns. A group decides as one. An animal's decider may read the true
 state of the land within a stated reach, in place of the whole machinery of signs. Three things have no mind: a plant, an infant (others act for it), and
 wildlife kept only as numbers.
@@ -117,7 +117,8 @@ interconnected stages of health, that might have their own signs etc.? (both fel
 | order of building | fields moved (wave 2), needs (wave 4), conditions as rows with time and heat in one calibration (wave 5) | no order | the build plan |
 | the mind's parts, where a decision fails, altered minds | not designed | points 4 to 7 | new |
 | beasts sharing the body | only their fodder, in the needs table | the whole body (Zach, 2 Jan) | new |
-| animals deciding | a study of wild behaviour with memory, learning and standing toward a village (02zr), partly built | one decider by rows, herds too | 02zr holds more on learning than this file; start from it |
+| how an animal's behaviour is made | each wild kind designed first, then a module of its own, which may have its own code, perceives only through the animal interface and acts only through the engine's primitives (D2-203) | rows each kind declares | **D2-203**: rows where they are enough, a module where a kind needs more; the animal interface is its senses |
+| animals deciding, what they learn | a study of wild behaviour with memory, learning and standing toward a village (02zr), partly built | one decider, herds too | 02zr holds more on learning than this file; start from it |
 | a body with parts (a leg, an arm) | noted as left out (phase_comparison.md, left-out 3) | not mentioned | open |
 
 **Already built on the overhaul branch:** `owners/body.py` (a person's body fields written in one place) and `minds.py`. Not built: reads of the body through its
