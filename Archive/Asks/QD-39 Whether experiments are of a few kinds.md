@@ -1,13 +1,13 @@
 ---
 id: QD-39
 kind: ask
-state: open
+state: closed
 updated: "2027-01-02"
 ---
 
 # Whether experiments are of a few kinds (QD-39)
 
-*open · agent-D*
+*closed, by default (provisional) · agent-D*
 
 ## The question
 
@@ -20,5 +20,4 @@ updated: "2027-01-02"
 
 
 ## Mentioned by
-- [[WD-5 Learning and discovery|Learning and discovery (WD-5)]]
 - [[Coming up with new things consider, then experiment|Coming up with new things: consider, then experiment]]

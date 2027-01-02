@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach: a unit for thinking ([[QD-38 Whether thinking toward something new takes a unit of the day, each…|QD-38]]), kinds of experiment and leads ([[QD-39 Whether experiments are of a few kinds|QD-39]]), two peoples beginning with different pieces ([[QD-40 Whether in worlds with two peoples each begins with different pieces…|QD-40]]), which acts a person sees ([[QD-33 Whether acts come to mind by one general rule|QD-33]])
+> **Next:** Zach: the aim apart from how ([[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|QD-41]]), the row for each finding ([[QD-42 Whether each idea and piece is one declared row|QD-42]]), which acts a person sees ([[QD-33 Whether acts come to mind by one general rule|QD-33]])
 
 ## What it is
 **Coming up with new things: how people think of acts and crafts nobody showed them, by considering and by experiment**
@@ -29,9 +29,11 @@ started
 - under it: [[QD-35 Whether considering|Whether considering (QD-35)]] (closed)
 - under it: [[QD-36 Whether every craft is a short list of pieces that experimenting…|Whether every craft is a short list of pieces that experimenting… (QD-36)]] (closed)
 - under it: [[QD-37 Whether people hold and teach single pieces of a craft, found by…|Whether people hold and teach single pieces of a craft, found by… (QD-37)]] (closed)
-- under it: [[QD-38 Whether thinking toward something new takes a unit of the day, each…|Whether thinking toward something new takes a unit of the day, each… (QD-38)]] (open)
-- under it: [[QD-39 Whether experiments are of a few kinds|Whether experiments are of a few kinds (QD-39)]] (open)
-- under it: [[QD-40 Whether in worlds with two peoples each begins with different pieces…|Whether in worlds with two peoples each begins with different pieces… (QD-40)]] (open)
+- under it: [[QD-38 Whether thinking toward something new takes a unit of the day, each…|Whether thinking toward something new takes a unit of the day, each… (QD-38)]] (closed)
+- under it: [[QD-39 Whether experiments are of a few kinds|Whether experiments are of a few kinds (QD-39)]] (closed)
+- under it: [[QD-40 Whether in worlds with two peoples each begins with different pieces…|Whether in worlds with two peoples each begins with different pieces… (QD-40)]] (closed)
+- under it: [[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|Whether the aim of a craft is an idea of its own, told apart from… (QD-41)]] (open)
+- under it: [[QD-42 Whether each idea and piece is one declared row|Whether each idea and piece is one declared row (QD-42)]] (open)
 
 
 ## Mentioned by
@@ -46,6 +48,8 @@ started
 - [[QD-38 Whether thinking toward something new takes a unit of the day, each…|Whether thinking toward something new takes a unit of the day, each… (QD-38)]]
 - [[QD-39 Whether experiments are of a few kinds|Whether experiments are of a few kinds (QD-39)]]
 - [[QD-40 Whether in worlds with two peoples each begins with different pieces…|Whether in worlds with two peoples each begins with different pieces… (QD-40)]]
+- [[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|Whether the aim of a craft is an idea of its own, told apart from… (QD-41)]]
+- [[QD-42 Whether each idea and piece is one declared row|Whether each idea and piece is one declared row (QD-42)]]
 - [[LD-16 Instruments of discovery|Instruments of discovery (LD-16)]]
 - [[LD-17 Pieces of a craft that differ from world to world, so that models…|Pieces of a craft that differ from world to world, so that models… (LD-17)]]
 - [[Which acts a person sees a short list that grows with them, names…|Which acts a person sees: a short list that grows with them, names…]]

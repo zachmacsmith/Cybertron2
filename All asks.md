@@ -86,11 +86,10 @@
 - [[Q-43 Fixes before a second peoples run|Fixes before a second peoples run (Q-43)]] (open)
 - [[Q-42 The peoples benchmark's design before any run|The peoples benchmark's design before any run (Q-42)]] (open)
 - [[QA-42 Whether a gear item may also be an identity kind|Whether a gear item may also be an identity kind (QA-42)]] (open)
+- [[QD-42 Whether each idea and piece is one declared row|Whether each idea and piece is one declared row (QD-42)]] (open)
+- [[QD-41 Whether the aim of a craft is an idea of its own, told apart from…|Whether the aim of a craft is an idea of its own, told apart from… (QD-41)]] (open)
 - [[QA-40 Whether goods with identity is built as proposed|Whether goods with identity is built as proposed (QA-40)]] (open)
-- [[QD-40 Whether in worlds with two peoples each begins with different pieces…|Whether in worlds with two peoples each begins with different pieces… (QD-40)]] (open)
 - [[QA-39 Whether the experiment becomes its own layer|Whether the experiment becomes its own layer (QA-39)]] (open)
-- [[QD-39 Whether experiments are of a few kinds|Whether experiments are of a few kinds (QD-39)]] (open)
-- [[QD-38 Whether thinking toward something new takes a unit of the day, each…|Whether thinking toward something new takes a unit of the day, each… (QD-38)]] (open)
 - [[QA-37 Whether the engine gets one diagnostics stream|Whether the engine gets one diagnostics stream (QA-37)]] (open)
 - [[QA-36 Whether a mechanism has a lifecycle|Whether a mechanism has a lifecycle (QA-36)]] (open)
 - [[Q-35 Run findings with no owner yet|Run findings with no owner yet (Q-35)]] (open)
@@ -162,7 +161,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (244)
+## Closed (247)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -280,9 +279,12 @@
 - [[Q-41 Brief 4b as built, and its gate|Brief 4b as built, and its gate (Q-41)]]
 - [[QA-41 When an act names no piece of an identity good|When an act names no piece of an identity good (QA-41)]]
 - [[Q-40 Brief 4 as built, and its gate|Brief 4 as built, and its gate (Q-40)]]
+- [[QD-40 Whether in worlds with two peoples each begins with different pieces…|Whether in worlds with two peoples each begins with different pieces… (QD-40)]]
 - [[Q-39 Brief 4's open questions|Brief 4's open questions (Q-39)]]
+- [[QD-39 Whether experiments are of a few kinds|Whether experiments are of a few kinds (QD-39)]]
 - [[Q-38 Brief 3 as built, and its gate|Brief 3 as built, and its gate (Q-38)]]
 - [[QA-38 Whether a person's mind is written and read only through one memory…|Whether a person's mind is written and read only through one memory… (QA-38)]]
+- [[QD-38 Whether thinking toward something new takes a unit of the day, each…|Whether thinking toward something new takes a unit of the day, each… (QD-38)]]
 - [[Q-37 Brief 2 as built, and what its gate found|Brief 2 as built, and what its gate found (Q-37)]]
 - [[QD-37 Whether people hold and teach single pieces of a craft, found by…|Whether people hold and teach single pieces of a craft, found by… (QD-37)]]
 - [[Q-36 Brief 1 as built differs from the brief in 16 places|Brief 1 as built differs from the brief in 16 places (Q-36)]]

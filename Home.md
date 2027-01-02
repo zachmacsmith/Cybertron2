@@ -79,7 +79,7 @@
 - [[WD-3 Cats and dogs|Cats and dogs (WD-3)]]  
   next: Zach: how acts on animals are made (QD-31), and wait, track and with (QD-32)
 - [[WD-5 Learning and discovery|Learning and discovery (WD-5)]]  
-  next: Zach: a unit for thinking (QD-38), kinds of experiment and leads (QD-39), two peoples beginning with…
+  next: Zach: the aim apart from how (QD-41), the row for each finding (QD-42), which acts a person sees (QD-33)
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  
