@@ -438,8 +438,10 @@ An agent that goes ahead on a default closes the ask with `--by default`, so Zac
 | ~~QD-38~~<!--r:cdaa00--> | **(Closed 2 Jan: Zach: 'idk'; one unit to begin with, to change after a test run.)** **Whether thinking toward something new takes a unit of the day, each further unit on the same thought giving half as much, while seeing what one already knows stays free** | | agent-D |
 | ~~QD-39~~<!--r:23063f--> | **(Closed 2 Jan: Zach built on it, 2 Jan: 'It can also declare different leads', with experiments as a trigger.)** **Whether experiments are of a few kinds (heat, wet, leave, break, join, shape, try on a beast or land) and may give a lead, a wondering of what to try next, as well as a piece** | | agent-D |
 | ~~QD-40~~<!--r:599e5d--> | **(Closed 2 Jan: Zach built on it, 2 Jan: 'someone could share smelting with rivals, but not the required secrets of how'.)** **Whether in worlds with two peoples each begins with different pieces of the same few valuable crafts, so that sharing, trading or keeping secrets becomes a real choice** | | agent-D |
-| QD-41<!--r:eef2cf--> | **Whether the aim of a craft is an idea of its own, told apart from how, and whether the person and not the engine joins an odd fact to an aim** | | agent-D |
-| QD-42<!--r:0561c0--> | **Whether each idea and piece is one declared row: what it strictly needs, its triggers with chances, how repeats count (same, grows or fades), what helps, and its leads** | | agent-D |
+| ~~QD-41~~<!--r:f45c39--> | **(Closed 2 Jan: Zach went on from it, 2 Jan, asking how the aim arrives once the pieces are held; that part is a new question.)** **Whether the aim of a craft is an idea of its own, told apart from how, and whether the person and not the engine joins an odd fact to an aim** | | agent-D |
+| ~~QD-42~~<!--r:74e028--> | **(Closed 2 Jan: DD-28.)** **Whether each idea and piece is one declared row: what it strictly needs, its triggers with chances, how repeats count (same, grows or fades), what helps, and its leads** | | agent-D |
+| QD-43<!--r:87441c--> | **Whether what a discovery needs can be written as always this, and either that or those two together, with each way being a real different method** | | agent-D |
+| QD-44<!--r:34547b--> | **Whether the aim of a craft dawns by itself, likelier with each piece held, rather than being given at once with the last piece or needing its own trigger; and comes at once to whoever considers the right pieces together** | | agent-D |
 
 ## Offers and promises
 

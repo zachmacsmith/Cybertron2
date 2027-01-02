@@ -22,6 +22,7 @@ the world, not from a complete manual. Moving house is one of the things agents 
 - DD-25: Every craft is a list of pieces with its own way of being discovered
 - DD-26: An idea gives its purpose and its name, so that people can refer to it later when they experiment or think about it
 - DD-27: A thought in a person's own words is matched by a language model that judges only which idea they mean; what they know in the world decides whether they get it
+- DD-28: Each idea and piece is one row with a description of it that a thought can be matched to, a good variety of triggers, and as many routes as fit how rare and complex it is
 
 ## Mechanics
 
@@ -96,4 +97,4 @@ carries.
   it is in the craft the teacher names, and if the learner named another both are told what was taught and what was asked for. A
   learn with no teacher that day says which craft it was for. `teach.any_craft_from_day` (decided: 0) is the day this starts.
 
-*Current as of 2 Jan 2027: D4-24, D4-29, D4-32, D4-35, D4-36, D4-37, D2-93, D2-94, D2-96, D2-111, D2-112, D4-76, D4-94, D4-95, D4-96, D4-97, D4-123, DD-25 to DD-27.*
+*Current as of 2 Jan 2027: D4-24, D4-29, D4-32, D4-35, D4-36, D4-37, D2-93, D2-94, D2-96, D2-111, D2-112, D4-76, D4-94, D4-95, D4-96, D4-97, D4-123, DD-25 to DD-28.*

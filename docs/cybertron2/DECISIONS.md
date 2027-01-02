@@ -651,6 +651,7 @@ made before 37.4 took cybertron2 over.
 | DD-25<!--r:11abdb--> | 2 Jan | **Every craft is a list of pieces with its own way of being discovered** | conversation (2 Jan: "I think this should be required for every craft so yes to 1 (2 Jan, to whether every craft should be a list of pieces with its own way of being discovered)") | |
 | DD-26<!--r:ea98fc--> | 2 Jan | **An idea gives its purpose and its name, so that people can refer to it later when they experiment or think about it** | conversation (2 Jan: "I think the purpose as well but the name as well so they can reference it later for experimentations etc. (2 Jan)") | |
 | DD-27<!--r:20bc8f--> | 2 Jan | **A thought in a person's own words is matched by a language model that judges only which idea they mean; what they know in the world decides whether they get it** | conversation (2 Jan: "3 yes (2 Jan, to whether the language model should only judge which idea they mean and in-world knowledge decide)") | |
+| DD-28<!--r:d65d9a--> | 2 Jan | **Each idea and piece is one row with a description of it that a thought can be matched to, a good variety of triggers, and as many routes as fit how rare and complex it is** | conversation (2 Jan: "its number of routes is appropriate for its rarity / complexity ... The row should also have a description of it, so that the model can match considering to ideas ... I feel like each should have quite a large variety of triggers (2 Jan)") | |
 
 ## Directions (Zach's stated aims recorded in the notes; designs follow them; checked by 37.2, 22 Oct)
 

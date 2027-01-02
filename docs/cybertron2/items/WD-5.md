@@ -6,7 +6,7 @@ owner: agent-D
 state: active
 created: "2027-01-02"
 seq: 217
-next: "Zach: the aim apart from how (QD-41), the row for each finding (QD-42), which acts a person sees (QD-33)"
+next: "Zach: more than one way to a discovery (QD-43), the aim dawning from held pieces (QD-44), which acts a person sees (QD-33)"
 notes: started
 started: 2 Jan
 table: in_progress
