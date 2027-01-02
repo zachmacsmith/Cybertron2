@@ -38,7 +38,7 @@ def every() -> list:
 
 
 def one(name, level, model, out, n=0) -> dict:
-    from cybertron2.engine import run as R
+    from cybertron2.engine import day as DY, run as R
     t = next(x for x in every() if x.name == name)
     spec = world(t, level)
     spec["seed"] = 5 + n
@@ -52,14 +52,14 @@ def one(name, level, model, out, n=0) -> dict:
     f = d.parent / (d.name + ".json")
     f.write_text(json.dumps(spec))
     if level == "script" and t.offers:                                    # an offer is not an act: the scripted bot makes it as it plans
-        plan = R.bot_plan
+        plan = DY.bot_plan
 
         def with_offers(w, who, *a, **k):
             out = plan(w, who, *a, **k)
             talk = a[0] if a else k.get("talk")
             mine = [{k: v for k, v in o.items() if k != "day"} for o in t.offers.get(who) or [] if o.get("day", 1) == w.d + 1]
             return {**out, "offers": mine} if mine and not talk else out
-        R.bot_plan = with_offers
+        DY.bot_plan = with_offers
     row = {"trial": name, "level": level, "model": model if level != "script" else "script", "n": n, "dir": str(d)}
     try:
         with contextlib.redirect_stdout(io.StringIO()):
