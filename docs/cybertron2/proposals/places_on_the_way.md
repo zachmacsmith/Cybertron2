@@ -1,6 +1,6 @@
 # Places on the way: where travel happens, and where rivers lie
 
-**Status:** partly accepted: DD-3, DD-4 (wading; boats go downstream), DD-2 (2 Jan 2027: every road one day, things happen in places, works built from both ends). One land (E, F) deferred: LD-3. Rivers (QD-7) and
+**Status:** partly accepted: DD-3, DD-6 (wading; rivers need a boat), DD-2 (2 Jan 2027: every road one day, things happen in places, works built from both ends). One land (E, F) deferred: LD-3. Rivers (QD-7) and
 day or night travel (QD-6) open. Nothing built.
 **Owner:** agent-D (author). Places, roads and the day are 37.4's; the overhaul's side is arch's (time_of_day.md, within_day_wakes.md).
 **Thread:** WD-2, from the ox cart's tracks and bridges ([moving_goods.md](moving_goods.md) §2, WD-1).
@@ -196,7 +196,7 @@ A person may name one; otherwise the easiest they know.
 **A bridge** takes away the wet, the danger and the limit, and lets carts and animals over in any state short of a flood that takes the bridge.
 
 **Boats.** A river between two places is a **river way**, beside any road. It is open where every length is deep enough and none is rapids.
-- **Downstream only** (DD-4). One may pass a place and reach the next in a day. Every night is still spent in a place. The way home is the road.
+- **Downstream is easy; upstream is slow and very tiring** (DD-6). Going down one may pass a place and reach the next in a day; going up, one way a day at most. Every night is still spent in a place.
 - A weir or a low bridge may block it: a dispute between those upstream, downstream and across.
 
 **What to hold back.** The first version needs depth and speed in words, two crossings, and the load limit. Choosing among rapids, swimming and boats can come after. If nothing lies over the river, no
@@ -302,6 +302,7 @@ fishing and weirs; moving_goods.md §2 and §3.
 - 2 Jan 2027, later: **Zach decided** what wading costs (DD-3) and that rivers are travelled only downstream, by boat (DD-4).
 - 2 Jan 2027, later: **Zach decided** that no work is gated on a trade (DD-5); masons and carpenters taken out. He asked what closing a bridge means: replaced by the ordinary acts that stop
   people.
+- 2 Jan 2027, later: DD-6 replaces DD-4, which misread him: upstream is possible, slow and very tiring.
 
 ## Sources
 

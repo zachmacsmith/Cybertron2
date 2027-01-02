@@ -19,7 +19,7 @@ numbers (capacities, costs).
 - D2-134: riders in a cart sleep as in a damaged house (lodging.md).
 - D4-32: a traveller too heavy to set off is told and chooses what to leave, with a person or at a house.
 - DD-1: A journey names the load it takes; what is not named stays behind, rather than the traveller being asked what to set down from everything in their hands
-- DD-4: Travel along a river is by boat, and only downstream
+- DD-6: Travel along a river needs a boat. Downstream is easy; upstream is possible by paddling but slow and very tiring, and stronger boats (a steamboat, say) may make it easier later
 
 ## Mechanics
 
@@ -72,4 +72,4 @@ visibly carry.
 [02g §3](../../../review/37_growth/02g_resources_and_transport.md), [02g_transport_model.py](../../../review/37_growth/02g_transport_model.py),
 38.05 §2, 38.06 §3; proposals/transport_and_lodging.md.
 
-*Current as of 2 Jan 2027: D2-2, D2-4, D2-23, D2-134 to D2-136, D4-8 to D4-10, D4-32, DD-1, DD-4.*
+*Current as of 2 Jan 2027: D2-2, D2-4, D2-23, D2-134 to D2-136, D4-8 to D4-10, D4-32, DD-1, DD-6.*

@@ -2,7 +2,7 @@
 id: DD-4
 kind: decision
 owner: agent-D
-state: live
+state: replaced
 by: zach
 created: "2027-01-02"
 seq: 568
@@ -11,4 +11,4 @@ area: economy/transport
 date: 2 Jan
 source: "conversation (2 Jan: \"I would say people can only travel downstream rivers with boats.\")"
 ---
-**Travel along a river is by boat, and only downstream**
+**Travel along a river is by boat, and only downstream** (replaced by DD-6)
