@@ -10,7 +10,7 @@ name: ci
 on:
   push:
     branches: [main]
-    paths: ["cybertron2/**", "c2viz/**", "tests/**", "tools/**", "pyproject.toml", ".github/workflows/ci.yml"]
+    paths: ["cybertron2/**", "c2viz/**", "tests/**", "tools/**", "checks/**", "pyproject.toml", ".github/workflows/ci.yml"]
   pull_request:
     branches: [main]
   workflow_dispatch:

@@ -51,7 +51,9 @@ def world(t: Trial, level: str) -> dict:
     if level == "script" and t.plan:
         s["days"] = max(d for d, _, _ in t.plan)
         s["script"] = [{"day": d, "who": who, "do": a} for d, who, a in t.plan]
-    for who, acts in t.acts.items():
+    for who, acts in t.acts.items():                                      # one with no want is played, and told nothing: the other side of a bargain
+        if level != "script" and who not in t.wants:
+            continue
         kept = s["agents"][who].setdefault("kept", [])
         if level == "script":
             s.setdefault("script", []).extend({"day": 1, "who": who, "do": a} for a in acts)
