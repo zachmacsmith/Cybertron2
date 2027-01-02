@@ -20,5 +20,4 @@ updated: "2027-01-02"
 
 
 ## Mentioned by
-- [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
 - [[The open country round a village|The open country round a village]]

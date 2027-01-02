@@ -5,12 +5,12 @@ updated: "2027-01-02"
 ---
 # Herds redesigned: what killed them, what is a bug, and the scope of the new one
 
-*proposal · partly accepted: DD-15, DD-16 · `docs/cybertron2/proposals/herds_redesign.md`*
+*proposal · partly accepted: DD-15, DD-16, DD-19, DD-20 · `docs/cybertron2/proposals/herds_redesign.md`*
 
 > what killed the herds and which causes are bugs; each beast a record; grass, hunger, wolves, breeding; steps and checks
 
 
-**Status:** partly accepted: [[DD-15 Each kept animal is a record of its own, with its own body, age…|DD-15]] (each kept animal a record), [[DD-16 People can take a whole herd to another place on purpose|DD-16]] (whole herds taken to other places; winter grass feeds nothing). Asks: [[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|QD-20]] (fattening, winter), [[QD-21 Whether each animal comes to know the people who tend it, so it…|QD-21]] (knowing people). Design only. Takes in [[DD-13 Any animal may do any work its strength allows|DD-13]] (work by strength) and [[DD-14 A calf is grown at about half the time a person takes|DD-14]] (growing up).
+**Status:** partly accepted: [[DD-15 Each kept animal is a record of its own, with its own body, age…|DD-15]] (each kept animal a record), [[DD-16 People can take a whole herd to another place on purpose|DD-16]] (whole herds taken to other places; winter grass feeds nothing), [[DD-19 Animals fatten on good feed and last longer hungry, give meat by…|DD-19]] (fattening, and winter), [[DD-20 Each animal comes to know the people who tend it, so it strays less…|DD-20]] (animals know people). Design only. Takes in [[DD-13 Any animal may do any work its strength allows|DD-13]] (work by strength) and [[DD-14 A calf is grown at about half the time a person takes|DD-14]] (growing up).
 **Owner:** agent-D (author). Cattle are 37.2's, the herd code 37.4's, the body bodymind's ([[WF-1 The body and the mind closed behind declared interfaces|WF-1]]).
 **Thread:** [[WD-1 Transport as a test of coordination|WD-1]]. The evidence, the states and the behaviours are in [working_animals.md](working_animals.md); this file says how it is put together and built.
 
@@ -125,7 +125,7 @@ Zach, 2 Jan: could people take the herd to neighbouring fields, or "herding them
 - **Failing** (under 0.2): cannot work; 25% a day to die.
 - Within a herd the strong eat first, so the weak fall behind. That picks who dies, with no rule about calves.
 
-### 3b. Fattening, and winter ([[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|QD-20]])
+### 3b. Fattening, and winter ([[DD-19 Animals fatten on good feed and last longer hungry, give meat by…|DD-19]])
 
 Zach, 2 Jan: would better feed "fatten them up over time up to some amount (which is visible in that they look fatter) which allows them to last a good amount longer without food as they skinny down (maybe [it should] also give more food?)". Yes to all, with one thing added to keep it a challenge.
 
@@ -150,7 +150,7 @@ Zach, 2 Jan: would better feed "fatten them up over time up to some amount (whic
 - And a well kept herd doubles in three years, which is the room to grow Zach asked for.
 - **Kinds differ,** as rows: pigs fatten fastest and most, sheep and cattle slowly, horses little.
 
-### 3c. Knowing people ([[QD-21 Whether each animal comes to know the people who tend it, so it…|QD-21]])
+### 3c. Knowing people ([[DD-20 Each animal comes to know the people who tend it, so it strays less…|DD-20]])
 
 Zach, 2 Jan: should herds "recognise people that lead / feed them more often and be less likely to stray", show it, and let those people lead more; built up over time, and differing by kind?
 
@@ -289,8 +289,7 @@ About twenty files read herds today. The old counts go entirely ([[DR-1 Substitu
 
 ## Open questions
 
-- Fattening, meat by condition, and winter out of doors ([[QD-20 Whether animals fatten on good feed, last longer hungry, give more…|QD-20]]).
-- Animals knowing people ([[QD-21 Whether each animal comes to know the people who tend it, so it…|QD-21]]).
+- None for Zach; numbers to calibrate, by kind.
 
 ## Affects
 

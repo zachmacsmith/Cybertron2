@@ -23,5 +23,6 @@ conversation (2 Jan: "2. Yes. (2 Jan, to whether each farm animal should be its 
 
 ## Mentioned by
 - [[QD-18 Whether each kept beast becomes a record of its own, with its own…|Whether each kept beast becomes a record of its own, with its own… (QD-18)]]
+- [[Cats and dogs what they are, how they live with people, and what…|Cats and dogs: what they are, how they live with people, and what…]]
 - [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Livestock|Livestock]]

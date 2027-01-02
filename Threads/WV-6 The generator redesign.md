@@ -48,6 +48,7 @@ Research done 8 Dec: survey plus seven notes in docs/review/37_growth/02zzzq_pip
 - [[CA-2 The generator redesign's proposal|The generator redesign's proposal (CA-2)]]
 - [[CR-1 Package cut and gate placement conflict between generator redesign|Package cut and gate placement conflict between generator redesign (CR-1)]]
 - [[BD-15 A village's land is cut to what its starting families need, not what…|A village's land is cut to what its starting families need, not what… (BD-15)]]
+- [[The open country round a village|The open country round a village]]
 - [[Proposal a world as a built artefact what a world is, how it is…|Proposal: a world as a built artefact: what a world is, how it is…]]
 - [[00 The frame for the design package (shared conventions)|00: The frame for the design package (shared conventions)]]
 - [[01 The world format the built world on disk, field by field|01: The world format: the built world on disk, field by field]]

@@ -17,6 +17,7 @@ conversation ("Yes")
 
 
 ## Mentioned by
+- [[Cats and dogs what they are, how they live with people, and what…|Cats and dogs: what they are, how they live with people, and what…]]
 - [[Proposal what people make of wild things economies, husbandry…|Proposal: what people make of wild things: economies, husbandry…]]
 - [[Proposal ecology designed from the node outward|Proposal: ecology designed from the node outward]]
 - [[Proposal wild behaviour, kinds composed of facets, each a module of…|Proposal: wild behaviour, kinds composed of facets, each a module of…]]

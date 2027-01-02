@@ -25,7 +25,7 @@ dogs with types, training bonds and the kennel; hens, ducks and geese kept, gees
 
 
 ## Mentioned by
-- [[WD-3 Cats and dogs|Cats and dogs (WD-3)]]
+- [[Cats and dogs what they are, how they live with people, and what…|Cats and dogs: what they are, how they live with people, and what…]]
 - [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Audit of 37.2's replies, 9 to 19 Nov 2026 commitments and switches|Audit of 37.2's replies, 9 to 19 Nov 2026: commitments and switches]]
 - [[By-products, multistage chains, substitutes, and how the ladders meet…|By-products, multistage chains, substitutes, and how the ladders meet…]]

@@ -22,6 +22,7 @@ conversation ("Animals can add specific mechanisms / code but it should just be 
 ## Mentioned by
 - [[W-5 37.2's own hygiene items|37.2's own hygiene items (W-5)]]
 - [[W-68 Writing 37.2's decisions into the spec (about 52 missing)|Writing 37.2's decisions into the spec (about 52 missing) (W-68)]]
+- [[Cats and dogs what they are, how they live with people, and what…|Cats and dogs: what they are, how they live with people, and what…]]
 - [[The engine as a small core and feature packages design specification|The engine as a small core and feature packages: design specification]]
 - [[Forays going out from the village and coming back|Forays: going out from the village and coming back]]
 - [[Methods and encounters people answer the wild by general methods…|Methods and encounters: people answer the wild by general methods…]]

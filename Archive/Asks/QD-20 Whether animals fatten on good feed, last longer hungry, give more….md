@@ -23,5 +23,3 @@ updated: "2027-01-02"
 
 ## Mentioned by
 - [[DD-19 Animals fatten on good feed and last longer hungry, give meat by…|Animals fatten on good feed and last longer hungry, give meat by… (DD-19)]]
-- [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]
-- [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]

@@ -23,5 +23,6 @@ conversation (2 Jan: "varying based on animals as you said and same for 3 (2 Jan
 
 ## Mentioned by
 - [[QD-21 Whether each animal comes to know the people who tend it, so it…|Whether each animal comes to know the people who tend it, so it… (QD-21)]]
+- [[Cats and dogs what they are, how they live with people, and what…|Cats and dogs: what they are, how they live with people, and what…]]
 - [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[Livestock|Livestock]]

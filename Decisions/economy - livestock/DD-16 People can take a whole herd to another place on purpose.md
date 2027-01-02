@@ -23,6 +23,7 @@ conversation (2 Jan: "1. Yes. [...] when people set off they declare what to tak
 
 ## Mentioned by
 - [[QD-19 Whether whole herds can be taken to graze at other places, and winter…|Whether whole herds can be taken to graze at other places, and winter… (QD-19)]]
+- [[Cats and dogs what they are, how they live with people, and what…|Cats and dogs: what they are, how they live with people, and what…]]
 - [[Herds redesigned what killed them, what is a bug, and the scope of…|Herds redesigned: what killed them, what is a bug, and the scope of…]]
 - [[The open country round a village|The open country round a village]]
 - [[Livestock|Livestock]]
