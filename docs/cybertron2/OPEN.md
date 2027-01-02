@@ -433,6 +433,7 @@ An agent that goes ahead on a default closes the ask with `--by default`, so Zac
 | QD-33<!--r:6963ec--> | **Whether a person sees in full only the basics and what they are skilled at, use often or have newly met, with the other acts by name, and a free 'consider' to see the ways of relating to a thing** | | agent-D |
 | QD-34<!--r:ea4d65--> | **How a thought in words is matched to acts and crafts: a language model scores only how near the words come, rules decide by what the person knows and how hard the thing is, and each state of knowing gets one chance** | | agent-D |
 | QD-35<!--r:d9fc7e--> | **Whether considering (free, gives an idea) and experimenting (costs work and materials, gives roughly how) are two steps of one path, with close relatives of one's own skill coming by thought alone** | | agent-D |
+| QD-36<!--r:76e46b--> | **Whether every craft is a short list of pieces that experimenting, watching, looking at a finished one and being taught all uncover, with a way for its idea to first come, so any society could in time find every one** | | agent-D |
 
 ## Offers and promises
 
@@ -858,3 +859,4 @@ flagged; strike it through when it is built or decided.
 | LD-14<!--r:e1312c--> | **The open country round a village can be grazed, mown and cleared, so villages can grow (proposals/village_land.md)** | | | the version it is built in | agent-D |
 | LF-10<!--r:be4e77--> | **The test bots look at only the first ten things they could do, in the craft table's order, so the restructure's new order left them making nothing**: workable.doable cuts at ten before the verbs are taken in turn (day.spread). On the overhaul branch no bot makes anything in four of the six check worlds (26 makes in world0b on main, 0 on the branch). Play itself is the same: with both lists sorted first, all 1,688 prompts of the six worlds match between main and the branch (2 Jan). Fix: take the verbs in turn before cutting at ten. | | | | review |
 | LD-15<!--r:7eb5e1--> | **Dogs in hunting, in detail: what a hound does in each part of a hunt, its training, and hunting with several dogs** | | | the hunting version | agent-D |
+| LD-16<!--r:b67b7f--> | **Instruments of discovery: scientific tools that show what the eye cannot, for finding harder things out** | | | considering and experimenting built and seen in a run | agent-D |
