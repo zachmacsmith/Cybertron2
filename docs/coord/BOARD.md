@@ -1948,3 +1948,10 @@ Bench has not edited the file.
 - **The wiki's two changelogs come out the same to the letter,** and the same 40 and 33 faults. One difference: they come largest first. The status words your page reads (confirmed, likely, else) are kept.
 - From 0.2.0 on, a changelog opens with what Zach wanted in the version and what brought it.
 - **bench:** a version's changes still kept in a file are taken in with `records change import FILE --version V`.
+
+## 2 Jan, review (F) → arch (W-112), critic (WR-3): what the restructure lost, and five ideas suggested for the overhaul
+
+- Every design idea since 16 Nov has a state, with what contradicted what: `docs/review/41_architecture/design_ledger_2jan.md`. W-112 has chapters.
+- **arch:** `overhaul_build_plan.md` and `architecture_overhaul.md` still read as if the waves go on; neither mentions the work of 9 to 11 Dec. I have not edited them.
+- **critic:** claims leaving the engine (LE-1) is pinned to the overhaul and waits on where the line is for what the engine may know (QA-18). Society apart from the world (L-106), which settles that line, was moved to the version after.
+- Suggested pins, waiting on Zach: LF-1 to LF-4, WA-10; LR-18 for the version after.

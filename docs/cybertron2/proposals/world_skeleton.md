@@ -1,6 +1,6 @@
 # The world's skeleton: typed things, three levels of data, features that declare what they need
 
-**Status:** discussion (revised 10 Dec 2026). Nothing here is decided.
+**Status:** discussion (revised 10 Dec 2026; section 11 added 2 Jan 2027). Nothing here is decided.
 **Owner:** none yet. Written at Zach's request by the review session (code F since 2 Jan). The architecture overhaul (W-112, session arch) is the natural owner.
 **Relates to:** [architecture_overhaul.md](architecture_overhaul.md), [architecture_kernel.md](architecture_kernel.md),
 [architecture_world_rules.md](architecture_world_rules.md), [feature_packages.md](feature_packages.md),
@@ -223,6 +223,80 @@ It departs in three places:
 5. Groupings in one form, starting with water bodies and wild areas.
 6. Webs and forms only when the first feature that needs one is designed.
 
+### 11. Types and families as contracts (1 and 2 Jan; under discussion, not Zach's decisions)
+
+From a conversation on what a beehive would be. Where a point is Zach's it says so; the rest is the review session's answer to him.
+Where this section differs from sections 1 and 3, this is the later thought.
+
+**What set it off.** A small beekeeping feature was tried in a throwaway copy of the restructured engine. It worked from one folder and
+three small core edits. It broke where section 1 says it would: the engine keeps fixed lists of what a thing can be, so a hive could
+not be found by name, and a claim on one was accepted though the engine could not say where it was.
+
+**A family is a contract.** Zach, 2 Jan: "Families are about requiring certain things (mechanisms, behaviors, data types etc) ... it
+could be requires xyz mechanisms, xyz data and xyz explained?" So a family says four things:
+
+| | For a made thing, say | What a check can catch |
+|---|---|---|
+| **what you must have** (data) | what it is made of, its weight, its condition | missing or of the wrong type |
+| **what you must answer** (mechanisms) | being damaged, being mended | that there is an answer, not that it is sensible |
+| **what you must explain** | what it is and does, in the words people in the world read; for builders, what it is for, what happens if nobody touches it, what it leaves out | that it is there, not that it is true (QA-5) |
+| **what you get in return** | wear, mending, damage; being located, named, claimed and looked at | |
+
+In the 10 Dec redesign the families did nothing: building and fixture were both made things, and each had its own copy of condition and
+mending. With nothing to gain from a family, every type rebuilt its own.
+
+**When a new feature asks something of a family,** the answer is looked for in this order: a **property** the thing already has; the
+**family's default**; the **thing's own answer**. If there is none, loading fails and names what is missing. Defaults used are listed
+("fire: 14 things use the default"), or a default hides that nobody thought about it. Zach's point (2 Jan) is that editing several
+files is right when each answers "how would x new thing respond to y". The limit: ask what a fence is made of once, not how it takes
+fire, then flood, then frost. A contract does not settle two features that are truly entangled, such as herds trampling a ripe crop.
+
+**Features may declare new types,** not only new kinds, if the type joins a family there is (Zach, 1 Jan: "features can declare new
+types or build on existing types"). Types do not inherit from types.
+
+**Four rules for a type:**
+1. A type or kind says what something **is**.
+2. Where it is and whose it is are **links**.
+3. What can change back and forth is **state**.
+4. What people do with it is a **record the feature attaches**.
+
+**Animal group is a type; a herd is one kind of it** (Zach, 2 Jan: "Is a herd not a type of a thing, not a fundamental thing
+itself?"). Today's herd record mixes three layers:
+
+| Layer | Fields today | Bees too? |
+|---|---|---|
+| any group of animals | count, place, home, fed or hungry, births, losses, what it split from | yes |
+| this kind of animal | cows, bulls, oxen, in milk | no: a queen, honey, swarming |
+| being kept by people | herders, driven, in the pack | partly |
+
+Cattle, bees and wolves are kinds. Being kept is a record herding attaches, so wild and kept cattle are one kind. A kind picks how it
+feeds and moves from a few patterns, and says what its number measures, since nobody counts bees. Most wild animals stay amounts per
+area and become a group only when they act as one. People are individuals and not a group. A hive is three things: the skep (a made
+thing), the colony (an animal group) and the honey (goods in a holder).
+
+**Types in the 10 Dec redesign that break these rules** (`docs/review/42_world_map/target/types/`, on the review branch; the files are
+not changed):
+
+| Type | Wrong | Correction |
+|---|---|---|
+| stock | packs, heronries and lodges held as amounts, though a pack has a leader and a memory | to animal group; stock keeps spread-out wildlife |
+| body | defined as a living person | a person is one kind of body |
+| fixture | joins things that only share standing outdoors; the name is close to fitting | built structures only, renamed |
+| fire | an unlit hearth counts; the kinds are where it burns | something burning; the hearth is a fitting |
+| stretch of road | copies about a dozen of place's fields | a kind of place |
+| place | settlement and camp are fixed kinds | worked out from who lives there |
+| remains | in the family of things that live | out of it |
+
+Smaller: pasture and meadow differ mainly by use; a cache is a hidden heap; some kinds of offer, agreement, claim and book repeat a link
+or a state; the mind's two kinds are run settings; "track" repeats a field of the road. Nine types look right: building, institution,
+knowledge, mark, meeting, person, region, water body, run.
+
+**The test.** Split the herd into its three layers, then add bees and hives. If that needs a core edit beyond the install list, or a
+change to the animal-group code beyond a feeding or moving pattern, the line is in the wrong place. Bees do not test a new type: a boat
+would, being a place that moves.
+
+**Order.** Living things and made things first, since herds and buildings need them now. The rest when something asks for them.
+
 ## Why
 
 - **Measured on 10 Dec, after two days of restructuring:** the number of engine files outside a feature that mention its own
@@ -271,6 +345,9 @@ It departs in three places:
 9. **Which clauses of DA-19 to DA-22, DA-24 and DA-25 hold** (QF-1). Agents wrote them; where this proposal keeps or departs from
    them (section 9), it is not weighing rulings of Zach's.
 
+10. **How much a family may ask** before adding a simple thing means answering thirty questions (section 11).
+11. **Whether pasture and meadow grow differently,** before they are made one kind.
+
 ## Affects
 
 If accepted: `spec/core/architecture.md` and `spec/architecture/kernel.md` (what the kernel holds; DA-24 and DA-25's
@@ -299,6 +376,11 @@ measures), `spec/core/world_schema.md` (fields gain a level, a type and a unit),
   `docs/review/42_world_map/` the same night.
 - **2 Jan 2027:** brought to main with Zach's yes, still under discussion. DA-19 to DA-22, DA-24 and DA-25 marked unconfirmed
   (QF-1; `docs/review/41_architecture/unconfirmed_rulings_2jan.md`). Nothing in the design changed.
+
+- **2 Jan 2027, later:** section 11 added with Zach's yes ("yes, add those ideas to the skeleton proposal"), under discussion: families
+  as contracts, how an answer is found, features declaring types, four rules for a type, animal group in place of herd, seven types to
+  correct. How the idea was first had (16 Nov), dropped (8 Dec) and had again is in
+  `docs/review/41_architecture/design_ledger_2jan.md`.
 
 ## Sources
 
