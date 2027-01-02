@@ -7,7 +7,7 @@ state: active
 created: "2027-01-02"
 seq: 213
 parent: ["W-112"]
-next: results of acts go into the mind once WF-2's lines carry their facts; whether the branch goes into the overhaul branch (QG-4); then deaths (DG-3)
+next: results of acts go into the mind now; whether the branch goes into the overhaul branch (QG-4); then how a death is learned of (DG-3), a change of its own as it alters play
 notes: started
 started: 2 Jan
 table: in_progress
