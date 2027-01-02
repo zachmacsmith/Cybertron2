@@ -2,7 +2,11 @@
  {
   "name": "overhaul",
   "about": "The engine's overhaul, its bug fixes, and redesigns only of parts the overhaul already rebuilds",
-  "expected": "0.2.0"
+  "expected": "0.2.0",
+  "takes": [
+   "fix",
+   "redesign"
+  ]
  },
  {
   "name": "after-overhaul",
