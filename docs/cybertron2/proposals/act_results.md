@@ -112,7 +112,7 @@ would have needed a reader for both.
 - **Guarded** (`tests/test_arch_results.py`): nothing in the engine or tools asks how a result's words begin; every refusal has a code; a result comes through a checkpoint the same.
 
 **Checked:** 12 bot worlds and the act tour the same in play; a run paused in the middle of a day and resumed ends the same; the tables of messages and refusals of three runs the same. Bots never misplace a
-field of a reply, so four worlds were also played with faked model replies that fill, overfill and misplace every field: 93 turns, about 2,950 lines, the same. The full suite: 1,215 pass. It had found a crash on just that path
+field of a reply, so four worlds were also played with faked model replies that fill, overfill and misplace every field: 93 turns, about 2,950 lines, the same. The full suite: 1,215 pass in the engine and its tools, 166 in the records tool (run apart). It had found a crash on just that path
 (a "say" put among the acts), which the bot worlds could not; it is mended.
 
 **Words still read, left on purpose:** what goes in the lasting list, and a household's rule on a sign (both read a mind's entries: the mind's step, and BG-1 stays open for them); `landgen/gates.py` asks whether gear can be

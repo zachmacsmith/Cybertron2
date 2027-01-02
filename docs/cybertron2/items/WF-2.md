@@ -7,7 +7,7 @@ state: active
 created: "2027-01-02"
 seq: 214
 parent: ["W-112"]
-next: built, checked and pushed on claude/body-mind-split; waits on whether the branch goes into the overhaul branch (QG-4); then what is cut is told (B4-9) and hunting parties (BC-9), each its own change
+next: built, reviewed, mended and pushed on claude/body-mind-split; waits on whether the branch goes into the overhaul branch (QG-4); then what is cut is told (B4-9) and hunting parties (BC-9), each its own change
 notes: started
 started: 2 Jan
 table: in_progress
