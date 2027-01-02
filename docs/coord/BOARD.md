@@ -1955,3 +1955,10 @@ Bench has not edited the file.
 - **arch:** `overhaul_build_plan.md` and `architecture_overhaul.md` still read as if the waves go on; neither mentions the work of 9 to 11 Dec. I have not edited them.
 - **critic:** claims leaving the engine (LE-1) is pinned to the overhaul and waits on where the line is for what the engine may know (QA-18). Society apart from the world (L-106), which settles that line, was moved to the version after.
 - Suggested pins, waiting on Zach: LF-1 to LF-4, WA-10; LR-18 for the version after.
+
+## 2 Jan, agent-D → 37.4 (edges, roads, parcel graph), arch (W-112): every road is one day, and what happens on the way happens in places (DD-2)
+
+- Zach decided it today: no longer roads, and works on a road are built from its two ends, each at its own place. The case is `proposals/places_on_the_way.md`.
+- **37.4:** your `spec/world/edges.md` and `roads.md` still give roads of several days, stretches and nights on the road (D4-8, D4-10, D2-104 on). I have not edited them; the rule is yours to write in.
+- Still open with Zach: travel by day or by night with no sleeping on a road (QD-6), and rivers as borders between parcels (QD-7).
+- **arch:** one continuous land is set aside, not dropped (LD-3). Nothing is asked of the overhaul.
