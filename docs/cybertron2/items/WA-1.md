@@ -12,6 +12,7 @@ next: proposal written (proposals/goods_with_identity.md, discussion); Zach to r
 notes: started
 relates_why: ["L-156: maybe the same idea returning (found by a model, checked by critic, 27 Dec): Generalises the deferred locked chest and key into goods with identity"]
 started: 8 Dec
+suggested: [{"version": "overhaul", "want": "redesign", "why": "goods as pieces with their own history: the overhaul moves every good anyway", "on": "2027-01-02", "by": "critic"}]
 table: in_progress
 touched: 8 Dec
 ---

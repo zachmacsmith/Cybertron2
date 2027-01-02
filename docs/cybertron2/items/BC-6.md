@@ -17,6 +17,7 @@ reader_what: When a house has too few beds, members who say nothing sleep on its
 seen: [{"run": "wealdmarch_4_ash-heads-fable52_reed-heads-opus55", "day": "16", "who": "Wat", "version": "0.1.1", "commit": "2a8e87795d27", "note": "journal rule: 104 in this run", "on": "2027-01-01"}, {"run": "m5_opus56_s2312", "day": "9", "who": "Hob", "version": "0.1.0", "commit": "3672813beec4", "note": "journal rule: 6 in this run", "on": "2027-01-01"}]
 size: large
 sources: ["docs/review/44_wiki_check/v0.1.0/faults.json"]
+suggested: [{"version": "overhaul", "want": "fix", "why": "large and confirmed; still in the newest engine", "on": "2027-01-02", "by": "critic"}]
 sure: confirmed
 sure_by: site, read in both engines 27 Dec
 type: engine
