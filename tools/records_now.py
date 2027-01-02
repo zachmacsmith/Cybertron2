@@ -254,6 +254,10 @@ def lines(c, t) -> list:
     few("Threads under it", [k for k, in kids if k in items], "links")
     few("Offers open", still("offer"), "links")
     few("Put off", still("deferred"), "links")
+    import records_pins
+    want = records_pins.wanted(t, items)
+    if want:
+        out += ["", want[0].upper() + want[1:]]
     if nxt:
         vs, ps = versions(c, t), plans(c, t)
         at = vs[-1][0] if vs and vs[-1][1] == nxt else ""
