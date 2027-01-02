@@ -28,6 +28,7 @@ updated: "2027-01-02"
 - [[DA-22 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-22)]]
 - [[DA-24 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-24)]]
 - [[DA-25 (Unconfirmed, 2 Jan|(Unconfirmed, 2 Jan (DA-25)]]
+- [[DF-6 The overhaul branch is prepared for merging into main with its six…|The overhaul branch is prepared for merging into main with its six… (DF-6)]]
 - [[QA-7 Whether each feature declares the state keys it writes and reads…|Whether each feature declares the state keys it writes and reads… (QA-7)]]
 - [[QA-12 Whether to record as a rule|Whether to record as a rule (QA-12)]]
 - [[QA-36 Whether a mechanism has a lifecycle|Whether a mechanism has a lifecycle (QA-36)]]

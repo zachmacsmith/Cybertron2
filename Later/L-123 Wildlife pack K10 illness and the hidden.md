@@ -26,5 +26,6 @@ rabies; the fen ague; the adder; murrain meat and milk; ergot; liver fluke; flie
 
 
 ## Mentioned by
+- [[Proposal a fever with causes, a course and ways to answer it, in…|Proposal: a fever with causes, a course and ways to answer it, in…]]
 - [[By-products, multistage chains, substitutes, and how the ladders meet…|By-products, multistage chains, substitutes, and how the ladders meet…]]
 - *and 2 index or audit notes*

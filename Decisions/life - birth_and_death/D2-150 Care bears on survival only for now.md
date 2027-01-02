@@ -22,5 +22,6 @@ care affecting health and learning now
 ## Mentioned by
 - [[L-26 Care's effects beyond survival|Care's effects beyond survival (L-26)]]
 - [[Proposal children as a choice, counted in days (costs, care, growing…|Proposal: children as a choice, counted in days (costs, care, growing…]]
+- [[Proposal a fever with causes, a course and ways to answer it, in…|Proposal: a fever with causes, a course and ways to answer it, in…]]
 - [[Birth and death partners, children, growing up, old age, succession|Birth and death: partners, children, growing up, old age, succession]]
 - [[38.27 Package D (children and reproduction) built; the Hollins world|38.27: Package D (children and reproduction) built; the Hollins world]]

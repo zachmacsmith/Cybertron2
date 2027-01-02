@@ -41,6 +41,7 @@ started
 - [[L-168 Strength as an aptitude|Strength as an aptitude (L-168)]]
 - [[L-169 Shoes, with clothing in general, and their health effects|Shoes, with clothing in general, and their health effects (L-169)]]
 - [[L-193 Overexertion costs|Overexertion costs (L-193)]]
+- [[Proposal a fever with causes, a course and ways to answer it, in…|Proposal: a fever with causes, a course and ways to answer it, in…]]
 - [[Time within a day a timeline as a spine seam|Time within a day: a timeline as a spine seam]]
 - [[The world rules|The world rules]]
 - *and 3 index or audit notes*

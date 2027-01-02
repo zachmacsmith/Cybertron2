@@ -179,6 +179,7 @@
 - [[LR-10 Bugs searched for in runs automatically and regularly, each noted…|Bugs searched for in runs automatically and regularly, each noted… (LR-10)]] (open)
 - [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|Disease (mortality, the sick, immunity, nursing, a healer) (L-9)]] (open)
 - [[LA-9 Tests set a building's fields straight into the store|Tests set a building's fields straight into the store (LA-9)]] (open)
+- [[LF-9 A fever with causes, a course of some days, signs, and ways to answer…|A fever with causes, a course of some days, signs, and ways to answer… (LF-9)]] (open)
 - [[LR-9 Engine lines|Engine lines (LR-9)]] (open)
 - [[L-8 Herds wandering onto edges|Herds wandering onto edges (L-8)]] (open)
 - [[LA-8 Seven of the buildings' owner's operations set one field whose shape…|Seven of the buildings' owner's operations set one field whose shape… (LA-8)]] (open)

@@ -94,6 +94,8 @@ decision, or the rule it was first written in. A new process decision is added h
 - [[DR-11 What Zach wants in an engine version is pinned to it, as an existing…|DR-11]]: What Zach wants in an engine version is pinned to it, as an existing record; by the version's release each pin is built, moved on or dropped. Agents pin and move on his words. Planned versions are an order (next, the one after, later), numbered only at release
 - [[DF-1 Text one of our own agents drafts for Zach to paste is that agent's…|DF-1]]: Text one of our own agents drafts for Zach to paste is that agent's, whatever voice it is written in, as another model's text already is ([[DV-9 Text Zach pastes from another model|DV-9]]): it is never quoted as his words, never tells its reader to record it as his decision, and each rule in it that would bind later work is put to him as a question and needs his own yes
 - [[D4-137 The sorter runs at most once a day, and only when a lead waits for it|D4-137]]: The sorter runs at most once a day, and only when a lead waits for it; on a day with none, no session starts.
+- [[DF-3 Closing the body and the mind behind declared interfaces is the…|DF-3]]: Closing the body and the mind behind declared interfaces is the overhaul's first step
+- [[DF-6 The overhaul branch is prepared for merging into main with its six…|DF-6]]: The overhaul branch is prepared for merging into main with its six demonstration behaviour changes kept (docs/review/41_architecture/demonstrations.md); the rules agents wrote in Zach's name ([[QF-1 Which clauses of the six restructure rulings written by agents|QF-1]]) are brought to him before anything merges
 
 ## Sources
 

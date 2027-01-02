@@ -47,7 +47,6 @@
 - [[QA-100 Processing's carve the defaults the lane took|Processing's carve: the defaults the lane took (QA-100)]] (open)
 - [[Q-99 How much of the waters made general comes before live run 2|How much of the waters made general comes before live run 2 (Q-99)]] (open)
 - [[QA-99 Gear's carve the defaults the lane took|Gear's carve: the defaults the lane took (QA-99)]] (open)
-- [[QA-98 The six demonstration behaviour changes|The six demonstration behaviour changes (QA-98)]] (open)
 - [[QA-96 Roads' carve the defaults the lane took|Roads' carve: the defaults the lane took (QA-96)]] (open)
 - [[QA-95 A water body's fish grow at its parcels' rates weighted by their size|A water body's fish grow at its parcels' rates weighted by their size (QA-95)]] (open)
 - [[QA-94 Which engine modules are the remaining physical features, and their…|Which engine modules are the remaining physical features, and their… (QA-94)]] (open)
@@ -158,7 +157,7 @@
 - [[Q-RR2 On resume, restore each agent's running conversation exactly|On resume, restore each agent's running conversation exactly (Q-RR2)]] (open)
 - [[Q-RR5 A replay test with shuffled completion order of model calls|A replay test with shuffled completion order of model calls (Q-RR5)]] (open)
 
-## Closed (217)
+## Closed (218)
 - [[Q-262 Free disk for the Wealdmarch 5.6 pair|Free disk for the Wealdmarch 5.6 pair (Q-262)]]
 - [[Q-261 Restart the Sonnet chain|Restart the Sonnet chain (Q-261)]]
 - [[Q-257 Whether to put the ladder worlds' starting store back to 20 meals a…|Whether to put the ladder worlds' starting store back to 20 meals a… (Q-257)]]
@@ -199,6 +198,7 @@
 - [[Q-102 The interface's size|The interface's size (Q-102)]]
 - [[Q-101 The two priority threads' scope|The two priority threads' scope (Q-101)]]
 - [[Q-98 One clock for the water's food before anything is sized|One clock for the water's food before anything is sized (Q-98)]]
+- [[QA-98 The six demonstration behaviour changes|The six demonstration behaviour changes (QA-98)]]
 - [[Q-97 Hollinford without leather|Hollinford without leather (Q-97)]]
 - [[QA-97 The interfaces phase|The interfaces phase (QA-97)]]
 - [[Q-96 Whether the drop step for a second living should cut its lines only…|Whether the drop step for a second living should cut its lines only… (Q-96)]]

@@ -5,13 +5,13 @@ updated: "2027-01-02"
 ---
 # Proposal: the body and the mind closed behind declared interfaces, as the overhaul's next step
 
-*proposal · discussion (2 Jan) · `docs/cybertron2/proposals/mind_body_split.md`*
+*proposal · partly accepted: DF-3 (2 Jan) · `docs/cybertron2/proposals/mind_body_split.md`*
 
-> the body and the mind closed behind declared interfaces, as the overhaul's next step: what crosses today, the calls, five pull requests
+> the body and the mind closed behind declared interfaces, as the overhaul's first step: what crosses today, the calls, five pull requests
 
 
-**Status:** discussion (2 Jan 2027).
-**Owner:** none yet (arch the natural owner, [[W-112 Priority thread b|W-112]]).
+**Status:** partly accepted: that it is the overhaul's first step ([[DF-3 Closing the body and the mind behind declared interfaces is the…|DF-3]]). The interfaces below are a draft, to be redrawn from the map of every crossing ([[WF-1 The body and the mind closed behind declared interfaces|WF-1]]).
+**Owner:** the session on [[WF-1 The body and the mind closed behind declared interfaces|WF-1]], a thread under the overhaul ([[W-112 Priority thread b|W-112]]); review passes it the work.
 **Carries out:** [[DA-14 The body and a person's needs are part of the architecture overhaul…|DA-14]] (the body apart, three reads), [[QA-38 Whether a person's mind is written and read only through one memory…|QA-38]] (the mind behind one interface; physics never reads it), [[DF-2 A body's conditions affect each other through a few shared amounts|DF-2]]. It finishes steps 2.2
 and 2.3 of [overhaul_build_plan.md](overhaul_build_plan.md). The design behind it: [mind_and_body.md](mind_and_body.md).
 
@@ -41,6 +41,34 @@ Counts are by syntax tree and text search, not exact to the last one.
 
 **Not hidden, so not closed:** whether one is alive, one's stage of life, sex and birth day. They are public facts, read about a hundred times (stage), and
 closing them would add calls and protect nothing.
+
+## What that count missed (2 Jan)
+
+Zach asked how talk fits. The count above searched for one of the two ways the code reaches a mind, so it missed these. Found by a second search of the
+same code, for writes, prompts and deaths; figures are approximate and the spike counts again.
+
+| Into the mind | Today |
+|---|---|
+| **talk** | `day.talk`, `evening.apply` and the meeting write into the listener's record; naming a craft or place also teaches it (`day._mentions`) |
+| **facts put straight in the prompt** | a household's stores, its family's hunger and its book's lines are read from the world at writing time; never sensed, never in the mind |
+| **results of one's own acts** | about 60 places add finished sentences to a list beside the mind, what the body felt among them (soaked at a ford) |
+| **written text** | reading on a building has its own route (`buildings.read`) |
+| **news** | an event can carry the list of who is told (a death: `life.death_told`) |
+| **birth and growing up** | a baby is given its mother's known places; a child's memories and skills are written as it grows (`world.p_born`, `life.come_of_age`) |
+
+About 37 places in 13 files write to a mind from outside.
+
+| Into the body | Today |
+|---|---|
+| **deaths** | 11 places kill a person directly: hunting, a carcass, poison, the cold on a pass, a fight, childbirth, a fever, old age, hunger, a scripted one |
+| **facts kept elsewhere** | soaked, the day's work, night watches, a fight and care received sit in the day's temporary notes |
+
+**A second way out of the mind:** a household's standing rules act with nobody deciding that day: an earlier intention still being carried out.
+
+**Talk is sensed.** The speaker intends to speak; the body can or cannot; it carries to those in earshot; each listener hears it (`sensed`, kind told or heard),
+word for word. Understanding it is the mind's. Nothing of the speaker's side writes to the listener.
+
+Step 4 is then the largest, and is likely two: talk and writing, then the rest.
 
 ## The body's interface
 
@@ -99,8 +127,9 @@ practice at a crossing or at finding, go here too, since physics uses them.
 
 **Checks for all:** the six worlds, prompts and the act tour unchanged. A changed number or word means the step is wrong, not the check.
 
-**The real test, on a throwaway branch after 2:** add a fever inside the body alone. It must be felt, seen, slow work and raise the food needed with no edit
-outside but the one `exposed` call that gives it. If it needs another, the interface is wrong and is fixed before 3 to 5.
+**The real test, after 2, and kept:** the random deaths by fever replaced by a real one ([fever.md](fever.md); Zach put it in the overhaul, [[DF-4 The random death by fever is replaced by a real fever, built in the…|DF-4]]). It must be
+felt, seen, slow work and raise the food needed with no edit outside the body but what exposes a person to it and the acts that answer it. If it needs
+another, the interface is wrong and is fixed before 3 to 5. It changes play, so it is its own pull request with its own checks.
 
 ## Not in this step
 
@@ -128,7 +157,11 @@ of fields. **Against:** it adds little a player would see, and life's 13 reads m
 
 ## History
 
+- 2 Jan 2027: accepted in part: [[DF-3 Closing the body and the mind behind declared interfaces is the…|DF-3]] (Closing the body and the mind behind declared interfaces is the overhaul's first).
 - **2 Jan 2027:** written at Zach's request, from a count of every crossing.
+- **2 Jan 2027, later:** Zach agreed it is the overhaul's first step, and made the fever a real part of it, not a throwaway test. His question on talk showed the count
+  was short; the missed routes added. He asked that a session of its own do the work, starting by mapping every way in and out and exploring how best to bring
+  them into one interface ([[WF-1 The body and the mind closed behind declared interfaces|WF-1]]).
 
 ## Sources
 

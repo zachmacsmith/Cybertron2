@@ -4,7 +4,7 @@
 
 > Children come only when two people choose it and spend work trying. A pregnancy costs the mother food and, late on, work; a birth carries risk; an infant and a child cost their household food and a carer's time, and do small work by the head's standing order. At the end of childhood a child becomes 
 
-## Decided (31)
+## Decided (34)
 - [[D2-4 Agents are never told someone is missing|Agents are never told someone is missing (D2-4)]]
 - [[D2-21 The watch|The watch (D2-21)]]
 - [[D2-70 Paired draws|Paired draws (D2-70)]]
@@ -36,6 +36,9 @@
 - [[D4-88 A partner's death is not shown by the partner line till it is known|A partner's death is not shown by the partner line till it is known (D4-88)]]
 - [[D4-97 Decisions on 38.51's list|Decisions on 38.51's list (D4-97)]]
 - [[D4-117 A youth's model is its household's|A youth's model is its household's (D4-117)]]
+- [[DF-4 The random death by fever is replaced by a real fever, built in the…|The random death by fever is replaced by a real fever, built in the… (DF-4)]]
+- [[DF-5 Most things that happen to people have some way for them to respond…|Most things that happen to people have some way for them to respond… (DF-5)]]
+- [[DR-10 The next engine version is the overhaul, its bug fixes, and redesigns…|The next engine version is the overhaul, its bug fixes, and redesigns… (DR-10)]]
 
 ## Open here
 - [[L-9 Disease (mortality, the sick, immunity, nursing, a healer)|Disease (mortality, the sick, immunity, nursing, a healer) (L-9)]] (open)

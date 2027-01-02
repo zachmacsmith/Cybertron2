@@ -65,7 +65,7 @@ done: [[DA-25 (Unconfirmed, 2 Jan|DA-25]] items 3, 5a, 5c, 5d, 6; item 2 at 3 (b
 - under it: [[QA-95 A water body's fish grow at its parcels' rates weighted by their size|A water body's fish grow at its parcels' rates weighted by their size (QA-95)]] (open)
 - under it: [[QA-96 Roads' carve the defaults the lane took|Roads' carve: the defaults the lane took (QA-96)]] (open)
 - under it: [[QA-97 The interfaces phase|The interfaces phase (QA-97)]] (closed)
-- under it: [[QA-98 The six demonstration behaviour changes|The six demonstration behaviour changes (QA-98)]] (open)
+- under it: [[QA-98 The six demonstration behaviour changes|The six demonstration behaviour changes (QA-98)]] (closed)
 - under it: [[QA-99 Gear's carve the defaults the lane took|Gear's carve: the defaults the lane took (QA-99)]] (open)
 - under it: [[QA-100 Processing's carve the defaults the lane took|Processing's carve: the defaults the lane took (QA-100)]] (open)
 - under it: [[QA-101 The place view's queries moved into each feature's place.py|The place view's queries moved into each feature's place.py (QA-101)]] (open)

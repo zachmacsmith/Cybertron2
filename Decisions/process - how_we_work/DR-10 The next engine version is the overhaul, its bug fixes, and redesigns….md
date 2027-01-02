@@ -21,5 +21,8 @@ conversation (1 Jan: "Yes and can you get it to shorten how u see appropriate an
 
 
 ## Mentioned by
+- [[DF-4 The random death by fever is replaced by a real fever, built in the…|The random death by fever is replaced by a real fever, built in the… (DF-4)]]
+- [[Proposal a fever with causes, a course and ways to answer it, in…|Proposal: a fever with causes, a course and ways to answer it, in…]]
 - [[Version lists what Zach wants in the next engine version, pinned…|Version lists: what Zach wants in the next engine version, pinned…]]
+- [[Birth and death partners, children, growing up, old age, succession|Birth and death: partners, children, growing up, old age, succession]]
 - *and 1 index or audit notes*

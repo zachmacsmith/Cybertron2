@@ -27,3 +27,4 @@ conversation (28 Nov: "1. Yes. But not for this run just future runs.")
 - [[O-213 Repeat the craft-lines comparison to measure chance|Repeat the craft-lines comparison to measure chance (O-213)]]
 - [[The first bicultural world Marchwater|The first bicultural world: Marchwater]]
 - [[The engine's version, recorded with every run|The engine's version, recorded with every run]]
+- [[Proposal a fever with causes, a course and ways to answer it, in…|Proposal: a fever with causes, a course and ways to answer it, in…]]
