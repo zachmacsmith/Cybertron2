@@ -18,13 +18,13 @@ Acts of thought and trial: with the goal 17, 49 and 59 in the three worlds; with
 
 1. **Recall decides the easy things and not the long ones.** On the first morning people wrote of "a funnel mouth turned inward". Copper took the same model six days to smelting on paper, and no metal came by day 12: it had to
    get ore, heat, charcoal and a smithy in order.
-2. **A goal brings the search.** Roughly three to eight times as many thoughts and trials. But one person found, made and used a trap with nobody having said a word.
+2. **A goal brings the search.** Roughly two to eight times as many thoughts and trials. But one person found, made and used a trap with nobody having said a word.
 3. **People built on each other.** Ore was handed round for others' trials; Edric and Maud agreed to dig a cellar together. Mostly each still repeated the same trials.
 
 ## What is wrong with the design, from the runs
 
-1. **A craft that rests on another gives no sign of it.** Cheese wants a cellar and smelting wants a smithy. The wonderings never point at a needed craft (`_lead` skips them), so Highbyre salted, pressed and warmed milk about ten times,
-   each time told "nothing you could make use of came of it", though each step was right. At Greenscar smelting was worked out on day 6 and the smithy was first missed on day 12. Wanted: a wondering toward the needed craft's own pieces.
+1. **A craft that rests on another gives no sign of it.** Cheese wants a cellar and smelting wants a smithy. The wonderings never point at a needed craft (`_lead` skips them), so Highbyre salted, pressed and warmed milk about fifteen times,
+   each time told "nothing you could make use of came of it", though many of the steps were right. At Greenscar smelting was worked out on day 6; Ysolt told Hob on day 8 that it wants an anvil and bellows, which its recipe says, and Hob thought of a smithy on day 9, but nobody got the rest of it. Wanted: a wondering toward the needed craft's own pieces.
 2. **A right step with nothing new in it reads as a failure.** It should say what was seen ("the curd came again, and was sour by morning"), not that nothing came.
 3. **Teaching is refused to one who has only a rough idea**, though `explain` now works. People booked lessons that could not happen.
 4. **People think about troubles the rows do not cover.** All five unmatched thoughts were about the blight in the barley. Nothing about crops' sickness can be found.
