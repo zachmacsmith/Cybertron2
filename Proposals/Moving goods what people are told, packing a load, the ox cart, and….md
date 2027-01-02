@@ -114,7 +114,8 @@ world, each pair of places a bridge would join, where, and in how many days, and
 
 - **What people know:** those living at the near end know "Ashby lies a day away over the river; there is no way across." An unbuilt road is a fact of the land, not
   a hint from the engine.
-- **Cost by the river's size:** a medium river 30 timber and 40 units; a large one 60 timber, 30 stone and 100 units (calibrate). A brook needs none.
+- **Cost by the river's width and how it is built:** [places_on_the_way.md](places_on_the_way.md), "How bridges are built". The first figures here (30 timber, 60 timber and 30 stone) were far too
+  low: a small timber room takes 160 timber.
 - **Floods can take it,** by the same river levels that wear the weir.
 - **Cliffs and valleys later, by the same rule:** a cutting, a causeway or a high bridge lowers the cost of a steep or wet piece. New rows, not a new mechanism.
 
@@ -255,6 +256,7 @@ spec/economy/transport.md (its capacities are out of date: pack 20, handcart 40 
   taken, §2's four sections become two halves built from the ends, and bridges stand in places.
 - 2 Jan 2027, later: [[DD-2 Every road is one day long and joins two places|DD-2]] taken. §2 rewritten: two halves, each built at its own end (the whole costs the same as the four
   sections it replaces), and bridges stand in places. To settle in §3: a river way of two days upstream must now pass through a place, as roads do.
+- 2 Jan 2027, later: bridge costs corrected and moved to places_on_the_way.md.
 
 ## Sources
 

@@ -23,6 +23,7 @@ template buildings
 - [[Proposal buildings from parts|Proposal: buildings from parts]]
 - [[Households and dwellings membership, use and home are data that…|Households and dwellings: membership, use and home are data that…]]
 - [[Proposal the layout inside a node (parcels, features, and things on…|Proposal: the layout inside a node (parcels, features, and things on…]]
+- [[Places on the way where travel happens, and where rivers lie|Places on the way: where travel happens, and where rivers lie]]
 - [[Proposal recipes for the first worlds|Proposal: recipes for the first worlds]]
 - [[Proposal the layout of a road (stretches and landmarks)|Proposal: the layout of a road (stretches and landmarks)]]
 - [[Proposal shelter|Proposal: shelter]]

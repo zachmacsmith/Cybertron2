@@ -76,7 +76,7 @@
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]  
   next: the ox cart design on two-ended tracks (moving_goods.md §2); who may close a track or bridge (QD-4); then the…
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]  
-  next: Zach: how people cross a river (QD-8), the size at which it becomes parcels (QD-7), day or night travel (QD-6)
+  next: Zach: who can close a bridge (QD-4), how people cross a river (QD-8), the size at which it becomes parcels…
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  
