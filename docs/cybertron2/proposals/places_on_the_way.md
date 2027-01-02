@@ -197,6 +197,33 @@ A person may name one; otherwise the easiest they know.
 **What to hold back.** The first version needs depth and speed in words, two crossings, and the load limit. Choosing among rapids, swimming and boats can come after. If nothing lies over the river, no
 one should be asked anything: whether the far bank holds good land is for the world's design.
 
+## How bridges are built (2 Jan)
+
+Zach: "I feel like bridges would have a lot of variety of how they are built?" Yes, and it should come from a few choices, as buildings come from parts (D2-9), not from a list of bridge types.
+
+**The builder chooses** where (a crossing point), how wide (for people, or for carts) and of what (timber, rope, stone). **The river answers:**
+- A bridge is **spans** between the banks, on supports. Each material reaches only so far in one span, so a wide river needs supports standing in the water.
+- Supports cost more in deep or fast water, and are what a flood takes. So one span over the narrows is safer, and many spans over the shallows are easier to build.
+- As with a track, a bridge with one span missing is worth nothing.
+
+| What comes out | Carries | Reach of a span | Materials for about 10 m (first guess) | Flood | Undone by |
+|---|---|---|---|---|---|
+| logs and planks | people | about 8 m | 20 timber | often taken | anyone, in an hour or so |
+| rope | people, light loads | about 30 m | rope, 10 timber | hangs clear | a knife |
+| timber on posts | carts, animals | about 8 m | 200 timber | a great flood takes spans | fire, or pulling up planks |
+| stone arch | carts, animals | about 12 m | 3,000 stone, timber to build it on | stands | hardly anything |
+
+For scale, in the engine a small timber room takes 160 timber and 60 stone, and a stone one 1,600 stone. Timber and stone are 25 kg each, so the arch is 75 tonnes to haul.
+
+**What it adds for coordination**
+- **Cheap now or lasting:** a household can lay logs alone; an arch needs a village, a mason and years of trust.
+- **In steps:** logs first, then posts beside them. Those who have a footbridge already may not help with one for carts.
+- **Who it serves:** a footbridge helps walkers and does nothing for the house with the cart.
+- **Control:** planks that can be pulled up let holders shut the way, and a village may cut its bridge in a feud. This bears on who may close one (QD-4).
+- **Boats:** a low bridge on many posts stops them; a high single span does not.
+
+**First version:** two, logs for people and timber on posts for carts. They cover both the choice and the quarrel. Stone when a world has masons and time; rope when worlds have gorges.
+
 ## Since DD-2: rivers, nights and places on the way (2 Jan)
 
 **Rivers:** see the next section.
@@ -252,6 +279,7 @@ fishing and weirs; moving_goods.md §2 and §3.
   nights; section added.
 - 2 Jan 2027, later: Zach: boats go down rivers people also bridge; width, depth and speed; asked before the first crossing, then from habit; several crossing points. The border line corrected, and
   the crossing section written.
+- 2 Jan 2027, later: Zach: bridges vary in how they are built. Section added: a few choices, the rest from the river.
 
 ## Sources
 
