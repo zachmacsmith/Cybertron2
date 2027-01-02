@@ -29,7 +29,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 
 ## Entries
 
-### Standing (72)
+### Standing (73)
 
 **Animals**
 
@@ -56,6 +56,7 @@ Two of Zach's rules for the interface (27 Dec), which every fix here is written 
 - Carrying on a half-built weir by the act that began it is refused, with advice on adding sections (B4-12; interface, suspected, small; has it: 0.1.1; not checked: 0.1.0, 0.2.2)
 - One who knows how to build a weir is not told that it wants a crew; one with a rough idea is (B4-14; interface, suspected, small; has it: 0.1.1; not checked: 0.1.0, 0.2.2)
 - Two people are told different amounts for the same weir, and not why (B4-15; interface, suspected, small; has it: 0.1.1; not checked: 0.1.0, 0.2.2)
+- the weir's scripted trial no longer begins the weir, so tests/test_trials.py fails on main: timber on day 3, withies on day 2, begun never (BD-18; engine, suspected; has it: 0.1.1; not checked: 0.1.0, 0.2.2)
 
 **Death**
 
@@ -218,4 +219,4 @@ Milk recorded for a herd with only a bull was left out: a stored figure under on
 
 Current as of 27 Dec 2026.
 
-<!--made:428ee18a61-->
+<!--made:518d781463-->
