@@ -353,8 +353,9 @@ def play(args) -> int:
     prompts = {f"{key}": zlib.decompress(blobs[sha]).decode() for key, sha in
                con.execute("SELECT key, message_sha FROM requests WHERE attempt = 1 AND message_sha IS NOT NULL") if sha in blobs}
     con.close()
-    sys.path.insert(0, str(ROOT))
-    from cybertron2.engine import results as RS
+    sys.path.insert(0, str(Path(__file__).resolve().parent))   # the tools beside this one, on either tree's engine
+    from results_reader import RS
+    # every refusal and crash, not only acts past one's units ("Not done"), which is all this counted before WF-2
     for line in (out / "turns.jsonl").read_text().splitlines():
         counts["acts refused"] += sum(1 for x in RS.of_turn(json.loads(line)) if not x.ok)
     for line in (out / "days.jsonl").read_text().splitlines():

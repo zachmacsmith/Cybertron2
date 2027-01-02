@@ -26,6 +26,9 @@ import sqlite3
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from results_reader import result  # noqa: E402 -- a comparison tours an older engine too
+
 NUMBER_KEYS = ("qty", "units", "days")
 WORD_KEYS = ("name", "line", "text", "description", "about")
 
@@ -189,7 +192,7 @@ def attempt(w, state_json: str, name: str, act: dict) -> dict:
     try:
         a = SH.quiet(here, dict(act))
         c = V.cost(here, a)
-        res = V.do(here, mind, a)
+        res = result(V.do(here, mind, a))
     except Exception as e:  # noqa: BLE001 -- a crash is a finding, recorded as the act's result
         return {"r": f"ERROR {type(e).__name__}: {e}", "ok": None, "c": None, "h": None}
     return {"r": res.text, "ok": res.ok, "code": res.code, "c": c, "h": hashlib.sha256(canonical(w.s).encode()).hexdigest()[:12]}
@@ -251,10 +254,11 @@ def _base_hash(state) -> str:
 
 
 def compare(base: dict, here: dict, limit: int = 12) -> dict:
-    """Two tours of one world: results added, removed and changed (the result text, its cost or the state after)."""
+    """Two tours of one world: results added, removed and changed (the result text, its cost or the state after; not its
+    code, which an engine from before codes does not give)."""
     b, h = base.get("results") or {}, here.get("results") or {}
     added, removed = sorted(set(h) - set(b)), sorted(set(b) - set(h))
-    changed = sorted(k for k in set(b) & set(h) if b[k] != h[k])
+    changed = sorted(k for k in set(b) & set(h) if any(b[k].get(f) != h[k].get(f) for f in ("r", "c", "h")))
     return {"added": added, "removed": removed, "changed": changed,
             "shown": [(k, b[k], h[k]) for k in changed[:limit]]}
 

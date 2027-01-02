@@ -64,3 +64,17 @@ def test_every_refusal_says_why_in_a_code():
                 if not isinstance(code, ast.Constant) or code.value not in RS.CODES or code.value == "unsorted":
                     bad.append(f"{rel}:{n.lineno}")
     assert not bad, f"give the refusal a code (results.CODES): {bad}"
+
+
+def test_the_tools_that_play_an_older_engine_read_its_words():
+    """The behaviour check plays the merge base with this tree's tools: that engine's acts return words, and it has no results module."""
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import act_tour
+    from results_reader import RS as OWN, result
+    no, yes = result("Refused: travel: no road"), result("You cut hay.")
+    assert (no.ok, no.text, yes.ok) == (False, "Refused: travel: no road", True)
+    x = OWN.Result("act", "You cut hay.", verb="gather")
+    assert result(x) is x
+    old, new = ({"results": {"a": {"r": "Refused: x", "ok": False, "code": c, "c": 0, "h": "1"}}} for c in ("unsorted", "unclear"))
+    assert act_tour.compare(old, new)["changed"] == []
