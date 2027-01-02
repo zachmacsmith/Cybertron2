@@ -1,7 +1,7 @@
 # Proposal: the body and the mind closed behind declared interfaces, as the overhaul's next step
 
-**Status:** partly accepted: that it is the overhaul's first step (DF-3). The interfaces below are a draft, to be redrawn from the map of every crossing (WF-1).
-**Owner:** the session on WF-1, a thread under the overhaul (W-112); review passes it the work.
+**Status:** partly accepted: that it is the overhaul's first step (DF-3). Which interface is Zach's to choose: three ways are compared below, one recommended. Nothing is built.
+**Owner:** bodymind (WF-1), a thread under the overhaul (W-112).
 **Carries out:** DA-14 (the body apart, three reads), QA-38 (the mind behind one interface; physics never reads it), DF-2. It finishes steps 2.2
 and 2.3 of [overhaul_build_plan.md](overhaul_build_plan.md). The design behind it: [mind_and_body.md](mind_and_body.md).
 
@@ -9,6 +9,9 @@ and 2.3 of [overhaul_build_plan.md](overhaul_build_plan.md). The design behind i
 
 Zach, 2 Jan: "can you scope out specifically declaring the interface for body / mind with the world and splitting that out? That seems like its
 own distinct step for the overhaul that we could do before others?"
+
+**Now (2 Jan, after the map):** three ways to do it are compared below. Recommended: named calls for what happens, and one list of looks for what is plain to see. The rest of this
+summary is the first scope.
 
 Yes, it can come before the others. It moves code and changes nothing in play. Writes already go through one place; what is left is mostly reads: 46
 of the body's hidden state from 12 files, and about 15 of skill. Five pull requests. It waits only on the overhaul branch reaching main, since the
@@ -60,7 +63,117 @@ word for word. Understanding it is the mind's. Nothing of the speaker's side wri
 
 Step 4 is then the largest, and is likely two: talk and writing, then the rest.
 
-## The body's interface
+## Three ways to bring them into one interface (2 Jan, from the map)
+
+The map of every way in and out is [body_mind_map.md](../../review/41_architecture/body_mind_map.md). Four facts in it decide most of this:
+
+- In bots' ordinary play 79% of a person's morning message is written from the world at that moment, and 4% came through noticing. The draft further down covers the 4%.
+- The mind is written from 40 places in 17 files, nearly always because something has just happened.
+- The engine reads its own sentences back ("Refused", "You said (") to decide units and failure.
+- Six of the eleven deaths are never announced (BC-12).
+
+**Earlier work used:** target.md section 19 and architecture_minds.md point 4 (`record`, `recall`, `forget`), QA-38 (Zach's yes), mind_and_body.md points 1 to 5, and `owners/body.py` and
+`minds.py` as built. They agree on one writer for each part. None says what becomes of facts about home that are never written into a mind.
+
+### Way 1. Named calls to each part (the draft further down)
+
+The world calls the body by what happened (`night`, `worked`, `hurt`) and the mind by `sensed`. Others ask the body named questions.
+
+**What is wrong with it as drafted:**
+- It says nothing of the facts put straight in the prompt. They would stay as they are, unlisted.
+- `night(who, need, ate, sheltered, cold, soaked)` grows with every new cause. "No caller changes" is true of what comes out of the body, not of what goes in.
+- `fate(who)` is asked at night, but six of the eleven deaths come of one event, not of how a body is that night: a hunt, a beast's kill, poison, a fight, the cold on a pass, childbirth.
+- `recall` is for the person's own prompt only. The roads, the eye for finds and the household's rules ask a mind too.
+- It has no call for what people write in their own minds: notes, the memory, lines kept.
+
+### Way 2. One stream of happenings
+
+The world says once what happened, where and to whom. The body and the mind each keep a table of the kinds they answer to. Nothing calls either directly.
+
+- **For it:** a soaking at a ford is said once, where today it is said twice (a note for the night, a line for the traveller). A new feature adds a kind and touches no caller. It is
+  closest to the events there are (96 places announce one).
+- **Against it:** the world needs answers at once (how many units today, did the blow kill), so calls are needed as well and there are two systems. Who answers a happening, and in what order,
+  cannot be read from the place it is announced, which is the trouble agents already have here. What is in the store is not a happening.
+
+### Way 3. Everything asked for when the message is written
+
+Nothing is pushed into a mind. Every fact has a "teller", and writing a message asks each of them. The gateway (`Here`) grows into the whole interface.
+
+- **For it:** it is how 79% works now, so least moves. Every fact a person is given is on one list.
+- **Against it:** a mind must hold what was so **then**: the store as last seen, a promise, a thing noticed by a chance draw. Keeping each past state to be asked about later is
+  a second world. Talk would be looked up in old events, and events are cleared every dawn.
+
+### The same four cases through each
+
+| Case | Way 1, as drafted | Way 2 | Way 3 |
+|---|---|---|---|
+| **One person talks to another** | `sensed(listener, heard, words)` for each in earshot. Works | one happening with its hearers; each mind takes it. **Best fit** | asks old events for what I could hear; **breaks** once they are cleared |
+| **A fever** | inside the body; out through `need`, `can`, `feels`, `shows`. Works, but `night(...)` must gain who slept near | caught and nursed are happenings; but units and food are still asked by call | felt and shown are tellers; how it is caught and runs is **not answered** |
+| **A herd** | the body's calls fit if an answer may be a number of beasts; its decider reads the land | the same | nothing: a herd reads no message |
+| **What is in one's store** | **not covered** | **breaks**: nothing happened | a teller, asked while at home. **Best fit** |
+
+### Recommended: way 1, with a look added and its faults mended
+
+Call it **two doors and a look**. Things that happen go in by a named call. Facts that are simply there to see are looked at, through one list. Way 2's good idea is kept in one place: the world tells the
+body once, and the body passes on what is felt.
+
+**The body.** In, named calls, each fact a named argument with a default, so a new cause adds an argument and old callers stand:
+
+| Call | Replaces |
+|---|---|
+| `ate(who, meals, need)`, `slept(who, where, cold, fire, near)` | the night's three rules for hunger; `slept_out` |
+| `worked(who, units, over, walked, watched)` | the day's notes on units and watches |
+| `struck(who, by, how)`, `soaked(who)`, `swallowed(who, what, how_much)`, `tended(who, by, units)` | wounds from fights and beasts; the ford; poison; care |
+| life's own: `conceived`, `delivered`, `lost_child`, `grew` | as now |
+| `passes(who)`: the night's turn of everything in it | starving, the cold's fall, later a fever's course |
+
+`struck`, `swallowed` and `passes` answer with what came of it, death included, and **one place carries out every death**: it moves the goods on, announces it and names who is told.
+
+Out: `can` (units, strength, how well work goes), `need`, `feels`, `shows`, and `whole` for analyses. `who` is a person or a herd. An answer may be a count: two cows died.
+
+**The mind.** In, two calls and a look:
+
+| Call | For |
+|---|---|
+| `takes_in(who, way, about, words, by)`; ways: saw, heard, read, felt, did, always knew | everything that happens: talk, signs, results of acts, writing, the night, birth |
+| `writes(who, reply)` | the person's own: notes, memory, lines kept |
+| `looks(who)` | what is plain to see now: one's home and store, who is here, the ground, one's children, one's goods. One list, each with its reason. The last look is kept, which replaces `home_seen` and the morning's snapshot |
+
+Out: `intends` (now), `standing` (rules, fallback, choices for the road, a plan made last night), and `knows(who, about)` for the roads and the interface. Each entry carries whether it has been
+shown, which replaces four separate pieces of bookkeeping and the second path talk takes to the listener.
+
+**Skill** beside it: `how_well`, `practised`, `taught`, `heard_of`, `used_to(who, a crossing, a beast, finding things)`.
+
+**The four cases in it:**
+
+| Case | Path |
+|---|---|
+| **Talk** | the speaker `intends` to speak; `can` says if there is a unit for it; the place says who is in earshot; each `takes_in(heard)`, word for word. Learning a craft's name from it is one listed reader, as now |
+| **Fever** | `slept(near=...)` exposes; the illness lives in the body; `need` rises, `can` falls, `feels` is taken in each morning, `shows` gives the signs, `tended` helps, `passes` turns it or ends in the one death. **Outside the body:** the night says who slept near, and the care act takes a sick adult |
+| **Herd** | `ate`, `struck` and `passes` by herd; `can` gives milk and draught; its decider reads `feels`. **Only the calls are shared:** a herd is counts of sick and immune beasts, a person is one, so each keeps its own insides unless every condition is made to carry a number |
+| **The store** | `looks` while at home, in full, as now. Away, the last look |
+
+**Where it breaks:**
+- `looks` is a hole by design: anything awkward can be called a look. Held only by the list being short, reasoned, and checked.
+- The engine must stop reading its own sentences before results of acts can go in. That touches the act results work (LF-4), and needs doing first.
+- The running conversation stays outside it. A model remembers what it was shown in the last few days whatever the mind's record says.
+- Bots still read the world directly (QA-45).
+- The evening's chances are drawn in one order. Moving what is noticed must keep that order, or what people notice changes.
+
+**What each costs to reach**
+
+| | Way 1 as drafted | Way 2 | Way 3 | Recommended |
+|---|---|---|---|---|
+| body | 47 reads and 30 changes moved | the same, and calls kept | 47 reads | 47 reads, 30 changes, and the day's notes |
+| mind | 40 writes in 17 files | the same, and all 96 announcements sorted by who takes them | the builders of messages; 40 writes stay | 40 writes, about 12 looks named |
+| skill | 31 lines in 18 files | the same | the same | the same |
+| easy later | a new condition | a new kind of news | a new fact about home | all three |
+| hard later | facts about home | following what caused what | memory, forgetting, a muddled mind | keeping the looks honest |
+
+**Steps, if chosen** (replacing the table further down): the body's questions; the body's calls and the one death; skill; facts beside the sentences; then the mind in three parts (talk and writing, what
+features teach, results and looks); the gateway check last. Each leaves play unchanged, except announcing the six deaths, which is a fix of its own.
+
+## The body's interface (way 1, as first drafted)
 
 In, each a thing that happened:
 
@@ -89,7 +202,7 @@ Out, each a question:
 - **Every call takes a body, not a name from `people`,** so beasts can join later. Only people are moved here. On paper a herd fits if `fate` may answer with a
   count and `can` covers milk and draught.
 
-## The mind's interface
+## The mind's interface (way 1, as first drafted)
 
 | Way | Call | Notes |
 |---|---|---|
@@ -103,7 +216,7 @@ practice at a crossing or at finding, go here too, since physics uses them.
 
 **Exceptions kept, each named in the interface:** a carer sees what a child keeps (D4-64); a household's standing rule may ask if a member is starving, answered from `shows`.
 
-## The steps
+## The steps (for way 1, as first drafted)
 
 | # | Pull request | Done when |
 |---|---|---|
@@ -137,8 +250,13 @@ of fields. **Against:** it adds little a player would see, and life's 13 reads m
 
 ## Open questions
 
-1. Whether pregnancy moves into the body now. Recommended: its state yes, its rules (who conceives, birth) stay in life.
-2. Whether bots lose their wider reads in step 5 (QA-45). Recommended: no, later, since it changes the check's own instrument.
+For Zach:
+1. Which of the three ways. Recommended: way 1 with a look added.
+2. Whether people simply know what is in their own home while they are in it, as now, or must notice it. Recommended: as now, by `looks`, written down as a rule.
+3. Whether every death is announced to those there and to the household. Recommended: yes, as its own change (it fixes BC-12).
+
+Going ahead on a default unless he says otherwise: pregnancy's state moves into the body, its rules stay in life; bots keep their wider reads (QA-45); the household rule "someone is starving" goes on being
+true wherever that person is, listed as an exception.
 
 ## Affects
 
@@ -149,6 +267,8 @@ of fields. **Against:** it adds little a player would see, and life's 13 reads m
 
 - 2 Jan 2027: accepted in part: DF-3 (Closing the body and the mind behind declared interfaces is the overhaul's first).
 - **2 Jan 2027:** written at Zach's request, from a count of every crossing.
+- **2 Jan 2027, last:** every way in and out mapped by three methods (body_mind_map.md). Three ways compared on the same four cases; way 1 criticised and mended. The counts in the
+  first table are replaced by the map's: 47 reads of the body in 14 files, 31 lines of skill in 18, 40 writes to a mind in 17.
 - **2 Jan 2027, later:** Zach agreed it is the overhaul's first step, and made the fever a real part of it, not a throwaway test. His question on talk showed the count
   was short; the missed routes added. He asked that a session of its own do the work, starting by mapping every way in and out and exploring how best to bring
   them into one interface (WF-1).

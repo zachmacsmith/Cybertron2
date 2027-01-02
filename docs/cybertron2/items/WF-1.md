@@ -3,10 +3,11 @@ id: WF-1
 kind: thread
 title: "The body and the mind closed behind declared interfaces: first a map of every way in and out, and the best way to bring them into one interface"
 owner: bodymind
-state: queued
+state: active
 created: "2027-01-02"
 seq: 213
 parent: ["W-112"]
+next: Zach chooses which of three ways the body and mind get one interface (QG-1); then the first pull request, the body's questions
 notes: started
 started: 2 Jan
 table: in_progress
