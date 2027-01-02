@@ -7,7 +7,7 @@ state: active
 created: "2027-01-02"
 seq: 218
 parent: ["WD-5"]
-next: "join engine/discovery.py to the day: verbs consider (1 unit) and experiment (2), prompt block, explain passes pieces, settle at night, did after each act; then three own small worlds (fish trap, cheese, copper tool), six people on Sonnet, goal and no goal; publish the runs"
+next: look into the full suite's failures, then a short pilot with Sonnet, then the six runs (three own worlds, with and without the goal); publish each after the privacy check; write up
 notes: started
 started: 2 Jan
 table: in_progress
