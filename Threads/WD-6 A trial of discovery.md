@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** look into the full suite's failures, then a short pilot with Sonnet, then the six runs (three own worlds, with and without the goal); publish each after the privacy check; write up
+> **Next:** six live runs playing (three worlds, goal and none, 12 days each); publish each when it stops; analyse who found what and how; write up
 
 ## What it is
 A trial of discovery: every craft's pieces, aims and triggers written as data, and small live worlds where nobody knows the craft, with and without being given the goal
