@@ -51,15 +51,16 @@ Every act's row must already say what it acts on and what it is for (D2-350, D5-
 
 ### Thinking on purpose: `consider`
 
-Free, up to three a day, answered before the day's work, while the plan can still change. It replaces `look_up`. It takes a thing, a person, a place, a craft, **or an aim in their own words**.
+Free, up to three a day, answered before the day's work, while the plan can still change. It replaces `look_up`. It takes **a thing in the world one could act on anyway** (Zach, 2 Jan), with a thought in one's own words if wanted; how the words are matched, and how new ideas come, is [new_ideas.md](new_ideas.md).
 
 > consider the grey cat: You could leave food for it, wait near where it feeds, or drive it off. *Agnes keeps one that comes to her hand; you do not know how she did it.*
 
-> consider "keep wolves off the herd": a fence; someone to guard it at night; a dog left with it. *You have heard of dogs raised for this; you do not know how.*
+> consider the herd, "keep wolves off": a fence; someone to guard it at night; a dog left with it. *You have heard of dogs raised for this; you do not know how.*
 
 - `attend` asks how a thing **is**, and answers next morning. `consider` asks what one **could do**, and answers before work.
 - It tells only what this person knows or has heard of, and never says which would pay.
-- An aim is matched against what each act says it is for. This catches the acts that have no thing to trigger them: wait, meet, found a household. It is the part most likely to work badly, and needs testing first.
+- Acts with no thing to start from (meet, found a household) are kept in sight by their names.
+- The free `look_up` there is now is in 0.1 to 0.3% of replies, so nothing essential may depend on considering.
 
 ### What is in view
 
@@ -109,7 +110,7 @@ The same world with the full list and with this one, strong and weak models: dif
 
 ## History
 
-- 2 Jan 2027, later: one rule of exposure in place of conditions by mechanic; `consider` takes an aim; kept until memory is rewritten, with pins then; after Zach: "things that trigger naturally the thought of actions, or could think purposefully about actions, plus they see all actions they've been exposed to since last memory reset and can pin some".
+- 2 Jan 2027, later: one rule of exposure in place of conditions by mechanic; `consider` takes a thing, with a thought; kept until memory is rewritten, with pins then; after Zach: "things that trigger naturally the thought of actions, or could think purposefully about actions, plus they see all actions they've been exposed to since last memory reset and can pin some".
 - 2 Jan 2027: written from Zach's idea: "maybe the actions they always see is maybe more of a list they can expand and curate themselves alongside their skills levels (and they will always see the things they are highly skilled at)".
 
 ## Sources
