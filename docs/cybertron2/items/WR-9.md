@@ -8,7 +8,7 @@ created: "2027-01-01"
 seq: 209
 parent: ["W4-5"]
 relates: ["LR-10", "W4-4"]
-next: Zach's word to merge pull request 211 and the two secrets (Q4-13), then take off the sorter's daily clock; read the first nightly leads job and the first scheduled sort
+next: Zach's two secrets (Q4-13), then take off the sorter's daily clock; read the first nightly leads job and the first scheduled sort
 notes: started
 relates_why: ["W4-4: the leads fill the bug register, and the evidence sits on its bugs", "LR-10: takes up the automatic search for bugs in runs"]
 started: 1 Jan
