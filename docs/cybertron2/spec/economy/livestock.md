@@ -24,6 +24,7 @@ unless someone finds it. One person can hold only so many head; beyond that a he
 - D2-128, D2-131: herd size and splitting; the share that breaks off.
 - D2-130: fences round a parcel, wood or stone. D2-132: gates open by themselves; opening one and leaving it is an act.
 - DD-13: Any animal may do any work its strength allows: work asks for an amount of pull or carrying, never names a kind; kinds differ in strength, tiring, temper and upkeep. Numbers to calibrate
+- DD-14: A calf is grown at about half the time a person takes (about 12 days in a 64-day life), scaling with the lifespan setting. Number to calibrate
 
 ## Mechanics
 

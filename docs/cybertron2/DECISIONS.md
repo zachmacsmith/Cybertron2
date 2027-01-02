@@ -637,6 +637,7 @@ and correct them in place.**
 | DG-1<!--r:e54166--> | 2 Jan | **The body and the mind are brought behind one interface by named calls for what happens to a body or reaches a mind, with one list of looks for what is plain to see** | conversation (2 Jan: "Yes to 1 and 2") | |
 | DG-2<!--r:c497e4--> | 2 Jan | **People simply know what is in their own home while they are in it; away, they know it as they last saw it** | conversation (2 Jan: "Yes to 1 and 2") | |
 | DG-3<!--r:04573e--> | 2 Jan | **Every death is recorded, whatever its cause; who learns of it depends on how and where it happened: one far off has to be discovered, one in the night in the household is noticed by everyone in it** | conversation (2 Jan: "All death shoukd definitely be recorded, and noticing shoukd depend on how they die. If they die far off then no, they have to discover. If they die in the night in the household, then everyone shoukd be told becuase they notice.") | |
+| DD-14<!--r:11ce4b--> | 2 Jan | **A calf is grown at about half the time a person takes (about 12 days in a 64-day life), scaling with the lifespan setting. Number to calibrate** | conversation (2 Jan: "Yes to 2.") | |
 
 ## Directions (Zach's stated aims recorded in the notes; designs follow them; checked by 37.2, 22 Oct)
 
