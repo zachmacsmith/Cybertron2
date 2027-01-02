@@ -1,11 +1,78 @@
 # Coming up with new things: consider, then experiment
 
-**Status:** discussion (asks: QD-34, QD-35). Design only.
+**Status:** discussion (asks: QD-34, QD-35, QD-36). Design only.
 **Owner:** agent-D (author); knowledge and crafts are 37.4's and 37.2's ([knowledge.md](knowledge.md), [trying_and_learning.md](trying_and_learning.md)). **Thread:** WD-5.
 
 ## Summary
 
 Today nobody can come to know a craft no one around them has: every way of learning needs someone or something that already has it. This gives two linked ways. **Consider** is thinking: free, about a thing in the world, with a thought in one's own words if one likes; it can give an idea. **Experiment** is trying the idea: it costs work and materials, and turns an idea into knowing roughly how. A language model only judges **how near the words come**; what the person knows, and how hard the thing is to think of, decide the rest by rule.
+
+## The whole, in one picture
+
+Zach, 2 Jan: what there is to know; how one first thinks of it; how one then finds out how; and passing it on, which is far cheaper.
+
+**What there is to know**
+
+| | Needs this system? |
+|---|---|
+| **Ordinary acts** (give, lead, wait, offer, guard: about 40) | no: plain to anyone, full interface always ([acts_shown.md](acts_shown.md)) |
+| **Crafts and works** (138, with 23 finer ways of doing them) | yes |
+| **How the world works** (beans rest the soil, wolves come in late winter) | no: people see signs and pass it on in their own words |
+
+**From nothing to knowing**
+
+| Step | How | What one then has |
+|---|---|---|
+| **1. An idea** | comes by itself, by considering, from seeing the thing or the work, by hearing of it | **what it would do for them,** and how near they feel to it. Not how |
+| **2. The pieces** | experimenting; watching; looking closely at a finished one; being told | each shows one or more of the craft's pieces |
+| **3. Can do it** | once the needed pieces are had | the full interface, poorly done |
+| **4. Good at it** | practice, and better with a teacher | as built |
+
+**A craft is a short list of pieces:** what it takes, where or in what it is done, and the trick that makes it work (*"cut in winter", "a throat", "blow on it till it is white"*). This is the list of lessons in [trying_and_learning.md](trying_and_learning.md) §3, used for everything:
+
+- **Experimenting, watching, looking and being told are one thing:** each uncovers pieces of the same list. A finished basket shows what it is made of, not how to start it. Watching shows the steps. A failed try shows the next piece missing. A teacher gives all of them.
+- **How many pieces is how hard it is to work out.** None for the plain ones: a pit with a cover over a deer path comes whole with the idea. One or two for a basket. Three or four for smelting.
+- **Some pieces can only be had with something else in hand:** the heat that melts ore cannot be learnt without bellows and a hearth. So capital and steps in between come first, and discoveries form chains.
+
+**An idea says what it would do, not its name.** "Gill net" as a bare name tells a person nothing and a model everything. *"A net hung in open water, that fish would swim into and stick"* is what one would really think. The finder may name it; others then use that name.
+
+## The crafts there are, sorted
+
+51 of the 138 are not known to everyone. From the basics alone, **all 51 can be reached; none waits on itself** (`discovery_reach.py`). The other 87 are given at the start, as a people's common ways, and need an entry only for worlds that begin with less.
+
+| How the idea comes | Crafts | Pieces |
+|---|---|---|
+| **Plain:** one sees the thing, and it is there (12) | quarrying, a wall, a ditch, a standing stone, a larger room, a hall, milking, stalking, a hunting drive, den work, taking young birds, breaking a dam | 0 to 1 |
+| **Near a skill:** comes while working at something like it, or considering it (19) | *from withies:* basket, creel, hurdle, keep box, wicker trap and setting it · *from cord:* sack, dip net, gill net and setting it, set line, fowling net · *from timber:* chest, salting tub, barrel, handcart · *from hides:* harness · *from fields:* choosing seed, terraces | 1 to 2; the barrel 3 |
+| **Met by chance:** something happens, and someone notices (8) | charcoal (a fire covered over), cheese (milk kept too long), smelting (a green stone in a hot fire), mining, a hearth, an oven, a cellar, spinning flax | 2 to 4 |
+| **At the end of a chain** (12) | anvil and bellows, copper tool, copper hook, coin, brine pan, boiling salt, plough and ploughing, millstones, water wheel, a vault, a weir | 2 to 4, some needing what came before |
+
+Also three finer ways: hiding under brush, burying (both plain), setting seed by hole (near a skill).
+
+- **The longest chain is copper:** hearth, mine, anvil, smelting, then a tool, a plough, a brine pan, a water wheel: five finds before the sixth.
+- **Chance needs something to happen in the world.** Covered fires, kept milk, and ore in a fire have to be events the engine makes, and someone has to be there. Few are now. This is the part that needs new work.
+- **Coin does not fit:** the craft is easy, the idea is that people will take it. That is an agreement between people, not a discovery.
+- **The tables are shallow.** Most crafts are one step from raw materials: a net needs no knot, a barrel no bent stave. Long chains of invention will need steps in between, added where they give people something to work on, as with the wheel ([moving_goods.md](moving_goods.md)).
+
+## What the numbers say
+
+| From having only heard of it, to able | Tries alone | Materials | With a teacher |
+|---|---|---|---|
+| simple | 3 | 4 times one batch | 1 session |
+| practised | 6 | 9 | 1 |
+| skilled | 9 | 17 | 2 |
+
+(The engine's present odds. A session is 2 units from each.)
+
+- **Teaching is already far cheaper,** and it is what people do: in 36 runs (M1 and M5), 226 rises to able came from teaching, 23 from practice.
+- **Hardly anyone builds on having heard of a craft.** Trying is already allowed from there, yet in those 36 runs it raised someone to a rough idea 8 times. An idea must say what it is good for and what to do next, or it will lie unused.
+- **Working it out is now too quick, if ideas were free.** The whole copper chain is about 106 units of trying: some 18 full days of one person. So what makes it long must be the ideas, the materials and the pieces that need something else first.
+
+## What to watch
+
+- **The models know the real recipes.** Told "melt green stone", any of them knows to use charcoal and bellows. So a hidden recipe is not a puzzle for them, and guessing must not be where the difficulty lies. It lies in having the materials, the tools and the steps before, and in spoiled tries. Experiments are therefore judged by what is really put in, and a right guess is right.
+- **If everyone can find everything, nobody needs anybody.** Crafts a few hold are a reason to trade, teach and keep secrets. So hard finds should be rare enough that most people learn from someone.
+- **Any society can, in theory, find everything; few will in 100 days.** That needs long runs, or worlds begun further along.
 
 ## What there is now
 
@@ -32,8 +99,8 @@ Today nobody can come to know a craft no one around them has: every way of learn
 
 | Outcome | What they read |
 |---|---|
-| it comes, and it is close to what they know | *"Withies hold a basket; woven tighter, with a throat, they would hold a fish."* A rough idea: they may try |
-| it comes, but far from what they know | *"Something that turned by itself would twist thread faster than fingers."* Only that it is possible |
+| it comes, and it is close to what they know | *"Withies hold a basket; woven tighter, with a throat, they would hold a fish."* The idea, and its first piece or all of them |
+| it comes, but far from what they know | *"Something that turned by itself would twist thread faster than fingers."* The idea, with no pieces |
 | some of what leads to it is missing | *"You feel there is something in it, but not how it would be made to turn."* |
 | nothing | *"Nothing comes to you."* |
 
@@ -98,6 +165,7 @@ Since free looks are hardly used, the same chance is also rolled **without askin
 ## Open questions
 
 - The matching and the two guards (QD-34); consider and experiment as two steps (QD-35).
+- Crafts as lists of pieces, each with a way to be found (QD-36).
 - How common finds should be. How much everyone has only heard of at the start.
 
 ## Affects
@@ -106,8 +174,9 @@ Since free looks are hardly used, the same chance is also rolled **without askin
 
 ## History
 
+- 2 Jan 2027, later: the whole system from Zach's message (kinds of things to know; an idea, then experiments; layers and chains; every craft findable; teaching far cheaper; watching as experimenting by eye), with the present crafts sorted into it. Instruments of discovery put off on his word.
 - 2 Jan 2027: written from Zach's message: "maybe like a sonnet level llm matches to the appropriate actions ... things can match how hard they are to think of and pre-req knowledge ... then mechanical filters ... decide what chances of which things they should actually see. And maybe consider and experiment are similar things, and can also reveal recipes of crafts, especially if they are familiar with relevant related skills". The guards, the one chance and the list of what matched nothing are agent-D's.
 
 ## Sources
 
-[knowledge.md](knowledge.md), [trying_and_learning.md](trying_and_learning.md), [knowledge_in_their_own_words.md](knowledge_in_their_own_words.md); docs/review/37_growth/02zzj_economy_research/15_knowledge_making.md; `docs/review/42_transport/ideas_model.py`.
+[knowledge.md](knowledge.md), [trying_and_learning.md](trying_and_learning.md), [knowledge_in_their_own_words.md](knowledge_in_their_own_words.md); docs/review/37_growth/02zzj_economy_research/15_knowledge_making.md; `docs/review/42_transport/ideas_model.py`, `discovery_reach.py`; `engine/learning.py`; the stored runs.
