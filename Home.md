@@ -76,7 +76,7 @@
 - [[WD-1 Transport as a test of coordination|Transport as a test of coordination (WD-1)]]  
   next: waits on where travel happens (WD-2) before tracks and bridges go further; then who may close one (QD-4)
 - [[WD-2 Where travel happens|Where travel happens (WD-2)]]  
-  next: Zach, still thinking: places a day apart or not (QD-5); rivers between parcels
+  next: Zach: are places given by the designer or made by people (B for Society Eval, F as Cybertron's direction)…
 
 **arch**
 - [[WA-1 Goods with identity|Goods with identity (WA-1)]]  

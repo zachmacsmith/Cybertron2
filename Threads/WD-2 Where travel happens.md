@@ -9,7 +9,7 @@ updated: "2027-01-02"
 
 *active · agent-D · touched 2 Jan (365 days ago)*
 
-> **Next:** Zach, still thinking: places a day apart or not ([[QD-5 Whether roads hold nothing and every day of a journey ends in a…|QD-5]]); rivers between parcels
+> **Next:** Zach: are places given by the designer or made by people (B for Society Eval, F as Cybertron's direction); then [[QD-5 Whether roads hold nothing and every day of a journey ends in a…|QD-5]]
 
 ## What it is
 Where travel happens: whether anything takes place on a road, or only in places a day apart, and where rivers lie
